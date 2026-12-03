@@ -18,20 +18,33 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           fetch-depth: 1
 
       - name: Set up Go
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@v7
         with:
-          go-version: "1.27.4"
+          go-version: "1.27"
+          check-latest: true
 
       - name: Sync tsc
         id: sync
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # setup-go sets GOTOOLCHAIN=local. Let tidy download a newer toolchain when upstream go.mod moves past the installed release.
+          GOTOOLCHAIN: auto
         run: go run ./cmd/sync
+
+      - name: Read synced revision
+        if: steps.sync.outputs.changed == 'true'
+        id: rev
+        run: |
+          {
+            echo 'text<<EOF'
+            cat .github/tsc-sync-rev
+            echo EOF
+          } >> "$GITHUB_OUTPUT"
 
       - name: Create pull request
         if: steps.sync.outputs.changed == 'true'
@@ -39,11 +52,23 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           commit-message: "sync: update TypeScript tsc packages"
-          branch: auto-build-output
+          branch: sync/tsc
+          delete-branch: true
           base: main
           title: "Sync TypeScript tsc packages"
           body: |
             Published packages were rebuilt from microsoft/TypeScript `tsc`.
+
+            ```
+            ${{ steps.rev.outputs.text }}
+            ```
+
+      - name: Delete legacy sync branch
+        continue-on-error: true
+        run: |
+          if git ls-remote --exit-code --heads origin auto-build-output >/dev/null; then
+            git push origin --delete auto-build-output
+          fi
 
       - name: Keep the schedule alive
         if: github.event_name == 'schedule' && steps.sync.outputs.changed != 'true'
