@@ -30,25 +30,25 @@ class User {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "1", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"city",
-					Detail:	new("(property) city: string"),
+					Label:  "city",
+					Detail: new("(property) city: string"),
 				},
 				&lsproto.CompletionItem{
-					Label:		"postal code",
-					InsertText:	new("?.[\"postal code\"]"),
-					Detail:		new("(property) \"postal code\": string"),
+					Label:      "postal code",
+					InsertText: new("?.[\"postal code\"]"),
+					Detail:     new("(property) \"postal code\": string"),
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"?.[\"postal code\"]",
-							Range:		f.Ranges()[0].LSRange,
+							NewText: "?.[\"postal code\"]",
+							Range:   f.Ranges()[0].LSRange,
 						},
 					},
 				},
@@ -56,10 +56,10 @@ class User {
 		},
 	})
 	f.VerifyCompletions(t, "2", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
@@ -73,10 +73,10 @@ class User {
 		},
 	})
 	f.VerifyCompletions(t, "3", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{

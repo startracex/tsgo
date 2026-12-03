@@ -21,13 +21,13 @@ const (
 )
 
 type fileSystemWatcherKey struct {
-	pattern	string
-	kind	lsproto.WatchKind
+	pattern string
+	kind    lsproto.WatchKind
 }
 
 type fileSystemWatcherValue struct {
-	count	int
-	id	WatcherID
+	count int
+	id    WatcherID
 }
 
 // watchRegistry tracks the current watch globs and how many individual
@@ -36,15 +36,15 @@ type fileSystemWatcherValue struct {
 //
 // All methods are safe for concurrent use; locking is handled internally.
 type watchRegistry struct {
-	mu	sync.Mutex
-	entries	map[fileSystemWatcherKey]*fileSystemWatcherValue
-	pending	map[WatcherID]struct{}
+	mu      sync.Mutex
+	entries map[fileSystemWatcherKey]*fileSystemWatcherValue
+	pending map[WatcherID]struct{}
 }
 
 func newWatchRegistry() *watchRegistry {
 	return &watchRegistry{
-		entries:	make(map[fileSystemWatcherKey]*fileSystemWatcherValue),
-		pending:	make(map[WatcherID]struct{}),
+		entries: make(map[fileSystemWatcherKey]*fileSystemWatcherValue),
+		pending: make(map[WatcherID]struct{}),
 	}
 }
 
@@ -106,9 +106,9 @@ func (r *watchRegistry) IsPending(id WatcherID) bool {
 }
 
 type PatternsAndIgnored struct {
-	directoriesOutsideWorkspace	[]tspath.RootedDirectoryPath
-	patternsInsideWorkspace		[]string
-	ignored				map[tspath.RootedDirectoryPath]struct{}
+	directoriesOutsideWorkspace []tspath.RootedDirectoryPath
+	patternsInsideWorkspace     []string
+	ignored                     map[tspath.RootedDirectoryPath]struct{}
 }
 
 // toFileSystemWatcherKey produces a deduplication key for a file system watcher.
@@ -158,27 +158,27 @@ type WatcherID string
 var watcherID atomic.Uint64
 
 type WatchedFiles[T any] struct {
-	name				string
-	watchKind			lsproto.WatchKind
-	hasRelativePatternCapability	bool
-	computeGlobPatterns		func(input T) PatternsAndIgnored
+	name                         string
+	watchKind                    lsproto.WatchKind
+	hasRelativePatternCapability bool
+	computeGlobPatterns          func(input T) PatternsAndIgnored
 
-	mu				sync.RWMutex
-	input				T
-	computeWatchersOnce		sync.Once
-	workspaceWatchers		[]*lsproto.FileSystemWatcher
-	outsideWorkspaceWatchers	[]*lsproto.FileSystemWatcher
-	ignored				map[tspath.RootedDirectoryPath]struct{}
-	id				uint64
+	mu                       sync.RWMutex
+	input                    T
+	computeWatchersOnce      sync.Once
+	workspaceWatchers        []*lsproto.FileSystemWatcher
+	outsideWorkspaceWatchers []*lsproto.FileSystemWatcher
+	ignored                  map[tspath.RootedDirectoryPath]struct{}
+	id                       uint64
 }
 
 func NewWatchedFiles[T any](name string, watchKind lsproto.WatchKind, hasRelativePatternCapability bool, computeGlobPatterns func(input T) PatternsAndIgnored) *WatchedFiles[T] {
 	return &WatchedFiles[T]{
-		id:				watcherID.Add(1),
-		name:				name,
-		watchKind:			watchKind,
-		hasRelativePatternCapability:	hasRelativePatternCapability,
-		computeGlobPatterns:		computeGlobPatterns,
+		id:                           watcherID.Add(1),
+		name:                         name,
+		watchKind:                    watchKind,
+		hasRelativePatternCapability: hasRelativePatternCapability,
+		computeGlobPatterns:          computeGlobPatterns,
 	}
 }
 
@@ -205,10 +205,10 @@ func NewWatchedFilesForPaths(
 }
 
 type Watchers struct {
-	WatcherID			WatcherID
-	WorkspaceWatchers		[]*lsproto.FileSystemWatcher
-	OutsideWorkspaceWatchers	[]*lsproto.FileSystemWatcher
-	IgnoredPaths			map[tspath.RootedDirectoryPath]struct{}
+	WatcherID                WatcherID
+	WorkspaceWatchers        []*lsproto.FileSystemWatcher
+	OutsideWorkspaceWatchers []*lsproto.FileSystemWatcher
+	IgnoredPaths             map[tspath.RootedDirectoryPath]struct{}
 }
 
 func (w *WatchedFiles[T]) Watchers() Watchers {
@@ -235,7 +235,7 @@ func (w *WatchedFiles[T]) Watchers() Watchers {
 					GlobPattern: lsproto.PatternOrRelativePattern{
 						Pattern: &glob,
 					},
-					Kind:	&w.watchKind,
+					Kind: &w.watchKind,
 				}
 			})
 			changed = true
@@ -261,10 +261,10 @@ func (w *WatchedFiles[T]) Watchers() Watchers {
 	w.mu.RLock()
 	defer w.mu.RUnlock()
 	return Watchers{
-		WatcherID:			WatcherID(fmt.Sprintf("%s watcher %d", w.name, w.id)),
-		WorkspaceWatchers:		w.workspaceWatchers,
-		OutsideWorkspaceWatchers:	w.outsideWorkspaceWatchers,
-		IgnoredPaths:			maps.Clone(w.ignored),
+		WatcherID:                WatcherID(fmt.Sprintf("%s watcher %d", w.name, w.id)),
+		WorkspaceWatchers:        w.workspaceWatchers,
+		OutsideWorkspaceWatchers: w.outsideWorkspaceWatchers,
+		IgnoredPaths:             maps.Clone(w.ignored),
 	}
 }
 
@@ -290,13 +290,13 @@ func (w *WatchedFiles[T]) Clone(input T) *WatchedFiles[T] {
 	w.mu.RLock()
 	defer w.mu.RUnlock()
 	return &WatchedFiles[T]{
-		name:				w.name,
-		watchKind:			w.watchKind,
-		hasRelativePatternCapability:	w.hasRelativePatternCapability,
-		computeGlobPatterns:		w.computeGlobPatterns,
-		workspaceWatchers:		w.workspaceWatchers,
-		outsideWorkspaceWatchers:	w.outsideWorkspaceWatchers,
-		input:				input,
+		name:                         w.name,
+		watchKind:                    w.watchKind,
+		hasRelativePatternCapability: w.hasRelativePatternCapability,
+		computeGlobPatterns:          w.computeGlobPatterns,
+		workspaceWatchers:            w.workspaceWatchers,
+		outsideWorkspaceWatchers:     w.outsideWorkspaceWatchers,
+		input:                        input,
 	}
 }
 
@@ -376,9 +376,9 @@ func createResolutionLookupGlobMapper(workspaceDirectory tspath.RootedDirectoryP
 		}
 
 		return PatternsAndIgnored{
-			directoriesOutsideWorkspace:	outsideDirs,
-			patternsInsideWorkspace:	globs,
-			ignored:			ignored,
+			directoriesOutsideWorkspace: outsideDirs,
+			patternsInsideWorkspace:     globs,
+			ignored:                     ignored,
 		}
 	}
 }
@@ -417,9 +417,9 @@ func getTypingsLocationsGlobs(
 		globs[caseSensitivity.PathKey(typingsLocation.AsPath())] = getRecursiveGlobPattern(typingsLocation)
 	}
 	return PatternsAndIgnored{
-		directoriesOutsideWorkspace:	externalDirectoryParents,
-		patternsInsideWorkspace:	slices.Collect(maps.Values(globs)),
-		ignored:			ignored,
+		directoriesOutsideWorkspace: externalDirectoryParents,
+		patternsInsideWorkspace:     slices.Collect(maps.Values(globs)),
+		ignored:                     ignored,
 	}
 }
 
@@ -482,10 +482,10 @@ func newRecursiveDirectoryWatcher(directory tspath.RootedDirectoryPath, kind lsp
 					BaseUri: lsproto.WorkspaceFolderOrURI{
 						URI: &baseUri,
 					},
-					Pattern:	"**/*",
+					Pattern: "**/*",
 				},
 			},
-			Kind:	&kind,
+			Kind: &kind,
 		}
 	}
 	glob := getRecursiveGlobPattern(directory)
@@ -493,6 +493,6 @@ func newRecursiveDirectoryWatcher(directory tspath.RootedDirectoryPath, kind lsp
 		GlobPattern: lsproto.PatternOrRelativePattern{
 			Pattern: &glob,
 		},
-		Kind:	&kind,
+		Kind: &kind,
 	}
 }

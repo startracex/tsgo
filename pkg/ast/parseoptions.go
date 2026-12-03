@@ -6,14 +6,14 @@ import (
 )
 
 type SourceFileParseOptions struct {
-	FileName			tspath.RootedFilePath
-	PathKey				tspath.PathKey
-	ExternalModuleIndicatorOptions	ExternalModuleIndicatorOptions
+	FileName                       tspath.RootedFilePath
+	PathKey                        tspath.PathKey
+	ExternalModuleIndicatorOptions ExternalModuleIndicatorOptions
 }
 
 type ExternalModuleIndicatorOptions struct {
-	JSX	bool
-	Force	bool
+	JSX   bool
+	Force bool
 }
 
 func GetExternalModuleIndicatorOptions(fileName tspath.RootedFilePath, options *core.CompilerOptions, metadata SourceFileMetaData) ExternalModuleIndicatorOptions {
@@ -33,8 +33,8 @@ func GetExternalModuleIndicatorOptions(fileName tspath.RootedFilePath, options *
 		// If jsx is react-jsx or react-jsxdev then jsx tags force module-ness
 		// otherwise, the presence of import or export statments (or import.meta) implies module-ness
 		return ExternalModuleIndicatorOptions{
-			JSX:	options.Jsx == core.JsxEmitReactJSX || options.Jsx == core.JsxEmitReactJSXDev,
-			Force:	isFileForcedToBeModuleByFormat(fileName, options, metadata),
+			JSX:   options.Jsx == core.JsxEmitReactJSX || options.Jsx == core.JsxEmitReactJSXDev,
+			Force: isFileForcedToBeModuleByFormat(fileName, options, metadata),
 		}
 	default:
 		return ExternalModuleIndicatorOptions{}

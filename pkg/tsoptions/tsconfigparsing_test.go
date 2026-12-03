@@ -33,39 +33,39 @@ import (
 )
 
 type testConfig struct {
-	jsonText	string
-	configFileName	string
-	basePath	tspath.RootedDirectoryPath
-	allFileList	map[string]string
-	existingOptions	*core.CompilerOptions
+	jsonText        string
+	configFileName  string
+	basePath        tspath.RootedDirectoryPath
+	allFileList     map[string]string
+	existingOptions *core.CompilerOptions
 }
 
 var parseConfigFileTextToJsonTests = []struct {
-	title	string
-	input	[]string
+	title string
+	input []string
 }{
 	{
-		title:	"returns empty config for file with only whitespaces",
+		title: "returns empty config for file with only whitespaces",
 		input: []string{
 			"",
 			" ",
 		},
 	},
 	{
-		title:	"returns empty config for file with comments only",
+		title: "returns empty config for file with comments only",
 		input: []string{
 			"// Comment",
 			"/* Comment*/",
 		},
 	},
 	{
-		title:	"returns empty config when config is empty object",
+		title: "returns empty config when config is empty object",
 		input: []string{
 			`{}`,
 		},
 	},
 	{
-		title:	"returns config object without comments",
+		title: "returns config object without comments",
 		input: []string{
 			`{ // Excluded files
             "exclude": [
@@ -84,7 +84,7 @@ var parseConfigFileTextToJsonTests = []struct {
 		},
 	},
 	{
-		title:	"keeps string content untouched",
+		title: "keeps string content untouched",
 		input: []string{
 			`{
             "exclude": [
@@ -99,7 +99,7 @@ var parseConfigFileTextToJsonTests = []struct {
 		},
 	},
 	{
-		title:	"handles escaped characters in strings correctly",
+		title: "handles escaped characters in strings correctly",
 		input: []string{
 			`{
             "exclude": [
@@ -114,7 +114,7 @@ var parseConfigFileTextToJsonTests = []struct {
 		},
 	},
 	{
-		title:	"returns object when users correctly specify library",
+		title: "returns object when users correctly specify library",
 		input: []string{
 			`{
             "compilerOptions": {
@@ -146,9 +146,9 @@ func TestParseConfigFileTextToJson(t *testing.T) {
 				baselineContent.WriteString("\n")
 				baselineContent.WriteString("Errors::\n")
 				diagnosticwriter.FormatDiagnosticsWithColorAndContext(&baselineContent, diagnosticwriter.FromASTDiagnostics(errors), &diagnosticwriter.FormattingOptions{
-					NewLine:		"\n",
-					CurrentDirectory:	"/",
-					CaseSensitivity:	tspath.CaseSensitive,
+					NewLine:          "\n",
+					CurrentDirectory: "/",
+					CaseSensitivity:  tspath.CaseSensitive,
 				})
 				baselineContent.WriteString("\n")
 				if i != len(rec.input)-1 {
@@ -161,110 +161,110 @@ func TestParseConfigFileTextToJson(t *testing.T) {
 }
 
 type parseJsonConfigTestCase struct {
-	title			string
-	includeCompilerOptions	bool
-	input			[]testConfig
+	title                  string
+	includeCompilerOptions bool
+	input                  []testConfig
 }
 
 var parseJsonConfigFileTests = []parseJsonConfigTestCase{
 	{
-		title:	"ignore dotted files and folders",
+		title: "ignore dotted files and folders",
 		input: []testConfig{{
-			jsonText:	`{}`,
-			configFileName:	"tsconfig.json",
-			basePath:	"/apath",
-			allFileList:	map[string]string{"/apath/test.ts": "", "/apath/.git/a.ts": "", "/apath/.b.ts": "", "/apath/..c.ts": ""},
+			jsonText:       `{}`,
+			configFileName: "tsconfig.json",
+			basePath:       "/apath",
+			allFileList:    map[string]string{"/apath/test.ts": "", "/apath/.git/a.ts": "", "/apath/.b.ts": "", "/apath/..c.ts": ""},
 		}},
 	},
 	{
-		title:	"allow dotted files and folders when explicitly requested",
+		title: "allow dotted files and folders when explicitly requested",
 		input: []testConfig{{
 			jsonText: `{
                     "files": ["/apath/.git/a.ts", "/apath/.b.ts", "/apath/..c.ts"]
                 }`,
-			configFileName:	"tsconfig.json",
-			basePath:	"/apath",
-			allFileList:	map[string]string{"/apath/test.ts": "", "/apath/.git/a.ts": "", "/apath/.b.ts": "", "/apath/..c.ts": ""},
+			configFileName: "tsconfig.json",
+			basePath:       "/apath",
+			allFileList:    map[string]string{"/apath/test.ts": "", "/apath/.git/a.ts": "", "/apath/.b.ts": "", "/apath/..c.ts": ""},
 		}},
 	},
 	{
-		title:	"implicitly exclude common package folders",
+		title: "implicitly exclude common package folders",
 		input: []testConfig{{
-			jsonText:	`{}`,
-			configFileName:	"tsconfig.json",
-			basePath:	"/",
-			allFileList:	map[string]string{"/node_modules/a.ts": "", "/bower_components/b.ts": "", "/jspm_packages/c.ts": "", "/d.ts": "", "/folder/e.ts": ""},
+			jsonText:       `{}`,
+			configFileName: "tsconfig.json",
+			basePath:       "/",
+			allFileList:    map[string]string{"/node_modules/a.ts": "", "/bower_components/b.ts": "", "/jspm_packages/c.ts": "", "/d.ts": "", "/folder/e.ts": ""},
 		}},
 	},
 	{
-		title:	"generates errors for empty files list",
+		title: "generates errors for empty files list",
 		input: []testConfig{{
 			jsonText: `{
                 "files": []
             }`,
-			configFileName:	"/apath/tsconfig.json",
-			basePath:	"/apath",
-			allFileList:	map[string]string{"/apath/a.ts": ""},
+			configFileName: "/apath/tsconfig.json",
+			basePath:       "/apath",
+			allFileList:    map[string]string{"/apath/a.ts": ""},
 		}},
 	},
 	{
-		title:	"handles empty file name in files list",
+		title: "handles empty file name in files list",
 		input: []testConfig{{
 			jsonText: `{
                 "files": [""]
             }`,
-			configFileName:	"/apath/tsconfig.json",
-			basePath:	"/apath",
-			allFileList:	map[string]string{"/apath/a.ts": ""},
+			configFileName: "/apath/tsconfig.json",
+			basePath:       "/apath",
+			allFileList:    map[string]string{"/apath/a.ts": ""},
 		}},
 	},
 	{
-		title:	"generates errors for empty files list when no references are provided",
+		title: "generates errors for empty files list when no references are provided",
 		input: []testConfig{{
 			jsonText: `{
                 "files": [],
                 "references": []
             }`,
-			configFileName:	"/apath/tsconfig.json",
-			basePath:	"/apath",
-			allFileList:	map[string]string{"/apath/a.ts": ""},
+			configFileName: "/apath/tsconfig.json",
+			basePath:       "/apath",
+			allFileList:    map[string]string{"/apath/a.ts": ""},
 		}},
 	},
 	{
-		title:	"generates errors for directory with no .ts files",
+		title: "generates errors for directory with no .ts files",
 		input: []testConfig{{
 			jsonText: `{
             }`,
-			configFileName:	"/apath/tsconfig.json",
-			basePath:	"/apath",
-			allFileList:	map[string]string{"/apath/a.js": ""},
+			configFileName: "/apath/tsconfig.json",
+			basePath:       "/apath",
+			allFileList:    map[string]string{"/apath/a.js": ""},
 		}},
 	},
 	{
-		title:	"generates errors for empty include",
+		title: "generates errors for empty include",
 		input: []testConfig{{
 			jsonText: `{
                 "include": []
             }`,
-			configFileName:	"/apath/tsconfig.json",
-			basePath:	"/tests/cases/unittests",
-			allFileList:	map[string]string{"/apath/a.ts": ""},
+			configFileName: "/apath/tsconfig.json",
+			basePath:       "/tests/cases/unittests",
+			allFileList:    map[string]string{"/apath/a.ts": ""},
 		}},
 	},
 	{
-		title:	"generates errors for include with parent directory after recursive wildcard",
+		title: "generates errors for include with parent directory after recursive wildcard",
 		input: []testConfig{{
 			jsonText: `{
                 "include": ["**/../*.ts"]
             }`,
-			configFileName:	"/apath/tsconfig.json",
-			basePath:	"/apath",
-			allFileList:	map[string]string{"/apath/main.ts": ""},
+			configFileName: "/apath/tsconfig.json",
+			basePath:       "/apath",
+			allFileList:    map[string]string{"/apath/main.ts": ""},
 		}},
 	},
 	{
-		title:			"reports errors for network paths",
-		includeCompilerOptions:	true,
+		title:                  "reports errors for network paths",
+		includeCompilerOptions: true,
 		input: []testConfig{{
 			jsonText: `{
                 "extends": ["//server/share/base.json", "\\\\?\\UNC\\server\\share\\base.json"],
@@ -281,32 +281,32 @@ var parseJsonConfigFileTests = []parseJsonConfigTestCase{
                 "exclude": ["//server/share/excluded", "../??/*.ts"],
                 "references": [{ "path": "//server/share/project" }]
             }`,
-			configFileName:	"/apath/tsconfig.json",
-			basePath:	"/apath",
-			allFileList:	map[string]string{"/apath/main.ts": "", "/apath/src/index.ts": ""},
+			configFileName: "/apath/tsconfig.json",
+			basePath:       "/apath",
+			allFileList:    map[string]string{"/apath/main.ts": "", "/apath/src/index.ts": ""},
 		}},
 	},
 	{
-		title:	"reports errors for network path in string extends",
+		title: "reports errors for network path in string extends",
 		input: []testConfig{{
-			jsonText:	`{ "extends": "\\\\server\\share\\base.json" }`,
-			configFileName:	"/apath/tsconfig.json",
-			basePath:	"/apath",
-			allFileList:	map[string]string{"/apath/main.ts": ""},
+			jsonText:       `{ "extends": "\\\\server\\share\\base.json" }`,
+			configFileName: "/apath/tsconfig.json",
+			basePath:       "/apath",
+			allFileList:    map[string]string{"/apath/main.ts": ""},
 		}},
 	},
 	{
-		title:	"reports errors for normalized network path in string extends",
+		title: "reports errors for normalized network path in string extends",
 		input: []testConfig{{
-			jsonText:	`{ "extends": "/x/../??/UNC/server/share/base.json" }`,
-			configFileName:	"/apath/tsconfig.json",
-			basePath:	"/apath",
-			allFileList:	map[string]string{"/apath/main.ts": ""},
+			jsonText:       `{ "extends": "/x/../??/UNC/server/share/base.json" }`,
+			configFileName: "/apath/tsconfig.json",
+			basePath:       "/apath",
+			allFileList:    map[string]string{"/apath/main.ts": ""},
 		}},
 	},
 	{
-		title:			"parses tsconfig with compilerOptions, files, include, and exclude",
-		includeCompilerOptions:	true,
+		title:                  "parses tsconfig with compilerOptions, files, include, and exclude",
+		includeCompilerOptions: true,
 		input: []testConfig{{
 			jsonText: `{
   "compilerOptions": {
@@ -327,47 +327,47 @@ var parseJsonConfigFileTests = []parseJsonConfigTestCase{
   "include": ["/apath/src/**/*"],
   "exclude": ["/apath/node_modules", "/apath/dist"]
 }`,
-			configFileName:	"/apath/tsconfig.json",
-			basePath:	"/apath",
-			allFileList:	map[string]string{"/apath/src/index.ts": "", "/apath/src/app.ts": "", "/apath/node_modules/module.ts": "", "/apath/dist/output.js": ""},
+			configFileName: "/apath/tsconfig.json",
+			basePath:       "/apath",
+			allFileList:    map[string]string{"/apath/src/index.ts": "", "/apath/src/app.ts": "", "/apath/node_modules/module.ts": "", "/apath/dist/output.js": ""},
 		}},
 	},
 	{
-		title:	"generates errors when commandline option is in tsconfig",
+		title: "generates errors when commandline option is in tsconfig",
 		input: []testConfig{{
 			jsonText: `{
   "compilerOptions": {
     "help": true
   }
 }`,
-			configFileName:	"/apath/tsconfig.json",
-			basePath:	"/apath",
-			allFileList:	map[string]string{"/apath/a.ts": ""},
+			configFileName: "/apath/tsconfig.json",
+			basePath:       "/apath",
+			allFileList:    map[string]string{"/apath/a.ts": ""},
 		}},
 	},
 	{
-		title:	"does not generate errors for empty files list when one or more references are provided",
+		title: "does not generate errors for empty files list when one or more references are provided",
 		input: []testConfig{{
 			jsonText: `{
                 "files": [],
                 "references": [{ "path": "/apath" }]
             }`,
-			configFileName:	"/apath/tsconfig.json",
-			basePath:	"/apath",
-			allFileList:	map[string]string{"/apath/a.ts": ""},
+			configFileName: "/apath/tsconfig.json",
+			basePath:       "/apath",
+			allFileList:    map[string]string{"/apath/a.ts": ""},
 		}},
 	},
 	{
-		title:	"exclude outDir unless overridden",
+		title: "exclude outDir unless overridden",
 		input: []testConfig{{
 			jsonText: `{
                 "compilerOptions": {
                     "outDir": "bin"
                 }
             }`,
-			configFileName:	"tsconfig.json",
-			basePath:	"/",
-			allFileList:	map[string]string{"/bin/a.ts": "", "/b.ts": ""},
+			configFileName: "tsconfig.json",
+			basePath:       "/",
+			allFileList:    map[string]string{"/bin/a.ts": "", "/b.ts": ""},
 		}, {
 			jsonText: `{
                 "compilerOptions": {
@@ -375,22 +375,22 @@ var parseJsonConfigFileTests = []parseJsonConfigTestCase{
                 },
                 "exclude": [ "obj" ]
             }`,
-			configFileName:	"tsconfig.json",
-			basePath:	"/",
-			allFileList:	map[string]string{"/bin/a.ts": "", "/b.ts": ""},
+			configFileName: "tsconfig.json",
+			basePath:       "/",
+			allFileList:    map[string]string{"/bin/a.ts": "", "/b.ts": ""},
 		}},
 	},
 	{
-		title:	"exclude declarationDir unless overridden",
+		title: "exclude declarationDir unless overridden",
 		input: []testConfig{{
 			jsonText: `{
                 "compilerOptions": {
                     "declarationDir": "declarations"
                 }
             }`,
-			configFileName:	"tsconfig.json",
-			basePath:	"/",
-			allFileList:	map[string]string{"/declarations/a.d.ts": "", "/a.ts": ""},
+			configFileName: "tsconfig.json",
+			basePath:       "/",
+			allFileList:    map[string]string{"/declarations/a.d.ts": "", "/a.ts": ""},
 		}, {
 			jsonText: `{
                 "compilerOptions": {
@@ -398,26 +398,26 @@ var parseJsonConfigFileTests = []parseJsonConfigTestCase{
                 },
                 "exclude": [ "types" ]
             }`,
-			configFileName:	"tsconfig.json",
-			basePath:	"/",
-			allFileList:	map[string]string{"/declarations/a.d.ts": "", "/a.ts": ""},
+			configFileName: "tsconfig.json",
+			basePath:       "/",
+			allFileList:    map[string]string{"/declarations/a.d.ts": "", "/a.ts": ""},
 		}},
 	},
 	{
-		title:	"generates errors for empty directory",
+		title: "generates errors for empty directory",
 		input: []testConfig{{
 			jsonText: `{
                 "compilerOptions": {
                     "allowJs": true
                 }
             }`,
-			configFileName:	"/apath/tsconfig.json",
-			basePath:	"/apath",
-			allFileList:	map[string]string{},
+			configFileName: "/apath/tsconfig.json",
+			basePath:       "/apath",
+			allFileList:    map[string]string{},
 		}},
 	},
 	{
-		title:	"generates errors for includes with outDir",
+		title: "generates errors for includes with outDir",
 		input: []testConfig{{
 			jsonText: `{
                 "compilerOptions": {
@@ -425,13 +425,13 @@ var parseJsonConfigFileTests = []parseJsonConfigTestCase{
                 },
                 "include": ["**/*"]
             }`,
-			configFileName:	"/apath/tsconfig.json",
-			basePath:	"/apath",
-			allFileList:	map[string]string{"/apath/a.ts": ""},
+			configFileName: "/apath/tsconfig.json",
+			basePath:       "/apath",
+			allFileList:    map[string]string{"/apath/a.ts": ""},
 		}},
 	},
 	{
-		title:	"generates errors when include is not string",
+		title: "generates errors when include is not string",
 		input: []testConfig{{
 			jsonText: `{
   "include": [
@@ -440,13 +440,13 @@ var parseJsonConfigFileTests = []parseJsonConfigTestCase{
     ]
   ]
 }`,
-			configFileName:	"/apath/tsconfig.json",
-			basePath:	"/apath",
-			allFileList:	map[string]string{"/apath/a.ts": ""},
+			configFileName: "/apath/tsconfig.json",
+			basePath:       "/apath",
+			allFileList:    map[string]string{"/apath/a.ts": ""},
 		}},
 	},
 	{
-		title:	"generates errors when files is not string",
+		title: "generates errors when files is not string",
 		input: []testConfig{{
 			jsonText: `{
   "files": [
@@ -458,42 +458,42 @@ var parseJsonConfigFileTests = []parseJsonConfigTestCase{
     }
   ]
 }`,
-			configFileName:	"/apath/tsconfig.json",
-			basePath:	"/apath",
-			allFileList:	map[string]string{"/apath/a.ts": ""},
+			configFileName: "/apath/tsconfig.json",
+			basePath:       "/apath",
+			allFileList:    map[string]string{"/apath/a.ts": ""},
 		}},
 	},
 	{
-		title:	"with outDir from base tsconfig",
+		title: "with outDir from base tsconfig",
 		input: []testConfig{
 			{
 				jsonText: `{
   "extends": "./tsconfigWithoutConfigDir.json"
 }`,
-				configFileName:	"tsconfig.json",
-				basePath:	"/",
+				configFileName: "tsconfig.json",
+				basePath:       "/",
 				allFileList: map[string]string{
-					"/tsconfigWithoutConfigDir.json":	tsconfigWithoutConfigDir,
-					"/bin/a.ts":				"",
-					"/b.ts":				"",
+					"/tsconfigWithoutConfigDir.json": tsconfigWithoutConfigDir,
+					"/bin/a.ts":                      "",
+					"/b.ts":                          "",
 				},
 			},
 			{
 				jsonText: `{
   "extends": "./tsconfigWithConfigDir.json"
 }`,
-				configFileName:	"tsconfig.json",
-				basePath:	"/",
+				configFileName: "tsconfig.json",
+				basePath:       "/",
 				allFileList: map[string]string{
-					"/tsconfigWithConfigDir.json":	tsconfigWithConfigDir,
-					"/bin/a.ts":			"",
-					"/b.ts":			"",
+					"/tsconfigWithConfigDir.json": tsconfigWithConfigDir,
+					"/bin/a.ts":                   "",
+					"/b.ts":                       "",
 				},
 			},
 		},
 	},
 	{
-		title:	"returns error when tsconfig have excludes",
+		title: "returns error when tsconfig have excludes",
 		input: []testConfig{{
 			jsonText: `{
                     "compilerOptions": {
@@ -503,14 +503,14 @@ var parseJsonConfigFileTests = []parseJsonConfigTestCase{
                         "foge.ts"
                     ]
                 }`,
-			configFileName:	"tsconfig.json",
-			basePath:	"/apath",
-			allFileList:	map[string]string{"/apath/test.ts": "", "/apath/foge.ts": ""},
+			configFileName: "tsconfig.json",
+			basePath:       "/apath",
+			allFileList:    map[string]string{"/apath/test.ts": "", "/apath/foge.ts": ""},
 		}},
 	},
 	{
-		title:			"parses tsconfig with extends, files, include and other options",
-		includeCompilerOptions:	true,
+		title:                  "parses tsconfig with extends, files, include and other options",
+		includeCompilerOptions: true,
 		input: []testConfig{{
 			jsonText: `{
 				"extends": "./tsconfigWithExtends.json",
@@ -521,51 +521,51 @@ var parseJsonConfigFileTests = []parseJsonConfigTestCase{
 					"baseUrl": "",
 				},
 			}`,
-			configFileName:	"tsconfig.json",
-			basePath:	"/",
-			allFileList:	map[string]string{"/tsconfigWithExtends.json": tsconfigWithExtends, "/src/index.ts": "", "/src/app.ts": "", "/node_modules/module.ts": "", "/dist/output.js": ""},
+			configFileName: "tsconfig.json",
+			basePath:       "/",
+			allFileList:    map[string]string{"/tsconfigWithExtends.json": tsconfigWithExtends, "/src/index.ts": "", "/src/app.ts": "", "/node_modules/module.ts": "", "/dist/output.js": ""},
 		}},
 	},
 	{
-		title:			"parses tsconfig with extends and configDir",
-		includeCompilerOptions:	true,
+		title:                  "parses tsconfig with extends and configDir",
+		includeCompilerOptions: true,
 		input: []testConfig{{
 			jsonText: `{
 				"extends": "./tsconfig.base.json"
 			}`,
-			configFileName:	"tsconfig.json",
-			basePath:	"/",
-			allFileList:	map[string]string{"/tsconfig.base.json": tsconfigWithExtendsAndConfigDir, "/src/index.ts": "", "/src/app.ts": "", "/node_modules/module.ts": "", "/dist/output.js": ""},
+			configFileName: "tsconfig.json",
+			basePath:       "/",
+			allFileList:    map[string]string{"/tsconfig.base.json": tsconfigWithExtendsAndConfigDir, "/src/index.ts": "", "/src/app.ts": "", "/node_modules/module.ts": "", "/dist/output.js": ""},
 		}},
 	},
 	{
-		title:	"reports error for an unknown option",
+		title: "reports error for an unknown option",
 		input: []testConfig{{
 			jsonText: `{
 			    "compilerOptions": {
 				"unknown": true
 			    }
 			}`,
-			configFileName:	"tsconfig.json",
-			basePath:	"/",
-			allFileList:	map[string]string{"/app.ts": ""},
+			configFileName: "tsconfig.json",
+			basePath:       "/",
+			allFileList:    map[string]string{"/app.ts": ""},
 		}},
 	},
 	{
-		title:	"reports spelling suggestion for an unknown option",
+		title: "reports spelling suggestion for an unknown option",
 		input: []testConfig{{
 			jsonText: `{
 			    "compilerOptions": {
 				"targt": 1
 			    }
 			}`,
-			configFileName:	"tsconfig.json",
-			basePath:	"/",
-			allFileList:	map[string]string{"/app.ts": ""},
+			configFileName: "tsconfig.json",
+			basePath:       "/",
+			allFileList:    map[string]string{"/app.ts": ""},
 		}},
 	},
 	{
-		title:	"reports errors for wrong type option and invalid enum value",
+		title: "reports errors for wrong type option and invalid enum value",
 		input: []testConfig{{
 			jsonText: `{
 			    "compilerOptions": {
@@ -574,14 +574,14 @@ var parseJsonConfigFileTests = []parseJsonConfigTestCase{
 				"moduleResolution": "invalid value"
 			    }
 			}`,
-			configFileName:	"tsconfig.json",
-			basePath:	"/",
-			allFileList:	map[string]string{"/app.ts": ""},
+			configFileName: "tsconfig.json",
+			basePath:       "/",
+			allFileList:    map[string]string{"/app.ts": ""},
 		}},
 	},
 	{
-		title:			"reports errors for incorrectly cased option names",
-		includeCompilerOptions:	true,
+		title:                  "reports errors for incorrectly cased option names",
+		includeCompilerOptions: true,
 		input: []testConfig{{
 			jsonText: `{
 			    "compilerOptions": {
@@ -597,28 +597,28 @@ var parseJsonConfigFileTests = []parseJsonConfigTestCase{
 				"checkjs": true
 			    }
 			}`,
-			configFileName:	"tsconfig.json",
-			basePath:	"/",
-			allFileList:	map[string]string{"/app.ts": ""},
+			configFileName: "tsconfig.json",
+			basePath:       "/",
+			allFileList:    map[string]string{"/app.ts": ""},
 		}},
 	},
 	{
-		title:			"handles empty types array",
-		includeCompilerOptions:	true,
+		title:                  "handles empty types array",
+		includeCompilerOptions: true,
 		input: []testConfig{{
 			jsonText: `{
 			    "compilerOptions": {
 					"types": []
 				}
 			}`,
-			configFileName:	"tsconfig.json",
-			basePath:	"/",
-			allFileList:	map[string]string{"/app.ts": ""},
+			configFileName: "tsconfig.json",
+			basePath:       "/",
+			allFileList:    map[string]string{"/app.ts": ""},
 		}},
 	},
 	{
-		title:			"issue 1267 scenario - extended files not picked up",
-		includeCompilerOptions:	true,
+		title:                  "issue 1267 scenario - extended files not picked up",
+		includeCompilerOptions: true,
 		input: []testConfig{{
 			jsonText: `{
   "extends": "./tsconfig-base/backend.json",
@@ -631,8 +631,8 @@ var parseJsonConfigFileTests = []parseJsonConfigTestCase{
   "exclude": ["node_modules", "dist"],
   "include": ["src/**/*"]
 }`,
-			configFileName:	"tsconfig.json",
-			basePath:	"/",
+			configFileName: "tsconfig.json",
+			basePath:       "/",
 			allFileList: map[string]string{
 				"/tsconfig-base/backend.json": `{
   "$schema": "https://json.schemastore.org/tsconfig",
@@ -668,27 +668,27 @@ var parseJsonConfigFileTests = []parseJsonConfigTestCase{
     "files": true
   }
 }`,
-				"/tsconfig-base/types/ical2json.d.ts":			"export {}",
-				"/tsconfig-base/types/express.d.ts":			"export {}",
-				"/tsconfig-base/types/multer.d.ts":			"export {}",
-				"/tsconfig-base/types/reset.d.ts":			"export {}",
-				"/tsconfig-base/types/stripe-custom-typings.d.ts":	"export {}",
-				"/tsconfig-base/types/nestjs-modules.d.ts":		"export {}",
+				"/tsconfig-base/types/ical2json.d.ts":             "export {}",
+				"/tsconfig-base/types/express.d.ts":               "export {}",
+				"/tsconfig-base/types/multer.d.ts":                "export {}",
+				"/tsconfig-base/types/reset.d.ts":                 "export {}",
+				"/tsconfig-base/types/stripe-custom-typings.d.ts": "export {}",
+				"/tsconfig-base/types/nestjs-modules.d.ts":        "export {}",
 				"/tsconfig-base/types/luxon.d.ts": `declare module 'luxon' {
   interface TSSettings {
     throwOnInvalid: true
   }
 }
 export {}`,
-				"/tsconfig-base/types/nestjs-pino.d.ts":	"export {}",
-				"/src/main.ts":					"export {}",
-				"/src/utils.ts":				"export {}",
+				"/tsconfig-base/types/nestjs-pino.d.ts": "export {}",
+				"/src/main.ts":                          "export {}",
+				"/src/utils.ts":                         "export {}",
 			},
 		}},
 	},
 	{
-		title:			"null overrides in extended tsconfig - array fields",
-		includeCompilerOptions:	true,
+		title:                  "null overrides in extended tsconfig - array fields",
+		includeCompilerOptions: true,
 		input: []testConfig{{
 			jsonText: `{
   "extends": "./tsconfig-base.json",
@@ -698,8 +698,8 @@ export {}`,
     "typeRoots": null
   }
 }`,
-			configFileName:	"tsconfig.json",
-			basePath:	"/",
+			configFileName: "tsconfig.json",
+			basePath:       "/",
 			allFileList: map[string]string{
 				"/tsconfig-base.json": `{
   "compilerOptions": {
@@ -708,13 +708,13 @@ export {}`,
     "typeRoots": ["./types", "./node_modules/@types"]
   }
 }`,
-				"/app.ts":	"",
+				"/app.ts": "",
 			},
 		}},
 	},
 	{
-		title:			"null overrides in extended tsconfig - string fields",
-		includeCompilerOptions:	true,
+		title:                  "null overrides in extended tsconfig - string fields",
+		includeCompilerOptions: true,
 		input: []testConfig{{
 			jsonText: `{
   "extends": "./tsconfig-base.json",
@@ -724,8 +724,8 @@ export {}`,
     "rootDir": null
   }
 }`,
-			configFileName:	"tsconfig.json",
-			basePath:	"/",
+			configFileName: "tsconfig.json",
+			basePath:       "/",
 			allFileList: map[string]string{
 				"/tsconfig-base.json": `{
   "compilerOptions": {
@@ -734,13 +734,13 @@ export {}`,
     "rootDir": "./src"
   }
 }`,
-				"/app.ts":	"",
+				"/app.ts": "",
 			},
 		}},
 	},
 	{
-		title:			"null overrides in extended tsconfig - mixed field types",
-		includeCompilerOptions:	true,
+		title:                  "null overrides in extended tsconfig - mixed field types",
+		includeCompilerOptions: true,
 		input: []testConfig{{
 			jsonText: `{
   "extends": "./tsconfig-base.json",
@@ -752,8 +752,8 @@ export {}`,
     "allowJs": null
   }
 }`,
-			configFileName:	"tsconfig.json",
-			basePath:	"/",
+			configFileName: "tsconfig.json",
+			basePath:       "/",
 			allFileList: map[string]string{
 				"/tsconfig-base.json": `{
   "compilerOptions": {
@@ -765,13 +765,13 @@ export {}`,
     "target": "es2020"
   }
 }`,
-				"/app.ts":	"",
+				"/app.ts": "",
 			},
 		}},
 	},
 	{
-		title:			"null overrides with multiple extends levels",
-		includeCompilerOptions:	true,
+		title:                  "null overrides with multiple extends levels",
+		includeCompilerOptions: true,
 		input: []testConfig{{
 			jsonText: `{
   "extends": "./tsconfig-middle.json",
@@ -780,8 +780,8 @@ export {}`,
     "lib": null
   }
 }`,
-			configFileName:	"tsconfig.json",
-			basePath:	"/",
+			configFileName: "tsconfig.json",
+			basePath:       "/",
 			allFileList: map[string]string{
 				"/tsconfig-middle.json": `{
   "extends": "./tsconfig-base.json",
@@ -798,13 +798,13 @@ export {}`,
     "strict": true
   }
 }`,
-				"/app.ts":	"",
+				"/app.ts": "",
 			},
 		}},
 	},
 	{
-		title:			"null overrides in middle level of extends chain",
-		includeCompilerOptions:	true,
+		title:                  "null overrides in middle level of extends chain",
+		includeCompilerOptions: true,
 		input: []testConfig{{
 			jsonText: `{
   "extends": "./tsconfig-middle.json",
@@ -812,8 +812,8 @@ export {}`,
     "outDir": "./final"
   }
 }`,
-			configFileName:	"tsconfig.json",
-			basePath:	"/",
+			configFileName: "tsconfig.json",
+			basePath:       "/",
 			allFileList: map[string]string{
 				"/tsconfig-middle.json": `{
   "extends": "./tsconfig-base.json",
@@ -831,7 +831,7 @@ export {}`,
     "strict": true
   }
 }`,
-				"/app.ts":	"",
+				"/app.ts": "",
 			},
 		}},
 	},
@@ -901,15 +901,15 @@ func TestParseJsonConfigFileContentAcceptsJsonRepresentations(t *testing.T) {
 	orderedMapWithTypedSlices.Set("files", []string{"index.ts"})
 
 	tests := map[string]any{
-		"ordered map":				orderedMap,
-		"ordered map with typed slices":	orderedMapWithTypedSlices,
+		"ordered map":                   orderedMap,
+		"ordered map with typed slices": orderedMapWithTypedSlices,
 		"plain map": map[string]any{
-			"compilerOptions":	map[string]any{"strict": true},
-			"files":		[]any{"index.ts"},
+			"compilerOptions": map[string]any{"strict": true},
+			"files":           []any{"index.ts"},
 		},
 		"typed slices": map[string]any{
-			"compilerOptions":	map[string]any{"strict": true},
-			"files":		[]string{"index.ts"},
+			"compilerOptions": map[string]any{"strict": true},
+			"files":           []string{"index.ts"},
 		},
 	}
 	for name, json := range tests {
@@ -921,8 +921,8 @@ func TestParseJsonConfigFileContentAcceptsJsonRepresentations(t *testing.T) {
 				"/project",
 				nil,
 				"/project/tsconfig.json",
-				nil,	/*resolutionStack*/
-				nil,	/*extendedConfigCache*/
+				nil, /*resolutionStack*/
+				nil, /*extendedConfigCache*/
 			)
 			assert.DeepEqual(t, parsed.FileNames(), []tspath.RootedFilePath{tspath.RootedFilePath("/project/index.ts")})
 			assert.Assert(t, parsed.CompilerOptions().Strict.IsTrue())
@@ -940,16 +940,16 @@ func TestParseJsonConfigFileContentPreservesRaw(t *testing.T) {
 
 	parsed := tsoptions.ParseJsonConfigFileContent(
 		map[string]any{
-			"files":		[]any{"index.ts"},
-			"customSetting":	map[string]any{"enabled": true},
-			"compileOnSave":	true,
+			"files":         []any{"index.ts"},
+			"customSetting": map[string]any{"enabled": true},
+			"compileOnSave": true,
 		},
 		tsoptions.NewDefaultParseConfigHost(fs),
 		"/project",
 		nil,
 		"/project/tsconfig.json",
-		nil,	/*resolutionStack*/
-		nil,	/*extendedConfigCache*/
+		nil, /*resolutionStack*/
+		nil, /*extendedConfigCache*/
 	)
 
 	assert.Equal(t, len(parsed.Errors), 0)
@@ -975,8 +975,8 @@ func TestParseJsonConfigFileContentHandlesNullArrayElements(t *testing.T) {
 				"/project",
 				nil,
 				"/project/tsconfig.json",
-				nil,	/*resolutionStack*/
-				nil,	/*extendedConfigCache*/
+				nil, /*resolutionStack*/
+				nil, /*extendedConfigCache*/
 			)
 			assert.Assert(t, len(parsed.Errors) > 0)
 			assert.Equal(t, parsed.Errors[0].Code(), diagnostics.Compiler_option_0_requires_a_value_of_type_1.Code())
@@ -996,8 +996,8 @@ func TestParseJsonConfigFileContentDefaultsCompileOnSaveToFalse(t *testing.T) {
 		"/project",
 		nil,
 		"/project/tsconfig.json",
-		nil,	/*resolutionStack*/
-		nil,	/*extendedConfigCache*/
+		nil, /*resolutionStack*/
+		nil, /*extendedConfigCache*/
 	)
 	assert.Assert(t, parsed.CompileOnSave != nil)
 	assert.Equal(t, *parsed.CompileOnSave, false)
@@ -1007,15 +1007,15 @@ func TestParseConfigExtendsInvalidArrayElements(t *testing.T) {
 	t.Parallel()
 	const text = `{"extends":["./base.json",42,false,{},["./base.json"]],"files":["index.ts"]}`
 	fs := tsoptionstest.NewVFS(map[string]string{
-		"/project/base.json":	`{"compilerOptions":{"strict":true}}`,
-		"/project/index.ts":	"export {};",
+		"/project/base.json": `{"compilerOptions":{"strict":true}}`,
+		"/project/index.ts":  "export {};",
 	}, tspath.CaseSensitive)
 	for _, fromSource := range []bool{false, true} {
 		t.Run(strconv.FormatBool(fromSource), func(t *testing.T) {
 			t.Parallel()
 			config := testConfig{
-				jsonText:	text,
-				configFileName:	"/project/tsconfig.json",
+				jsonText:       text,
+				configFileName: "/project/tsconfig.json",
 			}
 			var parsed *tsoptions.ParsedCommandLine
 			if fromSource {
@@ -1070,8 +1070,8 @@ func TestParseJsonSourceFileConfigFileContentReportsInvalidExtendedConfig(t *tes
   "extends": "./bad.json"
 }`,
 		// The parser recovers from this as object-like JSON, producing expected-token errors for ':', ',', ',', and '}'.
-		"/project/bad.json":	"{ this is not json",
-		"/project/main.ts":	"export const x = 1;",
+		"/project/bad.json": "{ this is not json",
+		"/project/main.ts":  "export const x = 1;",
 	}
 	fs := tsoptionstest.NewVFS(files, tspath.CaseSensitive /*caseSensitivity*/)
 	configFileName := tspath.RootedFilePath("/project/tsconfig.json")
@@ -1109,10 +1109,10 @@ func TestParseJsonSourceFileConfigFileContentReportsInvalidExtendedConfig(t *tes
 func TestParseJsonSourceFileConfigFileContentReportsCircularExtendsChain(t *testing.T) {
 	t.Parallel()
 	files := map[string]string{
-		"/project/tsconfig.json":	`{ "extends": "./a.json" }`,
-		"/project/a.json":		`{ "extends": "./b.json" }`,
-		"/project/b.json":		`{ "extends": "./a.json" }`,
-		"/project/main.ts":		"export const x = 1;",
+		"/project/tsconfig.json": `{ "extends": "./a.json" }`,
+		"/project/a.json":        `{ "extends": "./b.json" }`,
+		"/project/b.json":        `{ "extends": "./a.json" }`,
+		"/project/main.ts":       "export const x = 1;",
 	}
 	fs := tsoptionstest.NewVFS(files, tspath.CaseSensitive /*caseSensitivity*/)
 	configFileName := tspath.RootedFilePath("/project/tsconfig.json")
@@ -1147,8 +1147,8 @@ func TestParseJsonSourceFileConfigFileContentWithEmptyExtendedConfig(t *testing.
 		"/project/tsconfig.json": `{
   "extends": "./base.json"
 }`,
-		"/project/base.json":	"",
-		"/project/main.ts":	"export const x = 1;",
+		"/project/base.json": "",
+		"/project/main.ts":   "export const x = 1;",
 	}
 	fs := tsoptionstest.NewVFS(files, tspath.CaseSensitive /*caseSensitivity*/)
 	configFileName := tspath.RootedFilePath("/project/tsconfig.json")
@@ -1183,8 +1183,8 @@ func TestParseJsonSourceFileConfigFileContentDoesNotDuplicateUnquotedKeyDiagnost
 	diags := parsed.GetConfigFileParsingDiagnostics()
 	assert.Equal(t, len(diags), 2)
 	expectedLocations := []struct {
-		line		int
-		character	int
+		line      int
+		character int
 	}{
 		{line: 1, character: 2},
 		{line: 2, character: 4},
@@ -1213,8 +1213,8 @@ func TestParseJsonSourceFileConfigFileContentReportsQuestionTokenDiagnostics(t *
 	}
 	assert.Equal(t, len(questionTokenDiagnostics), 2)
 	expectedLocations := []struct {
-		line		int
-		character	int
+		line      int
+		character int
 	}{
 		{line: 1, character: 17},
 		{line: 2, character: 10},
@@ -1236,13 +1236,13 @@ func TestParseNullEnumCompilerOptions(t *testing.T) {
 				"module": null
 			}
 		}`,
-		configFileName:	"tsconfig.json",
-		basePath:	"/",
-		allFileList:	map[string]string{"/app.ts": ""},
+		configFileName: "tsconfig.json",
+		basePath:       "/",
+		allFileList:    map[string]string{"/app.ts": ""},
 	}
 	for name, getParsed := range map[string]func(testConfig, vfs.FS, tspath.RootedDirectoryPath) *tsoptions.ParsedCommandLine{
-		"json api":		getParsedWithJsonApi,
-		"jsonSourceFile api":	getParsedWithJsonSourceFileApi,
+		"json api":           getParsedWithJsonApi,
+		"jsonSourceFile api": getParsedWithJsonSourceFileApi,
 	} {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
@@ -1260,11 +1260,11 @@ func TestParseNullEnumCompilerOptions(t *testing.T) {
 func TestContentMapperOutputExtensionsReset(t *testing.T) {
 	t.Parallel()
 	for _, test := range []struct {
-		name			string
-		override		string
-		rewrite			bool
-		declaration		tspath.RootedFilePath
-		outputExtensions	map[string]string
+		name             string
+		override         string
+		rewrite          bool
+		declaration      tspath.RootedFilePath
+		outputExtensions map[string]string
 	}{
 		{"omitted", "", true, "/dist/Card.d.ts", map[string]string{".astro": ".js"}},
 		{"null", `, "outputExtensions": null`, false, "/dist/Card.d.astro.ts", nil},
@@ -1272,8 +1272,8 @@ func TestContentMapperOutputExtensionsReset(t *testing.T) {
 		{"replacement", `, "outputExtensions": {".astro": ".mjs"}`, true, "/dist/Card.d.mts", map[string]string{".astro": ".mjs"}},
 	} {
 		for name, getParsed := range map[string]func(testConfig, vfs.FS, tspath.RootedDirectoryPath) *tsoptions.ParsedCommandLine{
-			"json api":		getParsedWithJsonApi,
-			"jsonSourceFile api":	getParsedWithJsonSourceFileApi,
+			"json api":           getParsedWithJsonApi,
+			"jsonSourceFile api": getParsedWithJsonSourceFileApi,
 		} {
 			t.Run(test.name+"/"+name, func(t *testing.T) {
 				t.Parallel()
@@ -1286,13 +1286,13 @@ func TestContentMapperOutputExtensionsReset(t *testing.T) {
 						"contentMappers": [{ "package": "mapper", "extensions": [".astro"]%s }],
 						"files": ["/src/Card.astro"]
 					}`, test.rewrite, test.override),
-					configFileName:		"tsconfig.json",
-					basePath:		"/",
-					existingOptions:	&core.CompilerOptions{RunExternalCode: core.TSTrue},
+					configFileName:  "tsconfig.json",
+					basePath:        "/",
+					existingOptions: &core.CompilerOptions{RunExternalCode: core.TSTrue},
 				}
 				files := map[string]string{
-					"/tsconfig.json":	config.jsonText,
-					"/src/Card.astro":	"export {};",
+					"/tsconfig.json":  config.jsonText,
+					"/src/Card.astro": "export {};",
 					"/node_modules/mapper/package.json": `{
 						"name": "mapper",
 						"typescript": { "contentMapper": {
@@ -1325,18 +1325,18 @@ func TestContentMappers(t *testing.T) {
 			],
 			"include": ["src"]
 		}`,
-		configFileName:	"tsconfig.json",
-		basePath:	"/",
+		configFileName: "tsconfig.json",
+		basePath:       "/",
 		allFileList: map[string]string{
-			"/src/app.ts":					"export {}",
-			"/src/Component.vue":				"<template></template>",
-			"/node_modules/vue-mapper/package.json":	`{ "name": "vue-mapper", "version": "1.2.3", "typescript": { "contentMapper": { "exec": ["node", "./mapper.js"], "dynamicConfig": true } } }`,
+			"/src/app.ts":                           "export {}",
+			"/src/Component.vue":                    "<template></template>",
+			"/node_modules/vue-mapper/package.json": `{ "name": "vue-mapper", "version": "1.2.3", "typescript": { "contentMapper": { "exec": ["node", "./mapper.js"], "dynamicConfig": true } } }`,
 		},
-		existingOptions:	&core.CompilerOptions{RunExternalCode: core.TSTrue},
+		existingOptions: &core.CompilerOptions{RunExternalCode: core.TSTrue},
 	}
 	for name, getParsed := range map[string]func(testConfig, vfs.FS, tspath.RootedDirectoryPath) *tsoptions.ParsedCommandLine{
-		"json api":		getParsedWithJsonApi,
-		"jsonSourceFile api":	getParsedWithJsonSourceFileApi,
+		"json api":           getParsedWithJsonApi,
+		"jsonSourceFile api": getParsedWithJsonSourceFileApi,
 	} {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
@@ -1380,13 +1380,13 @@ func TestContentMapperOptionDiagnosticLocation(t *testing.T) {
 				"options": { "plugins": [{ "name": 1 }] }
 			}]
 		}`,
-		configFileName:	"tsconfig.json",
-		basePath:	"/",
+		configFileName: "tsconfig.json",
+		basePath:       "/",
 		allFileList: map[string]string{
-			"/index.ts":				"export {};",
-			"/node_modules/mapper/package.json":	`{ "name": "mapper", "version": "1.0.0", "typescript": { "contentMapper": { "exec": ["mapper"] } } }`,
+			"/index.ts":                         "export {};",
+			"/node_modules/mapper/package.json": `{ "name": "mapper", "version": "1.0.0", "typescript": { "contentMapper": { "exec": ["mapper"] } } }`,
 		},
-		existingOptions:	&core.CompilerOptions{RunExternalCode: core.TSTrue},
+		existingOptions: &core.CompilerOptions{RunExternalCode: core.TSTrue},
 	}
 	fs := tsoptionstest.NewVFS(config.allFileList, tspath.CaseSensitive /*caseSensitivity*/)
 	parsed := getParsedWithJsonSourceFileApi(config, fs, config.basePath)
@@ -1401,20 +1401,20 @@ func TestContentMapperOptionDiagnosticLocation(t *testing.T) {
 func TestContentMappersAreInheritedFromExtendedConfig(t *testing.T) {
 	t.Parallel()
 	config := testConfig{
-		jsonText:	`{ "extends": "./base.json" }`,
-		configFileName:	"tsconfig.json",
-		basePath:	"/project",
+		jsonText:       `{ "extends": "./base.json" }`,
+		configFileName: "tsconfig.json",
+		basePath:       "/project",
 		allFileList: map[string]string{
-			"/project/base.json":					`{ "contentMappers": [{ "package": "vue-mapper", "extensions": [".vue"] }], "include": ["src"] }`,
-			"/project/src/index.ts":				"export {};",
-			"/project/src/component.vue":				"<template></template>",
-			"/project/node_modules/vue-mapper/package.json":	`{ "name": "vue-mapper", "version": "1.2.3", "typescript": { "contentMapper": { "exec": ["node", "./mapper.js"] } } }`,
+			"/project/base.json":                            `{ "contentMappers": [{ "package": "vue-mapper", "extensions": [".vue"] }], "include": ["src"] }`,
+			"/project/src/index.ts":                         "export {};",
+			"/project/src/component.vue":                    "<template></template>",
+			"/project/node_modules/vue-mapper/package.json": `{ "name": "vue-mapper", "version": "1.2.3", "typescript": { "contentMapper": { "exec": ["node", "./mapper.js"] } } }`,
 		},
-		existingOptions:	&core.CompilerOptions{RunExternalCode: core.TSTrue},
+		existingOptions: &core.CompilerOptions{RunExternalCode: core.TSTrue},
 	}
 	for name, getParsed := range map[string]func(testConfig, vfs.FS, tspath.RootedDirectoryPath) *tsoptions.ParsedCommandLine{
-		"json api":		getParsedWithJsonApi,
-		"jsonSourceFile api":	getParsedWithJsonSourceFileApi,
+		"json api":           getParsedWithJsonApi,
+		"jsonSourceFile api": getParsedWithJsonSourceFileApi,
 	} {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
@@ -1432,11 +1432,11 @@ func TestContentMappersAreInheritedFromExtendedConfig(t *testing.T) {
 func TestInheritedContentMapperPackagePathIsResolvedFromDeclaringConfig(t *testing.T) {
 	t.Parallel()
 	config := testConfig{
-		jsonText:	`{ "extends": "../config/middle.json" }`,
-		configFileName:	"tsconfig.json",
-		basePath:	"/repo/app",
+		jsonText:       `{ "extends": "../config/middle.json" }`,
+		configFileName: "tsconfig.json",
+		basePath:       "/repo/app",
 		allFileList: map[string]string{
-			"/repo/config/middle.json":	`{ "extends": "./base.json" }`,
+			"/repo/config/middle.json": `{ "extends": "./base.json" }`,
 			"/repo/config/base.json": `{ "contentMappers": [
 				{ "package": "./mapper", "extensions": [".vue"] },
 				{ "package": "named-mapper", "extensions": [".view"] }
@@ -1457,14 +1457,14 @@ func TestInheritedContentMapperPackagePathIsResolvedFromDeclaringConfig(t *testi
 				"name": "app-named-mapper",
 				"typescript": { "contentMapper": { "exec": ["run"] } }
 			}`,
-			"/repo/app/index.ts":	"",
+			"/repo/app/index.ts": "",
 		},
-		existingOptions:	&core.CompilerOptions{RunExternalCode: core.TSTrue},
+		existingOptions: &core.CompilerOptions{RunExternalCode: core.TSTrue},
 	}
 
 	for name, getParsed := range map[string]func(testConfig, vfs.FS, tspath.RootedDirectoryPath) *tsoptions.ParsedCommandLine{
-		"json api":		getParsedWithJsonApi,
-		"jsonSourceFile api":	getParsedWithJsonSourceFileApi,
+		"json api":           getParsedWithJsonApi,
+		"jsonSourceFile api": getParsedWithJsonSourceFileApi,
 	} {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
@@ -1485,16 +1485,16 @@ func TestContentMappersRequireFlag(t *testing.T) {
 	t.Parallel()
 
 	config := testConfig{
-		jsonText:	`{ "contentMappers": [{ "package": "vue-mapper", "extensions": [".vue"] }] }`,
-		configFileName:	"tsconfig.json",
-		basePath:	"/",
-		allFileList:	map[string]string{"/app.ts": "export {}"},
+		jsonText:       `{ "contentMappers": [{ "package": "vue-mapper", "extensions": [".vue"] }] }`,
+		configFileName: "tsconfig.json",
+		basePath:       "/",
+		allFileList:    map[string]string{"/app.ts": "export {}"},
 		// existingOptions omitted: --runExternalCode is not set.
 	}
 	expectedCode := diagnostics.Content_mappers_require_the_runExternalCode_command_line_flag_to_be_enabled.Code()
 	for name, getParsed := range map[string]func(testConfig, vfs.FS, tspath.RootedDirectoryPath) *tsoptions.ParsedCommandLine{
-		"json api":		getParsedWithJsonApi,
-		"jsonSourceFile api":	getParsedWithJsonSourceFileApi,
+		"json api":           getParsedWithJsonApi,
+		"jsonSourceFile api": getParsedWithJsonSourceFileApi,
 	} {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
@@ -1514,15 +1514,15 @@ func TestUnresolvedContentMapperDoesNotRegisterExtensions(t *testing.T) {
 	t.Parallel()
 
 	config := testConfig{
-		jsonText:		`{ "contentMappers": [{ "package": "missing-mapper", "extensions": [".vue"] }], "include": ["src"] }`,
-		configFileName:		"tsconfig.json",
-		basePath:		"/",
-		allFileList:		map[string]string{"/src/app.ts": "export {}", "/src/Component.vue": "<template />"},
-		existingOptions:	&core.CompilerOptions{RunExternalCode: core.TSTrue},
+		jsonText:        `{ "contentMappers": [{ "package": "missing-mapper", "extensions": [".vue"] }], "include": ["src"] }`,
+		configFileName:  "tsconfig.json",
+		basePath:        "/",
+		allFileList:     map[string]string{"/src/app.ts": "export {}", "/src/Component.vue": "<template />"},
+		existingOptions: &core.CompilerOptions{RunExternalCode: core.TSTrue},
 	}
 	for name, getParsed := range map[string]func(testConfig, vfs.FS, tspath.RootedDirectoryPath) *tsoptions.ParsedCommandLine{
-		"json api":		getParsedWithJsonApi,
-		"jsonSourceFile api":	getParsedWithJsonSourceFileApi,
+		"json api":           getParsedWithJsonApi,
+		"jsonSourceFile api": getParsedWithJsonSourceFileApi,
 	} {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
@@ -1541,107 +1541,107 @@ func TestContentMappersValidation(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		name		string
-		contentMappers	string
-		expectedCode	int32
+		name           string
+		contentMappers string
+		expectedCode   int32
 	}{
 		{
-			name:		"extension without leading dot",
-			contentMappers:	`[{ "package": "vue-mapper", "extensions": ["vue"] }]`,
-			expectedCode:	diagnostics.Content_mapper_file_extension_0_must_begin_with_a.Code(),
+			name:           "extension without leading dot",
+			contentMappers: `[{ "package": "vue-mapper", "extensions": ["vue"] }]`,
+			expectedCode:   diagnostics.Content_mapper_file_extension_0_must_begin_with_a.Code(),
 		},
 		{
-			name:		"source extension contains slash",
-			contentMappers:	`[{ "package": "x", "extensions": [".vue/foo"] }]`,
-			expectedCode:	diagnostics.Content_mapper_extension_0_must_not_contain_path_separators.Code(),
+			name:           "source extension contains slash",
+			contentMappers: `[{ "package": "x", "extensions": [".vue/foo"] }]`,
+			expectedCode:   diagnostics.Content_mapper_extension_0_must_not_contain_path_separators.Code(),
 		},
 		{
-			name:		"source extension contains backslash",
-			contentMappers:	`[{ "package": "x", "extensions": [".vue\\foo"] }]`,
-			expectedCode:	diagnostics.Content_mapper_extension_0_must_not_contain_path_separators.Code(),
+			name:           "source extension contains backslash",
+			contentMappers: `[{ "package": "x", "extensions": [".vue\\foo"] }]`,
+			expectedCode:   diagnostics.Content_mapper_extension_0_must_not_contain_path_separators.Code(),
 		},
 		{
-			name:		"output extension key contains slash",
-			contentMappers:	`[{ "package": "x", "extensions": [".vue"], "outputExtensions": {".vue/foo": ".js"} }]`,
-			expectedCode:	diagnostics.Content_mapper_extension_0_must_not_contain_path_separators.Code(),
+			name:           "output extension key contains slash",
+			contentMappers: `[{ "package": "x", "extensions": [".vue"], "outputExtensions": {".vue/foo": ".js"} }]`,
+			expectedCode:   diagnostics.Content_mapper_extension_0_must_not_contain_path_separators.Code(),
 		},
 		{
-			name:		"output extension key contains backslash",
-			contentMappers:	`[{ "package": "x", "extensions": [".vue"], "outputExtensions": {".vue\\foo": ".js"} }]`,
-			expectedCode:	diagnostics.Content_mapper_extension_0_must_not_contain_path_separators.Code(),
+			name:           "output extension key contains backslash",
+			contentMappers: `[{ "package": "x", "extensions": [".vue"], "outputExtensions": {".vue\\foo": ".js"} }]`,
+			expectedCode:   diagnostics.Content_mapper_extension_0_must_not_contain_path_separators.Code(),
 		},
 		{
-			name:		"output extension value contains slash",
-			contentMappers:	`[{ "package": "x", "extensions": [".vue"], "outputExtensions": {".vue": ".js/foo"} }]`,
-			expectedCode:	diagnostics.Content_mapper_extension_0_must_not_contain_path_separators.Code(),
+			name:           "output extension value contains slash",
+			contentMappers: `[{ "package": "x", "extensions": [".vue"], "outputExtensions": {".vue": ".js/foo"} }]`,
+			expectedCode:   diagnostics.Content_mapper_extension_0_must_not_contain_path_separators.Code(),
 		},
 		{
-			name:		"output extension value contains backslash",
-			contentMappers:	`[{ "package": "x", "extensions": [".vue"], "outputExtensions": {".vue": ".js\\foo"} }]`,
-			expectedCode:	diagnostics.Content_mapper_extension_0_must_not_contain_path_separators.Code(),
+			name:           "output extension value contains backslash",
+			contentMappers: `[{ "package": "x", "extensions": [".vue"], "outputExtensions": {".vue": ".js\\foo"} }]`,
+			expectedCode:   diagnostics.Content_mapper_extension_0_must_not_contain_path_separators.Code(),
 		},
 		{
-			name:		"built-in extension",
-			contentMappers:	`[{ "package": "x", "extensions": [".ts"] }]`,
-			expectedCode:	diagnostics.Content_mapper_file_extension_0_cannot_be_registered_because_it_ends_in_a_built_in_extension.Code(),
+			name:           "built-in extension",
+			contentMappers: `[{ "package": "x", "extensions": [".ts"] }]`,
+			expectedCode:   diagnostics.Content_mapper_file_extension_0_cannot_be_registered_because_it_ends_in_a_built_in_extension.Code(),
 		},
 		{
-			name:		"missing extensions",
-			contentMappers:	`[{ "package": "x" }]`,
-			expectedCode:	diagnostics.Content_mapper_0_must_specify_extensions_in_tsconfig_or_its_package_manifest.Code(),
+			name:           "missing extensions",
+			contentMappers: `[{ "package": "x" }]`,
+			expectedCode:   diagnostics.Content_mapper_0_must_specify_extensions_in_tsconfig_or_its_package_manifest.Code(),
 		},
 		{
-			name:		"duplicate extension across mappers",
-			contentMappers:	`[{ "package": "a", "extensions": [".vue"] }, { "package": "b", "extensions": [".vue"] }]`,
-			expectedCode:	diagnostics.Content_mapper_file_extension_0_is_registered_by_more_than_one_content_mapper.Code(),
+			name:           "duplicate extension across mappers",
+			contentMappers: `[{ "package": "a", "extensions": [".vue"] }, { "package": "b", "extensions": [".vue"] }]`,
+			expectedCode:   diagnostics.Content_mapper_file_extension_0_is_registered_by_more_than_one_content_mapper.Code(),
 		},
 		{
-			name:		"extensions is not an array",
-			contentMappers:	`[{ "package": "x", "extensions": ".vue" }]`,
-			expectedCode:	diagnostics.Compiler_option_0_requires_a_value_of_type_1.Code(),
+			name:           "extensions is not an array",
+			contentMappers: `[{ "package": "x", "extensions": ".vue" }]`,
+			expectedCode:   diagnostics.Compiler_option_0_requires_a_value_of_type_1.Code(),
 		},
 		{
-			name:		"extensions contains a non-string",
-			contentMappers:	`[{ "package": "x", "extensions": [".vue", 1] }]`,
-			expectedCode:	diagnostics.Compiler_option_0_requires_a_value_of_type_1.Code(),
+			name:           "extensions contains a non-string",
+			contentMappers: `[{ "package": "x", "extensions": [".vue", 1] }]`,
+			expectedCode:   diagnostics.Compiler_option_0_requires_a_value_of_type_1.Code(),
 		},
 		{
-			name:		"package is not a string",
-			contentMappers:	`[{ "package": ["x"], "extensions": [".vue"] }]`,
-			expectedCode:	diagnostics.Compiler_option_0_requires_a_value_of_type_1.Code(),
+			name:           "package is not a string",
+			contentMappers: `[{ "package": ["x"], "extensions": [".vue"] }]`,
+			expectedCode:   diagnostics.Compiler_option_0_requires_a_value_of_type_1.Code(),
 		},
 		{
-			name:		"missing package",
-			contentMappers:	`[{ "extensions": [".vue"] }]`,
-			expectedCode:	diagnostics.Compiler_option_0_requires_a_value_of_type_1.Code(),
+			name:           "missing package",
+			contentMappers: `[{ "extensions": [".vue"] }]`,
+			expectedCode:   diagnostics.Compiler_option_0_requires_a_value_of_type_1.Code(),
 		},
 		{
-			name:		"options is not an object",
-			contentMappers:	`[{ "package": "x", "extensions": [".vue"], "options": ["strict"] }]`,
-			expectedCode:	diagnostics.Compiler_option_0_requires_a_value_of_type_1.Code(),
+			name:           "options is not an object",
+			contentMappers: `[{ "package": "x", "extensions": [".vue"], "options": ["strict"] }]`,
+			expectedCode:   diagnostics.Compiler_option_0_requires_a_value_of_type_1.Code(),
 		},
 		{
-			name:		"include is not an array",
-			contentMappers:	`[{ "package": "x", "extensions": [".vue"], "include": "src" }]`,
-			expectedCode:	diagnostics.Compiler_option_0_requires_a_value_of_type_1.Code(),
+			name:           "include is not an array",
+			contentMappers: `[{ "package": "x", "extensions": [".vue"], "include": "src" }]`,
+			expectedCode:   diagnostics.Compiler_option_0_requires_a_value_of_type_1.Code(),
 		},
 		{
-			name:		"include contains a non-string",
-			contentMappers:	`[{ "package": "x", "extensions": [".vue"], "include": [1] }]`,
-			expectedCode:	diagnostics.Compiler_option_0_requires_a_value_of_type_1.Code(),
+			name:           "include contains a non-string",
+			contentMappers: `[{ "package": "x", "extensions": [".vue"], "include": [1] }]`,
+			expectedCode:   diagnostics.Compiler_option_0_requires_a_value_of_type_1.Code(),
 		},
 		{
-			name:		"include ends in recursion",
-			contentMappers:	`[{ "package": "x", "extensions": [".vue"], "include": ["src/**"] }]`,
-			expectedCode:	diagnostics.File_specification_cannot_end_in_a_recursive_directory_wildcard_Asterisk_Asterisk_Colon_0.Code(),
+			name:           "include ends in recursion",
+			contentMappers: `[{ "package": "x", "extensions": [".vue"], "include": ["src/**"] }]`,
+			expectedCode:   diagnostics.File_specification_cannot_end_in_a_recursive_directory_wildcard_Asterisk_Asterisk_Colon_0.Code(),
 		},
 		{
-			name:	"incompatible output extensions",
+			name: "incompatible output extensions",
 			contentMappers: `[
 				{ "package": "a", "extensions": [".vue"], "outputExtensions": {".vue": ".js"}, "include": ["src"] },
 				{ "package": "b", "extensions": [".vue"] }
 			]`,
-			expectedCode:	diagnostics.Content_mapper_0_is_also_registered_for_the_extension_1_but_has_a_conflicting_outputExtensions_mapping_Each_registration_for_this_extension_must_produce_the_same_output_file_name.Code(),
+			expectedCode: diagnostics.Content_mapper_0_is_also_registered_for_the_extension_1_but_has_a_conflicting_outputExtensions_mapping_Each_registration_for_this_extension_must_produce_the_same_output_file_name.Code(),
 		},
 	}
 
@@ -1649,11 +1649,11 @@ func TestContentMappersValidation(t *testing.T) {
 		t.Run(test.name, func(t *testing.T) {
 			t.Parallel()
 			config := testConfig{
-				jsonText:		`{ "contentMappers": ` + test.contentMappers + ` }`,
-				configFileName:		"tsconfig.json",
-				basePath:		"/",
-				allFileList:		map[string]string{"/app.ts": "export {}"},
-				existingOptions:	&core.CompilerOptions{RunExternalCode: core.TSTrue},
+				jsonText:        `{ "contentMappers": ` + test.contentMappers + ` }`,
+				configFileName:  "tsconfig.json",
+				basePath:        "/",
+				allFileList:     map[string]string{"/app.ts": "export {}"},
+				existingOptions: &core.CompilerOptions{RunExternalCode: core.TSTrue},
 			}
 			if test.name == "duplicate extension across mappers" || test.name == "incompatible output extensions" {
 				config.allFileList["/node_modules/a/package.json"] = `{ "name": "a", "version": "1.0.0", "typescript": { "contentMapper": { "exec": ["a"] } } }`
@@ -1663,8 +1663,8 @@ func TestContentMappersValidation(t *testing.T) {
 				config.allFileList["/node_modules/x/package.json"] = `{ "name": "x", "typescript": { "contentMapper": { "exec": ["x"] } } }`
 			}
 			for apiName, getParsed := range map[string]func(testConfig, vfs.FS, tspath.RootedDirectoryPath) *tsoptions.ParsedCommandLine{
-				"json api":		getParsedWithJsonApi,
-				"jsonSourceFile api":	getParsedWithJsonSourceFileApi,
+				"json api":           getParsedWithJsonApi,
+				"jsonSourceFile api": getParsedWithJsonSourceFileApi,
 			} {
 				t.Run(apiName, func(t *testing.T) {
 					t.Parallel()
@@ -1704,33 +1704,33 @@ func TestContentMapperExtensionValidationUsesHostCaseSensitivity(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		name		string
-		caseSensitivity	tspath.CaseSensitivity
-		contentMappers	string
-		expectedCode	int32
+		name            string
+		caseSensitivity tspath.CaseSensitivity
+		contentMappers  string
+		expectedCode    int32
 	}{
 		{
-			name:			"built-in extension on case-insensitive host",
-			caseSensitivity:	tspath.CaseInsensitive,
-			contentMappers:		`[{ "package": "mapper", "extensions": [".TS"] }]`,
-			expectedCode:		diagnostics.Content_mapper_file_extension_0_cannot_be_registered_because_it_ends_in_a_built_in_extension.Code(),
+			name:            "built-in extension on case-insensitive host",
+			caseSensitivity: tspath.CaseInsensitive,
+			contentMappers:  `[{ "package": "mapper", "extensions": [".TS"] }]`,
+			expectedCode:    diagnostics.Content_mapper_file_extension_0_cannot_be_registered_because_it_ends_in_a_built_in_extension.Code(),
 		},
 		{
-			name:			"duplicate extension on case-insensitive host",
-			caseSensitivity:	tspath.CaseInsensitive,
-			contentMappers:		`[{ "package": "a", "extensions": [".vue"] }, { "package": "b", "extensions": [".VUE"] }]`,
-			expectedCode:		diagnostics.Content_mapper_file_extension_0_is_registered_by_more_than_one_content_mapper.Code(),
+			name:            "duplicate extension on case-insensitive host",
+			caseSensitivity: tspath.CaseInsensitive,
+			contentMappers:  `[{ "package": "a", "extensions": [".vue"] }, { "package": "b", "extensions": [".VUE"] }]`,
+			expectedCode:    diagnostics.Content_mapper_file_extension_0_is_registered_by_more_than_one_content_mapper.Code(),
 		},
 		{
-			name:			"built-in extension on case-sensitive host",
-			caseSensitivity:	tspath.CaseSensitive,
-			contentMappers:		`[{ "package": "mapper", "extensions": [".TS"] }]`,
-			expectedCode:		diagnostics.Content_mapper_file_extension_0_cannot_be_registered_because_it_ends_in_a_built_in_extension.Code(),
+			name:            "built-in extension on case-sensitive host",
+			caseSensitivity: tspath.CaseSensitive,
+			contentMappers:  `[{ "package": "mapper", "extensions": [".TS"] }]`,
+			expectedCode:    diagnostics.Content_mapper_file_extension_0_cannot_be_registered_because_it_ends_in_a_built_in_extension.Code(),
 		},
 		{
-			name:			"mapper extension casing is distinct on case-sensitive host",
-			caseSensitivity:	tspath.CaseSensitive,
-			contentMappers:		`[{ "package": "a", "extensions": [".vue"] }, { "package": "b", "extensions": [".VUE"] }]`,
+			name:            "mapper extension casing is distinct on case-sensitive host",
+			caseSensitivity: tspath.CaseSensitive,
+			contentMappers:  `[{ "package": "a", "extensions": [".vue"] }, { "package": "b", "extensions": [".VUE"] }]`,
 		},
 	}
 
@@ -1738,19 +1738,19 @@ func TestContentMapperExtensionValidationUsesHostCaseSensitivity(t *testing.T) {
 		t.Run(test.name, func(t *testing.T) {
 			t.Parallel()
 			files := map[string]string{
-				"/tsconfig.json":			`{ "contentMappers": ` + test.contentMappers + ` }`,
-				"/app.ts":				"export {};",
-				"/node_modules/mapper/package.json":	`{ "name": "mapper", "version": "1.0.0", "typescript": { "contentMapper": { "exec": ["mapper"] } } }`,
-				"/node_modules/a/package.json":		`{ "name": "a", "version": "1.0.0", "typescript": { "contentMapper": { "exec": ["a"] } } }`,
-				"/node_modules/b/package.json":		`{ "name": "b", "version": "1.0.0", "typescript": { "contentMapper": { "exec": ["b"] } } }`,
+				"/tsconfig.json":                    `{ "contentMappers": ` + test.contentMappers + ` }`,
+				"/app.ts":                           "export {};",
+				"/node_modules/mapper/package.json": `{ "name": "mapper", "version": "1.0.0", "typescript": { "contentMapper": { "exec": ["mapper"] } } }`,
+				"/node_modules/a/package.json":      `{ "name": "a", "version": "1.0.0", "typescript": { "contentMapper": { "exec": ["a"] } } }`,
+				"/node_modules/b/package.json":      `{ "name": "b", "version": "1.0.0", "typescript": { "contentMapper": { "exec": ["b"] } } }`,
 			}
 			fs := tsoptionstest.NewVFS(files, test.caseSensitivity)
 			config := testConfig{
-				jsonText:		files["/tsconfig.json"],
-				configFileName:		"tsconfig.json",
-				basePath:		"/",
-				allFileList:		files,
-				existingOptions:	&core.CompilerOptions{RunExternalCode: core.TSTrue},
+				jsonText:        files["/tsconfig.json"],
+				configFileName:  "tsconfig.json",
+				basePath:        "/",
+				allFileList:     files,
+				existingOptions: &core.CompilerOptions{RunExternalCode: core.TSTrue},
 			}
 			parsed := getParsedWithJsonSourceFileApi(config, fs, config.basePath)
 			if test.expectedCode == 0 {
@@ -1776,8 +1776,8 @@ func TestContentMapperCompoundExtensionValidation(t *testing.T) {
 			t.Run(fmt.Sprintf("%s/caseSensitive=%t", extension, caseSensitivity.IsCaseSensitive()), func(t *testing.T) {
 				t.Parallel()
 				files := map[string]string{
-					"/tsconfig.json":	fmt.Sprintf(`{ "contentMappers": [{ "package": "mapper", "extensions": [%q] }] }`, extension),
-					"/app.ts":		"export {};",
+					"/tsconfig.json": fmt.Sprintf(`{ "contentMappers": [{ "package": "mapper", "extensions": [%q] }] }`, extension),
+					"/app.ts":        "export {};",
 					"/node_modules/mapper/package.json": `{
 						"name": "mapper",
 						"typescript": { "contentMapper": { "exec": ["mapper"] } }
@@ -1785,8 +1785,8 @@ func TestContentMapperCompoundExtensionValidation(t *testing.T) {
 				}
 				fs := tsoptionstest.NewVFS(files, caseSensitivity)
 				config := testConfig{
-					jsonText:	files["/tsconfig.json"], configFileName: "tsconfig.json", basePath: "/",
-					allFileList:	files, existingOptions: &core.CompilerOptions{RunExternalCode: core.TSTrue},
+					jsonText: files["/tsconfig.json"], configFileName: "tsconfig.json", basePath: "/",
+					allFileList: files, existingOptions: &core.CompilerOptions{RunExternalCode: core.TSTrue},
 				}
 				parsed := getParsedWithJsonSourceFileApi(config, fs, config.basePath)
 				if extension == ".y.z" || extension == ".component.tsx.vue" {
@@ -1806,8 +1806,8 @@ func getParsedWithJsonSourceFileApi(config testConfig, fs vfs.FS, basePath tspat
 	configFileName := tspath.ToRootedFilePath(config.configFileName, basePath)
 	path := fs.CaseSensitivity().PathKey(tspath.RootedPath(configFileName))
 	parsed := parser.ParseSourceFile(ast.SourceFileParseOptions{
-		FileName:	configFileName,
-		PathKey:	path,
+		FileName: configFileName,
+		PathKey:  path,
 	}, config.jsonText, core.ScriptKindJSON)
 	tsConfigSourceFile := &tsoptions.TsConfigSourceFile{
 		SourceFile: parsed,
@@ -1865,9 +1865,9 @@ func baselineParseConfigWith(t *testing.T, baselineFileName string, includeCompi
 		baselineContent.WriteString("\n")
 		baselineContent.WriteString("Errors::\n")
 		diagnosticwriter.FormatDiagnosticsWithColorAndContext(&baselineContent, diagnosticwriter.FromASTDiagnostics(parsedConfigFileContent.Errors), &diagnosticwriter.FormattingOptions{
-			NewLine:		"\r\n",
-			CurrentDirectory:	basePath,
-			CaseSensitivity:	tspath.CaseSensitive,
+			NewLine:          "\r\n",
+			CurrentDirectory: basePath,
+			CaseSensitivity:  tspath.CaseSensitive,
 		})
 		baselineContent.WriteString("\n")
 		if i != len(input)-1 {
@@ -1884,12 +1884,12 @@ func writeJsonReadableText(output io.Writer, input any) error {
 func TestParseTypeAcquisition(t *testing.T) {
 	t.Parallel()
 	cases := []struct {
-		title		string
-		configName	string
-		config		string
+		title      string
+		configName string
+		config     string
 	}{
 		{
-			title:	"Convert correctly format tsconfig.json to typeAcquisition ",
+			title: "Convert correctly format tsconfig.json to typeAcquisition ",
 			config: `{
 	"typeAcquisition": {
 		"enable": true,
@@ -1897,10 +1897,10 @@ func TestParseTypeAcquisition(t *testing.T) {
 		"exclude": ["0.js", "1.js"],
 	},
 }`,
-			configName:	"tsconfig.json",
+			configName: "tsconfig.json",
 		},
 		{
-			title:	"Convert incorrect format tsconfig.json to typeAcquisition ",
+			title: "Convert incorrect format tsconfig.json to typeAcquisition ",
 			config: `{
 	"typeAcquisition": {
 		"enableAutoDiscovy": true,
@@ -1908,11 +1908,11 @@ func TestParseTypeAcquisition(t *testing.T) {
 }`, configName: "tsconfig.json",
 		},
 		{
-			title:	"Convert default tsconfig.json to typeAcquisition ",
-			config:	`{}`, configName: "tsconfig.json",
+			title:  "Convert default tsconfig.json to typeAcquisition ",
+			config: `{}`, configName: "tsconfig.json",
 		},
 		{
-			title:	"Convert tsconfig.json with only enable property to typeAcquisition ",
+			title: "Convert tsconfig.json with only enable property to typeAcquisition ",
 			config: `{
 	"typeAcquisition": {
 		"enable": true,
@@ -1922,7 +1922,7 @@ func TestParseTypeAcquisition(t *testing.T) {
 
 		// jsconfig.json
 		{
-			title:	"Convert jsconfig.json to typeAcquisition ",
+			title: "Convert jsconfig.json to typeAcquisition ",
 			config: `{
 	"typeAcquisition": {
 		"enable": false,
@@ -1930,38 +1930,38 @@ func TestParseTypeAcquisition(t *testing.T) {
 		"exclude": ["0.js"],
 	},
 }`,
-			configName:	"jsconfig.json",
+			configName: "jsconfig.json",
 		},
 		{title: "Convert default jsconfig.json to typeAcquisition ", config: `{}`, configName: "jsconfig.json"},
 		{
-			title:	"Convert incorrect format jsconfig.json to typeAcquisition ",
+			title: "Convert incorrect format jsconfig.json to typeAcquisition ",
 			config: `{
 	"typeAcquisition": {
 		"enableAutoDiscovy": true,
 	},
 }`,
-			configName:	"jsconfig.json",
+			configName: "jsconfig.json",
 		},
 		{
-			title:	"Convert jsconfig.json with only enable property to typeAcquisition ",
+			title: "Convert jsconfig.json with only enable property to typeAcquisition ",
 			config: `{
 	"typeAcquisition": {
 		"enable": false,
 	},
 }`,
-			configName:	"jsconfig.json",
+			configName: "jsconfig.json",
 		},
 	}
 	for _, test := range cases {
 		withJsonApiName := test.title + " with json api"
 		input := []testConfig{
 			{
-				jsonText:	test.config,
-				configFileName:	test.configName,
-				basePath:	"/apath",
+				jsonText:       test.config,
+				configFileName: test.configName,
+				basePath:       "/apath",
 				allFileList: map[string]string{
-					"/apath/a.ts":	"",
-					"/apath/b.ts":	"",
+					"/apath/a.ts": "",
+					"/apath/b.ts": "",
 				},
 			},
 		}
@@ -2096,7 +2096,7 @@ func TestExtendedConfigErrorsAppearOnCacheHit(t *testing.T) {
 			"/base.json": `{
   "excludes": ["**/*.ts"]
 }`,
-			"/app.ts":	"export {}",
+			"/app.ts": "export {}",
 		}
 
 		fs := tsoptionstest.NewVFS(files, tspath.CaseSensitive /*caseSensitivity*/)
@@ -2138,8 +2138,8 @@ func TestExtendedConfigErrorsAppearOnCacheHit(t *testing.T) {
 			"/projB/tsconfig.json": `{
   "extends": "../base.json"
 }`,
-			"/projA/app.ts":	"export {}",
-			"/projB/app.ts":	"export {}",
+			"/projA/app.ts": "export {}",
+			"/projB/app.ts": "export {}",
 		}
 
 		fs := tsoptionstest.NewVFS(files, tspath.CaseSensitive /*caseSensitivity*/)
@@ -2187,8 +2187,8 @@ func TestExtendedConfigConfigDirPathsAreNotCached(t *testing.T) {
 		"/packages/b/tsconfig.json": `{
   "extends": "../../tsconfig.base.json"
 }`,
-		"/packages/a/index.ts":	"export {}",
-		"/packages/b/index.ts":	"export {}",
+		"/packages/a/index.ts": "export {}",
+		"/packages/b/index.ts": "export {}",
 	}
 
 	fs := tsoptionstest.NewVFS(files, tspath.CaseSensitive /*caseSensitivity*/)
@@ -2236,8 +2236,8 @@ func TestParseJsonConfigFileContentSingleThreadedReadsDirectoriesSerially(t *tes
 		"/project",
 		&core.CompilerOptions{SingleThreaded: core.TSTrue},
 		"/project/tsconfig.json",
-		nil,	/*resolutionStack*/
-		nil,	/*extendedConfigCache*/
+		nil, /*resolutionStack*/
+		nil, /*extendedConfigCache*/
 	)
 
 	assert.Equal(t, len(parsed.FileNames()), 16)

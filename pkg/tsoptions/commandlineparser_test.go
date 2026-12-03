@@ -137,8 +137,8 @@ func TestResponseFileParsing(t *testing.T) {
 	t.Run("cyclic response files", func(t *testing.T) {
 		t.Parallel()
 		fs := tsoptionstest.NewVFS(map[string]string{
-			"/project/a.txt":	"@/project/b.txt --strict",
-			"/project/b.txt":	"@/project/a.txt --outDir dist",
+			"/project/a.txt": "@/project/b.txt --strict",
+			"/project/b.txt": "@/project/a.txt --outDir dist",
 		}, tspath.CaseSensitive)
 		parsed := tsoptions.ParseCommandLine([]string{"@a.txt"}, fs, "/project")
 		assert.Equal(t, len(parsed.Errors), 0)
@@ -183,7 +183,7 @@ func TestCustomConditionsNullOverride(t *testing.T) {
     "customConditions": ["condition1", "condition2"]
   }
 }`,
-		"/project/index.ts":	`console.log("Hello, World!");`,
+		"/project/index.ts": `console.log("Hello, World!");`,
 	}
 
 	fs := tsoptionstest.NewVFS(files, tspath.CaseSensitive)
@@ -227,18 +227,18 @@ func TestParseCommandLineVerifyNull(t *testing.T) {
 
 	verifyNullSubScenarios := []verifyNull{
 		{
-			subScenario:	"option of type boolean",
-			optionName:	"composite",
-			nonNullValue:	"true",
+			subScenario:  "option of type boolean",
+			optionName:   "composite",
+			nonNullValue: "true",
 		},
 		{
-			subScenario:	"option of type object",
-			optionName:	"paths",
+			subScenario: "option of type object",
+			optionName:  "paths",
 		},
 		{
-			subScenario:	"option of type list",
-			optionName:	"rootDirs",
-			nonNullValue:	"abc,xyz",
+			subScenario:  "option of type list",
+			optionName:   "rootDirs",
+			nonNullValue: "abc,xyz",
 		},
 		createVerifyNullForNonNullIncluded("option of type string", tsoptions.CommandLineOptionTypeString, "hello"),
 		createVerifyNullForNonNullIncluded("option of type number", tsoptions.CommandLineOptionTypeNumber, "10"),
@@ -281,16 +281,16 @@ func TestParseCommandLineVerifyNull(t *testing.T) {
 
 func createVerifyNullForNonNullIncluded(subScenario string, kind tsoptions.CommandLineOptionKind, nonNullValue string) verifyNull {
 	return verifyNull{
-		subScenario:	subScenario,
-		optionName:	"optionName",
-		nonNullValue:	nonNullValue,
+		subScenario:  subScenario,
+		optionName:   "optionName",
+		nonNullValue: nonNullValue,
 		optDecls: slices.Concat(tsoptions.OptionsDeclarations, []*tsoptions.CommandLineOption{{
-			Name:				"optionName",
-			Kind:				kind,
-			IsTSConfigOnly:			true,
-			Category:			diagnostics.Backwards_Compatibility,
-			Description:			diagnostics.Enable_project_compilation,
-			DefaultValueDescription:	nil,
+			Name:                    "optionName",
+			Kind:                    kind,
+			IsTSConfigOnly:          true,
+			Category:                diagnostics.Backwards_Compatibility,
+			Description:             diagnostics.Enable_project_compilation,
+			DefaultValueDescription: nil,
 		}}),
 	}
 }
@@ -337,9 +337,9 @@ func parseExistingCompilerBaseline(t *testing.T, baseline string) *TestCommandLi
 	assert.NilError(t, e)
 
 	return &TestCommandLineParser{
-		options:	baselineCompilerOptions,
-		fileNames:	fileNames,
-		errors:		errors,
+		options:   baselineCompilerOptions,
+		fileNames: fileNames,
+		errors:    errors,
 	}
 }
 
@@ -439,10 +439,10 @@ func parseExistingCompilerBaselineBuild(t *testing.T, baseline string) *TestComm
 	assert.NilError(t, e)
 
 	return &TestCommandLineParserBuild{
-		options:		baselineBuildOptions,
-		compilerOptions:	baselineCompilerOptions,
-		projects:		projects,
-		errors:			errors,
+		options:         baselineBuildOptions,
+		compilerOptions: baselineCompilerOptions,
+		projects:        projects,
+		errors:          errors,
 	}
 }
 
@@ -493,8 +493,8 @@ func createSubScenario(scenarioKind string, subScenarioName string, commandline 
 }
 
 type subScenarioInput struct {
-	name		string
-	commandLineArgs	[]string
+	name            string
+	commandLineArgs []string
 }
 
 func (f subScenarioInput) createSubScenario(scenarioKind string) *commandLineSubScenario {
@@ -502,28 +502,28 @@ func (f subScenarioInput) createSubScenario(scenarioKind string) *commandLineSub
 }
 
 type commandLineSubScenario struct {
-	baseline	filefixture.Fixture
-	testName	string
-	commandLine	[]string
-	optDecls	[]*tsoptions.CommandLineOption
+	baseline    filefixture.Fixture
+	testName    string
+	commandLine []string
+	optDecls    []*tsoptions.CommandLineOption
 }
 
 type verifyNull struct {
-	subScenario	string
-	optionName	string
-	nonNullValue	string
-	optDecls	[]*tsoptions.CommandLineOption
+	subScenario  string
+	optionName   string
+	nonNullValue string
+	optDecls     []*tsoptions.CommandLineOption
 }
 
 type TestCommandLineParser struct {
-	options			*core.CompilerOptions
-	fileNames, errors	string
+	options           *core.CompilerOptions
+	fileNames, errors string
 }
 
 type TestCommandLineParserBuild struct {
-	options			*core.BuildOptions
-	compilerOptions		*core.CompilerOptions
-	projects, errors	string
+	options          *core.BuildOptions
+	compilerOptions  *core.CompilerOptions
+	projects, errors string
 }
 
 func TestParseBuildCommandLine(t *testing.T) {

@@ -22,10 +22,10 @@ class C {
 	defer done()
 	// Verify completions don't panic on decorator applied to private method
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{

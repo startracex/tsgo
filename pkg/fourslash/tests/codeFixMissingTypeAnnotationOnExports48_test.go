@@ -45,8 +45,8 @@ export const x = <div aria-label="label text" />;`
 	defer done()
 	f.GoToFile(t, "/a.tsx")
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Add satisfies and an inline type assertion with 'JSX.Element'",
-		NewFileContent:	`export const x = (<div aria-label="label text" />) satisfies JSX.Element as JSX.Element;`,
-		Index:		1,
+		Description:    "Add satisfies and an inline type assertion with 'JSX.Element'",
+		NewFileContent: `export const x = (<div aria-label="label text" />) satisfies JSX.Element as JSX.Element;`,
+		Index:          1,
 	})
 }

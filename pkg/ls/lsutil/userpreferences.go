@@ -15,65 +15,65 @@ import (
 
 func NewDefaultUserPreferences() UserPreferences {
 	return UserPreferences{
-		FormatCodeSettings:	GetDefaultFormatCodeSettings(),
+		FormatCodeSettings: GetDefaultFormatCodeSettings(),
 
-		AutoClosingTags:		core.TSTrue,
-		CompleteJSDocs:			core.TSTrue,
-		GenerateReturnInDocTemplate:	core.TSTrue,
+		AutoClosingTags:             core.TSTrue,
+		CompleteJSDocs:              core.TSTrue,
+		GenerateReturnInDocTemplate: core.TSTrue,
 
-		AllowRenameOfImportPath:		core.TSTrue,
-		ProvideRefactorNotApplicableReason:	core.TSTrue,
-		FormatEnabled:				core.TSTrue,
-		ValidateEnabled:			core.TSTrue,
-		DisplayPartsForJSDoc:			core.TSTrue,
-		DisableLineTextInReferences:		core.TSTrue,
-		ReportStyleChecksAsWarnings:		core.TSTrue,
+		AllowRenameOfImportPath:            core.TSTrue,
+		ProvideRefactorNotApplicableReason: core.TSTrue,
+		FormatEnabled:                      core.TSTrue,
+		ValidateEnabled:                    core.TSTrue,
+		DisplayPartsForJSDoc:               core.TSTrue,
+		DisableLineTextInReferences:        core.TSTrue,
+		ReportStyleChecksAsWarnings:        core.TSTrue,
 
-		ExcludeLibrarySymbolsInNavTo:	core.TSTrue,
-		WorkspaceSymbolsScope:		WorkspaceSymbolsScopeAllOpenProjects,
+		ExcludeLibrarySymbolsInNavTo: core.TSTrue,
+		WorkspaceSymbolsScope:        WorkspaceSymbolsScopeAllOpenProjects,
 
-		IncludeCompletionsForModuleExports:	core.TSTrue,
-		IncludeCompletionsForImportStatements:	core.TSTrue,
+		IncludeCompletionsForModuleExports:    core.TSTrue,
+		IncludeCompletionsForImportStatements: core.TSTrue,
 	}
 }
 
 type QuotePreference string
 
 const (
-	QuotePreferenceUnknown	QuotePreference	= ""
-	QuotePreferenceAuto	QuotePreference	= "auto"
-	QuotePreferenceDouble	QuotePreference	= "double"
-	QuotePreferenceSingle	QuotePreference	= "single"
+	QuotePreferenceUnknown QuotePreference = ""
+	QuotePreferenceAuto    QuotePreference = "auto"
+	QuotePreferenceDouble  QuotePreference = "double"
+	QuotePreferenceSingle  QuotePreference = "single"
 )
 
 type WorkspaceSymbolsScope string
 
 const (
-	WorkspaceSymbolsScopeAllOpenProjects	WorkspaceSymbolsScope	= "allOpenProjects"
-	WorkspaceSymbolsScopeCurrentProject	WorkspaceSymbolsScope	= "currentProject"
+	WorkspaceSymbolsScopeAllOpenProjects WorkspaceSymbolsScope = "allOpenProjects"
+	WorkspaceSymbolsScopeCurrentProject  WorkspaceSymbolsScope = "currentProject"
 )
 
 type JsxAttributeCompletionStyle string
 
 const (
-	JsxAttributeCompletionStyleUnknown	JsxAttributeCompletionStyle	= ""
-	JsxAttributeCompletionStyleAuto		JsxAttributeCompletionStyle	= "auto"
-	JsxAttributeCompletionStyleBraces	JsxAttributeCompletionStyle	= "braces"
-	JsxAttributeCompletionStyleNone		JsxAttributeCompletionStyle	= "none"
+	JsxAttributeCompletionStyleUnknown JsxAttributeCompletionStyle = ""
+	JsxAttributeCompletionStyleAuto    JsxAttributeCompletionStyle = "auto"
+	JsxAttributeCompletionStyleBraces  JsxAttributeCompletionStyle = "braces"
+	JsxAttributeCompletionStyleNone    JsxAttributeCompletionStyle = "none"
 )
 
 type IncludeInlayParameterNameHints string
 
 const (
-	IncludeInlayParameterNameHintsNone	IncludeInlayParameterNameHints	= ""
-	IncludeInlayParameterNameHintsAll	IncludeInlayParameterNameHints	= "all"
-	IncludeInlayParameterNameHintsLiterals	IncludeInlayParameterNameHints	= "literals"
+	IncludeInlayParameterNameHintsNone     IncludeInlayParameterNameHints = ""
+	IncludeInlayParameterNameHintsAll      IncludeInlayParameterNameHints = "all"
+	IncludeInlayParameterNameHintsLiterals IncludeInlayParameterNameHints = "literals"
 )
 
 type OrganizeImportsSort int
 
 const (
-	OrganizeImportsSortAuto	OrganizeImportsSort	= iota
+	OrganizeImportsSortAuto OrganizeImportsSort = iota
 	OrganizeImportsSortOrdinal
 	OrganizeImportsSortOrdinalIgnoreCase
 	OrganizeImportsSortNatural
@@ -83,25 +83,25 @@ const (
 type OrganizeImportsCollation bool
 
 const (
-	OrganizeImportsCollationOrdinal	OrganizeImportsCollation	= false
-	OrganizeImportsCollationUnicode	OrganizeImportsCollation	= true
+	OrganizeImportsCollationOrdinal OrganizeImportsCollation = false
+	OrganizeImportsCollationUnicode OrganizeImportsCollation = true
 )
 
 type OrganizeImportsCaseFirst int
 
 const (
-	OrganizeImportsCaseFirstDefault	OrganizeImportsCaseFirst	= 0
-	OrganizeImportsCaseFirstLower	OrganizeImportsCaseFirst	= 1
-	OrganizeImportsCaseFirstUpper	OrganizeImportsCaseFirst	= 2
+	OrganizeImportsCaseFirstDefault OrganizeImportsCaseFirst = 0
+	OrganizeImportsCaseFirstLower   OrganizeImportsCaseFirst = 1
+	OrganizeImportsCaseFirstUpper   OrganizeImportsCaseFirst = 2
 )
 
 type OrganizeImportsTypeOrder int
 
 const (
-	OrganizeImportsTypeOrderAuto	OrganizeImportsTypeOrder	= 0
-	OrganizeImportsTypeOrderLast	OrganizeImportsTypeOrder	= 1
-	OrganizeImportsTypeOrderInline	OrganizeImportsTypeOrder	= 2
-	OrganizeImportsTypeOrderFirst	OrganizeImportsTypeOrder	= 3
+	OrganizeImportsTypeOrderAuto   OrganizeImportsTypeOrder = 0
+	OrganizeImportsTypeOrderLast   OrganizeImportsTypeOrder = 1
+	OrganizeImportsTypeOrderInline OrganizeImportsTypeOrder = 2
+	OrganizeImportsTypeOrderFirst  OrganizeImportsTypeOrder = 3
 )
 
 func parsePreferenceTristate(value any) core.Tristate {
@@ -202,9 +202,9 @@ func (p UserPreferences) IsATADisabled() bool {
 
 func (p UserPreferences) ModuleSpecifierPreferences() modulespecifiers.UserPreferences {
 	return modulespecifiers.UserPreferences{
-		ImportModuleSpecifierPreference:	p.ImportModuleSpecifierPreference,
-		ImportModuleSpecifierEnding:		p.ImportModuleSpecifierEnding,
-		AutoImportSpecifierExcludeRegexes:	p.AutoImportSpecifierExcludeRegexes,
+		ImportModuleSpecifierPreference:   p.ImportModuleSpecifierPreference,
+		ImportModuleSpecifierEnding:       p.ImportModuleSpecifierEnding,
+		AutoImportSpecifierExcludeRegexes: p.AutoImportSpecifierExcludeRegexes,
 	}
 }
 

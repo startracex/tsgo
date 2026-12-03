@@ -35,44 +35,44 @@ import { } from "foo//**/";`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"component-blah",
-					Kind:	new(lsproto.CompletionItemKindFile),
-					Detail:	new("component-blah.d.ts"),
+					Label:  "component-blah",
+					Kind:   new(lsproto.CompletionItemKindFile),
+					Detail: new("component-blah.d.ts"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"component-index",
-					Kind:	new(lsproto.CompletionItemKindFile),
-					Detail:	new("component-index.d.ts"),
+					Label:  "component-index",
+					Kind:   new(lsproto.CompletionItemKindFile),
+					Detail: new("component-index.d.ts"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"component-subfolder",
-					Kind:	new(lsproto.CompletionItemKindFolder),
-					Detail:	new("component-subfolder"),
+					Label:  "component-subfolder",
+					Kind:   new(lsproto.CompletionItemKindFolder),
+					Detail: new("component-subfolder"),
 				},
 			},
 		},
 	})
 	f.Insert(t, "component-subfolder/")
 	f.VerifyCompletions(t, nil, &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"one",
-					Kind:	new(lsproto.CompletionItemKindFile),
-					Detail:	new("one.d.ts"),
+					Label:  "one",
+					Kind:   new(lsproto.CompletionItemKindFile),
+					Detail: new("one.d.ts"),
 				},
 			},
 		},

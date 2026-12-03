@@ -21,11 +21,11 @@ func TestBuildInfoPathJSONRoundTrip(t *testing.T) {
 	t.Parallel()
 
 	buildInfo := &BuildInfo{
-		Root:			[]*BuildInfoRoot{{NonIncremental: "./src/root.ts"}},
-		PackageJsons:		[]BuildInfoPath{"./package.json"},
-		MissingPackageJsons:	[]BuildInfoPath{"../package.json"},
-		FileNames:		[]BuildInfoPath{"./src/root.ts", "lib.es5.d.ts"},
-		LatestChangedDtsFile:	"./dist/root.d.ts",
+		Root:                 []*BuildInfoRoot{{NonIncremental: "./src/root.ts"}},
+		PackageJsons:         []BuildInfoPath{"./package.json"},
+		MissingPackageJsons:  []BuildInfoPath{"../package.json"},
+		FileNames:            []BuildInfoPath{"./src/root.ts", "lib.es5.d.ts"},
+		LatestChangedDtsFile: "./dist/root.d.ts",
 	}
 
 	data, err := json.Marshal(buildInfo)
@@ -80,15 +80,15 @@ func TestBuildInfoCompilerOptionsCachedRoundTrip(t *testing.T) {
 			paths.Set("second", []string{"./second", "./fallback"})
 			paths.Set("first", []string{})
 			options := &core.CompilerOptions{
-				Incremental:		core.TSTrue,
-				Paths:			paths,
-				PathsBasePath:		"/project",
-				RootDirs:		[]tspath.RootedDirectoryPath{"/project/src", "/generated"},
-				TypeRoots:		[]tspath.RootedDirectoryPath{"/project/types"},
-				Types:			[]string{"custom"},
-				CustomConditions:	[]string{"custom"},
-				ModuleSuffixes:		[]string{".custom", ""},
-				Lib:			[]string{"lib.es5.d.ts"},
+				Incremental:      core.TSTrue,
+				Paths:            paths,
+				PathsBasePath:    "/project",
+				RootDirs:         []tspath.RootedDirectoryPath{"/project/src", "/generated"},
+				TypeRoots:        []tspath.RootedDirectoryPath{"/project/types"},
+				Types:            []string{"custom"},
+				CustomConditions: []string{"custom"},
+				ModuleSuffixes:   []string{".custom", ""},
+				Lib:              []string{"lib.es5.d.ts"},
 			}
 			if empty {
 				options.Paths = &collections.OrderedMap[string, []string]{}
@@ -100,8 +100,8 @@ func TestBuildInfoCompilerOptionsCachedRoundTrip(t *testing.T) {
 				options.Lib = []string{}
 			}
 			program := newDeletionTestProgram(t, map[string]string{
-				"/lib/lib.d.ts":	deletionTestLib,
-				"/project/consumer.ts":	"export {};",
+				"/lib/lib.d.ts":        deletionTestLib,
+				"/project/consumer.ts": "export {};",
 			}, []string{"consumer.ts"}, options, nil)
 			info, err := snapshotToBuildInfo(program.snapshot, program.program, "/project/dist/state.tsbuildinfo")
 			assert.NilError(t, err)
@@ -148,8 +148,8 @@ func newDeletionTestProgram(t *testing.T, files map[string]string, roots []strin
 func TestDeletedGlobalInvalidatesAllSourceFiles(t *testing.T) {
 	t.Parallel()
 	current := newDeletionTestProgram(t, map[string]string{
-		"/lib/lib.d.ts":	deletionTestLib,
-		"/project/consumer.ts":	"export const unchanged = 1;",
+		"/lib/lib.d.ts":        deletionTestLib,
+		"/project/consumer.ts": "export const unchanged = 1;",
 	}, []string{"consumer.ts"}, &core.CompilerOptions{Incremental: core.TSTrue, NoEmit: core.TSTrue}, nil)
 	old := &Program{snapshot: &snapshot{}}
 	current.snapshot.fileInfos.Range(func(path tspath.PathKey, info *FileInfo) bool {
@@ -190,8 +190,8 @@ func TestGlobalDeletionInvalidatesRetainedLibraryDiagnostics(t *testing.T) {
 			t.Run(fmt.Sprintf("%v/%s", single, kind), func(t *testing.T) {
 				t.Parallel()
 				options := &core.CompilerOptions{
-					Incremental:	core.TSTrue, NoEmit: core.TSTrue,
-					SingleThreaded:	single, TsBuildInfoFile: "/project/state.tsbuildinfo",
+					Incremental: core.TSTrue, NoEmit: core.TSTrue,
+					SingleThreaded: single, TsBuildInfoFile: "/project/state.tsbuildinfo",
 				}
 				library := deletionTestLib + "interface LibraryConsumer { property: RemovedGlobal; }"
 				global := "interface RemovedGlobal { x: string; }"
@@ -200,10 +200,10 @@ func TestGlobalDeletionInvalidatesRetainedLibraryDiagnostics(t *testing.T) {
 					global = "interface Shared<T, U> {}"
 				}
 				files := map[string]string{
-					"/lib/lib.d.ts":	library,
-					"/project/global.d.ts":	global,
-					"/project/consumer.ts":	"export const unchanged = 1;",
-					"/project/module.d.ts":	"export interface Unrelated {}",
+					"/lib/lib.d.ts":        library,
+					"/project/global.d.ts": global,
+					"/project/consumer.ts": "export const unchanged = 1;",
+					"/project/module.d.ts": "export interface Unrelated {}",
 				}
 				old := newDeletionTestProgram(t, files, []string{"global.d.ts", "consumer.ts", "module.d.ts"}, options, nil)
 				old.GetSemanticDiagnostics(t.Context(), nil)
@@ -245,15 +245,15 @@ func TestEmptyProgramDeletionEmitsBuildInfo(t *testing.T) {
 			t.Run(fmt.Sprintf("%d/%v", flags, roots), func(t *testing.T) {
 				t.Parallel()
 				options := &core.CompilerOptions{
-					Incremental:	core.TSTrue, TsBuildInfoFile: "/project/state.tsbuildinfo",
-					NoCheck:	core.IfElse(flags&1 != 0, core.TSTrue, core.TSFalse),
-					NoEmit:		core.IfElse(flags&2 != 0, core.TSTrue, core.TSFalse),
-					Composite:	core.IfElse(flags&4 != 0, core.TSTrue, core.TSFalse),
+					Incremental: core.TSTrue, TsBuildInfoFile: "/project/state.tsbuildinfo",
+					NoCheck:   core.IfElse(flags&1 != 0, core.TSTrue, core.TSFalse),
+					NoEmit:    core.IfElse(flags&2 != 0, core.TSTrue, core.TSFalse),
+					Composite: core.IfElse(flags&4 != 0, core.TSTrue, core.TSFalse),
 				}
 				files := map[string]string{
-					"/lib/lib.d.ts":	deletionTestLib,
-					"/project/global.d.ts":	"interface RemovedGlobal {}",
-					"/project/module.d.ts":	"export interface Unrelated {}",
+					"/lib/lib.d.ts":        deletionTestLib,
+					"/project/global.d.ts": "interface RemovedGlobal {}",
+					"/project/module.d.ts": "export interface Unrelated {}",
 				}
 				old := newDeletionTestProgram(t, files, roots, options, nil)
 				old.GetSemanticDiagnostics(t.Context(), nil)
@@ -273,10 +273,10 @@ func TestEmptyProgramDeletionEmitsBuildInfo(t *testing.T) {
 						if name.ExtensionIs(tspath.ExtensionTsBuildInfo) {
 							writes++
 							var info struct {
-								FileNames			[]string	`json:"fileNames"`
-								FileInfos			[]json.Value	`json:"fileInfos"`
-								ChangeFileSet			[]int		`json:"changeFileSet"`
-								AffectedFilesPendingEmit	[]json.Value	`json:"affectedFilesPendingEmit"`
+								FileNames                []string     `json:"fileNames"`
+								FileInfos                []json.Value `json:"fileInfos"`
+								ChangeFileSet            []int        `json:"changeFileSet"`
+								AffectedFilesPendingEmit []json.Value `json:"affectedFilesPendingEmit"`
 							}
 							if err := json.Unmarshal([]byte(text), &info); err != nil {
 								t.Fatal(err)
@@ -299,12 +299,12 @@ func TestEmptyProgramDeletionEmitsBuildInfo(t *testing.T) {
 func TestUncheckedDeletedFilesDiscardPendingState(t *testing.T) {
 	t.Parallel()
 	options := &core.CompilerOptions{
-		Incremental:	core.TSTrue, NoEmit: core.TSTrue, NoCheck: core.TSTrue,
-		TsBuildInfoFile:	"/project/state.tsbuildinfo",
+		Incremental: core.TSTrue, NoEmit: core.TSTrue, NoCheck: core.TSTrue,
+		TsBuildInfoFile: "/project/state.tsbuildinfo",
 	}
 	files := map[string]string{
-		"/lib/lib.d.ts":	deletionTestLib,
-		"/project/stable.ts":	"export const stable = 1;",
+		"/lib/lib.d.ts":      deletionTestLib,
+		"/project/stable.ts": "export const stable = 1;",
 	}
 	old := newDeletionTestProgram(t, files, []string{"stable.ts"}, options, nil)
 	old.Emit(t.Context(), compiler.EmitOptions{})
@@ -344,13 +344,13 @@ func TestModuleDeletionPreservesUnrelatedCachedDiagnostics(t *testing.T) {
 		t.Run(fmt.Sprint(skip), func(t *testing.T) {
 			t.Parallel()
 			options := &core.CompilerOptions{
-				Incremental:	core.TSTrue, NoEmit: core.TSTrue, SkipDefaultLibCheck: skip,
-				TsBuildInfoFile:	"/project/state.tsbuildinfo",
+				Incremental: core.TSTrue, NoEmit: core.TSTrue, SkipDefaultLibCheck: skip,
+				TsBuildInfoFile: "/project/state.tsbuildinfo",
 			}
 			files := map[string]string{
-				"/lib/lib.d.ts":	deletionTestLib,
-				"/project/consumer.ts":	"export const unchanged = 1;",
-				"/project/module.d.ts":	"export interface Unrelated {}",
+				"/lib/lib.d.ts":        deletionTestLib,
+				"/project/consumer.ts": "export const unchanged = 1;",
+				"/project/module.d.ts": "export interface Unrelated {}",
 			}
 			old := newDeletionTestProgram(t, files, []string{"consumer.ts", "module.d.ts"}, options, nil)
 			old.GetSemanticDiagnostics(t.Context(), nil)
@@ -403,12 +403,12 @@ func TestDeletedFilesCleanupAfterGlobalDeletion(t *testing.T) {
 func TestRemovedPendingPathsWithoutFileInfo(t *testing.T) {
 	t.Parallel()
 	options := &core.CompilerOptions{
-		Incremental:	core.TSTrue, NoCheck: core.TSTrue, NoEmit: core.TSTrue,
-		TsBuildInfoFile:	"/project/state.tsbuildinfo",
+		Incremental: core.TSTrue, NoCheck: core.TSTrue, NoEmit: core.TSTrue,
+		TsBuildInfoFile: "/project/state.tsbuildinfo",
 	}
 	files := map[string]string{
-		"/lib/lib.d.ts":	deletionTestLib,
-		"/project/stable.ts":	"export const stable = 1;",
+		"/lib/lib.d.ts":      deletionTestLib,
+		"/project/stable.ts": "export const stable = 1;",
 	}
 	old := newDeletionTestProgram(t, files, []string{"stable.ts"}, options, nil)
 	old.Emit(t.Context(), compiler.EmitOptions{})
@@ -494,9 +494,9 @@ func TestGlobalDeletionPreservesSkippedLibraryDiagnostics(t *testing.T) {
 				options.SkipLibCheck = core.TSTrue
 			}
 			files := map[string]string{
-				"/lib/lib.d.ts":	deletionTestLib + "interface LibraryConsumer { property: RemovedGlobal; }",
-				"/project/global.d.ts":	"interface RemovedGlobal {}",
-				"/project/consumer.ts":	"export const unchanged = 1;",
+				"/lib/lib.d.ts":        deletionTestLib + "interface LibraryConsumer { property: RemovedGlobal; }",
+				"/project/global.d.ts": "interface RemovedGlobal {}",
+				"/project/consumer.ts": "export const unchanged = 1;",
 			}
 			old := newDeletionTestProgram(t, files, []string{"consumer.ts", "global.d.ts"}, options, nil)
 			old.GetSemanticDiagnostics(t.Context(), nil)

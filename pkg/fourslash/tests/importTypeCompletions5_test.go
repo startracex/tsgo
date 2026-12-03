@@ -24,16 +24,16 @@ export = Foo;
 	defer done()
 	f.GoToFile(t, "/bar.ts")
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"Foo",
-					InsertText:	new("import type Foo = require(\"./foo\");"),
+					Label:      "Foo",
+					InsertText: new("import type Foo = require(\"./foo\");"),
 					Data: &lsproto.CompletionItemData{
 						AutoImport: &lsproto.AutoImportFix{
 							ModuleSpecifier: "./foo",
@@ -41,8 +41,8 @@ export = Foo;
 					},
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"import type Foo = require(\"./foo\");",
-							Range:		f.Ranges()[0].LSRange,
+							NewText: "import type Foo = require(\"./foo\");",
+							Range:   f.Ranges()[0].LSRange,
 						},
 					},
 				},

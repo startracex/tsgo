@@ -51,36 +51,36 @@ func TestUnmarshalCompletionItem(t *testing.T) {
 	assert.NilError(t, err)
 
 	assert.DeepEqual(t, result, CompletionItem{
-		Label:			"pageXOffset",
-		InsertTextFormat:	new(InsertTextFormatPlainText),
+		Label:            "pageXOffset",
+		InsertTextFormat: new(InsertTextFormatPlainText),
 		TextEdit: &TextEditOrInsertReplaceEdit{
 			InsertReplaceEdit: &InsertReplaceEdit{
-				NewText:	"pageXOffset",
+				NewText: "pageXOffset",
 				Insert: Range{
 					Start: Position{
-						Line:		4,
-						Character:	0,
+						Line:      4,
+						Character: 0,
 					},
 					End: Position{
-						Line:		4,
-						Character:	4,
+						Line:      4,
+						Character: 4,
 					},
 				},
 				Replace: Range{
 					Start: Position{
-						Line:		4,
-						Character:	0,
+						Line:      4,
+						Character: 0,
 					},
 					End: Position{
-						Line:		4,
-						Character:	4,
+						Line:      4,
+						Character: 4,
 					},
 				},
 			},
 		},
-		Kind:			new(CompletionItemKindVariable),
-		SortText:		new("15"),
-		CommitCharacters:	new([]string{".", ",", ";"}),
+		Kind:             new(CompletionItemKindVariable),
+		SortText:         new("15"),
+		CommitCharacters: new([]string{".", ",", ";"}),
 	})
 }
 

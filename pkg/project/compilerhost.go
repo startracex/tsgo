@@ -19,17 +19,17 @@ import (
 var _ compiler.CompilerHost = (*compilerHost)(nil)
 
 type compilerHost struct {
-	configFilePath	tspath.PathKey
-	sessionOptions	*SessionOptions
+	configFilePath tspath.PathKey
+	sessionOptions *SessionOptions
 
-	sourceFS		*sourceFS
-	configFileRegistry	*ConfigFileRegistry
+	sourceFS           *sourceFS
+	configFileRegistry *ConfigFileRegistry
 
-	project			*Project
-	builder			*ProjectCollectionBuilder
-	logger			*logging.LogTree
-	contentMapperProject	contentmapper.Project
-	contentMapperOnce	sync.Once
+	project              *Project
+	builder              *ProjectCollectionBuilder
+	logger               *logging.LogTree
+	contentMapperProject contentmapper.Project
+	contentMapperOnce    sync.Once
 }
 
 func newCompilerHost(
@@ -38,14 +38,14 @@ func newCompilerHost(
 	logger *logging.LogTree,
 ) *compilerHost {
 	return &compilerHost{
-		configFilePath:	project.configFilePath,
-		sessionOptions:	builder.sessionOptions,
+		configFilePath: project.configFilePath,
+		sessionOptions: builder.sessionOptions,
 
-		sourceFS:	newSourceFS(true, builder.fs),
+		sourceFS: newSourceFS(true, builder.fs),
 
-		project:	project,
-		builder:	builder,
-		logger:		logger,
+		project: project,
+		builder: builder,
+		logger:  logger,
 	}
 }
 
@@ -152,9 +152,9 @@ func (c *compilerHost) ContentMapperProject() contentmapper.Project {
 			return
 		}
 		c.contentMapperProject = c.builder.contentMapperHost.Project(contentmapper.ProjectSpec{
-			ConfigFileName:		commandLine.ConfigName(),
-			Mappers:		commandLine.ContentMappers(),
-			CompilerOptions:	commandLine.CompilerOptions(),
+			ConfigFileName:  commandLine.ConfigName(),
+			Mappers:         commandLine.ContentMappers(),
+			CompilerOptions: commandLine.CompilerOptions(),
 		})
 	})
 	return c.contentMapperProject

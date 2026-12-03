@@ -19,18 +19,18 @@ e === E/*b*/`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, []string{"a", "b"}, &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"Enu",
-					Detail:		new("enum Enu"),
-					Kind:		new(lsproto.CompletionItemKindEnum),
-					Preselect:	new(true),
+					Label:     "Enu",
+					Detail:    new("enum Enu"),
+					Kind:      new(lsproto.CompletionItemKindEnum),
+					Preselect: new(true),
 				},
 			},
 		},

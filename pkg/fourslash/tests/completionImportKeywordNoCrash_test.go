@@ -22,7 +22,7 @@ func TestCompletionImportKeywordNoCrash(t *testing.T) {
 		const content = `import super/*1*/`
 		f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 		f.VerifyCompletions(t, "1", &fourslash.CompletionsExpectedList{
-			IsIncomplete:	false,
+			IsIncomplete: false,
 			ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
 				CommitCharacters: &emptyCommitChars,
 			},
@@ -40,7 +40,7 @@ func TestCompletionImportKeywordNoCrash(t *testing.T) {
 		const content = `import this/*1*/`
 		f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 		f.VerifyCompletions(t, "1", &fourslash.CompletionsExpectedList{
-			IsIncomplete:	false,
+			IsIncomplete: false,
 			ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
 				CommitCharacters: &emptyCommitChars,
 			},

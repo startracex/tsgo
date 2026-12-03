@@ -14,9 +14,9 @@ import (
 
 type ConstEnumInliningTransformer struct {
 	transformers.Transformer
-	compilerOptions		*core.CompilerOptions
-	currentSourceFile	*ast.SourceFile
-	emitResolver		printer.EmitResolver
+	compilerOptions   *core.CompilerOptions
+	currentSourceFile *ast.SourceFile
+	emitResolver      printer.EmitResolver
 }
 
 func NewConstEnumInliningTransformer(opt *transformers.TransformOptions) *transformers.Transformer {
@@ -57,7 +57,7 @@ func (tx *ConstEnumInliningTransformer) visit(node *ast.Node) *ast.Node {
 					}
 				case string:
 					replacement = tx.Factory().NewStringLiteral(v, ast.TokenFlagsNone)
-				case jsnum.PseudoBigInt:	// technically not supported by strada, and issues a checker error, handled here for completeness
+				case jsnum.PseudoBigInt: // technically not supported by strada, and issues a checker error, handled here for completeness
 					if v == (jsnum.PseudoBigInt{}) {
 						replacement = tx.Factory().NewBigIntLiteral("0", ast.TokenFlagsNone)
 					} else if !v.Negative {

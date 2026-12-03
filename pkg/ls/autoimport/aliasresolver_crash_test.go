@@ -21,7 +21,7 @@ type fakeCloneHost struct {
 	fs vfs.FS
 }
 
-func (h *fakeCloneHost) FS() vfs.FS	{ return h.fs }
+func (h *fakeCloneHost) FS() vfs.FS { return h.fs }
 func (h *fakeCloneHost) GetDefaultProject(path tspath.PathKey) (ProjectID, *compiler.Program) {
 	return nil, nil
 }
@@ -37,7 +37,7 @@ func (h *fakeCloneHost) GetPackageJson(fileName tspath.RootedFilePath) *packagej
 func (h *fakeCloneHost) GetSourceFile(fileName tspath.RootedFilePath, path tspath.PathKey) *ast.SourceFile {
 	return nil
 }
-func (h *fakeCloneHost) Dispose()	{}
+func (h *fakeCloneHost) Dispose() {}
 
 var _ RegistryCloneHost = (*fakeCloneHost)(nil)
 
@@ -56,14 +56,14 @@ func TestAliasResolverGetDiagnosticsDoesNotPanic(t *testing.T) {
 	host := &fakeCloneHost{fs: fs}
 
 	sourceFile := parser.ParseSourceFile(ast.SourceFileParseOptions{
-		FileName:	fileName,
-		PathKey:	tspath.PathKey(fileName),
+		FileName: fileName,
+		PathKey:  tspath.PathKey(fileName),
 	}, text, core.ScriptKindTS)
 	binder.BindSourceFile(sourceFile)
 
 	resolver := module.NewResolver(module.ResolverOptions{
-		Host:			&resolutionHost{fs: host.FS(), currentDirectory: "/"},
-		CompilerOptions:	core.EmptyCompilerOptions,
+		Host:            &resolutionHost{fs: host.FS(), currentDirectory: "/"},
+		CompilerOptions: core.EmptyCompilerOptions,
 	})
 	r := newAliasResolver(
 		[]*ast.SourceFile{sourceFile},

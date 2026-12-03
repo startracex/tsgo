@@ -25,37 +25,37 @@ const obj: IFoo = {
 }`
 	f, done := fourslash.NewFourslash(t, fourslash.GetDefaultCapabilitiesWithOptions(&fourslash.ClientCapabilitiesOptions{
 		CompletionItem: &lsproto.ClientCompletionItemOptions{
-			SnippetSupport:		new(true),
-			LabelDetailsSupport:	new(true),
+			SnippetSupport:      new(true),
+			LabelDetailsSupport: new(true),
 		},
 	}), content)
 	defer done()
 	f.VerifyCompletions(t, "1", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"bar",
-					SortText:	new(string(ls.ObjectLiteralPropertySortText(ls.SortTextLocationPriority, "bar"))),
+					Label:    "bar",
+					SortText: new(string(ls.ObjectLiteralPropertySortText(ls.SortTextLocationPriority, "bar"))),
 				},
 				&lsproto.CompletionItem{
-					Label:		"bar",
-					InsertText:	new("bar() {\n    $0\n},"),
-					SortText:	new(string(ls.SortBelow(ls.ObjectLiteralPropertySortText(ls.SortTextLocationPriority, "bar")))),
+					Label:      "bar",
+					InsertText: new("bar() {\n    $0\n},"),
+					SortText:   new(string(ls.SortBelow(ls.ObjectLiteralPropertySortText(ls.SortTextLocationPriority, "bar")))),
 					Data: &lsproto.CompletionItemData{
 						Source: "ObjectLiteralMethodSnippet/",
 					},
-					InsertTextFormat:	new(lsproto.InsertTextFormatSnippet),
+					InsertTextFormat: new(lsproto.InsertTextFormatSnippet),
 					LabelDetails: &lsproto.CompletionItemLabelDetails{
 						Detail: new("()"),
 					},
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{IncludeCompletionsWithObjectLiteralMethodSnippets: core.TSTrue},
+		UserPreferences: &lsutil.UserPreferences{IncludeCompletionsWithObjectLiteralMethodSnippets: core.TSTrue},
 	})
 }

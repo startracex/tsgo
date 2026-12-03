@@ -25,22 +25,22 @@ var x = <div {...y} /**/ />;`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"TWO",
-					Kind:		new(lsproto.CompletionItemKindField),
-					SortText:	new(string(ls.SortTextLocationPriority)),
+					Label:    "TWO",
+					Kind:     new(lsproto.CompletionItemKindField),
+					SortText: new(string(ls.SortTextLocationPriority)),
 				},
 				&lsproto.CompletionItem{
-					Label:		"ONE",
-					Kind:		new(lsproto.CompletionItemKindField),
-					SortText:	new(string(ls.SortTextMemberDeclaredBySpreadAssignment)),
+					Label:    "ONE",
+					Kind:     new(lsproto.CompletionItemKindField),
+					SortText: new(string(ls.SortTextMemberDeclaredBySpreadAssignment)),
 				},
 			},
 		},

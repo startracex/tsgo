@@ -56,12 +56,12 @@ func transformHoisting(content string) (string, []contentmapper.SpanMapSegment, 
 		virtualStart := core.TextPos(virtual.Len())
 		virtual.WriteString(content[originalStart:originalEnd])
 		segments = append(segments, spanmap.Segment{
-			VirtualStart:	virtualStart,
-			VirtualEnd:	core.TextPos(virtual.Len()),
-			OriginalStart:	core.TextPos(originalStart),
-			OriginalEnd:	core.TextPos(originalEnd),
-			Kind:		spanmap.KindVerbatim,
-			Features:	spanmap.FeatureAll,
+			VirtualStart:  virtualStart,
+			VirtualEnd:    core.TextPos(virtual.Len()),
+			OriginalStart: core.TextPos(originalStart),
+			OriginalEnd:   core.TextPos(originalEnd),
+			Kind:          spanmap.KindVerbatim,
+			Features:      spanmap.FeatureAll,
 		})
 	}
 

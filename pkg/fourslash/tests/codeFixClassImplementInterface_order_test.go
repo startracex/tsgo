@@ -21,7 +21,7 @@ class Foo implements IFoo {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Implement interface 'IFoo'",
+		Description: "Implement interface 'IFoo'",
 		NewFileContent: `interface IFoo {
   bar(): void;
 }
@@ -33,6 +33,6 @@ class Foo implements IFoo {
         throw new Error("Method not implemented.");
     }
 }`,
-		Index:	0,
+		Index: 0,
 	})
 }

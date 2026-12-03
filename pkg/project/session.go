@@ -39,7 +39,7 @@ type UpdateReason int
 var ErrNoProjectForUnknownScriptKind = errors.New("no project for unknown script kind")
 
 const (
-	UpdateReasonUnknown	UpdateReason	= iota
+	UpdateReasonUnknown UpdateReason = iota
 	UpdateReasonDidOpenFile
 	UpdateReasonDidCloseFile
 	UpdateReasonDidChangeCompilerOptionsForInferredProjects
@@ -56,8 +56,8 @@ const (
 )
 
 type ContentMapperContributions struct {
-	Mappers		[]*contentmapper.Mapper
-	Extensions	[]string
+	Mappers    []*contentmapper.Mapper
+	Extensions []string
 }
 
 // watchRequestTimeout is the maximum time to wait for the client to respond to
@@ -67,35 +67,35 @@ const watchRequestTimeout = time.Second
 // SessionOptions are the immutable initialization options for a session.
 // Snapshots may reference them as a pointer since they never change.
 type SessionOptions struct {
-	CurrentDirectory	tspath.RootedDirectoryPath
-	DefaultLibraryPath	tspath.RootedDirectoryPath
-	TypingsLocation		tspath.RootedDirectoryPath
-	PositionEncoding	lsproto.PositionEncodingKind
-	WatchEnabled		bool
-	LoggingEnabled		bool
-	TelemetryEnabled	bool
-	PushDiagnosticsEnabled	bool
+	CurrentDirectory       tspath.RootedDirectoryPath
+	DefaultLibraryPath     tspath.RootedDirectoryPath
+	TypingsLocation        tspath.RootedDirectoryPath
+	PositionEncoding       lsproto.PositionEncodingKind
+	WatchEnabled           bool
+	LoggingEnabled         bool
+	TelemetryEnabled       bool
+	PushDiagnosticsEnabled bool
 	// RunExternalCode allows configured content mappers to run their (external) processes,
 	// gated on workspace trust by the client. It corresponds to the --runExternalCode CLI flag.
-	RunExternalCode		bool
-	InitialWorkspaceRoots	[]tspath.RootedDirectoryPath
-	InitialWorkspaceFolders	[]ls.WorkspaceFolder
-	DebounceDelay		time.Duration
-	CheckerPoolOptions	CheckerPoolOptions
+	RunExternalCode         bool
+	InitialWorkspaceRoots   []tspath.RootedDirectoryPath
+	InitialWorkspaceFolders []ls.WorkspaceFolder
+	DebounceDelay           time.Duration
+	CheckerPoolOptions      CheckerPoolOptions
 }
 
 type SessionInit struct {
-	BackgroundCtx	context.Context
-	Options		*SessionOptions
-	FS		vfs.FS
-	Client		Client
-	Logger		logging.Logger
-	NpmExecutor	ata.NpmExecutor
+	BackgroundCtx context.Context
+	Options       *SessionOptions
+	FS            vfs.FS
+	Client        Client
+	Logger        logging.Logger
+	NpmExecutor   ata.NpmExecutor
 	// Spawner launches content mapper processes. It is nil when the host cannot spawn processes.
-	Spawner			contentmapper.Spawner
-	ContentMapperLogger	contentmapper.Logger
-	ParseCache		*ParseCache
-	ContentMappedParseCache	*ContentMappedParseCache
+	Spawner                 contentmapper.Spawner
+	ContentMapperLogger     contentmapper.Logger
+	ParseCache              *ParseCache
+	ContentMappedParseCache *ContentMappedParseCache
 }
 
 // Session manages the state of an LSP session. It receives textDocument
@@ -106,97 +106,97 @@ type SessionInit struct {
 // Acquisition (ATA) state accordingly.
 type Session struct {
 	*SnapshotHost
-	options			*SessionOptions
-	logger			logging.Logger
-	backgroundCtx		context.Context
-	backgroundCancel	context.CancelFunc
-	caseSensitivity		tspath.CaseSensitivity
-	client			Client
-	startTime		time.Time
-	npmExecutor		ata.NpmExecutor
-	fs			*overlayFS
+	options          *SessionOptions
+	logger           logging.Logger
+	backgroundCtx    context.Context
+	backgroundCancel context.CancelFunc
+	caseSensitivity  tspath.CaseSensitivity
+	client           Client
+	startTime        time.Time
+	npmExecutor      ata.NpmExecutor
+	fs               *overlayFS
 	// contentMapperTimings is the cumulative host snapshot at the most recent session snapshot adoption.
-	contentMapperTimings	contentmapper.Timings
-	contentMapperTimingsMu	sync.Mutex
+	contentMapperTimings   contentmapper.Timings
+	contentMapperTimingsMu sync.Mutex
 
 	// registeredContentMapperSnapshotID is the ID of the newest snapshot whose registration has been
 	// applied. Registration runs from background tasks that may finish out of order, so
 	// contentMapperRegistrationMu serializes updates and the snapshot ID keeps a stale task from
 	// overwriting a newer snapshot's registration.
-	registeredContentMapperSelectors	[]ContentMapperSelector
-	registeredContentMapperSnapshotID	uint64
-	contentMapperRegistrationMu		sync.Mutex
+	registeredContentMapperSelectors  []ContentMapperSelector
+	registeredContentMapperSnapshotID uint64
+	contentMapperRegistrationMu       sync.Mutex
 
 	// read-only after initialization
-	initialUserPreferences	lsutil.UserPreferences
+	initialUserPreferences lsutil.UserPreferences
 	// current preferences
-	workspaceUserPreferences		lsutil.UserPreferences
-	compilerOptionsForInferredProjects	*core.CompilerOptions
-	typingsInstaller			*ata.TypingsInstaller
-	backgroundQueue				*background.Queue
+	workspaceUserPreferences           lsutil.UserPreferences
+	compilerOptionsForInferredProjects *core.CompilerOptions
+	typingsInstaller                   *ata.TypingsInstaller
+	backgroundQueue                    *background.Queue
 
 	// snapshot is the current immutable state of all projects.
-	snapshot		*Snapshot
-	snapshotMu		sync.RWMutex
-	snapshotUpdateMu	sync.Mutex
+	snapshot         *Snapshot
+	snapshotMu       sync.RWMutex
+	snapshotUpdateMu sync.Mutex
 
 	// scheduledSnapshotUpdateCancel is the cancelation function for a scheduled
 	// snapshot update. Snapshot updates are scheduled and debounced after file closes.
-	scheduledSnapshotUpdateCancel		context.CancelFunc
-	scheduledSnapshotUpdateGeneration	uint64
-	scheduledSnapshotUpdateMu		sync.Mutex
+	scheduledSnapshotUpdateCancel     context.CancelFunc
+	scheduledSnapshotUpdateGeneration uint64
+	scheduledSnapshotUpdateMu         sync.Mutex
 
-	pendingUserConfigChanges	bool
-	configureMu			sync.Mutex
-	userConfigRWMu			sync.Mutex
+	pendingUserConfigChanges bool
+	configureMu              sync.Mutex
+	userConfigRWMu           sync.Mutex
 
 	// pendingFileChanges are accumulated from textDocument/* events delivered
 	// by the LSP server through DidOpenFile(), DidChangeFile(), etc. They are
 	// applied to the next snapshot update.
-	pendingFileChanges	[]FileChange
-	pendingFileChangesMu	sync.Mutex
+	pendingFileChanges   []FileChange
+	pendingFileChangesMu sync.Mutex
 
 	// pendingATAChanges are produced by Automatic Type Acquisition (ATA)
 	// installations and applied to the next snapshot update.
-	pendingATAChanges	map[ID]*ATAStateChange
-	pendingATAChangesMu	sync.Mutex
+	pendingATAChanges   map[ID]*ATAStateChange
+	pendingATAChangesMu sync.Mutex
 
 	// diagnosticsRefreshCancel is the cancelation function for a scheduled
 	// diagnostics refresh. Diagnostics refreshes are scheduled and debounced
 	// after file watch changes and ATA updates.
-	diagnosticsRefreshCancel	context.CancelFunc
-	diagnosticsRefreshGeneration	uint64
-	diagnosticsRefreshMu		sync.Mutex
+	diagnosticsRefreshCancel     context.CancelFunc
+	diagnosticsRefreshGeneration uint64
+	diagnosticsRefreshMu         sync.Mutex
 
 	// warmAutoImportCancel is the cancelation function for a running
 	// auto-import cache warming task. It is cancelled on file opens,
 	// closes, changes, watched-file changes, new auto-import warming
 	// requests, and when the session closes.
-	warmAutoImportCancel	context.CancelFunc
-	warmAutoImportMu	sync.Mutex
+	warmAutoImportCancel context.CancelFunc
+	warmAutoImportMu     sync.Mutex
 
 	// idleCacheCleanTimer is a resettable timer for unloading unused projects
 	// and cleaning the file cache. The timer resets on any file event (open,
 	// close, change, save, watch) and fires after 30 seconds of inactivity.
-	idleCacheCleanTimer	*time.Timer
-	idleCacheCleanMu	sync.Mutex
-	idleCacheCleanWG	sync.WaitGroup
-	idleCacheCleanClosed	bool
+	idleCacheCleanTimer  *time.Timer
+	idleCacheCleanMu     sync.Mutex
+	idleCacheCleanWG     sync.WaitGroup
+	idleCacheCleanClosed bool
 
 	// performanceTelemetryCancel cancels the periodic performance telemetry ticker.
-	performanceTelemetryCancel	context.CancelFunc
+	performanceTelemetryCancel context.CancelFunc
 
 	// seenProjects tracks projects that have already had telemetry sent.
-	seenProjects	collections.SyncSet[ID]
+	seenProjects collections.SyncSet[ID]
 
 	// watches tracks the current watch globs and how many individual WatchedFiles
 	// are using each glob.
-	watches	*watchRegistry
+	watches *watchRegistry
 
 	// globalDiagPublishPending is set to true when a global diagnostics publish
 	// task should be enqueued. It is reset when the task runs, coalescing multiple
 	// requests into a single background task.
-	globalDiagPublishPending	atomic.Bool
+	globalDiagPublishPending atomic.Bool
 }
 
 // newContentMapperHost creates the session's shared content mapper host when the workspace is trusted and
@@ -221,31 +221,31 @@ func NewSession(init *SessionInit) *Session {
 		sessionLogger = logging.NewNopLogger()
 	}
 	session := &Session{
-		SnapshotHost:		snapshotHost,
-		options:		init.Options,
-		logger:			sessionLogger,
-		backgroundCtx:		backgroundCtx,
-		backgroundCancel:	backgroundCancel,
-		caseSensitivity:	snapshotHost.caseSensitivity,
-		client:			init.Client,
-		npmExecutor:		init.NpmExecutor,
-		fs:			newOverlayFS(snapshotHost.fs, make(map[tspath.PathKey]*Overlay), init.Options.PositionEncoding),
-		backgroundQueue:	background.NewQueue(),
-		startTime:		time.Now(),
+		SnapshotHost:     snapshotHost,
+		options:          init.Options,
+		logger:           sessionLogger,
+		backgroundCtx:    backgroundCtx,
+		backgroundCancel: backgroundCancel,
+		caseSensitivity:  snapshotHost.caseSensitivity,
+		client:           init.Client,
+		npmExecutor:      init.NpmExecutor,
+		fs:               newOverlayFS(snapshotHost.fs, make(map[tspath.PathKey]*Overlay), init.Options.PositionEncoding),
+		backgroundQueue:  background.NewQueue(),
+		startTime:        time.Now(),
 		snapshot: snapshotHost.newRootSnapshot(
 			0,
 			lsproto.GetClientCapabilities(init.BackgroundCtx).Workspace.DidChangeWatchedFiles.RelativePatternSupport,
 		),
-		initialUserPreferences:		lsutil.NewDefaultUserPreferences(),
-		workspaceUserPreferences:	lsutil.NewDefaultUserPreferences(),
-		pendingATAChanges:		make(map[ID]*ATAStateChange),
-		watches:			newWatchRegistry(),
+		initialUserPreferences:   lsutil.NewDefaultUserPreferences(),
+		workspaceUserPreferences: lsutil.NewDefaultUserPreferences(),
+		pendingATAChanges:        make(map[ID]*ATAStateChange),
+		watches:                  newWatchRegistry(),
 	}
 
 	if init.Options.TypingsLocation != "" && init.NpmExecutor != nil {
 		session.typingsInstaller = ata.NewTypingsInstaller(&ata.TypingsInstallerOptions{
-			TypingsLocation:	init.Options.TypingsLocation,
-			ThrottleLimit:		5,
+			TypingsLocation: init.Options.TypingsLocation,
+			ThrottleLimit:   5,
 		}, session.FS(), session)
 	}
 	if snapshotHost.contentMapperHost != nil {
@@ -326,18 +326,18 @@ func (s *Session) DidOpenFile(ctx context.Context, uri lsproto.DocumentUri, vers
 	defer s.snapshotUpdateMu.Unlock()
 	s.pendingFileChangesMu.Lock()
 	s.pendingFileChanges = append(s.pendingFileChanges, FileChange{
-		Kind:		FileChangeKindOpen,
-		URI:		uri,
-		Version:	version,
-		Content:	content,
-		LanguageKind:	languageKind,
+		Kind:         FileChangeKindOpen,
+		URI:          uri,
+		Version:      version,
+		Content:      content,
+		LanguageKind: languageKind,
 	})
 	changes, overlays := s.flushChangesLocked(ctx)
 	s.pendingFileChangesMu.Unlock()
 	s.UpdateSnapshot(ctx, overlays, SnapshotChange{
-		reason:		UpdateReasonDidOpenFile,
-		fileChanges:	changes,
-		Documents:	[]lsproto.DocumentUri{uri},
+		reason:      UpdateReasonDidOpenFile,
+		fileChanges: changes,
+		Documents:   []lsproto.DocumentUri{uri},
 	})
 }
 
@@ -354,10 +354,10 @@ func (s *Session) SetContentMapperContributions(ctx context.Context, contributio
 	changes, overlays := s.flushChangesLocked(ctx)
 	s.pendingFileChangesMu.Unlock()
 	s.UpdateSnapshot(ctx, overlays, SnapshotChange{
-		reason:				UpdateReasonDidChangeContentMapperContributions,
-		fileChanges:			changes,
-		contentMapperContributions:	&contributions,
-		ConfiguredProjectDocuments:	documentURIs,
+		reason:                     UpdateReasonDidChangeContentMapperContributions,
+		fileChanges:                changes,
+		contentMapperContributions: &contributions,
+		ConfiguredProjectDocuments: documentURIs,
 	})
 	_ = s.updateContentMapperRegistrations(ctx, s.Snapshot())
 }
@@ -367,8 +367,8 @@ func (s *Session) DidCloseFile(ctx context.Context, uri lsproto.DocumentUri) {
 	s.scheduleIdleCacheClean()
 	s.pendingFileChangesMu.Lock()
 	s.pendingFileChanges = append(s.pendingFileChanges, FileChange{
-		Kind:	FileChangeKindClose,
-		URI:	uri,
+		Kind: FileChangeKindClose,
+		URI:  uri,
 	})
 	s.pendingFileChangesMu.Unlock()
 	s.ScheduleSnapshotUpdate(UpdateReasonDidCloseFile)
@@ -379,10 +379,10 @@ func (s *Session) DidChangeFile(ctx context.Context, uri lsproto.DocumentUri, ve
 	s.scheduleIdleCacheClean()
 	s.pendingFileChangesMu.Lock()
 	s.pendingFileChanges = append(s.pendingFileChanges, FileChange{
-		Kind:		FileChangeKindChange,
-		URI:		uri,
-		Version:	version,
-		Changes:	changes,
+		Kind:    FileChangeKindChange,
+		URI:     uri,
+		Version: version,
+		Changes: changes,
 	})
 	s.pendingFileChangesMu.Unlock()
 
@@ -414,8 +414,8 @@ func (s *Session) DidSaveFile(ctx context.Context, uri lsproto.DocumentUri) {
 	s.pendingFileChangesMu.Lock()
 	defer s.pendingFileChangesMu.Unlock()
 	s.pendingFileChanges = append(s.pendingFileChanges, FileChange{
-		Kind:	FileChangeKindSave,
-		URI:	uri,
+		Kind: FileChangeKindSave,
+		URI:  uri,
 	})
 }
 
@@ -436,11 +436,11 @@ func (s *Session) DidChangeWatchedFiles(ctx context.Context, changes []*lsproto.
 		case lsproto.FileChangeTypeDeleted:
 			kind = FileChangeKindWatchDelete
 		default:
-			continue	// Ignore unknown change types.
+			continue // Ignore unknown change types.
 		}
 		fileChanges = append(fileChanges, FileChange{
-			Kind:	kind,
-			URI:	change.Uri,
+			Kind: kind,
+			URI:  change.Uri,
 		})
 
 		if !hasConfigChange && configFileRegistry.isTracked(change.Uri.PathKey(s.caseSensitivity)) {
@@ -500,8 +500,8 @@ func (s *Session) DidChangeWatchedFiles(ctx context.Context, changes []*lsproto.
 func (s *Session) DidChangeCompilerOptionsForInferredProjects(ctx context.Context, options *core.CompilerOptions) {
 	s.compilerOptionsForInferredProjects = options
 	s.UpdateSnapshot(ctx, s.fs.Overlays(), SnapshotChange{
-		reason:					UpdateReasonDidChangeCompilerOptionsForInferredProjects,
-		compilerOptionsForInferredProjects:	options,
+		reason:                             UpdateReasonDidChangeCompilerOptionsForInferredProjects,
+		compilerOptionsForInferredProjects: options,
 	})
 }
 
@@ -629,10 +629,10 @@ func (s *Session) ScheduleSnapshotUpdate(reason UpdateReason) {
 		}
 
 		s.UpdateSnapshot(ctx, overlays, SnapshotChange{
-			reason:		reason,
-			fileChanges:	fileChanges,
-			ataChanges:	ataChanges,
-			newConfig:	newConfig,
+			reason:      reason,
+			fileChanges: fileChanges,
+			ataChanges:  ataChanges,
+			newConfig:   newConfig,
 		})
 	})
 }
@@ -691,11 +691,11 @@ func (s *Session) scheduleIdleCacheClean() {
 		ctx := s.backgroundContext()
 		fileChanges, overlays, ataChanges, newConfig := s.flushChanges(ctx)
 		s.UpdateSnapshot(ctx, overlays, SnapshotChange{
-			reason:		UpdateReasonIdleCleanDiskCache,
-			fileChanges:	fileChanges,
-			ataChanges:	ataChanges,
-			newConfig:	newConfig,
-			cleanFileCache:	true,
+			reason:         UpdateReasonIdleCleanDiskCache,
+			fileChanges:    fileChanges,
+			ataChanges:     ataChanges,
+			newConfig:      newConfig,
+			cleanFileCache: true,
 		})
 
 		go func() { runtime.GC() }()
@@ -774,7 +774,7 @@ func (s *Session) sendPerformanceTelemetry(ctx context.Context) {
 
 	// Read Go runtime metrics in a single call
 	const (
-		sMemoryUsedBytes	= iota
+		sMemoryUsedBytes = iota
 		sGoMemLimit
 		sGoGCPercent
 		sHeapGoalBytes
@@ -810,11 +810,11 @@ func (s *Session) sendPerformanceTelemetry(ctx context.Context) {
 	gometrics.Read(samples)
 
 	measurements := &lsproto.PerformanceStatsTelemetryMeasurements{
-		OpenFileCount:		float64(len(snapshot.overlays())),
-		UptimeSeconds:		time.Since(s.startTime).Seconds(),
-		ProjectCount:		float64(len(snapshot.ProjectCollection.Projects())),
-		ConfigCount:		float64(len(snapshot.ConfigFileRegistry.configs)),
-		CachedDiskFileCount:	float64(len(snapshot.fs.cacheFiles)),
+		OpenFileCount:       float64(len(snapshot.overlays())),
+		UptimeSeconds:       time.Since(s.startTime).Seconds(),
+		ProjectCount:        float64(len(snapshot.ProjectCollection.Projects())),
+		ConfigCount:         float64(len(snapshot.ConfigFileRegistry.configs)),
+		CachedDiskFileCount: float64(len(snapshot.fs.cacheFiles)),
 	}
 
 	readUint64 := func(s gometrics.Sample) float64 {
@@ -945,9 +945,9 @@ func (s *Session) collectProjectInfoTelemetry(project *Project) lsproto.Telemetr
 	}
 
 	props := map[string]string{
-		"configFileName":	configFileName,
-		"projectType":		projectType,
-		"version":		core.Version(),
+		"configFileName": configFileName,
+		"projectType":    projectType,
+		"version":        core.Version(),
 	}
 
 	// Compiler options — same approach as Strada's convertCompilerOptionsForTelemetry:
@@ -997,8 +997,8 @@ func (s *Session) collectProjectInfoTelemetry(project *Project) lsproto.Telemetr
 
 	return lsproto.TelemetryEvent{
 		ProjectInfoTelemetryEvent: &lsproto.ProjectInfoTelemetryEvent{
-			Properties:	props,
-			Measurements:	countFileStats(project.Program.GetSourceFiles()),
+			Properties:   props,
+			Measurements: countFileStats(project.Program.GetSourceFiles()),
 		},
 	}
 }
@@ -1070,11 +1070,11 @@ func (s *Session) getSnapshot(
 		// If there are pending file changes, we need to update the snapshot.
 		// Sending the requested URI ensures that the project for this URI is loaded.
 		return s.updateSnapshot(ctx, overlays, SnapshotChange{
-			reason:			UpdateReasonRequestedLanguageServicePendingChanges,
-			fileChanges:		fileChanges,
-			ataChanges:		ataChanges,
-			newConfig:		newConfig,
-			ResourceRequest:	request,
+			reason:          UpdateReasonRequestedLanguageServicePendingChanges,
+			fileChanges:     fileChanges,
+			ataChanges:      ataChanges,
+			newConfig:       newConfig,
+			ResourceRequest: request,
 		}, callerRef)
 	}
 	// If there are no pending file changes, we can try to use the current snapshot.
@@ -1121,8 +1121,8 @@ func (s *Session) getSnapshot(
 
 	s.snapshotMu.RUnlock()
 	return s.updateSnapshot(ctx, overlays, SnapshotChange{
-		reason:			updateReason,
-		ResourceRequest:	request,
+		reason:          updateReason,
+		ResourceRequest: request,
 	}, callerRef)
 }
 
@@ -1167,7 +1167,7 @@ func (s *Session) GetProjectsForFile(ctx context.Context, uri lsproto.DocumentUr
 	snapshot := s.getSnapshot(
 		ctx,
 		ResourceRequest{ConfiguredProjectDocuments: []lsproto.DocumentUri{uri}},
-		false,	/*callerRef*/
+		false, /*callerRef*/
 	)
 
 	// !!! TODO: sheetal:  Get other projects that contain the file with symlink
@@ -1184,10 +1184,10 @@ func (s *Session) GetLanguageServicesForDocumentsLoadingProjectTree(ctx context.
 	snapshot := s.getSnapshot(
 		ctx,
 		ResourceRequest{
-			Documents:	uris,
-			ProjectTree:	&ProjectTreeRequest{},
+			Documents:   uris,
+			ProjectTree: &ProjectTreeRequest{},
 		},
-		false,	/*callerRef*/
+		false, /*callerRef*/
 	)
 
 	activeFile := ""
@@ -1212,7 +1212,7 @@ func (s *Session) GetLanguageServiceForProjectWithFile(ctx context.Context, proj
 	snapshot := s.getSnapshot(
 		ctx,
 		ResourceRequest{Projects: []ID{project.ID()}},
-		false,	/*callerRef*/
+		false, /*callerRef*/
 	)
 	// Ensure we have updated project
 	project = snapshot.ProjectCollection.GetProject(project.ID())
@@ -1237,7 +1237,7 @@ func (s *Session) WithSnapshotLoadingProjectTree(
 	snapshot := s.getSnapshot(
 		ctx,
 		ResourceRequest{ProjectTree: &ProjectTreeRequest{requestedProjectTrees}},
-		true,	/*callerRef*/
+		true, /*callerRef*/
 	)
 	defer snapshot.Deref()
 	fn(snapshot)
@@ -1251,7 +1251,7 @@ func (s *Session) WithSnapshotForDocument(
 	snapshot := s.getSnapshot(
 		ctx,
 		ResourceRequest{Documents: []lsproto.DocumentUri{uri}},
-		true,	/*callerRef*/
+		true, /*callerRef*/
 	)
 	defer snapshot.Deref()
 	fn(snapshot)
@@ -1264,8 +1264,8 @@ func (s *Session) WithSnapshotForDocument(
 // with the request-level snapshot instead.
 func (s *Session) GetCurrentLanguageServiceWithAutoImports(ctx context.Context, uri lsproto.DocumentUri) (*ls.LanguageService, error) {
 	snapshot := s.getSnapshot(ctx, ResourceRequest{
-		Documents:	[]lsproto.DocumentUri{uri},
-		AutoImports:	uri,
+		Documents:   []lsproto.DocumentUri{uri},
+		AutoImports: uri,
 	}, false /*callerRef*/)
 	project := snapshot.GetDefaultProject(uri)
 	if project == nil {
@@ -1952,7 +1952,7 @@ func (s *Session) publishProgramDiagnostics(oldSnapshot *Snapshot, newSnapshot *
 			continue
 		}
 		if !oldProjects.Has(projectID) {
-			continue	// Handled by added project case above
+			continue // Handled by added project case above
 		}
 		configuredID, _ := newProject.ID().Configured()
 		oldProject, _ := oldProjects.Get(projectID)
@@ -1987,8 +1987,8 @@ func (s *Session) publishProjectDiagnostics(ctx context.Context, configFileName 
 	}
 
 	if err := s.client.PublishDiagnostics(ctx, &lsproto.PublishDiagnosticsParams{
-		Uri:		lsconv.FileNameToDocumentURI(configFileName),
-		Diagnostics:	lspDiagnostics,
+		Uri:         lsconv.FileNameToDocumentURI(configFileName),
+		Diagnostics: lspDiagnostics,
 	}); err != nil && s.options.LoggingEnabled {
 		s.logger.Logf("Error publishing diagnostics: %v", err)
 	}
@@ -2036,12 +2036,12 @@ func (s *Session) triggerATAForUpdatedProjects(newSnapshot *Snapshot) {
 
 				typingsInfo := project.ComputeTypingsInfo()
 				request := &ata.TypingsInstallRequest{
-					ProjectID:		project.ID(),
-					TypingsInfo:		&typingsInfo,
-					FileNames:		core.Map(project.Program.GetSourceFiles(), func(file *ast.SourceFile) tspath.RootedFilePath { return file.FileName() }),
-					ProjectRootPath:	project.projectDirectory,
-					FS:			s.fs,
-					Logger:			logTree,
+					ProjectID:       project.ID(),
+					TypingsInfo:     &typingsInfo,
+					FileNames:       core.Map(project.Program.GetSourceFiles(), func(file *ast.SourceFile) tspath.RootedFilePath { return file.FileName() }),
+					ProjectRootPath: project.projectDirectory,
+					FS:              s.fs,
+					Logger:          logTree,
 				}
 
 				projectDisplayName := project.DisplayName(s.options.CurrentDirectory)
@@ -2062,10 +2062,10 @@ func (s *Session) triggerATAForUpdatedProjects(newSnapshot *Snapshot) {
 						s.pendingATAChangesMu.Lock()
 						defer s.pendingATAChangesMu.Unlock()
 						s.pendingATAChanges[project.ID()] = &ATAStateChange{
-							TypingsInfo:		&typingsInfo,
-							TypingsFiles:		result.TypingsFiles,
-							TypingsFilesToWatch:	result.FilesToWatch,
-							Logs:			logTree,
+							TypingsInfo:         &typingsInfo,
+							TypingsFiles:        result.TypingsFiles,
+							TypingsFilesToWatch: result.FilesToWatch,
+							Logs:                logTree,
 						}
 						s.ScheduleDiagnosticsRefresh()
 					}
@@ -2133,9 +2133,9 @@ func (s *Session) warmAutoImportCache(ctx context.Context, change SnapshotChange
 		defer newSnapshot.Deref()
 
 		warmChange := SnapshotChange{
-			reason:		UpdateReasonRequestedLanguageServiceWithAutoImports,
-			Documents:	[]lsproto.DocumentUri{changedFile},
-			AutoImports:	changedFile,
+			reason:      UpdateReasonRequestedLanguageServiceWithAutoImports,
+			Documents:   []lsproto.DocumentUri{changedFile},
+			AutoImports: changedFile,
 		}
 		clonedSnapshot := newSnapshot.Clone(warmCtx, warmChange, newSnapshot.overlays(), s.logger, s.client)
 

@@ -26,18 +26,18 @@ export function foo(position: -1 | 0 | 1) {
 	}), content)
 	defer done()
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:			"case -1: ...",
-					InsertText:		new("case -1:$1\ncase 0:$2\ncase 1:$3"),
-					SortText:		new(string(ls.SortTextGlobalsOrKeywords)),
-					InsertTextFormat:	new(lsproto.InsertTextFormatSnippet),
+					Label:            "case -1: ...",
+					InsertText:       new("case -1:$1\ncase 0:$2\ncase 1:$3"),
+					SortText:         new(string(ls.SortTextGlobalsOrKeywords)),
+					InsertTextFormat: new(lsproto.InsertTextFormatSnippet),
 				},
 			},
 		},

@@ -15,60 +15,60 @@ import (
 func TestAutoImportQuotedModuleSpecifier(t *testing.T) {
 	t.Parallel()
 	for _, quote := range []struct {
-		preference	lsutil.QuotePreference
-		specifier	string
+		preference lsutil.QuotePreference
+		specifier  string
 	}{
 		{lsutil.QuotePreferenceSingle, `'dep/a\'b"c'`},
 		{lsutil.QuotePreferenceDouble, `"dep/a'b\"c"`},
 	} {
 		for _, test := range []struct {
-			name		string
-			extension	string
-			declaration	string
-			usage		string
-			result		string
-			statement	string
-			snippet		bool
+			name        string
+			extension   string
+			declaration string
+			usage       string
+			result      string
+			statement   string
+			snippet     bool
 		}{
 			{
-				name:		"named",
-				extension:	"mts",
-				declaration:	"export class Foo {}",
-				usage:		"Foo/**/;",
-				result:		"import { Foo } from %s;\n\nFoo;",
-				statement:	"import { Foo$1 } from %s;",
-				snippet:	true,
+				name:        "named",
+				extension:   "mts",
+				declaration: "export class Foo {}",
+				usage:       "Foo/**/;",
+				result:      "import { Foo } from %s;\n\nFoo;",
+				statement:   "import { Foo$1 } from %s;",
+				snippet:     true,
 			},
 			{
-				name:		"namedNoSnippet",
-				extension:	"mts",
-				declaration:	"export class Foo {}",
-				usage:		"Foo/**/;",
-				result:		"import { Foo } from %s;\n\nFoo;",
-				statement:	"import { Foo } from %s;",
+				name:        "namedNoSnippet",
+				extension:   "mts",
+				declaration: "export class Foo {}",
+				usage:       "Foo/**/;",
+				result:      "import { Foo } from %s;\n\nFoo;",
+				statement:   "import { Foo } from %s;",
 			},
 			{
-				name:		"default",
-				extension:	"mts",
-				declaration:	"export default class Foo {}",
-				usage:		"Foo/**/;",
-				result:		"import Foo from %s;\n\nFoo;",
-				statement:	"import Foo$1 from %s;",
-				snippet:	true,
+				name:        "default",
+				extension:   "mts",
+				declaration: "export default class Foo {}",
+				usage:       "Foo/**/;",
+				result:      "import Foo from %s;\n\nFoo;",
+				statement:   "import Foo$1 from %s;",
+				snippet:     true,
 			},
 			{
-				name:		"require",
-				extension:	"cjs",
-				declaration:	"export class Foo {}",
-				usage:		"Foo/**/;",
-				result:		"const { Foo } = require(%s);\n\nFoo;",
+				name:        "require",
+				extension:   "cjs",
+				declaration: "export class Foo {}",
+				usage:       "Foo/**/;",
+				result:      "const { Foo } = require(%s);\n\nFoo;",
 			},
 			{
-				name:		"jsdoc",
-				extension:	"js",
-				declaration:	"export interface Foo {}",
-				usage:		"/** @type {Foo/**/} */\nlet value;",
-				result:		"/** @type {import(%s).Foo} */\nlet value;",
+				name:        "jsdoc",
+				extension:   "js",
+				declaration: "export interface Foo {}",
+				usage:       "/** @type {Foo/**/} */\nlet value;",
+				result:      "/** @type {import(%s).Foo} */\nlet value;",
 			},
 		} {
 			t.Run(string(quote.preference)+"/"+test.name, func(t *testing.T) {
@@ -120,15 +120,15 @@ func TestAutoImportQuotedModuleSpecifier(t *testing.T) {
 					allExpected = expected + "\n" + strings.ReplaceAll(expected, "value", "other")
 				}
 				f.VerifyCodeFixAll(t, fourslash.VerifyCodeFixAllOptions{
-					FixID:		"fixMissingImport",
-					NewFileContent:	allExpected,
+					FixID:          "fixMissingImport",
+					NewFileContent: allExpected,
 				})
 
 				f.VerifyApplyCodeActionFromCompletion(t, new("completion"), &fourslash.ApplyCodeActionFromCompletionOptions{
-					Name:			"Foo",
-					Source:			`dep/a'b"c`,
-					UserPreferences:	&preferences,
-					NewFileContent:		new(expected),
+					Name:            "Foo",
+					Source:          `dep/a'b"c`,
+					UserPreferences: &preferences,
+					NewFileContent:  new(expected),
 				})
 
 				if test.statement != "" {
@@ -140,21 +140,21 @@ func TestAutoImportQuotedModuleSpecifier(t *testing.T) {
 						insertTextFormat = new(lsproto.InsertTextFormatSnippet)
 					}
 					f.VerifyCompletions(t, "statement", &fourslash.CompletionsExpectedList{
-						IsIncomplete:	false,
+						IsIncomplete: false,
 						ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-							CommitCharacters:	&[]string{},
-							EditRange:		Ignored,
+							CommitCharacters: &[]string{},
+							EditRange:        Ignored,
 						},
 						Items: &fourslash.CompletionsExpectedItems{
 							Includes: []fourslash.CompletionsExpectedItem{
 								&lsproto.CompletionItem{
-									Label:			"Foo",
-									InsertText:		new(statement),
-									InsertTextFormat:	insertTextFormat,
+									Label:            "Foo",
+									InsertText:       new(statement),
+									InsertTextFormat: insertTextFormat,
 									TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 										TextEdit: &lsproto.TextEdit{
-											NewText:	statement,
-											Range:		f.Ranges()[0].LSRange,
+											NewText: statement,
+											Range:   f.Ranges()[0].LSRange,
 										},
 									},
 									Data: &lsproto.CompletionItemData{

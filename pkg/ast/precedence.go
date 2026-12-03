@@ -10,7 +10,7 @@ const (
 	// Expression:
 	//     AssignmentExpression
 	//     Expression `,` AssignmentExpression
-	OperatorPrecedenceComma	OperatorPrecedence	= iota
+	OperatorPrecedenceComma OperatorPrecedence = iota
 	// NOTE: `Spread` is higher than `Comma` due to how it is parsed in |ElementList|
 	// SpreadElement:
 	//     `...` AssignmentExpression
@@ -169,9 +169,9 @@ const (
 	// PrimaryExpression:
 	//     CoverParenthesizedExpressionAndArrowParameterList
 	OperatorPrecedenceParentheses
-	OperatorPrecedenceLowest	= OperatorPrecedenceComma
-	OperatorPrecedenceHighest	= OperatorPrecedenceParentheses
-	OperatorPrecedenceDisallowComma	= OperatorPrecedenceYield
+	OperatorPrecedenceLowest        = OperatorPrecedenceComma
+	OperatorPrecedenceHighest       = OperatorPrecedenceParentheses
+	OperatorPrecedenceDisallowComma = OperatorPrecedenceYield
 	// ShortCircuitExpression:
 	//     LogicalORExpression
 	//     CoalesceExpression
@@ -180,10 +180,10 @@ const (
 	// CoalesceExpressionHead:
 	//     CoalesceExpression
 	//     BitwiseORExpression
-	OperatorPrecedenceCoalesce	= OperatorPrecedenceLogicalOR
+	OperatorPrecedenceCoalesce = OperatorPrecedenceLogicalOR
 	// -1 is lower than all other precedences. Returning it will cause binary expression
 	// parsing to stop.
-	OperatorPrecedenceInvalid	OperatorPrecedence	= -1
+	OperatorPrecedenceInvalid OperatorPrecedence = -1
 )
 
 func getOperator(expression *Expression) Kind {
@@ -214,9 +214,9 @@ func GetExpressionPrecedence(expression *Expression) OperatorPrecedence {
 type OperatorPrecedenceFlags int
 
 const (
-	OperatorPrecedenceFlagsNone			OperatorPrecedenceFlags	= 0
-	OperatorPrecedenceFlagsNewWithoutArguments	OperatorPrecedenceFlags	= 1 << 0
-	OperatorPrecedenceFlagsOptionalChain		OperatorPrecedenceFlags	= 1 << 1
+	OperatorPrecedenceFlagsNone                OperatorPrecedenceFlags = 0
+	OperatorPrecedenceFlagsNewWithoutArguments OperatorPrecedenceFlags = 1 << 0
+	OperatorPrecedenceFlagsOptionalChain       OperatorPrecedenceFlags = 1 << 1
 )
 
 // Gets the precedence of an operator
@@ -410,7 +410,7 @@ const (
 	//   ConditionalTypeNode[Extends]:
 	//       [~Extends] UnionTypeNode `extends` Type[+Extends] `?` Type[~Extends] `:` Type[~Extends]
 	//
-	TypePrecedenceConditional	TypePrecedence	= iota
+	TypePrecedenceConditional TypePrecedence = iota
 
 	// JSDoc precedence (optional and variadic types)
 	//
@@ -646,8 +646,8 @@ const (
 	//
 	TypePrecedenceNonArray
 
-	TypePrecedenceLowest	= TypePrecedenceConditional
-	TypePrecedenceHighest	= TypePrecedenceNonArray
+	TypePrecedenceLowest  = TypePrecedenceConditional
+	TypePrecedenceHighest = TypePrecedenceNonArray
 )
 
 // Gets the precedence of a TypeNode

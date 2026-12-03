@@ -31,8 +31,8 @@ func TestMappedOutputMappingsJSON(t *testing.T) {
 	t.Parallel()
 
 	output := contentmapper.MappedOutput{
-		Text:		"abcde",
-		Extension:	".ts",
+		Text:      "abcde",
+		Extension: ".ts",
 		Mappings: []contentmapper.SpanMapSegment{
 			{0, 3, 10, 3, int32(spanmap.KindVerbatim)},
 			{3, 2, 20, 2, int32(spanmap.KindAlias), int32(spanmap.FeatureNone)},
@@ -109,17 +109,17 @@ func (fakeMapper) HandleRequest(ctx context.Context, method string, params json.
 			return nil, err
 		}
 		mappings := spanmap.New([]spanmap.Segment{{
-			VirtualEnd:	core.TextPos(len(p.Content)),
-			OriginalEnd:	core.TextPos(len(p.Content)),
-			Kind:		spanmap.KindVerbatim,
+			VirtualEnd:  core.TextPos(len(p.Content)),
+			OriginalEnd: core.TextPos(len(p.Content)),
+			Kind:        spanmap.KindVerbatim,
 		}}).Tuples()
 		return contentmapper.TransformResult{
-			Text:	p.Content, Extension: ".ts", Mappings: mappings,
+			Text: p.Content, Extension: ".ts", Mappings: mappings,
 			Diagnostics: []contentmapper.Diagnostic{{
-				MessageText:	"boom",
-				Start:		0,
-				Length:		min(3, len(p.Content)),
-				Code:		9999,
+				MessageText: "boom",
+				Start:       0,
+				Length:      min(3, len(p.Content)),
+				Code:        9999,
 			}},
 		}, nil
 	default:
@@ -128,14 +128,14 @@ func (fakeMapper) HandleRequest(ctx context.Context, method string, params json.
 }
 
 type unicodeMapper struct {
-	encoding	contentmapper.PositionEncoding
-	source		*string
+	encoding contentmapper.PositionEncoding
+	source   *string
 }
 
 func protocolDiagnosticDirectives(directives []contentmapper.MappedDiagnosticDirective, unused ...contentmapper.UnusedExpectDirectiveDiagnostic) *contentmapper.DiagnosticDirectives {
 	return &contentmapper.DiagnosticDirectives{
-		UnusedExpectDirectiveDiagnostics:	unused,
-		Directives:				directives,
+		UnusedExpectDirectiveDiagnostics: unused,
+		Directives:                       directives,
 	}
 }
 
@@ -174,21 +174,21 @@ func (m unicodeMapper) HandleRequest(ctx context.Context, method string, params 
 			{int32(emojiLength), int32(textLength - emojiLength), int32(emojiLength), int32(textLength - emojiLength), int32(spanmap.KindVerbatim)},
 		}
 		return contentmapper.TransformResult{
-			Text:		p.Content,
-			Extension:	".ts",
-			Mappings:	mappings,
+			Text:      p.Content,
+			Extension: ".ts",
+			Mappings:  mappings,
 			DiagnosticDirectives: protocolDiagnosticDirectives([]contentmapper.MappedDiagnosticDirective{{
-				OriginalStart:	emojiLength,
-				OriginalLength:	textLength - emojiLength,
-				VirtualStart:	emojiLength,
-				VirtualEnd:	textLength,
-				Policy:		contentmapper.DiagnosticDirectivePolicyIgnore,
+				OriginalStart:  emojiLength,
+				OriginalLength: textLength - emojiLength,
+				VirtualStart:   emojiLength,
+				VirtualEnd:     textLength,
+				Policy:         contentmapper.DiagnosticDirectivePolicyIgnore,
 			}}),
 			Diagnostics: []contentmapper.Diagnostic{{
-				MessageText:	"after non-ASCII character",
-				Start:		emojiLength,
-				Length:		textLength - emojiLength,
-				Code:		1001,
+				MessageText: "after non-ASCII character",
+				Start:       emojiLength,
+				Length:      textLength - emojiLength,
+				Code:        1001,
 			}},
 		}, nil
 	default:
@@ -210,11 +210,11 @@ func (m invalidDiagnosticMapper) HandleRequest(ctx context.Context, method strin
 		return contentmapper.InitializeResult{PositionEncoding: m.encoding, DiagnosticSource: "mapper"}, nil
 	case contentmapper.MethodTransform:
 		return contentmapper.TransformResult{
-			Extension:	".ts",
+			Extension: ".ts",
 			Diagnostics: []contentmapper.Diagnostic{{
-				MessageText:	"invalid boundary",
-				Start:		1,
-				Code:		1002,
+				MessageText: "invalid boundary",
+				Start:       1,
+				Code:        1002,
 			}},
 		}, nil
 	default:
@@ -233,9 +233,9 @@ func (fakeMapper) HandleNotification(ctx context.Context, method string, params 
 // fakeSpawner serves each spawn request with an in-process mapper over a net.Pipe, counting spawns so
 // tests can assert process consolidation. When handler is nil it serves a fakeMapper.
 type fakeSpawner struct {
-	spawns	atomic.Int32
-	closes	atomic.Int32
-	handler	ipc.Handler
+	spawns  atomic.Int32
+	closes  atomic.Int32
+	handler ipc.Handler
 }
 
 type noOpProjectMapper struct{ ipc.Handler }
@@ -267,8 +267,8 @@ func (s *fakeSpawner) Spawn(command []string, dir string, stderr io.Writer) (io.
 
 type countingReadWriteCloser struct {
 	io.ReadWriteCloser
-	closes	*atomic.Int32
-	once	sync.Once
+	closes *atomic.Int32
+	once   sync.Once
 }
 
 func (c *countingReadWriteCloser) Close() error {
@@ -308,8 +308,8 @@ func TestHostLogging(t *testing.T) {
 	host := contentmapper.NewHostWithOptions(t.Context(), spawner, locale.Default, contentmapper.HostOptions{Logger: logger})
 	defer host.Close()
 	mapper := &contentmapper.Mapper{
-		Package:	"configured", Extensions: []string{".vue"},
-		Name:	"resolved", Version: "1.0.0", Exec: []string{"mapper"},
+		Package: "configured", Extensions: []string{".vue"},
+		Name: "resolved", Version: "1.0.0", Exec: []string{"mapper"},
 	}
 	_, err := host.Transform(mapper, contentmapper.Request{FileName: "/a.vue", Content: "export const x = 1;"})
 	assert.NilError(t, err)
@@ -331,8 +331,8 @@ func TestHostDiscardsStderrWithoutLogging(t *testing.T) {
 	host := contentmapper.NewHost(t.Context(), spawner, locale.Default)
 	defer host.Close()
 	mapper := &contentmapper.Mapper{
-		Package:	"configured", Extensions: []string{".vue"},
-		Name:	"resolved", Version: "1.0.0", Exec: []string{"mapper"},
+		Package: "configured", Extensions: []string{".vue"},
+		Name: "resolved", Version: "1.0.0", Exec: []string{"mapper"},
 	}
 	_, err := host.Transform(mapper, contentmapper.Request{FileName: "/a.vue", Content: "export const x = 1;"})
 	assert.NilError(t, err)
@@ -341,8 +341,8 @@ func TestHostDiscardsStderrWithoutLogging(t *testing.T) {
 func TestMapperDiagnosticName(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
-		mapper	*contentmapper.Mapper
-		want	string
+		mapper *contentmapper.Mapper
+		want   string
 	}{
 		{mapper: &contentmapper.Mapper{Package: "configured", Name: "resolved", ContributionID: "contributed"}, want: "resolved"},
 		{mapper: &contentmapper.Mapper{Package: "configured", ContributionID: "contributed"}, want: "configured"},
@@ -382,8 +382,8 @@ func TestHostClosesProcessWhenReadLoopFails(t *testing.T) {
 				assert.NilError(t, err)
 				assert.Equal(t, message.Method, contentmapper.MethodInitialize)
 				assert.NilError(t, protocol.WriteResponse(message.ID, contentmapper.InitializeResult{
-					PositionEncoding:	contentmapper.PositionEncodingUTF8,
-					DiagnosticSource:	"mapper",
+					PositionEncoding: contentmapper.PositionEncodingUTF8,
+					DiagnosticSource: "mapper",
 				}))
 				_, err = server.Write([]byte("oops\n"))
 				assert.NilError(t, err)
@@ -440,7 +440,7 @@ func TestHostReportsProcessExitBeforeInitialization(t *testing.T) {
 
 type exitedReadWriteCloser struct {
 	io.ReadWriteCloser
-	exitCode	int
+	exitCode int
 }
 
 func (c *exitedReadWriteCloser) ExitCode() (int, bool) {
@@ -449,7 +449,7 @@ func (c *exitedReadWriteCloser) ExitCode() (int, bool) {
 
 type exitOnCloseReadWriteCloser struct {
 	io.ReadWriteCloser
-	exited	atomic.Bool
+	exited atomic.Bool
 }
 
 func (c *exitOnCloseReadWriteCloser) Close() error {
@@ -463,8 +463,8 @@ func (c *exitOnCloseReadWriteCloser) ExitCode() (int, bool) {
 
 type closeSignalReadWriteCloser struct {
 	io.ReadWriteCloser
-	closed	chan<- struct{}
-	once	sync.Once
+	closed chan<- struct{}
+	once   sync.Once
 }
 
 func (c *closeSignalReadWriteCloser) Close() error {
@@ -486,13 +486,13 @@ func TestRunnerTransformDiagnosticDirectives(t *testing.T) {
 	}
 
 	result, err := transform(contentmapper.MappedOutput{
-		Text:	"virtual source", Extension: ".ts",
+		Text: "virtual source", Extension: ".ts",
 		DiagnosticDirectives: protocolDiagnosticDirectives([]contentmapper.MappedDiagnosticDirective{{
-			OriginalStart:	0,
-			OriginalLength:	9,
-			VirtualStart:	8,
-			VirtualEnd:	14,
-			Policy:		contentmapper.DiagnosticDirectivePolicyExpect,
+			OriginalStart:  0,
+			OriginalLength: 9,
+			VirtualStart:   8,
+			VirtualEnd:     14,
+			Policy:         contentmapper.DiagnosticDirectivePolicyExpect,
 		}}, contentmapper.UnusedExpectDirectiveDiagnostic{Code: 2578, MessageText: "Unused framework directive."}),
 	})
 	assert.NilError(t, err)
@@ -508,13 +508,13 @@ func TestRunnerTransformDiagnosticDirectives(t *testing.T) {
 	assert.Equal(t, directive.Source, "mapper")
 	unusedIndex := 1
 	result, err = transform(contentmapper.MappedOutput{
-		Text:	"virtual source", Extension: ".ts",
+		Text: "virtual source", Extension: ".ts",
 		DiagnosticDirectives: protocolDiagnosticDirectives([]contentmapper.MappedDiagnosticDirective{{
-			OriginalLength:			9,
-			VirtualStart:			8,
-			VirtualEnd:			14,
-			Policy:				contentmapper.DiagnosticDirectivePolicyExpect,
-			UnusedExpectDirectiveIndex:	&unusedIndex,
+			OriginalLength:             9,
+			VirtualStart:               8,
+			VirtualEnd:                 14,
+			Policy:                     contentmapper.DiagnosticDirectivePolicyExpect,
+			UnusedExpectDirectiveIndex: &unusedIndex,
 		}},
 			contentmapper.UnusedExpectDirectiveDiagnostic{Code: 1, MessageText: "first"},
 			contentmapper.UnusedExpectDirectiveDiagnostic{Code: 2, MessageText: "second"},
@@ -524,79 +524,79 @@ func TestRunnerTransformDiagnosticDirectives(t *testing.T) {
 	assert.Equal(t, result.DiagnosticDirectives[0].UnusedCode, int32(2))
 	assert.Equal(t, result.DiagnosticDirectives[0].UnusedMessageText, "second")
 	_, err = transform(contentmapper.MappedOutput{
-		Text:	"x", Extension: ".ts",
+		Text: "x", Extension: ".ts",
 		DiagnosticDirectives: protocolDiagnosticDirectives([]contentmapper.MappedDiagnosticDirective{{
-			OriginalStart:	-1,
-			Policy:		contentmapper.DiagnosticDirectivePolicyIgnore,
+			OriginalStart: -1,
+			Policy:        contentmapper.DiagnosticDirectivePolicyIgnore,
 		}}, contentmapper.UnusedExpectDirectiveDiagnostic{}),
 	})
 	assert.NilError(t, err)
 
 	invalid := []struct {
-		name		string
-		text		string
-		directives	[]contentmapper.MappedDiagnosticDirective
-		kind		contentmapper.DiagnosticDirectiveErrorKind
+		name       string
+		text       string
+		directives []contentmapper.MappedDiagnosticDirective
+		kind       contentmapper.DiagnosticDirectiveErrorKind
 	}{
 		{
-			name:	"invalid range",
-			text:	"x",
+			name: "invalid range",
+			text: "x",
 			directives: []contentmapper.MappedDiagnosticDirective{{
-				VirtualStart:	-1,
-				Policy:		contentmapper.DiagnosticDirectivePolicyIgnore,
+				VirtualStart: -1,
+				Policy:       contentmapper.DiagnosticDirectivePolicyIgnore,
 			}},
-			kind:	contentmapper.DiagnosticDirectiveErrorKindInvalidRange,
+			kind: contentmapper.DiagnosticDirectiveErrorKindInvalidRange,
 		},
 		{
-			name:	"unknown policy",
-			text:	"x",
+			name: "unknown policy",
+			text: "x",
 			directives: []contentmapper.MappedDiagnosticDirective{{
 				Policy: 2,
 			}},
-			kind:	contentmapper.DiagnosticDirectiveErrorKindInvalidPolicy,
+			kind: contentmapper.DiagnosticDirectiveErrorKindInvalidPolicy,
 		},
 		{
-			name:	"expect requires unused diagnostic",
-			text:	"x",
+			name: "expect requires unused diagnostic",
+			text: "x",
 			directives: []contentmapper.MappedDiagnosticDirective{{
 				Policy: contentmapper.DiagnosticDirectivePolicyExpect,
 			}},
-			kind:	contentmapper.DiagnosticDirectiveErrorKindExpectMissingUnusedDiagnostic,
+			kind: contentmapper.DiagnosticDirectiveErrorKindExpectMissingUnusedDiagnostic,
 		},
 		{
-			name:	"multiple unused diagnostics require index",
-			text:	"x",
+			name: "multiple unused diagnostics require index",
+			text: "x",
 			directives: []contentmapper.MappedDiagnosticDirective{{
 				Policy: contentmapper.DiagnosticDirectivePolicyExpect,
 			}},
-			kind:	contentmapper.DiagnosticDirectiveErrorKindExpectMissingUnusedDiagnostic,
+			kind: contentmapper.DiagnosticDirectiveErrorKindExpectMissingUnusedDiagnostic,
 		},
 		{
-			name:	"original range out of bounds",
-			text:	"x",
+			name: "original range out of bounds",
+			text: "x",
 			directives: []contentmapper.MappedDiagnosticDirective{{
-				OriginalStart:	99,
-				Policy:		contentmapper.DiagnosticDirectivePolicyExpect,
+				OriginalStart: 99,
+				Policy:        contentmapper.DiagnosticDirectivePolicyExpect,
 			}},
-			kind:	contentmapper.DiagnosticDirectiveErrorKindInvalidRange,
+			kind: contentmapper.DiagnosticDirectiveErrorKindInvalidRange,
 		},
 		{
-			name:	"virtual range out of bounds",
-			text:	"x",
+			name: "virtual range out of bounds",
+			text: "x",
 			directives: []contentmapper.MappedDiagnosticDirective{{
-				VirtualStart:	99,
-				Policy:		contentmapper.DiagnosticDirectivePolicyIgnore,
+				VirtualStart: 99,
+				Policy:       contentmapper.DiagnosticDirectivePolicyIgnore,
 			}},
-			kind:	contentmapper.DiagnosticDirectiveErrorKindInvalidRange,
+			kind: contentmapper.DiagnosticDirectiveErrorKindInvalidRange,
 		},
 		{
-			name:	"overlap",
-			text:	"abc",
+			name: "overlap",
+			text: "abc",
 			directives: []contentmapper.MappedDiagnosticDirective{
 				{VirtualEnd: 2, Policy: contentmapper.DiagnosticDirectivePolicyIgnore},
 				{VirtualStart: 1, VirtualEnd: 3, Policy: contentmapper.DiagnosticDirectivePolicyIgnore},
 			},
-			kind:	contentmapper.DiagnosticDirectiveErrorKindOverlap,
+			kind: contentmapper.DiagnosticDirectiveErrorKindOverlap,
 		},
 	}
 	for _, test := range invalid {
@@ -619,27 +619,27 @@ func TestRunnerTransformDiagnosticDirectives(t *testing.T) {
 func TestMappedDiagnosticDirectiveJSON(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
-		name		string
-		directive	contentmapper.MappedDiagnosticDirective
-		want		string
+		name      string
+		directive contentmapper.MappedDiagnosticDirective
+		want      string
 	}{
 		{
-			name:	"ignore",
+			name: "ignore",
 			directive: contentmapper.MappedDiagnosticDirective{
-				VirtualStart:	8, VirtualEnd: 14,
-				OriginalStart:	0, OriginalLength: 9,
-				Policy:	contentmapper.DiagnosticDirectivePolicyIgnore,
+				VirtualStart: 8, VirtualEnd: 14,
+				OriginalStart: 0, OriginalLength: 9,
+				Policy: contentmapper.DiagnosticDirectivePolicyIgnore,
 			},
-			want:	`[0,9,8,14,0]`,
+			want: `[0,9,8,14,0]`,
 		},
 		{
-			name:	"expect",
+			name: "expect",
 			directive: contentmapper.MappedDiagnosticDirective{
-				VirtualStart:	8, VirtualEnd: 14,
-				OriginalStart:	0, OriginalLength: 9,
-				Policy:	contentmapper.DiagnosticDirectivePolicyExpect,
+				VirtualStart: 8, VirtualEnd: 14,
+				OriginalStart: 0, OriginalLength: 9,
+				Policy: contentmapper.DiagnosticDirectivePolicyExpect,
 			},
-			want:	`[0,9,8,14,1]`,
+			want: `[0,9,8,14,1]`,
 		},
 	}
 	for _, test := range tests {
@@ -669,10 +669,10 @@ func TestMappedDiagnosticDirectiveJSON(t *testing.T) {
 			{Code: 2, MessageText: "second"},
 		},
 		Directives: []contentmapper.MappedDiagnosticDirective{{
-			OriginalStart:	2, OriginalLength: 3,
-			VirtualStart:	5, VirtualEnd: 9,
-			Policy:				contentmapper.DiagnosticDirectivePolicyExpect,
-			UnusedExpectDirectiveIndex:	&unusedIndex,
+			OriginalStart: 2, OriginalLength: 3,
+			VirtualStart: 5, VirtualEnd: 9,
+			Policy:                     contentmapper.DiagnosticDirectivePolicyExpect,
+			UnusedExpectDirectiveIndex: &unusedIndex,
 		}},
 	}
 	data, err := json.Marshal(diagnosticDirectives)
@@ -687,13 +687,13 @@ func TestRunnerTransformSupplementalOutputs(t *testing.T) {
 	t.Parallel()
 	host := contentmapper.NewHost(t.Context(), &fakeSpawner{handler: responseMapper{response: func(p contentmapper.TransformParams) any {
 		return contentmapper.TransformResult{
-			Text:	"export default 1;", Extension: ".ts",
+			Text: "export default 1;", Extension: ".ts",
 			Supplemental: []contentmapper.SupplementalOutput{
 				{
-					Text:	"declare const first: string;", Extension: ".ts",
+					Text: "declare const first: string;", Extension: ".ts",
 					DiagnosticDirectives: protocolDiagnosticDirectives([]contentmapper.MappedDiagnosticDirective{{
-						VirtualEnd:	7,
-						Policy:		contentmapper.DiagnosticDirectivePolicyIgnore,
+						VirtualEnd: 7,
+						Policy:     contentmapper.DiagnosticDirectivePolicyIgnore,
 					}}),
 				},
 				{Text: "declare const second: number;", Extension: ".mjs"},
@@ -718,11 +718,11 @@ func TestRunnerTransformInvalidSupplementalDiagnosticDirective(t *testing.T) {
 	t.Parallel()
 	host := contentmapper.NewHost(t.Context(), &fakeSpawner{handler: responseMapper{response: func(p contentmapper.TransformParams) any {
 		return contentmapper.TransformResult{
-			Text:	"export {};", Extension: ".ts",
+			Text: "export {};", Extension: ".ts",
 			Supplemental: []contentmapper.SupplementalOutput{
 				{Text: "export {};", Extension: ".ts"},
 				{
-					Text:	"export {};", Extension: ".ts",
+					Text: "export {};", Extension: ".ts",
 					DiagnosticDirectives: protocolDiagnosticDirectives([]contentmapper.MappedDiagnosticDirective{{
 						Policy: contentmapper.DiagnosticDirectivePolicyExpect,
 					}}),
@@ -747,16 +747,16 @@ func TestRunnerTransformSpanMapTuples(t *testing.T) {
 		t.Run(fmt.Sprintf("supplemental=%t", supplemental), func(t *testing.T) {
 			t.Parallel()
 			output := contentmapper.MappedOutput{
-				Text:		"abcde",
-				Extension:	".ts",
-				Mappings:	[]contentmapper.SpanMapSegment{{0, 1, 0, 1}},
+				Text:      "abcde",
+				Extension: ".ts",
+				Mappings:  []contentmapper.SpanMapSegment{{0, 1, 0, 1}},
 			}
 			host := contentmapper.NewHost(t.Context(), &fakeSpawner{handler: responseMapper{response: func(p contentmapper.TransformParams) any {
 				canonical := contentmapper.MappedOutput{Text: "abcde", Extension: ".ts"}
 				if supplemental {
 					return contentmapper.TransformResult{
-						MappedOutput:	canonical,
-						Supplemental:	[]contentmapper.SupplementalOutput{{MappedOutput: output}},
+						MappedOutput: canonical,
+						Supplemental: []contentmapper.SupplementalOutput{{MappedOutput: output}},
 					}
 				}
 				return contentmapper.TransformResult{MappedOutput: output}
@@ -783,8 +783,8 @@ func TestRunnerRejectsInvalidVirtualExtension(t *testing.T) {
 						supplementalOutputs = []contentmapper.SupplementalOutput{{Text: "export {};", Extension: extension}}
 					}
 					return contentmapper.TransformResult{
-						Text:	"export {};", Extension: canonicalExtension,
-						Supplemental:	supplementalOutputs,
+						Text: "export {};", Extension: canonicalExtension,
+						Supplemental: supplementalOutputs,
 					}
 				}}}, locale.Default)
 				defer host.Close()
@@ -862,8 +862,8 @@ func TestRunnerRejectsInvalidDiagnosticSource(t *testing.T) {
 func TestRunnerRejectsPositionsInsideUnicodeCharacters(t *testing.T) {
 	t.Parallel()
 	for _, test := range []struct {
-		encoding	contentmapper.PositionEncoding
-		content		string
+		encoding contentmapper.PositionEncoding
+		content  string
 	}{
 		{encoding: contentmapper.PositionEncodingUTF8, content: "é"},
 		{encoding: contentmapper.PositionEncodingUTF16, content: "😀"},
@@ -936,28 +936,28 @@ func TestRunnerLeaseLifecycle(t *testing.T) {
 
 // recordingMapper captures project configuration and lifecycle requests for host protocol tests.
 type recordingMapper struct {
-	mu			sync.Mutex
-	received		string
-	receivedOptions		string
-	receivedLocale		string
-	projectHandles		[]string
-	closedHandles		[]string
-	transformHandle		string
-	transformParams		string
-	watchedFiles		[]string
-	configIdentity		*string
-	dynamicConfig		bool
-	optionDiagnostics	[]contentmapper.OptionDiagnosticResult
+	mu                sync.Mutex
+	received          string
+	receivedOptions   string
+	receivedLocale    string
+	projectHandles    []string
+	closedHandles     []string
+	transformHandle   string
+	transformParams   string
+	watchedFiles      []string
+	configIdentity    *string
+	dynamicConfig     bool
+	optionDiagnostics []contentmapper.OptionDiagnosticResult
 }
 
 type blockingMapper struct {
 	recordingMapper
-	method	string
-	started	chan struct{}
-	proceed	chan struct{}
+	method  string
+	started chan struct{}
+	proceed chan struct{}
 }
 
-func (*recordingMapper) handlesProjects()	{}
+func (*recordingMapper) handlesProjects() {}
 
 func (m *blockingMapper) HandleRequest(ctx context.Context, method string, params json.Value) (any, error) {
 	if method == m.method {
@@ -1010,9 +1010,9 @@ func (m *recordingMapper) HandleRequest(ctx context.Context, method string, para
 			configIdentity = *configIdentityOverride
 		}
 		return contentmapper.OpenProjectResult{
-			ConfigIdentity:		configIdentity,
-			WatchedFiles:		watchedFiles,
-			OptionDiagnostics:	optionDiagnostics,
+			ConfigIdentity:    configIdentity,
+			WatchedFiles:      watchedFiles,
+			OptionDiagnostics: optionDiagnostics,
 		}, nil
 	case contentmapper.MethodCloseProject:
 		var p contentmapper.CloseProjectParams
@@ -1046,13 +1046,13 @@ func TestProjectLifecycle(t *testing.T) {
 	defer host.Close()
 
 	staticMapper := &contentmapper.Mapper{
-		Options:	[]byte(`{"mode":"static"}`),
-		Name:		"static", Version: "1.0.0", Exec: []string{"mapper"},
+		Options: []byte(`{"mode":"static"}`),
+		Name:    "static", Version: "1.0.0", Exec: []string{"mapper"},
 	}
 	staticProject := host.Project(contentmapper.ProjectSpec{
-		ConfigFileName:		"/repo/tsconfig.json",
-		Mappers:		[]*contentmapper.Mapper{staticMapper},
-		CompilerOptions:	&core.CompilerOptions{},
+		ConfigFileName:  "/repo/tsconfig.json",
+		Mappers:         []*contentmapper.Mapper{staticMapper},
+		CompilerOptions: &core.CompilerOptions{},
 	})
 	assert.Equal(t, spawner.spawns.Load(), int32(0), "static identity should not spawn the mapper")
 	staticIdentities, err := staticProject.Identities()
@@ -1061,38 +1061,38 @@ func TestProjectLifecycle(t *testing.T) {
 	assert.NilError(t, staticProject.Close())
 
 	dynamicA := &contentmapper.Mapper{
-		Options:	[]byte(`{"mode":"a"}`),
-		Name:		"dynamic", Version: "1.0.0", Exec: []string{"mapper"}, CompilerOptions: []string{"jsx"}, DynamicConfig: true,
+		Options: []byte(`{"mode":"a"}`),
+		Name:    "dynamic", Version: "1.0.0", Exec: []string{"mapper"}, CompilerOptions: []string{"jsx"}, DynamicConfig: true,
 	}
 	dynamicB := &contentmapper.Mapper{
-		Options:	[]byte(`{"mode":"b"}`),
-		Name:		"dynamic", Version: "1.0.0", Exec: []string{"mapper"}, DynamicConfig: true,
+		Options: []byte(`{"mode":"b"}`),
+		Name:    "dynamic", Version: "1.0.0", Exec: []string{"mapper"}, DynamicConfig: true,
 	}
 	dynamicAOptions := &core.CompilerOptions{}
 	projectA := host.Project(contentmapper.ProjectSpec{
-		ConfigFileName:		"/repo/a/tsconfig.json",
-		Mappers:		[]*contentmapper.Mapper{dynamicA, dynamicB},
-		CompilerOptions:	dynamicAOptions,
+		ConfigFileName:  "/repo/a/tsconfig.json",
+		Mappers:         []*contentmapper.Mapper{dynamicA, dynamicB},
+		CompilerOptions: dynamicAOptions,
 	})
 	projectAReversed := host.Project(contentmapper.ProjectSpec{
-		ConfigFileName:		"/repo/reversed/tsconfig.json",
-		Mappers:		[]*contentmapper.Mapper{dynamicB, dynamicA},
-		CompilerOptions:	dynamicAOptions,
+		ConfigFileName:  "/repo/reversed/tsconfig.json",
+		Mappers:         []*contentmapper.Mapper{dynamicB, dynamicA},
+		CompilerOptions: dynamicAOptions,
 	})
 	projectDifferentOptions := host.Project(contentmapper.ProjectSpec{
-		ConfigFileName:		"/repo/options/tsconfig.json",
-		Mappers:		[]*contentmapper.Mapper{dynamicA},
-		CompilerOptions:	&core.CompilerOptions{Jsx: core.JsxEmitReact},
+		ConfigFileName:  "/repo/options/tsconfig.json",
+		Mappers:         []*contentmapper.Mapper{dynamicA},
+		CompilerOptions: &core.CompilerOptions{Jsx: core.JsxEmitReact},
 	})
 	projectB := host.Project(contentmapper.ProjectSpec{
-		ConfigFileName:		"/repo/b/tsconfig.json",
-		Mappers:		[]*contentmapper.Mapper{dynamicA},
-		CompilerOptions:	&core.CompilerOptions{},
+		ConfigFileName:  "/repo/b/tsconfig.json",
+		Mappers:         []*contentmapper.Mapper{dynamicA},
+		CompilerOptions: &core.CompilerOptions{},
 	})
 	projectAAgain := host.Project(contentmapper.ProjectSpec{
-		ConfigFileName:		"/repo/a/tsconfig.json",
-		Mappers:		[]*contentmapper.Mapper{dynamicA, dynamicB},
-		CompilerOptions:	dynamicAOptions,
+		ConfigFileName:  "/repo/a/tsconfig.json",
+		Mappers:         []*contentmapper.Mapper{dynamicA, dynamicB},
+		CompilerOptions: dynamicAOptions,
 	})
 	assert.Equal(t, spawner.spawns.Load(), int32(0), "getting dynamic projects should not start the mapper")
 	projectAIdentities, err := projectA.Identities()
@@ -1148,12 +1148,12 @@ func TestProjectMethodsAfterHostClose(t *testing.T) {
 	mapperProcess := &recordingMapper{dynamicConfig: true}
 	host := contentmapper.NewHost(t.Context(), &fakeSpawner{handler: mapperProcess}, locale.Default)
 	mapper := &contentmapper.Mapper{
-		Name:	"dynamic", Version: "1.0.0", Exec: []string{"mapper"}, DynamicConfig: true,
+		Name: "dynamic", Version: "1.0.0", Exec: []string{"mapper"}, DynamicConfig: true,
 	}
 	project := host.Project(contentmapper.ProjectSpec{
-		ConfigFileName:		"/repo/tsconfig.json",
-		Mappers:		[]*contentmapper.Mapper{mapper},
-		CompilerOptions:	&core.CompilerOptions{},
+		ConfigFileName:  "/repo/tsconfig.json",
+		Mappers:         []*contentmapper.Mapper{mapper},
+		CompilerOptions: &core.CompilerOptions{},
 	})
 	defer project.Close()
 	_, err := project.Transform(mapper, contentmapper.Request{FileName: "/repo/file.ext", Content: "x"})
@@ -1193,9 +1193,9 @@ func TestHostCloseCancelsPendingRequests(t *testing.T) {
 			t.Parallel()
 			synctest.Test(t, func(t *testing.T) {
 				mapper := &blockingMapper{
-					method:		method,
-					started:	make(chan struct{}),
-					proceed:	make(chan struct{}),
+					method:  method,
+					started: make(chan struct{}),
+					proceed: make(chan struct{}),
 				}
 				spawner := &fakeSpawner{handler: mapper}
 				host := contentmapper.NewHost(t.Context(), spawner, locale.Default)
@@ -1237,13 +1237,13 @@ func TestProjectRejectsRelativeWatchedFiles(t *testing.T) {
 	defer host.Close()
 
 	projectMapper := &contentmapper.Mapper{
-		Package:	"dynamic",
-		Name:		"dynamic", Version: "1.0.0", Exec: []string{"mapper"}, DynamicConfig: true,
+		Package: "dynamic",
+		Name:    "dynamic", Version: "1.0.0", Exec: []string{"mapper"}, DynamicConfig: true,
 	}
 	project := host.Project(contentmapper.ProjectSpec{
-		ConfigFileName:		"/repo/tsconfig.json",
-		Mappers:		[]*contentmapper.Mapper{projectMapper},
-		CompilerOptions:	&core.CompilerOptions{},
+		ConfigFileName:  "/repo/tsconfig.json",
+		Mappers:         []*contentmapper.Mapper{projectMapper},
+		CompilerOptions: &core.CompilerOptions{},
 	})
 	_, err := project.Transform(projectMapper, contentmapper.Request{FileName: "/repo/file.ext", Content: "x"})
 	transformError, ok := errors.AsType[*contentmapper.TransformError](err)
@@ -1261,13 +1261,13 @@ func TestDynamicProjectRequiresConfigIdentity(t *testing.T) {
 	defer host.Close()
 
 	projectMapper := &contentmapper.Mapper{
-		Package:	"dynamic",
-		Name:		"dynamic", Version: "1.0.0", Exec: []string{"mapper"}, DynamicConfig: true,
+		Package: "dynamic",
+		Name:    "dynamic", Version: "1.0.0", Exec: []string{"mapper"}, DynamicConfig: true,
 	}
 	project := host.Project(contentmapper.ProjectSpec{
-		ConfigFileName:		"/repo/tsconfig.json",
-		Mappers:		[]*contentmapper.Mapper{projectMapper},
-		CompilerOptions:	&core.CompilerOptions{},
+		ConfigFileName:  "/repo/tsconfig.json",
+		Mappers:         []*contentmapper.Mapper{projectMapper},
+		CompilerOptions: &core.CompilerOptions{},
 	})
 	_, err := project.Transform(projectMapper, contentmapper.Request{FileName: "/repo/file.ext", Content: "x"})
 	transformError, ok := errors.AsType[*contentmapper.TransformError](err)
@@ -1281,9 +1281,9 @@ func TestStaticMapperRejectsDynamicProjectResponseFields(t *testing.T) {
 	t.Parallel()
 	configIdentity := "dynamic"
 	for _, test := range []struct {
-		name	string
-		mapper	*recordingMapper
-		kind	contentmapper.ProjectErrorKind
+		name   string
+		mapper *recordingMapper
+		kind   contentmapper.ProjectErrorKind
 	}{
 		{name: "config identity", mapper: &recordingMapper{configIdentity: &configIdentity}, kind: contentmapper.ProjectErrorKindUnexpectedConfigIdentity},
 		{name: "watched files", mapper: &recordingMapper{watchedFiles: []string{"/repo/mapper.config.js"}}, kind: contentmapper.ProjectErrorKindUnexpectedWatchedFiles},
@@ -1294,9 +1294,9 @@ func TestStaticMapperRejectsDynamicProjectResponseFields(t *testing.T) {
 			defer host.Close()
 			projectMapper := &contentmapper.Mapper{Name: "static", Version: "1.0.0", Exec: []string{"mapper"}}
 			project := host.Project(contentmapper.ProjectSpec{
-				ConfigFileName:		"/repo/tsconfig.json",
-				Mappers:		[]*contentmapper.Mapper{projectMapper},
-				CompilerOptions:	&core.CompilerOptions{},
+				ConfigFileName:  "/repo/tsconfig.json",
+				Mappers:         []*contentmapper.Mapper{projectMapper},
+				CompilerOptions: &core.CompilerOptions{},
 			})
 			defer project.Close()
 			_, err := project.Transform(projectMapper, contentmapper.Request{FileName: "/repo/file.ext", Content: "x"})
@@ -1312,9 +1312,9 @@ func TestStaticMapperRejectsDynamicProjectResponseFields(t *testing.T) {
 func TestProjectRejectsInvalidOptionDiagnosticPath(t *testing.T) {
 	t.Parallel()
 	mapperProcess := &recordingMapper{optionDiagnostics: []contentmapper.OptionDiagnosticResult{{
-		Path:		[]json.Value{json.Value(`null`)},
-		MessageText:	"Invalid option.",
-		Code:		123,
+		Path:        []json.Value{json.Value(`null`)},
+		MessageText: "Invalid option.",
+		Code:        123,
 	}}}
 	host := contentmapper.NewHost(t.Context(), &fakeSpawner{handler: mapperProcess}, locale.Default)
 	defer host.Close()
@@ -1348,8 +1348,8 @@ func TestRunnerForwardsProjectOptions(t *testing.T) {
 	_, err := project.Transform(
 		mapperDefinition,
 		contentmapper.Request{
-			FileName:	"/a.vue",
-			Content:	"x",
+			FileName: "/a.vue",
+			Content:  "x",
 		},
 	)
 	assert.NilError(t, err)

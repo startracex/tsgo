@@ -24,15 +24,15 @@ func TestATA(t *testing.T) {
 		t.Parallel()
 
 		files := map[string]any{
-			"/user/username/projects/project/app.js":	`const $ = require("jquery");`,
+			"/user/username/projects/project/app.js": `const $ = require("jquery");`,
 			"/user/username/projects/project/jsconfig.json": `{
 				"typeAcquisition": { "enable": true }
 			}`,
 		}
 		session, utils := projecttestutil.SetupWithOptionsAndTypingsInstaller(files, &project.SessionOptions{
-			CurrentDirectory:	tspath.RootedDirectoryPathFromNormalized("/"),
-			DefaultLibraryPath:	bundled.LibPath(),
-			WatchEnabled:		true,
+			CurrentDirectory:   tspath.RootedDirectoryPathFromNormalized("/"),
+			DefaultLibraryPath: bundled.LibPath(),
+			WatchEnabled:       true,
 		}, &projecttestutil.TypingsInstallerOptions{
 			PackageToFile: map[string]string{
 				"jquery": `export const x: number;`,
@@ -53,8 +53,8 @@ func TestATA(t *testing.T) {
 	t.Run("local module should not be picked up", func(t *testing.T) {
 		t.Parallel()
 		files := map[string]any{
-			"/user/username/projects/project/app.js":	`const c = require('./config');`,
-			"/user/username/projects/project/config.js":	`export let x = 1`,
+			"/user/username/projects/project/app.js":    `const c = require('./config');`,
+			"/user/username/projects/project/config.js": `export let x = 1`,
 			"/user/username/projects/project/jsconfig.json": `{
 					"compilerOptions": { "moduleResolution": "commonjs" },
 					"typeAcquisition": { "enable": true }
@@ -90,7 +90,7 @@ func TestATA(t *testing.T) {
 		t.Parallel()
 
 		files := map[string]any{
-			"/user/username/projects/project/app.js":	``,
+			"/user/username/projects/project/app.js": ``,
 			"/user/username/projects/project/tsconfig.json": `{
 				"compilerOptions": { "allowJs": true },
 				"typeAcquisition": { "enable": true },
@@ -124,7 +124,7 @@ func TestATA(t *testing.T) {
 		t.Parallel()
 
 		files := map[string]any{
-			"/user/username/projects/project/app.js":	``,
+			"/user/username/projects/project/app.js": ``,
 			"/user/username/projects/project/package.json": `{
 				"name": "test",
 				"dependencies": {
@@ -161,7 +161,7 @@ func TestATA(t *testing.T) {
 		t.Parallel()
 
 		files := map[string]any{
-			"/user/username/projects/project/jquery.js":	``,
+			"/user/username/projects/project/jquery.js": ``,
 			"/user/username/projects/project/tsconfig.json": `{
 				"compilerOptions": { "allowJs": true },
 				"typeAcquisition": { "enable": true, "disableFilenameBasedTypeAcquisition": true }
@@ -187,22 +187,22 @@ func TestATA(t *testing.T) {
 		t.Parallel()
 
 		files := map[string]any{
-			"/user/username/projects/project/app.js":	"",
+			"/user/username/projects/project/app.js": "",
 			"/user/username/projects/project/package.json": `{
 			    "dependencies": {
 					"jquery": "1.0.0"
 				}
 			}`,
-			"/user/username/projects/project/jsconfig.json":				`{}`,
-			"/user/username/projects/project/node_modules/commander/index.js":		"",
-			"/user/username/projects/project/node_modules/commander/package.json":		`{ "name": "commander" }`,
-			"/user/username/projects/project/node_modules/jquery/index.js":			"",
-			"/user/username/projects/project/node_modules/jquery/package.json":		`{ "name": "jquery" }`,
-			"/user/username/projects/project/node_modules/jquery/nested/package.json":	`{ "name": "nested" }`,
+			"/user/username/projects/project/jsconfig.json":                           `{}`,
+			"/user/username/projects/project/node_modules/commander/index.js":         "",
+			"/user/username/projects/project/node_modules/commander/package.json":     `{ "name": "commander" }`,
+			"/user/username/projects/project/node_modules/jquery/index.js":            "",
+			"/user/username/projects/project/node_modules/jquery/package.json":        `{ "name": "jquery" }`,
+			"/user/username/projects/project/node_modules/jquery/nested/package.json": `{ "name": "nested" }`,
 		}
 
 		session, utils := projecttestutil.SetupWithTypingsInstaller(files, &projecttestutil.TypingsInstallerOptions{
-			TypesRegistry:	[]string{"nested", "commander"},
+			TypesRegistry: []string{"nested", "commander"},
 			PackageToFile: map[string]string{
 				"jquery": "declare const jquery: { x: number }",
 			},
@@ -224,18 +224,18 @@ func TestATA(t *testing.T) {
 		t.Parallel()
 
 		files := map[string]any{
-			"/user/username/projects/project/app.js":					"",
-			"/user/username/projects/project/package.json":					`{"dependencies": {"jquery": "1.0.0"}}`,
-			"/user/username/projects/project/jsconfig.json":				`{"compilerOptions": {"types": []}}`,
-			"/user/username/projects/project/node_modules/commander/index.js":		"",
-			"/user/username/projects/project/node_modules/commander/package.json":		`{ "name": "commander" }`,
-			"/user/username/projects/project/node_modules/jquery/index.js":			"",
-			"/user/username/projects/project/node_modules/jquery/package.json":		`{ "name": "jquery" }`,
-			"/user/username/projects/project/node_modules/jquery/nested/package.json":	`{ "name": "nested" }`,
+			"/user/username/projects/project/app.js":                                  "",
+			"/user/username/projects/project/package.json":                            `{"dependencies": {"jquery": "1.0.0"}}`,
+			"/user/username/projects/project/jsconfig.json":                           `{"compilerOptions": {"types": []}}`,
+			"/user/username/projects/project/node_modules/commander/index.js":         "",
+			"/user/username/projects/project/node_modules/commander/package.json":     `{ "name": "commander" }`,
+			"/user/username/projects/project/node_modules/jquery/index.js":            "",
+			"/user/username/projects/project/node_modules/jquery/package.json":        `{ "name": "jquery" }`,
+			"/user/username/projects/project/node_modules/jquery/nested/package.json": `{ "name": "nested" }`,
 		}
 
 		session, utils := projecttestutil.SetupWithTypingsInstaller(files, &projecttestutil.TypingsInstallerOptions{
-			TypesRegistry:	[]string{"nested", "commander"},
+			TypesRegistry: []string{"nested", "commander"},
 			PackageToFile: map[string]string{
 				"jquery": "declare const jquery: { x: number }",
 			},
@@ -254,18 +254,18 @@ func TestATA(t *testing.T) {
 		t.Parallel()
 
 		files := map[string]any{
-			"/user/username/projects/project/app.js":					"",
-			"/user/username/projects/project/package.json":					`{"dependencies": {"jquery": "1.0.0"}}`,
-			"/user/username/projects/project/jsconfig.json":				`{"compilerOptions": {"types": ["jquery"]}}`,
-			"/user/username/projects/project/node_modules/commander/index.js":		"",
-			"/user/username/projects/project/node_modules/commander/package.json":		`{ "name": "commander" }`,
-			"/user/username/projects/project/node_modules/jquery/index.js":			"",
-			"/user/username/projects/project/node_modules/jquery/package.json":		`{ "name": "jquery" }`,
-			"/user/username/projects/project/node_modules/jquery/nested/package.json":	`{ "name": "nested" }`,
+			"/user/username/projects/project/app.js":                                  "",
+			"/user/username/projects/project/package.json":                            `{"dependencies": {"jquery": "1.0.0"}}`,
+			"/user/username/projects/project/jsconfig.json":                           `{"compilerOptions": {"types": ["jquery"]}}`,
+			"/user/username/projects/project/node_modules/commander/index.js":         "",
+			"/user/username/projects/project/node_modules/commander/package.json":     `{ "name": "commander" }`,
+			"/user/username/projects/project/node_modules/jquery/index.js":            "",
+			"/user/username/projects/project/node_modules/jquery/package.json":        `{ "name": "jquery" }`,
+			"/user/username/projects/project/node_modules/jquery/nested/package.json": `{ "name": "nested" }`,
 		}
 
 		session, utils := projecttestutil.SetupWithTypingsInstaller(files, &projecttestutil.TypingsInstallerOptions{
-			TypesRegistry:	[]string{"nested", "commander"},
+			TypesRegistry: []string{"nested", "commander"},
 			PackageToFile: map[string]string{
 				"jquery": "declare const jquery: { x: number }",
 			},
@@ -284,18 +284,18 @@ func TestATA(t *testing.T) {
 		t.Parallel()
 
 		files := map[string]any{
-			"/user/username/projects/project/app.js":					`import "jquery";`,
-			"/user/username/projects/project/package.json":					`{"dependencies": {"jquery": "1.0.0"}}`,
-			"/user/username/projects/project/jsconfig.json":				`{"compilerOptions": {"types": []}}`,
-			"/user/username/projects/project/node_modules/commander/index.js":		"",
-			"/user/username/projects/project/node_modules/commander/package.json":		`{ "name": "commander" }`,
-			"/user/username/projects/project/node_modules/jquery/index.js":			"",
-			"/user/username/projects/project/node_modules/jquery/package.json":		`{ "name": "jquery" }`,
-			"/user/username/projects/project/node_modules/jquery/nested/package.json":	`{ "name": "nested" }`,
+			"/user/username/projects/project/app.js":                                  `import "jquery";`,
+			"/user/username/projects/project/package.json":                            `{"dependencies": {"jquery": "1.0.0"}}`,
+			"/user/username/projects/project/jsconfig.json":                           `{"compilerOptions": {"types": []}}`,
+			"/user/username/projects/project/node_modules/commander/index.js":         "",
+			"/user/username/projects/project/node_modules/commander/package.json":     `{ "name": "commander" }`,
+			"/user/username/projects/project/node_modules/jquery/index.js":            "",
+			"/user/username/projects/project/node_modules/jquery/package.json":        `{ "name": "jquery" }`,
+			"/user/username/projects/project/node_modules/jquery/nested/package.json": `{ "name": "nested" }`,
 		}
 
 		session, utils := projecttestutil.SetupWithTypingsInstaller(files, &projecttestutil.TypingsInstallerOptions{
-			TypesRegistry:	[]string{"nested", "commander"},
+			TypesRegistry: []string{"nested", "commander"},
 			PackageToFile: map[string]string{
 				"jquery": "declare const jquery: { x: number }",
 			},
@@ -315,10 +315,10 @@ func TestATA(t *testing.T) {
 		t.Parallel()
 
 		files := map[string]any{
-			"/user/username/projects/project/app.js":				``,
-			"/user/username/projects/project/jsconfig.json":			`{}`,
-			"/user/username/projects/project/bower_components/jquery/index.js":	"",
-			"/user/username/projects/project/bower_components/jquery/bower.json":	`{ "name": "jquery" }`,
+			"/user/username/projects/project/app.js":                             ``,
+			"/user/username/projects/project/jsconfig.json":                      `{}`,
+			"/user/username/projects/project/bower_components/jquery/index.js":   "",
+			"/user/username/projects/project/bower_components/jquery/bower.json": `{ "name": "jquery" }`,
 		}
 
 		session, utils := projecttestutil.SetupWithTypingsInstaller(files, &projecttestutil.TypingsInstallerOptions{
@@ -349,8 +349,8 @@ func TestATA(t *testing.T) {
 		t.Parallel()
 
 		files := map[string]any{
-			"/user/username/projects/project/app.js":		``,
-			"/user/username/projects/project/jsconfig.json":	`{}`,
+			"/user/username/projects/project/app.js":        ``,
+			"/user/username/projects/project/jsconfig.json": `{}`,
 			"/user/username/projects/project/bower.json": `{
 				"dependencies": {
                     "jquery": "^3.1.0"
@@ -386,8 +386,8 @@ func TestATA(t *testing.T) {
 		t.Parallel()
 
 		files := map[string]any{
-			"/user/username/projects/project/app.js":	"",
-			"/user/username/projects/project/package.json":	`{"dependencies": { "co } }`,
+			"/user/username/projects/project/app.js":       "",
+			"/user/username/projects/project/package.json": `{"dependencies": { "co } }`,
 		}
 
 		session, utils := projecttestutil.SetupWithTypingsInstaller(files, &projecttestutil.TypingsInstallerOptions{
@@ -411,8 +411,8 @@ func TestATA(t *testing.T) {
 			`{ "dependencies": { "commander": "0.0.2" } }`,
 		))
 		session.DidChangeWatchedFiles(context.Background(), []*lsproto.FileEvent{{
-			Type:	lsproto.FileChangeTypeChanged,
-			Uri:	lsproto.DocumentUri("file:///user/username/projects/project/package.json"),
+			Type: lsproto.FileChangeTypeChanged,
+			Uri:  lsproto.DocumentUri("file:///user/username/projects/project/package.json"),
 		}})
 		// diagnostics refresh triggered - simulate by getting the language service
 		_, _ = session.GetLanguageService(context.Background(), uri)
@@ -433,8 +433,8 @@ func TestATA(t *testing.T) {
 		t.Parallel()
 
 		files := map[string]any{
-			"/user/username/projects/project/app.js":			`\n                import * as commander from "commander";\n            `,
-			"/user/username/projects/node_modules/commander/index.js":	"module.exports = 0",
+			"/user/username/projects/project/app.js":                  `\n                import * as commander from "commander";\n            `,
+			"/user/username/projects/node_modules/commander/index.js": "module.exports = 0",
 		}
 
 		session, utils := projecttestutil.SetupWithTypingsInstaller(files, &projecttestutil.TypingsInstallerOptions{
@@ -464,11 +464,11 @@ func TestATA(t *testing.T) {
 		t.Parallel()
 
 		files := map[string]any{
-			"/user/username/projects/project/app.js":					"",
-			"/user/username/projects/project/package.json":					`{"name":"test","dependencies":{"jquery":"^3.1.0"}}`,
-			projecttestutil.TestTypingsLocation + "/node_modules/@types/jquery/index.d.ts":	"export const x = 10;",
-			projecttestutil.TestTypingsLocation + "/package.json":				`{"dependencies":{"types-registry":"^0.1.317"},"devDependencies":{"@types/jquery":"^1.0.0"}}`,
-			projecttestutil.TestTypingsLocation + "/package-lock.json":			`{"dependencies":{"@types/jquery":{"version":"1.0.0"}}}`,
+			"/user/username/projects/project/app.js":                                       "",
+			"/user/username/projects/project/package.json":                                 `{"name":"test","dependencies":{"jquery":"^3.1.0"}}`,
+			projecttestutil.TestTypingsLocation + "/node_modules/@types/jquery/index.d.ts": "export const x = 10;",
+			projecttestutil.TestTypingsLocation + "/package.json":                          `{"dependencies":{"types-registry":"^0.1.317"},"devDependencies":{"@types/jquery":"^1.0.0"}}`,
+			projecttestutil.TestTypingsLocation + "/package-lock.json":                     `{"dependencies":{"@types/jquery":{"version":"1.0.0"}}}`,
 		}
 
 		session, _ := projecttestutil.SetupWithTypingsInstaller(files, &projecttestutil.TypingsInstallerOptions{
@@ -492,11 +492,11 @@ func TestATA(t *testing.T) {
 		t.Parallel()
 
 		files := map[string]any{
-			"/user/username/projects/project/app.js":					"",
-			"/user/username/projects/project/package.json":					`{"name":"test","dependencies":{"jquery":"^3.1.0"}}`,
-			projecttestutil.TestTypingsLocation + "/node_modules/@types/jquery/index.d.ts":	"export const x = 10;",
-			projecttestutil.TestTypingsLocation + "/package.json":				`{"dependencies":{"types-registry":"^0.1.317"},"devDependencies":{"@types/jquery":"^1.3.0"}}`,
-			projecttestutil.TestTypingsLocation + "/package-lock.json":			`{"dependencies":{"@types/jquery":{"version":"1.3.0"}}}`,
+			"/user/username/projects/project/app.js":                                       "",
+			"/user/username/projects/project/package.json":                                 `{"name":"test","dependencies":{"jquery":"^3.1.0"}}`,
+			projecttestutil.TestTypingsLocation + "/node_modules/@types/jquery/index.d.ts": "export const x = 10;",
+			projecttestutil.TestTypingsLocation + "/package.json":                          `{"dependencies":{"types-registry":"^0.1.317"},"devDependencies":{"@types/jquery":"^1.3.0"}}`,
+			projecttestutil.TestTypingsLocation + "/package-lock.json":                     `{"dependencies":{"@types/jquery":{"version":"1.3.0"}}}`,
 		}
 
 		session, _ := projecttestutil.SetupWithTypingsInstaller(files, &projecttestutil.TypingsInstallerOptions{
@@ -519,8 +519,8 @@ func TestATA(t *testing.T) {
 		t.Parallel()
 
 		files := map[string]any{
-			"/user/username/projects/project/app.js":				"",
-			"/user/username/projects/project/node_modules/@types/node/index.d.ts":	"declare var node;",
+			"/user/username/projects/project/app.js":                              "",
+			"/user/username/projects/project/node_modules/@types/node/index.d.ts": "declare var node;",
 			"/user/username/projects/project/jsconfig.json": `{
 				"typeAcquisition": { "include": ["node"] }
 			}`,
@@ -551,11 +551,11 @@ func TestATA(t *testing.T) {
 		t.Parallel()
 
 		files := map[string]any{
-			"/user/username/projects/project/app.js":					"",
-			"/user/username/projects/project/package.json":					`{"name":"test","dependencies":{"jquery":"^3.1.0"}}`,
-			projecttestutil.TestTypingsLocation + "/node_modules/@types/jquery/index.d.ts":	"export const x = 10;",
-			projecttestutil.TestTypingsLocation + "/package.json":				`{"dependencies":{"types-registry":"^0.1.317"},"devDependencies":{"@types/jquery":"^1.0.0"}}`,
-			projecttestutil.TestTypingsLocation + "/package-lock.json":			`{"packages":{"node_modules/@types/jquery":{"version":"1.0.0"}}}`,
+			"/user/username/projects/project/app.js":                                       "",
+			"/user/username/projects/project/package.json":                                 `{"name":"test","dependencies":{"jquery":"^3.1.0"}}`,
+			projecttestutil.TestTypingsLocation + "/node_modules/@types/jquery/index.d.ts": "export const x = 10;",
+			projecttestutil.TestTypingsLocation + "/package.json":                          `{"dependencies":{"types-registry":"^0.1.317"},"devDependencies":{"@types/jquery":"^1.0.0"}}`,
+			projecttestutil.TestTypingsLocation + "/package-lock.json":                     `{"packages":{"node_modules/@types/jquery":{"version":"1.0.0"}}}`,
 		}
 
 		session, _ := projecttestutil.SetupWithTypingsInstaller(files, &projecttestutil.TypingsInstallerOptions{
@@ -579,11 +579,11 @@ func TestATA(t *testing.T) {
 		t.Parallel()
 
 		files := map[string]any{
-			"/user/username/projects/project/app.js":					"",
-			"/user/username/projects/project/package.json":					`{"name":"test","dependencies":{"jquery":"^3.1.0"}}`,
-			projecttestutil.TestTypingsLocation + "/node_modules/@types/jquery/index.d.ts":	"export const x = 10;",
-			projecttestutil.TestTypingsLocation + "/package.json":				`{"dependencies":{"types-registry":"^0.1.317"},"devDependencies":{"@types/jquery":"^1.3.0"}}`,
-			projecttestutil.TestTypingsLocation + "/package-lock.json":			`{"packages":{"node_modules/@types/jquery":{"version":"1.3.0"}}}`,
+			"/user/username/projects/project/app.js":                                       "",
+			"/user/username/projects/project/package.json":                                 `{"name":"test","dependencies":{"jquery":"^3.1.0"}}`,
+			projecttestutil.TestTypingsLocation + "/node_modules/@types/jquery/index.d.ts": "export const x = 10;",
+			projecttestutil.TestTypingsLocation + "/package.json":                          `{"dependencies":{"types-registry":"^0.1.317"},"devDependencies":{"@types/jquery":"^1.3.0"}}`,
+			projecttestutil.TestTypingsLocation + "/package-lock.json":                     `{"packages":{"node_modules/@types/jquery":{"version":"1.3.0"}}}`,
 		}
 
 		session, _ := projecttestutil.SetupWithTypingsInstaller(files, &projecttestutil.TypingsInstallerOptions{
@@ -614,9 +614,9 @@ func TestATA(t *testing.T) {
 
 		session, utils := projecttestutil.SetupWithTypingsInstaller(files, &projecttestutil.TypingsInstallerOptions{
 			PackageToFile: map[string]string{
-				"node":			"export let node: number",
-				"commander":		"export let commander: number",
-				"ember__component":	"export let ember__component: number",
+				"node":             "export let node: number",
+				"commander":        "export let commander: number",
+				"ember__component": "export let ember__component: number",
 			},
 		})
 
@@ -658,7 +658,7 @@ func TestATA(t *testing.T) {
 		t.Parallel()
 
 		files := map[string]any{
-			"/user/username/projects/project/app.js":	``,
+			"/user/username/projects/project/app.js": ``,
 			"/user/username/projects/project/package.json": `{
 				"name": "test",
 				"dependencies": {
@@ -668,12 +668,12 @@ func TestATA(t *testing.T) {
 		}
 
 		session, utils := projecttestutil.SetupWithOptionsAndTypingsInstaller(files, &project.SessionOptions{
-			CurrentDirectory:	"/",
-			DefaultLibraryPath:	bundled.LibPath(),
-			TypingsLocation:	projecttestutil.TestTypingsLocation,
-			PositionEncoding:	lsproto.PositionEncodingKindUTF8,
-			WatchEnabled:		false,
-			LoggingEnabled:		true,
+			CurrentDirectory:   "/",
+			DefaultLibraryPath: bundled.LibPath(),
+			TypingsLocation:    projecttestutil.TestTypingsLocation,
+			PositionEncoding:   lsproto.PositionEncodingKindUTF8,
+			WatchEnabled:       false,
+			LoggingEnabled:     true,
 		}, &projecttestutil.TypingsInstallerOptions{
 			PackageToFile: map[string]string{
 				"jquery": `declare const $: { x: number }`,
@@ -696,11 +696,11 @@ func TestATA(t *testing.T) {
 	})
 
 	ataDisabledCases := []struct {
-		name	string
-		config	map[string]any
+		name   string
+		config map[string]any
 	}{
 		{
-			name:	"unified setting",
+			name: "unified setting",
 			config: map[string]any{
 				"js/ts": map[string]any{
 					"tsserver": map[string]any{
@@ -712,7 +712,7 @@ func TestATA(t *testing.T) {
 			},
 		},
 		{
-			name:	"deprecated setting",
+			name: "deprecated setting",
 			config: map[string]any{
 				"typescript": map[string]any{
 					"disableAutomaticTypeAcquisition": true,
@@ -726,7 +726,7 @@ func TestATA(t *testing.T) {
 			t.Parallel()
 
 			files := map[string]any{
-				"/user/username/projects/project/app.js":	``,
+				"/user/username/projects/project/app.js": ``,
 				"/user/username/projects/project/package.json": `{
 					"name": "test",
 					"dependencies": {
@@ -754,7 +754,7 @@ func TestATA(t *testing.T) {
 		t.Parallel()
 
 		files := map[string]any{
-			"/user/username/projects/project/app.js":	``,
+			"/user/username/projects/project/app.js": ``,
 			"/user/username/projects/project/package.json": `{
 				"name": "test",
 				"dependencies": {

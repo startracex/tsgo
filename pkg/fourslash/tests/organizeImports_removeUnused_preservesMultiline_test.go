@@ -74,8 +74,8 @@ export { a, c };`
 	defer done()
 	preferences := lsutil.ParseUserPreferences(map[string]any{
 		"editor": map[string]any{
-			"tabSize":	2,
-			"insertSpaces":	false,
+			"tabSize":      2,
+			"insertSpaces": false,
 		},
 	})
 	f.VerifyOrganizeImports(

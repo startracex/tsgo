@@ -17,8 +17,8 @@ func _() {
 }
 
 const (
-	_ScriptKind_name_0	= "ScriptKindUnknownScriptKindJSScriptKindJSXScriptKindTSScriptKindTSX"
-	_ScriptKind_name_1	= "ScriptKindJSON"
+	_ScriptKind_name_0 = "ScriptKindUnknownScriptKindJSScriptKindJSXScriptKindTSScriptKindTSX"
+	_ScriptKind_name_1 = "ScriptKindJSON"
 )
 
 var _ScriptKind_index_0 = [...]uint8{0, 17, 29, 42, 54, 67}

@@ -26,16 +26,16 @@ var /*2*/x = point./*3*/x;`
 	f.VerifyQuickInfoAt(t, "2", "var x: number", "")
 	f.VerifyQuickInfoAt(t, "4", "var point: {\n    readonly x: number;\n}", "")
 	f.VerifyCompletions(t, "3", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"x",
-					Detail:	new("(property) x: number"),
+					Label:  "x",
+					Detail: new("(property) x: number"),
 				},
 			},
 		},

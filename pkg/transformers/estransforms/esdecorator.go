@@ -48,7 +48,7 @@ import (
 type lexicalEntryKind int
 
 const (
-	lexicalEntryKindClass	lexicalEntryKind	= iota
+	lexicalEntryKindClass lexicalEntryKind = iota
 	lexicalEntryKindClassElement
 	lexicalEntryKindName
 	lexicalEntryKindOther
@@ -57,68 +57,68 @@ const (
 // lexicalEntry represents a single entry in the lexical scope stack used to track
 // nested class declarations and their state during transformation.
 type lexicalEntry struct {
-	kind			lexicalEntryKind
-	next			*lexicalEntry
-	classInfoData		*classInfo
-	savedPendingExpressions	[]*ast.Expression
-	classThisData		*ast.IdentifierNode
-	classSuperData		*ast.IdentifierNode
-	depth			int
+	kind                    lexicalEntryKind
+	next                    *lexicalEntry
+	classInfoData           *classInfo
+	savedPendingExpressions []*ast.Expression
+	classThisData           *ast.IdentifierNode
+	classSuperData          *ast.IdentifierNode
+	depth                   int
 }
 
 // memberInfo stores decoration-related data for a single class element.
 type memberInfo struct {
-	memberDecoratorsName		*ast.IdentifierNode	// used in class definition step 4.a
-	memberInitializersName		*ast.IdentifierNode	// used in class definition step 12 and constructor evaluation step 2.a
-	memberExtraInitializersName	*ast.IdentifierNode	// used in class definition step 12 and constructor evaluation step 2.b
-	memberDescriptorName		*ast.IdentifierNode
+	memberDecoratorsName        *ast.IdentifierNode // used in class definition step 4.a
+	memberInitializersName      *ast.IdentifierNode // used in class definition step 12 and constructor evaluation step 2.a
+	memberExtraInitializersName *ast.IdentifierNode // used in class definition step 12 and constructor evaluation step 2.b
+	memberDescriptorName        *ast.IdentifierNode
 }
 
 // classInfo stores all transformation data for a single decorated class.
 type classInfo struct {
-	class					*ast.Node
-	classDecoratorsName			*ast.IdentifierNode	// used in class definition step 2
-	classDescriptorName			*ast.IdentifierNode	// used in class definition step 10
-	classExtraInitializersName		*ast.IdentifierNode	// used in class definition step 13
-	classThis				*ast.IdentifierNode	// `_classThis`, if needed.
-	classSuper				*ast.IdentifierNode	// `_classSuper`, if needed.
-	metadataReference			*ast.IdentifierNode
-	memberInfos				collections.OrderedMap[*ast.Node, *memberInfo]	// used in class definition step 4.a, 12, and constructor evaluation
-	instanceMethodExtraInitializersName	*ast.IdentifierNode				// used in constructor evaluation step 1
-	staticMethodExtraInitializersName	*ast.IdentifierNode				// used in class definition step 11
-	staticNonFieldDecorationStatements	[]*ast.Statement
-	nonStaticNonFieldDecorationStatements	[]*ast.Statement
-	staticFieldDecorationStatements		[]*ast.Statement
-	nonStaticFieldDecorationStatements	[]*ast.Statement
-	hasStaticInitializers			bool
-	hasNonAmbientInstanceFields		bool
-	hasStaticPrivateClassElements		bool
-	pendingStaticInitializers		[]*ast.Expression
-	pendingInstanceInitializers		[]*ast.Expression
+	class                                 *ast.Node
+	classDecoratorsName                   *ast.IdentifierNode // used in class definition step 2
+	classDescriptorName                   *ast.IdentifierNode // used in class definition step 10
+	classExtraInitializersName            *ast.IdentifierNode // used in class definition step 13
+	classThis                             *ast.IdentifierNode // `_classThis`, if needed.
+	classSuper                            *ast.IdentifierNode // `_classSuper`, if needed.
+	metadataReference                     *ast.IdentifierNode
+	memberInfos                           collections.OrderedMap[*ast.Node, *memberInfo] // used in class definition step 4.a, 12, and constructor evaluation
+	instanceMethodExtraInitializersName   *ast.IdentifierNode                            // used in constructor evaluation step 1
+	staticMethodExtraInitializersName     *ast.IdentifierNode                            // used in class definition step 11
+	staticNonFieldDecorationStatements    []*ast.Statement
+	nonStaticNonFieldDecorationStatements []*ast.Statement
+	staticFieldDecorationStatements       []*ast.Statement
+	nonStaticFieldDecorationStatements    []*ast.Statement
+	hasStaticInitializers                 bool
+	hasNonAmbientInstanceFields           bool
+	hasStaticPrivateClassElements         bool
+	pendingStaticInitializers             []*ast.Expression
+	pendingInstanceInitializers           []*ast.Expression
 }
 
 type esDecoratorTransformer struct {
 	transformers.Transformer
-	compilerOptions					*core.CompilerOptions
-	top						*lexicalEntry
-	classInfoStack					*classInfo
-	classThis					*ast.IdentifierNode
-	classSuper					*ast.IdentifierNode
-	pendingExpressions				[]*ast.Expression
-	outerThis					*ast.IdentifierNode
-	shouldTransformPrivateStaticElementsInFile	bool
-	outerThisVisitor				*ast.NodeVisitor
-	discardedVisitor				*ast.NodeVisitor
-	modifierVisitor					*ast.NodeVisitor
-	exportStrippingModifierVisitor			*ast.NodeVisitor
-	classElementVisitor				*ast.NodeVisitor
-	nonConstructorClassElementVisitor		*ast.NodeVisitor
-	constructorClassElementVisitor			*ast.NodeVisitor
-	arrayAssignmentVisitor				*ast.NodeVisitor
-	objectAssignmentVisitor				*ast.NodeVisitor
-	staticOnlyModifierVisitor			*ast.NodeVisitor
-	asyncOnlyModifierVisitor			*ast.NodeVisitor
-	accessorStrippingModifierVisitor		*ast.NodeVisitor
+	compilerOptions                            *core.CompilerOptions
+	top                                        *lexicalEntry
+	classInfoStack                             *classInfo
+	classThis                                  *ast.IdentifierNode
+	classSuper                                 *ast.IdentifierNode
+	pendingExpressions                         []*ast.Expression
+	outerThis                                  *ast.IdentifierNode
+	shouldTransformPrivateStaticElementsInFile bool
+	outerThisVisitor                           *ast.NodeVisitor
+	discardedVisitor                           *ast.NodeVisitor
+	modifierVisitor                            *ast.NodeVisitor
+	exportStrippingModifierVisitor             *ast.NodeVisitor
+	classElementVisitor                        *ast.NodeVisitor
+	nonConstructorClassElementVisitor          *ast.NodeVisitor
+	constructorClassElementVisitor             *ast.NodeVisitor
+	arrayAssignmentVisitor                     *ast.NodeVisitor
+	objectAssignmentVisitor                    *ast.NodeVisitor
+	staticOnlyModifierVisitor                  *ast.NodeVisitor
+	asyncOnlyModifierVisitor                   *ast.NodeVisitor
+	accessorStrippingModifierVisitor           *ast.NodeVisitor
 }
 
 func newESDecoratorTransformer(opts *transformers.TransformOptions) *transformers.Transformer {
@@ -188,10 +188,10 @@ func (tx *esDecoratorTransformer) updateState() {
 
 func (tx *esDecoratorTransformer) enterClass(ci *classInfo) {
 	tx.top = &lexicalEntry{
-		kind:				lexicalEntryKindClass,
-		next:				tx.top,
-		classInfoData:			ci,
-		savedPendingExpressions:	tx.pendingExpressions,
+		kind:                    lexicalEntryKindClass,
+		next:                    tx.top,
+		classInfoData:           ci,
+		savedPendingExpressions: tx.pendingExpressions,
 	}
 	tx.pendingExpressions = nil
 	tx.updateState()
@@ -207,8 +207,8 @@ func (tx *esDecoratorTransformer) exitClass() {
 func (tx *esDecoratorTransformer) enterClassElement(node *ast.Node) {
 	debug.Assert(tx.top != nil && tx.top.kind == lexicalEntryKindClass, "Incorrect value for top.kind. Expected top.kind to be 'class' but got '", tx.top.kind, "' instead.")
 	tx.top = &lexicalEntry{
-		kind:	lexicalEntryKindClassElement,
-		next:	tx.top,
+		kind: lexicalEntryKindClassElement,
+		next: tx.top,
 	}
 	if ast.IsClassStaticBlockDeclaration(node) || ast.IsPropertyDeclaration(node) && ast.HasStaticModifier(node) {
 		if tx.top.next.classInfoData != nil {
@@ -229,8 +229,8 @@ func (tx *esDecoratorTransformer) exitClassElement() {
 func (tx *esDecoratorTransformer) enterName() {
 	debug.Assert(tx.top != nil && tx.top.kind == lexicalEntryKindClassElement, "Incorrect value for top.kind. Expected top.kind to be 'class-element' but got '", tx.top.kind, "' instead.")
 	tx.top = &lexicalEntry{
-		kind:	lexicalEntryKindName,
-		next:	tx.top,
+		kind: lexicalEntryKindName,
+		next: tx.top,
 	}
 	tx.updateState()
 }
@@ -247,9 +247,9 @@ func (tx *esDecoratorTransformer) enterOther() {
 		tx.top.depth++
 	} else {
 		tx.top = &lexicalEntry{
-			kind:				lexicalEntryKindOther,
-			next:				tx.top,
-			savedPendingExpressions:	tx.pendingExpressions,
+			kind:                    lexicalEntryKindOther,
+			next:                    tx.top,
+			savedPendingExpressions: tx.pendingExpressions,
 		}
 		tx.pendingExpressions = nil
 		tx.updateState()
@@ -409,7 +409,7 @@ func (tx *esDecoratorTransformer) discardedValueVisit(node *ast.Node) *ast.Node 
 
 func (tx *esDecoratorTransformer) nonConstructorClassElementVisit(node *ast.Node) *ast.Node {
 	if ast.IsConstructorDeclaration(node) {
-		return node	// skip constructors in pass 1
+		return node // skip constructors in pass 1
 	}
 	return tx.classElementVisitorVisit(node)
 }
@@ -483,7 +483,7 @@ func (tx *esDecoratorTransformer) createLet(name *ast.IdentifierNode, initialize
 func (tx *esDecoratorTransformer) createClassInfo(node *ast.Node) *classInfo {
 	f := tx.Factory()
 	ci := &classInfo{
-		class:	node,
+		class: node,
 		metadataReference: f.NewUniqueNameEx("_metadata", printer.AutoGenerateOptions{
 			Flags: printer.GeneratedIdentifierFlagsOptimistic | printer.GeneratedIdentifierFlagsFileLevel,
 		}),
@@ -1230,13 +1230,13 @@ func (tx *esDecoratorTransformer) finishClassElement(updated *ast.Node, original
 }
 
 type partialResult struct {
-	modifiers		*ast.ModifierList
-	referencedName		*ast.Expression
-	name			*ast.Node
-	initializersName	*ast.IdentifierNode
-	extraInitializersName	*ast.IdentifierNode
-	descriptorName		*ast.IdentifierNode
-	thisArg			*ast.IdentifierNode
+	modifiers             *ast.ModifierList
+	referencedName        *ast.Expression
+	name                  *ast.Node
+	initializersName      *ast.IdentifierNode
+	extraInitializersName *ast.IdentifierNode
+	descriptorName        *ast.IdentifierNode
+	thisArg               *ast.IdentifierNode
 }
 
 type createDescriptorFunc func(member *ast.Node, modifiers *ast.ModifierList) *ast.Expression
@@ -1804,11 +1804,11 @@ func (tx *esDecoratorTransformer) visitParameterDeclaration(node *ast.ParameterD
 
 	updated := tx.Factory().UpdateParameterDeclaration(
 		node,
-		nil,	// modifiers - strip all modifiers (including decorators)
+		nil, // modifiers - strip all modifiers (including decorators)
 		node.DotDotDotToken,
 		tx.Visitor().VisitNode(node.Name()),
-		nil,	// questionToken
-		nil,	// type
+		nil, // questionToken
+		nil, // type
 		tx.Visitor().VisitNode(node.Initializer),
 	)
 	if updated != paramNode {
@@ -2461,7 +2461,7 @@ func (tx *esDecoratorTransformer) shouldBeCapturedInTempVariable(node *ast.Expre
 // a private element.
 func (tx *esDecoratorTransformer) createDescriptorMethod(
 	original *ast.Node,
-	name *ast.Node,	// PrivateIdentifier
+	name *ast.Node, // PrivateIdentifier
 	modifiers *ast.ModifierList,
 	asteriskToken *ast.TokenNode,
 	kind string,
@@ -2478,11 +2478,11 @@ func (tx *esDecoratorTransformer) createDescriptorMethod(
 	funcExpr := f.NewFunctionExpression(
 		modifiers,
 		asteriskToken,
-		nil,	// name
-		nil,	// typeParameters
+		nil, // name
+		nil, // typeParameters
 		parameters,
-		nil,	// type
-		nil,	// fullSignature
+		nil, // type
+		nil, // fullSignature
 		body,
 	)
 	ec.SetOriginal(funcExpr, original)
@@ -2588,10 +2588,10 @@ func (tx *esDecoratorTransformer) createMethodDescriptorForwarder(modifiers *ast
 	return f.NewGetAccessorDeclaration(
 		staticOnly,
 		name,
-		nil,	// typeParameters
+		nil, // typeParameters
 		f.NewNodeList([]*ast.Node{}),
-		nil,	// type
-		nil,	// fullSignature
+		nil, // type
+		nil, // fullSignature
 		f.NewBlock(f.NewNodeList([]*ast.Node{
 			f.NewReturnStatement(
 				f.NewPropertyAccessExpression(descriptorName, nil, f.NewIdentifier("value"), ast.NodeFlagsNone),
@@ -2607,10 +2607,10 @@ func (tx *esDecoratorTransformer) createGetAccessorDescriptorForwarder(modifiers
 	return f.NewGetAccessorDeclaration(
 		staticOnly,
 		name,
-		nil,	// typeParameters
+		nil, // typeParameters
 		f.NewNodeList([]*ast.Node{}),
-		nil,	// type
-		nil,	// fullSignature
+		nil, // type
+		nil, // fullSignature
 		f.NewBlock(f.NewNodeList([]*ast.Node{
 			f.NewReturnStatement(
 				f.NewFunctionCallCall(
@@ -2630,12 +2630,12 @@ func (tx *esDecoratorTransformer) createSetAccessorDescriptorForwarder(modifiers
 	return f.NewSetAccessorDeclaration(
 		staticOnly,
 		name,
-		nil,	// typeParameters
+		nil, // typeParameters
 		f.NewNodeList([]*ast.Node{
 			f.NewParameterDeclaration(nil, nil, f.NewIdentifier("value"), nil, nil, nil),
 		}),
-		nil,	// type
-		nil,	// fullSignature
+		nil, // type
+		nil, // fullSignature
 		f.NewBlock(f.NewNodeList([]*ast.Node{
 			f.NewReturnStatement(
 				f.NewFunctionCallCall(

@@ -122,7 +122,7 @@ func TestIsSymlinkOrReparsePointNestedInSymlink(t *testing.T) {
 	assert.Equal(t, IsSymlinkOrReparsePoint(nestedPath), true)
 }
 
-func TestIsSymlinkOrReparsePointRelativePath(t *testing.T) {	//nolint:paralleltest // Cannot use t.Parallel() with t.Chdir()
+func TestIsSymlinkOrReparsePointRelativePath(t *testing.T) { //nolint:paralleltest // Cannot use t.Parallel() with t.Chdir()
 	tmp := t.TempDir()
 	t.Chdir(tmp)
 

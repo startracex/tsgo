@@ -18,10 +18,10 @@ func TestCompletionListAfterStringLiteral1(t *testing.T) {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Unsorted: []fourslash.CompletionsExpectedItem{
@@ -45,9 +45,9 @@ func TestCompletionListAfterStringLiteral1(t *testing.T) {
 				"trim",
 				"length",
 				&lsproto.CompletionItem{
-					Label:		"substr",
-					SortText:	new(string(ls.DeprecateSortText(ls.SortTextLocationPriority))),
-					Tags:		&[]lsproto.CompletionItemTag{lsproto.CompletionItemTagDeprecated},
+					Label:    "substr",
+					SortText: new(string(ls.DeprecateSortText(ls.SortTextLocationPriority))),
+					Tags:     &[]lsproto.CompletionItemTag{lsproto.CompletionItemTagDeprecated},
 				},
 				"valueOf",
 			},

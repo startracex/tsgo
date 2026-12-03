@@ -11,15 +11,15 @@ import (
 
 type LegacyDecoratorsTransformer struct {
 	transformers.Transformer
-	languageVersion		core.ScriptTarget
-	referenceResolver	binder.ReferenceResolver
+	languageVersion   core.ScriptTarget
+	referenceResolver binder.ReferenceResolver
 
 	/**
 	 * A map that keeps track of aliases created for classes with decorators to avoid issues
 	 * with the double-binding behavior of classes.
 	 */
-	classAliases		map[*ast.Node]*ast.Node
-	enclosingClasses	[]*ast.ClassDeclaration
+	classAliases     map[*ast.Node]*ast.Node
+	enclosingClasses []*ast.ClassDeclaration
 }
 
 func NewLegacyDecoratorsTransformer(opt *transformers.TransformOptions) *transformers.Transformer {
@@ -650,8 +650,8 @@ func hasClassElementWithDecoratorContainingPrivateIdentifierInExpression(node *a
 }
 
 type allDecorators struct {
-	decorators	[]*ast.Node
-	parameters	[][]*ast.Node
+	decorators []*ast.Node
+	parameters [][]*ast.Node
 }
 
 /**
@@ -731,8 +731,8 @@ func getAllDecoratorsOfAccessors(accessor *ast.Node, parent *ast.ClassDeclaratio
 	}
 
 	return &allDecorators{
-		decorators:	decorators,
-		parameters:	parameters,
+		decorators: decorators,
+		parameters: parameters,
 	}
 }
 

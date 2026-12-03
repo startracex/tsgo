@@ -1,6 +1,6 @@
 # microsoft/TypeScript inputs published into pkg/.
 # testdata and cmd are not part of the sync.
-internal 8ee74b9393559c76ad25de754da586ec5e0c6603
-go.mod cf6c847268a5773f9ed7f40255e9902b3a8b7ad6
-go.sum 5570ad7f447d0fec3c696bd8b94cd19d2ed5cd26
+internal 9e86ddbe52938b7ff9d070f4f848c0d95f0c90e7
+go.mod c5975f36c94fcbbc3137865077f2aff0545899df
+go.sum 7ad763047053020d95f5b0fbebb54478f2cb4c82
 LICENSE edc24fd6e14090696ed6e30031e2ab346733e898

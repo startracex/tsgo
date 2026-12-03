@@ -28,8 +28,8 @@ class C {
 	f.Insert(t, "()")
 	f.VerifyNonSuggestionDiagnostics(t, []*lsproto.Diagnostic{
 		{
-			Code:		&lsproto.IntegerOrString{Integer: new(int32(2558))},
-			Message:	lsproto.StringOrMarkupContent{String: new("Expected 1 type arguments, but got 2.")},
+			Code:    &lsproto.IntegerOrString{Integer: new(int32(2558))},
+			Message: lsproto.StringOrMarkupContent{String: new("Expected 1 type arguments, but got 2.")},
 		},
 	})
 }

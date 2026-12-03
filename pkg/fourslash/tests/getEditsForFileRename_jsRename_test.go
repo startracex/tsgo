@@ -20,7 +20,7 @@ import { a } from ".//*rename*/a.js";`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyRename(t, "rename", "c.js", map[string]string{
-		"/c.ts":	`export const a = 1;`,
-		"/b.ts":	`import { a } from "./c.js";`,
+		"/c.ts": `export const a = 1;`,
+		"/b.ts": `import { a } from "./c.js";`,
 	})
 }

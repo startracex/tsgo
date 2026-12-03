@@ -30,14 +30,14 @@ func (p *commandLineParser) UnknownDidYouMeanDiagnostic() *diagnostics.Message {
 }
 
 type commandLineParser struct {
-	workerDiagnostics	*ParseCommandLineWorkerDiagnostics
-	optionsMap		*NameMap
-	fs			vfs.FS
-	currentDirectory	tspath.RootedDirectoryPath
-	options			*collections.OrderedMap[string, any]
-	fileNames		[]string
-	errors			[]*ast.Diagnostic
-	responseFileStack	collections.Set[tspath.PathKey]
+	workerDiagnostics *ParseCommandLineWorkerDiagnostics
+	optionsMap        *NameMap
+	fs                vfs.FS
+	currentDirectory  tspath.RootedDirectoryPath
+	options           *collections.OrderedMap[string, any]
+	fileNames         []string
+	errors            []*ast.Diagnostic
+	responseFileStack collections.Set[tspath.PathKey]
 }
 
 func ParseCommandLine(
@@ -78,13 +78,13 @@ func ParseBuildCommandLine(
 		}
 	}
 	result := &ParsedBuildCommandLine{
-		BuildOptions:		convertMapToOptions(parser.options, &buildOptionsParser{&core.BuildOptions{}}).BuildOptions,
-		CompilerOptions:	compilerOptions,
-		Projects:		parser.fileNames,
-		Errors:			parser.errors,
-		Raw:			parser.options,
+		BuildOptions:    convertMapToOptions(parser.options, &buildOptionsParser{&core.BuildOptions{}}).BuildOptions,
+		CompilerOptions: compilerOptions,
+		Projects:        parser.fileNames,
+		Errors:          parser.errors,
+		Raw:             parser.options,
 
-		currentDirectory:	currentDirectory,
+		currentDirectory: currentDirectory,
 	}
 
 	if len(result.Projects) == 0 {
@@ -116,12 +116,12 @@ func parseCommandLineWorker(
 	currentDirectory tspath.RootedDirectoryPath,
 ) *commandLineParser {
 	parser := &commandLineParser{
-		fs:			fs,
-		currentDirectory:	currentDirectory,
-		workerDiagnostics:	parseCommandLineWithDiagnostics,
-		fileNames:		[]string{},
-		options:		&collections.OrderedMap[string, any]{},
-		errors:			[]*ast.Diagnostic{},
+		fs:                fs,
+		currentDirectory:  currentDirectory,
+		workerDiagnostics: parseCommandLineWithDiagnostics,
+		fileNames:         []string{},
+		options:           &collections.OrderedMap[string, any]{},
+		errors:            []*ast.Diagnostic{},
 	}
 	parser.optionsMap = GetNameMapFromList(parser.OptionsDeclarations())
 	parser.parseStrings(commandLine)

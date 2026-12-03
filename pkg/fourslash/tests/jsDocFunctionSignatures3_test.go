@@ -36,16 +36,16 @@ var someObject = {
 	f.GoToMarker(t, "1")
 	f.Insert(t, ".")
 	f.VerifyCompletions(t, nil, &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"substring",
-					Kind:	new(lsproto.CompletionItemKindMethod),
+					Label: "substring",
+					Kind:  new(lsproto.CompletionItemKindMethod),
 				},
 			},
 		},
@@ -54,16 +54,16 @@ var someObject = {
 	f.GoToMarker(t, "2")
 	f.Insert(t, ".")
 	f.VerifyCompletions(t, nil, &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"toFixed",
-					Kind:	new(lsproto.CompletionItemKindMethod),
+					Label: "toFixed",
+					Kind:  new(lsproto.CompletionItemKindMethod),
 				},
 			},
 		},

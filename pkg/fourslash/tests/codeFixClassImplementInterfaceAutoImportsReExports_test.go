@@ -27,7 +27,7 @@ export class B implements A {}`
 	defer done()
 	f.GoToFile(t, "b.ts")
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Implement interface 'A'",
+		Description: "Implement interface 'A'",
 		NewFileContent: `import { Foo } from "test-module";
 import { A } from "./a";
 export class B implements A {
@@ -35,6 +35,6 @@ export class B implements A {
         throw new Error("Method not implemented.");
     }
 }`,
-		Index:	0,
+		Index: 0,
 	})
 }

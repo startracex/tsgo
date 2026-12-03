@@ -53,11 +53,11 @@ func (l *LanguageService) ProvideFoldingRange(ctx context.Context, documentURI l
 }
 
 type foldingRangeKey struct {
-	startLine, startCharacter, endLine, endCharacter	uint32
-	kind							lsproto.FoldingRangeKind
-	collapsedText						string
-	hasStartCharacter, hasEndCharacter			bool
-	hasKind, hasCollapsedText				bool
+	startLine, startCharacter, endLine, endCharacter uint32
+	kind                                             lsproto.FoldingRangeKind
+	collapsedText                                    string
+	hasStartCharacter, hasEndCharacter               bool
+	hasKind, hasCollapsedText                        bool
 }
 
 func keyForFoldingRange(foldingRange *lsproto.FoldingRange) foldingRangeKey {
@@ -91,8 +91,8 @@ func (l *LanguageService) adjustFoldingEnd(ranges []*lsproto.FoldingRange, sourc
 	for _, r := range ranges {
 		if r.EndCharacter != nil && *r.EndCharacter > 0 {
 			positions := l.converters.FromLSPPositionForSourceFile(sourceFile, lsproto.Position{
-				Line:		r.EndLine,
-				Character:	*r.EndCharacter,
+				Line:      r.EndLine,
+				Character: *r.EndCharacter,
 			}, spanmap.FeatureFoldingRanges)
 			var position *lsconv.MappedPosition[*ast.SourceFile]
 			for i := range positions {
@@ -127,7 +127,7 @@ func (l *LanguageService) adjustFoldingEnd(ranges []*lsproto.FoldingRange, sourc
 								}
 								nextPos += width
 							}
-						} else {	// Decide based on the TS content
+						} else { // Decide based on the TS content
 							tokenAfterFold := astnav.GetTokenAtPosition(sourceFile, int(endOffset))
 							isJSXText := ast.IsJsxText(tokenAfterFold)
 							jsxStart := astnav.GetStartOfNode(tokenAfterFold, sourceFile, false /*includeJSDoc*/)
@@ -208,8 +208,8 @@ func (l *LanguageService) addNodeOutliningSpans(ctx context.Context, sourceFile 
 
 func (l *LanguageService) addRegionOutliningSpans(ctx context.Context, sourceFile *ast.SourceFile) []*lsproto.FoldingRange {
 	type regionStart struct {
-		position	int
-		collapsedText	*string
+		position      int
+		collapsedText *string
 	}
 	regions := make([]regionStart, 0, 40)
 	out := make([]*lsproto.FoldingRange, 0, 40)
@@ -414,8 +414,8 @@ func addOutliningForLeadingCommentsForPos(ctx context.Context, pos int, sourceFi
 }
 
 type regionDelimiterResult struct {
-	isStart	bool
-	name	string
+	isStart bool
+	name    string
 }
 
 func parseRegionDelimiter(lineText string) *regionDelimiterResult {
@@ -441,8 +441,8 @@ func parseRegionDelimiter(lineText string) *regionDelimiterResult {
 	}
 	lineText = lineText[6:]
 	return &regionDelimiterResult{
-		isStart:	isStart,
-		name:		strings.TrimSpace(lineText),
+		isStart: isStart,
+		name:    strings.TrimSpace(lineText),
 	}
 }
 
@@ -656,11 +656,11 @@ func createFoldingRange(ctx context.Context, textRange lsproto.Range, foldingRan
 		kind = &foldingRangeKind
 	}
 	result := &lsproto.FoldingRange{
-		StartLine:	textRange.Start.Line,
-		StartCharacter:	&textRange.Start.Character,
-		EndLine:	textRange.End.Line,
-		EndCharacter:	&textRange.End.Character,
-		Kind:		kind,
+		StartLine:      textRange.Start.Line,
+		StartCharacter: &textRange.Start.Character,
+		EndLine:        textRange.End.Line,
+		EndCharacter:   &textRange.End.Character,
+		Kind:           kind,
 	}
 	if collapsedText != "" && supportsCollapsedText(ctx) {
 		result.CollapsedText = &collapsedText

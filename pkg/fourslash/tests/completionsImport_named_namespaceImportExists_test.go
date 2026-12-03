@@ -21,32 +21,32 @@ f/**/;`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"foo",
+					Label: "foo",
 					Data: &lsproto.CompletionItemData{
 						AutoImport: &lsproto.AutoImportFix{
 							ModuleSpecifier: "./a",
 						},
 					},
-					Detail:			new("function foo(): void"),
-					Kind:			new(lsproto.CompletionItemKindFunction),
-					AdditionalTextEdits:	fourslash.AnyTextEdits,
-					SortText:		new(string(ls.SortTextAutoImportSuggestions)),
+					Detail:              new("function foo(): void"),
+					Kind:                new(lsproto.CompletionItemKindFunction),
+					AdditionalTextEdits: fourslash.AnyTextEdits,
+					SortText:            new(string(ls.SortTextAutoImportSuggestions)),
 				},
 			},
 		},
 	})
 	f.VerifyApplyCodeActionFromCompletion(t, new(""), &fourslash.ApplyCodeActionFromCompletionOptions{
-		Name:		"foo",
-		Source:		"./a",
-		Description:	"Change 'foo' to 'a.foo'",
+		Name:        "foo",
+		Source:      "./a",
+		Description: "Change 'foo' to 'a.foo'",
 		NewFileContent: new(`import * as a from "./a";
 a.f;`),
 	})

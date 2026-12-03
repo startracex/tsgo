@@ -42,14 +42,14 @@ func Realpath(path string) (string, error) {
 		return "", err
 	}
 	if closeHandle {
-		defer windows.CloseHandle(h)	//nolint:errcheck
+		defer windows.CloseHandle(h) //nolint:errcheck
 	}
 
 	// based on https://github.com/golang/go/blob/f4e3ec3dbe3b8e04a058d266adf8e048bab563f2/src/os/file_windows.go#L389
 
 	const _VOLUME_NAME_DOS = 0
 
-	buf := make([]uint16, 310)	// https://github.com/microsoft/go-winio/blob/3c9576c9346a1892dee136329e7e15309e82fb4f/internal/stringbuffer/wstring.go#L13
+	buf := make([]uint16, 310) // https://github.com/microsoft/go-winio/blob/3c9576c9346a1892dee136329e7e15309e82fb4f/internal/stringbuffer/wstring.go#L13
 	for {
 		n, err := windows.GetFinalPathNameByHandle(h, &buf[0], uint32(len(buf)), _VOLUME_NAME_DOS)
 		if err != nil {
@@ -97,15 +97,15 @@ func openMetadata(path string, useExtendedPath bool) (windows.Handle, error) {
 	}
 
 	const (
-		_FILE_ANY_ACCESS	= 0
+		_FILE_ANY_ACCESS = 0
 
-		_FILE_SHARE_READ	= 0x01
-		_FILE_SHARE_WRITE	= 0x02
-		_FILE_SHARE_DELETE	= 0x04
+		_FILE_SHARE_READ   = 0x01
+		_FILE_SHARE_WRITE  = 0x02
+		_FILE_SHARE_DELETE = 0x04
 
-		_OPEN_EXISTING	= 0x03
+		_OPEN_EXISTING = 0x03
 
-		_FILE_FLAG_BACKUP_SEMANTICS	= 0x0200_0000
+		_FILE_FLAG_BACKUP_SEMANTICS = 0x0200_0000
 	)
 
 	h, err := windows.CreateFile(
@@ -119,9 +119,9 @@ func openMetadata(path string, useExtendedPath bool) (windows.Handle, error) {
 	)
 	if err != nil {
 		return 0, &os.PathError{
-			Op:	"CreateFile",
-			Path:	originalPath,
-			Err:	err,
+			Op:   "CreateFile",
+			Path: originalPath,
+			Err:  err,
 		}
 	}
 	return h, nil

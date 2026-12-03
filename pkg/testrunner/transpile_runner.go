@@ -25,8 +25,8 @@ var transpileBaselineRegex = regexp.MustCompile(`\.[cm]?[tj]sx?$`)
 var transpileVaryBy = collections.NewSetFromItems("declarationmap", "sourcemap", "inlinesourcemap")
 
 type TranspileBaselineRunner struct {
-	testFiles	[]string
-	basePath	string
+	testFiles []string
+	basePath  string
 }
 
 var _ Runner = (*TranspileBaselineRunner)(nil)
@@ -113,9 +113,9 @@ func (r *TranspileBaselineRunner) runKind(
 
 	for _, unit := range units {
 		transpileOptions := transpile.Options{
-			CompilerOptions:	options,
-			FileName:		unit.name,
-			ReportDiagnostics:	harnessOptions.ReportDiagnostics,
+			CompilerOptions:   options,
+			FileName:          unit.name,
+			ReportDiagnostics: harnessOptions.ReportDiagnostics,
 		}
 		var output *transpile.Output
 		if declaration {

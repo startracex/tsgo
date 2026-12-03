@@ -13,21 +13,21 @@ import (
 )
 
 type emitUpdate struct {
-	pendingKind		FileEmitKind
-	result			*compiler.EmitResult
-	dtsErrorsFromCache	bool
+	pendingKind        FileEmitKind
+	result             *compiler.EmitResult
+	dtsErrorsFromCache bool
 }
 
 type emitFilesHandler struct {
-	ctx			context.Context
-	program			*Program
-	isForDtsErrors		bool
-	signatures		collections.SyncMap[tspath.PathKey, string]
-	emitSignatures		collections.SyncMap[tspath.PathKey, *emitSignature]
-	latestChangedDtsFiles	collections.SyncMap[tspath.PathKey, tspath.RootedFilePath]
-	deletedPendingKinds	collections.Set[tspath.PathKey]
-	emitUpdates		collections.SyncMap[tspath.PathKey, *emitUpdate]
-	hasEmitDiagnostics	atomic.Bool
+	ctx                   context.Context
+	program               *Program
+	isForDtsErrors        bool
+	signatures            collections.SyncMap[tspath.PathKey, string]
+	emitSignatures        collections.SyncMap[tspath.PathKey, *emitSignature]
+	latestChangedDtsFiles collections.SyncMap[tspath.PathKey, tspath.RootedFilePath]
+	deletedPendingKinds   collections.Set[tspath.PathKey]
+	emitUpdates           collections.SyncMap[tspath.PathKey, *emitUpdate]
+	hasEmitDiagnostics    atomic.Bool
 }
 
 // Determining what all is pending to be emitted based on previous options or previous file emit flags
@@ -53,7 +53,7 @@ func (h *emitFilesHandler) emitAllAffectedFiles(options compiler.EmitOptions) *c
 			if options.TargetSourceFiles != nil {
 				// Result from cache
 				result := &compiler.EmitResult{
-					EmitSkipped:	true,
+					EmitSkipped: true,
 					Diagnostics: core.FlatMap(options.TargetSourceFiles, func(targetFile *ast.SourceFile) []*ast.Diagnostic {
 						diagnostics, _ := h.program.snapshot.emitDiagnosticsPerFile.Load(targetFile.PathKey())
 						return diagnostics.getDiagnostics(h.program.program, targetFile)
@@ -89,8 +89,8 @@ func (h *emitFilesHandler) emitAllAffectedFiles(options compiler.EmitOptions) *c
 			})
 		}
 		result := &compiler.EmitResult{
-			EmitSkipped:	true,
-			Diagnostics:	diagnostics,
+			EmitSkipped: true,
+			Diagnostics: diagnostics,
 		}
 		if len(result.Diagnostics) != 0 {
 			h.updateHasEmitDiagnostics(result)
@@ -146,14 +146,14 @@ func (h *emitFilesHandler) emitFilesIncremental(options compiler.EmitOptions) []
 				var result *compiler.EmitResult
 				if !h.isForDtsErrors {
 					result = h.program.program.Emit(h.ctx, h.getEmitOptions(compiler.EmitOptions{
-						TargetSourceFiles:	core.SingleElementSlice(affectedFile),
-						EmitOnly:		emitOnly,
-						WriteFile:		options.WriteFile,
+						TargetSourceFiles: core.SingleElementSlice(affectedFile),
+						EmitOnly:          emitOnly,
+						WriteFile:         options.WriteFile,
 					}))
 				} else {
 					result = &compiler.EmitResult{
-						EmitSkipped:	true,
-						Diagnostics:	h.program.program.GetDeclarationDiagnostics(h.ctx, affectedFile),
+						EmitSkipped: true,
+						Diagnostics: h.program.program.GetDeclarationDiagnostics(h.ctx, affectedFile),
 					}
 				}
 				h.updateHasEmitDiagnostics(result)
@@ -179,12 +179,12 @@ func (h *emitFilesHandler) emitFilesIncremental(options compiler.EmitOptions) []
 			}
 			pendingKind, _ := h.program.snapshot.affectedFilesPendingEmit.Load(path)
 			h.emitUpdates.Store(path, &emitUpdate{
-				pendingKind:	pendingKind,
+				pendingKind: pendingKind,
 				result: &compiler.EmitResult{
-					EmitSkipped:	true,
-					Diagnostics:	diagnostics.getDiagnostics(h.program.program, affectedFile),
+					EmitSkipped: true,
+					Diagnostics: diagnostics.getDiagnostics(h.program.program, affectedFile),
 				},
-				dtsErrorsFromCache:	true,
+				dtsErrorsFromCache: true,
 			})
 		}
 		return true
@@ -199,9 +199,9 @@ func (h *emitFilesHandler) getEmitOptions(options compiler.EmitOptions) compiler
 	}
 	canUseIncrementalState := h.program.snapshot.canUseIncrementalState()
 	return compiler.EmitOptions{
-		TargetSourceFiles:	options.TargetSourceFiles,
-		EmitOnly:		options.EmitOnly,
-		ForceEmit:		options.ForceEmit,
+		TargetSourceFiles: options.TargetSourceFiles,
+		EmitOnly:          options.EmitOnly,
+		ForceEmit:         options.ForceEmit,
 		WriteFile: func(fileName tspath.RootedFilePath, text string, data *compiler.WriteFileData) error {
 			var differsOnlyInMap bool
 			if fileName.IsDeclarationFile() {

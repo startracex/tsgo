@@ -13,92 +13,92 @@ import (
 
 func BenchmarkReadDirectory(b *testing.B) {
 	benchCases := []struct {
-		name		string
-		host		func() vfs.FS
-		path		string
-		extensions	[]string
-		excludes	[]string
-		includes	[]string
+		name       string
+		host       func() vfs.FS
+		path       string
+		extensions []string
+		excludes   []string
+		includes   []string
 	}{
 		{
-			name:		"LiteralIncludes",
-			host:		caseInsensitiveHost,
-			path:		"/dev",
-			extensions:	[]string{".ts", ".tsx", ".d.ts"},
-			includes:	[]string{"a.ts", "b.ts"},
+			name:       "LiteralIncludes",
+			host:       caseInsensitiveHost,
+			path:       "/dev",
+			extensions: []string{".ts", ".tsx", ".d.ts"},
+			includes:   []string{"a.ts", "b.ts"},
 		},
 		{
-			name:		"WildcardIncludes",
-			host:		caseInsensitiveHost,
-			path:		"/dev",
-			extensions:	[]string{".ts", ".tsx", ".d.ts"},
-			includes:	[]string{"z/*.ts", "x/*.ts"},
+			name:       "WildcardIncludes",
+			host:       caseInsensitiveHost,
+			path:       "/dev",
+			extensions: []string{".ts", ".tsx", ".d.ts"},
+			includes:   []string{"z/*.ts", "x/*.ts"},
 		},
 		{
-			name:		"RecursiveWildcard",
-			host:		caseInsensitiveHost,
-			path:		"/dev",
-			extensions:	[]string{".ts", ".tsx", ".d.ts"},
-			includes:	[]string{"**/a.ts"},
+			name:       "RecursiveWildcard",
+			host:       caseInsensitiveHost,
+			path:       "/dev",
+			extensions: []string{".ts", ".tsx", ".d.ts"},
+			includes:   []string{"**/a.ts"},
 		},
 		{
-			name:		"RecursiveWithExcludes",
-			host:		caseInsensitiveHost,
-			path:		"/dev",
-			extensions:	[]string{".ts", ".tsx", ".d.ts"},
-			excludes:	[]string{"**/b.ts"},
-			includes:	[]string{"**/*.ts"},
+			name:       "RecursiveWithExcludes",
+			host:       caseInsensitiveHost,
+			path:       "/dev",
+			extensions: []string{".ts", ".tsx", ".d.ts"},
+			excludes:   []string{"**/b.ts"},
+			includes:   []string{"**/*.ts"},
 		},
 		{
-			name:		"ComplexPattern",
-			host:		caseInsensitiveHost,
-			path:		"/dev",
-			extensions:	[]string{".ts", ".tsx", ".d.ts"},
-			excludes:	[]string{"*.ts", "z/??z.ts", "*/b.ts"},
-			includes:	[]string{"a.ts", "b.ts", "z/a.ts", "z/abz.ts", "z/aba.ts", "x/b.ts"},
+			name:       "ComplexPattern",
+			host:       caseInsensitiveHost,
+			path:       "/dev",
+			extensions: []string{".ts", ".tsx", ".d.ts"},
+			excludes:   []string{"*.ts", "z/??z.ts", "*/b.ts"},
+			includes:   []string{"a.ts", "b.ts", "z/a.ts", "z/abz.ts", "z/aba.ts", "x/b.ts"},
 		},
 		{
-			name:		"DottedFolders",
-			host:		dottedFoldersHost,
-			path:		"/dev",
-			extensions:	[]string{".ts", ".tsx", ".d.ts"},
-			includes:	[]string{"**/.*/*"},
+			name:       "DottedFolders",
+			host:       dottedFoldersHost,
+			path:       "/dev",
+			extensions: []string{".ts", ".tsx", ".d.ts"},
+			includes:   []string{"**/.*/*"},
 		},
 		{
-			name:		"CommonPackageFolders",
-			host:		commonFoldersHost,
-			path:		"/dev",
-			extensions:	[]string{".ts", ".tsx", ".d.ts"},
-			includes:	[]string{"**/a.ts"},
+			name:       "CommonPackageFolders",
+			host:       commonFoldersHost,
+			path:       "/dev",
+			extensions: []string{".ts", ".tsx", ".d.ts"},
+			includes:   []string{"**/a.ts"},
 		},
 		{
-			name:		"NoIncludes",
-			host:		caseInsensitiveHost,
-			path:		"/dev",
-			extensions:	[]string{".ts", ".tsx", ".d.ts"},
+			name:       "NoIncludes",
+			host:       caseInsensitiveHost,
+			path:       "/dev",
+			extensions: []string{".ts", ".tsx", ".d.ts"},
 		},
 		{
-			name:		"MultipleRecursive",
-			host:		caseInsensitiveHost,
-			path:		"/dev",
-			extensions:	[]string{".ts", ".tsx", ".d.ts"},
-			includes:	[]string{"**/x/**/*"},
+			name:       "MultipleRecursive",
+			host:       caseInsensitiveHost,
+			path:       "/dev",
+			extensions: []string{".ts", ".tsx", ".d.ts"},
+			includes:   []string{"**/x/**/*"},
 		},
 		{
-			name:		"LargeFileSystem",
-			host:		largeFileSystemHost,
-			path:		"/project",
-			extensions:	[]string{".ts", ".tsx", ".d.ts"},
-			includes:	[]string{"src/**/*.ts"},
-			excludes:	[]string{"**/node_modules/**", "**/*.test.ts"},
+			name:       "LargeFileSystem",
+			host:       largeFileSystemHost,
+			path:       "/project",
+			extensions: []string{".ts", ".tsx", ".d.ts"},
+			includes:   []string{"src/**/*.ts"},
+			excludes:   []string{"**/node_modules/**", "**/*.test.ts"},
 		},
 		{
-			name:		"LargeAllFiles",
-			host:		largeFileSystemHost,
-			path:		"/project",
-			extensions:	[]string{".ts", ".tsx", ".js"},
-			excludes:	[]string{"**/node_modules/**"},
-			includes:	[]string{"**/*"},
+			name:       "LargeAllFiles",
+			host:       largeFileSystemHost,
+			path:       "/project",
+			extensions: []string{".ts", ".tsx", ".js"},
+			excludes:   []string{"**/node_modules/**"},
+			includes:   []string{"**/*"},
 		},
 	}
 
@@ -149,8 +149,8 @@ func largeFileSystemHost() vfs.FS {
 // BenchmarkPatternCompilation benchmarks the pattern compilation step
 func BenchmarkPatternCompilation(b *testing.B) {
 	patterns := []struct {
-		name	string
-		spec	string
+		name string
+		spec string
 	}{
 		{"Literal", "src/file.ts"},
 		{"SingleWildcard", "src/*.ts"},
@@ -172,13 +172,13 @@ func BenchmarkPatternCompilation(b *testing.B) {
 // BenchmarkPatternMatching benchmarks pattern matching against paths
 func BenchmarkPatternMatching(b *testing.B) {
 	testCases := []struct {
-		name	string
-		spec	string
-		paths	[]string
+		name  string
+		spec  string
+		paths []string
 	}{
 		{
-			name:	"LiteralMatch",
-			spec:	"src/file.ts",
+			name: "LiteralMatch",
+			spec: "src/file.ts",
 			paths: []string{
 				"/project/src/file.ts",
 				"/project/src/other.ts",
@@ -186,8 +186,8 @@ func BenchmarkPatternMatching(b *testing.B) {
 			},
 		},
 		{
-			name:	"WildcardMatch",
-			spec:	"src/*.ts",
+			name: "WildcardMatch",
+			spec: "src/*.ts",
 			paths: []string{
 				"/project/src/file.ts",
 				"/project/src/component.ts",
@@ -196,8 +196,8 @@ func BenchmarkPatternMatching(b *testing.B) {
 			},
 		},
 		{
-			name:	"RecursiveMatch",
-			spec:	"**/file.ts",
+			name: "RecursiveMatch",
+			spec: "**/file.ts",
 			paths: []string{
 				"/project/file.ts",
 				"/project/src/file.ts",
@@ -206,8 +206,8 @@ func BenchmarkPatternMatching(b *testing.B) {
 			},
 		},
 		{
-			name:	"ComplexMatch",
-			spec:	"src/**/components/*.tsx",
+			name: "ComplexMatch",
+			spec: "src/**/components/*.tsx",
 			paths: []string{
 				"/project/src/components/Button.tsx",
 				"/project/src/features/auth/components/Login.tsx",

@@ -17,23 +17,23 @@ import (
 )
 
 type DiffEntry struct {
-	Content		string
-	MTime		time.Time
-	IsWritten	bool
-	SymlinkTarget	string
+	Content       string
+	MTime         time.Time
+	IsWritten     bool
+	SymlinkTarget string
 }
 
 type Snapshot struct {
-	Snap		map[string]*DiffEntry
-	DefaultLibs	*collections.SyncSet[tspath.RootedPath]
+	Snap        map[string]*DiffEntry
+	DefaultLibs *collections.SyncSet[tspath.RootedPath]
 }
 
 type FSDiffer struct {
-	FS		iovfs.FsWithSys
-	DefaultLibs	func() *collections.SyncSet[tspath.RootedPath]
-	WrittenFiles	*collections.SyncSet[tspath.RootedFilePath]
+	FS           iovfs.FsWithSys
+	DefaultLibs  func() *collections.SyncSet[tspath.RootedPath]
+	WrittenFiles *collections.SyncSet[tspath.RootedFilePath]
 
-	serializedDiff	*Snapshot
+	serializedDiff *Snapshot
 }
 
 func (d *FSDiffer) MapFs() *vfstest.MapFS {
@@ -63,9 +63,9 @@ func (d *FSDiffer) BaselineFSwithDiff(baseline io.Writer) {
 		} else if file.Mode.IsRegular() {
 			content := SanitizeInternalSymbolName(string(file.Data))
 			newEntry := &DiffEntry{
-				Content:	content,
-				MTime:		file.ModTime,
-				IsWritten:	d.WrittenFiles.Has(tspath.RootedFilePathFromNormalized(path)),
+				Content:   content,
+				MTime:     file.ModTime,
+				IsWritten: d.WrittenFiles.Has(tspath.RootedFilePathFromNormalized(path)),
 			}
 			snap[path] = newEntry
 			d.addFsEntryDiff(diffs, newEntry, path)
@@ -87,8 +87,8 @@ func (d *FSDiffer) BaselineFSwithDiff(baseline io.Writer) {
 		})
 	}
 	d.serializedDiff = &Snapshot{
-		Snap:		snap,
-		DefaultLibs:	&defaultLibs,
+		Snap:        snap,
+		DefaultLibs: &defaultLibs,
 	}
 	diffKeys := slices.Collect(maps.Keys(diffs))
 	slices.Sort(diffKeys)
@@ -96,7 +96,7 @@ func (d *FSDiffer) BaselineFSwithDiff(baseline io.Writer) {
 		fmt.Fprint(baseline, "//// ["+path+"] ", diffs[path], "\n")
 	}
 	fmt.Fprintln(baseline)
-	*d.WrittenFiles = collections.SyncSet[tspath.RootedFilePath]{}	// Reset written files after baseline
+	*d.WrittenFiles = collections.SyncSet[tspath.RootedFilePath]{} // Reset written files after baseline
 }
 
 var internalSymbolRegex = regexp.MustCompile(`\x{FFFD}@[^@]+@[0-9]+`)
@@ -146,8 +146,8 @@ func (d *FSDiffer) addFsEntryDiff(diffs map[string]string, newDirContent *DiffEn
 
 // FileChange represents a filesystem change detected between snapshots.
 type FileChange struct {
-	Path	string
-	Deleted	bool
+	Path    string
+	Deleted bool
 }
 
 func (d *FSDiffer) ChangedPaths() []FileChange {

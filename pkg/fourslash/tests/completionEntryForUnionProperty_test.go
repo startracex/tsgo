@@ -29,20 +29,20 @@ x./**/`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"commonFunction",
-					Detail:	new("(method) commonFunction(): number"),
+					Label:  "commonFunction",
+					Detail: new("(method) commonFunction(): number"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"commonProperty",
-					Detail:	new("(property) commonProperty: string | number"),
+					Label:  "commonProperty",
+					Detail: new("(property) commonProperty: string | number"),
 				},
 			},
 		},

@@ -39,8 +39,8 @@ type Resolver interface {
 }
 
 type ModeAwareCacheKey struct {
-	Name	string
-	Mode	core.ResolutionMode
+	Name string
+	Mode core.ResolutionMode
 }
 
 type ResolvedProjectReference interface {
@@ -51,7 +51,7 @@ type ResolvedProjectReference interface {
 type NodeResolutionFeatures int32
 
 const (
-	NodeResolutionFeaturesImports	NodeResolutionFeatures	= 1 << iota
+	NodeResolutionFeaturesImports NodeResolutionFeatures = 1 << iota
 	NodeResolutionFeaturesSelfName
 	NodeResolutionFeaturesExports
 	NodeResolutionFeaturesExportsPatternTrailers
@@ -59,18 +59,18 @@ const (
 	// not supported until mass adoption - https://github.com/nodejs/node/pull/60864
 	NodeResolutionFeaturesImportsPatternRoot
 
-	NodeResolutionFeaturesNone		NodeResolutionFeatures	= 0
-	NodeResolutionFeaturesAll					= NodeResolutionFeaturesImports | NodeResolutionFeaturesSelfName | NodeResolutionFeaturesExports | NodeResolutionFeaturesExportsPatternTrailers | NodeResolutionFeaturesImportsPatternRoot
-	NodeResolutionFeaturesNode16Default				= NodeResolutionFeaturesImports | NodeResolutionFeaturesSelfName | NodeResolutionFeaturesExports | NodeResolutionFeaturesExportsPatternTrailers
-	NodeResolutionFeaturesNodeNextDefault				= NodeResolutionFeaturesAll
-	NodeResolutionFeaturesBundlerDefault				= NodeResolutionFeaturesImports | NodeResolutionFeaturesSelfName | NodeResolutionFeaturesExports | NodeResolutionFeaturesExportsPatternTrailers | NodeResolutionFeaturesImportsPatternRoot
+	NodeResolutionFeaturesNone            NodeResolutionFeatures = 0
+	NodeResolutionFeaturesAll                                    = NodeResolutionFeaturesImports | NodeResolutionFeaturesSelfName | NodeResolutionFeaturesExports | NodeResolutionFeaturesExportsPatternTrailers | NodeResolutionFeaturesImportsPatternRoot
+	NodeResolutionFeaturesNode16Default                          = NodeResolutionFeaturesImports | NodeResolutionFeaturesSelfName | NodeResolutionFeaturesExports | NodeResolutionFeaturesExportsPatternTrailers
+	NodeResolutionFeaturesNodeNextDefault                        = NodeResolutionFeaturesAll
+	NodeResolutionFeaturesBundlerDefault                         = NodeResolutionFeaturesImports | NodeResolutionFeaturesSelfName | NodeResolutionFeaturesExports | NodeResolutionFeaturesExportsPatternTrailers | NodeResolutionFeaturesImportsPatternRoot
 )
 
 type PackageId struct {
-	Name			string
-	SubModuleName		string
-	Version			string
-	PeerDependencies	string
+	Name             string
+	SubModuleName    string
+	Version          string
+	PeerDependencies string
 }
 
 func (p *PackageId) String() string {
@@ -85,17 +85,20 @@ func (p *PackageId) PackageName() string {
 }
 
 type ResolvedModule struct {
-	ResolutionDiagnostics		[]*ast.Diagnostic
-	ResolvedFileName		tspath.RootedFilePath
-	ResolvedPath			tspath.PathKey
-	OriginalPath			tspath.RootedFilePath
-	Extension			string
-	ResolvedUsingTsExtension	bool
-	ResolvedUsingExtraExtensions	bool
-	IsExternalLibraryImport		bool
-	IsCustomResolution		bool
-	PackageId			PackageId
-	AlternateResult			tspath.RootedFilePath
+	ResolutionDiagnostics        []*ast.Diagnostic
+	ResolvedFileName             tspath.RootedFilePath
+	ResolvedPath                 tspath.PathKey
+	OriginalPath                 tspath.RootedFilePath
+	Extension                    string
+	ResolvedUsingTsExtension     bool
+	ResolvedUsingExtraExtensions bool
+	IsExternalLibraryImport      bool
+	IsCustomResolution           bool
+	PackageId                    PackageId
+	AlternateResult              tspath.RootedFilePath
+	// UnclaimedContentMapperFile is a file found during a failed resolution that was skipped
+	// because its content mapper extension is outside every mapper's include.
+	UnclaimedContentMapperFile tspath.RootedFilePath
 }
 
 func (r *ResolvedModule) IsResolved() bool {
@@ -103,13 +106,13 @@ func (r *ResolvedModule) IsResolved() bool {
 }
 
 type ResolvedTypeReferenceDirective struct {
-	ResolutionDiagnostics	[]*ast.Diagnostic
-	Primary			bool
-	ResolvedFileName	tspath.RootedFilePath
-	ResolvedPath		tspath.PathKey
-	OriginalPath		tspath.RootedFilePath
-	PackageId		PackageId
-	IsExternalLibraryImport	bool
+	ResolutionDiagnostics   []*ast.Diagnostic
+	Primary                 bool
+	ResolvedFileName        tspath.RootedFilePath
+	ResolvedPath            tspath.PathKey
+	OriginalPath            tspath.RootedFilePath
+	PackageId               PackageId
+	IsExternalLibraryImport bool
 }
 
 func (r *ResolvedTypeReferenceDirective) IsResolved() bool {
@@ -119,12 +122,12 @@ func (r *ResolvedTypeReferenceDirective) IsResolved() bool {
 type extensions int32
 
 const (
-	extensionsTypeScript	extensions	= 1 << iota
+	extensionsTypeScript extensions = 1 << iota
 	extensionsJavaScript
 	extensionsDeclaration
 	extensionsJson
 
-	extensionsImplementationFiles	= extensionsTypeScript | extensionsJavaScript
+	extensionsImplementationFiles = extensionsTypeScript | extensionsJavaScript
 )
 
 func (e extensions) String() string {

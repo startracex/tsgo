@@ -24,11 +24,11 @@ declare var foo: typeof globalThis;`
 	defer done()
 	f.GoToMarker(t, "")
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
-		Items:	&fourslash.CompletionsExpectedItems{},
+		Items: &fourslash.CompletionsExpectedItems{},
 	})
 }

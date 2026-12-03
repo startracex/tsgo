@@ -22,28 +22,28 @@ type B = A["[|/**/|]"]`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"a",
+					Label: "a",
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"a",
-							Range:		f.Ranges()[0].LSRange,
+							NewText: "a",
+							Range:   f.Ranges()[0].LSRange,
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"b",
+					Label: "b",
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"b",
-							Range:		f.Ranges()[0].LSRange,
+							NewText: "b",
+							Range:   f.Ranges()[0].LSRange,
 						},
 					},
 				},

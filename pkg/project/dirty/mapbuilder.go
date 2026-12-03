@@ -3,12 +3,12 @@ package dirty
 import "maps"
 
 type MapBuilder[K comparable, VBase any, VBuilder any] struct {
-	base	map[K]VBase
-	dirty	map[K]VBuilder
-	deleted	map[K]struct{}
+	base    map[K]VBase
+	dirty   map[K]VBuilder
+	deleted map[K]struct{}
 
-	toBuilder	func(VBase) VBuilder
-	build		func(VBuilder) VBase
+	toBuilder func(VBase) VBuilder
+	build     func(VBuilder) VBase
 }
 
 func NewMapBuilder[K comparable, VBase any, VBuilder any](
@@ -17,10 +17,10 @@ func NewMapBuilder[K comparable, VBase any, VBuilder any](
 	build func(VBuilder) VBase,
 ) *MapBuilder[K, VBase, VBuilder] {
 	return &MapBuilder[K, VBase, VBuilder]{
-		base:		base,
-		dirty:		make(map[K]VBuilder),
-		toBuilder:	toBuilder,
-		build:		build,
+		base:      base,
+		dirty:     make(map[K]VBuilder),
+		toBuilder: toBuilder,
+		build:     build,
 	}
 }
 

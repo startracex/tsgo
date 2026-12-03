@@ -39,10 +39,10 @@ func TestBuildOrderGenerator(t *testing.T) {
 func TestBuildScheduling(t *testing.T) {
 	t.Parallel()
 	for _, operation := range []struct {
-		name		string
-		project		string
-		refsOnly	bool
-		order		[]string
+		name     string
+		project  string
+		refsOnly bool
+		order    []string
 	}{
 		{"full build", "", false, []string{"Leaf", "Middle", "Independent", "Root", "Other"}},
 		{"selected project", "Root", false, []string{"Leaf", "Middle", "Independent", "Root"}},
@@ -97,7 +97,7 @@ func TestBuildScheduling(t *testing.T) {
 
 type schedulingTestFS struct {
 	vfs.FS
-	onRead	func(tspath.RootedFilePath)
+	onRead func(tspath.RootedFilePath)
 }
 
 func (f *schedulingTestFS) ReadFile(path tspath.RootedFilePath) (string, bool) {
@@ -107,12 +107,12 @@ func (f *schedulingTestFS) ReadFile(path tspath.RootedFilePath) (string, bool) {
 
 type schedulingTestSystem struct {
 	*tsctests.TestSys
-	fs	*schedulingTestFS
-	output	strings.Builder
+	fs     *schedulingTestFS
+	output strings.Builder
 }
 
-func (s *schedulingTestSystem) FS() vfs.FS		{ return s.fs }
-func (s *schedulingTestSystem) Writer() io.Writer	{ return &s.output }
+func (s *schedulingTestSystem) FS() vfs.FS        { return s.fs }
+func (s *schedulingTestSystem) Writer() io.Writer { return &s.output }
 
 func newSchedulingTestSystem() *schedulingTestSystem {
 	files := tsctests.FileMap{
@@ -130,11 +130,11 @@ interface String {}
 `,
 	}
 	deps := map[string][]string{
-		"Root":		{"Middle", "Independent"},
-		"Middle":	{"Leaf"},
-		"Leaf":		{},
-		"Independent":	{},
-		"Other":	{},
+		"Root":        {"Middle", "Independent"},
+		"Middle":      {"Leaf"},
+		"Leaf":        {},
+		"Independent": {},
+		"Other":       {},
 	}
 	for project, references := range deps {
 		files["/project/"+project+"/index.ts"] = "export const value = 1;"
@@ -151,11 +151,11 @@ interface String {}
 }
 
 type buildOrderTestCase struct {
-	name			string
-	projects		[]string
-	expected		[]string
-	expectedSchedule	[]string
-	circular		bool
+	name             string
+	projects         []string
+	expected         []string
+	expectedSchedule []string
+	circular         bool
 }
 
 func (b *buildOrderTestCase) configName(project string) string {
@@ -174,13 +174,13 @@ func (b *buildOrderTestCase) run(t *testing.T) {
 		t.Parallel()
 		files := make(map[string]any)
 		deps := map[string][]string{
-			"A":	{"B", "C"},
-			"B":	{"C", "D"},
-			"C":	{"D", "E"},
-			"F":	{"E"},
-			"H":	{"I"},
-			"I":	{"J"},
-			"J":	{"H", "E"},
+			"A": {"B", "C"},
+			"B": {"C", "D"},
+			"C": {"D", "E"},
+			"F": {"E"},
+			"H": {"I"},
+			"I": {"J"},
+			"J": {"H", "E"},
 		}
 		reverseDeps := map[string][]string{}
 		for project, deps := range deps {
@@ -232,8 +232,8 @@ func (b *buildOrderTestCase) run(t *testing.T) {
 		args := append([]string{"--build", "--dry"}, b.projects...)
 		buildCommand := tsoptions.ParseBuildCommandLine(args, sys.FS(), sys.GetCurrentDirectory())
 		orchestrator := build.NewOrchestrator(build.Options{
-			Sys:		sys,
-			Command:	buildCommand,
+			Sys:     sys,
+			Command: buildCommand,
 		})
 		orchestrator.GenerateGraph(t.Context(), nil)
 		buildOrder := core.Map(orchestrator.Order(), func(config tspath.RootedFilePath) string { return b.projectName(config.AsString()) })
@@ -266,8 +266,8 @@ func (b *buildOrderTestCase) run(t *testing.T) {
 		argsWatch := append([]string{"--build", "--watch"}, b.projects...)
 		buildCommandWatch := tsoptions.ParseBuildCommandLine(argsWatch, sys.FS(), sys.GetCurrentDirectory())
 		orchestrator = build.NewOrchestrator(build.Options{
-			Sys:		sys,
-			Command:	buildCommandWatch,
+			Sys:     sys,
+			Command: buildCommandWatch,
 		})
 		orchestrator.GenerateGraph(t.Context(), nil)
 		buildOrder3 := core.Map(orchestrator.Order(), func(config tspath.RootedFilePath) string { return b.projectName(config.AsString()) })

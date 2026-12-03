@@ -19,7 +19,7 @@ class C3 implements I1 {[| |]}`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Implement interface 'I1'",
+		Description: "Implement interface 'I1'",
 		NewFileContent: `abstract class C1 { }
 abstract class C2 {
     abstract fＡ<T extends number>(): T;
@@ -30,6 +30,6 @@ class C3 implements I1 {
         throw new Error("Method not implemented.");
     }
 }`,
-		Index:	0,
+		Index: 0,
 	})
 }

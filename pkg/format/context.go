@@ -9,28 +9,28 @@ import (
 )
 
 type FormattingContext struct {
-	currentTokenSpan	TextRangeWithKind
-	nextTokenSpan		TextRangeWithKind
-	contextNode		*ast.Node
-	currentTokenParent	*ast.Node
-	nextTokenParent		*ast.Node
+	currentTokenSpan   TextRangeWithKind
+	nextTokenSpan      TextRangeWithKind
+	contextNode        *ast.Node
+	currentTokenParent *ast.Node
+	nextTokenParent    *ast.Node
 
-	contextNodeAllOnSameLine	core.Tristate
-	nextNodeAllOnSameLine		core.Tristate
-	tokensAreOnSameLine		core.Tristate
-	contextNodeBlockIsOnOneLine	core.Tristate
-	nextNodeBlockIsOnOneLine	core.Tristate
+	contextNodeAllOnSameLine    core.Tristate
+	nextNodeAllOnSameLine       core.Tristate
+	tokensAreOnSameLine         core.Tristate
+	contextNodeBlockIsOnOneLine core.Tristate
+	nextNodeBlockIsOnOneLine    core.Tristate
 
-	SourceFile		*ast.SourceFile
-	FormattingRequestKind	FormatRequestKind
-	Options			lsutil.FormatCodeSettings
+	SourceFile            *ast.SourceFile
+	FormattingRequestKind FormatRequestKind
+	Options               lsutil.FormatCodeSettings
 }
 
 func NewFormattingContext(file *ast.SourceFile, kind FormatRequestKind, options lsutil.FormatCodeSettings) *FormattingContext {
 	res := &FormattingContext{
-		SourceFile:		file,
-		FormattingRequestKind:	kind,
-		Options:		options,
+		SourceFile:            file,
+		FormattingRequestKind: kind,
+		Options:               options,
 	}
 	return res
 }

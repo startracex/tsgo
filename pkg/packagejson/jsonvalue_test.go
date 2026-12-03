@@ -21,8 +21,8 @@ func TestJSONValueIsFalsy(t *testing.T) {
 	t.Parallel()
 
 	for _, test := range []struct {
-		text	string
-		falsy	bool
+		text  string
+		falsy bool
 	}{
 		{"0", true},
 		{"-0", true},
@@ -47,13 +47,13 @@ func TestJSONValueIsFalsy(t *testing.T) {
 
 func testJSONValue(t *testing.T, unmarshal func([]byte, any) error) {
 	type packageJson struct {
-		Private		packagejson.JSONValue	`json:"private"`
-		False		packagejson.JSONValue	`json:"false"`
-		Name		packagejson.JSONValue	`json:"name"`
-		Version		packagejson.JSONValue	`json:"version"`
-		Exports		packagejson.JSONValue	`json:"exports"`
-		Imports		packagejson.JSONValue	`json:"imports"`
-		NotPresent	packagejson.JSONValue	`json:"notPresent"`
+		Private    packagejson.JSONValue `json:"private"`
+		False      packagejson.JSONValue `json:"false"`
+		Name       packagejson.JSONValue `json:"name"`
+		Version    packagejson.JSONValue `json:"version"`
+		Exports    packagejson.JSONValue `json:"exports"`
+		Imports    packagejson.JSONValue `json:"imports"`
+		NotPresent packagejson.JSONValue `json:"notPresent"`
 	}
 
 	var p packageJson

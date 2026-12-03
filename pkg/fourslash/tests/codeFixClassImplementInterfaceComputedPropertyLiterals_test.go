@@ -21,7 +21,7 @@ class C implements I {}`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Implement interface 'I'",
+		Description: "Implement interface 'I'",
 		NewFileContent: `interface I {
     ["foo"](o: any): boolean;
     ["x"]: boolean;
@@ -39,6 +39,6 @@ class C implements I {
     }
     [2]: boolean;
 }`,
-		Index:	0,
+		Index: 0,
 	})
 }

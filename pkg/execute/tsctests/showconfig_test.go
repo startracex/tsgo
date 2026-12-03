@@ -11,45 +11,45 @@ func TestShowConfig(t *testing.T) {
 	t.Parallel()
 	testCases := []*tscInput{
 		{
-			subScenario:		"Default initialized TSConfig",
-			commandLineArgs:	[]string{"--showConfig"},
+			subScenario:     "Default initialized TSConfig",
+			commandLineArgs: []string{"--showConfig"},
 		},
 		{
-			subScenario:		"Show TSConfig with files options",
-			commandLineArgs:	[]string{"--showConfig", "file0.ts", "file1.ts", "file2.ts"},
+			subScenario:     "Show TSConfig with files options",
+			commandLineArgs: []string{"--showConfig", "file0.ts", "file1.ts", "file2.ts"},
 		},
 		{
-			subScenario:		"Show TSConfig with boolean value compiler options",
-			commandLineArgs:	[]string{"--showConfig", "--noUnusedLocals"},
+			subScenario:     "Show TSConfig with boolean value compiler options",
+			commandLineArgs: []string{"--showConfig", "--noUnusedLocals"},
 		},
 		{
-			subScenario:		"Show TSConfig with enum value compiler options",
-			commandLineArgs:	[]string{"--showConfig", "--target", "es5", "--jsx", "react"},
+			subScenario:     "Show TSConfig with enum value compiler options",
+			commandLineArgs: []string{"--showConfig", "--target", "es5", "--jsx", "react"},
 		},
 		{
-			subScenario:		"Show TSConfig with list compiler options",
-			commandLineArgs:	[]string{"--showConfig", "--types", "jquery,mocha"},
+			subScenario:     "Show TSConfig with list compiler options",
+			commandLineArgs: []string{"--showConfig", "--types", "jquery,mocha"},
 		},
 		{
-			subScenario:		"Show TSConfig with list compiler options with enum value",
-			commandLineArgs:	[]string{"--showConfig", "--lib", "es5,es2015.core"},
+			subScenario:     "Show TSConfig with list compiler options with enum value",
+			commandLineArgs: []string{"--showConfig", "--lib", "es5,es2015.core"},
 		},
 		{
-			subScenario:		"Show TSConfig with incorrect compiler option",
-			commandLineArgs:	[]string{"--showConfig", "--someNonExistOption"},
+			subScenario:     "Show TSConfig with incorrect compiler option",
+			commandLineArgs: []string{"--showConfig", "--someNonExistOption"},
 		},
 		{
-			subScenario:		"Show TSConfig with incorrect compiler option value",
-			commandLineArgs:	[]string{"--showConfig", "--lib", "nonExistLib,es5,es2015.promise"},
+			subScenario:     "Show TSConfig with incorrect compiler option value",
+			commandLineArgs: []string{"--showConfig", "--lib", "nonExistLib,es5,es2015.promise"},
 		},
 		{
-			subScenario:		"Show TSConfig with advanced options",
-			commandLineArgs:	[]string{"--showConfig", "--declaration", "--declarationDir", "lib", "--skipLibCheck", "--noErrorTruncation"},
+			subScenario:     "Show TSConfig with advanced options",
+			commandLineArgs: []string{"--showConfig", "--declaration", "--declarationDir", "lib", "--skipLibCheck", "--noErrorTruncation"},
 		},
 		{
-			subScenario:	"Show TSConfig with compileOnSave and more",
+			subScenario: "Show TSConfig with compileOnSave and more",
 			files: FileMap{
-				"/home/src/workspaces/project/src/index.ts":	`export const a = 1;`,
+				"/home/src/workspaces/project/src/index.ts": `export const a = 1;`,
 				"/home/src/workspaces/project/tsconfig.json": stringtestutil.Dedent(`
 				{
 					"compilerOptions": {
@@ -71,12 +71,12 @@ func TestShowConfig(t *testing.T) {
 					]
 				}`),
 			},
-			commandLineArgs:	[]string{"-p", "tsconfig.json", "--showConfig"},
+			commandLineArgs: []string{"-p", "tsconfig.json", "--showConfig"},
 		},
 		{
-			subScenario:	"Show TSConfig with paths and more",
+			subScenario: "Show TSConfig with paths and more",
 			files: FileMap{
-				"/home/src/workspaces/project/src/index.ts":	`export const a = 1;`,
+				"/home/src/workspaces/project/src/index.ts": `export const a = 1;`,
 				"/home/src/workspaces/project/tsconfig.json": stringtestutil.Dedent(`
 				{
 					"compilerOptions": {
@@ -106,14 +106,14 @@ func TestShowConfig(t *testing.T) {
 					]
 				}`),
 			},
-			commandLineArgs:	[]string{"-p", "tsconfig.json", "--showConfig"},
+			commandLineArgs: []string{"-p", "tsconfig.json", "--showConfig"},
 		},
 		{
-			subScenario:	"Show TSConfig with include filtering files",
+			subScenario: "Show TSConfig with include filtering files",
 			files: FileMap{
-				"/home/src/workspaces/project/src/main.ts":	`export const a = 1;`,
-				"/home/src/workspaces/project/src/util.ts":	`export const b = 2;`,
-				"/home/src/workspaces/project/extra.ts":	`export const c = 3;`,
+				"/home/src/workspaces/project/src/main.ts": `export const a = 1;`,
+				"/home/src/workspaces/project/src/util.ts": `export const b = 2;`,
+				"/home/src/workspaces/project/extra.ts":    `export const c = 3;`,
 				"/home/src/workspaces/project/tsconfig.json": stringtestutil.Dedent(`
 				{
 					"compilerOptions": {
@@ -124,12 +124,12 @@ func TestShowConfig(t *testing.T) {
 					]
 				}`),
 			},
-			commandLineArgs:	[]string{"-p", "tsconfig.json", "--showConfig"},
+			commandLineArgs: []string{"-p", "tsconfig.json", "--showConfig"},
 		},
 		{
-			subScenario:	"Show TSConfig with references",
+			subScenario: "Show TSConfig with references",
 			files: FileMap{
-				"/home/src/workspaces/project/src/index.ts":	`export const a = 1;`,
+				"/home/src/workspaces/project/src/index.ts": `export const a = 1;`,
 				"/home/src/workspaces/project/tsconfig.json": stringtestutil.Dedent(`
 				{
 					"compilerOptions": {
@@ -142,13 +142,13 @@ func TestShowConfig(t *testing.T) {
 					]
 				}`),
 			},
-			commandLineArgs:	[]string{"-p", "tsconfig.json", "--showConfig"},
+			commandLineArgs: []string{"-p", "tsconfig.json", "--showConfig"},
 		},
 		{
-			subScenario:	"Show TSConfig with exclude",
+			subScenario: "Show TSConfig with exclude",
 			files: FileMap{
-				"/home/src/workspaces/project/src/index.ts":	`export const a = 1;`,
-				"/home/src/workspaces/project/test/test1.ts":	`import { a } from "../src";`,
+				"/home/src/workspaces/project/src/index.ts":  `export const a = 1;`,
+				"/home/src/workspaces/project/test/test1.ts": `import { a } from "../src";`,
 				"/home/src/workspaces/project/tsconfig.json": stringtestutil.Dedent(`
 				{
 					"compilerOptions": {
@@ -159,13 +159,13 @@ func TestShowConfig(t *testing.T) {
 					]
 				}`),
 			},
-			commandLineArgs:	[]string{"-p", "tsconfig.json", "--showConfig"},
+			commandLineArgs: []string{"-p", "tsconfig.json", "--showConfig"},
 		},
 		{
-			subScenario:	"Show TSConfig with files and include",
+			subScenario: "Show TSConfig with files and include",
 			files: FileMap{
-				"/home/src/workspaces/project/src/main.ts":	`export const a = 1;`,
-				"/home/src/workspaces/project/extra.ts":	`export const c = 3;`,
+				"/home/src/workspaces/project/src/main.ts": `export const a = 1;`,
+				"/home/src/workspaces/project/extra.ts":    `export const c = 3;`,
 				"/home/src/workspaces/project/tsconfig.json": stringtestutil.Dedent(`
 				{
 					"compilerOptions": {
@@ -179,12 +179,12 @@ func TestShowConfig(t *testing.T) {
 					]
 				}`),
 			},
-			commandLineArgs:	[]string{"-p", "tsconfig.json", "--showConfig"},
+			commandLineArgs: []string{"-p", "tsconfig.json", "--showConfig"},
 		},
 		{
-			subScenario:	"Show TSConfig with transitively implied options",
+			subScenario: "Show TSConfig with transitively implied options",
 			files: FileMap{
-				"/home/src/workspaces/project/src/index.ts":	`export const a = 1;`,
+				"/home/src/workspaces/project/src/index.ts": `export const a = 1;`,
 				"/home/src/workspaces/project/tsconfig.json": stringtestutil.Dedent(`
 				{
 					"compilerOptions": {
@@ -192,13 +192,13 @@ func TestShowConfig(t *testing.T) {
 					}
 				}`),
 			},
-			commandLineArgs:	[]string{"-p", "tsconfig.json", "--showConfig"},
+			commandLineArgs: []string{"-p", "tsconfig.json", "--showConfig"},
 		},
 		{
-			subScenario:	"Show TSConfig with exclude and outDir",
+			subScenario: "Show TSConfig with exclude and outDir",
 			files: FileMap{
-				"/home/src/workspaces/project/src/index.ts":	`export const a = 1;`,
-				"/home/src/workspaces/project/src/bin/tool.ts":	`export const b = 2;`,
+				"/home/src/workspaces/project/src/index.ts":    `export const a = 1;`,
+				"/home/src/workspaces/project/src/bin/tool.ts": `export const b = 2;`,
 				"/home/src/workspaces/project/tsconfig.json": stringtestutil.Dedent(`
 				{
 					"compilerOptions": {
@@ -210,17 +210,71 @@ func TestShowConfig(t *testing.T) {
 					]
 				}`),
 			},
-			commandLineArgs:	[]string{"-p", "tsconfig.json", "--showConfig"},
+			commandLineArgs: []string{"-p", "tsconfig.json", "--showConfig"},
+		},
+		{
+			subScenario: "Show TSConfig with unknown compiler option in config",
+			files: FileMap{
+				"/home/src/workspaces/project/a.ts": `export const a = 1;`,
+				"/home/src/workspaces/project/tsconfig.json": stringtestutil.Dedent(`
+				{
+					"compilerOptions": {
+						"strict": true,
+						"nonsense": true
+					}
+				}`),
+			},
+			commandLineArgs: []string{"-p", "tsconfig.json", "--showConfig"},
+		},
+		{
+			subScenario: "Show TSConfig with incorrect compiler option value in config",
+			files: FileMap{
+				"/home/src/workspaces/project/a.ts": `export const a = 1;`,
+				"/home/src/workspaces/project/tsconfig.json": stringtestutil.Dedent(`
+				{
+					"compilerOptions": {
+						"module": "zzz"
+					}
+				}`),
+			},
+			commandLineArgs: []string{"-p", "tsconfig.json", "--showConfig"},
+		},
+		{
+			subScenario: "Show TSConfig with incorrect compiler option type in config",
+			files: FileMap{
+				"/home/src/workspaces/project/a.ts": `export const a = 1;`,
+				"/home/src/workspaces/project/tsconfig.json": stringtestutil.Dedent(`
+				{
+					"compilerOptions": {
+						"strict": "yes"
+					}
+				}`),
+			},
+			commandLineArgs: []string{"-p", "tsconfig.json", "--showConfig"},
+		},
+		{
+			subScenario: "Show TSConfig with missing extended config",
+			files: FileMap{
+				"/home/src/workspaces/project/a.ts": `export const a = 1;`,
+				"/home/src/workspaces/project/tsconfig.json": stringtestutil.Dedent(`
+				{
+					"extends": "./missing.json",
+					"compilerOptions": {
+						"strict": true
+					}
+				}`),
+			},
+			commandLineArgs: []string{"-p", "tsconfig.json", "--showConfig"},
 		},
 	}
 
 	for _, value := range []string{"true", "false"} {
 		testCases = append(testCases,
 			&tscInput{
-				subScenario:	"Show TSConfig with command line file listing flags " + value,
+				subScenario: "Show TSConfig with command line file listing flags " + value,
 				files: FileMap{
-					"/home/src/workspaces/project/src/index.ts":	`export const a = 1;`,
-					"/home/src/workspaces/project/tsconfig.json":	`{"files": ["src/index.ts"]}`,
+					"/home/src/workspaces/project/src/index.ts":  `export const a = 1;`,
+					"/home/src/workspaces/project/tsconfig.json": `{"files": ["src/index.ts"]}`,
 				},
 				commandLineArgs: []string{
 					"--showConfig", "--listFiles", value, "--listEmittedFiles", value,
@@ -228,9 +282,9 @@ func TestShowConfig(t *testing.T) {
 				},
 			},
 			&tscInput{
-				subScenario:	"Show TSConfig with configured file listing flags " + value,
+				subScenario: "Show TSConfig with configured file listing flags " + value,
 				files: FileMap{
-					"/home/src/workspaces/project/src/index.ts":	`export const a = 1;`,
+					"/home/src/workspaces/project/src/index.ts": `export const a = 1;`,
 					"/home/src/workspaces/project/tsconfig.json": fmt.Sprintf(stringtestutil.Dedent(`
 					{
 						"compilerOptions": {
@@ -241,7 +295,7 @@ func TestShowConfig(t *testing.T) {
 						"files": ["src/index.ts"]
 					}`), value),
 				},
-				commandLineArgs:	[]string{"--showConfig"},
+				commandLineArgs: []string{"--showConfig"},
 			},
 		)
 	}

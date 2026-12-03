@@ -40,11 +40,11 @@ func (f Fidelity) IsNone() bool {
 // need to cover the whole text: any virtual position not inside a segment is synthesized (it has no
 // original counterpart). An empty SpanMap therefore describes fully synthesized virtual text.
 type SpanMap struct {
-	segments	[]Segment
+	segments []Segment
 
 	// origOnce guards lazy construction of the interval index used for original-to-virtual lookups.
-	origOnce	sync.Once
-	originalIndex	*originalIndex
+	origOnce      sync.Once
+	originalIndex *originalIndex
 }
 
 // Validation failures. A content mapper is required to provide a valid span map; these describe the
@@ -55,7 +55,7 @@ type MappingErrorKind int
 const (
 	// MappingErrorKindOverlap means the segments overlap, run backwards, or extend past the end of the
 	// virtual text (they must be ordered and disjoint in virtual space).
-	MappingErrorKindOverlap	MappingErrorKind	= iota
+	MappingErrorKindOverlap MappingErrorKind = iota
 	// MappingErrorKindOutOfBounds means a segment's original span lies outside the original text.
 	MappingErrorKindOutOfBounds
 	// MappingErrorKindVerbatimMismatch means a verbatim segment's virtual and original text differ.
@@ -70,9 +70,9 @@ const (
 // author can locate it. VirtualPos is an offset into the virtual text; OriginalPos is an offset into the
 // original content. Either may be unused (zero) depending on Kind.
 type MappingError struct {
-	Kind		MappingErrorKind
-	VirtualPos	core.TextPos
-	OriginalPos	core.TextPos
+	Kind        MappingErrorKind
+	VirtualPos  core.TextPos
+	OriginalPos core.TextPos
 }
 
 // Error describes the invalid mapping and the coordinate at which it was detected.
@@ -401,8 +401,8 @@ func (m *SpanMap) OriginalToVirtualSpans(r core.TextRange, feature Feature) []Ma
 	if start == end {
 		return core.Map(m.OriginalToVirtualPositions(start, feature), func(position MappedPosition) MappedSpan {
 			return MappedSpan{
-				Span:		core.NewTextRange(int(position.Position), int(position.Position)),
-				Fidelity:	position.Fidelity,
+				Span:     core.NewTextRange(int(position.Position), int(position.Position)),
+				Fidelity: position.Fidelity,
 			}
 		})
 	}
@@ -440,8 +440,8 @@ func (m *SpanMap) OriginalToVirtualSpans(r core.TextRange, feature Feature) []Ma
 			continue
 		}
 		results = append(results, MappedSpan{
-			Span:		core.NewTextRange(int(virtualStart), int(ends[endIndex])),
-			Fidelity:	FidelityApproximate,
+			Span:     core.NewTextRange(int(virtualStart), int(ends[endIndex])),
+			Fidelity: FidelityApproximate,
 		})
 	}
 	return results
@@ -472,12 +472,12 @@ func (m *SpanMap) OriginalToVirtualIntersectingSpans(r core.TextRange, feature F
 					int(segment.VirtualStart+(start-segment.OriginalStart)),
 					int(segment.VirtualStart+(end-segment.OriginalStart)),
 				),
-				Fidelity:	FidelityExact,
+				Fidelity: FidelityExact,
 			})
 		} else {
 			results = append(results, MappedSpan{
-				Span:		core.NewTextRange(int(segment.VirtualStart), int(segment.VirtualEnd)),
-				Fidelity:	FidelityAtom,
+				Span:     core.NewTextRange(int(segment.VirtualStart), int(segment.VirtualEnd)),
+				Fidelity: FidelityAtom,
 			})
 		}
 	}
@@ -565,9 +565,9 @@ func sameOriginalRange(left Segment, right Segment) bool {
 // to those segments. Each internal node stores the maximum OriginalEnd below it, allowing point lookups to
 // discard a whole subtree when none of its segments can reach the queried position.
 type originalIndex struct {
-	segments	[]Segment
-	leafCount	int
-	maxEnds		[]core.TextPos
+	segments  []Segment
+	leafCount int
+	maxEnds   []core.TextPos
 }
 
 // origIndex builds the immutable original-text interval index on first use. Sorting dominates the O(n) tree
@@ -636,8 +636,8 @@ func (i *originalIndex) collectSegmentsEndingAtOrAfter(node int, start int, end 
 }
 
 type segmentGroupAtOriginalPosition struct {
-	segments	[]Segment
-	atEnd		bool
+	segments []Segment
+	atEnd    bool
 }
 
 // segmentGroupsAtOriginalPosition returns every group of equal-range mapping segments containing or touching
@@ -664,8 +664,8 @@ func (i *originalIndex) segmentGroupsAtOriginalPosition(pos core.TextPos) []segm
 		segment := segments[start]
 		if pos <= segment.OriginalEnd {
 			groups = append(groups, segmentGroupAtOriginalPosition{
-				segments:	segments[start:end],
-				atEnd:		pos == segment.OriginalEnd && pos != segment.OriginalStart,
+				segments: segments[start:end],
+				atEnd:    pos == segment.OriginalEnd && pos != segment.OriginalStart,
 			})
 		}
 		start = end
@@ -702,12 +702,12 @@ func FromTuples(tuples []SegmentTuple) (*SpanMap, error) {
 			return nil, fmt.Errorf("span map segment %d: expected 5 or 6 values, got %d", i, len(t))
 		}
 		segments[i] = Segment{
-			VirtualStart:	core.TextPos(t[0]),
-			VirtualEnd:	core.TextPos(t[0] + t[1]),
-			OriginalStart:	core.TextPos(t[2]),
-			OriginalEnd:	core.TextPos(t[2] + t[3]),
-			Kind:		Kind(t[4]),
-			Features:	FeatureAll,
+			VirtualStart:  core.TextPos(t[0]),
+			VirtualEnd:    core.TextPos(t[0] + t[1]),
+			OriginalStart: core.TextPos(t[2]),
+			OriginalEnd:   core.TextPos(t[2] + t[3]),
+			Kind:          Kind(t[4]),
+			Features:      FeatureAll,
 		}
 		if len(t) == 6 {
 			segments[i].Features = Feature(t[5])

@@ -10,7 +10,7 @@ import (
 type JSONValueType int8
 
 const (
-	JSONValueTypeNotPresent	JSONValueType	= iota
+	JSONValueTypeNotPresent JSONValueType = iota
 	JSONValueTypeNull
 	JSONValueTypeString
 	JSONValueTypeNumber
@@ -39,8 +39,8 @@ func (t JSONValueType) String() string {
 }
 
 type JSONValue struct {
-	Type	JSONValueType
-	Value	any
+	Type  JSONValueType
+	Value any
 }
 
 func (v *JSONValue) IsPresent() bool {
@@ -91,7 +91,7 @@ func (v *JSONValue) UnmarshalJSONFrom(dec *json.Decoder) error {
 
 func (v *JSONValue) unmarshalJSONValueFrom[T any](dec *json.Decoder) error {
 	switch dec.PeekKind() {
-	case 'n':	// json.Null.Kind()
+	case 'n': // json.Null.Kind()
 		if _, err := dec.ReadToken(); err != nil {
 			return err
 		}
@@ -127,7 +127,7 @@ func (v *JSONValue) unmarshalJSONValueFrom[T any](dec *json.Decoder) error {
 		}
 		v.Type = JSONValueTypeObject
 		v.Value = &object
-	case 't', 'f':	// json.True.Kind(), json.False.Kind()
+	case 't', 'f': // json.True.Kind(), json.False.Kind()
 		v.Type = JSONValueTypeBoolean
 		if err := json.UnmarshalDecode(dec, &v.Value); err != nil {
 			return err

@@ -58,15 +58,15 @@ const x = <p>
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyJsxClosingTag(t, map[string]*string{
-		"0":	new("</>"),
-		"1":	nil,
-		"2":	nil,
-		"3":	nil,
-		"4":	new("</>"),
-		"5":	new("</>"),
-		"6":	new("</>"),
-		"7":	new("</>"),
-		"8":	nil,
-		"9":	new("</>"),
+		"0": new("</>"),
+		"1": nil,
+		"2": nil,
+		"3": nil,
+		"4": new("</>"),
+		"5": new("</>"),
+		"6": new("</>"),
+		"7": new("</>"),
+		"8": nil,
+		"9": new("</>"),
 	})
 }

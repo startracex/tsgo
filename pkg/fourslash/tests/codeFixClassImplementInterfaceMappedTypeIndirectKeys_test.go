@@ -17,7 +17,7 @@ class MappedImpl implements MappedIndirect { }`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Implement interface 'MappedIndirect'",
+		Description: "Implement interface 'MappedIndirect'",
 		NewFileContent: `type Base = { ax: number; ay: string };
 type BaseKeys = keyof Base;
 type MappedIndirect = { [K in BaseKeys]: boolean };
@@ -25,6 +25,6 @@ class MappedImpl implements MappedIndirect {
     ax: boolean;
     ay: boolean;
 }`,
-		Index:	0,
+		Index: 0,
 	})
 }

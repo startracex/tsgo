@@ -19,17 +19,17 @@ func (noNotifications) HandleNotification(ctx context.Context, method string, pa
 
 func initializeResult(source string) contentmapper.InitializeResult {
 	return contentmapper.InitializeResult{
-		PositionEncoding:	contentmapper.PositionEncodingUTF8,
-		DiagnosticSource:	source,
+		PositionEncoding: contentmapper.PositionEncodingUTF8,
+		DiagnosticSource: source,
 	}
 }
 
 func identityMappedOutput(content string) (contentmapper.MappedOutput, error) {
 	mappings := spanmap.New([]spanmap.Segment{{
-		VirtualEnd:	core.TextPos(len(content)),
-		OriginalEnd:	core.TextPos(len(content)),
-		Kind:		spanmap.KindVerbatim,
-		Features:	spanmap.FeatureAll,
+		VirtualEnd:  core.TextPos(len(content)),
+		OriginalEnd: core.TextPos(len(content)),
+		Kind:        spanmap.KindVerbatim,
+		Features:    spanmap.FeatureAll,
 	}}).Tuples()
 	return contentmapper.MappedOutput{Text: content, Extension: ".ts", Mappings: mappings}, nil
 }
@@ -56,9 +56,9 @@ func (h staticProjectHandler) HandleRequest(ctx context.Context, method string, 
 		var diagnostics []contentmapper.OptionDiagnosticResult
 		if string(p.Options) == `{"plugins":[{"name":1}]}` {
 			diagnostics = []contentmapper.OptionDiagnosticResult{{
-				Path:		[]json.Value{json.Value(`"plugins"`), json.Value(`0`), json.Value(`"name"`)},
-				MessageText:	"Option 'name' requires a string.",
-				Code:		123,
+				Path:        []json.Value{json.Value(`"plugins"`), json.Value(`0`), json.Value(`"name"`)},
+				MessageText: "Option 'name' requires a string.",
+				Code:        123,
 			}}
 		}
 		return contentmapper.OpenProjectResult{OptionDiagnostics: diagnostics}, nil

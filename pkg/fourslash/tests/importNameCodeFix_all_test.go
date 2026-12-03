@@ -48,7 +48,7 @@ class X extends Disposable { }`
 	defer done()
 	f.GoToFile(t, "/user.ts")
 	f.VerifyCodeFixAll(t, fourslash.VerifyCodeFixAllOptions{
-		FixID:	"fixMissingImport",
+		FixID: "fixMissingImport",
 		NewFileContent: `import ad, { a0 } from "./a";
 import bd, * as b from "./b";
 import cd, { c0 } from "./c";

@@ -25,15 +25,15 @@ func _() {
 }
 
 const (
-	_ModuleKind_name_0	= "NoneCommonJSAMDUMDSystemES2015ES2020ES2022"
-	_ModuleKind_name_1	= "ESNextNode16Node18Node20"
-	_ModuleKind_name_2	= "NodeNextPreserve"
+	_ModuleKind_name_0 = "NoneCommonJSAMDUMDSystemES2015ES2020ES2022"
+	_ModuleKind_name_1 = "ESNextNode16Node18Node20"
+	_ModuleKind_name_2 = "NodeNextPreserve"
 )
 
 var (
-	_ModuleKind_index_0	= [...]uint8{0, 4, 12, 15, 18, 24, 30, 36, 42}
-	_ModuleKind_index_1	= [...]uint8{0, 6, 12, 18, 24}
-	_ModuleKind_index_2	= [...]uint8{0, 8, 16}
+	_ModuleKind_index_0 = [...]uint8{0, 4, 12, 15, 18, 24, 30, 36, 42}
+	_ModuleKind_index_1 = [...]uint8{0, 6, 12, 18, 24}
+	_ModuleKind_index_2 = [...]uint8{0, 8, 16}
 )
 
 func (i ModuleKind) String() string {

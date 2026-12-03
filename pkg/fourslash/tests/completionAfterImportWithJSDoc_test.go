@@ -23,9 +23,9 @@ import /**/`
 	// Should not crash when requesting completions after import preceded by JSDoc
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
-		Items:	&fourslash.CompletionsExpectedItems{},
+		Items: &fourslash.CompletionsExpectedItems{},
 	})
 }

@@ -42,9 +42,9 @@ func TestPackageDirectoryCacheIdentityPreservesPresentation(t *testing.T) {
 	assert.Equal(t, upper.PathKey(), lower.PathKey())
 
 	entry := &packagejson.InfoCacheEntry{
-		PackageDirectory:	upper,
-		DirectoryExists:	true,
-		Contents:		&packagejson.PackageJson{},
+		PackageDirectory: upper,
+		DirectoryExists:  true,
+		Contents:         &packagejson.PackageJson{},
 	}
 	assert.Equal(t, cache.Set(upper, entry), entry)
 	assert.Equal(t, cache.Get(lower), entry)
@@ -106,8 +106,8 @@ func BenchmarkPackageJSON(b *testing.B) {
 				fileName := "/" + f.Name()
 				for b.Loop() {
 					parser.ParseSourceFile(ast.SourceFileParseOptions{
-						FileName:	tspath.RootedFilePathFromNormalized(fileName),
-						PathKey:	tspath.PathKeyFromCanonical(fileName),
+						FileName: tspath.RootedFilePathFromNormalized(fileName),
+						PathKey:  tspath.PathKeyFromCanonical(fileName),
 					}, string(content), core.ScriptKindJSON)
 				}
 			})
@@ -119,12 +119,12 @@ func TestParse(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		name	string
-		content	string
-		want	packagejson.Fields
+		name    string
+		content string
+		want    packagejson.Fields
 	}{
 		{
-			name:	"duplicate names",
+			name: "duplicate names",
 			content: `{
 				"name": "test-package",
 				"name": "test-package",
@@ -132,13 +132,13 @@ func TestParse(t *testing.T) {
 			}`,
 			want: packagejson.Fields{
 				HeaderFields: packagejson.HeaderFields{
-					Name:		packagejson.ExpectedOf("test-package"),
-					Version:	packagejson.ExpectedOf("1.0.0"),
+					Name:    packagejson.ExpectedOf("test-package"),
+					Version: packagejson.ExpectedOf("1.0.0"),
 				},
 			},
 		},
 		{
-			name:	"content mapper",
+			name: "content mapper",
 			content: `{
 				"name": "test-package",
 				"typescript": {
@@ -146,17 +146,17 @@ func TestParse(t *testing.T) {
 				}
 			}`,
 			want: packagejson.Fields{
-				HeaderFields:	packagejson.HeaderFields{Name: packagejson.ExpectedOf("test-package")},
+				HeaderFields: packagejson.HeaderFields{Name: packagejson.ExpectedOf("test-package")},
 				ContentMapper: packagejson.ExpectedOf(packagejson.ContentMapperFields{
-					Exec:			packagejson.ExpectedOf([]string{"mapper"}),
-					DynamicConfig:		packagejson.ExpectedOf(true),
-					OutputExtensions:	packagejson.ExpectedOf(map[string]string{".astro": ".js"}),
+					Exec:             packagejson.ExpectedOf([]string{"mapper"}),
+					DynamicConfig:    packagejson.ExpectedOf(true),
+					OutputExtensions: packagejson.ExpectedOf(map[string]string{".astro": ".js"}),
 				}),
 			},
 		},
 		{
-			name:		"invalid typescript field is ignored",
-			content:	`{ "name": "test-package", "typescript": "invalid" }`,
+			name:    "invalid typescript field is ignored",
+			content: `{ "name": "test-package", "typescript": "invalid" }`,
 			want: packagejson.Fields{
 				HeaderFields: packagejson.HeaderFields{Name: packagejson.ExpectedOf("test-package")},
 			},

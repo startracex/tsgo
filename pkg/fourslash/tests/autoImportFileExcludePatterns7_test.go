@@ -32,13 +32,13 @@ export { Event };`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Implement interface 'Parts'",
+		Description: "Implement interface 'Parts'",
 		NewFileContent: `import { Event } from '../event/event';
 import { Parts } from './parts';
 export class EditorParts implements Parts {
     options: Event;
 }`,
-		Index:			0,
-		UserPreferences:	&lsutil.UserPreferences{AutoImportFileExcludePatterns: []string{"src/vs/workbench/workbench*"}},
+		Index:           0,
+		UserPreferences: &lsutil.UserPreferences{AutoImportFileExcludePatterns: []string{"src/vs/workbench/workbench*"}},
 	})
 }

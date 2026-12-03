@@ -46,20 +46,20 @@ var y;`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "type1", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"Foo",
-					Kind:	new(lsproto.CompletionItemKindClass),
+					Label: "Foo",
+					Kind:  new(lsproto.CompletionItemKindClass),
 				},
 				&lsproto.CompletionItem{
-					Label:	"I",
-					Kind:	new(lsproto.CompletionItemKindInterface),
+					Label: "I",
+					Kind:  new(lsproto.CompletionItemKindInterface),
 				},
 			},
 			Excludes: []string{
@@ -77,58 +77,58 @@ var y;`
 		},
 	})
 	f.VerifyCompletions(t, "typeFooMember", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"Namespace",
-					Kind:	new(lsproto.CompletionItemKindModule),
+					Label: "Namespace",
+					Kind:  new(lsproto.CompletionItemKindModule),
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, "NamespaceMember", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"SomeType",
-					Kind:	new(lsproto.CompletionItemKindInterface),
+					Label: "SomeType",
+					Kind:  new(lsproto.CompletionItemKindInterface),
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, "globalValue", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"Foo",
-					Kind:	new(lsproto.CompletionItemKindClass),
+					Label: "Foo",
+					Kind:  new(lsproto.CompletionItemKindClass),
 				},
 				&lsproto.CompletionItem{
-					Label:	"x",
-					Kind:	new(lsproto.CompletionItemKindVariable),
+					Label: "x",
+					Kind:  new(lsproto.CompletionItemKindVariable),
 				},
 				&lsproto.CompletionItem{
-					Label:	"x1",
-					Kind:	new(lsproto.CompletionItemKindVariable),
+					Label: "x1",
+					Kind:  new(lsproto.CompletionItemKindVariable),
 				},
 				&lsproto.CompletionItem{
-					Label:	"y",
-					Kind:	new(lsproto.CompletionItemKindVariable),
+					Label: "y",
+					Kind:  new(lsproto.CompletionItemKindVariable),
 				},
 			},
 			Excludes: []string{
@@ -145,45 +145,45 @@ var y;`
 	})
 	f.VerifyCompletions(t, "valueMemberOfSomeType", nil)
 	f.VerifyCompletions(t, "valueMemberOfFooInstance", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"method3",
-					Kind:	new(lsproto.CompletionItemKindMethod),
+					Label: "method3",
+					Kind:  new(lsproto.CompletionItemKindMethod),
 				},
 				&lsproto.CompletionItem{
-					Label:	"method4",
-					Kind:	new(lsproto.CompletionItemKindMethod),
+					Label: "method4",
+					Kind:  new(lsproto.CompletionItemKindMethod),
 				},
 				&lsproto.CompletionItem{
-					Label:	"property1",
-					Kind:	new(lsproto.CompletionItemKindField),
+					Label: "property1",
+					Kind:  new(lsproto.CompletionItemKindField),
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, "valueMemberOfFoo", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: CompletionFunctionMembersPlus(
 				[]fourslash.CompletionsExpectedItem{
 					&lsproto.CompletionItem{
-						Label:		"method1",
-						Kind:		new(lsproto.CompletionItemKindMethod),
-						SortText:	new(string(ls.SortTextLocalDeclarationPriority)),
+						Label:    "method1",
+						Kind:     new(lsproto.CompletionItemKindMethod),
+						SortText: new(string(ls.SortTextLocalDeclarationPriority)),
 					},
 					&lsproto.CompletionItem{
-						Label:		"prototype",
-						SortText:	new(string(ls.SortTextLocationPriority)),
+						Label:    "prototype",
+						SortText: new(string(ls.SortTextLocationPriority)),
 					},
 				},
 			),

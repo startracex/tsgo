@@ -39,7 +39,7 @@ class C5 implements I6 {}`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Implement interface 'I6'",
+		Description: "Implement interface 'I6'",
 		NewFileContent: `// Referenced throughout the inheritance chain.
 interface I0 { a: number }
 
@@ -71,6 +71,6 @@ class C5 implements I6 {
     d: number;
     c: number;
 }`,
-		Index:	0,
+		Index: 0,
 	})
 }

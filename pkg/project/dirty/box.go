@@ -1,10 +1,10 @@
 package dirty
 
 type Box[T Cloneable[T]] struct {
-	original	T
-	value		T
-	dirty		bool
-	delete		bool
+	original T
+	value    T
+	dirty    bool
+	delete   bool
 }
 
 func NewBox[T Cloneable[T]](original T) *Box[T] {

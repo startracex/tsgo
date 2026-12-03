@@ -17,50 +17,50 @@ import (
 type JsxFlags uint32
 
 const (
-	JsxFlagsNone			JsxFlags	= 0
-	JsxFlagsIntrinsicNamedElement	JsxFlags	= 1 << 0	// An element from a named property of the JSX.IntrinsicElements interface
-	JsxFlagsIntrinsicIndexedElement	JsxFlags	= 1 << 1	// An element inferred from the string index signature of the JSX.IntrinsicElements interface
-	JsxFlagsIntrinsicElement	JsxFlags	= JsxFlagsIntrinsicNamedElement | JsxFlagsIntrinsicIndexedElement
+	JsxFlagsNone                    JsxFlags = 0
+	JsxFlagsIntrinsicNamedElement   JsxFlags = 1 << 0 // An element from a named property of the JSX.IntrinsicElements interface
+	JsxFlagsIntrinsicIndexedElement JsxFlags = 1 << 1 // An element inferred from the string index signature of the JSX.IntrinsicElements interface
+	JsxFlagsIntrinsicElement        JsxFlags = JsxFlagsIntrinsicNamedElement | JsxFlagsIntrinsicIndexedElement
 )
 
 type JsxReferenceKind int32
 
 const (
-	JsxReferenceKindComponent	JsxReferenceKind	= iota
+	JsxReferenceKindComponent JsxReferenceKind = iota
 	JsxReferenceKindFunction
 	JsxReferenceKindMixed
 )
 
 type JsxElementLinks struct {
-	jsxFlags				JsxFlags	// Flags for the JSX element
-	resolvedJsxElementAttributesType	*Type		// Resolved element attributes type of a JSX opening-like element
-	jsxNamespace				*ast.Symbol	// Resolved JSX namespace symbol for this node
-	jsxImplicitImportContainer		*ast.Symbol	// Resolved module symbol the implicit JSX import of this file should refer to
-	firstJSXTagInFile			*ast.Node	// The first JSX tag in the file
+	jsxFlags                         JsxFlags    // Flags for the JSX element
+	resolvedJsxElementAttributesType *Type       // Resolved element attributes type of a JSX opening-like element
+	jsxNamespace                     *ast.Symbol // Resolved JSX namespace symbol for this node
+	jsxImplicitImportContainer       *ast.Symbol // Resolved module symbol the implicit JSX import of this file should refer to
+	firstJSXTagInFile                *ast.Node   // The first JSX tag in the file
 }
 
 var JsxNames = struct {
-	JSX					string
-	IntrinsicElements			string
-	ElementClass				string
-	ElementAttributesPropertyNameContainer	string
-	ElementChildrenAttributeNameContainer	string
-	Element					string
-	ElementType				string
-	IntrinsicAttributes			string
-	IntrinsicClassAttributes		string
-	LibraryManagedAttributes		string
+	JSX                                    string
+	IntrinsicElements                      string
+	ElementClass                           string
+	ElementAttributesPropertyNameContainer string
+	ElementChildrenAttributeNameContainer  string
+	Element                                string
+	ElementType                            string
+	IntrinsicAttributes                    string
+	IntrinsicClassAttributes               string
+	LibraryManagedAttributes               string
 }{
-	JSX:					"JSX",
-	IntrinsicElements:			"IntrinsicElements",
-	ElementClass:				"ElementClass",
-	ElementAttributesPropertyNameContainer:	"ElementAttributesProperty",
-	ElementChildrenAttributeNameContainer:	"ElementChildrenAttribute",
-	Element:				"Element",
-	ElementType:				"ElementType",
-	IntrinsicAttributes:			"IntrinsicAttributes",
-	IntrinsicClassAttributes:		"IntrinsicClassAttributes",
-	LibraryManagedAttributes:		"LibraryManagedAttributes",
+	JSX:                                    "JSX",
+	IntrinsicElements:                      "IntrinsicElements",
+	ElementClass:                           "ElementClass",
+	ElementAttributesPropertyNameContainer: "ElementAttributesProperty",
+	ElementChildrenAttributeNameContainer:  "ElementChildrenAttribute",
+	Element:                                "Element",
+	ElementType:                            "ElementType",
+	IntrinsicAttributes:                    "IntrinsicAttributes",
+	IntrinsicClassAttributes:               "IntrinsicClassAttributes",
+	LibraryManagedAttributes:               "LibraryManagedAttributes",
 }
 
 var ReactNames = struct {
@@ -304,7 +304,7 @@ func (c *Checker) elaborateJsxComponents(node *ast.Node, source *Type, target *T
 		}
 	}
 	if ast.IsJsxOpeningElement(node.Parent) && ast.IsJsxElement(node.Parent.Parent) {
-		containingElement := node.Parent.Parent	// Containing JSXElement
+		containingElement := node.Parent.Parent // Containing JSXElement
 		childrenPropName := c.getJsxElementChildrenPropertyName(c.getJsxNamespaceAt(node))
 		if childrenPropName == ast.InternalSymbolNameMissing {
 			childrenPropName = "children"
@@ -367,10 +367,10 @@ func (c *Checker) elaborateJsxComponents(node *ast.Node, source *Type, target *T
 }
 
 type JsxElaborationElement struct {
-	errorNode		*ast.Node
-	innerExpression		*ast.Node
-	nameType		*Type
-	createDiagnostic	func(prop *ast.Node) *ast.Diagnostic	// Optional: creates a custom diagnostic for this element
+	errorNode        *ast.Node
+	innerExpression  *ast.Node
+	nameType         *Type
+	createDiagnostic func(prop *ast.Node) *ast.Diagnostic // Optional: creates a custom diagnostic for this element
 }
 
 func (c *Checker) generateJsxChildren(node *ast.Node, getInvalidTextDiagnostic func() (*diagnostics.Message, []any)) iter.Seq[JsxElaborationElement] {
@@ -402,9 +402,9 @@ func (c *Checker) getElaborationElementForJsxChild(child *ast.Node, nameType *Ty
 		}
 		// child is a string
 		return JsxElaborationElement{
-			errorNode:		child,
-			innerExpression:	nil,
-			nameType:		nameType,
+			errorNode:       child,
+			innerExpression: nil,
+			nameType:        nameType,
 			createDiagnostic: func(prop *ast.Node) *ast.Diagnostic {
 				errorMessage, errorArgs := getInvalidTextDiagnostic()
 				return NewDiagnosticForNode(prop, errorMessage, errorArgs...)
@@ -602,7 +602,7 @@ func (c *Checker) checkApplicableSignatureForJsxCallLikeElement(node *ast.Node, 
 	var checkAttributesType *Type
 	checkTagNameDoesNotExpectTooManyArguments := func() bool {
 		if c.getJsxNamespaceContainerForImplicitImport(node) != nil {
-			return true	// factory is implicitly jsx/jsxdev - assume it fits the bill, since we don't strongly look for the jsx/jsxs/jsxDEV factory APIs anywhere else (at least not yet)
+			return true // factory is implicitly jsx/jsxdev - assume it fits the bill, since we don't strongly look for the jsx/jsxs/jsxDEV factory APIs anywhere else (at least not yet)
 		}
 		// We assume fragments have the correct arity since the node does not have attributes
 		var tagType *Type
@@ -642,7 +642,7 @@ func (c *Checker) checkApplicableSignatureForJsxCallLikeElement(node *ast.Node, 
 			for _, paramSig := range signaturesOfParam {
 				hasFirstParamSignatures = true
 				if c.hasEffectiveRestParameter(paramSig) {
-					return true	// some signature has a rest param, so function components can have an arbitrary number of arguments
+					return true // some signature has a rest param, so function components can have an arbitrary number of arguments
 				}
 				paramCount := c.getParameterCount(paramSig)
 				if paramCount > maxParamCount {
@@ -663,7 +663,7 @@ func (c *Checker) checkApplicableSignatureForJsxCallLikeElement(node *ast.Node, 
 			}
 		}
 		if absoluteMinArgCount <= maxParamCount {
-			return true	// some signature accepts the number of arguments the function component provides
+			return true // some signature accepts the number of arguments the function component provides
 		}
 		if reportErrors {
 			tagName := node.TagName()
@@ -1461,7 +1461,7 @@ func (c *Checker) getJsxNamespaceContainerForImplicitImport(location *ast.Node) 
 				return true
 			}
 			if ast.IsJsxFragment(node) {
-				links.firstJSXTagInFile = node.AsJsxFragment().OpeningFragment	// to match strada, fragments issue errors on the opening fragment instead of the whole tag
+				links.firstJSXTagInFile = node.AsJsxFragment().OpeningFragment // to match strada, fragments issue errors on the opening fragment instead of the whole tag
 				return true
 			}
 			return node.ForEachChild(visit)

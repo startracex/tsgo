@@ -7,11 +7,11 @@ import (
 )
 
 type testEntry struct {
-	name		string
-	package_	string
+	name     string
+	package_ string
 }
 
-func (e *testEntry) Name() string	{ return e.name }
+func (e *testEntry) Name() string { return e.name }
 
 func TestIndexClone(t *testing.T) {
 	t.Parallel()

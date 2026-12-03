@@ -27,42 +27,42 @@ class E extends Base {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:			"method",
-					InsertText:		new("override method(): void {\n}"),
-					FilterText:		new("method"),
-					SortText:		new(string(ls.SortTextLocationPriority)),
-					AdditionalTextEdits:	fourslash.AnyTextEdits,
+					Label:               "method",
+					InsertText:          new("override method(): void {\n}"),
+					FilterText:          new("method"),
+					SortText:            new(string(ls.SortTextLocationPriority)),
+					AdditionalTextEdits: fourslash.AnyTextEdits,
 					Data: &lsproto.CompletionItemData{
 						Source: "ClassMemberSnippet/",
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:			"prop",
-					InsertText:		new("protected override prop: number;"),
-					FilterText:		new("prop"),
-					SortText:		new(string(ls.SortTextLocationPriority)),
-					AdditionalTextEdits:	fourslash.AnyTextEdits,
+					Label:               "prop",
+					InsertText:          new("protected override prop: number;"),
+					FilterText:          new("prop"),
+					SortText:            new(string(ls.SortTextLocationPriority)),
+					AdditionalTextEdits: fourslash.AnyTextEdits,
 					Data: &lsproto.CompletionItemData{
 						Source: "ClassMemberSnippet/",
 					},
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
+		UserPreferences: &lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
 	})
 	f.VerifyApplyCodeActionFromCompletion(t, new(""), &fourslash.ApplyCodeActionFromCompletionOptions{
-		UserPreferences:	&lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
-		Name:			"method",
-		Source:			"ClassMemberSnippet/",
-		Description:		"Update modifiers of 'method'",
+		UserPreferences: &lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
+		Name:            "method",
+		Source:          "ClassMemberSnippet/",
+		Description:     "Update modifiers of 'method'",
 		NewFileContent: new(`class Base {
     method() {}
     protected prop = 1;

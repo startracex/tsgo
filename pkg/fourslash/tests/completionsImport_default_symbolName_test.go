@@ -29,32 +29,32 @@ R/*0*/`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "0", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"RangeParser",
-					Kind:	new(lsproto.CompletionItemKindFunction),
+					Label: "RangeParser",
+					Kind:  new(lsproto.CompletionItemKindFunction),
 					Data: &lsproto.CompletionItemData{
 						AutoImport: &lsproto.AutoImportFix{
 							ModuleSpecifier: "range-parser",
 						},
 					},
-					AdditionalTextEdits:	fourslash.AnyTextEdits,
-					SortText:		new(string(ls.SortTextAutoImportSuggestions)),
-					Detail:			new("namespace RangeParser\nfunction RangeParser(): string"),
+					AdditionalTextEdits: fourslash.AnyTextEdits,
+					SortText:            new(string(ls.SortTextAutoImportSuggestions)),
+					Detail:              new("namespace RangeParser\nfunction RangeParser(): string"),
 				},
 			},
 		},
 	})
 	f.VerifyApplyCodeActionFromCompletion(t, new("0"), &fourslash.ApplyCodeActionFromCompletionOptions{
-		Name:		"RangeParser",
-		Source:		"range-parser",
-		Description:	"Add import from \"range-parser\"",
+		Name:        "RangeParser",
+		Source:      "range-parser",
+		Description: "Add import from \"range-parser\"",
 		NewFileContent: new(`import RangeParser = require("range-parser");
 
 R`),

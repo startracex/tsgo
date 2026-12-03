@@ -34,9 +34,9 @@ console.log(_aB, _Ab, aB, Ab);`
 console.log(_aB, _Ab, aB, Ab);`,
 		lsproto.CodeActionKindSourceOrganizeImportsTs,
 		&lsutil.UserPreferences{
-			OrganizeImportsIgnoreCase:	core.TSFalse,
-			OrganizeImportsCollation:	lsutil.OrganizeImportsCollationUnicode,
-			OrganizeImportsCaseFirst:	lsutil.OrganizeImportsCaseFirstUpper,
+			OrganizeImportsIgnoreCase: core.TSFalse,
+			OrganizeImportsCollation:  lsutil.OrganizeImportsCollationUnicode,
+			OrganizeImportsCaseFirst:  lsutil.OrganizeImportsCaseFirstUpper,
 		},
 	)
 	f.VerifyOrganizeImports(t,
@@ -50,9 +50,9 @@ console.log(_aB, _Ab, aB, Ab);`,
 console.log(_aB, _Ab, aB, Ab);`,
 		lsproto.CodeActionKindSourceOrganizeImportsTs,
 		&lsutil.UserPreferences{
-			OrganizeImportsIgnoreCase:	core.TSFalse,
-			OrganizeImportsCollation:	lsutil.OrganizeImportsCollationUnicode,
-			OrganizeImportsCaseFirst:	lsutil.OrganizeImportsCaseFirstLower,
+			OrganizeImportsIgnoreCase: core.TSFalse,
+			OrganizeImportsCollation:  lsutil.OrganizeImportsCollationUnicode,
+			OrganizeImportsCaseFirst:  lsutil.OrganizeImportsCaseFirstLower,
 		},
 	)
 }

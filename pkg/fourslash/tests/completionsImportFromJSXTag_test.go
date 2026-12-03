@@ -28,9 +28,9 @@ export function App() {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyApplyCodeActionFromCompletion(t, new(""), &fourslash.ApplyCodeActionFromCompletionOptions{
-		Name:		"Box",
-		Source:		"./Box",
-		Description:	"Add import from \"./Box\"",
+		Name:        "Box",
+		Source:      "./Box",
+		Description: "Add import from \"./Box\"",
 		NewFileContent: new(`import { Box } from "./Box";
 
 export function App() {

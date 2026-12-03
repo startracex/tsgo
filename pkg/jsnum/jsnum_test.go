@@ -64,14 +64,14 @@ func numberToBits(n Number) uint64 {
 }
 
 type binaryInput struct {
-	X	[2]uint32	`json:"x"`
-	Y	[2]uint32	`json:"y"`
+	X [2]uint32 `json:"x"`
+	Y [2]uint32 `json:"y"`
 }
 
 type binaryResult struct {
-	X	[2]uint32	`json:"x"`
-	Y	[2]uint32	`json:"y"`
-	Result	[2]uint32	`json:"result"`
+	X      [2]uint32 `json:"x"`
+	Y      [2]uint32 `json:"y"`
+	Result [2]uint32 `json:"result"`
 }
 
 type unaryInput struct {
@@ -79,8 +79,8 @@ type unaryInput struct {
 }
 
 type unaryResult struct {
-	X	[2]uint32	`json:"x"`
-	Result	[2]uint32	`json:"result"`
+	X      [2]uint32 `json:"x"`
+	Result [2]uint32 `json:"result"`
 }
 
 func numToUint32s(n Number) [2]uint32 {
@@ -205,10 +205,10 @@ func evalUnaryOp(t *testing.T, op string, xs []Number) []Number {
 }
 
 var toInt32Tests = []struct {
-	name	string
-	input	Number
-	want	int32
-	bench	bool
+	name  string
+	input Number
+	want  int32
+	bench bool
 }{
 	{"0.0", 0, 0, true},
 	{"-0.0", Number(negativeZero), 0, false},
@@ -678,6 +678,13 @@ func TestExponentiate(t *testing.T) {
 		{-1, Inf(1), NaN()},
 		{-1, Inf(-1), NaN()},
 		{1, NaN(), NaN()},
+		{0x1p63, 1, 0x1p63},
+		{0x1p63, 2, 0x1p126},
+		{0x1p63, 3, 0x1p189},
+		{-0x1p63, 1, -0x1p63},
+		{-0x1p63, 2, 0x1p126},
+		{-0x1p63, 3, -0x1p189},
+		{0x1.fffffffffffffp62, 1, 0x1.fffffffffffffp62},
 		// Cases where math.Pow diverges from V8 by >1 ULP.
 		// Expected values are the correctly-rounded IEEE 754 results
 		// computed via exact integer arithmetic (big.Int).
@@ -718,16 +725,16 @@ func TestExponentiate(t *testing.T) {
 
 func BenchmarkExponentiate(b *testing.B) {
 	cases := []struct {
-		name		string
-		base		Number
-		exponent	Number
+		name     string
+		base     Number
+		exponent Number
 	}{
-		{"2**10_exact", 2, 10},			// small, fits in 53 bits → math.Pow
-		{"2**53_exact", 2, 53},			// boundary, exactly 53 bits → math.Pow
-		{"10**20_bigint", 10, 20},		// exceeds 53 bits → big.Int
-		{"10**308_bigint", 10, 308},		// large exponent → big.Int
-		{"3**34_bigint", 3, 34},		// medium → big.Int
-		{"0.5**-0.5_mathpow", 0.5, -0.5},	// non-integer → math.Pow
+		{"2**10_exact", 2, 10},           // small, fits in 53 bits → math.Pow
+		{"2**53_exact", 2, 53},           // boundary, exactly 53 bits → math.Pow
+		{"10**20_bigint", 10, 20},        // exceeds 53 bits → big.Int
+		{"10**308_bigint", 10, 308},      // large exponent → big.Int
+		{"3**34_bigint", 3, 34},          // medium → big.Int
+		{"0.5**-0.5_mathpow", 0.5, -0.5}, // non-integer → math.Pow
 	}
 
 	for _, c := range cases {

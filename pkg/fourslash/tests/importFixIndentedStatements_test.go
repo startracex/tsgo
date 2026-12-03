@@ -34,9 +34,9 @@ export const existing = 2;
 	defer done()
 
 	f.VerifyApplyCodeActionFromCompletion(t, new(""), &fourslash.ApplyCodeActionFromCompletionOptions{
-		Name:		"helper",
-		Source:		"./aaa",
-		Description:	`Add import from "./aaa"`,
+		Name:        "helper",
+		Source:      "./aaa",
+		Description: `Add import from "./aaa"`,
 		NewFileContent: new(`// header
   import { helper } from "./aaa";
   import { existing } from "./dep";
@@ -63,9 +63,9 @@ export const helper = 1;
 	defer done()
 
 	f.VerifyApplyCodeActionFromCompletion(t, new(""), &fourslash.ApplyCodeActionFromCompletionOptions{
-		Name:		"helper",
-		Source:		"./zzz",
-		Description:	`Add import from "./zzz"`,
+		Name:        "helper",
+		Source:      "./zzz",
+		Description: `Add import from "./zzz"`,
 		NewFileContent: new(`// header
   import { existing } from "./aaa";
   import { helper } from "./zzz";
@@ -93,9 +93,9 @@ export const existing = 2;
 	// The inserted line is separated with the tracker's newline rather than the file's, which is a
 	// pre-existing behavior unrelated to indentation; what matters here is that both imports stay indented.
 	f.VerifyApplyCodeActionFromCompletion(t, new(""), &fourslash.ApplyCodeActionFromCompletionOptions{
-		Name:		"helper",
-		Source:		"./aaa",
-		Description:	`Add import from "./aaa"`,
-		NewFileContent:	new("// header\r  import { helper } from \"./aaa\";\n  import { existing } from \"./dep\";\r  const value = help;\r"),
+		Name:           "helper",
+		Source:         "./aaa",
+		Description:    `Add import from "./aaa"`,
+		NewFileContent: new("// header\r  import { helper } from \"./aaa\";\n  import { existing } from \"./dep\";\r  const value = help;\r"),
 	})
 }

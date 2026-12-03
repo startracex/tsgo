@@ -365,7 +365,7 @@ func (b *NodeBuilderImpl) pseudoTypeEquivalentToType(t *pseudochecker.PseudoType
 		return true
 	}
 	// If we can easily operate on just types, we should
-	typeFromPseudo := b.pseudoTypeToType(t)	// note: cannot convert complex types like objects, which must be validated separately
+	typeFromPseudo := b.pseudoTypeToType(t) // note: cannot convert complex types like objects, which must be validated separately
 	if typeFromPseudo == type_ {
 		return true
 	}
@@ -585,7 +585,7 @@ func (b *NodeBuilderImpl) pseudoTypeEquivalentToType(t *pseudochecker.PseudoType
 func (b *NodeBuilderImpl) pseudoParametersEquivalentToParameters(params []*pseudochecker.PseudoParameter, targetSig *Signature, reportErrors bool, nonParamErrorLocation *ast.Node) bool {
 	if targetSig.ThisParameter() != nil && len(params) == 0 {
 		if reportErrors {
-			b.ctx.tracker.ReportInferenceFallback(nonParamErrorLocation)	// missing `this` param
+			b.ctx.tracker.ReportInferenceFallback(nonParamErrorLocation) // missing `this` param
 		}
 		return false
 	} else if targetSig.ThisParameter() != nil && ast.IsThisIdentifier(params[0].Name) {
@@ -608,7 +608,7 @@ func (b *NodeBuilderImpl) pseudoParametersEquivalentToParameters(params []*pseud
 		if reportErrors {
 			b.ctx.tracker.ReportInferenceFallback(nonParamErrorLocation)
 		}
-		return false	// TODO: spread tuple params may mess with this check
+		return false // TODO: spread tuple params may mess with this check
 	}
 	for i, p := range params {
 		targetParam := targetSig.parameters[i]
@@ -701,7 +701,7 @@ func (b *NodeBuilderImpl) pseudoTypeToType(t *pseudochecker.PseudoType) *Type {
 		ty := b.ch.getWidenedType(b.ch.getRegularTypeOfExpression(node))
 		return ty
 	case pseudochecker.PseudoTypeKindNoResult:
-		return nil	// TODO: extract type selection logic from `serializeTypeForDeclaration`, not needed for current usecases but needed if completeness becomes required
+		return nil // TODO: extract type selection logic from `serializeTypeForDeclaration`, not needed for current usecases but needed if completeness becomes required
 	case pseudochecker.PseudoTypeKindMaybeConstLocation:
 		d := t.AsPseudoTypeMaybeConstLocation()
 		if b.ch.isConstContext(d.Node) {
@@ -721,7 +721,7 @@ func (b *NodeBuilderImpl) pseudoTypeToType(t *pseudochecker.PseudoType) *Type {
 			}
 			t := b.pseudoTypeToType(m)
 			if t == nil {
-				return nil	// propagate failure
+				return nil // propagate failure
 			}
 			res = append(res, t)
 		}
@@ -755,9 +755,9 @@ func (b *NodeBuilderImpl) pseudoTypeToType(t *pseudochecker.PseudoType) *Type {
 		return b.ch.trueType
 	case pseudochecker.PseudoTypeKindStringLiteral, pseudochecker.PseudoTypeKindNumericLiteral, pseudochecker.PseudoTypeKindBigIntLiteral:
 		source := t.AsPseudoTypeLiteral().Node
-		return b.ch.getRegularTypeOfExpression(source)	// big shortcut, uses cached expression types where possible
+		return b.ch.getRegularTypeOfExpression(source) // big shortcut, uses cached expression types where possible
 	case pseudochecker.PseudoTypeKindObjectLiteral, pseudochecker.PseudoTypeKindSingleCallSignature, pseudochecker.PseudoTypeKindTuple:
-		return nil	// no simple mapping to a type, since these are structural types
+		return nil // no simple mapping to a type, since these are structural types
 	default:
 		debug.Fail("Unhandled pseudochecker.PseudoTypeKind in pseudoTypeToType")
 		return nil

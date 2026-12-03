@@ -40,16 +40,16 @@ declare module "*.toml" {}
 `
 			}
 			f, done := fourslash.NewFourslashWithOptions(t, content, &fourslash.FourslashOptions{
-				ContentMapperSpawner:	contentmappertest.NewSpawner(), RunExternalCode: true,
+				ContentMapperSpawner: contentmappertest.NewSpawner(), RunExternalCode: true,
 			})
 			defer done()
 			f.VerifyCompletions(t, "path", &fourslash.CompletionsExpectedList{
 				ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-					CommitCharacters:	&[]string{}, EditRange: Ignored,
+					CommitCharacters: &[]string{}, EditRange: Ignored,
 				},
 				Items: &fourslash.CompletionsExpectedItems{
-					Includes:	append([]fourslash.CompletionsExpectedItem{"blob.toml"}, core.IfElse(ambient, []fourslash.CompletionsExpectedItem{"other.toml"}, nil)...),
-					Excludes:	core.IfElse(ambient, nil, []string{"other.toml"}),
+					Includes: append([]fourslash.CompletionsExpectedItem{"blob.toml"}, core.IfElse(ambient, []fourslash.CompletionsExpectedItem{"other.toml"}, nil)...),
+					Excludes: core.IfElse(ambient, nil, []string{"other.toml"}),
 				},
 			})
 		})

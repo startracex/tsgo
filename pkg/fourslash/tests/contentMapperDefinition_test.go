@@ -34,7 +34,7 @@ export const fallback = Default/*fallback*/Card;
 `, contentmappertest.ComponentMapper, ".vue")
 	defer done()
 
-	f.VerifyBaselineGoToDefinition(t, false,	/*includeOriginalSelectionRange*/
+	f.VerifyBaselineGoToDefinition(t, false, /*includeOriginalSelectionRange*/
 		"within",
 		"template",
 		"incoming",

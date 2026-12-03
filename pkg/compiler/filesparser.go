@@ -18,22 +18,22 @@ import (
 )
 
 type parseTask struct {
-	normalizedFilePath		tspath.RootedFilePath
-	path				tspath.PathKey
-	file				*ast.SourceFile
-	libFile				*LibFile
-	redirectedParseTask		*parseTask
-	subTasks			[]*parseTask
-	loaded				bool
-	startedSubTasks			bool
-	isForAutomaticTypeDirective	bool
-	isContentMapperSupplemental	bool
-	failedLookup			bool
-	includeReason			*FileIncludeReason
-	packageId			*module.PackageId
-	increaseDepth			bool
-	elideOnDepth			bool
-	loadedTask			*parseTask
+	normalizedFilePath          tspath.RootedFilePath
+	path                        tspath.PathKey
+	file                        *ast.SourceFile
+	libFile                     *LibFile
+	redirectedParseTask         *parseTask
+	subTasks                    []*parseTask
+	loaded                      bool
+	startedSubTasks             bool
+	isForAutomaticTypeDirective bool
+	isContentMapperSupplemental bool
+	failedLookup                bool
+	includeReason               *FileIncludeReason
+	packageId                   *module.PackageId
+	increaseDepth               bool
+	elideOnDepth                bool
+	loadedTask                  *parseTask
 
 	// Most tasks are duplicate references to an already-loaded file, so
 	// state produced by loading lives in a separately allocated record that
@@ -42,14 +42,14 @@ type parseTask struct {
 }
 
 type parseTaskResult struct {
-	metadata			ast.SourceFileMetaData
-	resolutionsInFile		module.ModeAwareCache[*module.ResolvedModule]
-	resolutionsTrace		[]module.DiagAndArgs
-	typeResolutionsInFile		module.ModeAwareCache[*module.ResolvedTypeReferenceDirective]
-	typeResolutionsTrace		[]module.DiagAndArgs
-	processingDiagnostics		[]*processingDiagnostic
-	importHelpersImportSpecifier	*ast.StringLiteralNode
-	jsxRuntimeImportSpecifier	*jsxRuntimeImportSpecifier
+	metadata                     ast.SourceFileMetaData
+	resolutionsInFile            module.ModeAwareCache[*module.ResolvedModule]
+	resolutionsTrace             []module.DiagAndArgs
+	typeResolutionsInFile        module.ModeAwareCache[*module.ResolvedTypeReferenceDirective]
+	typeResolutionsTrace         []module.DiagAndArgs
+	processingDiagnostics        []*processingDiagnostic
+	importHelpersImportSpecifier *ast.StringLiteralNode
+	jsxRuntimeImportSpecifier    *jsxRuntimeImportSpecifier
 }
 
 func (t *parseTask) FileName() tspath.RootedFilePath {
@@ -86,11 +86,11 @@ func (t *parseTask) load(ctx context.Context, loader *fileLoader) {
 	if !t.isContentMapperSupplemental && t.normalizedFilePath.HasExtension() {
 		if loader.opts.Config.ContentMapperFileMatcher().IsUnclaimed(t.normalizedFilePath) {
 			t.processingDiagnostics = append(t.processingDiagnostics, &processingDiagnostic{
-				kind:	processingDiagnosticKindExplainingFileInclude,
+				kind: processingDiagnosticKindExplainingFileInclude,
 				explanation: &includeExplainingDiagnostic{
-					diagnosticReason:	t.includeReason,
-					message:		diagnostics.File_0_has_a_registered_content_mapper_extension_but_does_not_match_any_content_mapper_s_include,
-					args:			[]string{t.normalizedFilePath.AsString()},
+					diagnosticReason: t.includeReason,
+					message:          diagnostics.File_0_has_a_registered_content_mapper_extension_but_does_not_match_any_content_mapper_s_include,
+					args:             []string{t.normalizedFilePath.AsString()},
 				},
 			})
 			return
@@ -102,20 +102,20 @@ func (t *parseTask) load(ctx context.Context, loader *fileLoader) {
 			if !loader.isSupportedExtension(canonicalFileName) {
 				if canonicalFileName.HasJSFileExtension() {
 					t.processingDiagnostics = append(t.processingDiagnostics, &processingDiagnostic{
-						kind:	processingDiagnosticKindExplainingFileInclude,
+						kind: processingDiagnosticKindExplainingFileInclude,
 						explanation: &includeExplainingDiagnostic{
-							diagnosticReason:	t.includeReason,
-							message:		diagnostics.File_0_is_a_JavaScript_file_Did_you_mean_to_enable_the_allowJs_option,
-							args:			[]string{t.normalizedFilePath.AsString()},
+							diagnosticReason: t.includeReason,
+							message:          diagnostics.File_0_is_a_JavaScript_file_Did_you_mean_to_enable_the_allowJs_option,
+							args:             []string{t.normalizedFilePath.AsString()},
 						},
 					})
 				} else {
 					t.processingDiagnostics = append(t.processingDiagnostics, &processingDiagnostic{
-						kind:	processingDiagnosticKindExplainingFileInclude,
+						kind: processingDiagnosticKindExplainingFileInclude,
 						explanation: &includeExplainingDiagnostic{
-							diagnosticReason:	t.includeReason,
-							message:		diagnostics.File_0_has_an_unsupported_extension_The_only_supported_extensions_are_1,
-							args:			[]string{t.normalizedFilePath.AsString(), "'" + strings.Join(core.Flatten(loader.supportedExtensions), "', '") + "'"},
+							diagnosticReason: t.includeReason,
+							message:          diagnostics.File_0_has_an_unsupported_extension_The_only_supported_extensions_are_1,
+							args:             []string{t.normalizedFilePath.AsString(), "'" + strings.Join(core.Flatten(loader.supportedExtensions), "', '") + "'"},
 						},
 					})
 				}
@@ -177,14 +177,14 @@ func (t *parseTask) load(ctx context.Context, loader *fileLoader) {
 			if name, ok := tsoptions.GetLibFileName(lib.FileName); ok {
 				libFile := loader.pathForLibFile(name)
 				t.addSubTask(resolvedRef{
-					fileName:	libFile.path,
-					path:		libFile.pathKey,
-					includeReason:	includeReason,
+					fileName:      libFile.path,
+					path:          libFile.pathKey,
+					includeReason: includeReason,
 				}, libFile)
 			} else {
 				t.processingDiagnostics = append(t.processingDiagnostics, &processingDiagnostic{
-					kind:	processingDiagnosticKindUnknownReference,
-					reason:	includeReason,
+					kind:   processingDiagnosticKindUnknownReference,
+					reason: includeReason,
 				})
 			}
 		}
@@ -193,13 +193,13 @@ func (t *parseTask) load(ctx context.Context, loader *fileLoader) {
 	loader.resolveImportsAndModuleAugmentations(ctx, t)
 	for _, supplemental := range file.SupplementalSourceFiles() {
 		t.subTasks = append(t.subTasks, &parseTask{
-			normalizedFilePath:		supplemental.FileName(),
-			path:				loader.caseSensitivity.PathKey(tspath.RootedPath(supplemental.FileName())),
-			file:				supplemental,
-			isContentMapperSupplemental:	true,
+			normalizedFilePath:          supplemental.FileName(),
+			path:                        loader.caseSensitivity.PathKey(tspath.RootedPath(supplemental.FileName())),
+			file:                        supplemental,
+			isContentMapperSupplemental: true,
 			includeReason: &FileIncludeReason{
-				kind:			fileIncludeKindContentMapperSupplemental,
-				canonicalSourceFile:	t.path,
+				kind:                fileIncludeKindContentMapperSupplemental,
+				canonicalSourceFile: t.path,
 			},
 		})
 	}
@@ -207,10 +207,10 @@ func (t *parseTask) load(ctx context.Context, loader *fileLoader) {
 
 func (t *parseTask) redirect(loader *fileLoader, fileName tspath.RootedFilePath, path tspath.PathKey) {
 	t.redirectedParseTask = &parseTask{
-		normalizedFilePath:	fileName,
-		path:			path,
-		libFile:		t.libFile,
-		includeReason:		t.includeReason,
+		normalizedFilePath: fileName,
+		path:               path,
+		libFile:            t.libFile,
+		includeReason:      t.includeReason,
 	}
 	// increaseDepth and elideOnDepth are not copied to redirects, otherwise their depth would be double counted.
 	t.subTasks = []*parseTask{t.redirectedParseTask}
@@ -230,12 +230,12 @@ func (t *parseTask) loadAutomaticTypeDirectives(ctx context.Context, loader *fil
 }
 
 type resolvedRef struct {
-	fileName	tspath.RootedFilePath
-	path		tspath.PathKey
-	increaseDepth	bool
-	elideOnDepth	bool
-	includeReason	*FileIncludeReason
-	packageId	*module.PackageId
+	fileName      tspath.RootedFilePath
+	path          tspath.PathKey
+	increaseDepth bool
+	elideOnDepth  bool
+	includeReason *FileIncludeReason
+	packageId     *module.PackageId
 }
 
 // packageIdRef returns id, or nil if id is empty. Pointing into an existing
@@ -249,21 +249,21 @@ func packageIdRef(id *module.PackageId) *module.PackageId {
 
 func (t *parseTask) addSubTask(ref resolvedRef, libFile *LibFile) {
 	subTask := &parseTask{
-		normalizedFilePath:	ref.fileName,
-		path:			ref.path,
-		libFile:		libFile,
-		increaseDepth:		ref.increaseDepth,
-		elideOnDepth:		ref.elideOnDepth,
-		includeReason:		ref.includeReason,
-		packageId:		ref.packageId,
+		normalizedFilePath: ref.fileName,
+		path:               ref.path,
+		libFile:            libFile,
+		increaseDepth:      ref.increaseDepth,
+		elideOnDepth:       ref.elideOnDepth,
+		includeReason:      ref.includeReason,
+		packageId:          ref.packageId,
 	}
 	t.subTasks = append(t.subTasks, subTask)
 }
 
 type filesParser struct {
-	wg		core.WorkGroup
-	taskDataByPath	collections.SyncMap[tspath.PathKey, *parseTaskData]
-	maxDepth	int
+	wg             core.WorkGroup
+	taskDataByPath collections.SyncMap[tspath.PathKey, *parseTaskData]
+	maxDepth       int
 }
 
 var parseTaskDataPool = sync.Pool{
@@ -288,11 +288,11 @@ func putParseTaskData(td *parseTaskData) {
 
 type parseTaskData struct {
 	// map of tasks by file casing
-	tasks		map[tspath.RootedFilePath]*parseTask
-	mu		sync.Mutex
-	lowestDepth	int
-	startedSubTasks	bool
-	packageId	module.PackageId
+	tasks           map[tspath.RootedFilePath]*parseTask
+	mu              sync.Mutex
+	lowestDepth     int
+	startedSubTasks bool
+	packageId       module.PackageId
 }
 
 func (w *filesParser) parse(ctx context.Context, loader *fileLoader, tasks []*parseTask) {
@@ -380,7 +380,7 @@ func (w *filesParser) getProcessedFiles(ctx context.Context, loader *fileLoader)
 	var missingFiles collections.Set[tspath.PathKey]
 	var duplicateSourceFiles []*DuplicateSourceFile
 	files := make([]*ast.SourceFile, 0, totalFileCount-libFileCount)
-	libFiles := make([]*ast.SourceFile, 0, totalFileCount)	// totalFileCount here since we append files to it later to construct the final list
+	libFiles := make([]*ast.SourceFile, 0, totalFileCount) // totalFileCount here since we append files to it later to construct the final list
 
 	filesByPath := make(map[tspath.PathKey]*ast.SourceFile, totalFileCount)
 	// stores 'filename -> file association' ignoring case
@@ -455,12 +455,12 @@ func (w *filesParser) getProcessedFiles(ctx context.Context, loader *fileLoader)
 					}
 					if dups.AddIfAbsent(task.normalizedFilePath) {
 						duplicateSourceFiles = append(duplicateSourceFiles, &DuplicateSourceFile{
-							ParseOptions:			task.file.ParseOptions(),
-							ContentMapperParseOptions:	task.file.ContentMapperParseOptions(),
-							Hash:				task.file.Hash,
-							ScriptKind:			task.file.ScriptKind,
-							ContentMapper:			task.file.ContentMapper(),
-							IsContentMapperFailureStub:	task.file.IsContentMapperFailureStub(),
+							ParseOptions:               task.file.ParseOptions(),
+							ContentMapperParseOptions:  task.file.ContentMapperParseOptions(),
+							Hash:                       task.file.Hash,
+							ScriptKind:                 task.file.ScriptKind,
+							ContentMapper:              task.file.ContentMapper(),
+							IsContentMapperFailureStub: task.file.IsContentMapperFailureStub(),
 						})
 					}
 				}
@@ -501,12 +501,12 @@ func (w *filesParser) getProcessedFiles(ctx context.Context, loader *fileLoader)
 						// program, but we still parsed this file and acquired it through
 						// the host, so snapshot disposal must release that extra owner.
 						duplicateSourceFiles = append(duplicateSourceFiles, &DuplicateSourceFile{
-							ParseOptions:			file.ParseOptions(),
-							ContentMapperParseOptions:	file.ContentMapperParseOptions(),
-							Hash:				file.Hash,
-							ScriptKind:			file.ScriptKind,
-							ContentMapper:			file.ContentMapper(),
-							IsContentMapperFailureStub:	file.IsContentMapperFailureStub(),
+							ParseOptions:               file.ParseOptions(),
+							ContentMapperParseOptions:  file.ContentMapperParseOptions(),
+							Hash:                       file.Hash,
+							ScriptKind:                 file.ScriptKind,
+							ContentMapper:              file.ContentMapper(),
+							IsContentMapperFailureStub: file.IsContentMapperFailureStub(),
 						})
 					}
 					redirectTargetsMap[packageIdFile.PathKey()] = append(redirectTargetsMap[packageIdFile.PathKey()], task.normalizedFilePath)
@@ -514,10 +514,10 @@ func (w *filesParser) getProcessedFiles(ctx context.Context, loader *fileLoader)
 						redirectFilesByPath = make(map[tspath.PathKey]*redirectsFile, totalFileCount)
 					}
 					redirectFilesByPath[task.path] = &redirectsFile{
-						index:		len(files) + len(redirectFilesByPath),
-						fileName:	task.normalizedFilePath,
-						path:		task.path,
-						target:		packageIdFile.PathKey(),
+						index:    len(files) + len(redirectFilesByPath),
+						fileName: task.normalizedFilePath,
+						path:     task.path,
+						target:   packageIdFile.PathKey(),
 					}
 					filesByPath[task.path] = packageIdFile
 					if data.lowestDepth > 0 {
@@ -615,24 +615,24 @@ func (w *filesParser) getProcessedFiles(ctx context.Context, loader *fileLoader)
 	}
 
 	return processedFiles{
-		finishedProcessing:			true,
-		files:					allFiles,
-		duplicateSourceFiles:			duplicateSourceFiles,
-		filesByPath:				filesByPath,
-		projectReferenceFileMapper:		loader.projectReferences.projectReferenceFileMapper,
-		resolvedModules:			resolvedModules,
-		typeResolutionsInFile:			typeResolutionsInFile,
-		sourceFileMetaDatas:			sourceFileMetaDatas,
-		jsxRuntimeImportSpecifiers:		jsxRuntimeImportSpecifiers,
-		importHelpersImportSpecifiers:		importHelpersImportSpecifiers,
-		sourceFilesFoundSearchingNodeModules:	sourceFilesFoundSearchingNodeModules,
-		libFiles:				libFilesMap,
-		missingFiles:				missingFiles,
-		fileIncludeData:			*includeData,
-		outputFileToProjectReferenceSource:	outputFileToProjectReferenceSource,
-		redirectTargetsMap:			redirectTargetsMap,
-		redirectFilesByPath:			redirectFilesByPath,
-		contentMapperDiagnostics:		loader.contentMapperDiagnostics,
+		finishedProcessing:                   true,
+		files:                                allFiles,
+		duplicateSourceFiles:                 duplicateSourceFiles,
+		filesByPath:                          filesByPath,
+		projectReferenceFileMapper:           loader.projectReferences.projectReferenceFileMapper,
+		resolvedModules:                      resolvedModules,
+		typeResolutionsInFile:                typeResolutionsInFile,
+		sourceFileMetaDatas:                  sourceFileMetaDatas,
+		jsxRuntimeImportSpecifiers:           jsxRuntimeImportSpecifiers,
+		importHelpersImportSpecifiers:        importHelpersImportSpecifiers,
+		sourceFilesFoundSearchingNodeModules: sourceFilesFoundSearchingNodeModules,
+		libFiles:                             libFilesMap,
+		missingFiles:                         missingFiles,
+		fileIncludeData:                      *includeData,
+		outputFileToProjectReferenceSource:   outputFileToProjectReferenceSource,
+		redirectTargetsMap:                   redirectTargetsMap,
+		redirectFilesByPath:                  redirectFilesByPath,
+		contentMapperDiagnostics:             loader.contentMapperDiagnostics,
 	}
 }
 

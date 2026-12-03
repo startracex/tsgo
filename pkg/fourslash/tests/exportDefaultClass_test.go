@@ -20,17 +20,17 @@ func TestExportDefaultClass(t *testing.T) {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, f.Markers(), &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"C",
-					Detail:	new("class C"),
-					Kind:	new(lsproto.CompletionItemKindClass),
+					Label:  "C",
+					Detail: new("class C"),
+					Kind:   new(lsproto.CompletionItemKindClass),
 				},
 			},
 		},

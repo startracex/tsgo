@@ -181,7 +181,7 @@ func getCallHierarchyItemName(program *compiler.Program, node *ast.Node) (text s
 	if ast.IsClassStaticBlockDeclaration(node) {
 		sourceFile := ast.GetSourceFileOfNode(node)
 		pos := scanner.SkipTrivia(sourceFile.Text(), moveRangePastModifiers(node).Pos())
-		end := pos + 6	// "static".length
+		end := pos + 6 // "static".length
 		c, done := program.GetTypeCheckerForFile(context.Background(), sourceFile)
 		defer done()
 		symbol := c.GetSymbolAtLocation(node.Parent)
@@ -204,10 +204,10 @@ func getCallHierarchyItemName(program *compiler.Program, node *ast.Node) (text s
 		switch {
 		case ast.IsFunctionDeclaration(node) || ast.IsFunctionExpression(node):
 			kwPos := scanner.SkipTrivia(sourceFile.Text(), moveRangePastModifiers(node).Pos())
-			return "(anonymous)", kwPos, kwPos + 8	// "function".length
+			return "(anonymous)", kwPos, kwPos + 8 // "function".length
 		case ast.IsClassDeclaration(node) || ast.IsClassExpression(node):
 			kwPos := scanner.SkipTrivia(sourceFile.Text(), moveRangePastModifiers(node).Pos())
-			return "(anonymous)", kwPos, kwPos + 5	// "class".length
+			return "(anonymous)", kwPos, kwPos + 5 // "class".length
 		}
 		debug.Assert(declName != nil, "Expected call hierarchy item to have a name")
 	}
@@ -347,8 +347,8 @@ func findAllInitialDeclarations(c *checker.Checker, node *ast.Node) []*ast.Node 
 	}
 
 	type declKey struct {
-		file	tspath.RootedFilePath
-		pos	int
+		file tspath.RootedFilePath
+		pos  int
 	}
 
 	indices := make([]int, len(symbol.Declarations()))
@@ -358,8 +358,8 @@ func findAllInitialDeclarations(c *checker.Checker, node *ast.Node) []*ast.Node 
 	keys := make([]declKey, len(symbol.Declarations()))
 	for i, decl := range symbol.Declarations() {
 		keys[i] = declKey{
-			file:	ast.GetSourceFileOfNode(decl).FileName(),
-			pos:	decl.Pos(),
+			file: ast.GetSourceFileOfNode(decl).FileName(),
+			pos:  decl.Pos(),
 		}
 	}
 
@@ -532,11 +532,11 @@ func (l *LanguageService) createCallHierarchyItem(program *compiler.Program, nod
 	}
 
 	item := &lsproto.CallHierarchyItem{
-		Name:		nameText,
-		Kind:		kind,
-		Uri:		lsconv.FileNameToDocumentURI(sourceFile.OriginalFileName()),
-		Range:		span,
-		SelectionRange:	selectionSpan,
+		Name:           nameText,
+		Kind:           kind,
+		Uri:            lsconv.FileNameToDocumentURI(sourceFile.OriginalFileName()),
+		Range:          span,
+		SelectionRange: selectionSpan,
 	}
 
 	if containerName != "" {
@@ -570,9 +570,9 @@ func getContainingWorkspaceFolder(directory tspath.RootedDirectoryPath, workspac
 }
 
 type callSite struct {
-	declaration	*ast.Node
-	textRange	core.TextRange
-	sourceFile	*ast.Node
+	declaration *ast.Node
+	textRange   core.TextRange
+	sourceFile  *ast.Node
 }
 
 func convertEntryToCallSite(entry *ReferenceEntry) *callSite {
@@ -598,9 +598,9 @@ func convertEntryToCallSite(entry *ReferenceEntry) *callSite {
 
 	start := scanner.SkipTrivia(sourceFile.Text(), node.Pos())
 	return &callSite{
-		declaration:	ancestor,
-		textRange:	core.NewTextRange(start, node.End()),
-		sourceFile:	sourceFile.AsNode(),
+		declaration: ancestor,
+		textRange:   core.NewTextRange(start, node.End()),
+		sourceFile:  sourceFile.AsNode(),
 	}
 }
 
@@ -624,23 +624,23 @@ func (l *LanguageService) convertCallSiteGroupToIncomingCall(program *compiler.P
 	slices.SortFunc(fromRanges, lsproto.CompareRanges)
 
 	return &lsproto.CallHierarchyIncomingCall{
-		From:		from,
-		FromRanges:	fromRanges,
+		From:       from,
+		FromRanges: fromRanges,
 	}
 }
 
 type incomingEntry struct {
-	ls	*LanguageService
-	node	*ast.Node
+	ls   *LanguageService
+	node *ast.Node
 
-	sourceFileOnce	sync.Once
-	sourceFile	*ast.SourceFile
+	sourceFileOnce sync.Once
+	sourceFile     *ast.SourceFile
 
-	documentUriOnce	sync.Once
-	documentUri	lsproto.DocumentUri
+	documentUriOnce sync.Once
+	documentUri     lsproto.DocumentUri
 
-	positionOnce	sync.Once
-	position	lsproto.Position
+	positionOnce sync.Once
+	position     lsproto.Position
 }
 
 var _ lsproto.HasTextDocumentPosition = (*incomingEntry)(nil)
@@ -685,8 +685,8 @@ func (l *LanguageService) getIncomingCalls(ctx context.Context, program *compile
 	}
 
 	incomingEntry := &incomingEntry{
-		ls:	l,
-		node:	location,
+		ls:   l,
+		node: location,
 	}
 
 	result, err := l.handleCrossProject(
@@ -698,7 +698,7 @@ func (l *LanguageService) getIncomingCalls(ctx context.Context, program *compile
 		false,
 		false,
 		symbolEntryTransformOptions{},
-		nil,	/*defaultProjectData*/
+		nil, /*defaultProjectData*/
 	)
 	if result.CallHierarchyIncomingCalls != nil {
 		slices.SortFunc(*result.CallHierarchyIncomingCalls, func(a, b *lsproto.CallHierarchyIncomingCall) int {
@@ -748,8 +748,8 @@ func (l *LanguageService) symbolAndEntriesToIncomingCalls(ctx context.Context, p
 }
 
 type callSiteCollector struct {
-	program		*compiler.Program
-	callSites	[]*callSite
+	program   *compiler.Program
+	callSites []*callSite
 }
 
 func (c *callSiteCollector) recordCallSite(node *ast.Node) {
@@ -790,16 +790,16 @@ func (c *callSiteCollector) recordCallSite(node *ast.Node) {
 	switch decl := declaration.(type) {
 	case *ast.Node:
 		c.callSites = append(c.callSites, &callSite{
-			declaration:	decl,
-			textRange:	textRange,
-			sourceFile:	sourceFile.AsNode(),
+			declaration: decl,
+			textRange:   textRange,
+			sourceFile:  sourceFile.AsNode(),
 		})
 	case []*ast.Node:
 		for _, d := range decl {
 			c.callSites = append(c.callSites, &callSite{
-				declaration:	d,
-				textRange:	textRange,
-				sourceFile:	sourceFile.AsNode(),
+				declaration: d,
+				textRange:   textRange,
+				sourceFile:  sourceFile.AsNode(),
 			})
 		}
 	}
@@ -907,8 +907,8 @@ func (c *callSiteCollector) collect(node *ast.Node) {
 
 func collectCallSites(program *compiler.Program, c *checker.Checker, node *ast.Node) []*callSite {
 	collector := &callSiteCollector{
-		program:	program,
-		callSites:	make([]*callSite, 0),
+		program:   program,
+		callSites: make([]*callSite, 0),
 	}
 
 	switch node.Kind {
@@ -994,8 +994,8 @@ func (l *LanguageService) convertCallSiteGroupToOutgoingCall(program *compiler.P
 	slices.SortFunc(fromRanges, lsproto.CompareRanges)
 
 	return &lsproto.CallHierarchyOutgoingCall{
-		To:		to,
-		FromRanges:	fromRanges,
+		To:         to,
+		FromRanges: fromRanges,
 	}
 }
 

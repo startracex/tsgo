@@ -18,8 +18,8 @@ type RawCompilerOptions struct {
 }
 
 var (
-	_	json.MarshalerTo	= (*RawCompilerOptions)(nil)
-	_	json.UnmarshalerFrom	= (*RawCompilerOptions)(nil)
+	_ json.MarshalerTo     = (*RawCompilerOptions)(nil)
+	_ json.UnmarshalerFrom = (*RawCompilerOptions)(nil)
 )
 
 func (o *RawCompilerOptions) MarshalJSONTo(enc *json.Encoder) error {

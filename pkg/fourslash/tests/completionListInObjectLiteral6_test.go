@@ -28,24 +28,24 @@ fn({ a: "a", b: "b" }, {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, []string{"1", "2"}, &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"on_a?",
-					InsertText:	new("on_a"),
-					FilterText:	new("on_a"),
-					SortText:	new(string(ls.SortTextOptionalMember)),
+					Label:      "on_a?",
+					InsertText: new("on_a"),
+					FilterText: new("on_a"),
+					SortText:   new(string(ls.SortTextOptionalMember)),
 				},
 				&lsproto.CompletionItem{
-					Label:		"on_b?",
-					InsertText:	new("on_b"),
-					FilterText:	new("on_b"),
-					SortText:	new(string(ls.SortTextOptionalMember)),
+					Label:      "on_b?",
+					InsertText: new("on_b"),
+					FilterText: new("on_b"),
+					SortText:   new(string(ls.SortTextOptionalMember)),
 				},
 			},
 		},

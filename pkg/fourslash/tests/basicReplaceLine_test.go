@@ -21,7 +21,7 @@ p./*a*/`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "a", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
 			CommitCharacters: &DefaultCommitCharacters,
 		},
@@ -29,15 +29,15 @@ p./*a*/`
 			Includes: []fourslash.CompletionsExpectedItem{"y"},
 		},
 	})
-	f.ReplaceLine(t, 3, "	z: number;")	// `y: number;`
+	f.ReplaceLine(t, 3, "	z: number;") // `y: number;`
 	f.VerifyCompletions(t, "a", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
 			CommitCharacters: &DefaultCommitCharacters,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
-			Excludes:	[]string{"y"},
-			Includes:	[]fourslash.CompletionsExpectedItem{"z"},
+			Excludes: []string{"y"},
+			Includes: []fourslash.CompletionsExpectedItem{"z"},
 		},
 	})
 }

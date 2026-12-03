@@ -32,15 +32,15 @@ var _ EmitHost = (*emitHost)(nil)
 
 // NOTE: emitHost operations must be thread-safe
 type emitHost struct {
-	program		*Program
-	newEmitResolver	func(*printer.EmitContext) *checker.EmitResolver
+	program         *Program
+	newEmitResolver func(*printer.EmitContext) *checker.EmitResolver
 }
 
 func newEmitHost(ctx context.Context, program *Program, file *ast.SourceFile) (*emitHost, func()) {
 	checker, done := program.GetTypeCheckerForFile(ctx, file)
 	return &emitHost{
-		program:		program,
-		newEmitResolver:	checker.NewEmitResolver,
+		program:         program,
+		newEmitResolver: checker.NewEmitResolver,
 	}, done
 }
 
@@ -101,8 +101,8 @@ func (host *emitHost) GetSourceFileFromReference(origin *ast.SourceFile, ref *as
 	return host.program.GetSourceFileFromReference(origin, ref)
 }
 
-func (host *emitHost) Options() *core.CompilerOptions	{ return host.program.Options() }
-func (host *emitHost) SourceFiles() []*ast.SourceFile	{ return host.program.SourceFiles() }
+func (host *emitHost) Options() *core.CompilerOptions { return host.program.Options() }
+func (host *emitHost) SourceFiles() []*ast.SourceFile { return host.program.SourceFiles() }
 func (host *emitHost) BaseDirectory() tspath.RootedDirectoryPath {
 	return host.program.BaseDirectory()
 }

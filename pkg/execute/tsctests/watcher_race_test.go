@@ -24,11 +24,11 @@ func createTestWatcher(t *testing.T) (*execute.Watcher, *TestSys) {
 	t.Helper()
 	input := &tscInput{
 		files: FileMap{
-			"/home/src/workspaces/project/a.ts":		`const a: number = 1;`,
-			"/home/src/workspaces/project/b.ts":		`import { a } from "./a"; export const b = a;`,
-			"/home/src/workspaces/project/tsconfig.json":	`{}`,
+			"/home/src/workspaces/project/a.ts":          `const a: number = 1;`,
+			"/home/src/workspaces/project/b.ts":          `import { a } from "./a"; export const b = a;`,
+			"/home/src/workspaces/project/tsconfig.json": `{}`,
 		},
-		commandLineArgs:	[]string{"--watch"},
+		commandLineArgs: []string{"--watch"},
 	}
 	sys := newTestSys(input, false)
 	result := execute.CommandLine(context.Background(), sys, []string{"--watch"}, sys)
@@ -53,10 +53,10 @@ func TestWatchCycleStopsWithCancelledContext(t *testing.T) {
 			}
 			sys := newTestSys(&tscInput{
 				files: FileMap{
-					"/home/src/workspaces/project/tsconfig.json":	`{"compilerOptions":{"composite":true,"outDir":"out"}}`,
-					"/home/src/workspaces/project/a.ts":		`export const a = 1;`,
+					"/home/src/workspaces/project/tsconfig.json": `{"compilerOptions":{"composite":true,"outDir":"out"}}`,
+					"/home/src/workspaces/project/a.ts":          `export const a = 1;`,
 				},
-				commandLineArgs:	args,
+				commandLineArgs: args,
 			}, false)
 			result := execute.CommandLine(t.Context(), sys, args, sys)
 			assert.Assert(t, result.Watcher != nil)
@@ -90,8 +90,8 @@ func TestBuildWatchSkipsReconciliationAfterCancellation(t *testing.T) {
 			const source = "/home/src/workspaces/project/a.ts"
 			sys := newTestSys(&tscInput{
 				files: FileMap{
-					config:	`{"compilerOptions":{"composite":true},"files":["a.ts"]}`,
-					source:	`export const a = 1;`,
+					config: `{"compilerOptions":{"composite":true},"files":["a.ts"]}`,
+					source: `export const a = 1;`,
 				},
 			}, false)
 			ctx, cancel := context.WithCancel(t.Context())
@@ -99,9 +99,9 @@ func TestBuildWatchSkipsReconciliationAfterCancellation(t *testing.T) {
 			fs := &cancellingBuildFS{FS: sys.FS(), cancel: cancel}
 			wrapped := &cancellingBuildSystem{TestSys: sys, fs: fs}
 			orchestrator := build.NewOrchestrator(build.Options{
-				Sys:		wrapped,
-				Command:	tsoptions.ParseBuildCommandLine([]string{"--watch"}, wrapped.FS(), sys.GetCurrentDirectory()),
-				Testing:	sys,
+				Sys:     wrapped,
+				Command: tsoptions.ParseBuildCommandLine([]string{"--watch"}, wrapped.FS(), sys.GetCurrentDirectory()),
+				Testing: sys,
 			})
 			result := orchestrator.Build(t.Context(), "")
 			assert.Equal(t, result.Result.Status, tsc.ExitStatusSuccess)
@@ -359,8 +359,8 @@ func TestBuildWatchStopsWhenContextIsCancelled(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		sys := newTestSys(&tscInput{
 			files: FileMap{
-				"/home/src/workspaces/project/tsconfig.json":	`{"compilerOptions":{"composite":true},"files":["index.ts"]}`,
-				"/home/src/workspaces/project/index.ts":	`export const x = 1;`,
+				"/home/src/workspaces/project/tsconfig.json": `{"compilerOptions":{"composite":true},"files":["index.ts"]}`,
+				"/home/src/workspaces/project/index.ts":      `export const x = 1;`,
 			},
 		}, false)
 		ctx, cancel := context.WithCancel(context.Background())
@@ -376,8 +376,8 @@ func TestWatcherStartsFromExistingBuildInfo(t *testing.T) {
 	t.Parallel()
 	input := &tscInput{
 		files: FileMap{
-			"/home/src/workspaces/project/index.ts":	`export const x: number = 1;`,
-			"/home/src/workspaces/project/tsconfig.json":	`{"compilerOptions":{"composite":true},"files":["index.ts"]}`,
+			"/home/src/workspaces/project/index.ts":      `export const x: number = 1;`,
+			"/home/src/workspaces/project/tsconfig.json": `{"compilerOptions":{"composite":true},"files":["index.ts"]}`,
 		},
 	}
 	sys := newTestSys(input, false)
@@ -408,7 +408,7 @@ export const x = <div />;`,
 				"files":["index.tsx"]
 			}`,
 		},
-		commandLineArgs:	[]string{"--watch"},
+		commandLineArgs: []string{"--watch"},
 	}
 	sys := newTestSys(input, false)
 	result := execute.CommandLine(context.Background(), sys, []string{"--watch", "--pretty", "false"}, sys)
@@ -441,12 +441,12 @@ func TestWatcherUpdateProgramFastPath(t *testing.T) {
 
 	input := &tscInput{
 		files: FileMap{
-			"/home/src/workspaces/project/a.ts":		`export const a: number = 1;`,
-			"/home/src/workspaces/project/b.ts":		`import { a } from "./a"; export const b = a;`,
-			"/home/src/workspaces/project/c.ts":		`export const c: number = 10;`,
-			"/home/src/workspaces/project/tsconfig.json":	`{}`,
+			"/home/src/workspaces/project/a.ts":          `export const a: number = 1;`,
+			"/home/src/workspaces/project/b.ts":          `import { a } from "./a"; export const b = a;`,
+			"/home/src/workspaces/project/c.ts":          `export const c: number = 10;`,
+			"/home/src/workspaces/project/tsconfig.json": `{}`,
 		},
-		commandLineArgs:	[]string{"--watch"},
+		commandLineArgs: []string{"--watch"},
 	}
 	sys := newTestSys(input, false)
 	result := execute.CommandLine(context.Background(), sys, []string{"--watch"}, sys)
@@ -514,13 +514,13 @@ func TestWatcherOverflowForcesFullRebuild(t *testing.T) {
 
 	input := &tscInput{
 		files: FileMap{
-			"/home/src/workspaces/project/index.ts":	`import { dep } from "./dep"; export const x = dep;`,
+			"/home/src/workspaces/project/index.ts": `import { dep } from "./dep"; export const x = dep;`,
 			"/home/src/workspaces/project/tsconfig.json": `{
 				"compilerOptions":{"noLib":true,"moduleResolution":"bundler","module":"esnext","outDir":"out"},
 				"files":["index.ts"]
 			}`,
 		},
-		commandLineArgs:	[]string{"--watch"},
+		commandLineArgs: []string{"--watch"},
 	}
 	sys := newTestSys(input, false)
 	result := execute.CommandLine(context.Background(), sys, []string{"--watch", "--pretty", "false"}, sys)
@@ -558,13 +558,13 @@ func TestWatcherNonSourceDependencyForcesFullRebuild(t *testing.T) {
 
 	input := &tscInput{
 		files: FileMap{
-			"/home/src/workspaces/project/index.ts":	`import { dep } from "./dep"; export const x = dep;`,
+			"/home/src/workspaces/project/index.ts": `import { dep } from "./dep"; export const x = dep;`,
 			"/home/src/workspaces/project/tsconfig.json": `{
 				"compilerOptions":{"noLib":true,"moduleResolution":"bundler","module":"esnext","outDir":"out"},
 				"files":["index.ts"]
 			}`,
 		},
-		commandLineArgs:	[]string{"--watch"},
+		commandLineArgs: []string{"--watch"},
 	}
 	sys := newTestSys(input, false)
 	result := execute.CommandLine(context.Background(), sys, []string{"--watch", "--pretty", "false"}, sys)

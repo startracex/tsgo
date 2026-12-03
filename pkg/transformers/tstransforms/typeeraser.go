@@ -10,9 +10,9 @@ import (
 
 type TypeEraserTransformer struct {
 	transformers.Transformer
-	compilerOptions	*core.CompilerOptions
-	parentNode	*ast.Node
-	currentNode	*ast.Node
+	compilerOptions *core.CompilerOptions
+	parentNode      *ast.Node
+	currentNode     *ast.Node
 }
 
 func NewTypeEraserTransformer(opt *transformers.TransformOptions) *transformers.Transformer {

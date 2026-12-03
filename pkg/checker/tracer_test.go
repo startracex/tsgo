@@ -53,9 +53,9 @@ func TestTracerPushPreservesEndArgMutations(t *testing.T) {
 }
 
 type testTraceEvent struct {
-	PH	string		`json:"ph"`
-	Name	string		`json:"name"`
-	Args	map[string]any	`json:"args"`
+	PH   string         `json:"ph"`
+	Name string         `json:"name"`
+	Args map[string]any `json:"args"`
 }
 
 func findTestTraceEvent(t *testing.T, events []testTraceEvent, phase string, name string) testTraceEvent {

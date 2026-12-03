@@ -22,7 +22,7 @@ qrs;`
 	defer done()
 	f.GoToFile(t, "/a.ts")
 	f.VerifyCodeFixAll(t, fourslash.VerifyCodeFixAllOptions{
-		FixID:	"fixMissingImport",
+		FixID: "fixMissingImport",
 		NewFileContent: `import { xyz } from "foo";
 import { qrs } from "./node_modules/bar/index";
 

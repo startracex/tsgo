@@ -12,7 +12,7 @@ import (
 // FSEvents paths to NFC. kqueue retains on-disk child spellings for its fd
 // bookkeeping and directory events; on case-insensitive volumes, the native
 // path comparer handles normalization differences when filtering WatchFile.
-func canonicalizePath(p string) string	{ return normalizeNFC(p) }
+func canonicalizePath(p string) string { return normalizeNFC(p) }
 
 func (w *watcher) pathComparer(dir string) (pathComparer, error) {
 	if w.name != "fsevents" && w.name != "kqueue" {

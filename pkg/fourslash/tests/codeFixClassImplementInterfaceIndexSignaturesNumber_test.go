@@ -17,13 +17,13 @@ class C implements I {}`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Implement interface 'I'",
+		Description: "Implement interface 'I'",
 		NewFileContent: `interface I {
     [x: number]: I;
 }
 class C implements I {
     [x: number]: I;
 }`,
-		Index:	0,
+		Index: 0,
 	})
 }

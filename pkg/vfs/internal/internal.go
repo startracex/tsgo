@@ -13,8 +13,8 @@ import (
 )
 
 type Common struct {
-	RootFor		func(root string) fs.FS
-	IsReparsePoint	func(path string) bool
+	RootFor        func(root string) fs.FS
+	IsReparsePoint func(path string) bool
 }
 
 func RootLength(p string) int {

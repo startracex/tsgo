@@ -66,17 +66,17 @@ func (l *LanguageService) ProvideCodeLenses(ctx context.Context, documentURI lsp
 }
 
 type codeLensKey struct {
-	kind							lsproto.CodeLensKind
-	startLine, startCharacter, endLine, endCharacter	uint32
+	kind                                             lsproto.CodeLensKind
+	startLine, startCharacter, endLine, endCharacter uint32
 }
 
 func keyForCodeLens(codeLens *lsproto.CodeLens) codeLensKey {
 	return codeLensKey{
-		kind:		codeLens.Data.Kind,
-		startLine:	codeLens.Range.Start.Line,
-		startCharacter:	codeLens.Range.Start.Character,
-		endLine:	codeLens.Range.End.Line,
-		endCharacter:	codeLens.Range.End.Character,
+		kind:           codeLens.Data.Kind,
+		startLine:      codeLens.Range.Start.Line,
+		startCharacter: codeLens.Range.Start.Character,
+		endLine:        codeLens.Range.End.Line,
+		endCharacter:   codeLens.Range.End.Character,
 	}
 }
 
@@ -95,8 +95,8 @@ func (l *LanguageService) ResolveCodeLens(ctx context.Context, codeLens *lsproto
 	case lsproto.CodeLensKindReferences:
 		data, _ := l.provideSymbolsAndEntriesAtPosition(ctx, program, file, int(codeLens.Data.Position), false, false)
 		referencesResp, err := l.provideReferencesFromData(ctx, &lsproto.ReferenceParams{
-			TextDocument:	textDoc,
-			Position:	codeLens.Range.Start,
+			TextDocument: textDoc,
+			Position:     codeLens.Range.Start,
 			Context: &lsproto.ReferenceContext{
 				// Don't include the declaration in the references count.
 				IncludeDeclaration: false,
@@ -119,14 +119,14 @@ func (l *LanguageService) ResolveCodeLens(ctx context.Context, codeLens *lsproto
 		implementations, err := l.provideImplementationsFromData(
 			ctx,
 			&lsproto.ImplementationParams{
-				TextDocument:	textDoc,
-				Position:	codeLens.Range.Start,
+				TextDocument: textDoc,
+				Position:     codeLens.Range.Start,
 			},
 			// "Force" link support to be false so that we only get `Locations` back,
 			// and don't include the "current" node in the results.
 			symbolEntryTransformOptions{
-				requireLocationsResult:	true,
-				dropOriginNodes:	true,
+				requireLocationsResult: true,
+				dropOriginNodes:        true,
 			},
 			orchestrator,
 			data,
@@ -175,12 +175,12 @@ func (l *LanguageService) newCodeLensForNode(fileUri lsproto.DocumentUri, file *
 	}
 
 	return &lsproto.CodeLens{
-		Range:	lspRange,
+		Range: lspRange,
 		Data: &lsproto.CodeLensData{
-			Kind:			kind,
-			Uri:			fileUri,
-			Position:		int32(pos),
-			SupplementalFileIndex:	supplementalFileIndex(file),
+			Kind:                  kind,
+			Uri:                   fileUri,
+			Position:              int32(pos),
+			SupplementalFileIndex: supplementalFileIndex(file),
 		},
 	}
 }

@@ -15,8 +15,8 @@ import (
 func TestNodeFactoryKinds(t *testing.T) {
 	t.Parallel()
 	for _, test := range []struct {
-		name	string
-		kinds	[]ast.Kind
+		name  string
+		kinds []ast.Kind
 	}{
 		{"ForInOrOfStatement", []ast.Kind{ast.KindForInStatement, ast.KindForOfStatement}},
 		{"BindingPattern", []ast.Kind{ast.KindArrayBindingPattern, ast.KindObjectBindingPattern}},

@@ -18,18 +18,18 @@ function [|y|](x: string): string { return x; }`
 	defer done()
 	f.VerifyWorkspaceSymbol(t, []*fourslash.VerifyWorkspaceSymbolCase{
 		{
-			Pattern:	"",
-			Preferences:	nil,
+			Pattern:     "",
+			Preferences: nil,
 			Exact: new([]*lsproto.SymbolInformation{
 				{
-					Name:		"x",
-					Kind:		lsproto.SymbolKindVariable,
-					Location:	f.Ranges()[0].LSLocation(),
+					Name:     "x",
+					Kind:     lsproto.SymbolKindVariable,
+					Location: f.Ranges()[0].LSLocation(),
 				},
 				{
-					Name:		"y",
-					Kind:		lsproto.SymbolKindFunction,
-					Location:	f.Ranges()[1].LSLocation(),
+					Name:     "y",
+					Kind:     lsproto.SymbolKindFunction,
+					Location: f.Ranges()[1].LSLocation(),
 				},
 			}),
 		},

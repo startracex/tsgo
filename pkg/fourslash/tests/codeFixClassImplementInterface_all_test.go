@@ -17,7 +17,7 @@ class D implements J {}`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFixAll(t, fourslash.VerifyCodeFixAllOptions{
-		FixID:	"fixClassIncorrectlyImplementsInterface",
+		FixID: "fixClassIncorrectlyImplementsInterface",
 		NewFileContent: `interface I { i(): void; }
 interface J { j(): void; }
 class C implements I, J {

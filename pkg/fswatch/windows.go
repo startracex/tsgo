@@ -103,17 +103,17 @@ import (
 // ---------------------------------------------------------------------------
 
 var (
-	errGetFileInfo		= errors.New("could not get file information")
-	errReadChanges		= errors.New("failed to read changes")
-	errGetOverlappedResult	= errors.New("GetOverlappedResult failed")
-	errUnknown		= errors.New("unknown error")
+	errGetFileInfo         = errors.New("could not get file information")
+	errReadChanges         = errors.New("failed to read changes")
+	errGetOverlappedResult = errors.New("GetOverlappedResult failed")
+	errUnknown             = errors.New("unknown error")
 )
 
 const (
-	defaultBufSize	= 1024 * 1024
-	networkBufSize	= 64 * 1024
+	defaultBufSize = 1024 * 1024
+	networkBufSize = 64 * 1024
 
-	notifyChangeFilter	= windows.FILE_NOTIFY_CHANGE_FILE_NAME |
+	notifyChangeFilter = windows.FILE_NOTIFY_CHANGE_FILE_NAME |
 		windows.FILE_NOTIFY_CHANGE_DIR_NAME |
 		windows.FILE_NOTIFY_CHANGE_SIZE |
 		windows.FILE_NOTIFY_CHANGE_LAST_WRITE
@@ -143,21 +143,21 @@ func (b *windowsBackend) start() error {
 
 // windowsSubscription.
 type windowsSubscription struct {
-	mu		sync.Mutex
-	watcherImpl	*windowsBackend
-	dirWatch	*dirWatch
-	handle		windows.Handle
-	stopped		bool
-	stopCh		chan struct{}
-	doneCh		chan struct{}
-	bufBytes	int
-	first		*windowsRead
+	mu          sync.Mutex
+	watcherImpl *windowsBackend
+	dirWatch    *dirWatch
+	handle      windows.Handle
+	stopped     bool
+	stopCh      chan struct{}
+	doneCh      chan struct{}
+	bufBytes    int
+	first       *windowsRead
 }
 
 type windowsRead struct {
-	buf		[]byte
-	overlapped	windows.Overlapped
-	event		windows.Handle
+	buf        []byte
+	overlapped windows.Overlapped
+	event      windows.Handle
 }
 
 func newWindowsSubscription(watcherImpl *windowsBackend, w *dirWatch) (*windowsSubscription, error) {
@@ -187,13 +187,13 @@ func newWindowsSubscription(watcherImpl *windowsBackend, w *dirWatch) (*windowsS
 		return nil, &dirWatchError{err: syscall.ENOTDIR, dirWatch: w}
 	}
 	return &windowsSubscription{
-		watcherImpl:	watcherImpl,
-		dirWatch:	w,
+		watcherImpl: watcherImpl,
+		dirWatch:    w,
 
-		handle:		h,
-		stopCh:		make(chan struct{}),
-		doneCh:		make(chan struct{}),
-		bufBytes:	defaultBufSize,
+		handle:   h,
+		stopCh:   make(chan struct{}),
+		doneCh:   make(chan struct{}),
+		bufBytes: defaultBufSize,
 	}, nil
 }
 
@@ -219,7 +219,7 @@ func (s *windowsSubscription) beginRead() (*windowsRead, error) {
 		s.handle,
 		&req.buf[0],
 		uint32(len(req.buf)),
-		s.dirWatch.recursive,	// recursive
+		s.dirWatch.recursive, // recursive
 		notifyChangeFilter,
 		&bytesReturned,
 		&req.overlapped,

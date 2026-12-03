@@ -17,16 +17,16 @@ import (
 func TestEmitStopsWritingOnCancellation(t *testing.T) {
 	t.Parallel()
 	fs := vfstest.FromMap(map[string]string{
-		"/src/a.ts":	"export const a = 1;",
-		"/src/b.ts":	"export const b = 2;",
+		"/src/a.ts": "export const a = 1;",
+		"/src/b.ts": "export const b = 2;",
 	}, tspath.CaseSensitive)
 	program, err := compiler.NewProgram(t.Context(), compiler.ProgramOptions{
 		Config: tsoptions.NewParsedCommandLine(
 			&core.CompilerOptions{NoLib: core.TSTrue, Declaration: core.TSTrue, SourceMap: core.TSTrue},
 			testFileNames("/src/a.ts", "/src/b.ts"), nil, "/src", tspath.CaseSensitive,
 		),
-		SingleThreaded:	core.TSTrue,
-		Host:		compiler.NewCompilerHost(fs, "/", nil, nil, nil),
+		SingleThreaded: core.TSTrue,
+		Host:           compiler.NewCompilerHost(fs, "/", nil, nil, nil),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -82,16 +82,16 @@ func BenchmarkEmitLongLines(b *testing.B) {
 			fs = bundled.WrapFS(fs)
 
 			opts := core.CompilerOptions{
-				Target:		core.ScriptTargetES2015,
-				SourceMap:	core.TSTrue,
-				OutDir:		"/dev/out",
+				Target:    core.ScriptTargetES2015,
+				SourceMap: core.TSTrue,
+				OutDir:    "/dev/out",
 			}
 
 			host := compiler.NewCompilerHost(fs, bundled.LibPath(), nil, nil, nil)
 
 			p, err := compiler.NewProgram(b.Context(), compiler.ProgramOptions{
-				Config:	tsoptions.NewParsedCommandLine(&opts, testFileNames("/dev/src/index.ts"), nil, "/dev/src", fs.CaseSensitivity()),
-				Host:	host,
+				Config: tsoptions.NewParsedCommandLine(&opts, testFileNames("/dev/src/index.ts"), nil, "/dev/src", fs.CaseSensitivity()),
+				Host:   host,
 			})
 			if err != nil {
 				b.Fatal(err)
@@ -135,16 +135,16 @@ func BenchmarkEmitManyFiles(b *testing.B) {
 	fs = bundled.WrapFS(fs)
 
 	opts := core.CompilerOptions{
-		Target:		core.ScriptTargetES2015,
-		SourceMap:	core.TSTrue,
-		OutDir:		"/dev/out",
+		Target:    core.ScriptTargetES2015,
+		SourceMap: core.TSTrue,
+		OutDir:    "/dev/out",
 	}
 
 	host := compiler.NewCompilerHost(fs, bundled.LibPath(), nil, nil, nil)
 
 	p, err := compiler.NewProgram(b.Context(), compiler.ProgramOptions{
-		Config:	tsoptions.NewParsedCommandLine(&opts, testFileNames(fileNames...), nil, "/dev/src", fs.CaseSensitivity()),
-		Host:	host,
+		Config: tsoptions.NewParsedCommandLine(&opts, testFileNames(fileNames...), nil, "/dev/src", fs.CaseSensitivity()),
+		Host:   host,
 	})
 	if err != nil {
 		b.Fatal(err)
@@ -191,16 +191,16 @@ func BenchmarkEmitLongLinesWithLineBreaks(b *testing.B) {
 	fs = bundled.WrapFS(fs)
 
 	opts := core.CompilerOptions{
-		Target:		core.ScriptTargetES2015,
-		SourceMap:	core.TSTrue,
-		OutDir:		"/dev/out",
+		Target:    core.ScriptTargetES2015,
+		SourceMap: core.TSTrue,
+		OutDir:    "/dev/out",
 	}
 
 	host := compiler.NewCompilerHost(fs, bundled.LibPath(), nil, nil, nil)
 
 	p, err := compiler.NewProgram(b.Context(), compiler.ProgramOptions{
-		Config:	tsoptions.NewParsedCommandLine(&opts, testFileNames("/dev/src/index.ts"), nil, "/dev/src", fs.CaseSensitivity()),
-		Host:	host,
+		Config: tsoptions.NewParsedCommandLine(&opts, testFileNames("/dev/src/index.ts"), nil, "/dev/src", fs.CaseSensitivity()),
+		Host:   host,
 	})
 	if err != nil {
 		b.Fatal(err)

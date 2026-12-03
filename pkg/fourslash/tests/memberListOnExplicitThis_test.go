@@ -26,43 +26,43 @@ function g(this: Restricted) {this./*4*/}`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "1", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"f",
-					Detail:	new("(method) C1.f(this: this): void"),
+					Label:  "f",
+					Detail: new("(method) C1.f(this: this): void"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"g",
-					Detail:	new("(method) C1.g(this: Restricted): void"),
+					Label:  "g",
+					Detail: new("(method) C1.g(this: Restricted): void"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"m",
-					Detail:	new("(property) C1.m: number"),
+					Label:  "m",
+					Detail: new("(property) C1.m: number"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"n",
-					Detail:	new("(property) C1.n: number"),
+					Label:  "n",
+					Detail: new("(property) C1.n: number"),
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, []string{"2", "4"}, &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"n",
-					Detail:	new("(property) Restricted.n: number"),
+					Label:  "n",
+					Detail: new("(property) Restricted.n: number"),
 				},
 			},
 		},

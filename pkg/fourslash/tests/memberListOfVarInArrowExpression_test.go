@@ -28,16 +28,16 @@ function each<T>(items: T[], handler: (item: T) => void) { }`
 	defer done()
 	f.VerifyQuickInfoAt(t, "1", "(property) a1: string", "")
 	f.VerifyCompletions(t, "1", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"a1",
-					Detail:	new("(property) a1: string"),
+					Label:  "a1",
+					Detail: new("(property) a1: string"),
 				},
 			},
 		},

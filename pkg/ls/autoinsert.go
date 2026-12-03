@@ -62,13 +62,13 @@ func (l *LanguageService) ProvideOnAutoInsert(ctx context.Context, params *lspro
 
 	return lsproto.VSOnAutoInsertResponse{
 		VSOnAutoInsertResponseItem: &lsproto.VSOnAutoInsertResponseItem{
-			VSTextEditFormat:	lsproto.InsertTextFormatSnippet,
+			VSTextEditFormat: lsproto.InsertTextFormatSnippet,
 			VSTextEdit: &lsproto.TextEdit{
-				Range:	lsproto.Range{Start: params.VSPosition, End: params.VSPosition},
+				Range: lsproto.Range{Start: params.VSPosition, End: params.VSPosition},
 				// Tag names can contain `$` (valid JSX identifier characters), so
 				// escape the closing text to avoid being interpreted as a snippet
 				// placeholder/variable.
-				NewText:	"$0" + escapeSnippetText(closingText),
+				NewText: "$0" + escapeSnippetText(closingText),
 			},
 		},
 	}, nil

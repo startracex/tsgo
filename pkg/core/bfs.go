@@ -9,13 +9,13 @@ import (
 )
 
 type BreadthFirstSearchResult[N any] struct {
-	Stopped	bool
-	Path	[]N
+	Stopped bool
+	Path    []N
 }
 
 type breadthFirstSearchJob[N any] struct {
-	node	N
-	parent	*breadthFirstSearchJob[N]
+	node   N
+	parent *breadthFirstSearchJob[N]
 }
 
 type BreadthFirstSearchLevel[K comparable, N any] struct {
@@ -30,9 +30,9 @@ func (l *BreadthFirstSearchLevel[K, N]) Delete(key K) {
 	l.jobs.Delete(key)
 }
 
-func (l *BreadthFirstSearchLevel[K, N]) Range(f func(node N) bool) {
-	for job := range l.jobs.Values() {
-		if !f(job.node) {
+func (l *BreadthFirstSearchLevel[K, N]) Range(f func(key K, node N) bool) {
+	for key, job := range l.jobs.Entries() {
+		if !f(key, job.node) {
 			return
 		}
 	}
@@ -41,10 +41,10 @@ func (l *BreadthFirstSearchLevel[K, N]) Range(f func(node N) bool) {
 type BreadthFirstSearchOptions[K comparable, N any] struct {
 	// Visited is a set of nodes that have already been visited.
 	// If nil, a new set will be created.
-	Visited	*collections.SyncSet[K]
+	Visited *collections.SyncSet[K]
 	// PreprocessLevel is a function that, if provided, will be called
 	// before each level, giving the caller an opportunity to remove nodes.
-	PreprocessLevel	func(*BreadthFirstSearchLevel[K, N])
+	PreprocessLevel func(*BreadthFirstSearchLevel[K, N])
 }
 
 // BreadthFirstSearchParallel performs a breadth-first search on a graph
@@ -74,9 +74,9 @@ func BreadthFirstSearchParallelEx[K comparable, N any](
 	}
 
 	type result struct {
-		stop	bool
-		job	*breadthFirstSearchJob[N]
-		next	*collections.OrderedMap[K, *breadthFirstSearchJob[N]]
+		stop bool
+		job  *breadthFirstSearchJob[N]
+		next *collections.OrderedMap[K, *breadthFirstSearchJob[N]]
 	}
 
 	var fallback *breadthFirstSearchJob[N]
@@ -100,7 +100,7 @@ func BreadthFirstSearchParallelEx[K comparable, N any](
 			go func(i int, j *breadthFirstSearchJob[N]) {
 				defer wg.Done()
 				if int64(i) >= lowestGoal.Load() {
-					return	// Stop processing if we already found a lower result
+					return // Stop processing if we already found a lower result
 				}
 
 				// If we have already visited this node, skip it.

@@ -23,16 +23,16 @@ func TestSnapshot(t *testing.T) {
 	setup := func(files map[string]any) *Session {
 		fs := bundled.WrapFS(vfstest.FromMap(files, tspath.CaseInsensitive /*caseSensitivity*/))
 		session := NewSession(&SessionInit{
-			BackgroundCtx:	context.Background(),
+			BackgroundCtx: context.Background(),
 			Options: &SessionOptions{
-				CurrentDirectory:	"/",
-				DefaultLibraryPath:	bundled.LibPath(),
-				TypingsLocation:	"/home/src/Library/Caches/typescript",
-				PositionEncoding:	lsproto.PositionEncodingKindUTF8,
-				WatchEnabled:		false,
-				LoggingEnabled:		false,
+				CurrentDirectory:   "/",
+				DefaultLibraryPath: bundled.LibPath(),
+				TypingsLocation:    "/home/src/Library/Caches/typescript",
+				PositionEncoding:   lsproto.PositionEncodingKindUTF8,
+				WatchEnabled:       false,
+				LoggingEnabled:     false,
 			},
-			FS:	fs,
+			FS: fs,
 		})
 		return session
 	}
@@ -40,8 +40,8 @@ func TestSnapshot(t *testing.T) {
 	t.Run("creates and removes synthetic programs", func(t *testing.T) {
 		t.Parallel()
 		session := setup(map[string]any{
-			"/a.ts":	"export const a = 1;",
-			"/b.ts":	"export const b = 1;",
+			"/a.ts": "export const a = 1;",
+			"/b.ts": "export const b = 1;",
 		})
 		defer session.Close()
 
@@ -49,12 +49,12 @@ func TestSnapshot(t *testing.T) {
 		options := &core.CompilerOptions{NoLib: core.TSTrue}
 		createRequest := &APISnapshotRequest{CreatePrograms: []*APICreateProgramRequest{
 			{
-				RootFileNames:		[]tspath.RootedFilePath{"/a.ts"},
-				CompilerOptions:	options,
+				RootFileNames:   []tspath.RootedFilePath{"/a.ts"},
+				CompilerOptions: options,
 			},
 			{
-				RootFileNames:		[]tspath.RootedFilePath{"/b.ts"},
-				CompilerOptions:	options,
+				RootFileNames:   []tspath.RootedFilePath{"/b.ts"},
+				CompilerOptions: options,
 			},
 		}}
 		createdSnapshot, err := session.CloneSnapshot(
@@ -161,8 +161,8 @@ func TestSnapshot(t *testing.T) {
 		baseSnapshot := session.Snapshot()
 		session.pendingFileChangesMu.Lock()
 		session.pendingFileChanges = append(session.pendingFileChanges, FileChange{
-			Kind:	FileChangeKindWatchChange,
-			URI:	lsproto.DocumentUri("file:///a.ts"),
+			Kind: FileChangeKindWatchChange,
+			URI:  lsproto.DocumentUri("file:///a.ts"),
 		})
 		session.pendingFileChangesMu.Unlock()
 		failedSnapshot, err := session.APIUpdate(
@@ -179,8 +179,8 @@ func TestSnapshot(t *testing.T) {
 	t.Run("compilerHost gets frozen with snapshot's FS only once", func(t *testing.T) {
 		t.Parallel()
 		files := map[string]any{
-			"/home/projects/TS/p1/tsconfig.json":	"{}",
-			"/home/projects/TS/p1/index.ts":	"console.log('Hello, world!');",
+			"/home/projects/TS/p1/tsconfig.json": "{}",
+			"/home/projects/TS/p1/index.ts":      "console.log('Hello, world!');",
 		}
 		session := setup(files)
 		session.DidOpenFile(context.Background(), "file:///home/projects/TS/p1/index.ts", 1, files["/home/projects/TS/p1/index.ts"].(string), lsproto.LanguageKindTypeScript)
@@ -190,10 +190,10 @@ func TestSnapshot(t *testing.T) {
 		session.DidChangeFile(context.Background(), "file:///home/projects/TS/p1/index.ts", 2, []lsproto.TextDocumentContentChangePartialOrWholeDocument{
 			{
 				Partial: &lsproto.TextDocumentContentChangePartial{
-					Text:	"\n",
+					Text: "\n",
 					Range: lsproto.Range{
-						Start:	lsproto.Position{Line: 0, Character: 24},
-						End:	lsproto.Position{Line: 0, Character: 24},
+						Start: lsproto.Position{Line: 0, Character: 24},
+						End:   lsproto.Position{Line: 0, Character: 24},
 					},
 				},
 			},
@@ -214,12 +214,12 @@ func TestSnapshot(t *testing.T) {
 	t.Run("cached disk files are cleaned up", func(t *testing.T) {
 		t.Parallel()
 		files := map[string]any{
-			"/home/projects/TS/p1/tsconfig.json":	"{}",
-			"/home/projects/TS/p1/index.ts":	"import { a } from './a'; console.log(a);",
-			"/home/projects/TS/p1/a.ts":		"export const a = 1;",
-			"/home/projects/TS/p2/tsconfig.json":	"{}",
-			"/home/projects/TS/p2/index.ts":	"import { b } from './b'; console.log(b);",
-			"/home/projects/TS/p2/b.ts":		"export const b = 2;",
+			"/home/projects/TS/p1/tsconfig.json": "{}",
+			"/home/projects/TS/p1/index.ts":      "import { a } from './a'; console.log(a);",
+			"/home/projects/TS/p1/a.ts":          "export const a = 1;",
+			"/home/projects/TS/p2/tsconfig.json": "{}",
+			"/home/projects/TS/p2/index.ts":      "import { b } from './b'; console.log(b);",
+			"/home/projects/TS/p2/b.ts":          "export const b = 2;",
 		}
 		session := setup(files)
 		session.DidOpenFile(context.Background(), "file:///home/projects/TS/p1/index.ts", 1, files["/home/projects/TS/p1/index.ts"].(string), lsproto.LanguageKindTypeScript)
@@ -244,11 +244,11 @@ func TestSnapshot(t *testing.T) {
 	t.Run("idle cleanup releases unused configured projects", func(t *testing.T) {
 		t.Parallel()
 		files := map[string]any{
-			"/p1/tsconfig.json":	`{"extends":"./base.json","files":["index.ts"]}`,
-			"/p1/base.json":	`{"compilerOptions":{"noLib":true}}`,
-			"/p1/index.ts":		`export const a = 1;`,
-			"/p2/tsconfig.json":	`{"compilerOptions":{"noLib":true},"files":["index.ts"]}`,
-			"/p2/index.ts":		`export const b = 2;`,
+			"/p1/tsconfig.json": `{"extends":"./base.json","files":["index.ts"]}`,
+			"/p1/base.json":     `{"compilerOptions":{"noLib":true}}`,
+			"/p1/index.ts":      `export const a = 1;`,
+			"/p2/tsconfig.json": `{"compilerOptions":{"noLib":true},"files":["index.ts"]}`,
+			"/p2/index.ts":      `export const b = 2;`,
 		}
 		session := setup(files)
 		t.Cleanup(session.Close)
@@ -289,11 +289,11 @@ func TestSnapshot(t *testing.T) {
 			session.cancelScheduledSnapshotUpdate()
 			fileChanges, overlays, ataChanges, newConfig := session.flushChanges(ctx)
 			session.UpdateSnapshot(ctx, overlays, SnapshotChange{
-				reason:		UpdateReasonIdleCleanDiskCache,
-				fileChanges:	fileChanges,
-				ataChanges:	ataChanges,
-				newConfig:	newConfig,
-				cleanFileCache:	true,
+				reason:         UpdateReasonIdleCleanDiskCache,
+				fileChanges:    fileChanges,
+				ataChanges:     ataChanges,
+				newConfig:      newConfig,
+				cleanFileCache: true,
 			})
 		}
 		cleanIdle()
@@ -330,8 +330,8 @@ func TestSnapshot(t *testing.T) {
 			t.Run(fmt.Sprintf("openProject=%v", openProject), func(t *testing.T) {
 				t.Parallel()
 				session := setup(map[string]any{
-					"/p1/tsconfig.json":	`{"compilerOptions":{"noLib":true},"files":["index.ts"]}`,
-					"/p1/index.ts":		`export const a = 1;`,
+					"/p1/tsconfig.json": `{"compilerOptions":{"noLib":true},"files":["index.ts"]}`,
+					"/p1/index.ts":      `export const a = 1;`,
 				})
 				t.Cleanup(session.Close)
 				request := &APISnapshotRequest{}
@@ -349,8 +349,8 @@ func TestSnapshot(t *testing.T) {
 				project := session.Snapshot().ProjectCollection.ConfiguredProject("/p1/tsconfig.json")
 				assert.Assert(t, project != nil)
 				session.UpdateSnapshot(context.Background(), session.Snapshot().overlays(), SnapshotChange{
-					reason:		UpdateReasonIdleCleanDiskCache,
-					cleanFileCache:	true,
+					reason:         UpdateReasonIdleCleanDiskCache,
+					cleanFileCache: true,
 				})
 				assert.Equal(t, session.Snapshot().ProjectCollection.ConfiguredProject("/p1/tsconfig.json"), project)
 			})
@@ -360,10 +360,10 @@ func TestSnapshot(t *testing.T) {
 	t.Run("idle cleanup retains referenced projects", func(t *testing.T) {
 		t.Parallel()
 		files := map[string]any{
-			"/app/tsconfig.json":	`{"compilerOptions":{"noLib":true},"files":["index.ts"],"references":[{"path":"../lib"}]}`,
-			"/app/index.ts":	`import { value } from "../lib"; export { value };`,
-			"/lib/tsconfig.json":	`{"compilerOptions":{"noLib":true,"composite":true},"files":["index.ts"]}`,
-			"/lib/index.ts":	`export const value = 1;`,
+			"/app/tsconfig.json": `{"compilerOptions":{"noLib":true},"files":["index.ts"],"references":[{"path":"../lib"}]}`,
+			"/app/index.ts":      `import { value } from "../lib"; export { value };`,
+			"/lib/tsconfig.json": `{"compilerOptions":{"noLib":true,"composite":true},"files":["index.ts"]}`,
+			"/lib/index.ts":      `export const value = 1;`,
 		}
 		session := setup(files)
 		t.Cleanup(session.Close)
@@ -380,8 +380,8 @@ func TestSnapshot(t *testing.T) {
 		session.DidCloseFile(ctx, libURI)
 		session.WaitForBackgroundTasks()
 		session.UpdateSnapshot(ctx, session.Snapshot().overlays(), SnapshotChange{
-			reason:		UpdateReasonIdleCleanDiskCache,
-			cleanFileCache:	true,
+			reason:         UpdateReasonIdleCleanDiskCache,
+			cleanFileCache: true,
 		})
 		assert.Equal(t, session.Snapshot().ProjectCollection.ConfiguredProject("/app/tsconfig.json"), appProject)
 		assert.Equal(t, session.Snapshot().ProjectCollection.ConfiguredProject("/lib/tsconfig.json"), libProject)
@@ -391,8 +391,8 @@ func TestSnapshot(t *testing.T) {
 	t.Run("GetFile returns nil for non-existent files", func(t *testing.T) {
 		t.Parallel()
 		files := map[string]any{
-			"/home/projects/TS/p1/tsconfig.json":	"{}",
-			"/home/projects/TS/p1/index.ts":	"console.log('Hello, world!');",
+			"/home/projects/TS/p1/tsconfig.json": "{}",
+			"/home/projects/TS/p1/index.ts":      "console.log('Hello, world!');",
 		}
 		session := setup(files)
 		session.DidOpenFile(context.Background(), "file:///home/projects/TS/p1/index.ts", 1, files["/home/projects/TS/p1/index.ts"].(string), lsproto.LanguageKindTypeScript)
@@ -414,7 +414,7 @@ func TestSnapshot(t *testing.T) {
 					"module": "commonjs"
 				}
 			}`,
-			"/home/projects/otherproject/index.ts":	``,
+			"/home/projects/otherproject/index.ts": ``,
 			"/home/projects/node_modules/foo/package.json": `{
 				"types": "index.d.ts",
 				"typesVersions": {
@@ -426,11 +426,11 @@ func TestSnapshot(t *testing.T) {
 					}
 				}
 			}`,
-			"/home/projects/node_modules/foo/nope.d.ts":				`export const nope = 0;`,
-			"/home/projects/node_modules/foo/dist/index.d.ts":			`export const index = 0;`,
-			"/home/projects/node_modules/foo/dist/blah.d.ts":			`export const blah = 0;`,
-			"/home/projects/node_modules/foo/dist/foo/onlyInFooFolder.d.ts":	`export const foo = 0;`,
-			"/home/projects/node_modules/foo/dist/subfolder/one.d.ts":		`export const one = 0;`,
+			"/home/projects/node_modules/foo/nope.d.ts":                     `export const nope = 0;`,
+			"/home/projects/node_modules/foo/dist/index.d.ts":               `export const index = 0;`,
+			"/home/projects/node_modules/foo/dist/blah.d.ts":                `export const blah = 0;`,
+			"/home/projects/node_modules/foo/dist/foo/onlyInFooFolder.d.ts": `export const foo = 0;`,
+			"/home/projects/node_modules/foo/dist/subfolder/one.d.ts":       `export const one = 0;`,
 		}
 		session := setup(files)
 		t.Cleanup(session.Close)
@@ -446,10 +446,10 @@ func TestSnapshot(t *testing.T) {
 		session.DidChangeFile(ctx, otherIndexURI, 2, []lsproto.TextDocumentContentChangePartialOrWholeDocument{
 			{
 				Partial: &lsproto.TextDocumentContentChangePartial{
-					Text:	`import {} from "foo/foo/subfolder/one";`,
+					Text: `import {} from "foo/foo/subfolder/one";`,
 					Range: lsproto.Range{
-						Start:	lsproto.Position{Line: 0, Character: 0},
-						End:	lsproto.Position{Line: 0, Character: 0},
+						Start: lsproto.Position{Line: 0, Character: 0},
+						End:   lsproto.Position{Line: 0, Character: 0},
 					},
 				},
 			},
@@ -464,8 +464,8 @@ func TestSnapshot(t *testing.T) {
 		t.Parallel()
 
 		testFiles := map[string]any{
-			"/project/node_modules/pkg/index.ts":	`export const pkg = 0;`,
-			"/project/src/other.ts":		`export const other = 1;`,
+			"/project/node_modules/pkg/index.ts": `export const pkg = 0;`,
+			"/project/src/other.ts":              `export const other = 1;`,
 		}
 		session := setup(testFiles)
 		pkgURI := lsproto.DocumentUri("file:///project/node_modules/pkg/index.ts")
@@ -502,9 +502,9 @@ func TestSnapshot(t *testing.T) {
 	t.Run("auto-import snapshot is adopted when session snapshot is unchanged", func(t *testing.T) {
 		t.Parallel()
 		files := map[string]any{
-			"/home/projects/TS/p1/tsconfig.json":	"{}",
-			"/home/projects/TS/p1/index.ts":	"const value = foo;",
-			"/home/projects/TS/p1/foo.ts":		"export const foo = 1;",
+			"/home/projects/TS/p1/tsconfig.json": "{}",
+			"/home/projects/TS/p1/index.ts":      "const value = foo;",
+			"/home/projects/TS/p1/foo.ts":        "export const foo = 1;",
 		}
 		session := setup(files)
 		t.Cleanup(session.Close)
@@ -527,9 +527,9 @@ func TestSnapshot(t *testing.T) {
 	t.Run("no-op watch change does not rebuild program", func(t *testing.T) {
 		t.Parallel()
 		files := map[string]any{
-			"/home/projects/TS/p1/tsconfig.json":	"{}",
-			"/home/projects/TS/p1/index.ts":	"import { a } from './a'; console.log(a);",
-			"/home/projects/TS/p1/a.ts":		"export const a = 1;",
+			"/home/projects/TS/p1/tsconfig.json": "{}",
+			"/home/projects/TS/p1/index.ts":      "import { a } from './a'; console.log(a);",
+			"/home/projects/TS/p1/a.ts":          "export const a = 1;",
 		}
 		session := setup(files)
 		t.Cleanup(session.Close)
@@ -547,8 +547,8 @@ func TestSnapshot(t *testing.T) {
 		// This should not invalidate the program or trigger a recheck.
 		session.pendingFileChangesMu.Lock()
 		session.pendingFileChanges = append(session.pendingFileChanges, FileChange{
-			Kind:	FileChangeKindWatchChange,
-			URI:	"file:///home/projects/TS/p1/a.ts",
+			Kind: FileChangeKindWatchChange,
+			URI:  "file:///home/projects/TS/p1/a.ts",
 		})
 		session.pendingFileChangesMu.Unlock()
 		_, err = session.GetLanguageService(ctx, uri)
@@ -563,8 +563,8 @@ func TestSnapshot(t *testing.T) {
 		assert.NilError(t, err)
 		session.pendingFileChangesMu.Lock()
 		session.pendingFileChanges = append(session.pendingFileChanges, FileChange{
-			Kind:	FileChangeKindWatchChange,
-			URI:	"file:///home/projects/TS/p1/a.ts",
+			Kind: FileChangeKindWatchChange,
+			URI:  "file:///home/projects/TS/p1/a.ts",
 		})
 		session.pendingFileChangesMu.Unlock()
 		_, err = session.GetLanguageService(ctx, uri)
@@ -623,9 +623,9 @@ func BenchmarkSnapshotCloneRefCost(b *testing.B) {
 		b.Run(fmt.Sprintf("largeProject_%d_files", largeProjectSize), func(b *testing.B) {
 			files := map[string]any{
 				// Small project: 100 files
-				"/small/tsconfig.json":	`{"compilerOptions": {"strict": true}}`,
+				"/small/tsconfig.json": `{"compilerOptions": {"strict": true}}`,
 				// Large project: variable number of files
-				"/large/tsconfig.json":	`{"compilerOptions": {"strict": true}}`,
+				"/large/tsconfig.json": `{"compilerOptions": {"strict": true}}`,
 			}
 
 			// Generate small project files
@@ -640,16 +640,16 @@ func BenchmarkSnapshotCloneRefCost(b *testing.B) {
 
 			fs := bundled.WrapFS(vfstest.FromMap(files, tspath.CaseInsensitive /*caseSensitivity*/))
 			session := NewSession(&SessionInit{
-				BackgroundCtx:	context.Background(),
+				BackgroundCtx: context.Background(),
 				Options: &SessionOptions{
-					CurrentDirectory:	"/",
-					DefaultLibraryPath:	bundled.LibPath(),
-					TypingsLocation:	"/home/src/Library/Caches/typescript",
-					PositionEncoding:	lsproto.PositionEncodingKindUTF8,
-					WatchEnabled:		false,
-					LoggingEnabled:		false,
+					CurrentDirectory:   "/",
+					DefaultLibraryPath: bundled.LibPath(),
+					TypingsLocation:    "/home/src/Library/Caches/typescript",
+					PositionEncoding:   lsproto.PositionEncodingKindUTF8,
+					WatchEnabled:       false,
+					LoggingEnabled:     false,
 				},
-				FS:	fs,
+				FS: fs,
 			})
 
 			// Open one file from each project to initialize them
@@ -685,8 +685,8 @@ func BenchmarkSnapshotCloneRefCost(b *testing.B) {
 				}
 				session.pendingFileChangesMu.Lock()
 				session.pendingFileChanges = append(session.pendingFileChanges, FileChange{
-					Kind:	FileChangeKindWatchChange,
-					URI:	"file:///small/tsconfig.json",
+					Kind: FileChangeKindWatchChange,
+					URI:  "file:///small/tsconfig.json",
 				})
 				session.pendingFileChangesMu.Unlock()
 				_, err = session.GetLanguageService(context.Background(), "file:///small/file0.ts")

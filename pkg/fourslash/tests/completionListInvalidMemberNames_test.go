@@ -29,82 +29,82 @@ x["[|/*b*/|]"];`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "b", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Unsorted: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"foo ",
+					Label: "foo ",
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"foo ",
-							Range:		f.Ranges()[1].LSRange,
+							NewText: "foo ",
+							Range:   f.Ranges()[1].LSRange,
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"bar",
+					Label: "bar",
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"bar",
-							Range:		f.Ranges()[1].LSRange,
+							NewText: "bar",
+							Range:   f.Ranges()[1].LSRange,
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"break",
+					Label: "break",
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"break",
-							Range:		f.Ranges()[1].LSRange,
+							NewText: "break",
+							Range:   f.Ranges()[1].LSRange,
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"any",
+					Label: "any",
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"any",
-							Range:		f.Ranges()[1].LSRange,
+							NewText: "any",
+							Range:   f.Ranges()[1].LSRange,
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"#",
+					Label: "#",
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"#",
-							Range:		f.Ranges()[1].LSRange,
+							NewText: "#",
+							Range:   f.Ranges()[1].LSRange,
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"$",
+					Label: "$",
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"$",
-							Range:		f.Ranges()[1].LSRange,
+							NewText: "$",
+							Range:   f.Ranges()[1].LSRange,
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"b",
+					Label: "b",
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"b",
-							Range:		f.Ranges()[1].LSRange,
+							NewText: "b",
+							Range:   f.Ranges()[1].LSRange,
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"1b",
+					Label: "1b",
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"1b",
-							Range:		f.Ranges()[1].LSRange,
+							NewText: "1b",
+							Range:   f.Ranges()[1].LSRange,
 						},
 					},
 				},
@@ -112,20 +112,20 @@ x["[|/*b*/|]"];`
 		},
 	})
 	f.VerifyCompletions(t, "a", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Unsorted: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"foo ",
-					InsertText:	new("[\"foo \"]"),
+					Label:      "foo ",
+					InsertText: new("[\"foo \"]"),
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"[\"foo \"]",
-							Range:		f.Ranges()[0].LSRange,
+							NewText: "[\"foo \"]",
+							Range:   f.Ranges()[0].LSRange,
 						},
 					},
 				},
@@ -133,24 +133,24 @@ x["[|/*b*/|]"];`
 				"break",
 				"any",
 				&lsproto.CompletionItem{
-					Label:		"#",
-					InsertText:	new("[\"#\"]"),
+					Label:      "#",
+					InsertText: new("[\"#\"]"),
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"[\"#\"]",
-							Range:		f.Ranges()[0].LSRange,
+							NewText: "[\"#\"]",
+							Range:   f.Ranges()[0].LSRange,
 						},
 					},
 				},
 				"$",
 				"b",
 				&lsproto.CompletionItem{
-					Label:		"1b",
-					InsertText:	new("[\"1b\"]"),
+					Label:      "1b",
+					InsertText: new("[\"1b\"]"),
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"[\"1b\"]",
-							Range:		f.Ranges()[0].LSRange,
+							NewText: "[\"1b\"]",
+							Range:   f.Ranges()[0].LSRange,
 						},
 					},
 				},

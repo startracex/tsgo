@@ -27,12 +27,12 @@ new Blah`
 	defer done()
 	f.GoToFile(t, "index.js")
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Update import from \"./blah\"",
+		Description: "Update import from \"./blah\"",
 		NewFileContent: `var path = require('path')
   , { promisify } = require('util')
   , { Named1, default: Blah } = require('./blah')
 
 new Blah`,
-		Index:	0,
+		Index: 0,
 	})
 }

@@ -172,7 +172,7 @@ func cfArrayGetValueAtIndex(array uintptr, index int) uintptr {
 // Unicode tables, no extra dependency.
 
 const (
-	cfStringNormalizationFormC = 2	// kCFStringNormalizationFormC
+	cfStringNormalizationFormC = 2 // kCFStringNormalizationFormC
 )
 
 //go:cgo_import_dynamic fse_CFStringCreateMutableCopy CFStringCreateMutableCopy "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation"
@@ -372,8 +372,8 @@ func dispatchRelease(obj uintptr) {
 //go:cgo_import_dynamic fse_dispatch_sync_f dispatch_sync_f "/usr/lib/libSystem.B.dylib"
 
 var (
-	fse_dispatch_sync_f_trampoline_addr	uintptr
-	fse_dispatch_noop_addr			uintptr
+	fse_dispatch_sync_f_trampoline_addr uintptr
+	fse_dispatch_noop_addr              uintptr
 )
 
 func dispatchSync(queue, context, work uintptr) {
@@ -386,7 +386,7 @@ func dispatchSync(queue, context, work uintptr) {
 
 //go:cgo_import_dynamic fse_FSEventStreamCreate FSEventStreamCreate "/System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices"
 
-var fse_FSEventStreamCreate_trampoline_addr uintptr	// arch-specific trampoline
+var fse_FSEventStreamCreate_trampoline_addr uintptr // arch-specific trampoline
 
 func fsEventStreamCreate(allocator, callback uintptr, ctx unsafe.Pointer, paths uintptr, since uint64, latency float64) uintptr {
 	// syscall_syscall6 only carries 6 integer args. The arch-specific
@@ -513,20 +513,20 @@ var fsEventsCallbackAsmAddr uintptr
 //
 //	offset  0: eventPipeWrite fd
 type streamCallback struct {
-	eventPipeWrite	uintptr
+	eventPipeWrite uintptr
 
 	// Go-only fields (not accessed by assembly, offset doesn't matter).
-	eventFile	*os.File
-	queue		uintptr	// per-stream serial dispatch queue
-	done		chan struct{}
-	watches		[]fseventsWatchSnapshot
+	eventFile *os.File
+	queue     uintptr // per-stream serial dispatch queue
+	done      chan struct{}
+	watches   []fseventsWatchSnapshot
 }
 
 type fsEventsCallbackPayload struct {
-	numEvents	uintptr
-	paths		uintptr
-	flags		uintptr
-	ids		uintptr
+	numEvents uintptr
+	paths     uintptr
+	flags     uintptr
+	ids       uintptr
 }
 
 func (p *fsEventsCallbackPayload) close() {
@@ -566,11 +566,11 @@ func newStreamCallback(watches []fseventsWatchSnapshot) (*streamCallback, error)
 	}
 
 	cb := &streamCallback{
-		eventPipeWrite:	uintptr(eventPipe[1]),
-		eventFile:	os.NewFile(uintptr(eventPipe[0]), "fsevents-event"),
-		queue:		queue,
-		done:		make(chan struct{}),
-		watches:	slices.Clone(watches),
+		eventPipeWrite: uintptr(eventPipe[1]),
+		eventFile:      os.NewFile(uintptr(eventPipe[0]), "fsevents-event"),
+		queue:          queue,
+		done:           make(chan struct{}),
+		watches:        slices.Clone(watches),
 	}
 	go cb.eventLoop()
 	return cb, nil
@@ -607,7 +607,7 @@ func (cb *streamCallback) eventLoop() {
 	for {
 		payload = nil
 		if _, err := io.ReadFull(cb.eventFile, buf); err != nil {
-			return	// pipe closed or error → shutdown
+			return // pipe closed or error → shutdown
 		}
 
 		fsEventsCallback(cb, payload)

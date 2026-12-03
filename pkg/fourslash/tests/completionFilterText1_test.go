@@ -73,97 +73,97 @@ class Foo8 {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "1", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
+			CommitCharacters: &DefaultCommitCharacters,
 			EditRange: &fourslash.EditRange{
-				Insert:		f.Ranges()[0],
-				Replace:	f.Ranges()[0],
+				Insert:  f.Ranges()[0],
+				Replace: f.Ranges()[0],
 			},
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"#bar",
-					Kind:		new(lsproto.CompletionItemKindField),
-					SortText:	new(string(ls.SortTextLocationPriority)),
-					FilterText:	new("bar"),
+					Label:      "#bar",
+					Kind:       new(lsproto.CompletionItemKindField),
+					SortText:   new(string(ls.SortTextLocationPriority)),
+					FilterText: new("bar"),
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, "5", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
 			CommitCharacters: &DefaultCommitCharacters,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"#bar",
-					Kind:		new(lsproto.CompletionItemKindField),
-					SortText:	new(string(ls.SortTextLocationPriority)),
-					FilterText:	new("bar"),
+					Label:      "#bar",
+					Kind:       new(lsproto.CompletionItemKindField),
+					SortText:   new(string(ls.SortTextLocationPriority)),
+					FilterText: new("bar"),
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, "2", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
+			CommitCharacters: &DefaultCommitCharacters,
 			EditRange: &fourslash.EditRange{
-				Insert:		f.Ranges()[1],
-				Replace:	f.Ranges()[1],
+				Insert:  f.Ranges()[1],
+				Replace: f.Ranges()[1],
 			},
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"#bar",
-					Kind:		new(lsproto.CompletionItemKindField),
-					SortText:	new(string(ls.SortTextLocationPriority)),
+					Label:    "#bar",
+					Kind:     new(lsproto.CompletionItemKindField),
+					SortText: new(string(ls.SortTextLocationPriority)),
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, "6", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
+			CommitCharacters: &DefaultCommitCharacters,
 			EditRange: &fourslash.EditRange{
-				Insert:		f.Ranges()[2],
-				Replace:	f.Ranges()[2],
+				Insert:  f.Ranges()[2],
+				Replace: f.Ranges()[2],
 			},
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"#bar",
-					Kind:		new(lsproto.CompletionItemKindField),
-					SortText:	new(string(ls.SortTextLocationPriority)),
+					Label:    "#bar",
+					Kind:     new(lsproto.CompletionItemKindField),
+					SortText: new(string(ls.SortTextLocationPriority)),
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, "3", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"#bar",
-					Kind:		new(lsproto.CompletionItemKindField),
-					SortText:	new(string(ls.SortTextSuggestedClassMembers)),
-					FilterText:	new("bar"),
+					Label:      "#bar",
+					Kind:       new(lsproto.CompletionItemKindField),
+					SortText:   new(string(ls.SortTextSuggestedClassMembers)),
+					FilterText: new("bar"),
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						InsertReplaceEdit: &lsproto.InsertReplaceEdit{
-							NewText:	"this.#bar",
-							Insert:		f.Ranges()[3].LSRange,
-							Replace:	f.Ranges()[3].LSRange,
+							NewText: "this.#bar",
+							Insert:  f.Ranges()[3].LSRange,
+							Replace: f.Ranges()[3].LSRange,
 						},
 					},
 				},
@@ -171,39 +171,39 @@ class Foo8 {
 		},
 	})
 	f.VerifyCompletions(t, "7", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
 			CommitCharacters: &DefaultCommitCharacters,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"#bar",
-					Kind:		new(lsproto.CompletionItemKindField),
-					SortText:	new(string(ls.SortTextSuggestedClassMembers)),
-					FilterText:	new("bar"),
-					InsertText:	new("this.#bar"),
+					Label:      "#bar",
+					Kind:       new(lsproto.CompletionItemKindField),
+					SortText:   new(string(ls.SortTextSuggestedClassMembers)),
+					FilterText: new("bar"),
+					InsertText: new("this.#bar"),
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, "4", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"#bar",
-					Kind:		new(lsproto.CompletionItemKindField),
-					SortText:	new(string(ls.SortTextSuggestedClassMembers)),
+					Label:    "#bar",
+					Kind:     new(lsproto.CompletionItemKindField),
+					SortText: new(string(ls.SortTextSuggestedClassMembers)),
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						InsertReplaceEdit: &lsproto.InsertReplaceEdit{
-							NewText:	"this.#bar",
-							Insert:		f.Ranges()[4].LSRange,
-							Replace:	f.Ranges()[4].LSRange,
+							NewText: "this.#bar",
+							Insert:  f.Ranges()[4].LSRange,
+							Replace: f.Ranges()[4].LSRange,
 						},
 					},
 				},
@@ -211,22 +211,22 @@ class Foo8 {
 		},
 	})
 	f.VerifyCompletions(t, "8", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"#bar",
-					Kind:		new(lsproto.CompletionItemKindField),
-					SortText:	new(string(ls.SortTextSuggestedClassMembers)),
+					Label:    "#bar",
+					Kind:     new(lsproto.CompletionItemKindField),
+					SortText: new(string(ls.SortTextSuggestedClassMembers)),
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						InsertReplaceEdit: &lsproto.InsertReplaceEdit{
-							NewText:	"this.#bar",
-							Insert:		f.Ranges()[5].LSRange,
-							Replace:	f.Ranges()[5].LSRange,
+							NewText: "this.#bar",
+							Insert:  f.Ranges()[5].LSRange,
+							Replace: f.Ranges()[5].LSRange,
 						},
 					},
 				},

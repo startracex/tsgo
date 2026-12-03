@@ -73,18 +73,18 @@ func TestCommandLineOptionPathKinds(t *testing.T) {
 	t.Parallel()
 
 	expected := map[string]tsoptions.CommandLineOptionPathKind{
-		"baseUrl":		tsoptions.CommandLineOptionPathKindDirectory,
-		"declarationDir":	tsoptions.CommandLineOptionPathKindDirectory,
-		"generateCpuProfile":	tsoptions.CommandLineOptionPathKindFile,
-		"generateTrace":	tsoptions.CommandLineOptionPathKindDirectory,
-		"mapRoot":		tsoptions.CommandLineOptionPathKindSourceMapLocation,
-		"outDir":		tsoptions.CommandLineOptionPathKindDirectory,
-		"outFile":		tsoptions.CommandLineOptionPathKindFile,
-		"pprofDir":		tsoptions.CommandLineOptionPathKindDirectory,
-		"project":		tsoptions.CommandLineOptionPathKindFileOrDirectory,
-		"rootDir":		tsoptions.CommandLineOptionPathKindDirectory,
-		"sourceRoot":		tsoptions.CommandLineOptionPathKindSourceMapLocation,
-		"tsBuildInfoFile":	tsoptions.CommandLineOptionPathKindFile,
+		"baseUrl":            tsoptions.CommandLineOptionPathKindDirectory,
+		"declarationDir":     tsoptions.CommandLineOptionPathKindDirectory,
+		"generateCpuProfile": tsoptions.CommandLineOptionPathKindFile,
+		"generateTrace":      tsoptions.CommandLineOptionPathKindDirectory,
+		"mapRoot":            tsoptions.CommandLineOptionPathKindSourceMapLocation,
+		"outDir":             tsoptions.CommandLineOptionPathKindDirectory,
+		"outFile":            tsoptions.CommandLineOptionPathKindFile,
+		"pprofDir":           tsoptions.CommandLineOptionPathKindDirectory,
+		"project":            tsoptions.CommandLineOptionPathKindFileOrDirectory,
+		"rootDir":            tsoptions.CommandLineOptionPathKindDirectory,
+		"sourceRoot":         tsoptions.CommandLineOptionPathKindSourceMapLocation,
+		"tsBuildInfoFile":    tsoptions.CommandLineOptionPathKindFile,
 	}
 
 	for _, option := range tsoptions.OptionsDeclarations {

@@ -11,34 +11,34 @@ import (
 var seq atomic.Uint64
 
 type logEntry struct {
-	seq	uint64
-	time	time.Time
-	message	string
-	child	*LogTree
+	seq     uint64
+	time    time.Time
+	message string
+	child   *LogTree
 }
 
 func newLogEntry(child *LogTree, message string) *logEntry {
 	return &logEntry{
-		seq:		seq.Add(1),
-		time:		time.Now(),
-		message:	message,
-		child:		child,
+		seq:     seq.Add(1),
+		time:    time.Now(),
+		message: message,
+		child:   child,
 	}
 }
 
 var _ LogCollector = (*LogTree)(nil)
 
 type LogTree struct {
-	name	string
-	mu	sync.Mutex
-	logs	[]*logEntry
-	root	*LogTree
-	level	int
-	verbose	bool
+	name    string
+	mu      sync.Mutex
+	logs    []*logEntry
+	root    *LogTree
+	level   int
+	verbose bool
 
 	// Only set on root
-	count		atomic.Int32
-	stringLength	atomic.Int32
+	count        atomic.Int32
+	stringLength atomic.Int32
 }
 
 func NewLogTree(name string) *LogTree {

@@ -21,13 +21,13 @@ export const exp = {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Add satisfies and an inline type assertion with 'string'",
+		Description: "Add satisfies and an inline type assertion with 'string'",
 		NewFileContent: `function getString() {
     return ""
 }
 export const exp = {
     prop: getString() satisfies string as string
 };`,
-		Index:	1,
+		Index: 1,
 	})
 }

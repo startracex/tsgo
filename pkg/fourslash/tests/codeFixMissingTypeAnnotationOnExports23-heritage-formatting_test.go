@@ -30,7 +30,7 @@ export class Point3D extends
 	defer done()
 	f.VerifyCodeFixAvailable(t, []string{"Extract base class to variable"})
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Extract base class to variable",
+		Description: "Extract base class to variable",
 		NewFileContent: `function mixin<T extends new (...a: any) => any>(ctor: T): T {
     return ctor;
 }
@@ -45,6 +45,6 @@ export class Point3D extends Point3DBase
     {
               z = 0;
 }`,
-		Index:	0,
+		Index: 0,
 	})
 }

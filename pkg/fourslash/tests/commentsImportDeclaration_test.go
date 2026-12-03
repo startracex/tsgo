@@ -40,20 +40,20 @@ var new/*9*/Var = new extMod.m1.m2./*10*/c();`
 	f.VerifyQuickInfoAt(t, "2", "namespace m1", "NamespaceComment")
 	f.VerifyQuickInfoAt(t, "3", "import extMod = require(\"./commentsImportDeclaration_file0\")", "Import declaration")
 	f.VerifyCompletions(t, "6", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"m1",
-					Detail:	new("namespace extMod.m1"),
+					Label:  "m1",
+					Detail: new("namespace extMod.m1"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"NamespaceComment",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "NamespaceComment",
 						},
 					},
 				},
@@ -61,40 +61,40 @@ var new/*9*/Var = new extMod.m1.m2./*10*/c();`
 		},
 	})
 	f.VerifyCompletions(t, "7", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"b",
-					Detail:	new("var extMod.m1.b: number"),
+					Label:  "b",
+					Detail: new("var extMod.m1.b: number"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"b's comment",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "b's comment",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"fooExport",
-					Detail:	new("function extMod.m1.fooExport(): number"),
+					Label:  "fooExport",
+					Detail: new("function extMod.m1.fooExport(): number"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"exported function",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "exported function",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"m2",
-					Detail:	new("namespace extMod.m1.m2"),
+					Label:  "m2",
+					Detail: new("namespace extMod.m1.m2"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"m2 comments",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "m2 comments",
 						},
 					},
 				},
@@ -106,30 +106,30 @@ var new/*9*/Var = new extMod.m1.m2./*10*/c();`
 	f.VerifyQuickInfoAt(t, "8q", "function extMod.m1.fooExport(): number", "exported function")
 	f.VerifyQuickInfoAt(t, "9", "var newVar: extMod.m1.m2.c", "")
 	f.VerifyCompletions(t, "10", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"c",
-					Detail:	new("constructor extMod.m1.m2.c(): extMod.m1.m2.c"),
+					Label:  "c",
+					Detail: new("constructor extMod.m1.m2.c(): extMod.m1.m2.c"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"class comment;",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "class comment;",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"i",
-					Detail:	new("var extMod.m1.m2.i: extMod.m1.m2.c"),
+					Label:  "i",
+					Detail: new("var extMod.m1.m2.i: extMod.m1.m2.c"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"i",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "i",
 						},
 					},
 				},

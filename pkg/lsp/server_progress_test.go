@@ -23,8 +23,8 @@ func TestProgressNotificationsEndToEnd(t *testing.T) {
 	}
 
 	fs := bundled.WrapFS(vfstest.FromMap(map[string]string{
-		"/home/projects/tsconfig.json":	`{}`,
-		"/home/projects/index.ts":	"export const x = 1;",
+		"/home/projects/tsconfig.json": `{}`,
+		"/home/projects/index.ts":      "export const x = 1;",
 	}, tspath.CaseInsensitive))
 
 	// Collect $/progress notifications. Signal when "end" arrives.
@@ -36,9 +36,9 @@ func TestProgressNotificationsEndToEnd(t *testing.T) {
 		switch req.Method {
 		case lsproto.MethodClientRegisterCapability, lsproto.MethodClientUnregisterCapability, lsproto.MethodWindowWorkDoneProgressCreate:
 			return &lsproto.ResponseMessage{
-				ID:		req.ID,
-				JSONRPC:	req.JSONRPC,
-				Result:		lsproto.Null{},
+				ID:      req.ID,
+				JSONRPC: req.JSONRPC,
+				Result:  lsproto.Null{},
 			}
 		default:
 			return nil
@@ -46,10 +46,10 @@ func TestProgressNotificationsEndToEnd(t *testing.T) {
 	}
 
 	client, closeClient := lsptestutil.NewLSPClient(t, lsp.ServerOptions{
-		Err:			io.Discard,
-		Cwd:			"/home/projects",
-		FS:			fs,
-		DefaultLibraryPath:	bundled.LibPath(),
+		Err:                io.Discard,
+		Cwd:                "/home/projects",
+		FS:                 fs,
+		DefaultLibraryPath: bundled.LibPath(),
 	}, onServerRequest)
 	defer func() { assert.NilError(t, closeClient()) }()
 

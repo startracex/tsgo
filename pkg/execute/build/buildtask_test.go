@@ -18,12 +18,12 @@ import (
 
 type timestampTestSystem struct{ tsc.System }
 
-func (*timestampTestSystem) Now() time.Time	{ return time.Unix(1, 0) }
+func (*timestampTestSystem) Now() time.Time { return time.Unix(1, 0) }
 
 type cancellingTimestampFS struct {
 	vfs.FS
-	cancel	context.CancelFunc
-	files	[]tspath.RootedPath
+	cancel context.CancelFunc
+	files  []tspath.RootedPath
 }
 
 func (fs *cancellingTimestampFS) Chtimes(path tspath.RootedPath, _, _ time.Time) error {
@@ -42,15 +42,15 @@ func TestTimestampUpdatesStopOnCancellation(t *testing.T) {
 			fs := &cancellingTimestampFS{cancel: cancel}
 			options := &core.CompilerOptions{Build: core.TSTrue, Declaration: core.TSTrue, ConfigFilePath: "/src/tsconfig.json"}
 			task := &BuildTask{
-				resolved:	tsoptions.NewParsedCommandLine(options, []tspath.RootedFilePath{"/src/a.ts", "/src/b.ts"}, nil, "/src", tspath.CaseSensitive),
-				result:		&taskResult{},
+				resolved: tsoptions.NewParsedCommandLine(options, []tspath.RootedFilePath{"/src/a.ts", "/src/b.ts"}, nil, "/src", tspath.CaseSensitive),
+				result:   &taskResult{},
 			}
 			orchestrator := &Orchestrator{
 				opts: Options{
-					Sys:		&timestampTestSystem{},
-					Command:	&tsoptions.ParsedBuildCommandLine{CompilerOptions: options, BuildOptions: &core.BuildOptions{}},
+					Sys:     &timestampTestSystem{},
+					Command: &tsoptions.ParsedBuildCommandLine{CompilerOptions: options, BuildOptions: &core.BuildOptions{}},
 				},
-				host:	&host{host: compiler.NewCompilerHost(fs, "/lib", nil, nil, nil)},
+				host: &host{host: compiler.NewCompilerHost(fs, "/lib", nil, nil, nil)},
 			}
 			if before {
 				cancel()

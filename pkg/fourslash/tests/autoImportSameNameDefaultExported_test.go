@@ -26,33 +26,33 @@ Table/**/`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: CompletionGlobalsPlus(
 				[]fourslash.CompletionsExpectedItem{
 					&lsproto.CompletionItem{
-						Label:	"Table",
+						Label: "Table",
 						Data: &lsproto.CompletionItemData{
 							AutoImport: &lsproto.AutoImportFix{
 								ModuleSpecifier: "antd",
 							},
 						},
-						SortText:		new(string(ls.SortTextAutoImportSuggestions)),
-						AdditionalTextEdits:	fourslash.AnyTextEdits,
+						SortText:            new(string(ls.SortTextAutoImportSuggestions)),
+						AdditionalTextEdits: fourslash.AnyTextEdits,
 					},
 					&lsproto.CompletionItem{
-						Label:	"Table",
+						Label: "Table",
 						Data: &lsproto.CompletionItemData{
 							AutoImport: &lsproto.AutoImportFix{
 								ModuleSpecifier: "rc-table",
 							},
 						},
-						SortText:		new(string(ls.SortTextAutoImportSuggestions)),
-						AdditionalTextEdits:	fourslash.AnyTextEdits,
+						SortText:            new(string(ls.SortTextAutoImportSuggestions)),
+						AdditionalTextEdits: fourslash.AnyTextEdits,
 					},
 				}, false,
 			),

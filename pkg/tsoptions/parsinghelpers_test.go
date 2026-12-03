@@ -15,7 +15,7 @@ import (
 	"gotest.tools/v3/assert"
 )
 
-func TestConvertJsonOptionNumericList(t *testing.T) {	//nolint:paralleltest // Modifies the element declaration map.
+func TestConvertJsonOptionNumericList(t *testing.T) { //nolint:paralleltest // Modifies the element declaration map.
 	const name = "testNumericList"
 	commandLineOptionElements[name] = &CommandLineOption{Name: name, Kind: CommandLineOptionTypeNumber}
 	t.Cleanup(func() { delete(commandLineOptionElements, name) })

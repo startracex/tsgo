@@ -18,13 +18,13 @@ import (
 )
 
 type regexPatternCacheKey struct {
-	pattern		string
-	caseInsensitive	bool
+	pattern         string
+	caseInsensitive bool
 }
 
 var (
-	regexPatternCacheMu	sync.RWMutex
-	regexPatternCache	= make(map[regexPatternCacheKey]*regexp.Regexp)
+	regexPatternCacheMu sync.RWMutex
+	regexPatternCache   = make(map[regexPatternCacheKey]*regexp.Regexp)
 )
 
 func comparePathsByRedirect(a ModulePath, b ModulePath, caseSensitivity tspath.CaseSensitivity) int {
@@ -262,19 +262,19 @@ func replaceFirstStar(s string, replacement string) string {
 }
 
 type NodeModulePathParts struct {
-	TopLevelNodeModulesSearchRoot	tspath.RootedDirectoryPath
-	TopLevelNodeModulesDirectory	tspath.RootedDirectoryPath
-	PackageRootDirectory		tspath.RootedDirectoryPath
-	PackageName			string
-	PackageRelativePath		tspath.RelativePath
-	HasNestedNodeModules		bool
-	IsDirectNodeModulesFile		bool
+	TopLevelNodeModulesSearchRoot tspath.RootedDirectoryPath
+	TopLevelNodeModulesDirectory  tspath.RootedDirectoryPath
+	PackageRootDirectory          tspath.RootedDirectoryPath
+	PackageName                   string
+	PackageRelativePath           tspath.RelativePath
+	HasNestedNodeModules          bool
+	IsDirectNodeModulesFile       bool
 }
 
 type nodeModulesPathParseState uint8
 
 const (
-	nodeModulesPathParseStateBeforeNodeModules	nodeModulesPathParseState	= iota
+	nodeModulesPathParseStateBeforeNodeModules nodeModulesPathParseState = iota
 	nodeModulesPathParseStateNodeModules
 	nodeModulesPathParseStateScope
 	nodeModulesPathParseStatePackageContent
@@ -332,27 +332,27 @@ func GetNodeModulePathParts(fileName tspath.RootedFilePath) *NodeModulePathParts
 	)
 	if packageRootIndex == -1 {
 		return &NodeModulePathParts{
-			TopLevelNodeModulesSearchRoot:	topLevelNodeModulesSearchRoot,
-			TopLevelNodeModulesDirectory:	topLevelNodeModulesDirectory,
-			PackageName:			fullPath[packageNameStart:],
-			HasNestedNodeModules:		hasNestedNodeModules,
-			IsDirectNodeModulesFile:	true,
+			TopLevelNodeModulesSearchRoot: topLevelNodeModulesSearchRoot,
+			TopLevelNodeModulesDirectory:  topLevelNodeModulesDirectory,
+			PackageName:                   fullPath[packageNameStart:],
+			HasNestedNodeModules:          hasNestedNodeModules,
+			IsDirectNodeModulesFile:       true,
 		}
 	}
 	packageRootDirectory := tspath.RootedDirectoryPathFromNormalized(fullPath[:packageRootIndex])
 	return &NodeModulePathParts{
-		TopLevelNodeModulesSearchRoot:	topLevelNodeModulesSearchRoot,
-		TopLevelNodeModulesDirectory:	topLevelNodeModulesDirectory,
-		PackageRootDirectory:		packageRootDirectory,
-		PackageName:			fullPath[packageNameStart:packageRootIndex],
-		PackageRelativePath:		tspath.RelativePathFromNormalized(fullPath[packageRootIndex+1:]),
-		HasNestedNodeModules:		hasNestedNodeModules,
+		TopLevelNodeModulesSearchRoot: topLevelNodeModulesSearchRoot,
+		TopLevelNodeModulesDirectory:  topLevelNodeModulesDirectory,
+		PackageRootDirectory:          packageRootDirectory,
+		PackageName:                   fullPath[packageNameStart:packageRootIndex],
+		PackageRelativePath:           tspath.RelativePathFromNormalized(fullPath[packageRootIndex+1:]),
+		HasNestedNodeModules:          hasNestedNodeModules,
 	}
 }
 
 func GetNodeModulesPackageName(
 	compilerOptions *core.CompilerOptions,
-	importingSourceFile *ast.SourceFile,	// !!! | FutureSourceFile
+	importingSourceFile *ast.SourceFile, // !!! | FutureSourceFile
 	nodeModulesFileName tspath.RootedFilePath,
 	host ModuleSpecifierGenerationHost,
 	preferences UserPreferences,

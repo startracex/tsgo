@@ -28,17 +28,17 @@ func TestFlakyDiagnosticTrackingParallelEmit(t *testing.T) {
 				"/src/tsconfig.json": fmt.Sprintf(`{
 					"compilerOptions": { "strict": true, "declaration": true, "noEmitOnError": %t, "outDir": "out" }
 				}`, noEmitOnError),
-				"/src/a.ts":	`export function box<T>(value: T) { return { value }; }`,
-				"/src/b.ts":	`import { box } from "./a"; export const b = box("b");`,
-				"/src/c.ts":	`import { box } from "./a"; export const c = box(1);`,
+				"/src/a.ts": `export function box<T>(value: T) { return { value }; }`,
+				"/src/b.ts": `import { box } from "./a"; export const b = box("b");`,
+				"/src/c.ts": `import { box } from "./a"; export const c = box(1);`,
 			}
 			fs := bundled.WrapFS(vfstest.FromMap(files, tspath.CaseInsensitive))
 			assert.Equal(t, fs.CaseSensitivity(), tspath.CaseInsensitive)
 			client, closeClient := lsptestutil.NewLSPClient(t, lsp.ServerOptions{
-				Err:			io.Discard,
-				Cwd:			"/src",
-				FS:			fs,
-				DefaultLibraryPath:	bundled.LibPath(),
+				Err:                io.Discard,
+				Cwd:                "/src",
+				FS:                 fs,
+				DefaultLibraryPath: bundled.LibPath(),
 			}, func(_ context.Context, req *lsproto.RequestMessage) *lsproto.ResponseMessage {
 				switch req.Method {
 				case lsproto.MethodClientRegisterCapability, lsproto.MethodClientUnregisterCapability, lsproto.MethodWindowWorkDoneProgressCreate:
@@ -50,7 +50,7 @@ func TestFlakyDiagnosticTrackingParallelEmit(t *testing.T) {
 			t.Cleanup(func() { _ = closeClient() })
 
 			msg, _, ok := client.SendRequest(t, lsproto.InitializeInfo, &lsproto.InitializeParams{
-				Capabilities:	&lsproto.ClientCapabilities{},
+				Capabilities: &lsproto.ClientCapabilities{},
 				InitializationOptions: &lsproto.InitializationOptionsOrNull{
 					InitializationOptions: &lsproto.InitializationOptions{TrackFlakyDiagnostics: new(lsproto.DiagnosticFlakeLogLevelPanic)},
 				},

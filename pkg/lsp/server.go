@@ -41,21 +41,21 @@ import (
 )
 
 type ServerOptions struct {
-	In	Reader
-	Out	Writer
-	Err	io.Writer
+	In  Reader
+	Out Writer
+	Err io.Writer
 
-	Cwd			tspath.RootedDirectoryPath
-	FS			vfs.FS
-	DefaultLibraryPath	tspath.RootedDirectoryPath
-	TypingsLocation		tspath.RootedDirectoryPath
-	ParseCache		*project.ParseCache
-	NpmInstall		func(ctx context.Context, cwd string, args []string) ([]byte, error)
+	Cwd                tspath.RootedDirectoryPath
+	FS                 vfs.FS
+	DefaultLibraryPath tspath.RootedDirectoryPath
+	TypingsLocation    tspath.RootedDirectoryPath
+	ParseCache         *project.ParseCache
+	NpmInstall         func(ctx context.Context, cwd string, args []string) ([]byte, error)
 	// Spawn launches a child process, returning its stdio as an io.ReadWriteCloser (Read is its stdout,
 	// Write is its stdin). It is nil when the host cannot spawn processes. Currently used for content mappers.
-	Spawn			func(command []string, dir string, stderr io.Writer) (io.ReadWriteCloser, error)
-	ProgressDelay		time.Duration	// delay before showing progress UI; 0 means no delay
-	SetParentProcessID	func(parentPID int)
+	Spawn              func(command []string, dir string, stderr io.Writer) (io.ReadWriteCloser, error)
+	ProgressDelay      time.Duration // delay before showing progress UI; 0 means no delay
+	SetParentProcessID func(parentPID int)
 }
 
 func NewServer(opts *ServerOptions) *Server {
@@ -64,23 +64,23 @@ func NewServer(opts *ServerOptions) *Server {
 	}
 
 	s := &Server{
-		r:			opts.In,
-		w:			opts.Out,
-		stderr:			opts.Err,
-		requestQueue:		newDynamicQueue[*lsproto.RequestMessage](),
-		outgoingQueue:		newDynamicQueue[*lsproto.Message](),
-		pendingClientRequests:	make(map[jsonrpc.ID]pendingClientRequest),
-		pendingServerRequests:	make(map[jsonrpc.ID]chan *lsproto.ResponseMessage),
-		cwd:			opts.Cwd,
-		fs:			opts.FS,
-		defaultLibraryPath:	opts.DefaultLibraryPath,
-		typingsLocation:	opts.TypingsLocation,
-		parseCache:		opts.ParseCache,
-		npmInstall:		opts.NpmInstall,
-		spawn:			opts.Spawn,
-		startWatchdog:		opts.SetParentProcessID,
-		initComplete:		make(chan struct{}),
-		progressDelay:		opts.ProgressDelay,
+		r:                     opts.In,
+		w:                     opts.Out,
+		stderr:                opts.Err,
+		requestQueue:          newDynamicQueue[*lsproto.RequestMessage](),
+		outgoingQueue:         newDynamicQueue[*lsproto.Message](),
+		pendingClientRequests: make(map[jsonrpc.ID]pendingClientRequest),
+		pendingServerRequests: make(map[jsonrpc.ID]chan *lsproto.ResponseMessage),
+		cwd:                   opts.Cwd,
+		fs:                    opts.FS,
+		defaultLibraryPath:    opts.DefaultLibraryPath,
+		typingsLocation:       opts.TypingsLocation,
+		parseCache:            opts.ParseCache,
+		npmInstall:            opts.NpmInstall,
+		spawn:                 opts.Spawn,
+		startWatchdog:         opts.SetParentProcessID,
+		initComplete:          make(chan struct{}),
+		progressDelay:         opts.ProgressDelay,
 	}
 	s.logger = newLogger(s)
 
@@ -88,21 +88,21 @@ func NewServer(opts *ServerOptions) *Server {
 }
 
 var (
-	fileRenameFilters	= []*lsproto.FileOperationFilter{
+	fileRenameFilters = []*lsproto.FileOperationFilter{
 		{
-			Scheme:	new("file"),
+			Scheme: new("file"),
 			Pattern: &lsproto.FileOperationPattern{
 				Glob: "**/*.{ts,tsx,js,jsx,cts,cjs,mts,mjs,json}",
 			},
 		},
 	}
-	_	ata.NpmExecutor	= (*Server)(nil)
-	_	project.Client	= (*Server)(nil)
+	_ ata.NpmExecutor = (*Server)(nil)
+	_ project.Client  = (*Server)(nil)
 )
 
 type pendingClientRequest struct {
-	req	*lsproto.RequestMessage
-	cancel	context.CancelFunc
+	req    *lsproto.RequestMessage
+	cancel context.CancelFunc
 }
 
 type Reader interface {
@@ -125,7 +125,7 @@ type messageMarshalError struct {
 	err error
 }
 
-func (e *messageMarshalError) Error() string	{ return "failed to marshal message: " + e.err.Error() }
+func (e *messageMarshalError) Error() string { return "failed to marshal message: " + e.err.Error() }
 
 func (e *messageMarshalError) Unwrap() []error {
 	return []error{lsproto.ErrorCodeInternalError, e.err}
@@ -165,103 +165,103 @@ func ToWriter(w io.Writer) Writer {
 }
 
 var (
-	_	Reader	= (*lspReader)(nil)
-	_	Writer	= (*lspWriter)(nil)
+	_ Reader = (*lspReader)(nil)
+	_ Writer = (*lspWriter)(nil)
 )
 
 type Server struct {
-	r		Reader
-	w		Writer
-	backgroundCtx	context.Context
+	r             Reader
+	w             Writer
+	backgroundCtx context.Context
 
-	stderr	io.Writer
+	stderr io.Writer
 
-	logger			*logger
-	initStarted		atomic.Bool
-	clientSeq		atomic.Int32
-	requestQueue		*dynamicQueue[*lsproto.RequestMessage]
-	outgoingQueue		*dynamicQueue[*lsproto.Message]
-	pendingClientRequests	map[jsonrpc.ID]pendingClientRequest
-	pendingClientRequestsMu	sync.Mutex
-	pendingServerRequests	map[jsonrpc.ID]chan *lsproto.ResponseMessage
-	pendingServerRequestsMu	sync.Mutex
+	logger                  *logger
+	initStarted             atomic.Bool
+	clientSeq               atomic.Int32
+	requestQueue            *dynamicQueue[*lsproto.RequestMessage]
+	outgoingQueue           *dynamicQueue[*lsproto.Message]
+	pendingClientRequests   map[jsonrpc.ID]pendingClientRequest
+	pendingClientRequestsMu sync.Mutex
+	pendingServerRequests   map[jsonrpc.ID]chan *lsproto.ResponseMessage
+	pendingServerRequestsMu sync.Mutex
 
-	cwd			tspath.RootedDirectoryPath
-	fs			vfs.FS
-	defaultLibraryPath	tspath.RootedDirectoryPath
-	typingsLocation		tspath.RootedDirectoryPath
+	cwd                tspath.RootedDirectoryPath
+	fs                 vfs.FS
+	defaultLibraryPath tspath.RootedDirectoryPath
+	typingsLocation    tspath.RootedDirectoryPath
 
-	initializeParams	*lsproto.InitializeParams
-	initializationOptions	*lsproto.InitializationOptions
-	clientCapabilities	lsproto.ResolvedClientCapabilities
-	positionEncoding	lsproto.PositionEncodingKind
-	localeMu		sync.RWMutex
-	locale			locale.Locale
+	initializeParams      *lsproto.InitializeParams
+	initializationOptions *lsproto.InitializationOptions
+	clientCapabilities    lsproto.ResolvedClientCapabilities
+	positionEncoding      lsproto.PositionEncodingKind
+	localeMu              sync.RWMutex
+	locale                locale.Locale
 	// initLocale is the locale resolved from the initialize request; it is
 	// used as the fallback when the user's locale preference is "auto".
-	initLocale	locale.Locale
+	initLocale locale.Locale
 
-	watchEnabled		bool
-	telemetryEnabled	bool
-	watcherID		atomic.Uint32
-	watchers		collections.SyncSet[project.WatcherID]
+	watchEnabled     bool
+	telemetryEnabled bool
+	watcherID        atomic.Uint32
+	watchers         collections.SyncSet[project.WatcherID]
 
 	// contentMapperRegistrationMu serializes RegisterContentMapperSelectors so the method is correctly
 	// synchronized on its own rather than relying on callers to serialize it. It guards
 	// contentMapperExtensionsRegistered and the ordered unregister/register requests the method sends.
-	contentMapperRegistrationMu	sync.Mutex
+	contentMapperRegistrationMu sync.Mutex
 	// contentMapperExtensionsRegistered records whether a content mapper text document sync
 	// registration is currently active with the client, so it can be replaced or removed.
-	contentMapperExtensionsRegistered	bool
+	contentMapperExtensionsRegistered bool
 	// builtinWatcher is non-nil when the server is running its own
 	// in-process file watcher instead of using LSP-based watching. It
 	// is enabled when the client lacks DynamicRegistration for
 	// workspace/didChangeWatchedFiles and the builtin watcher backend
 	// supports efficient recursive watching (Windows or FSEvents).
-	builtinWatcher	*lspwatcher.Watcher
+	builtinWatcher *lspwatcher.Watcher
 
-	lastRequestTimeMs	atomic.Int64
+	lastRequestTimeMs atomic.Int64
 
-	session	*project.Session
+	session *project.Session
 
 	// apiSessions holds active API sessions keyed by their ID
-	apiSessions	map[string]*apiSessionState
-	apiSessionsMu	sync.Mutex
+	apiSessions   map[string]*apiSessionState
+	apiSessionsMu sync.Mutex
 
 	// Test options for initializing session
-	client	project.Client
+	client project.Client
 
 	// initComplete is closed when handleInitialized completes.
 	// Used by tests to wait for full initialization.
-	initComplete	chan struct{}
+	initComplete chan struct{}
 
 	// !!! temporary; remove when we have `handleDidChangeConfiguration`/implicit project config support
-	compilerOptionsForInferredProjects	*core.CompilerOptions
+	compilerOptionsForInferredProjects *core.CompilerOptions
 	// parseCache can be passed in so separate tests can share ASTs
-	parseCache	*project.ParseCache
+	parseCache *project.ParseCache
 
-	npmInstall	func(ctx context.Context, cwd string, args []string) ([]byte, error)
-	spawn		func(command []string, dir string, stderr io.Writer) (io.ReadWriteCloser, error)
+	npmInstall func(ctx context.Context, cwd string, args []string) ([]byte, error)
+	spawn      func(command []string, dir string, stderr io.Writer) (io.ReadWriteCloser, error)
 
-	cpuProfiler	pprof.CPUProfiler
+	cpuProfiler pprof.CPUProfiler
 
-	progressDelay	time.Duration
-	projectProgress	*projectLoadingProgress
+	progressDelay   time.Duration
+	projectProgress *projectLoadingProgress
 
-	startWatchdog	func(parentPID int)
+	startWatchdog func(parentPID int)
 
-	flakeLogging	lsproto.DiagnosticFlakeLogLevel
+	flakeLogging lsproto.DiagnosticFlakeLogLevel
 }
 
 type apiSessionState struct {
-	session		*api.Session
-	transport	ipc.Transport
-	cancel		context.CancelFunc
-	done		chan struct{}
+	session   *api.Session
+	transport ipc.Transport
+	cancel    context.CancelFunc
+	done      chan struct{}
 
-	mu		sync.Mutex
-	connection	io.ReadWriteCloser
-	stopped		bool
+	mu         sync.Mutex
+	connection io.ReadWriteCloser
+	stopped    bool
 }
 
 func (s *apiSessionState) attachConnection(connection io.ReadWriteCloser) bool {
@@ -289,12 +289,12 @@ func (s *apiSessionState) stop() {
 	<-s.done
 }
 
-func (s *Server) Session() *project.Session	{ return s.session }
+func (s *Server) Session() *project.Session { return s.session }
 
 // InitComplete returns a channel that is closed when the server has finished
 // processing the initialized notification, including the initial configuration
 // exchange with the client.
-func (s *Server) InitComplete() <-chan struct{}	{ return s.initComplete }
+func (s *Server) InitComplete() <-chan struct{} { return s.initComplete }
 
 // WatchFiles implements project.Client.
 func (s *Server) WatchFiles(ctx context.Context, id project.WatcherID, watchers []*lsproto.FileSystemWatcher) error {
@@ -308,7 +308,7 @@ func (s *Server) WatchFiles(ctx context.Context, id project.WatcherID, watchers 
 	_, err := s.sendClientRequest(ctx, lsproto.ClientRegisterCapabilityInfo, &lsproto.RegistrationParams{
 		Registrations: []*lsproto.Registration{
 			{
-				Id:	string(id),
+				Id: string(id),
 				RegisterOptions: &lsproto.RegisterOptions{
 					WorkspaceDidChangeWatchedFiles: &lsproto.DidChangeWatchedFilesRegistrationOptions{
 						Watchers: watchers,
@@ -341,8 +341,8 @@ func (s *Server) UnwatchFiles(ctx context.Context, id project.WatcherID) error {
 		_, err := s.sendClientRequest(ctx, lsproto.ClientUnregisterCapabilityInfo, &lsproto.UnregistrationParams{
 			Unregisterations: []*lsproto.Unregistration{
 				{
-					Id:	string(id),
-					Method:	string(lsproto.MethodWorkspaceDidChangeWatchedFiles),
+					Id:     string(id),
+					Method: string(lsproto.MethodWorkspaceDidChangeWatchedFiles),
 				},
 			},
 		})
@@ -358,32 +358,32 @@ func (s *Server) UnwatchFiles(ctx context.Context, id project.WatcherID) error {
 }
 
 const (
-	contentMapperDidOpenRegistrationID		= "content-mapper-did-open"
-	contentMapperDidChangeRegistrationID		= "content-mapper-did-change"
-	contentMapperDidCloseRegistrationID		= "content-mapper-did-close"
-	contentMapperDiagnosticRegistrationID		= "content-mapper-diagnostic"
-	contentMapperHoverRegistrationID		= "content-mapper-hover"
-	contentMapperSignatureHelpRegistrationID	= "content-mapper-signature-help"
-	contentMapperDefinitionRegistrationID		= "content-mapper-definition"
-	contentMapperTypeDefinitionRegistrationID	= "content-mapper-type-definition"
-	contentMapperImplementationRegistrationID	= "content-mapper-implementation"
-	contentMapperReferencesRegistrationID		= "content-mapper-references"
-	contentMapperDocumentHighlightRegistrationID	= "content-mapper-document-highlight"
-	contentMapperCompletionRegistrationID		= "content-mapper-completion"
-	contentMapperRenameRegistrationID		= "content-mapper-rename"
-	contentMapperSemanticTokensRegistrationID	= "content-mapper-semantic-tokens"
-	contentMapperDocumentSymbolRegistrationID	= "content-mapper-document-symbol"
-	contentMapperFoldingRangeRegistrationID		= "content-mapper-folding-range"
-	contentMapperSelectionRangeRegistrationID	= "content-mapper-selection-range"
-	contentMapperInlayHintRegistrationID		= "content-mapper-inlay-hint"
-	contentMapperCodeLensRegistrationID		= "content-mapper-code-lens"
-	contentMapperCodeActionRegistrationID		= "content-mapper-code-action"
-	contentMapperFormattingRegistrationID		= "content-mapper-formatting"
-	contentMapperRangeFormattingRegistrationID	= "content-mapper-range-formatting"
-	contentMapperOnTypeFormattingRegistrationID	= "content-mapper-on-type-formatting"
-	contentMapperLinkedEditingRegistrationID	= "content-mapper-linked-editing"
-	contentMapperCallHierarchyRegistrationID	= "content-mapper-call-hierarchy"
-	contentMapperWillRenameFilesRegistrationID	= "content-mapper-will-rename-files"
+	contentMapperDidOpenRegistrationID           = "content-mapper-did-open"
+	contentMapperDidChangeRegistrationID         = "content-mapper-did-change"
+	contentMapperDidCloseRegistrationID          = "content-mapper-did-close"
+	contentMapperDiagnosticRegistrationID        = "content-mapper-diagnostic"
+	contentMapperHoverRegistrationID             = "content-mapper-hover"
+	contentMapperSignatureHelpRegistrationID     = "content-mapper-signature-help"
+	contentMapperDefinitionRegistrationID        = "content-mapper-definition"
+	contentMapperTypeDefinitionRegistrationID    = "content-mapper-type-definition"
+	contentMapperImplementationRegistrationID    = "content-mapper-implementation"
+	contentMapperReferencesRegistrationID        = "content-mapper-references"
+	contentMapperDocumentHighlightRegistrationID = "content-mapper-document-highlight"
+	contentMapperCompletionRegistrationID        = "content-mapper-completion"
+	contentMapperRenameRegistrationID            = "content-mapper-rename"
+	contentMapperSemanticTokensRegistrationID    = "content-mapper-semantic-tokens"
+	contentMapperDocumentSymbolRegistrationID    = "content-mapper-document-symbol"
+	contentMapperFoldingRangeRegistrationID      = "content-mapper-folding-range"
+	contentMapperSelectionRangeRegistrationID    = "content-mapper-selection-range"
+	contentMapperInlayHintRegistrationID         = "content-mapper-inlay-hint"
+	contentMapperCodeLensRegistrationID          = "content-mapper-code-lens"
+	contentMapperCodeActionRegistrationID        = "content-mapper-code-action"
+	contentMapperFormattingRegistrationID        = "content-mapper-formatting"
+	contentMapperRangeFormattingRegistrationID   = "content-mapper-range-formatting"
+	contentMapperOnTypeFormattingRegistrationID  = "content-mapper-on-type-formatting"
+	contentMapperLinkedEditingRegistrationID     = "content-mapper-linked-editing"
+	contentMapperCallHierarchyRegistrationID     = "content-mapper-call-hierarchy"
+	contentMapperWillRenameFilesRegistrationID   = "content-mapper-will-rename-files"
 )
 
 func supportedCodeActionKinds() []lsproto.CodeActionKind {
@@ -462,8 +462,8 @@ func contentMapperDocumentPattern(selector project.ContentMapperSelector, relati
 	baseURI := lsproto.URI(lsconv.FileNameToDocumentURI(tspath.RootedFilePathFromPath(selector.Base.AsPath())))
 	return lsproto.PatternOrRelativePattern{
 		RelativePattern: &lsproto.RelativePattern{
-			BaseUri:	lsproto.WorkspaceFolderOrURI{URI: &baseURI},
-			Pattern:	selector.Pattern,
+			BaseUri: lsproto.WorkspaceFolderOrURI{URI: &baseURI},
+			Pattern: selector.Pattern,
 		},
 	}
 }
@@ -537,7 +537,7 @@ func (s *Server) RegisterContentMapperSelectors(ctx context.Context, selectors [
 			continue
 		}
 		contentMapperFileRenameFilters = append(contentMapperFileRenameFilters, &lsproto.FileOperationFilter{
-			Scheme:	new("file"),
+			Scheme: new("file"),
 			Pattern: &lsproto.FileOperationPattern{
 				Glob: project.ContentMapperExtensionPattern(selector.Extension),
 			},
@@ -546,89 +546,89 @@ func (s *Server) RegisterContentMapperSelectors(ctx context.Context, selectors [
 
 	registrations := []*lsproto.Registration{
 		{
-			Id:	contentMapperDidOpenRegistrationID,
+			Id: contentMapperDidOpenRegistrationID,
 			RegisterOptions: &lsproto.RegisterOptions{
 				TextDocumentDidOpen: &lsproto.TextDocumentRegistrationOptions{DocumentSelector: selector},
 			},
 		},
 		{
-			Id:	contentMapperDidChangeRegistrationID,
+			Id: contentMapperDidChangeRegistrationID,
 			RegisterOptions: &lsproto.RegisterOptions{
 				TextDocumentDidChange: &lsproto.TextDocumentChangeRegistrationOptions{
-					DocumentSelector:	selector,
-					SyncKind:		lsproto.TextDocumentSyncKindIncremental,
+					DocumentSelector: selector,
+					SyncKind:         lsproto.TextDocumentSyncKindIncremental,
 				},
 			},
 		},
 		{
-			Id:	contentMapperDidCloseRegistrationID,
+			Id: contentMapperDidCloseRegistrationID,
 			RegisterOptions: &lsproto.RegisterOptions{
 				TextDocumentDidClose: &lsproto.TextDocumentRegistrationOptions{DocumentSelector: selector},
 			},
 		},
 		{
-			Id:	contentMapperDiagnosticRegistrationID,
+			Id: contentMapperDiagnosticRegistrationID,
 			RegisterOptions: &lsproto.RegisterOptions{
 				TextDocumentDiagnostic: &lsproto.DiagnosticRegistrationOptions{
-					DocumentSelector:	selector,
-					Identifier:		new("typescript"),
-					InterFileDependencies:	true,
+					DocumentSelector:      selector,
+					Identifier:            new("typescript"),
+					InterFileDependencies: true,
 				},
 			},
 		},
 		{
-			Id:	contentMapperHoverRegistrationID,
+			Id: contentMapperHoverRegistrationID,
 			RegisterOptions: &lsproto.RegisterOptions{
 				TextDocumentHover: &lsproto.HoverRegistrationOptions{DocumentSelector: selector},
 			},
 		},
 		{
-			Id:	contentMapperSignatureHelpRegistrationID,
+			Id: contentMapperSignatureHelpRegistrationID,
 			RegisterOptions: &lsproto.RegisterOptions{
 				TextDocumentSignatureHelp: &lsproto.SignatureHelpRegistrationOptions{
-					DocumentSelector:	selector,
-					TriggerCharacters:	&ls.SignatureHelpTriggerCharacters,
-					RetriggerCharacters:	&ls.SignatureHelpRetriggerCharacters,
+					DocumentSelector:    selector,
+					TriggerCharacters:   &ls.SignatureHelpTriggerCharacters,
+					RetriggerCharacters: &ls.SignatureHelpRetriggerCharacters,
 				},
 			},
 		},
 		{
-			Id:	contentMapperDefinitionRegistrationID,
+			Id: contentMapperDefinitionRegistrationID,
 			RegisterOptions: &lsproto.RegisterOptions{
 				TextDocumentDefinition: &lsproto.DefinitionRegistrationOptions{DocumentSelector: selector},
 			},
 		},
 		{
-			Id:	contentMapperTypeDefinitionRegistrationID,
+			Id: contentMapperTypeDefinitionRegistrationID,
 			RegisterOptions: &lsproto.RegisterOptions{
 				TextDocumentTypeDefinition: &lsproto.TypeDefinitionRegistrationOptions{DocumentSelector: selector},
 			},
 		},
 		{
-			Id:	contentMapperImplementationRegistrationID,
+			Id: contentMapperImplementationRegistrationID,
 			RegisterOptions: &lsproto.RegisterOptions{
 				TextDocumentImplementation: &lsproto.ImplementationRegistrationOptions{DocumentSelector: selector},
 			},
 		},
 		{
-			Id:	contentMapperReferencesRegistrationID,
+			Id: contentMapperReferencesRegistrationID,
 			RegisterOptions: &lsproto.RegisterOptions{
 				TextDocumentReferences: &lsproto.ReferenceRegistrationOptions{DocumentSelector: selector},
 			},
 		},
 		{
-			Id:	contentMapperDocumentHighlightRegistrationID,
+			Id: contentMapperDocumentHighlightRegistrationID,
 			RegisterOptions: &lsproto.RegisterOptions{
 				TextDocumentDocumentHighlight: &lsproto.DocumentHighlightRegistrationOptions{DocumentSelector: selector},
 			},
 		},
 		{
-			Id:	contentMapperCompletionRegistrationID,
+			Id: contentMapperCompletionRegistrationID,
 			RegisterOptions: &lsproto.RegisterOptions{
 				TextDocumentCompletion: &lsproto.CompletionRegistrationOptions{
-					DocumentSelector:	selector,
-					TriggerCharacters:	&ls.CompletionTriggerCharacters,
-					ResolveProvider:	new(true),
+					DocumentSelector:  selector,
+					TriggerCharacters: &ls.CompletionTriggerCharacters,
+					ResolveProvider:   new(true),
 					CompletionItem: &lsproto.ServerCompletionItemOptions{
 						LabelDetailsSupport: new(true),
 					},
@@ -636,20 +636,20 @@ func (s *Server) RegisterContentMapperSelectors(ctx context.Context, selectors [
 			},
 		},
 		{
-			Id:	contentMapperRenameRegistrationID,
+			Id: contentMapperRenameRegistrationID,
 			RegisterOptions: &lsproto.RegisterOptions{
 				TextDocumentRename: &lsproto.RenameRegistrationOptions{
-					DocumentSelector:	selector,
-					PrepareProvider:	new(true),
+					DocumentSelector: selector,
+					PrepareProvider:  new(true),
 				},
 			},
 		},
 		{
-			Id:	contentMapperSemanticTokensRegistrationID,
+			Id: contentMapperSemanticTokensRegistrationID,
 			RegisterOptions: &lsproto.RegisterOptions{
 				TextDocumentSemanticTokens: &lsproto.SemanticTokensRegistrationOptions{
-					DocumentSelector:	selector,
-					Legend:			ls.SemanticTokensLegend(s.clientCapabilities.TextDocument.SemanticTokens),
+					DocumentSelector: selector,
+					Legend:           ls.SemanticTokensLegend(s.clientCapabilities.TextDocument.SemanticTokens),
 					Full: &lsproto.BooleanOrSemanticTokensFullDelta{
 						Boolean: new(true),
 					},
@@ -660,83 +660,83 @@ func (s *Server) RegisterContentMapperSelectors(ctx context.Context, selectors [
 			},
 		},
 		{
-			Id:	contentMapperDocumentSymbolRegistrationID,
+			Id: contentMapperDocumentSymbolRegistrationID,
 			RegisterOptions: &lsproto.RegisterOptions{
 				TextDocumentDocumentSymbol: &lsproto.DocumentSymbolRegistrationOptions{DocumentSelector: selector},
 			},
 		},
 		{
-			Id:	contentMapperFoldingRangeRegistrationID,
+			Id: contentMapperFoldingRangeRegistrationID,
 			RegisterOptions: &lsproto.RegisterOptions{
 				TextDocumentFoldingRange: &lsproto.FoldingRangeRegistrationOptions{DocumentSelector: selector},
 			},
 		},
 		{
-			Id:	contentMapperSelectionRangeRegistrationID,
+			Id: contentMapperSelectionRangeRegistrationID,
 			RegisterOptions: &lsproto.RegisterOptions{
 				TextDocumentSelectionRange: &lsproto.SelectionRangeRegistrationOptions{DocumentSelector: selector},
 			},
 		},
 		{
-			Id:	contentMapperInlayHintRegistrationID,
+			Id: contentMapperInlayHintRegistrationID,
 			RegisterOptions: &lsproto.RegisterOptions{
 				TextDocumentInlayHint: &lsproto.InlayHintRegistrationOptions{DocumentSelector: selector},
 			},
 		},
 		{
-			Id:	contentMapperCodeLensRegistrationID,
+			Id: contentMapperCodeLensRegistrationID,
 			RegisterOptions: &lsproto.RegisterOptions{
 				TextDocumentCodeLens: &lsproto.CodeLensRegistrationOptions{
-					DocumentSelector:	selector,
-					ResolveProvider:	new(true),
+					DocumentSelector: selector,
+					ResolveProvider:  new(true),
 				},
 			},
 		},
 		{
-			Id:	contentMapperCodeActionRegistrationID,
+			Id: contentMapperCodeActionRegistrationID,
 			RegisterOptions: &lsproto.RegisterOptions{
 				TextDocumentCodeAction: &lsproto.CodeActionRegistrationOptions{
-					DocumentSelector:	selector,
-					CodeActionKinds:	new(supportedCodeActionKinds()),
+					DocumentSelector: selector,
+					CodeActionKinds:  new(supportedCodeActionKinds()),
 				},
 			},
 		},
 		{
-			Id:	contentMapperFormattingRegistrationID,
+			Id: contentMapperFormattingRegistrationID,
 			RegisterOptions: &lsproto.RegisterOptions{
 				TextDocumentFormatting: &lsproto.DocumentFormattingRegistrationOptions{DocumentSelector: selector},
 			},
 		},
 		{
-			Id:	contentMapperRangeFormattingRegistrationID,
+			Id: contentMapperRangeFormattingRegistrationID,
 			RegisterOptions: &lsproto.RegisterOptions{
 				TextDocumentRangeFormatting: &lsproto.DocumentRangeFormattingRegistrationOptions{DocumentSelector: selector},
 			},
 		},
 		{
-			Id:	contentMapperOnTypeFormattingRegistrationID,
+			Id: contentMapperOnTypeFormattingRegistrationID,
 			RegisterOptions: &lsproto.RegisterOptions{
 				TextDocumentOnTypeFormatting: &lsproto.DocumentOnTypeFormattingRegistrationOptions{
-					DocumentSelector:	selector,
-					FirstTriggerCharacter:	"{",
-					MoreTriggerCharacter:	&[]string{"}", ";", "\n"},
+					DocumentSelector:      selector,
+					FirstTriggerCharacter: "{",
+					MoreTriggerCharacter:  &[]string{"}", ";", "\n"},
 				},
 			},
 		},
 		{
-			Id:	contentMapperLinkedEditingRegistrationID,
+			Id: contentMapperLinkedEditingRegistrationID,
 			RegisterOptions: &lsproto.RegisterOptions{
 				TextDocumentLinkedEditingRange: &lsproto.LinkedEditingRangeRegistrationOptions{DocumentSelector: selector},
 			},
 		},
 		{
-			Id:	contentMapperCallHierarchyRegistrationID,
+			Id: contentMapperCallHierarchyRegistrationID,
 			RegisterOptions: &lsproto.RegisterOptions{
 				TextDocumentPrepareCallHierarchy: &lsproto.CallHierarchyRegistrationOptions{DocumentSelector: selector},
 			},
 		},
 		{
-			Id:	contentMapperWillRenameFilesRegistrationID,
+			Id: contentMapperWillRenameFilesRegistrationID,
 			RegisterOptions: &lsproto.RegisterOptions{
 				WorkspaceWillRenameFiles: &lsproto.FileOperationRegistrationOptions{Filters: contentMapperFileRenameFilters},
 			},
@@ -1035,8 +1035,8 @@ func (s *Server) dispatchLoop(ctx context.Context) error {
 			requestCtx, cancel = context.WithCancel(core.WithRequestID(requestCtx, req.ID.String()))
 			s.pendingClientRequestsMu.Lock()
 			s.pendingClientRequests[*req.ID] = pendingClientRequest{
-				req:	req,
-				cancel:	cancel,
+				req:    req,
+				cancel: cancel,
 			}
 			s.pendingClientRequestsMu.Unlock()
 		}
@@ -1149,15 +1149,15 @@ func (s *Server) sendClientRequestFireAndForget[Req, Resp any](info lsproto.Requ
 
 func (s *Server) sendResult(id *jsonrpc.ID, result any) error {
 	return s.sendResponse(&lsproto.ResponseMessage{
-		ID:	id,
-		Result:	result,
+		ID:     id,
+		Result: result,
 	})
 }
 
 type userFacingRequestFailedError string
 
-func (e userFacingRequestFailedError) Error() string	{ return string(e) }
-func (e userFacingRequestFailedError) Unwrap() error	{ return lsproto.ErrorCodeRequestFailed }
+func (e userFacingRequestFailedError) Error() string { return string(e) }
+func (e userFacingRequestFailedError) Unwrap() error { return lsproto.ErrorCodeRequestFailed }
 
 func (s *Server) sendError(id *jsonrpc.ID, err error) error {
 	// Do not send error response for notifications,
@@ -1172,10 +1172,10 @@ func (s *Server) sendError(id *jsonrpc.ID, err error) error {
 	}
 	// TODO(jakebailey): error data
 	return s.sendResponse(&lsproto.ResponseMessage{
-		ID:	id,
+		ID: id,
 		Error: &jsonrpc.ResponseError{
-			Code:		int32(code),
-			Message:	err.Error(),
+			Code:    int32(code),
+			Message: err.Error(),
 		},
 	})
 }
@@ -1501,10 +1501,10 @@ func (handlers handlerMap) registerMultiProjectReferenceRequestHandler[Req lspro
 }
 
 type crossProjectOrchestrator struct {
-	server		*Server
-	req		*lsproto.RequestMessage
-	defaultProject	*project.Project
-	allProjects	[]ls.Project
+	server         *Server
+	req            *lsproto.RequestMessage
+	defaultProject *project.Project
+	allProjects    []ls.Project
 }
 
 var _ ls.CrossProjectOrchestrator = (*crossProjectOrchestrator)(nil)
@@ -1560,9 +1560,9 @@ func (s *Server) recover(req *lsproto.RequestMessage) {
 			_ = s.sendNotification(lsproto.TelemetryEventInfo, lsproto.TelemetryEvent{
 				RequestFailureTelemetryEvent: &lsproto.RequestFailureTelemetryEvent{
 					Properties: &lsproto.RequestFailureTelemetryProperties{
-						ErrorCode:	lsproto.ErrorCodeInternalError.String(),
-						RequestMethod:	strings.ReplaceAll(string(req.Method), "/", "."),
-						Stack:		sanitizeStackTrace(string(stack)),
+						ErrorCode:     lsproto.ErrorCodeInternalError.String(),
+						RequestMethod: strings.ReplaceAll(string(req.Method), "/", "."),
+						Stack:         sanitizeStackTrace(string(stack)),
 					},
 				},
 			})
@@ -1621,15 +1621,15 @@ func (s *Server) handleInitialize(ctx context.Context, params *lsproto.Initializ
 
 	response := &lsproto.InitializeResult{
 		ServerInfo: &lsproto.ServerInfo{
-			Name:		"typescript",
-			Version:	new(core.Version()),
+			Name:    "typescript",
+			Version: new(core.Version()),
 		},
 		Capabilities: &lsproto.ServerCapabilities{
-			PositionEncoding:	new(s.positionEncoding),
+			PositionEncoding: new(s.positionEncoding),
 			TextDocumentSync: &lsproto.TextDocumentSyncOptionsOrKind{
 				Options: &lsproto.TextDocumentSyncOptions{
-					OpenClose:	new(true),
-					Change:		new(lsproto.TextDocumentSyncKindIncremental),
+					OpenClose: new(true),
+					Change:    new(lsproto.TextDocumentSyncKindIncremental),
 					Save: &lsproto.BooleanOrSaveOptions{
 						Boolean: new(true),
 					},
@@ -1652,20 +1652,20 @@ func (s *Server) handleInitialize(ctx context.Context, params *lsproto.Initializ
 			},
 			DiagnosticProvider: &lsproto.DiagnosticOptionsOrRegistrationOptions{
 				Options: &lsproto.DiagnosticOptions{
-					Identifier:		new("typescript"),
-					InterFileDependencies:	true,
+					Identifier:            new("typescript"),
+					InterFileDependencies: true,
 				},
 			},
 			CompletionProvider: &lsproto.CompletionOptions{
-				TriggerCharacters:	&ls.CompletionTriggerCharacters,
-				ResolveProvider:	new(true),
+				TriggerCharacters: &ls.CompletionTriggerCharacters,
+				ResolveProvider:   new(true),
 				CompletionItem: &lsproto.ServerCompletionItemOptions{
 					LabelDetailsSupport: new(true),
 				},
 			},
 			SignatureHelpProvider: &lsproto.SignatureHelpOptions{
-				TriggerCharacters:	&ls.SignatureHelpTriggerCharacters,
-				RetriggerCharacters:	&ls.SignatureHelpRetriggerCharacters,
+				TriggerCharacters:   &ls.SignatureHelpTriggerCharacters,
+				RetriggerCharacters: &ls.SignatureHelpRetriggerCharacters,
 			},
 			DocumentFormattingProvider: &lsproto.BooleanOrDocumentFormattingOptions{
 				Boolean: new(true),
@@ -1674,8 +1674,8 @@ func (s *Server) handleInitialize(ctx context.Context, params *lsproto.Initializ
 				Boolean: new(true),
 			},
 			DocumentOnTypeFormattingProvider: &lsproto.DocumentOnTypeFormattingOptions{
-				FirstTriggerCharacter:	"{",
-				MoreTriggerCharacter:	&[]string{"}", ";", "\n"},
+				FirstTriggerCharacter: "{",
+				MoreTriggerCharacter:  &[]string{"}", ";", "\n"},
 			},
 			WorkspaceSymbolProvider: &lsproto.BooleanOrWorkspaceSymbolOptions{
 				Boolean: new(true),
@@ -1715,10 +1715,10 @@ func (s *Server) handleInitialize(ctx context.Context, params *lsproto.Initializ
 				Boolean: new(true),
 			},
 			Experimental: &lsproto.ExperimentalServerCapabilities{
-				CustomSourceDefinitionProvider:		new(true),
-				CustomMultiDocumentHighlightProvider:	new(true),
+				CustomSourceDefinitionProvider:       new(true),
+				CustomMultiDocumentHighlightProvider: new(true),
 			},
-			VSReferencesProvider:	new(true),
+			VSReferencesProvider: new(true),
 			VSOnAutoInsertProvider: &lsproto.VSOnAutoInsertOptions{
 				VSTriggerCharacters: []string{">"},
 			},
@@ -1731,7 +1731,7 @@ func (s *Server) handleInitialize(ctx context.Context, params *lsproto.Initializ
 			},
 			SemanticTokensProvider: &lsproto.SemanticTokensOptionsOrRegistrationOptions{
 				Options: &lsproto.SemanticTokensOptions{
-					Legend:	ls.SemanticTokensLegend(s.clientCapabilities.TextDocument.SemanticTokens),
+					Legend: ls.SemanticTokensLegend(s.clientCapabilities.TextDocument.SemanticTokens),
 					Full: &lsproto.BooleanOrSemanticTokensFullDelta{
 						Boolean: new(true),
 					},
@@ -1785,15 +1785,15 @@ func (s *Server) handleInitialized(ctx context.Context, params *lsproto.Initiali
 	if s.initializeParams.WorkspaceFolders != nil && s.initializeParams.WorkspaceFolders.WorkspaceFolders != nil {
 		for _, folder := range *s.initializeParams.WorkspaceFolders.WorkspaceFolders {
 			workspaceFolders = append(workspaceFolders, ls.WorkspaceFolder{
-				Path:	tspath.RootedDirectoryPathFromPath(lsproto.DocumentUri(folder.Uri).Path()),
-				Name:	folder.Name,
+				Path: tspath.RootedDirectoryPathFromPath(lsproto.DocumentUri(folder.Uri).Path()),
+				Name: folder.Name,
 			})
 		}
 	} else {
 		for _, root := range workspaceRoots {
 			workspaceFolders = append(workspaceFolders, ls.WorkspaceFolder{
-				Path:	root,
-				Name:	root.BaseName(),
+				Path: root,
+				Name: root.BaseName(),
 			})
 		}
 	}
@@ -1819,28 +1819,28 @@ func (s *Server) handleInitialized(ctx context.Context, params *lsproto.Initiali
 	s.telemetryEnabled = enableTelemetry
 
 	s.session = project.NewSession(&project.SessionInit{
-		BackgroundCtx:	lsproto.WithClientCapabilities(s.backgroundCtx, &s.clientCapabilities),
+		BackgroundCtx: lsproto.WithClientCapabilities(s.backgroundCtx, &s.clientCapabilities),
 		Options: &project.SessionOptions{
-			CurrentDirectory:		cwd,
-			DefaultLibraryPath:		s.defaultLibraryPath,
-			TypingsLocation:		s.typingsLocation,
-			PositionEncoding:		s.positionEncoding,
-			WatchEnabled:			s.watchEnabled,
-			LoggingEnabled:			true,
-			TelemetryEnabled:		enableTelemetry,
-			DebounceDelay:			500 * time.Millisecond,
-			PushDiagnosticsEnabled:		!disablePushDiagnostics,
-			RunExternalCode:		runExternalCode,
-			InitialWorkspaceRoots:		workspaceRoots,
-			InitialWorkspaceFolders:	workspaceFolders,
+			CurrentDirectory:        cwd,
+			DefaultLibraryPath:      s.defaultLibraryPath,
+			TypingsLocation:         s.typingsLocation,
+			PositionEncoding:        s.positionEncoding,
+			WatchEnabled:            s.watchEnabled,
+			LoggingEnabled:          true,
+			TelemetryEnabled:        enableTelemetry,
+			DebounceDelay:           500 * time.Millisecond,
+			PushDiagnosticsEnabled:  !disablePushDiagnostics,
+			RunExternalCode:         runExternalCode,
+			InitialWorkspaceRoots:   workspaceRoots,
+			InitialWorkspaceFolders: workspaceFolders,
 		},
-		FS:			s.fs,
-		Logger:			s.logger,
-		Client:			s,
-		NpmExecutor:		s,
-		Spawner:		s.contentMapperSpawner(),
-		ContentMapperLogger:	s.contentMapperLogger(),
-		ParseCache:		s.parseCache,
+		FS:                  s.fs,
+		Logger:              s.logger,
+		Client:              s,
+		NpmExecutor:         s,
+		Spawner:             s.contentMapperSpawner(),
+		ContentMapperLogger: s.contentMapperLogger(),
+		ParseCache:          s.parseCache,
 	})
 
 	userPreferences, err := s.RequestConfiguration(ctx)
@@ -1852,7 +1852,7 @@ func (s *Server) handleInitialized(ctx context.Context, params *lsproto.Initiali
 	_, err = s.sendClientRequest(ctx, lsproto.ClientRegisterCapabilityInfo, &lsproto.RegistrationParams{
 		Registrations: []*lsproto.Registration{
 			{
-				Id:	"typescript-config-watch-id",
+				Id: "typescript-config-watch-id",
 				RegisterOptions: &lsproto.RegisterOptions{
 					WorkspaceDidChangeConfiguration: &lsproto.DidChangeConfigurationRegistrationOptions{
 						Section: &lsproto.StringOrStrings{
@@ -1992,9 +1992,9 @@ func (s *Server) handleDocumentDiagnostic(ctx context.Context, languageService *
 		_ = s.sendNotification(lsproto.TelemetryEventInfo, lsproto.TelemetryEvent{
 			RequestFailureTelemetryEvent: &lsproto.RequestFailureTelemetryEvent{
 				Properties: &lsproto.RequestFailureTelemetryProperties{
-					ErrorCode:	lsproto.ErrorCodeInternalError.String(),
-					RequestMethod:	"textDocument.diagnostic.flakeLog",
-					Stack:		sanitizedDiff,
+					ErrorCode:     lsproto.ErrorCodeInternalError.String(),
+					RequestMethod: "textDocument.diagnostic.flakeLog",
+					Stack:         sanitizedDiff,
 				},
 			},
 		})
@@ -2028,8 +2028,8 @@ func (s *Server) handlePrepareRename(ctx context.Context, languageService *ls.La
 	}
 	return lsproto.PrepareRenameResponse{
 		PrepareRenamePlaceholder: &lsproto.PrepareRenamePlaceholder{
-			Range:		info.TriggerSpan,
-			Placeholder:	info.DisplayName,
+			Range:       info.TriggerSpan,
+			Placeholder: info.DisplayName,
 		},
 	}, nil
 }
@@ -2047,9 +2047,9 @@ func (s *Server) handleRename(ctx context.Context, params *lsproto.RenameParams,
 			documentChanges := []lsproto.TextDocumentEditOrCreateFileOrRenameFileOrDeleteFile{
 				{
 					RenameFile: &lsproto.RenameFile{
-						Kind:	lsproto.StringLiteralRename{},
-						OldUri:	lsconv.PathToDocumentURI(info.FileToRename),
-						NewUri:	lsconv.PathToDocumentURI(info.NewFileName),
+						Kind:   lsproto.StringLiteralRename{},
+						OldUri: lsconv.PathToDocumentURI(info.FileToRename),
+						NewUri: lsconv.PathToDocumentURI(info.NewFileName),
 					},
 				},
 			}
@@ -2061,8 +2061,8 @@ func (s *Server) handleRename(ctx context.Context, params *lsproto.RenameParams,
 		}
 		renameFilesParams := &lsproto.RenameFilesParams{
 			Files: []*lsproto.FileRename{{
-				OldUri:	lsconv.PathToDocumentURI(info.FileToRename),
-				NewUri:	lsconv.PathToDocumentURI(info.NewFileName),
+				OldUri: lsconv.PathToDocumentURI(info.FileToRename),
+				NewUri: lsconv.PathToDocumentURI(info.NewFileName),
 			}},
 		}
 		return s.handleWillRenameFilesWorker(ctx, renameFilesParams, req, true /*sendRenameFile*/)
@@ -2095,8 +2095,8 @@ func (s *Server) handleWillRenameFilesWorker(ctx context.Context, params *lsprot
 	services := s.session.GetLanguageServicesForDocumentsLoadingProjectTree(ctx, uris)
 
 	type editKey struct {
-		uri	lsproto.DocumentUri
-		range_	lsproto.Range
+		uri    lsproto.DocumentUri
+		range_ lsproto.Range
 	}
 	seenEdits := make(map[editKey]string)
 	seenRenames := make(map[lsproto.DocumentUri]bool)
@@ -2127,8 +2127,8 @@ func (s *Server) handleWillRenameFilesWorker(ctx context.Context, params *lsprot
 					if len(deduped) > 0 {
 						documentChanges = append(documentChanges, lsproto.TextDocumentEditOrCreateFileOrRenameFileOrDeleteFile{
 							TextDocumentEdit: &lsproto.TextDocumentEdit{
-								TextDocument:	change.TextDocumentEdit.TextDocument,
-								Edits:		deduped,
+								TextDocument: change.TextDocumentEdit.TextDocument,
+								Edits:        deduped,
 							},
 						})
 					}
@@ -2141,9 +2141,9 @@ func (s *Server) handleWillRenameFilesWorker(ctx context.Context, params *lsprot
 		for _, file := range params.Files {
 			documentChanges = append(documentChanges, lsproto.TextDocumentEditOrCreateFileOrRenameFileOrDeleteFile{
 				RenameFile: &lsproto.RenameFile{
-					Kind:	lsproto.StringLiteralRename{},
-					OldUri:	file.OldUri,
-					NewUri:	file.NewUri,
+					Kind:   lsproto.StringLiteralRename{},
+					OldUri: file.OldUri,
+					NewUri: file.NewUri,
 				},
 			})
 		}
@@ -2426,10 +2426,10 @@ func (s *Server) handleInitializeAPISession(ctx context.Context, params *lsproto
 
 	apiCtx, apiCancel := context.WithCancel(s.backgroundCtx)
 	state := &apiSessionState{
-		session:	apiSession,
-		transport:	transport,
-		cancel:		apiCancel,
-		done:		make(chan struct{}),
+		session:   apiSession,
+		transport: transport,
+		cancel:    apiCancel,
+		done:      make(chan struct{}),
 	}
 	s.apiSessions[apiSession.ID()] = state
 
@@ -2473,8 +2473,8 @@ func (s *Server) handleInitializeAPISession(ctx context.Context, params *lsproto
 	}()
 
 	return &lsproto.InitializeAPISessionResult{
-		SessionId:	apiSession.ID(),
-		Pipe:		transport.Path(),
+		SessionId: apiSession.ID(),
+		Pipe:      transport.Path(),
 	}, nil
 }
 
@@ -2655,13 +2655,13 @@ func parseContentMapperContributions(values []*lsproto.ContentMapperContribution
 			}
 		}
 		mapper := &contentmapper.Mapper{
-			Package:	identity, Extensions: validExtensions, Options: options,
-			Name:			manifest.Name,
-			Version:		valueOrZero(manifest.Version),
-			Exec:			slices.Clone(manifest.Exec),
-			CompilerOptions:	slices.Clone(valueOrZero(manifest.CompilerOptions)),
-			DynamicConfig:		valueOrZero(manifest.DynamicConfig),
-			ContributionID:		identity,
+			Package: identity, Extensions: validExtensions, Options: options,
+			Name:            manifest.Name,
+			Version:         valueOrZero(manifest.Version),
+			Exec:            slices.Clone(manifest.Exec),
+			CompilerOptions: slices.Clone(valueOrZero(manifest.CompilerOptions)),
+			DynamicConfig:   valueOrZero(manifest.DynamicConfig),
+			ContributionID:  identity,
 		}
 		mapper.Manifest.DefaultExtensions = slices.Clone(valueOrZero(manifest.Extensions))
 		mapper.Manifest.DefaultOutputExtensions = maps.Clone(valueOrZero(manifest.OutputExtensions))

@@ -57,23 +57,23 @@ function fn4() {
 	}), content)
 	defer done()
 	f.VerifyCompletions(t, f.Markers(), &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:			"xyz?",
-					InsertText:		new("xyz={$1}"),
-					FilterText:		new("xyz"),
-					Detail:			new("(property) xyz?: number"),
-					InsertTextFormat:	new(lsproto.InsertTextFormatSnippet),
-					SortText:		new(string(ls.SortTextOptionalMember)),
+					Label:            "xyz?",
+					InsertText:       new("xyz={$1}"),
+					FilterText:       new("xyz"),
+					Detail:           new("(property) xyz?: number"),
+					InsertTextFormat: new(lsproto.InsertTextFormatSnippet),
+					SortText:         new(string(ls.SortTextOptionalMember)),
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{JsxAttributeCompletionStyle: lsutil.JsxAttributeCompletionStyleBraces},
+		UserPreferences: &lsutil.UserPreferences{JsxAttributeCompletionStyle: lsutil.JsxAttributeCompletionStyleBraces},
 	})
 }

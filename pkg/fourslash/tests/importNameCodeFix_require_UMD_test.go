@@ -26,11 +26,11 @@ module.exports = {};`
 	defer done()
 	f.GoToFile(t, "index.js")
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Add import from \"./umd\"",
+		Description: "Add import from \"./umd\"",
 		NewFileContent: `const Foo = require("./umd");
 
 Foo;
 module.exports = {};`,
-		Index:	0,
+		Index: 0,
 	})
 }

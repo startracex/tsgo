@@ -22,8 +22,8 @@ console.log(a, b, A, B);`
 console.log(a, b, A, B);`,
 		lsproto.CodeActionKindSourceOrganizeImportsTs,
 		&lsutil.UserPreferences{
-			OrganizeImportsIgnoreCase:	core.TSUnknown,
-			OrganizeImportsTypeOrder:	lsutil.OrganizeImportsTypeOrderInline,
+			OrganizeImportsIgnoreCase: core.TSUnknown,
+			OrganizeImportsTypeOrder:  lsutil.OrganizeImportsTypeOrderInline,
 		},
 	)
 	f.ReplaceLine(t, 0, "import { type a, type A, b, B } from \"foo1\";")
@@ -32,8 +32,8 @@ console.log(a, b, A, B);`,
 console.log(a, b, A, B);`,
 		lsproto.CodeActionKindSourceOrganizeImportsTs,
 		&lsutil.UserPreferences{
-			OrganizeImportsIgnoreCase:	core.TSUnknown,
-			OrganizeImportsTypeOrder:	lsutil.OrganizeImportsTypeOrderFirst,
+			OrganizeImportsIgnoreCase: core.TSUnknown,
+			OrganizeImportsTypeOrder:  lsutil.OrganizeImportsTypeOrderFirst,
 		},
 	)
 	f.ReplaceLine(t, 0, "import { type a, type A, b, B } from \"foo2\";")
@@ -42,8 +42,8 @@ console.log(a, b, A, B);`,
 console.log(a, b, A, B);`,
 		lsproto.CodeActionKindSourceOrganizeImportsTs,
 		&lsutil.UserPreferences{
-			OrganizeImportsIgnoreCase:	core.TSUnknown,
-			OrganizeImportsTypeOrder:	lsutil.OrganizeImportsTypeOrderLast,
+			OrganizeImportsIgnoreCase: core.TSUnknown,
+			OrganizeImportsTypeOrder:  lsutil.OrganizeImportsTypeOrderLast,
 		},
 	)
 	f.ReplaceLine(t, 0, "import { type a, type A, b, B } from \"foo3\";")

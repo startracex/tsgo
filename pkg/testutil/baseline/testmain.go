@@ -14,15 +14,15 @@ import (
 
 var (
 	// recordedBaselines tracks all baseline file paths that were written during the test run.
-	recordedBaselines	collections.SyncSet[string]
+	recordedBaselines collections.SyncSet[string]
 
 	// trackingInitialized is set to true when Track() is called.
-	trackingInitialized	bool
+	trackingInitialized bool
 
 	// trackingDir is the directory where tracking files should be written.
 	// If non-empty, baseline tracking is enabled.
 	// Set by Herebyfile.mjs when running full test suites with tracking enabled.
-	trackingDir	= os.Getenv("TS_BASELINE_TRACKING_DIR")
+	trackingDir = os.Getenv("TS_BASELINE_TRACKING_DIR")
 )
 
 // Track sets up baseline tracking and returns a cleanup function that writes the tracking file.
@@ -43,7 +43,7 @@ func Track() func() {
 	// This must be done in Track(), not in the deferred cleanup, because
 	// the deferred function's call stack won't include the caller's info.
 	var pcs [32]uintptr
-	n := runtime.Callers(2, pcs[:])	// Skip Track and runtime.Callers
+	n := runtime.Callers(2, pcs[:]) // Skip Track and runtime.Callers
 	h := fnv.New64a()
 	frames := runtime.CallersFrames(pcs[:n])
 	for {

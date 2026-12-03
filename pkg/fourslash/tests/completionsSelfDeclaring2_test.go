@@ -17,12 +17,12 @@ f1({ [|abc|]/*1*/ });`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "1", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
+			CommitCharacters: &[]string{},
 			EditRange: &fourslash.EditRange{
-				Insert:		f.Ranges()[0],
-				Replace:	f.Ranges()[0],
+				Insert:  f.Ranges()[0],
+				Replace: f.Ranges()[0],
 			},
 		},
 		Items: &fourslash.CompletionsExpectedItems{

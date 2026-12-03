@@ -18,14 +18,14 @@ func TestCommentFormatting(t *testing.T) {
 	t.Run("format comment issue reproduction", func(t *testing.T) {
 		t.Parallel()
 		ctx := format.WithFormatCodeSettings(t.Context(), lsutil.FormatCodeSettings{
-			TabSize:				4,
-			IndentSize:				4,
-			BaseIndentSize:				4,
-			NewLineCharacter:			"\n",
-			ConvertTabsToSpaces:			core.TSTrue,
-			IndentStyle:				lsutil.IndentStyleSmart,
-			TrimTrailingWhitespace:			core.TSTrue,
-			InsertSpaceBeforeTypeAnnotation:	core.TSTrue,
+			TabSize:                         4,
+			IndentSize:                      4,
+			BaseIndentSize:                  4,
+			NewLineCharacter:                "\n",
+			ConvertTabsToSpaces:             core.TSTrue,
+			IndentStyle:                     lsutil.IndentStyleSmart,
+			TrimTrailingWhitespace:          core.TSTrue,
+			InsertSpaceBeforeTypeAnnotation: core.TSTrue,
 		}, "\n")
 
 		// Original code that causes the bug
@@ -37,8 +37,8 @@ func TestCommentFormatting(t *testing.T) {
 }`
 
 		sourceFile := parser.ParseSourceFile(ast.SourceFileParseOptions{
-			FileName:	"/test.ts",
-			PathKey:	"/test.ts",
+			FileName: "/test.ts",
+			PathKey:  "/test.ts",
 		}, originalText, core.ScriptKindTS)
 
 		// Apply formatting once
@@ -52,8 +52,8 @@ func TestCommentFormatting(t *testing.T) {
 
 		// Apply formatting a second time to test stability
 		sourceFile2 := parser.ParseSourceFile(ast.SourceFileParseOptions{
-			FileName:	"/test.ts",
-			PathKey:	"/test.ts",
+			FileName: "/test.ts",
+			PathKey:  "/test.ts",
 		}, firstFormatted, core.ScriptKindTS)
 
 		edits2 := format.FormatDocument(ctx, sourceFile2)
@@ -67,22 +67,22 @@ func TestCommentFormatting(t *testing.T) {
 	t.Run("format JSDoc with tab indentation", func(t *testing.T) {
 		t.Parallel()
 		ctx := format.WithFormatCodeSettings(t.Context(), lsutil.FormatCodeSettings{
-			TabSize:				4,
-			IndentSize:				4,
-			BaseIndentSize:				0,
-			NewLineCharacter:			"\n",
-			ConvertTabsToSpaces:			core.TSFalse,	// Use tabs
-			IndentStyle:				lsutil.IndentStyleSmart,
-			TrimTrailingWhitespace:			core.TSTrue,
-			InsertSpaceBeforeTypeAnnotation:	core.TSTrue,
+			TabSize:                         4,
+			IndentSize:                      4,
+			BaseIndentSize:                  0,
+			NewLineCharacter:                "\n",
+			ConvertTabsToSpaces:             core.TSFalse, // Use tabs
+			IndentStyle:                     lsutil.IndentStyleSmart,
+			TrimTrailingWhitespace:          core.TSTrue,
+			InsertSpaceBeforeTypeAnnotation: core.TSTrue,
 		}, "\n")
 
 		// Original code with tab indentation (tabs represented as \t)
 		originalText := "class Foo {\n\t/**\n\t * @param {string} argument - This is a param description.\n\t */\n\texample(argument) {\nconsole.log(argument);\n\t}\n}"
 
 		sourceFile := parser.ParseSourceFile(ast.SourceFileParseOptions{
-			FileName:	"/test.ts",
-			PathKey:	"/test.ts",
+			FileName: "/test.ts",
+			PathKey:  "/test.ts",
 		}, originalText, core.ScriptKindTS)
 
 		// Apply formatting
@@ -102,22 +102,22 @@ func TestCommentFormatting(t *testing.T) {
 	t.Run("format comment inside multi-line argument list", func(t *testing.T) {
 		t.Parallel()
 		ctx := format.WithFormatCodeSettings(t.Context(), lsutil.FormatCodeSettings{
-			TabSize:				4,
-			IndentSize:				4,
-			BaseIndentSize:				0,
-			NewLineCharacter:			"\n",
-			ConvertTabsToSpaces:			core.TSFalse,	// Use tabs
-			IndentStyle:				lsutil.IndentStyleSmart,
-			TrimTrailingWhitespace:			core.TSTrue,
-			InsertSpaceBeforeTypeAnnotation:	core.TSTrue,
+			TabSize:                         4,
+			IndentSize:                      4,
+			BaseIndentSize:                  0,
+			NewLineCharacter:                "\n",
+			ConvertTabsToSpaces:             core.TSFalse, // Use tabs
+			IndentStyle:                     lsutil.IndentStyleSmart,
+			TrimTrailingWhitespace:          core.TSTrue,
+			InsertSpaceBeforeTypeAnnotation: core.TSTrue,
 		}, "\n")
 
 		// Original code with proper indentation
 		originalText := "console.log(\n\t\"a\",\n\t// the second arg\n\t\"b\"\n);"
 
 		sourceFile := parser.ParseSourceFile(ast.SourceFileParseOptions{
-			FileName:	"/test.ts",
-			PathKey:	"/test.ts",
+			FileName: "/test.ts",
+			PathKey:  "/test.ts",
 		}, originalText, core.ScriptKindTS)
 
 		// Apply formatting
@@ -133,22 +133,22 @@ func TestCommentFormatting(t *testing.T) {
 	t.Run("format comment in chained method calls", func(t *testing.T) {
 		t.Parallel()
 		ctx := format.WithFormatCodeSettings(t.Context(), lsutil.FormatCodeSettings{
-			TabSize:				4,
-			IndentSize:				4,
-			BaseIndentSize:				0,
-			NewLineCharacter:			"\n",
-			ConvertTabsToSpaces:			core.TSFalse,	// Use tabs
-			IndentStyle:				lsutil.IndentStyleSmart,
-			TrimTrailingWhitespace:			core.TSTrue,
-			InsertSpaceBeforeTypeAnnotation:	core.TSTrue,
+			TabSize:                         4,
+			IndentSize:                      4,
+			BaseIndentSize:                  0,
+			NewLineCharacter:                "\n",
+			ConvertTabsToSpaces:             core.TSFalse, // Use tabs
+			IndentStyle:                     lsutil.IndentStyleSmart,
+			TrimTrailingWhitespace:          core.TSTrue,
+			InsertSpaceBeforeTypeAnnotation: core.TSTrue,
 		}, "\n")
 
 		// Original code with proper indentation
 		originalText := "foo\n\t.bar()\n\t// A second call\n\t.baz();"
 
 		sourceFile := parser.ParseSourceFile(ast.SourceFileParseOptions{
-			FileName:	"/test.ts",
-			PathKey:	"/test.ts",
+			FileName: "/test.ts",
+			PathKey:  "/test.ts",
 		}, originalText, core.ScriptKindTS)
 
 		// Apply formatting
@@ -165,14 +165,14 @@ func TestCommentFormatting(t *testing.T) {
 	t.Run("format chained method call with comment (issue #1928)", func(t *testing.T) {
 		t.Parallel()
 		ctx := format.WithFormatCodeSettings(t.Context(), lsutil.FormatCodeSettings{
-			TabSize:				4,
-			IndentSize:				4,
-			BaseIndentSize:				0,
-			NewLineCharacter:			"\n",
-			ConvertTabsToSpaces:			core.TSFalse,	// Use tabs
-			IndentStyle:				lsutil.IndentStyleSmart,
-			TrimTrailingWhitespace:			core.TSTrue,
-			InsertSpaceBeforeTypeAnnotation:	core.TSTrue,
+			TabSize:                         4,
+			IndentSize:                      4,
+			BaseIndentSize:                  0,
+			NewLineCharacter:                "\n",
+			ConvertTabsToSpaces:             core.TSFalse, // Use tabs
+			IndentStyle:                     lsutil.IndentStyleSmart,
+			TrimTrailingWhitespace:          core.TSTrue,
+			InsertSpaceBeforeTypeAnnotation: core.TSTrue,
 		}, "\n")
 
 		// This code previously caused a panic with "strings: negative Repeat count"
@@ -180,8 +180,8 @@ func TestCommentFormatting(t *testing.T) {
 		originalText := "foo\n\t.bar()\n\t// A second call\n\t.baz();"
 
 		sourceFile := parser.ParseSourceFile(ast.SourceFileParseOptions{
-			FileName:	"/test.ts",
-			PathKey:	"/test.ts",
+			FileName: "/test.ts",
+			PathKey:  "/test.ts",
 		}, originalText, core.ScriptKindTS)
 
 		// Apply formatting - should not panic
@@ -196,13 +196,13 @@ func TestCommentFormatting(t *testing.T) {
 	t.Run("multiline comment inside block that opens on first line (issue #2649)", func(t *testing.T) {
 		t.Parallel()
 		ctx := format.WithFormatCodeSettings(t.Context(), lsutil.FormatCodeSettings{
-			TabSize:		4,
-			IndentSize:		4,
-			BaseIndentSize:		0,
-			NewLineCharacter:	"\n",
-			ConvertTabsToSpaces:	core.TSFalse,
-			IndentStyle:		lsutil.IndentStyleSmart,
-			TrimTrailingWhitespace:	core.TSTrue,
+			TabSize:                4,
+			IndentSize:             4,
+			BaseIndentSize:         0,
+			NewLineCharacter:       "\n",
+			ConvertTabsToSpaces:    core.TSFalse,
+			IndentStyle:            lsutil.IndentStyleSmart,
+			TrimTrailingWhitespace: core.TSTrue,
 		}, "\n")
 
 		originalText := `document.addEventListener('DOMContentLoaded', () => {
@@ -211,8 +211,8 @@ func TestCommentFormatting(t *testing.T) {
 });`
 
 		sourceFile := parser.ParseSourceFile(ast.SourceFileParseOptions{
-			FileName:	"/test.js",
-			PathKey:	"/test.js",
+			FileName: "/test.js",
+			PathKey:  "/test.js",
 		}, originalText, core.ScriptKindJS)
 
 		edits := format.FormatDocument(ctx, sourceFile)
@@ -223,13 +223,13 @@ func TestCommentFormatting(t *testing.T) {
 	t.Run("single-line comment inside block that opens on first line (issue #2649)", func(t *testing.T) {
 		t.Parallel()
 		ctx := format.WithFormatCodeSettings(t.Context(), lsutil.FormatCodeSettings{
-			TabSize:		4,
-			IndentSize:		4,
-			BaseIndentSize:		0,
-			NewLineCharacter:	"\n",
-			ConvertTabsToSpaces:	core.TSFalse,
-			IndentStyle:		lsutil.IndentStyleSmart,
-			TrimTrailingWhitespace:	core.TSTrue,
+			TabSize:                4,
+			IndentSize:             4,
+			BaseIndentSize:         0,
+			NewLineCharacter:       "\n",
+			ConvertTabsToSpaces:    core.TSFalse,
+			IndentStyle:            lsutil.IndentStyleSmart,
+			TrimTrailingWhitespace: core.TSTrue,
 		}, "\n")
 
 		originalText := `document.addEventListener('DOMContentLoaded', () => {
@@ -238,8 +238,8 @@ func TestCommentFormatting(t *testing.T) {
 });`
 
 		sourceFile := parser.ParseSourceFile(ast.SourceFileParseOptions{
-			FileName:	"/test.ts",
-			PathKey:	"/test.ts",
+			FileName: "/test.ts",
+			PathKey:  "/test.ts",
 		}, originalText, core.ScriptKindTS)
 
 		edits := format.FormatDocument(ctx, sourceFile)
@@ -254,13 +254,13 @@ func TestFormatSelectionPreservesComments(t *testing.T) {
 	t.Run("format selection should not delete block comment when selection ends inside comment", func(t *testing.T) {
 		t.Parallel()
 		ctx := format.WithFormatCodeSettings(t.Context(), lsutil.FormatCodeSettings{
-			TabSize:		4,
-			IndentSize:		4,
-			BaseIndentSize:		0,
-			NewLineCharacter:	"\n",
-			ConvertTabsToSpaces:	core.TSTrue,
-			IndentStyle:		lsutil.IndentStyleSmart,
-			TrimTrailingWhitespace:	core.TSTrue,
+			TabSize:                4,
+			IndentSize:             4,
+			BaseIndentSize:         0,
+			NewLineCharacter:       "\n",
+			ConvertTabsToSpaces:    core.TSTrue,
+			IndentStyle:            lsutil.IndentStyleSmart,
+			TrimTrailingWhitespace: core.TSTrue,
 		}, "\n")
 
 		// Reproduce: const test/* comment */=5;
@@ -268,14 +268,14 @@ func TestFormatSelectionPreservesComments(t *testing.T) {
 		originalText := `const test/* comment */=5;`
 
 		sourceFile := parser.ParseSourceFile(ast.SourceFileParseOptions{
-			FileName:	"/test.ts",
-			PathKey:	"/test.ts",
+			FileName: "/test.ts",
+			PathKey:  "/test.ts",
 		}, originalText, core.ScriptKindTS)
 
 		// Select a range that starts at the beginning of the line and ends inside the block comment.
 		// This covers `const test/* comment`, stopping before the closing `*/`.
 		commentStart := strings.Index(originalText, "/*")
-		selectionEnd := commentStart + len("/* comment")	// ends inside the comment, before the closing `*/`
+		selectionEnd := commentStart + len("/* comment") // ends inside the comment, before the closing `*/`
 
 		edits := format.FormatSelection(ctx, sourceFile, 0, selectionEnd)
 		formatted := applyBulkEdits(originalText, edits)
@@ -287,25 +287,25 @@ func TestFormatSelectionPreservesComments(t *testing.T) {
 	t.Run("format selection should not delete block comment when selection starts inside comment", func(t *testing.T) {
 		t.Parallel()
 		ctx := format.WithFormatCodeSettings(t.Context(), lsutil.FormatCodeSettings{
-			TabSize:		4,
-			IndentSize:		4,
-			BaseIndentSize:		0,
-			NewLineCharacter:	"\n",
-			ConvertTabsToSpaces:	core.TSTrue,
-			IndentStyle:		lsutil.IndentStyleSmart,
-			TrimTrailingWhitespace:	core.TSTrue,
+			TabSize:                4,
+			IndentSize:             4,
+			BaseIndentSize:         0,
+			NewLineCharacter:       "\n",
+			ConvertTabsToSpaces:    core.TSTrue,
+			IndentStyle:            lsutil.IndentStyleSmart,
+			TrimTrailingWhitespace: core.TSTrue,
 		}, "\n")
 
 		originalText := `const test/* comment */=5;`
 
 		sourceFile := parser.ParseSourceFile(ast.SourceFileParseOptions{
-			FileName:	"/test.ts",
-			PathKey:	"/test.ts",
+			FileName: "/test.ts",
+			PathKey:  "/test.ts",
 		}, originalText, core.ScriptKindTS)
 
 		// Select from inside the comment to the end
 		commentStart := strings.Index(originalText, "/*")
-		selectionStart := commentStart + 3	// inside the comment
+		selectionStart := commentStart + 3 // inside the comment
 
 		edits := format.FormatSelection(ctx, sourceFile, selectionStart, len(originalText))
 		formatted := applyBulkEdits(originalText, edits)
@@ -317,21 +317,21 @@ func TestFormatSelectionPreservesComments(t *testing.T) {
 	t.Run("full document format should preserve block comment and add spaces", func(t *testing.T) {
 		t.Parallel()
 		ctx := format.WithFormatCodeSettings(t.Context(), lsutil.FormatCodeSettings{
-			TabSize:					4,
-			IndentSize:					4,
-			BaseIndentSize:					0,
-			NewLineCharacter:				"\n",
-			ConvertTabsToSpaces:				core.TSTrue,
-			IndentStyle:					lsutil.IndentStyleSmart,
-			TrimTrailingWhitespace:				core.TSTrue,
-			InsertSpaceBeforeAndAfterBinaryOperators:	core.TSTrue,
+			TabSize:                                  4,
+			IndentSize:                               4,
+			BaseIndentSize:                           0,
+			NewLineCharacter:                         "\n",
+			ConvertTabsToSpaces:                      core.TSTrue,
+			IndentStyle:                              lsutil.IndentStyleSmart,
+			TrimTrailingWhitespace:                   core.TSTrue,
+			InsertSpaceBeforeAndAfterBinaryOperators: core.TSTrue,
 		}, "\n")
 
 		originalText := `const test/* comment */=5;`
 
 		sourceFile := parser.ParseSourceFile(ast.SourceFileParseOptions{
-			FileName:	"/test.ts",
-			PathKey:	"/test.ts",
+			FileName: "/test.ts",
+			PathKey:  "/test.ts",
 		}, originalText, core.ScriptKindTS)
 
 		edits := format.FormatDocument(ctx, sourceFile)
@@ -348,14 +348,14 @@ func TestSliceBoundsPanic(t *testing.T) {
 	t.Run("format code with trailing semicolon should not panic", func(t *testing.T) {
 		t.Parallel()
 		ctx := format.WithFormatCodeSettings(t.Context(), lsutil.FormatCodeSettings{
-			TabSize:				4,
-			IndentSize:				4,
-			BaseIndentSize:				4,
-			NewLineCharacter:			"\n",
-			ConvertTabsToSpaces:			core.TSTrue,
-			IndentStyle:				lsutil.IndentStyleSmart,
-			TrimTrailingWhitespace:			core.TSTrue,
-			InsertSpaceBeforeTypeAnnotation:	core.TSTrue,
+			TabSize:                         4,
+			IndentSize:                      4,
+			BaseIndentSize:                  4,
+			NewLineCharacter:                "\n",
+			ConvertTabsToSpaces:             core.TSTrue,
+			IndentStyle:                     lsutil.IndentStyleSmart,
+			TrimTrailingWhitespace:          core.TSTrue,
+			InsertSpaceBeforeTypeAnnotation: core.TSTrue,
 		}, "\n")
 
 		// Code from the issue that causes slice bounds panic
@@ -365,8 +365,8 @@ func TestSliceBoundsPanic(t *testing.T) {
 `
 
 		sourceFile := parser.ParseSourceFile(ast.SourceFileParseOptions{
-			FileName:	"/test.ts",
-			PathKey:	"/test.ts",
+			FileName: "/test.ts",
+			PathKey:  "/test.ts",
 		}, originalText, core.ScriptKindTS)
 
 		// This should not panic

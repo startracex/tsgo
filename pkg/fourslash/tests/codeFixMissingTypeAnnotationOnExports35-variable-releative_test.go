@@ -18,9 +18,9 @@ export const exported = foo;`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Add annotation of type 'typeof foo'",
+		Description: "Add annotation of type 'typeof foo'",
 		NewFileContent: `const foo = { a: 1 }
 export const exported: typeof foo = foo;`,
-		Index:	1,
+		Index: 1,
 	})
 }

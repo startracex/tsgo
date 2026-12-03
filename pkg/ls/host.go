@@ -9,8 +9,8 @@ import (
 )
 
 type WorkspaceFolder struct {
-	Path	tspath.RootedDirectoryPath
-	Name	string
+	Path tspath.RootedDirectoryPath
+	Name string
 }
 
 type Host interface {

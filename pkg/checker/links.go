@@ -11,12 +11,12 @@ import (
 // chunks of 256 IDs from a central atomic counter, ensuring that each block of 256 IDs is consecutive and
 // causing Node or Symbol links to be densely packed within a single page.
 
-const maxPageLinkCount = 0x100_0000	// 16M
+const maxPageLinkCount = 0x100_0000 // 16M
 
 type nodeLinkStore[V any] struct {
-	gen	ast.NodeIdGenerator
-	links	core.LinkStore[uint64, V]
-	pages	core.PagedLinkStore[V]
+	gen   ast.NodeIdGenerator
+	links core.LinkStore[uint64, V]
+	pages core.PagedLinkStore[V]
 }
 
 func (s *nodeLinkStore[V]) Get(node *ast.Node) *V {
@@ -40,9 +40,9 @@ func (s *nodeLinkStore[V]) TryGet(node *ast.Node) *V {
 }
 
 type symbolLinkStore[V any] struct {
-	gen	ast.SymbolIdGenerator
-	links	core.LinkStore[uint64, V]
-	pages	core.PagedLinkStore[V]
+	gen   ast.SymbolIdGenerator
+	links core.LinkStore[uint64, V]
+	pages core.PagedLinkStore[V]
 }
 
 func (s *symbolLinkStore[V]) Get(symbol *ast.Symbol) *V {

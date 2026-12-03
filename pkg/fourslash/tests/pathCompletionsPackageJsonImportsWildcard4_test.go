@@ -38,91 +38,91 @@ import { } from "/**/";`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Unsorted: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"#blah.js",
-					Kind:	new(lsproto.CompletionItemKindFile),
-					Detail:	new("#blah.js"),
+					Label:  "#blah.js",
+					Kind:   new(lsproto.CompletionItemKindFile),
+					Detail: new("#blah.js"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"#index.js",
-					Kind:	new(lsproto.CompletionItemKindFile),
-					Detail:	new("#index.js"),
+					Label:  "#index.js",
+					Kind:   new(lsproto.CompletionItemKindFile),
+					Detail: new("#index.js"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"#foo",
-					Kind:	new(lsproto.CompletionItemKindFolder),
-					Detail:	new("#foo"),
+					Label:  "#foo",
+					Kind:   new(lsproto.CompletionItemKindFolder),
+					Detail: new("#foo"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"#subfolder",
-					Kind:	new(lsproto.CompletionItemKindFolder),
-					Detail:	new("#subfolder"),
+					Label:  "#subfolder",
+					Kind:   new(lsproto.CompletionItemKindFolder),
+					Detail: new("#subfolder"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"#bar",
-					Kind:	new(lsproto.CompletionItemKindFolder),
-					Detail:	new("#bar"),
+					Label:  "#bar",
+					Kind:   new(lsproto.CompletionItemKindFolder),
+					Detail: new("#bar"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"#exact-match",
-					Kind:	new(lsproto.CompletionItemKindFile),
-					Detail:	new("#exact-match.d.ts"),
+					Label:  "#exact-match",
+					Kind:   new(lsproto.CompletionItemKindFile),
+					Detail: new("#exact-match.d.ts"),
 				},
 			},
 		},
 	})
 	f.Insert(t, "#foo/")
 	f.VerifyCompletions(t, nil, &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Unsorted: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"blah.js",
-					Kind:	new(lsproto.CompletionItemKindFile),
-					Detail:	new("blah.js"),
+					Label:  "blah.js",
+					Kind:   new(lsproto.CompletionItemKindFile),
+					Detail: new("blah.js"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"index.js",
-					Kind:	new(lsproto.CompletionItemKindFile),
-					Detail:	new("index.js"),
+					Label:  "index.js",
+					Kind:   new(lsproto.CompletionItemKindFile),
+					Detail: new("index.js"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"foo",
-					Kind:	new(lsproto.CompletionItemKindFolder),
-					Detail:	new("foo"),
+					Label:  "foo",
+					Kind:   new(lsproto.CompletionItemKindFolder),
+					Detail: new("foo"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"subfolder",
-					Kind:	new(lsproto.CompletionItemKindFolder),
-					Detail:	new("subfolder"),
+					Label:  "subfolder",
+					Kind:   new(lsproto.CompletionItemKindFolder),
+					Detail: new("subfolder"),
 				},
 			},
 		},
 	})
 	f.Insert(t, "foo/")
 	f.VerifyCompletions(t, nil, &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Unsorted: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"onlyInFooFolder.js",
-					Kind:	new(lsproto.CompletionItemKindFile),
-					Detail:	new("onlyInFooFolder.js"),
+					Label:  "onlyInFooFolder.js",
+					Kind:   new(lsproto.CompletionItemKindFile),
+					Detail: new("onlyInFooFolder.js"),
 				},
 			},
 		},

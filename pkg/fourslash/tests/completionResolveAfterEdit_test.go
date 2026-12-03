@@ -58,24 +58,24 @@ export const u = 1;
 
 	f.VerifyCompletions(t, "a", &fourslash.CompletionsExpectedList{
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"u",
-					InsertText:	new(`import { u } from "./a";`),
+					Label:      "u",
+					InsertText: new(`import { u } from "./a";`),
 					Data: &lsproto.CompletionItemData{
 						AutoImport: &lsproto.AutoImportFix{ModuleSpecifier: "./a"},
 					},
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	`import { u } from "./a";`,
-							Range:		f.Ranges()[0].LSRange,
+							NewText: `import { u } from "./a";`,
+							Range:   f.Ranges()[0].LSRange,
 						},
 					},
-					AdditionalTextEdits:	fourslash.NoTextEdits,
+					AdditionalTextEdits: fourslash.NoTextEdits,
 				},
 			},
 		},

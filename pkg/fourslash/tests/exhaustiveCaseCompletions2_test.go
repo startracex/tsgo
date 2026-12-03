@@ -40,43 +40,43 @@ switch (u) {
 	}), content)
 	defer done()
 	f.VerifyCompletions(t, "1", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:			"case 1: ...",
-					InsertText:		new("case 1:$1\ncase E.A:$2\ncase E.B:$3"),
-					InsertTextFormat:	new(lsproto.InsertTextFormatSnippet),
-					SortText:		new(string(ls.SortTextGlobalsOrKeywords)),
-					AdditionalTextEdits:	fourslash.AnyTextEdits,
+					Label:               "case 1: ...",
+					InsertText:          new("case 1:$1\ncase E.A:$2\ncase E.B:$3"),
+					InsertTextFormat:    new(lsproto.InsertTextFormatSnippet),
+					SortText:            new(string(ls.SortTextGlobalsOrKeywords)),
+					AdditionalTextEdits: fourslash.AnyTextEdits,
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, "2", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:			"case d.E.A: ...",
-					InsertText:		new("case d.E.A:$1\ncase d.E.B:$2\ncase d.E.C:$3"),
-					InsertTextFormat:	new(lsproto.InsertTextFormatSnippet),
-					SortText:		new(string(ls.SortTextGlobalsOrKeywords)),
+					Label:            "case d.E.A: ...",
+					InsertText:       new("case d.E.A:$1\ncase d.E.B:$2\ncase d.E.C:$3"),
+					InsertTextFormat: new(lsproto.InsertTextFormatSnippet),
+					SortText:         new(string(ls.SortTextGlobalsOrKeywords)),
 				},
 			},
 		},
 	})
 	f.VerifyApplyCodeActionFromCompletion(t, new("1"), &fourslash.ApplyCodeActionFromCompletionOptions{
-		Name:	"case 1: ...",
-		Source:	"SwitchCases/",
+		Name:   "case 1: ...",
+		Source: "SwitchCases/",
 		NewFileContent: new(`import { E, u } from "./dep";
 switch (u) {
     case

@@ -6,9 +6,9 @@ import (
 )
 
 type SyncMap[K comparable, V any] struct {
-	_	[0]K
-	_	[0]V
-	m	sync.Map
+	_ [0]K
+	_ [0]V
+	m sync.Map
 }
 
 func (s *SyncMap[K, V]) Load(key K) (value V, ok bool) {

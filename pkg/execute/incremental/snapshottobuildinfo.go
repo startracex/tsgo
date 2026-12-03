@@ -20,18 +20,18 @@ func snapshotToBuildInfo(snapshot *snapshot, program *compiler.Program, buildInf
 		return nil, err
 	}
 	buildInfo := &BuildInfo{
-		Version:			core.Version(),
-		ContentMapperIdentities:	contentMapperIdentities,
+		Version:                 core.Version(),
+		ContentMapperIdentities: contentMapperIdentities,
 	}
 	to := &toBuildInfo{
-		snapshot:			snapshot,
-		program:			program,
-		buildInfo:			buildInfo,
-		buildInfoDirectory:		buildInfoFileName.Directory(),
-		caseSensitivity:		program.CaseSensitivity(),
-		fileNameToFileId:		make(map[tspath.PathKey]BuildInfoFileId),
-		fileNamesToFileIdListId:	make(map[string]BuildInfoFileIdListId),
-		roots:				make(map[*ast.SourceFile]tspath.PathKey),
+		snapshot:                snapshot,
+		program:                 program,
+		buildInfo:               buildInfo,
+		buildInfoDirectory:      buildInfoFileName.Directory(),
+		caseSensitivity:         program.CaseSensitivity(),
+		fileNameToFileId:        make(map[tspath.PathKey]BuildInfoFileId),
+		fileNamesToFileIdListId: make(map[string]BuildInfoFileIdListId),
+		roots:                   make(map[*ast.SourceFile]tspath.PathKey),
 	}
 
 	if snapshot.options.IsIncremental() {
@@ -58,14 +58,14 @@ func snapshotToBuildInfo(snapshot *snapshot, program *compiler.Program, buildInf
 }
 
 type toBuildInfo struct {
-	snapshot		*snapshot
-	program			*compiler.Program
-	buildInfo		*BuildInfo
-	buildInfoDirectory	tspath.RootedDirectoryPath
-	caseSensitivity		tspath.CaseSensitivity
-	fileNameToFileId	map[tspath.PathKey]BuildInfoFileId
-	fileNamesToFileIdListId	map[string]BuildInfoFileIdListId
-	roots			map[*ast.SourceFile]tspath.PathKey
+	snapshot                *snapshot
+	program                 *compiler.Program
+	buildInfo               *BuildInfo
+	buildInfoDirectory      tspath.RootedDirectoryPath
+	caseSensitivity         tspath.CaseSensitivity
+	fileNameToFileId        map[tspath.PathKey]BuildInfoFileId
+	fileNamesToFileIdListId map[string]BuildInfoFileIdListId
+	roots                   map[*ast.SourceFile]tspath.PathKey
 }
 
 func (t *toBuildInfo) relativeToBuildInfo(path tspath.RootedPath) string {
@@ -160,22 +160,22 @@ func (t *toBuildInfo) toBuildInfoDiagnosticsFromFileNameDiagnostics(diagnostics 
 			file = t.toFileId(d.file)
 		}
 		return &BuildInfoDiagnostic{
-			File:			file,
-			NoFile:			d.noFile,
-			Pos:			d.pos,
-			End:			d.end,
-			Code:			d.code,
-			Category:		d.category,
-			Source:			d.source,
-			MessageText:		d.messageText,
-			MessageKey:		d.messageKey,
-			MessageArgs:		d.messageArgs,
-			MessageChain:		t.toBuildInfoDiagnosticsFromFileNameDiagnostics(d.messageChain),
-			RelatedInformation:	t.toBuildInfoDiagnosticsFromFileNameDiagnostics(d.relatedInformation),
-			ReportsUnnecessary:	d.reportsUnnecessary,
-			ReportsDeprecated:	d.reportsDeprecated,
-			SkippedOnNoEmit:	d.skippedOnNoEmit,
-			RepopulateInfo:		toBuildInfoRepopulateInfo(d.repopulateInfo),
+			File:               file,
+			NoFile:             d.noFile,
+			Pos:                d.pos,
+			End:                d.end,
+			Code:               d.code,
+			Category:           d.category,
+			Source:             d.source,
+			MessageText:        d.messageText,
+			MessageKey:         d.messageKey,
+			MessageArgs:        d.messageArgs,
+			MessageChain:       t.toBuildInfoDiagnosticsFromFileNameDiagnostics(d.messageChain),
+			RelatedInformation: t.toBuildInfoDiagnosticsFromFileNameDiagnostics(d.relatedInformation),
+			ReportsUnnecessary: d.reportsUnnecessary,
+			ReportsDeprecated:  d.reportsDeprecated,
+			SkippedOnNoEmit:    d.skippedOnNoEmit,
+			RepopulateInfo:     toBuildInfoRepopulateInfo(d.repopulateInfo),
 		}
 	})
 }
@@ -190,22 +190,22 @@ func (t *toBuildInfo) toBuildInfoDiagnosticsFromDiagnostics(filePath tspath.Path
 			file = t.toFileId(d.File().PathKey())
 		}
 		return &BuildInfoDiagnostic{
-			File:			file,
-			NoFile:			noFile,
-			Pos:			d.Loc().Pos(),
-			End:			d.Loc().End(),
-			Code:			d.Code(),
-			Category:		d.Category(),
-			Source:			d.Source(),
-			MessageText:		d.MessageText(),
-			MessageKey:		d.MessageKey(),
-			MessageArgs:		d.MessageArgs(),
-			MessageChain:		t.toBuildInfoDiagnosticsFromDiagnostics(filePath, d.MessageChain()),
-			RelatedInformation:	t.toBuildInfoDiagnosticsFromDiagnostics(filePath, d.RelatedInformation()),
-			ReportsUnnecessary:	d.ReportsUnnecessary(),
-			ReportsDeprecated:	d.ReportsDeprecated(),
-			SkippedOnNoEmit:	d.SkippedOnNoEmit(),
-			RepopulateInfo:		toBuildInfoRepopulateInfo(d.RepopulateInfo()),
+			File:               file,
+			NoFile:             noFile,
+			Pos:                d.Loc().Pos(),
+			End:                d.Loc().End(),
+			Code:               d.Code(),
+			Category:           d.Category(),
+			Source:             d.Source(),
+			MessageText:        d.MessageText(),
+			MessageKey:         d.MessageKey(),
+			MessageArgs:        d.MessageArgs(),
+			MessageChain:       t.toBuildInfoDiagnosticsFromDiagnostics(filePath, d.MessageChain()),
+			RelatedInformation: t.toBuildInfoDiagnosticsFromDiagnostics(filePath, d.RelatedInformation()),
+			ReportsUnnecessary: d.ReportsUnnecessary(),
+			ReportsDeprecated:  d.ReportsDeprecated(),
+			SkippedOnNoEmit:    d.SkippedOnNoEmit(),
+			RepopulateInfo:     toBuildInfoRepopulateInfo(d.RepopulateInfo()),
 		}
 	})
 }
@@ -215,24 +215,24 @@ func toBuildInfoRepopulateInfo(info *ast.RepopulateDiagnosticInfo) *BuildInfoRep
 		return nil
 	}
 	return &BuildInfoRepopulateInfo{
-		Kind:			info.Kind,
-		ModuleReference:	info.ModuleReference,
-		Mode:			info.Mode,
-		PackageName:		info.PackageName,
+		Kind:            info.Kind,
+		ModuleReference: info.ModuleReference,
+		Mode:            info.Mode,
+		PackageName:     info.PackageName,
 	}
 }
 
 func (t *toBuildInfo) toBuildInfoDiagnosticsOfFile(filePath tspath.PathKey, diags *DiagnosticsOrBuildInfoDiagnosticsWithFileName) *BuildInfoDiagnosticsOfFile {
 	if len(diags.diagnostics) > 0 {
 		return &BuildInfoDiagnosticsOfFile{
-			FileId:		t.toFileId(filePath),
-			Diagnostics:	t.toBuildInfoDiagnosticsFromDiagnostics(filePath, diags.diagnostics),
+			FileId:      t.toFileId(filePath),
+			Diagnostics: t.toBuildInfoDiagnosticsFromDiagnostics(filePath, diags.diagnostics),
 		}
 	}
 	if len(diags.buildInfoDiagnostics) > 0 {
 		return &BuildInfoDiagnosticsOfFile{
-			FileId:		t.toFileId(filePath),
-			Diagnostics:	t.toBuildInfoDiagnosticsFromFileNameDiagnostics(diags.buildInfoDiagnostics),
+			FileId:      t.toFileId(filePath),
+			Diagnostics: t.toBuildInfoDiagnosticsFromFileNameDiagnostics(diags.buildInfoDiagnostics),
 		}
 	}
 	return nil
@@ -313,8 +313,8 @@ func (t *toBuildInfo) setRootOfIncrementalProgram() {
 		}
 		if root != resolved {
 			t.buildInfo.ResolvedRoot = append(t.buildInfo.ResolvedRoot, &BuildInfoResolvedRoot{
-				Resolved:	resolved,
-				Root:		root,
+				Resolved: resolved,
+				Root:     root,
 			})
 		}
 	}
@@ -343,8 +343,8 @@ func (t *toBuildInfo) setReferencedMap() {
 	t.buildInfo.ReferencedMap = core.Map(keys, func(filePath tspath.PathKey) *BuildInfoReferenceMapEntry {
 		references, _ := t.snapshot.referencedMap.getReferences(filePath)
 		return &BuildInfoReferenceMapEntry{
-			FileId:		t.toFileId(filePath),
-			FileIdListId:	t.toFileIdListId(references),
+			FileId:       t.toFileId(filePath),
+			FileIdListId: t.toFileIdListId(references),
 		}
 	})
 }
@@ -395,8 +395,8 @@ func (t *toBuildInfo) setAffectedFilesPendingEmit() {
 		}
 		pendingEmit, _ := t.snapshot.affectedFilesPendingEmit.Load(filePath)
 		t.buildInfo.AffectedFilesPendingEmit = append(t.buildInfo.AffectedFilesPendingEmit, &BuildInfoFilePendingEmit{
-			FileId:		t.toFileId(filePath),
-			EmitKind:	core.IfElse(pendingEmit == fullEmitKind, 0, pendingEmit),
+			FileId:   t.toFileId(filePath),
+			EmitKind: core.IfElse(pendingEmit == fullEmitKind, 0, pendingEmit),
 		})
 	}
 }

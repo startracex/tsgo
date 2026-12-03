@@ -15,8 +15,8 @@ import (
 func ParseTypeScript(text string, jsx bool) *ast.SourceFile {
 	fileName := tspath.RootedFilePathFromNormalized(core.IfElse(jsx, "/main.tsx", "/main.ts"))
 	file := parser.ParseSourceFile(ast.SourceFileParseOptions{
-		FileName:	fileName,
-		PathKey:	tspath.CaseSensitive.PathKey(tspath.RootedPath(fileName)),
+		FileName: fileName,
+		PathKey:  tspath.CaseSensitive.PathKey(tspath.RootedPath(fileName)),
 	}, text, core.GetScriptKindFromFileName(fileName))
 	return file
 }

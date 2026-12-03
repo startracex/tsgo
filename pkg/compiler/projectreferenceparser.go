@@ -12,9 +12,9 @@ import (
 )
 
 type projectReferenceParseTask struct {
-	configName	tspath.RootedFilePath
-	resolved	*tsoptions.ParsedCommandLine
-	subTasks	[]*projectReferenceParseTask
+	configName tspath.RootedFilePath
+	resolved   *tsoptions.ParsedCommandLine
+	subTasks   []*projectReferenceParseTask
 }
 
 func (t *projectReferenceParseTask) parse(ctx context.Context, projectReferenceParser *projectReferenceParser) {
@@ -41,9 +41,9 @@ func createProjectReferenceParseTasks(projectReferences []tspath.RootedFilePath)
 }
 
 type projectReferenceParser struct {
-	loader		*fileLoader
-	wg		core.WorkGroup
-	tasksByFileName	collections.SyncMap[tspath.PathKey, *projectReferenceParseTask]
+	loader          *fileLoader
+	wg              core.WorkGroup
+	tasksByFileName collections.SyncMap[tspath.PathKey, *projectReferenceParseTask]
 }
 
 func (p *projectReferenceParser) parse(ctx context.Context, tasks []*projectReferenceParseTask) {

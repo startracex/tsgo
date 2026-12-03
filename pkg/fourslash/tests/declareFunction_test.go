@@ -17,9 +17,9 @@ declare function`
 	defer done()
 	f.VerifyWorkspaceSymbol(t, []*fourslash.VerifyWorkspaceSymbolCase{
 		{
-			Pattern:	"",
-			Preferences:	nil,
-			Exact:		new([]*lsproto.SymbolInformation{}),
+			Pattern:     "",
+			Preferences: nil,
+			Exact:       new([]*lsproto.SymbolInformation{}),
 		},
 	})
 }

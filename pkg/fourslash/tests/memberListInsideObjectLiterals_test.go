@@ -38,35 +38,35 @@ func TestMemberListInsideObjectLiterals(t *testing.T) {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, []string{"1", "3", "4"}, &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"x1",
-					Detail:	new("(property) MyPoint.x1: number"),
+					Label:  "x1",
+					Detail: new("(property) MyPoint.x1: number"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"y1",
-					Detail:	new("(property) MyPoint.y1: number"),
+					Label:  "y1",
+					Detail: new("(property) MyPoint.y1: number"),
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, []string{"2"}, &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"y1",
-					Detail:	new("(property) MyPoint.y1: number"),
+					Label:  "y1",
+					Detail: new("(property) MyPoint.y1: number"),
 				},
 			},
 		},

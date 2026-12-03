@@ -25,11 +25,11 @@ var someVariable;`
 	defer done()
 	f.GoToMarker(t, "$")
 	f.VerifyCompletions(t, nil, &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{".", ",", ";"},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{".", ",", ";"},
+			EditRange:        Ignored,
 		},
-		Items:	&fourslash.CompletionsExpectedItems{},
+		Items: &fourslash.CompletionsExpectedItems{},
 	})
 }

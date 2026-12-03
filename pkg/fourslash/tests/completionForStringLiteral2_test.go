@@ -25,37 +25,37 @@ p["[|/*3*/|]"];`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "1", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"bar",
+					Label: "bar",
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"bar",
-							Range:		f.Ranges()[0].LSRange,
+							NewText: "bar",
+							Range:   f.Ranges()[0].LSRange,
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"foo",
+					Label: "foo",
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"foo",
-							Range:		f.Ranges()[0].LSRange,
+							NewText: "foo",
+							Range:   f.Ranges()[0].LSRange,
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"some other name",
+					Label: "some other name",
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"some other name",
-							Range:		f.Ranges()[0].LSRange,
+							NewText: "some other name",
+							Range:   f.Ranges()[0].LSRange,
 						},
 					},
 				},
@@ -63,10 +63,10 @@ p["[|/*3*/|]"];`
 		},
 	})
 	f.VerifyCompletions(t, "2", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
@@ -77,19 +77,19 @@ p["[|/*3*/|]"];`
 		},
 	})
 	f.VerifyCompletions(t, "3", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"a",
+					Label: "a",
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"a",
-							Range:		f.Ranges()[1].LSRange,
+							NewText: "a",
+							Range:   f.Ranges()[1].LSRange,
 						},
 					},
 				},

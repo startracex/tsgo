@@ -51,27 +51,27 @@ import { } from "/**/";`
 	defer done()
 	f.MarkTestAsStradaServer()
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Unsorted: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"#blah",
-					Kind:	new(lsproto.CompletionItemKindFile),
-					Detail:	new("#blah.ts"),
+					Label:  "#blah",
+					Kind:   new(lsproto.CompletionItemKindFile),
+					Detail: new("#blah.ts"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"#index",
-					Kind:	new(lsproto.CompletionItemKindFile),
-					Detail:	new("#index.ts"),
+					Label:  "#index",
+					Kind:   new(lsproto.CompletionItemKindFile),
+					Detail: new("#index.ts"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"#arguments",
-					Kind:	new(lsproto.CompletionItemKindFile),
-					Detail:	new("#arguments.d.ts"),
+					Label:  "#arguments",
+					Kind:   new(lsproto.CompletionItemKindFile),
+					Detail: new("#arguments.d.ts"),
 				},
 			},
 		},

@@ -24,7 +24,7 @@ c;`
 	defer done()
 	f.GoToFile(t, "/main.ts")
 	f.VerifyCodeFixAll(t, fourslash.VerifyCodeFixAllOptions{
-		FixID:	"fixMissingImport",
+		FixID: "fixMissingImport",
 		NewFileContent: `import { a } from "./a";
 import { b } from "./b";
 import { c } from "./c";

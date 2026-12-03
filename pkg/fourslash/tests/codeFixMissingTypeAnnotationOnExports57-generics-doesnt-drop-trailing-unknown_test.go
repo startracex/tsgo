@@ -20,11 +20,11 @@ export const s = new Set([x]);
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Add annotation of type 'Set<unknown>'",
+		Description: "Add annotation of type 'Set<unknown>'",
 		NewFileContent: `
 let x: unknown;
 export const s: Set<unknown> = new Set([x]);
 `,
-		Index:	0,
+		Index: 0,
 	})
 }

@@ -300,8 +300,8 @@ func TestProjectReferencesProgram(t *testing.T) {
 		assert.NilError(t, err)
 		session.DidChangeWatchedFiles(context.Background(), []*lsproto.FileEvent{
 			{
-				Type:	lsproto.FileChangeTypeCreated,
-				Uri:	"file:///user/username/projects/myproject/dependency/fns2.ts",
+				Type: lsproto.FileChangeTypeCreated,
+				Uri:  "file:///user/username/projects/myproject/dependency/fns2.ts",
 			},
 		})
 
@@ -343,7 +343,7 @@ func TestProjectReferencesProgram(t *testing.T) {
 					"composite": true
 				}
 			}`,
-			"/user/username/projects/myproject/other/other.ts":	`export const y = 1;`,
+			"/user/username/projects/myproject/other/other.ts": `export const y = 1;`,
 		}
 
 		session, utils := projecttestutil.Setup(files)
@@ -372,8 +372,8 @@ func TestProjectReferencesProgram(t *testing.T) {
 		assert.NilError(t, err)
 		session.DidChangeWatchedFiles(context.Background(), []*lsproto.FileEvent{
 			{
-				Type:	lsproto.FileChangeTypeChanged,
-				Uri:	"file:///user/username/projects/myproject/main/tsconfig.json",
+				Type: lsproto.FileChangeTypeChanged,
+				Uri:  "file:///user/username/projects/myproject/main/tsconfig.json",
 			},
 		})
 		_, err = session.GetLanguageService(context.Background(), mainURI)
@@ -403,8 +403,8 @@ func TestProjectReferencesProgram(t *testing.T) {
 		assert.NilError(t, err)
 		session.DidChangeWatchedFiles(context.Background(), []*lsproto.FileEvent{
 			{
-				Type:	lsproto.FileChangeTypeChanged,
-				Uri:	"file:///user/username/projects/myproject/dependency/tsconfig.json",
+				Type: lsproto.FileChangeTypeChanged,
+				Uri:  "file:///user/username/projects/myproject/dependency/tsconfig.json",
 			},
 		})
 		_, err = session.GetLanguageService(context.Background(), otherURI)
@@ -466,9 +466,9 @@ func filesForSymlinkReferences(preserveSymlinks bool, scope string) (files map[s
 			foo();
 			bar();
 		`, scope, scope),
-		bFoo:	`export function foo() { }`,
-		bBar:	`export function bar() { }`,
-		fmt.Sprintf(`/user/username/projects/myproject/node_modules/%sb`, scope):	vfstest.Symlink("/user/username/projects/myproject/packages/B"),
+		bFoo: `export function foo() { }`,
+		bBar: `export function bar() { }`,
+		fmt.Sprintf(`/user/username/projects/myproject/node_modules/%sb`, scope): vfstest.Symlink("/user/username/projects/myproject/packages/B"),
 	}
 	addConfigForPackage(files, "A", preserveSymlinks, []string{"../B"})
 	addConfigForPackage(files, "B", preserveSymlinks, nil)
@@ -480,16 +480,16 @@ func filesForSymlinkReferencesInSubfolder(preserveSymlinks bool, scope string) (
 	bFoo = "/user/username/projects/myproject/packages/B/src/foo.ts"
 	bBar = "/user/username/projects/myproject/packages/B/src/bar/foo.ts"
 	files = map[string]any{
-		"/user/username/projects/myproject/packages/B/package.json":	`{}`,
+		"/user/username/projects/myproject/packages/B/package.json": `{}`,
 		"/user/username/projects/myproject/packages/A/src/test.ts": fmt.Sprintf(`
 			import { foo } from '%sb/lib/foo';
 			import { bar } from '%sb/lib/bar/foo';
 			foo();
 			bar();
 		`, scope, scope),
-		bFoo:	`export function foo() { }`,
-		bBar:	`export function bar() { }`,
-		fmt.Sprintf(`/user/username/projects/myproject/node_modules/%sb`, scope):	vfstest.Symlink("/user/username/projects/myproject/packages/B"),
+		bFoo: `export function foo() { }`,
+		bBar: `export function bar() { }`,
+		fmt.Sprintf(`/user/username/projects/myproject/node_modules/%sb`, scope): vfstest.Symlink("/user/username/projects/myproject/packages/B"),
 	}
 	addConfigForPackage(files, "A", preserveSymlinks, []string{"../B"})
 	addConfigForPackage(files, "B", preserveSymlinks, nil)
@@ -508,8 +508,8 @@ func filesForDirectorySubpathSymlinkReferences(scope string) (files map[string]a
 			import { helper } from "%sb/lib/File";
 			export const result: number = helper();
 		`, scope),
-		bFile:	`export function helper(): number { return 1; }`,
-		fmt.Sprintf("/user/username/projects/myproject/node_modules/%sb", scope):	vfstest.Symlink("/user/username/projects/myproject/packages/b"),
+		bFile: `export function helper(): number { return 1; }`,
+		fmt.Sprintf("/user/username/projects/myproject/node_modules/%sb", scope): vfstest.Symlink("/user/username/projects/myproject/packages/b"),
 	}
 	addConfigForPackage(files, "a", false, []string{"../b"})
 	addConfigForPackage(files, "b", false, nil)
@@ -518,9 +518,9 @@ func filesForDirectorySubpathSymlinkReferences(scope string) (files map[string]a
 
 func addConfigForPackage(files map[string]any, packageName string, preserveSymlinks bool, references []string) {
 	compilerOptions := map[string]any{
-		"outDir":	"lib",
-		"rootDir":	"src",
-		"composite":	true,
+		"outDir":    "lib",
+		"rootDir":   "src",
+		"composite": true,
 	}
 	if preserveSymlinks {
 		compilerOptions["preserveSymlinks"] = true
@@ -532,8 +532,8 @@ func addConfigForPackage(files map[string]any, packageName string, preserveSymli
 		})
 	}
 	files[fmt.Sprintf("/user/username/projects/myproject/packages/%s/tsconfig.json", packageName)] = core.Must(core.StringifyJson(map[string]any{
-		"compilerOptions":	compilerOptions,
-		"include":		[]string{"src"},
-		"references":		referencesToAdd,
+		"compilerOptions": compilerOptions,
+		"include":         []string{"src"},
+		"references":      referencesToAdd,
 	}, "    ", "  "))
 }

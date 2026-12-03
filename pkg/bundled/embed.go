@@ -132,14 +132,14 @@ func (vfs *wrappedFS) Chtimes(path tspath.RootedPath, aTime time.Time, mTime tim
 }
 
 type fileInfo struct {
-	mode	fs.FileMode
-	name	string
-	size	int64
+	mode fs.FileMode
+	name string
+	size int64
 }
 
 var (
-	_	fs.FileInfo	= (*fileInfo)(nil)
-	_	fs.DirEntry	= (*fileInfo)(nil)
+	_ fs.FileInfo = (*fileInfo)(nil)
+	_ fs.DirEntry = (*fileInfo)(nil)
 )
 
 func (fi *fileInfo) IsDir() bool {

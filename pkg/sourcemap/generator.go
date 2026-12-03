@@ -12,67 +12,67 @@ import (
 )
 
 type (
-	SourceIndex	int
-	NameIndex	int
+	SourceIndex int
+	NameIndex   int
 )
 
 const (
-	sourceIndexNotSet	SourceIndex		= -1
-	nameIndexNotSet		NameIndex		= -1
-	notSet			int			= -1
-	notSetUTF16		core.UTF16Offset	= -1
+	sourceIndexNotSet SourceIndex      = -1
+	nameIndexNotSet   NameIndex        = -1
+	notSet            int              = -1
+	notSetUTF16       core.UTF16Offset = -1
 )
 
 type Generator struct {
-	caseSensitivity			tspath.CaseSensitivity
-	file				string
-	sourceRoot			string
-	sourcesDirectoryPath		tspath.RootedDirectoryPath
-	rawSources			[]string
-	sources				[]string
-	sourceToSourceIndexMap		map[string]SourceIndex
-	sourcesContent			[]*string
-	names				[]string
-	nameToNameIndexMap		map[string]NameIndex
-	mappings			strings.Builder
-	lastGeneratedLine		int
-	lastGeneratedCharacter		core.UTF16Offset
-	lastSourceIndex			SourceIndex
-	lastSourceLine			int
-	lastSourceCharacter		core.UTF16Offset
-	lastNameIndex			NameIndex
-	hasLast				bool
-	pendingGeneratedLine		int
-	pendingGeneratedCharacter	core.UTF16Offset
-	pendingSourceIndex		SourceIndex
-	pendingSourceLine		int
-	pendingSourceCharacter		core.UTF16Offset
-	pendingNameIndex		NameIndex
-	hasPending			bool
-	hasPendingSource		bool
-	hasPendingName			bool
+	caseSensitivity           tspath.CaseSensitivity
+	file                      string
+	sourceRoot                string
+	sourcesDirectoryPath      tspath.RootedDirectoryPath
+	rawSources                []string
+	sources                   []string
+	sourceToSourceIndexMap    map[string]SourceIndex
+	sourcesContent            []*string
+	names                     []string
+	nameToNameIndexMap        map[string]NameIndex
+	mappings                  strings.Builder
+	lastGeneratedLine         int
+	lastGeneratedCharacter    core.UTF16Offset
+	lastSourceIndex           SourceIndex
+	lastSourceLine            int
+	lastSourceCharacter       core.UTF16Offset
+	lastNameIndex             NameIndex
+	hasLast                   bool
+	pendingGeneratedLine      int
+	pendingGeneratedCharacter core.UTF16Offset
+	pendingSourceIndex        SourceIndex
+	pendingSourceLine         int
+	pendingSourceCharacter    core.UTF16Offset
+	pendingNameIndex          NameIndex
+	hasPending                bool
+	hasPendingSource          bool
+	hasPendingName            bool
 }
 
 type RawSourceMap struct {
-	Version		int		`json:"version"`
-	File		string		`json:"file"`
-	SourceRoot	string		`json:"sourceRoot,omitzero"`
-	Sources		[]string	`json:"sources"`
-	Names		[]string	`json:"names"`
-	Mappings	string		`json:"mappings"`
-	SourcesContent	[]*string	`json:"sourcesContent,omitzero"`
+	Version        int       `json:"version"`
+	File           string    `json:"file"`
+	SourceRoot     string    `json:"sourceRoot,omitzero"`
+	Sources        []string  `json:"sources"`
+	Names          []string  `json:"names"`
+	Mappings       string    `json:"mappings"`
+	SourcesContent []*string `json:"sourcesContent,omitzero"`
 }
 
 func NewGenerator(file string, sourceRoot string, sourcesDirectoryPath tspath.RootedDirectoryPath, caseSensitivity tspath.CaseSensitivity) *Generator {
 	return &Generator{
-		file:			file,
-		sourceRoot:		sourceRoot,
-		sourcesDirectoryPath:	sourcesDirectoryPath,
-		caseSensitivity:	caseSensitivity,
+		file:                 file,
+		sourceRoot:           sourceRoot,
+		sourcesDirectoryPath: sourcesDirectoryPath,
+		caseSensitivity:      caseSensitivity,
 	}
 }
 
-func (gen *Generator) Sources() []string	{ return gen.rawSources }
+func (gen *Generator) Sources() []string { return gen.rawSources }
 
 // Adds a source to the source map
 func (gen *Generator) AddSource(fileName tspath.RootedFilePath) SourceIndex {
@@ -166,7 +166,7 @@ func (gen *Generator) appendBase64VLQ(inValue int) {
 
 	// Encode 5 bits at a time starting from least significant bits
 	for {
-		currentDigit := inValue & 31	// 11111
+		currentDigit := inValue & 31 // 11111
 		inValue = inValue >> 5
 		if inValue > 0 {
 			// There are still more digits to decode, set the msb (6th bit)
@@ -334,13 +334,13 @@ func (gen *Generator) RawSourceMap() *RawSourceMap {
 		names = []string{}
 	}
 	return &RawSourceMap{
-		Version:	3,
-		File:		gen.file,
-		SourceRoot:	gen.sourceRoot,
-		Sources:	sources,
-		Names:		names,
-		Mappings:	gen.mappings.String(),
-		SourcesContent:	slices.Clone(gen.sourcesContent),
+		Version:        3,
+		File:           gen.file,
+		SourceRoot:     gen.sourceRoot,
+		Sources:        sources,
+		Names:          names,
+		Mappings:       gen.mappings.String(),
+		SourcesContent: slices.Clone(gen.sourcesContent),
 	}
 }
 

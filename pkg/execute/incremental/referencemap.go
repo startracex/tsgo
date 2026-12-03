@@ -11,9 +11,9 @@ import (
 )
 
 type referenceMap struct {
-	references	collections.SyncMap[tspath.PathKey, *collections.Set[tspath.PathKey]]
-	referencedBy	map[tspath.PathKey]*collections.Set[tspath.PathKey]
-	referenceBy	sync.Once
+	references   collections.SyncMap[tspath.PathKey, *collections.Set[tspath.PathKey]]
+	referencedBy map[tspath.PathKey]*collections.Set[tspath.PathKey]
+	referenceBy  sync.Once
 }
 
 func (r *referenceMap) storeReferences(path tspath.PathKey, refs *collections.Set[tspath.PathKey]) {

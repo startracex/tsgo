@@ -64,30 +64,30 @@ export = Container;`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "1", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:			"parent",
-					InsertText:		new("parent: Container_ | Document_ | undefined;"),
-					FilterText:		new("parent"),
-					AdditionalTextEdits:	fourslash.AnyTextEdits,
+					Label:               "parent",
+					InsertText:          new("parent: Container_ | Document_ | undefined;"),
+					FilterText:          new("parent"),
+					AdditionalTextEdits: fourslash.AnyTextEdits,
 					Data: &lsproto.CompletionItemData{
 						Source: "ClassMemberSnippet/",
 					},
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
+		UserPreferences: &lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
 	})
 	f.VerifyApplyCodeActionFromCompletion(t, new("1"), &fourslash.ApplyCodeActionFromCompletionOptions{
-		Name:		"parent",
-		Source:		"ClassMemberSnippet/",
-		Description:	"Includes imports of types referenced by 'parent'",
+		Name:        "parent",
+		Source:      "ClassMemberSnippet/",
+		Description: "Includes imports of types referenced by 'parent'",
 		NewFileContent: new(`import Document_ from "./document.js";
 import Node from "./node.js";
 
@@ -102,6 +102,6 @@ declare abstract class Container_ extends Node {
 declare class Container extends Container_ {}
 
 export = Container;`),
-		UserPreferences:	&lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
+		UserPreferences: &lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
 	})
 }

@@ -10,19 +10,19 @@ import (
 )
 
 type ParsedBuildCommandLine struct {
-	BuildOptions	*core.BuildOptions	`json:"buildOptions"`
-	CompilerOptions	*core.CompilerOptions	`json:"compilerOptions"`
-	Projects	[]string		`json:"projects"`
-	Errors		[]*ast.Diagnostic	`json:"errors"`
-	Raw		any			`json:"raw"`
+	BuildOptions    *core.BuildOptions    `json:"buildOptions"`
+	CompilerOptions *core.CompilerOptions `json:"compilerOptions"`
+	Projects        []string              `json:"projects"`
+	Errors          []*ast.Diagnostic     `json:"errors"`
+	Raw             any                   `json:"raw"`
 
-	currentDirectory	tspath.RootedDirectoryPath
+	currentDirectory tspath.RootedDirectoryPath
 
-	resolvedProjectPaths		[]tspath.RootedFilePath
-	resolvedProjectPathsOnce	sync.Once
+	resolvedProjectPaths     []tspath.RootedFilePath
+	resolvedProjectPathsOnce sync.Once
 
-	locale		locale.Locale
-	localeOnce	sync.Once
+	locale     locale.Locale
+	localeOnce sync.Once
 }
 
 func (p *ParsedBuildCommandLine) ResolvedProjectPaths() []tspath.RootedFilePath {

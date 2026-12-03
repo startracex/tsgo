@@ -18,41 +18,41 @@ import (
 type getLiteralTextFlags int
 
 const (
-	getLiteralTextFlagsNone					getLiteralTextFlags	= 0
-	getLiteralTextFlagsNeverAsciiEscape			getLiteralTextFlags	= 1 << 0
-	getLiteralTextFlagsJsxAttributeEscape			getLiteralTextFlags	= 1 << 1
-	getLiteralTextFlagsTerminateUnterminatedLiterals	getLiteralTextFlags	= 1 << 2
-	getLiteralTextFlagsAllowNumericSeparator		getLiteralTextFlags	= 1 << 3
+	getLiteralTextFlagsNone                          getLiteralTextFlags = 0
+	getLiteralTextFlagsNeverAsciiEscape              getLiteralTextFlags = 1 << 0
+	getLiteralTextFlagsJsxAttributeEscape            getLiteralTextFlags = 1 << 1
+	getLiteralTextFlagsTerminateUnterminatedLiterals getLiteralTextFlags = 1 << 2
+	getLiteralTextFlagsAllowNumericSeparator         getLiteralTextFlags = 1 << 3
 )
 
 type QuoteChar rune
 
 const (
-	QuoteCharSingleQuote	QuoteChar	= '\''
-	QuoteCharDoubleQuote	QuoteChar	= '"'
-	QuoteCharBacktick	QuoteChar	= '`'
+	QuoteCharSingleQuote QuoteChar = '\''
+	QuoteCharDoubleQuote QuoteChar = '"'
+	QuoteCharBacktick    QuoteChar = '`'
 )
 
 var jsxEscapedCharsMap = map[rune]string{
-	'"':	"&quot;",
-	'\'':	"&apos;",
+	'"':  "&quot;",
+	'\'': "&apos;",
 }
 
 var escapedCharsMap = map[rune]string{
-	'\t':		`\t`,
-	'\v':		`\v`,
-	'\f':		`\f`,
-	'\b':		`\b`,
-	'\r':		`\r`,
-	'\n':		`\n`,
-	'\\':		`\\`,
-	'"':		`\"`,
-	'\'':		`\'`,
-	'`':		"\\`",
-	'$':		`\$`,		// when quoteChar == '`'
-	'\u2028':	`\u2028`,	// lineSeparator
-	'\u2029':	`\u2029`,	// paragraphSeparator
-	'\u0085':	`\u0085`,	// nextLine
+	'\t':     `\t`,
+	'\v':     `\v`,
+	'\f':     `\f`,
+	'\b':     `\b`,
+	'\r':     `\r`,
+	'\n':     `\n`,
+	'\\':     `\\`,
+	'"':      `\"`,
+	'\'':     `\'`,
+	'`':      "\\`",
+	'$':      `\$`,     // when quoteChar == '`'
+	'\u2028': `\u2028`, // lineSeparator
+	'\u2029': `\u2029`, // paragraphSeparator
+	'\u0085': `\u0085`, // nextLine
 }
 
 func encodeJsxCharacterEntity(b *strings.Builder, charCode rune) {
@@ -652,6 +652,12 @@ func isBinaryOperation(node *ast.Node, token ast.Kind) bool {
 		node.AsBinaryExpression().OperatorToken.Kind == token
 }
 
+// Reports whether a node was not produced by the parser, either because it has no
+// source position or because a factory marked it as synthesized.
+func isSynthesizedForEmit(node *ast.Node) bool {
+	return ast.NodeIsSynthesized(node) || node.Flags&ast.NodeFlagsSynthesized != 0
+}
+
 func mixingBinaryOperatorsRequiresParentheses(a ast.Kind, b ast.Kind) bool {
 	if a == ast.KindQuestionQuestionToken {
 		return b == ast.KindAmpersandAmpersandToken || b == ast.KindBarBarToken
@@ -916,18 +922,18 @@ func calculateIndent(text string, pos int, end int) int {
 //
 // Character offsets are measured in UTF-16 code units per the source map specification.
 type lineCharacterCache struct {
-	lineMap		[]core.TextPos
-	text		string
-	cachedLine	int
-	cachedPos	int
-	cachedChar	core.UTF16Offset
-	hasCached	bool
+	lineMap    []core.TextPos
+	text       string
+	cachedLine int
+	cachedPos  int
+	cachedChar core.UTF16Offset
+	hasCached  bool
 }
 
 func newLineCharacterCache(source sourcemap.Source) *lineCharacterCache {
 	return &lineCharacterCache{
-		lineMap:	source.ECMALineMap(),
-		text:		source.Text(),
+		lineMap: source.ECMALineMap(),
+		text:    source.Text(),
 	}
 }
 

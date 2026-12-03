@@ -46,26 +46,26 @@ const fixMissingTypeAnnotationOnExportsFixID = "fixMissingTypeAnnotationOnExport
 
 // IsolatedDeclarationsFixProvider is the CodeFixProvider for isolatedDeclarations-related type annotation fixes.
 var IsolatedDeclarationsFixProvider = &CodeFixProvider{
-	ErrorCodes:		isolatedDeclarationsFixErrorCodes,
-	GetCodeActions:		getIsolatedDeclarationsCodeActions,
-	FixIds:			[]string{fixMissingTypeAnnotationOnExportsFixID},
-	GetAllCodeActions:	getAllIsolatedDeclarationsCodeActions,
+	ErrorCodes:        isolatedDeclarationsFixErrorCodes,
+	GetCodeActions:    getIsolatedDeclarationsCodeActions,
+	FixIds:            []string{fixMissingTypeAnnotationOnExportsFixID},
+	GetAllCodeActions: getAllIsolatedDeclarationsCodeActions,
 }
 
 // canHaveTypeAnnotationKinds are the node kinds that can have type annotations added.
 var canHaveTypeAnnotationKinds = map[ast.Kind]bool{
-	ast.KindGetAccessor:		true,
-	ast.KindMethodDeclaration:	true,
-	ast.KindPropertyDeclaration:	true,
-	ast.KindFunctionDeclaration:	true,
-	ast.KindFunctionExpression:	true,
-	ast.KindArrowFunction:		true,
-	ast.KindVariableDeclaration:	true,
-	ast.KindParameter:		true,
-	ast.KindExportAssignment:	true,
-	ast.KindClassDeclaration:	true,
-	ast.KindObjectBindingPattern:	true,
-	ast.KindArrayBindingPattern:	true,
+	ast.KindGetAccessor:          true,
+	ast.KindMethodDeclaration:    true,
+	ast.KindPropertyDeclaration:  true,
+	ast.KindFunctionDeclaration:  true,
+	ast.KindFunctionExpression:   true,
+	ast.KindArrowFunction:        true,
+	ast.KindVariableDeclaration:  true,
+	ast.KindParameter:            true,
+	ast.KindExportAssignment:     true,
+	ast.KindClassDeclaration:     true,
+	ast.KindObjectBindingPattern: true,
+	ast.KindArrayBindingPattern:  true,
 }
 
 // declarationEmitNodeBuilderFlags are the node builder flags used for declaration emit.
@@ -80,9 +80,9 @@ var declarationEmitNodeBuilderFlags = nodebuilder.FlagsMultilineObjectLiterals |
 type typePrintMode int
 
 const (
-	typePrintModeFull	typePrintMode	= iota
-	typePrintModeRelative			// typeof X
-	typePrintModeWidened			// widened literal type
+	typePrintModeFull     typePrintMode = iota
+	typePrintModeRelative               // typeof X
+	typePrintModeWidened                // widened literal type
 )
 
 func getIsolatedDeclarationsCodeActions(ctx context.Context, fixContext *CodeFixContext) ([]*CodeAction, error) {
@@ -134,13 +134,13 @@ func getAllIsolatedDeclarationsCodeActions(ctx context.Context, fixContext *Code
 	changeTracker := change.NewTracker(ctx, fixContext.Program.Options(), fixContext.LS.FormatOptions(), fixContext.LS.converters)
 
 	fixer := &isolatedDeclarationsFixer{
-		sourceFile:	fixContext.SourceFile,
-		program:	fixContext.Program,
-		checker:	ch,
-		changeTracker:	changeTracker,
-		locale:		locale.FromContext(ctx),
-		fixedNodes:	make(map[*ast.Node]bool),
-		typePrintMode:	typePrintModeFull,
+		sourceFile:    fixContext.SourceFile,
+		program:       fixContext.Program,
+		checker:       ch,
+		changeTracker: changeTracker,
+		locale:        locale.FromContext(ctx),
+		fixedNodes:    make(map[*ast.Node]bool),
+		typePrintMode: typePrintModeFull,
 	}
 
 	for _, diag := range allDiags {
@@ -161,8 +161,8 @@ func getAllIsolatedDeclarationsCodeActions(ctx context.Context, fixContext *Code
 	}
 
 	return &CombinedCodeActions{
-		Description:	diagnostics.Add_all_missing_type_annotations.Localize(locale.FromContext(ctx)),
-		Changes:	fileChanges,
+		Description: diagnostics.Add_all_missing_type_annotations.Localize(locale.FromContext(ctx)),
+		Changes:     fileChanges,
 	}, nil
 }
 
@@ -174,13 +174,13 @@ func tryCodeAction(ctx context.Context, fixContext *CodeFixContext, ch *checker.
 	// type node transformation still works without it, just without adding imports.
 
 	fixer := &isolatedDeclarationsFixer{
-		sourceFile:	fixContext.SourceFile,
-		program:	fixContext.Program,
-		checker:	ch,
-		changeTracker:	changeTracker,
-		importAdder:	importAdder,
-		locale:		locale.FromContext(ctx),
-		fixedNodes:	make(map[*ast.Node]bool),
+		sourceFile:    fixContext.SourceFile,
+		program:       fixContext.Program,
+		checker:       ch,
+		changeTracker: changeTracker,
+		importAdder:   importAdder,
+		locale:        locale.FromContext(ctx),
+		fixedNodes:    make(map[*ast.Node]bool),
 	}
 
 	description := fn(fixer)
@@ -206,25 +206,25 @@ func tryCodeAction(ctx context.Context, fixContext *CodeFixContext, ch *checker.
 	}
 
 	return &CodeAction{
-		Description:		description,
-		Changes:		fileChanges,
-		FixID:			fixMissingTypeAnnotationOnExportsFixID,
-		FixAllDescription:	diagnostics.Add_all_missing_type_annotations.Localize(locale.FromContext(ctx)),
+		Description:       description,
+		Changes:           fileChanges,
+		FixID:             fixMissingTypeAnnotationOnExportsFixID,
+		FixAllDescription: diagnostics.Add_all_missing_type_annotations.Localize(locale.FromContext(ctx)),
 	}
 }
 
 // isolatedDeclarationsFixer encapsulates the state for fixing isolated declarations errors.
 type isolatedDeclarationsFixer struct {
-	sourceFile	*ast.SourceFile
-	program		*compiler.Program
-	checker		*checker.Checker
-	changeTracker	*change.Tracker
-	importAdder	autoimport.ImportAdder
-	locale		locale.Locale
-	fixedNodes	map[*ast.Node]bool
-	typePrintMode	typePrintMode
-	symbolsToImport	[]*ast.Symbol
-	mutatedTarget	bool	// set by inferType/relativeType when the target was mutated (e.g., spread decomposition)
+	sourceFile      *ast.SourceFile
+	program         *compiler.Program
+	checker         *checker.Checker
+	changeTracker   *change.Tracker
+	importAdder     autoimport.ImportAdder
+	locale          locale.Locale
+	fixedNodes      map[*ast.Node]bool
+	typePrintMode   typePrintMode
+	symbolsToImport []*ast.Symbol
+	mutatedTarget   bool // set by inferType/relativeType when the target was mutated (e.g., spread decomposition)
 }
 
 func (f *isolatedDeclarationsFixer) addTypeAnnotation(span core.TextRange) string {
@@ -296,7 +296,7 @@ func (f *isolatedDeclarationsFixer) createNamespaceForExpandoProperties(expandoF
 		factory.NewModifierList(modifiers),
 		ast.KindNamespaceKeyword,
 		factory.NewIdentifier(funcDecl.Name().Text()),
-		nil,	/*attributes*/
+		nil, /*attributes*/
 		factory.NewModuleBlock(factory.NewNodeList(newProperties)),
 	)
 	// Set the flags for namespace
@@ -902,7 +902,7 @@ func (f *isolatedDeclarationsFixer) inferType(node *ast.Node, variableType *chec
 		}
 		widenedType := f.checker.GetWidenedLiteralType(t)
 		if f.checker.IsTypeAssignableTo(widenedType, t) {
-			return nil	// widened type is same, no fix needed
+			return nil // widened type is same, no fix needed
 		}
 		t = widenedType
 	}

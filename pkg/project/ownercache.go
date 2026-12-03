@@ -7,9 +7,9 @@ import (
 )
 
 type ownerCacheEntry[V any] struct {
-	mu	sync.Mutex
-	value	V
-	owners	map[uint64]struct{}
+	mu     sync.Mutex
+	value  V
+	owners map[uint64]struct{}
 }
 
 // OwnerCache is like RefCountCache, but each entry tracks the set of its
@@ -19,10 +19,10 @@ type ownerCacheEntry[V any] struct {
 // the ParsedCommandLine's list of extended files. When updating this code, check
 // if the same changes should be made to RefCountCache as well.
 type OwnerCache[K comparable, V any, LoadArgs any] struct {
-	entries	collections.SyncMap[K, *ownerCacheEntry[V]]
+	entries collections.SyncMap[K, *ownerCacheEntry[V]]
 
-	isExpired	func(K, V, LoadArgs) bool
-	parse		func(K, LoadArgs) V
+	isExpired func(K, V, LoadArgs) bool
+	parse     func(K, LoadArgs) V
 }
 
 func NewOwnerCache[K comparable, V any, LoadArgs any](
@@ -30,8 +30,8 @@ func NewOwnerCache[K comparable, V any, LoadArgs any](
 	isExpired func(K, V, LoadArgs) bool,
 ) *OwnerCache[K, V, LoadArgs] {
 	return &OwnerCache[K, V, LoadArgs]{
-		isExpired:	isExpired,
-		parse:		parse,
+		isExpired: isExpired,
+		parse:     parse,
 	}
 }
 

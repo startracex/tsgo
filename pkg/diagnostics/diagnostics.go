@@ -18,7 +18,7 @@ import (
 type Category int32
 
 const (
-	CategoryWarning	Category	= iota
+	CategoryWarning Category = iota
 	CategoryError
 	CategorySuggestion
 	CategoryMessage
@@ -41,21 +41,21 @@ func (category Category) Name() string {
 type Key string
 
 type Message struct {
-	code				int32
-	category			Category
-	key				Key
-	text				string
-	reportsUnnecessary		bool
-	elidedInCompatibilityPyramid	bool
-	reportsDeprecated		bool
+	code                         int32
+	category                     Category
+	key                          Key
+	text                         string
+	reportsUnnecessary           bool
+	elidedInCompatibilityPyramid bool
+	reportsDeprecated            bool
 }
 
-func (m *Message) Code() int32				{ return m.code }
-func (m *Message) Category() Category			{ return m.category }
-func (m *Message) Key() Key				{ return m.key }
-func (m *Message) ReportsUnnecessary() bool		{ return m.reportsUnnecessary }
-func (m *Message) ElidedInCompatibilityPyramid() bool	{ return m.elidedInCompatibilityPyramid }
-func (m *Message) ReportsDeprecated() bool		{ return m.reportsDeprecated }
+func (m *Message) Code() int32                        { return m.code }
+func (m *Message) Category() Category                 { return m.category }
+func (m *Message) Key() Key                           { return m.key }
+func (m *Message) ReportsUnnecessary() bool           { return m.reportsUnnecessary }
+func (m *Message) ElidedInCompatibilityPyramid() bool { return m.elidedInCompatibilityPyramid }
+func (m *Message) ReportsDeprecated() bool            { return m.reportsDeprecated }
 
 // For debugging only.
 func (m *Message) String() string {
@@ -96,7 +96,7 @@ func Localize(locale locale.Locale, message *Message, key Key, args ...string) s
 	return Format(text, args)
 }
 
-var localizedMessagesCache sync.Map	// map[language.Tag]map[Key]string
+var localizedMessagesCache sync.Map // map[language.Tag]map[Key]string
 
 func getLocalizedMessages(loc language.Tag) map[Key]string {
 	if loc == language.Und {
@@ -163,9 +163,9 @@ func StringifyArgs(args []any) []string {
 
 func NewAdHocMessage(message string) *Message {
 	return &Message{
-		code:		-1,
-		category:	CategoryError,
-		key:		"-1",
-		text:		message,
+		code:     -1,
+		category: CategoryError,
+		key:      "-1",
+		text:     message,
 	}
 }

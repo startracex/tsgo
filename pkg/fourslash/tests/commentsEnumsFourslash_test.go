@@ -32,20 +32,20 @@ x = Colors./*7*/FancyPink;`
 	f.VerifyQuickInfoAt(t, "6", "(enum member) Colors.Cornflower = 0", "Fancy name for 'blue'")
 	f.VerifyQuickInfoAt(t, "7", "(enum member) Colors.FancyPink = 1", "Fancy name for 'pink'")
 	f.VerifyCompletions(t, "5", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"Colors",
-					Detail:	new("enum Colors"),
+					Label:  "Colors",
+					Detail: new("enum Colors"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"Enum of colors",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "Enum of colors",
 						},
 					},
 				},
@@ -53,30 +53,30 @@ x = Colors./*7*/FancyPink;`
 		},
 	})
 	f.VerifyCompletions(t, []string{"6", "7"}, &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"Cornflower",
-					Detail:	new("(enum member) Colors.Cornflower = 0"),
+					Label:  "Cornflower",
+					Detail: new("(enum member) Colors.Cornflower = 0"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"Fancy name for 'blue'",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "Fancy name for 'blue'",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"FancyPink",
-					Detail:	new("(enum member) Colors.FancyPink = 1"),
+					Label:  "FancyPink",
+					Detail: new("(enum member) Colors.FancyPink = 1"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"Fancy name for 'pink'",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "Fancy name for 'pink'",
 						},
 					},
 				},

@@ -19,29 +19,29 @@ import (
 
 // CodeFixProvider represents a provider for a specific type of code fix
 type CodeFixProvider struct {
-	ErrorCodes		[]int32
-	GetCodeActions		func(ctx context.Context, fixContext *CodeFixContext) ([]*CodeAction, error)
-	FixIds			[]string
-	GetAllCodeActions	func(ctx context.Context, fixContext *CodeFixContext) (*CombinedCodeActions, error)
+	ErrorCodes        []int32
+	GetCodeActions    func(ctx context.Context, fixContext *CodeFixContext) ([]*CodeAction, error)
+	FixIds            []string
+	GetAllCodeActions func(ctx context.Context, fixContext *CodeFixContext) (*CombinedCodeActions, error)
 }
 
 // CodeFixContext contains the context needed to generate code fixes
 type CodeFixContext struct {
-	SourceFile	*ast.SourceFile
-	Span		core.TextRange
-	ErrorCode	int32
-	Program		*compiler.Program
-	LS		*LanguageService
-	Diagnostic	*lsproto.Diagnostic
-	Params		*lsproto.CodeActionParams
+	SourceFile *ast.SourceFile
+	Span       core.TextRange
+	ErrorCode  int32
+	Program    *compiler.Program
+	LS         *LanguageService
+	Diagnostic *lsproto.Diagnostic
+	Params     *lsproto.CodeActionParams
 }
 
 // CodeAction represents a single code action fix
 type CodeAction struct {
-	Description		string
-	Changes			[]*lsproto.TextEdit
-	FixID			string
-	FixAllDescription	string
+	Description       string
+	Changes           []*lsproto.TextEdit
+	FixID             string
+	FixAllDescription string
 }
 
 // Compare defines a total ordering for CodeAction values, comparing description
@@ -63,8 +63,8 @@ func (a *CodeAction) Compare(b *CodeAction) int {
 
 // CombinedCodeActions represents combined code actions for fix-all scenarios
 type CombinedCodeActions struct {
-	Description	string
-	Changes		[]*lsproto.TextEdit
+	Description string
+	Changes     []*lsproto.TextEdit
 }
 
 // codeFixProviders is the list of all registered code fix providers
@@ -104,7 +104,7 @@ func (l *LanguageService) ProvideCodeActions(ctx context.Context, params *lsprot
 	if params.Context != nil && params.Context.Diagnostics != nil && wantsQuickFixes(params.Context.Only) {
 		fixIdSeen := make(map[string]*CodeFixProvider)
 
-		var seen []*CodeAction	// sorted for binary search dedup, dedup across all diagnostics and providers so if multiple diags produce the same codefix, only one is returned
+		var seen []*CodeAction // sorted for binary search dedup, dedup across all diagnostics and providers so if multiple diags produce the same codefix, only one is returned
 
 		for _, diag := range params.Context.Diagnostics {
 			if diag.Code == nil || diag.Code.Integer == nil {
@@ -120,13 +120,13 @@ func (l *LanguageService) ProvideCodeActions(ctx context.Context, params *lsprot
 
 				for _, mapped := range l.converters.FromLSPRangeForSourceFile(file, diag.Range, spanmap.FeatureCodeActions) {
 					fixContext := &CodeFixContext{
-						SourceFile:	mapped.Script,
-						Span:		mapped.Span,
-						ErrorCode:	errorCode,
-						Program:	program,
-						LS:		l,
-						Diagnostic:	diag,
-						Params:		params,
+						SourceFile: mapped.Script,
+						Span:       mapped.Span,
+						ErrorCode:  errorCode,
+						Program:    program,
+						LS:         l,
+						Diagnostic: diag,
+						Params:     params,
 					}
 
 					providerActions, err := provider.GetCodeActions(ctx, fixContext)
@@ -186,9 +186,9 @@ func (l *LanguageService) getFixAllQuickFixes(
 		}
 
 		fixContext := &CodeFixContext{
-			SourceFile:	file,
-			Program:	program,
-			LS:		l,
+			SourceFile: file,
+			Program:    program,
+			LS:         l,
 		}
 		combined, err := provider.GetAllCodeActions(ctx, fixContext)
 		if err != nil {
@@ -201,9 +201,9 @@ func (l *LanguageService) getFixAllQuickFixes(
 			}
 			actions = append(actions, lsproto.CommandOrCodeAction{
 				CodeAction: &lsproto.CodeAction{
-					Title:	combined.Description,
-					Kind:	&kind,
-					Edit:	&lsproto.WorkspaceEdit{Changes: &changes},
+					Title: combined.Description,
+					Kind:  &kind,
+					Edit:  &lsproto.WorkspaceEdit{Changes: &changes},
 				},
 			})
 		}
@@ -276,9 +276,9 @@ func (l *LanguageService) createFixAllAction(
 		}
 
 		fixContext := &CodeFixContext{
-			SourceFile:	file,
-			Program:	program,
-			LS:		l,
+			SourceFile: file,
+			Program:    program,
+			LS:         l,
 		}
 
 		combined, err := provider.GetAllCodeActions(ctx, fixContext)
@@ -296,9 +296,9 @@ func (l *LanguageService) createFixAllAction(
 
 	return &lsproto.CommandOrCodeAction{
 		CodeAction: &lsproto.CodeAction{
-			Title:	diagnostics.Fix_All.Localize(locale.FromContext(ctx)),
-			Kind:	&kind,
-			Edit:	&lsproto.WorkspaceEdit{Changes: &lspChanges},
+			Title: diagnostics.Fix_All.Localize(locale.FromContext(ctx)),
+			Kind:  &kind,
+			Edit:  &lsproto.WorkspaceEdit{Changes: &lspChanges},
 		},
 	}, nil
 }
@@ -356,9 +356,9 @@ func (l *LanguageService) createOrganizeImportsAction(
 	if len(changes) == 0 {
 		return &lsproto.CommandOrCodeAction{
 			CodeAction: &lsproto.CodeAction{
-				Title:	title,
-				Kind:	&kind,
-				Edit:	&lsproto.WorkspaceEdit{Changes: &map[lsproto.DocumentUri][]*lsproto.TextEdit{}},
+				Title: title,
+				Kind:  &kind,
+				Edit:  &lsproto.WorkspaceEdit{Changes: &map[lsproto.DocumentUri][]*lsproto.TextEdit{}},
 			},
 		}
 	}
@@ -371,9 +371,9 @@ func (l *LanguageService) createOrganizeImportsAction(
 
 	return &lsproto.CommandOrCodeAction{
 		CodeAction: &lsproto.CodeAction{
-			Title:	title,
-			Kind:	&kind,
-			Edit:	&lsproto.WorkspaceEdit{Changes: &lspChanges},
+			Title: title,
+			Kind:  &kind,
+			Edit:  &lsproto.WorkspaceEdit{Changes: &lspChanges},
 		},
 	}
 }
@@ -393,10 +393,10 @@ func convertToLSPCodeAction(action *CodeAction, diag *lsproto.Diagnostic, uri ls
 
 	return lsproto.CommandOrCodeAction{
 		CodeAction: &lsproto.CodeAction{
-			Title:		action.Description,
-			Kind:		&kind,
-			Edit:		&lsproto.WorkspaceEdit{Changes: &changes},
-			Diagnostics:	&diagnostics,
+			Title:       action.Description,
+			Kind:        &kind,
+			Edit:        &lsproto.WorkspaceEdit{Changes: &changes},
+			Diagnostics: &diagnostics,
 		},
 	}
 }

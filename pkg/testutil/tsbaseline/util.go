@@ -8,20 +8,20 @@ import (
 )
 
 var (
-	lineDelimiter		= regexp.MustCompile("\r?\n")
-	nonWhitespace		= regexp.MustCompile(`\S`)
-	tsExtension		= regexp.MustCompile(`\.tsx?$`)
-	testPathCharacters	= regexp.MustCompile(`[\^<>:"|?*%]`)
-	testPathDotDot		= regexp.MustCompile(`\.\.\/`)
+	lineDelimiter      = regexp.MustCompile("\r?\n")
+	nonWhitespace      = regexp.MustCompile(`\S`)
+	tsExtension        = regexp.MustCompile(`\.tsx?$`)
+	testPathCharacters = regexp.MustCompile(`[\^<>:"|?*%]`)
+	testPathDotDot     = regexp.MustCompile(`\.\.\/`)
 )
 
 var (
-	libFolder	= "built/local/"
-	builtFolder	= "/.ts"
+	libFolder   = "built/local/"
+	builtFolder = "/.ts"
 )
 
 var (
-	testPathPrefixReplacer	= strings.NewReplacer(
+	testPathPrefixReplacer = strings.NewReplacer(
 		"/.ts/", "",
 		"/.lib/", "",
 		"/.src/", "",
@@ -30,7 +30,7 @@ var (
 		"file:///./lib/", "file:///",
 		"file:///./src/", "file:///",
 	)
-	testPathTrailingReplacerTrailingSeparator	= strings.NewReplacer(
+	testPathTrailingReplacerTrailingSeparator = strings.NewReplacer(
 		"/.ts/", "/",
 		"/.lib/", "/",
 		"/.src/", "/",

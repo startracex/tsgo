@@ -24,10 +24,10 @@ import (
 //
 // is a range with `text in range` "selected".
 type RangeMarker struct {
-	fileName	tspath.RootedFilePath
-	Range		core.TextRange
-	LSRange		lsproto.Range
-	Marker		*Marker
+	fileName tspath.RootedFilePath
+	Range    core.TextRange
+	LSRange  lsproto.Range
+	Marker   *Marker
 }
 
 func (r *RangeMarker) LSPos() lsproto.Position {
@@ -47,17 +47,17 @@ func (r *RangeMarker) GetName() *string {
 
 func (r *RangeMarker) LSLocation() lsproto.Location {
 	return lsproto.Location{
-		Uri:	lsconv.FileNameToDocumentURI(r.fileName),
-		Range:	r.LSRange,
+		Uri:   lsconv.FileNameToDocumentURI(r.fileName),
+		Range: r.LSRange,
 	}
 }
 
 type Marker struct {
-	fileName	tspath.RootedFilePath
-	Position	int
-	LSPosition	lsproto.Position
-	Name		*string	// `nil` for anonymous markers such as `{| "foo": "bar" |}`
-	Data		map[string]any
+	fileName   tspath.RootedFilePath
+	Position   int
+	LSPosition lsproto.Position
+	Name       *string // `nil` for anonymous markers such as `{| "foo": "bar" |}`
+	Data       map[string]any
 }
 
 func (m *Marker) LSPos() lsproto.Position {
@@ -74,11 +74,11 @@ func (m *Marker) GetName() *string {
 
 func (m *Marker) MakerWithSymlink(fileName tspath.RootedFilePath) *Marker {
 	return &Marker{
-		fileName:	fileName,
-		Position:	m.Position,
-		LSPosition:	m.LSPosition,
-		Name:		m.Name,
-		Data:		m.Data,
+		fileName:   fileName,
+		Position:   m.Position,
+		LSPosition: m.LSPosition,
+		Name:       m.Name,
+		Data:       m.Data,
 	}
 }
 
@@ -89,12 +89,12 @@ type MarkerOrRange interface {
 }
 
 type TestData struct {
-	Files		[]*TestFileInfo
-	MarkerPositions	map[string]*Marker
-	Markers		[]*Marker
-	Symlinks	map[string]string
-	GlobalOptions	map[string]string
-	Ranges		[]*RangeMarker
+	Files           []*TestFileInfo
+	MarkerPositions map[string]*Marker
+	Markers         []*Marker
+	Symlinks        map[string]string
+	GlobalOptions   map[string]string
+	Ranges          []*RangeMarker
 }
 
 func (t *TestData) isStateBaseliningEnabled() bool {
@@ -102,9 +102,9 @@ func (t *TestData) isStateBaseliningEnabled() bool {
 }
 
 type testFileWithMarkers struct {
-	file	*TestFileInfo
-	markers	[]*Marker
-	ranges	[]*RangeMarker
+	file    *TestFileInfo
+	markers []*Marker
+	ranges  []*RangeMarker
 }
 
 func isStateBaseliningEnabled(globalOptions map[string]string) bool {
@@ -159,12 +159,12 @@ func ParseTestData(t *testing.T, contents string, fileName string) TestData {
 	}
 
 	return TestData{
-		Files:			files,
-		MarkerPositions:	markerPositions,
-		Markers:		markers,
-		Symlinks:		symlinks,
-		GlobalOptions:		globalOptions,
-		Ranges:			ranges,
+		Files:           files,
+		MarkerPositions: markerPositions,
+		Markers:         markers,
+		Symlinks:        symlinks,
+		GlobalOptions:   globalOptions,
+		Ranges:          ranges,
 	}
 }
 
@@ -186,23 +186,23 @@ func isConfigFile(fileName string) bool {
 }
 
 type locationInformation struct {
-	position	int
-	sourcePosition	int
-	sourceLine	int
-	sourceColumn	int
+	position       int
+	sourcePosition int
+	sourceLine     int
+	sourceColumn   int
 }
 
 type rangeLocationInformation struct {
 	locationInformation
-	marker	*Marker
+	marker *Marker
 }
 
 type TestFileInfo struct {
-	fileName	tspath.RootedFilePath
+	fileName tspath.RootedFilePath
 	// The contents of the file (with markers, etc stripped out)
-	Content	string
-	emit	bool
-	open	bool
+	Content string
+	emit    bool
+	open    bool
 }
 
 // FileName implements lsconv.Script.
@@ -221,22 +221,22 @@ func (t *TestFileInfo) Text() string {
 }
 
 // OriginalText implements lsconv.Script.
-func (t *TestFileInfo) OriginalText() string	{ return t.Content }
+func (t *TestFileInfo) OriginalText() string { return t.Content }
 
 // SpanMap implements lsconv.Script.
-func (t *TestFileInfo) SpanMap() *spanmap.SpanMap	{ return nil }
+func (t *TestFileInfo) SpanMap() *spanmap.SpanMap { return nil }
 
 var _ lsconv.Script = (*TestFileInfo)(nil)
 
 const (
-	emitThisFileOption	= "emitthisfile"
-	noOpenFileOption	= "noopen"
+	emitThisFileOption = "emitthisfile"
+	noOpenFileOption   = "noopen"
 )
 
 type parserState int
 
 const (
-	stateNone	parserState	= iota
+	stateNone parserState = iota
 	stateInSlashStarMarker
 	stateInObjectMarker
 )
@@ -290,10 +290,10 @@ func parseFileContentWorker(fileName tspath.RootedFilePath, content string, file
 			if previousCharacter == '[' && currentCharacter == '|' {
 				// found a range start
 				openRanges = append(openRanges, rangeLocationInformation{
-					position:	(i - 1) - difference,
-					sourcePosition:	i - 1,
-					sourceLine:	line,
-					sourceColumn:	column,
+					position:       (i - 1) - difference,
+					sourcePosition: i - 1,
+					sourceLine:     line,
+					sourceColumn:   column,
 				})
 				// copy all text up to marker position
 				flush(i - 1)
@@ -308,9 +308,9 @@ func parseFileContentWorker(fileName tspath.RootedFilePath, content string, file
 				openRanges = openRanges[:len(openRanges)-1]
 
 				closedRange := &RangeMarker{
-					fileName:	fileName,
-					Range:		core.NewTextRange(rangeStart.position, (i-1)-difference),
-					Marker:		rangeStart.marker,
+					fileName: fileName,
+					Range:    core.NewTextRange(rangeStart.position, (i-1)-difference),
+					Marker:   rangeStart.marker,
 				}
 
 				rangeMarkers = append(rangeMarkers, closedRange)
@@ -323,19 +323,19 @@ func parseFileContentWorker(fileName tspath.RootedFilePath, content string, file
 				// found a possible marker start
 				state = stateInSlashStarMarker
 				openMarker = &locationInformation{
-					position:	(i - 1) - difference,
-					sourcePosition:	i - 1,
-					sourceLine:	line,
-					sourceColumn:	column - 1,
+					position:       (i - 1) - difference,
+					sourcePosition: i - 1,
+					sourceLine:     line,
+					sourceColumn:   column - 1,
 				}
 			} else if previousCharacter == '{' && currentCharacter == '|' {
 				// found an object marker start
 				state = stateInObjectMarker
 				openMarker = &locationInformation{
-					position:	(i - 1) - difference,
-					sourcePosition:	i - 1,
-					sourceLine:	line,
-					sourceColumn:	column,
+					position:       (i - 1) - difference,
+					sourcePosition: i - 1,
+					sourceLine:     line,
+					sourceColumn:   column,
 				}
 				flush(i - 1)
 			}
@@ -367,9 +367,9 @@ func parseFileContentWorker(fileName tspath.RootedFilePath, content string, file
 				// start + 2 to ignore the */, -1 on the end to ignore the * (/ is next)
 				markerNameText := strings.TrimSpace(content[openMarker.sourcePosition+2 : i-1])
 				marker := &Marker{
-					fileName:	fileName,
-					Position:	openMarker.position,
-					Name:		&markerNameText,
+					fileName: fileName,
+					Position: openMarker.position,
+					Name:     &markerNameText,
 				}
 				if len(openRanges) > 0 {
 					openRanges[len(openRanges)-1].marker = marker
@@ -387,7 +387,7 @@ func parseFileContentWorker(fileName tspath.RootedFilePath, content string, file
 			} else if !(stringutil.IsDigit(currentCharacter) ||
 				stringutil.IsASCIILetter(currentCharacter) ||
 				currentCharacter == '$' ||
-				currentCharacter == '_') {	// Invalid marker character
+				currentCharacter == '_') { // Invalid marker character
 				if currentCharacter == '*' && i < len(content)-1 && content[i+1] == '/' {
 					// The marker is about to be closed, ignore the 'invalid' char
 				} else {
@@ -412,7 +412,7 @@ func parseFileContentWorker(fileName tspath.RootedFilePath, content string, file
 		if i >= lastNormalCharPosition {
 			previousCharacter = currentCharacter
 		} else {
-			previousCharacter = utf8.RuneError	// reset to avoid accidentally reusing marker delimiters as part of other markers
+			previousCharacter = utf8.RuneError // reset to avoid accidentally reusing marker delimiters as part of other markers
 		}
 	}
 
@@ -438,10 +438,10 @@ func parseFileContentWorker(fileName tspath.RootedFilePath, content string, file
 	emit := fileOptions[emitThisFileOption] == "true"
 
 	testFileInfo := &TestFileInfo{
-		fileName:	fileName,
-		Content:	outputString,
-		emit:		emit,
-		open:		fileOptions[noOpenFileOption] != "true",
+		fileName: fileName,
+		Content:  outputString,
+		emit:     emit,
+		open:     fileOptions[noOpenFileOption] != "true",
 	}
 
 	slices.SortStableFunc(rangeMarkers, func(a, b *RangeMarker) int {
@@ -456,15 +456,15 @@ func parseFileContentWorker(fileName tspath.RootedFilePath, content string, file
 	}
 	for _, rangeMarker := range rangeMarkers {
 		rangeMarker.LSRange = lsproto.Range{
-			Start:	converters.PositionToLineAndCharacter(testFileInfo, core.TextPos(rangeMarker.Range.Pos())),
-			End:	converters.PositionToLineAndCharacter(testFileInfo, core.TextPos(rangeMarker.Range.End())),
+			Start: converters.PositionToLineAndCharacter(testFileInfo, core.TextPos(rangeMarker.Range.Pos())),
+			End:   converters.PositionToLineAndCharacter(testFileInfo, core.TextPos(rangeMarker.Range.End())),
 		}
 	}
 
 	return &testFileWithMarkers{
-		file:		testFileInfo,
-		markers:	markers,
-		ranges:		rangeMarkers,
+		file:    testFileInfo,
+		markers: markers,
+		ranges:  rangeMarkers,
 	}, nil
 }
 
@@ -482,9 +482,9 @@ func getObjectMarker(fileName tspath.RootedFilePath, location *locationInformati
 	}
 
 	marker := &Marker{
-		fileName:	fileName,
-		Position:	location.position,
-		Data:		markerValue,
+		fileName: fileName,
+		Position: location.position,
+		Data:     markerValue,
 	}
 
 	// Object markers can be anonymous

@@ -34,22 +34,22 @@ if (true) {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "1", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
 			CommitCharacters: &DefaultCommitCharacters,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"a bc",
-					Kind:		new(lsproto.CompletionItemKindField),
-					SortText:	new(string(ls.SortTextLocationPriority)),
-					InsertText:	new("[\"a bc\"]"),
-					FilterText:	new(".a bc"),
+					Label:      "a bc",
+					Kind:       new(lsproto.CompletionItemKindField),
+					SortText:   new(string(ls.SortTextLocationPriority)),
+					InsertText: new("[\"a bc\"]"),
+					FilterText: new(".a bc"),
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"[\"a bc\"]",
-							Range:		f.Ranges()[0].LSRange,
+							NewText: "[\"a bc\"]",
+							Range:   f.Ranges()[0].LSRange,
 						},
 					},
 				},
@@ -57,23 +57,23 @@ if (true) {
 		},
 	})
 	f.VerifyCompletions(t, "2", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"a bc",
-					Kind:		new(lsproto.CompletionItemKindField),
-					SortText:	new(string(ls.SortTextLocationPriority)),
-					InsertText:	new("[\"a bc\"]"),
-					FilterText:	new(".a bc"),
+					Label:      "a bc",
+					Kind:       new(lsproto.CompletionItemKindField),
+					SortText:   new(string(ls.SortTextLocationPriority)),
+					InsertText: new("[\"a bc\"]"),
+					FilterText: new(".a bc"),
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"[\"a bc\"]",
-							Range:		f.Ranges()[1].LSRange,
+							NewText: "[\"a bc\"]",
+							Range:   f.Ranges()[1].LSRange,
 						},
 					},
 				},
@@ -81,22 +81,22 @@ if (true) {
 		},
 	})
 	f.VerifyCompletions(t, "3", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
 			CommitCharacters: &DefaultCommitCharacters,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"a bc",
-					Kind:		new(lsproto.CompletionItemKindField),
-					SortText:	new(string(ls.SortTextLocationPriority)),
-					InsertText:	new("?.[\"a bc\"]"),
-					FilterText:	new(".a bc"),
+					Label:      "a bc",
+					Kind:       new(lsproto.CompletionItemKindField),
+					SortText:   new(string(ls.SortTextLocationPriority)),
+					InsertText: new("?.[\"a bc\"]"),
+					FilterText: new(".a bc"),
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"?.[\"a bc\"]",
-							Range:		f.Ranges()[2].LSRange,
+							NewText: "?.[\"a bc\"]",
+							Range:   f.Ranges()[2].LSRange,
 						},
 					},
 				},
@@ -104,23 +104,23 @@ if (true) {
 		},
 	})
 	f.VerifyCompletions(t, "4", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"a bc",
-					Kind:		new(lsproto.CompletionItemKindField),
-					SortText:	new(string(ls.SortTextLocationPriority)),
-					InsertText:	new("?.[\"a bc\"]"),
-					FilterText:	new(".a bc"),
+					Label:      "a bc",
+					Kind:       new(lsproto.CompletionItemKindField),
+					SortText:   new(string(ls.SortTextLocationPriority)),
+					InsertText: new("?.[\"a bc\"]"),
+					FilterText: new(".a bc"),
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"?.[\"a bc\"]",
-							Range:		f.Ranges()[3].LSRange,
+							NewText: "?.[\"a bc\"]",
+							Range:   f.Ranges()[3].LSRange,
 						},
 					},
 				},
@@ -128,22 +128,22 @@ if (true) {
 		},
 	})
 	f.VerifyCompletions(t, "5", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
 			CommitCharacters: &DefaultCommitCharacters,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"a bc",
-					Kind:		new(lsproto.CompletionItemKindField),
-					SortText:	new(string(ls.SortTextLocationPriority)),
-					InsertText:	new("?.[\"a bc\"]"),
-					FilterText:	new("?.a bc"),
+					Label:      "a bc",
+					Kind:       new(lsproto.CompletionItemKindField),
+					SortText:   new(string(ls.SortTextLocationPriority)),
+					InsertText: new("?.[\"a bc\"]"),
+					FilterText: new("?.a bc"),
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"?.[\"a bc\"]",
-							Range:		f.Ranges()[4].LSRange,
+							NewText: "?.[\"a bc\"]",
+							Range:   f.Ranges()[4].LSRange,
 						},
 					},
 				},

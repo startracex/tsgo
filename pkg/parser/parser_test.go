@@ -34,8 +34,8 @@ func BenchmarkParse(b *testing.B) {
 			scriptKind := core.GetScriptKindFromFileName(fileName)
 
 			opts := ast.SourceFileParseOptions{
-				FileName:	fileName,
-				PathKey:	path,
+				FileName: fileName,
+				PathKey:  path,
 			}
 
 			for b.Loop() {
@@ -46,8 +46,8 @@ func BenchmarkParse(b *testing.B) {
 }
 
 type parsableFile struct {
-	path	string
-	name	string
+	path string
+	name string
 }
 
 func allParsableFiles(tb testing.TB, root string) iter.Seq[parsableFile] {
@@ -113,8 +113,8 @@ func FuzzParser(f *testing.F) {
 			assert.NilError(f, err)
 
 			type testFile struct {
-				content	string
-				name	string
+				content string
+				name    string
 			}
 
 			testUnits, _, _, _, err := testrunner.ParseTestFilesAndSymlinks(
@@ -145,11 +145,11 @@ func FuzzParser(f *testing.F) {
 		path := tspath.PathKeyFromCanonical(fileName.AsString())
 
 		opts := ast.SourceFileParseOptions{
-			FileName:	fileName,
-			PathKey:	path,
+			FileName: fileName,
+			PathKey:  path,
 			ExternalModuleIndicatorOptions: ast.ExternalModuleIndicatorOptions{
-				JSX:	externalModuleIndicatorOptionsJSX,
-				Force:	externalModuleIndicatorOptionsForce,
+				JSX:   externalModuleIndicatorOptionsJSX,
+				Force: externalModuleIndicatorOptionsForce,
 			},
 		}
 
@@ -167,8 +167,8 @@ interface MissingExtends extends A. {}
 class MissingImplements implements B. {}
 `
 	file := parser.ParseSourceFile(ast.SourceFileParseOptions{
-		FileName:	"/index.ts",
-		PathKey:	"/index.ts",
+		FileName: "/index.ts",
+		PathKey:  "/index.ts",
 	}, sourceText, core.ScriptKindTS)
 
 	classDecl := file.Statements.Nodes[0].AsClassDeclaration()
@@ -191,54 +191,54 @@ class MissingImplements implements B. {}
 func TestParseStaticSourcePhaseImport(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
-		name		string
-		source		string
-		phaseModifier	ast.Kind
-		bindingName	string
-		hasAttributes	bool
+		name          string
+		source        string
+		phaseModifier ast.Kind
+		bindingName   string
+		hasAttributes bool
 	}{
 		{
-			name:		"source phase",
-			source:		`import source a from "./a.wasm";`,
-			phaseModifier:	ast.KindSourceKeyword,
-			bindingName:	"a",
+			name:          "source phase",
+			source:        `import source a from "./a.wasm";`,
+			phaseModifier: ast.KindSourceKeyword,
+			bindingName:   "a",
 		},
 		{
-			name:		"source phase with import attributes",
-			source:		`import source a from "./a.wasm" with { type: "webassembly" };`,
-			phaseModifier:	ast.KindSourceKeyword,
-			bindingName:	"a",
-			hasAttributes:	true,
+			name:          "source phase with import attributes",
+			source:        `import source a from "./a.wasm" with { type: "webassembly" };`,
+			phaseModifier: ast.KindSourceKeyword,
+			bindingName:   "a",
+			hasAttributes: true,
 		},
 		{
-			name:		"from as source phase binding",
-			source:		`import source from from "./module.js";`,
-			phaseModifier:	ast.KindSourceKeyword,
-			bindingName:	"from",
+			name:          "from as source phase binding",
+			source:        `import source from from "./module.js";`,
+			phaseModifier: ast.KindSourceKeyword,
+			bindingName:   "from",
 		},
 		{
-			name:		"source as ordinary default binding",
-			source:		`import source from "./module.js";`,
-			phaseModifier:	ast.KindUnknown,
-			bindingName:	"source",
+			name:          "source as ordinary default binding",
+			source:        `import source from "./module.js";`,
+			phaseModifier: ast.KindUnknown,
+			bindingName:   "source",
 		},
 		{
-			name:		"source as ordinary default binding with named imports",
-			source:		`import source, { value } from "./module.js";`,
-			phaseModifier:	ast.KindUnknown,
-			bindingName:	"source",
+			name:          "source as ordinary default binding with named imports",
+			source:        `import source, { value } from "./module.js";`,
+			phaseModifier: ast.KindUnknown,
+			bindingName:   "source",
 		},
 		{
-			name:		"escaped source as ordinary default binding",
-			source:		`import s\u006furce from "./module.js";`,
-			phaseModifier:	ast.KindUnknown,
-			bindingName:	"source",
+			name:          "escaped source as ordinary default binding",
+			source:        `import s\u006furce from "./module.js";`,
+			phaseModifier: ast.KindUnknown,
+			bindingName:   "source",
 		},
 		{
-			name:		"escaped defer as ordinary default binding",
-			source:		`import d\u0065fer from "./module.js";`,
-			phaseModifier:	ast.KindUnknown,
-			bindingName:	"defer",
+			name:          "escaped defer as ordinary default binding",
+			source:        `import d\u0065fer from "./module.js";`,
+			phaseModifier: ast.KindUnknown,
+			bindingName:   "defer",
 		},
 	}
 
@@ -279,9 +279,9 @@ func TestParseSourceAsImportEqualsBinding(t *testing.T) {
 func TestParseInvalidStaticSourcePhaseImports(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
-		source			string
-		hasName			bool
-		hasNamedBindings	bool
+		source           string
+		hasName          bool
+		hasNamedBindings bool
 	}{
 		{source: `import source "./a.js";`},
 		{source: `import source * as a from "./a.js";`, hasNamedBindings: true},
@@ -334,8 +334,8 @@ func TestParseDynamicSourcePhaseImport(t *testing.T) {
 func TestParseEscapedDynamicImportPhase(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
-		source		string
-		phaseName	string
+		source    string
+		phaseName string
 	}{
 		{source: `import.d\u0065fer("./a.js");`, phaseName: "defer"},
 		{source: `import.s\u006furce("./a.wasm");`, phaseName: "source"},
@@ -369,8 +369,8 @@ func TestJSDocInlineLinksInOptionalTypePositions(t *testing.T) {
 	t.Parallel()
 	for _, tag := range []string{"throws", "returns", "param value"} {
 		for _, link := range []struct {
-			name	string
-			kind	ast.Kind
+			name string
+			kind ast.Kind
 		}{
 			{"link", ast.KindJSDocLink},
 			{"linkcode", ast.KindJSDocLinkCode},
@@ -379,8 +379,8 @@ func TestJSDocInlineLinksInOptionalTypePositions(t *testing.T) {
 			t.Run(tag+"/"+link.name, func(t *testing.T) {
 				t.Parallel()
 				file := parser.ParseSourceFile(ast.SourceFileParseOptions{
-					FileName:	"/index.ts",
-					PathKey:	"/index.ts",
+					FileName: "/index.ts",
+					PathKey:  "/index.ts",
 				}, "/** @"+tag+" {@"+link.name+" C} */\nfunction f(value) {}", core.ScriptKindTS)
 				jsDocs := file.Statements.Nodes[0].JSDoc(file)
 				assert.Equal(t, len(jsDocs), 1)
@@ -403,8 +403,8 @@ func TestJSDocTypesInOptionalTypePositions(t *testing.T) {
 		t.Run(tag, func(t *testing.T) {
 			t.Parallel()
 			file := parser.ParseSourceFile(ast.SourceFileParseOptions{
-				FileName:	"/index.ts",
-				PathKey:	"/index.ts",
+				FileName: "/index.ts",
+				PathKey:  "/index.ts",
 			}, "/** @"+tag+" {C} description */\nfunction f(value) {}", core.ScriptKindTS)
 			jsDocs := file.Statements.Nodes[0].JSDoc(file)
 			assert.Equal(t, len(jsDocs), 1)
@@ -443,8 +443,8 @@ test("", async function () {
 })
 `
 	opts := ast.SourceFileParseOptions{
-		FileName:	"/index.js",
-		PathKey:	"/index.js",
+		FileName: "/index.js",
+		PathKey:  "/index.js",
 	}
 
 	file := parser.ParseSourceFile(opts, sourceText, core.ScriptKindJS)
@@ -474,8 +474,8 @@ func TestJSDocTypeSourceSurvivesReparse(t *testing.T) {
  */
 const value = 0;`
 	opts := ast.SourceFileParseOptions{
-		FileName:	"/index.js",
-		PathKey:	"/index.js",
+		FileName: "/index.js",
+		PathKey:  "/index.js",
 	}
 
 	file := parser.ParseSourceFile(opts, sourceText, core.ScriptKindJS)
@@ -498,8 +498,8 @@ const value = 0;`
 
 	expected := strings.Join([]string{"(", `"a" |`, `"b"`, ")[]"}, core.NewLineKindLF.GetNewLineCharacter())
 	tests := []struct {
-		name	string
-		node	*ast.Node
+		name string
+		node *ast.Node
 	}{
 		{name: "original", node: typeExpression.Type()},
 		{name: "reparsed", node: typeAlias.Type()},
@@ -521,8 +521,8 @@ func TestJSDocTypeSourcePropagatesToConstructedReparse(t *testing.T) {
  */
 function foo(options) {}`
 	opts := ast.SourceFileParseOptions{
-		FileName:	"/index.js",
-		PathKey:	"/index.js",
+		FileName: "/index.js",
+		PathKey:  "/index.js",
 	}
 
 	file := parser.ParseSourceFile(opts, sourceText, core.ScriptKindJS)
@@ -542,10 +542,10 @@ function foo(options) {}`
 func TestJSDocAugmentsHeritage(t *testing.T) {
 	t.Parallel()
 	for _, test := range []struct {
-		name		string
-		expression	string
-		tagName		string
-		augments	bool
+		name       string
+		expression string
+		tagName    string
+		augments   bool
 	}{
 		{"identifier", "A", "A", true},
 		{"dotted name", "ns.A", "ns.A", true},
@@ -562,8 +562,8 @@ func TestJSDocAugmentsHeritage(t *testing.T) {
 			t.Parallel()
 			sourceText := "/** @extends {" + test.tagName + "<string>} */\nclass B extends " + test.expression + " {}"
 			opts := ast.SourceFileParseOptions{
-				FileName:	"/index.js",
-				PathKey:	"/index.js",
+				FileName: "/index.js",
+				PathKey:  "/index.js",
 			}
 			file := parser.ParseSourceFile(opts, sourceText, core.ScriptKindJS)
 			parsetestutil.CheckDiagnostics(t, file)
@@ -611,8 +611,8 @@ namespace N {
 }
 `
 	opts := ast.SourceFileParseOptions{
-		FileName:	"/index.ts",
-		PathKey:	"/index.ts",
+		FileName: "/index.ts",
+		PathKey:  "/index.ts",
 	}
 
 	file := parser.ParseSourceFile(opts, sourceText, core.ScriptKindTS)
@@ -627,9 +627,9 @@ namespace N {
 func TestCommonJSModuleIndicator(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
-		fileName	tspath.RootedFilePath
-		source		string
-		expected	bool
+		fileName tspath.RootedFilePath
+		source   string
+		expected bool
 	}{
 		{"/a.js", `const x = require("x");`, true},
 		{"/a.js", `module.exports = {};`, true},

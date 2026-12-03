@@ -23,7 +23,7 @@ declare class C implements A {}`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Implement interface 'A'",
+		Description: "Implement interface 'A'",
 		NewFileContent: `abstract class A {
     abstract get a(): string;
     abstract set a(newName: string);
@@ -39,6 +39,6 @@ declare class C implements A {
     get b(): number;
     set c(arg: string | number);
 }`,
-		Index:	0,
+		Index: 0,
 	})
 }

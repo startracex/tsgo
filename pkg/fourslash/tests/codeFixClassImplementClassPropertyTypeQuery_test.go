@@ -18,13 +18,13 @@ class D implements A {[| |]}`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Implement interface 'A'",
+		Description: "Implement interface 'A'",
 		NewFileContent: `class A {
     A: typeof A;
 }
 class D implements A {
     A: typeof A;
 }`,
-		Index:	0,
+		Index: 0,
 	})
 }

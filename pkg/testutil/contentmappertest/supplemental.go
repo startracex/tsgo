@@ -24,8 +24,8 @@ func (supplementalHandler) HandleRequest(ctx context.Context, method string, par
 			return nil, err
 		}
 		return contentmapper.TransformResult{
-			Text:	"export {};", Extension: ".ts",
-			Supplemental:	[]contentmapper.SupplementalOutput{{MappedOutput: mappedOutput}},
+			Text: "export {};", Extension: ".ts",
+			Supplemental: []contentmapper.SupplementalOutput{{MappedOutput: mappedOutput}},
 		}, nil
 	default:
 		return nil, fmt.Errorf("contentmappertest: unexpected method %q", method)

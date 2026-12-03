@@ -30,7 +30,7 @@ new Blah;`
 	defer done()
 	f.GoToFile(t, "index.js")
 	f.VerifyCodeFixAll(t, fourslash.VerifyCodeFixAllOptions{
-		FixID:	"fixMissingImport",
+		FixID: "fixMissingImport",
 		NewFileContent: `const { default: Blah } = require("./blah");
 const foo = require("./foo");
 const { util1, util2 } = require("./utils");

@@ -26,16 +26,16 @@ func TestArgumentsAreAvailableAfterEditsAtEndOfFunction(t *testing.T) {
 	f.GoToMarker(t, "")
 	f.Insert(t, "this.children = ch")
 	f.VerifyCompletions(t, nil, &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"children",
-					Detail:	new("(parameter) children: string[]"),
+					Label:  "children",
+					Detail: new("(parameter) children: string[]"),
 				},
 			},
 		},

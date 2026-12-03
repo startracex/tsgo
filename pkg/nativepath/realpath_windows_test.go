@@ -25,8 +25,8 @@ func TestRealpathReservedDeviceName(t *testing.T) {
 	resolvedDir := filepath.Join(resolvedTempDir, "con")
 
 	for _, test := range []struct {
-		path	string
-		want	string
+		path string
+		want string
 	}{
 		{path: dir, want: resolvedDir},
 		{path: file, want: filepath.Join(resolvedDir, "foo.d.ts")},
@@ -41,8 +41,8 @@ func TestHasReservedPathComponent(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		path	string
-		want	bool
+		path string
+		want bool
 	}{
 		{path: `C:\src\con\foo.d.ts`, want: true},
 		{path: `C:\src\CON\foo.d.ts`, want: true},
@@ -58,7 +58,7 @@ func TestHasReservedPathComponent(t *testing.T) {
 	}
 }
 
-func TestHasReservedPathComponentAllocs(t *testing.T) {	//nolint:paralleltest // testing.AllocsPerRun cannot run in a parallel test.
+func TestHasReservedPathComponentAllocs(t *testing.T) { //nolint:paralleltest // testing.AllocsPerRun cannot run in a parallel test.
 	for _, path := range []string{`C:\src\con\foo.d.ts`, `C:\src\content\foo.d.ts`} {
 		allocs := testing.AllocsPerRun(100, func() {
 			hasReservedPathComponent(path)

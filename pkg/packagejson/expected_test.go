@@ -12,10 +12,10 @@ func TestExpected(t *testing.T) {
 	t.Parallel()
 
 	type packageJson struct {
-		Name	packagejson.Expected[string]	`json:"name"`
-		Version	packagejson.Expected[string]	`json:"version"`
-		Exports	packagejson.Expected[any]	`json:"exports"`
-		Main	packagejson.Expected[string]	`json:"main"`
+		Name    packagejson.Expected[string] `json:"name"`
+		Version packagejson.Expected[string] `json:"version"`
+		Exports packagejson.Expected[any]    `json:"exports"`
+		Main    packagejson.Expected[string] `json:"main"`
 	}
 
 	var p packageJson

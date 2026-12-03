@@ -18,9 +18,9 @@ export const g = function () { return foo(); };`
 	defer done()
 	f.VerifyCodeFixAvailable(t, []string{"Add return type 'number'"})
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Add return type 'number'",
+		Description: "Add return type 'number'",
 		NewFileContent: `function foo() {return 42;}
 export const g = function (): number { return foo(); };`,
-		Index:	0,
+		Index: 0,
 	})
 }

@@ -329,14 +329,14 @@ func compareImportKind(s1 *ast.Statement, s2 *ast.Statement) int {
 // 6. ImportEqualsDeclarations
 // 7. Require variable statements
 const (
-	importKindOrderSideEffect	= 0
-	importKindOrderTypeOnly		= 1
-	importKindOrderNamespace	= 2
-	importKindOrderDefault		= 3
-	importKindOrderNamed		= 4
-	importKindOrderImportEquals	= 5
-	importKindOrderRequire		= 6
-	importKindOrderUnknown		= 7
+	importKindOrderSideEffect   = 0
+	importKindOrderTypeOnly     = 1
+	importKindOrderNamespace    = 2
+	importKindOrderDefault      = 3
+	importKindOrderNamed        = 4
+	importKindOrderImportEquals = 5
+	importKindOrderRequire      = 6
+	importKindOrderUnknown      = 7
 )
 
 func getImportKindOrder(s1 *ast.Statement) int {
@@ -388,7 +388,7 @@ func compareImportOrExportSpecifiers(s1 *ast.Node, s2 *ast.Node, comparer func(a
 		return comparer(s1Name, s2Name)
 	case OrganizeImportsTypeOrderInline:
 		return comparer(s1Name, s2Name)
-	default:	// OrganizeImportsTypeOrderLast
+	default: // OrganizeImportsTypeOrderLast
 		if cmp := core.CompareBooleans(s1.IsTypeOnly(), s2.IsTypeOnly()); cmp != 0 {
 			return cmp
 		}
@@ -445,9 +445,9 @@ func getComparers(preferences UserPreferences) []func(a string, b string) int {
 }
 
 type namedImportSortResult struct {
-	namedImportComparer	func(a, b string) int
-	typeOrder		OrganizeImportsTypeOrder
-	isSorted		bool
+	namedImportComparer func(a, b string) int
+	typeOrder           OrganizeImportsTypeOrder
+	isSorted            bool
 }
 
 // DetectNamedImportOrganizationBySort detects the order of named imports throughout the file by considering the named imports in each statement as a group
@@ -528,28 +528,28 @@ func detectNamedImportOrganizationBySort(
 			typeOrder = typesToTest[0]
 		}
 		return &namedImportSortResult{
-			namedImportComparer:	sortState.comparer,
-			typeOrder:		typeOrder,
-			isSorted:		sortState.isSorted,
+			namedImportComparer: sortState.comparer,
+			typeOrder:           typeOrder,
+			isSorted:            sortState.isSorted,
 		}
 	}
 
 	bestDiff := map[OrganizeImportsTypeOrder]int{
-		OrganizeImportsTypeOrderFirst:	math.MaxInt,
-		OrganizeImportsTypeOrderLast:	math.MaxInt,
-		OrganizeImportsTypeOrderInline:	math.MaxInt,
+		OrganizeImportsTypeOrderFirst:  math.MaxInt,
+		OrganizeImportsTypeOrderLast:   math.MaxInt,
+		OrganizeImportsTypeOrderInline: math.MaxInt,
 	}
 	bestComparer := map[OrganizeImportsTypeOrder]func(a, b string) int{
-		OrganizeImportsTypeOrderFirst:	comparersToTest[0],
-		OrganizeImportsTypeOrderLast:	comparersToTest[0],
-		OrganizeImportsTypeOrderInline:	comparersToTest[0],
+		OrganizeImportsTypeOrderFirst:  comparersToTest[0],
+		OrganizeImportsTypeOrderLast:   comparersToTest[0],
+		OrganizeImportsTypeOrderInline: comparersToTest[0],
 	}
 
 	for _, curComparer := range comparersToTest {
 		currDiff := map[OrganizeImportsTypeOrder]int{
-			OrganizeImportsTypeOrderFirst:	0,
-			OrganizeImportsTypeOrderLast:	0,
-			OrganizeImportsTypeOrderInline:	0,
+			OrganizeImportsTypeOrderFirst:  0,
+			OrganizeImportsTypeOrderLast:   0,
+			OrganizeImportsTypeOrderInline: 0,
 		}
 
 		for _, importDecl := range namedImportsByDecl {
@@ -580,23 +580,23 @@ func detectNamedImportOrganizationBySort(
 		}
 		if isBest {
 			return &namedImportSortResult{
-				namedImportComparer:	bestComparer[bestTypeOrder],
-				typeOrder:		bestTypeOrder,
-				isSorted:		bestDiff[bestTypeOrder] == 0,
+				namedImportComparer: bestComparer[bestTypeOrder],
+				typeOrder:           bestTypeOrder,
+				isSorted:            bestDiff[bestTypeOrder] == 0,
 			}
 		}
 	}
 
 	return &namedImportSortResult{
-		namedImportComparer:	bestComparer[OrganizeImportsTypeOrderLast],
-		typeOrder:		OrganizeImportsTypeOrderLast,
-		isSorted:		bestDiff[OrganizeImportsTypeOrderLast] == 0,
+		namedImportComparer: bestComparer[OrganizeImportsTypeOrderLast],
+		typeOrder:           OrganizeImportsTypeOrderLast,
+		isSorted:            bestDiff[OrganizeImportsTypeOrderLast] == 0,
 	}
 }
 
 type caseSensitivityDetectionResult struct {
-	comparer	func(a, b string) int
-	isSorted	bool
+	comparer func(a, b string) int
+	isSorted bool
 }
 
 // DetectModuleSpecifierCaseBySort detects the order of module specifiers based on import statements throughout the module/file
@@ -643,8 +643,8 @@ func detectCaseSensitivityBySort(originalGroups [][]string, comparersToTest []fu
 	}
 
 	return caseSensitivityDetectionResult{
-		comparer:	bestComparer,
-		isSorted:	bestDiff == 0,
+		comparer: bestComparer,
+		isSorted: bestDiff == 0,
 	}
 }
 

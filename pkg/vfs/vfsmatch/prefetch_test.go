@@ -20,9 +20,9 @@ import (
 // otherwise Symlinks is nil and callers must use Realpath.
 type countingFS struct {
 	vfs.FS
-	mu		sync.Mutex
-	reads		map[string]int
-	symlinks	map[string]bool
+	mu       sync.Mutex
+	reads    map[string]int
+	symlinks map[string]bool
 }
 
 func newCountingFS(files map[string]any, reportSymlinks bool) *countingFS {
@@ -80,111 +80,111 @@ func TestPrefetchMatchesSerialWalk(t *testing.T) {
 	t.Parallel()
 
 	type testCase struct {
-		name	string
+		name string
 		// path defaults to /root.
-		path		tspath.RootedDirectoryPath
-		files		map[string]any
-		includes	[]string
-		excludes	[]string
-		depth		int
+		path     tspath.RootedDirectoryPath
+		files    map[string]any
+		includes []string
+		excludes []string
+		depth    int
 		// reads are the expected directory reads with the prefetch enabled; each
 		// directory spelling must be read at most once.
-		reads	map[string]int
+		reads map[string]int
 		// prefetchOnly lists entries of reads that the serial walk alone does not read.
-		prefetchOnly	[]string
+		prefetchOnly []string
 	}
 	cases := []testCase{
 		{
-			name:	"symlink cycle",
+			name: "symlink cycle",
 			files: map[string]any{
-				"/root/file.ts":	"",
-				"/root/a/file.ts":	"",
-				"/root/a/b":		symlinkMarker{"/root/a"},
+				"/root/file.ts":   "",
+				"/root/a/file.ts": "",
+				"/root/a/b":       symlinkMarker{"/root/a"},
 			},
-			includes:	[]string{"**/*"},
-			depth:		UnlimitedDepth,
-			reads:		map[string]int{"/root": 1, "/root/a": 1},
+			includes: []string{"**/*"},
+			depth:    UnlimitedDepth,
+			reads:    map[string]int{"/root": 1, "/root/a": 1},
 		},
 		{
 			// The walk reaches z through the alias a first, so it reads a's subtree
 			// itself and skips z. The prefetch does not follow symlinks and has read
 			// z's subtree under its real spelling; no spelling is read twice.
-			name:	"alias sorts before target",
+			name: "alias sorts before target",
 			files: map[string]any{
-				"/root/a":		symlinkMarker{"/root/z"},
-				"/root/z/f.ts":		"",
-				"/root/z/sub/g.ts":	"",
-				"/root/z/sub/x/h.ts":	"",
+				"/root/a":            symlinkMarker{"/root/z"},
+				"/root/z/f.ts":       "",
+				"/root/z/sub/g.ts":   "",
+				"/root/z/sub/x/h.ts": "",
 			},
-			includes:	[]string{"**/*"},
-			depth:		UnlimitedDepth,
+			includes: []string{"**/*"},
+			depth:    UnlimitedDepth,
 			reads: map[string]int{
-				"/root":	1,
-				"/root/a":	1, "/root/a/sub": 1, "/root/a/sub/x": 1,
-				"/root/z":	1, "/root/z/sub": 1, "/root/z/sub/x": 1,
+				"/root":   1,
+				"/root/a": 1, "/root/a/sub": 1, "/root/a/sub/x": 1,
+				"/root/z": 1, "/root/z/sub": 1, "/root/z/sub/x": 1,
 			},
-			prefetchOnly:	[]string{"/root/z", "/root/z/sub", "/root/z/sub/x"},
+			prefetchOnly: []string{"/root/z", "/root/z/sub", "/root/z/sub/x"},
 		},
 		{
-			name:	"alias sorts after target",
+			name: "alias sorts after target",
 			files: map[string]any{
-				"/root/a/f.ts":		"",
-				"/root/a/sub/g.ts":	"",
-				"/root/b":		symlinkMarker{"/root/a"},
+				"/root/a/f.ts":     "",
+				"/root/a/sub/g.ts": "",
+				"/root/b":          symlinkMarker{"/root/a"},
 			},
-			includes:	[]string{"**/*"},
-			depth:		UnlimitedDepth,
-			reads:		map[string]int{"/root": 1, "/root/a": 1, "/root/a/sub": 1},
+			includes: []string{"**/*"},
+			depth:    UnlimitedDepth,
+			reads:    map[string]int{"/root": 1, "/root/a": 1, "/root/a/sub": 1},
 		},
 		{
-			name:	"depth, excludes, and multiple base paths",
+			name: "depth, excludes, and multiple base paths",
 			files: map[string]any{
-				"/root/src/a/b/c/deep.ts":	"",
-				"/root/src/a/shallow.ts":	"",
-				"/root/src/skip/x.ts":		"",
-				"/root/src/node_modules/m.ts":	"",
-				"/other/lib/l.ts":		"",
-				"/other/lib/inner/i.ts":	"",
+				"/root/src/a/b/c/deep.ts":     "",
+				"/root/src/a/shallow.ts":      "",
+				"/root/src/skip/x.ts":         "",
+				"/root/src/node_modules/m.ts": "",
+				"/other/lib/l.ts":             "",
+				"/other/lib/inner/i.ts":       "",
 			},
-			includes:	[]string{"src/**/*", "../other/lib/**/*"},
-			excludes:	[]string{"src/skip"},
-			depth:		3,
+			includes: []string{"src/**/*", "../other/lib/**/*"},
+			excludes: []string{"src/skip"},
+			depth:    3,
 			reads: map[string]int{
-				"/root":	1, "/root/src": 1, "/root/src/a": 1, "/root/src/skip": 1,
-				"/other/lib":	1, "/other/lib/inner": 1,
+				"/root": 1, "/root/src": 1, "/root/src/a": 1, "/root/src/skip": 1,
+				"/other/lib": 1, "/other/lib/inner": 1,
 			},
 		},
 		{
 			// The base path /root/src is also below the include base path /root.
-			name:	"include in ancestor directory",
-			path:	"/root/src",
+			name: "include in ancestor directory",
+			path: "/root/src",
 			files: map[string]any{
-				"/root/top.ts":		"",
-				"/root/src/a/f.ts":	"",
-				"/root/src/a/b/g.ts":	"",
-				"/root/lib/sub/h.ts":	"",
+				"/root/top.ts":       "",
+				"/root/src/a/f.ts":   "",
+				"/root/src/a/b/g.ts": "",
+				"/root/lib/sub/h.ts": "",
 			},
-			includes:	[]string{"../**/*"},
-			depth:		UnlimitedDepth,
+			includes: []string{"../**/*"},
+			depth:    UnlimitedDepth,
 			reads: map[string]int{
-				"/root":	1, "/root/lib": 1, "/root/lib/sub": 1,
-				"/root/src":	1, "/root/src/a": 1, "/root/src/a/b": 1,
+				"/root": 1, "/root/lib": 1, "/root/lib/sub": 1,
+				"/root/src": 1, "/root/src/a": 1, "/root/src/a/b": 1,
 			},
 		},
 		{
 			// Base /root/src is read with the full depth even though base /root
 			// reaches it with less remaining depth.
-			name:	"include in ancestor directory with depth",
-			path:	"/root/src",
+			name: "include in ancestor directory with depth",
+			path: "/root/src",
 			files: map[string]any{
-				"/root/src/a/f.ts":	"",
-				"/root/src/a/b/g.ts":	"",
-				"/root/src/a/b/c/h.ts":	"",
+				"/root/src/a/f.ts":     "",
+				"/root/src/a/b/g.ts":   "",
+				"/root/src/a/b/c/h.ts": "",
 			},
-			includes:	[]string{"**/*", "../**/*"},
-			depth:		3,
+			includes: []string{"**/*", "../**/*"},
+			depth:    3,
 			reads: map[string]int{
-				"/root":	1, "/root/src": 1, "/root/src/a": 1, "/root/src/a/b": 1,
+				"/root": 1, "/root/src": 1, "/root/src/a": 1, "/root/src/a/b": 1,
 			},
 		},
 	}
@@ -268,8 +268,8 @@ func TestPrefetchRethrowsHostPanic(t *testing.T) {
 	t.Parallel()
 
 	base := vfstest.FromMap(map[string]any{
-		"/root/a/f.ts":	"",
-		"/root/b/g.ts":	"",
+		"/root/a/f.ts": "",
+		"/root/b/g.ts": "",
 	}, tspath.CaseSensitive)
 	var panicked atomic.Bool
 	host := wrapvfs.Wrap(base, wrapvfs.Replacements{

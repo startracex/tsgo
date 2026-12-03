@@ -6,9 +6,11 @@ import (
 	"maps"
 	"strings"
 	"testing"
+	"testing/synctest"
 
 	"github.com/startracex/tsgo/pkg/bundled"
 	"github.com/startracex/tsgo/pkg/core"
+	"github.com/startracex/tsgo/pkg/ls/lsconv"
 	"github.com/startracex/tsgo/pkg/lsp/lsproto"
 	"github.com/startracex/tsgo/pkg/project"
 	"github.com/startracex/tsgo/pkg/testutil/projecttestutil"
@@ -22,6 +24,261 @@ func TestProjectCollectionBuilder(t *testing.T) {
 	if !bundled.Embedded {
 		t.Skip("bundled files are not embedded")
 	}
+
+	t.Run("does not rebuild later references after loading the default project", func(t *testing.T) {
+		t.Parallel()
+		synctest.Test(t, func(t *testing.T) {
+			files := map[string]any{
+				"/project/tsconfig.json":       `{"files": [], "references": [{"path": "./tsconfig.app.json"}, {"path": "./tsconfig.node.json"}, {"path": "./tsconfig.tools.json"}]}`,
+				"/project/tsconfig.app.json":   `{"include": ["src"]}`,
+				"/project/tsconfig.node.json":  `{"files": ["vite.config.ts"]}`,
+				"/project/vite.config.ts":      `export default {};`,
+				"/project/tsconfig.tools.json": `{"files": ["tools.ts"]}`,
+				"/project/tools.ts":            `export {};`,
+				"/project/src/a.ts":            `export const a = 1;`,
+				"/project/src/b.ts":            `export const b = 2;`,
+				"/project/src/c.ts":            `export const c = 3;`,
+			}
+			session, utils := projecttestutil.Setup(files)
+			defer session.Close()
+			for i, name := range []string{"a", "b", "c"} {
+				synctest.Wait()
+				logStart := len(utils.Logs())
+				fileName := "/project/src/" + name + ".ts"
+				uri := lsproto.DocumentUri("file://" + fileName)
+				session.DidOpenFile(context.Background(), uri, 1, files[fileName].(string), lsproto.LanguageKindTypeScript)
+				_, err := session.GetLanguageService(context.Background(), uri)
+				assert.NilError(t, err)
+				defaultProject := session.Snapshot().GetDefaultProject(uri)
+				assert.Assert(t, defaultProject != nil)
+				assert.Equal(t, defaultProject.ConfigFileName(), tspath.RootedFilePath("/project/tsconfig.app.json"))
+				synctest.Wait()
+				if i > 0 {
+					openLogs := utils.Logs()[logStart:]
+					assert.Equal(t, strings.Count(openLogs, "Program update for /project/tsconfig.node.json completed"), 0)
+					assert.Equal(t, strings.Count(openLogs, "Program update for /project/tsconfig.tools.json completed"), 0)
+				}
+				session.DidCloseFile(context.Background(), uri)
+			}
+		})
+	})
+
+	t.Run("preserves reference order and breadth-first project selection", func(t *testing.T) {
+		t.Parallel()
+		for _, test := range []struct {
+			name        string
+			firstConfig string
+			want        tspath.RootedFilePath
+		}{
+			{"first direct match", `{"files": ["src/main.ts"]}`, "/project/first.json"},
+			{"first match through import", `{"files": ["entry.ts"]}`, "/project/first.json"},
+			{"later direct match before deeper reference", `{"files": [], "references": [{"path": "./deep.json"}]}`, "/project/second.json"},
+		} {
+			t.Run(test.name, func(t *testing.T) {
+				t.Parallel()
+				files := map[string]any{
+					"/project/tsconfig.json": `{"files": [], "references": [{"path": "./first.json"}, {"path": "./second.json"}]}`,
+					"/project/first.json":    test.firstConfig,
+					"/project/second.json":   `{"files": ["src/main.ts"]}`,
+					"/project/deep.json":     `{"files": ["src/main.ts"]}`,
+					"/project/entry.ts":      `import "./src/main";`,
+					"/project/src/main.ts":   `export const value = 1;`,
+				}
+				session, _ := projecttestutil.Setup(files)
+				defer session.Close()
+				uri := lsproto.DocumentUri("file:///project/src/main.ts")
+				session.DidOpenFile(context.Background(), uri, 1, files["/project/src/main.ts"].(string), lsproto.LanguageKindTypeScript)
+				defaultProject := session.Snapshot().GetDefaultProject(uri)
+				assert.Assert(t, defaultProject != nil)
+				assert.Equal(t, defaultProject.ConfigFileName(), test.want)
+			})
+		}
+	})
+
+	t.Run("cached matches do not change project selection", func(t *testing.T) {
+		t.Parallel()
+		for _, test := range []struct {
+			name        string
+			firstConfig string
+			warmFile    string
+			changedFile tspath.RootedFilePath
+			newContent  string
+			want        tspath.RootedFilePath
+		}{
+			{
+				name:        "earlier candidate wins over cached later match",
+				firstConfig: `{"files": ["main.ts"]}`,
+				warmFile:    "anchor.ts",
+				want:        "/project/first.json",
+			},
+			{
+				name:        "config change invalidates cached match",
+				firstConfig: `{"files": ["entry.ts", "main.ts"]}`,
+				warmFile:    "entry.ts",
+				changedFile: "/project/first.json",
+				newContent:  `{"files": ["other.ts"]}`,
+				want:        "/project/second.json",
+			},
+			{
+				name:        "source change invalidates cached match",
+				firstConfig: `{"files": ["entry.ts"]}`,
+				warmFile:    "entry.ts",
+				changedFile: "/project/entry.ts",
+				newContent:  `export {};`,
+				want:        "/project/second.json",
+			},
+		} {
+			t.Run(test.name, func(t *testing.T) {
+				t.Parallel()
+				files := map[string]any{
+					"/project/tsconfig.json": `{"files": [], "references": [{"path": "./first.json"}, {"path": "./second.json"}]}`,
+					"/project/first.json":    test.firstConfig,
+					"/project/second.json":   `{"files": ["main.ts", "anchor.ts"]}`,
+					"/project/main.ts":       `export const value = 1;`,
+					"/project/entry.ts":      `import "./main";`,
+					"/project/anchor.ts":     `export {};`,
+					"/project/other.ts":      `export {};`,
+				}
+				session, utils := projecttestutil.Setup(files)
+				defer session.Close()
+				warmURI := lsproto.DocumentUri("file:///project/" + test.warmFile)
+				session.DidOpenFile(context.Background(), warmURI, 1, files["/project/"+test.warmFile].(string), lsproto.LanguageKindTypeScript)
+				session.DidCloseFile(context.Background(), warmURI)
+				if test.changedFile != "" {
+					assert.NilError(t, utils.FS().WriteFile(test.changedFile, test.newContent))
+					session.DidChangeWatchedFiles(context.Background(), []*lsproto.FileEvent{
+						{Type: lsproto.FileChangeTypeChanged, Uri: lsconv.FileNameToDocumentURI(test.changedFile)},
+					})
+				}
+				uri := lsproto.DocumentUri("file:///project/main.ts")
+				session.DidOpenFile(context.Background(), uri, 1, files["/project/main.ts"].(string), lsproto.LanguageKindTypeScript)
+				defaultProject := session.Snapshot().GetDefaultProject(uri)
+				assert.Assert(t, defaultProject != nil)
+				assert.Equal(t, defaultProject.ConfigFileName(), test.want)
+			})
+		}
+	})
+
+	t.Run("mixed find and create requests preserve project selection", func(t *testing.T) {
+		t.Parallel()
+		for _, test := range []struct {
+			name           string
+			loaded         bool
+			updatedBConfig string
+			want           tspath.RootedFilePath
+		}{
+			{"loaded project keeps its earlier find position", true, "", "/project/b.json"},
+			{"unloaded project can still be created", false, "", "/project/b.json"},
+			{"dirty project keeps its earlier position after refresh", true, `{"files": ["b.ts", "main.ts", "a.ts"]}`, "/project/b.json"},
+			{"dirty project loses stale match", true, `{"files": ["b.ts"]}`, "/project/c.json"},
+		} {
+			t.Run(test.name, func(t *testing.T) {
+				t.Parallel()
+				files := map[string]any{
+					"/project/tsconfig.json": `{"files": [], "references": [{"path": "./find.json"}, {"path": "./create.json"}]}`,
+					"/project/find.json":     `{"compilerOptions": {"disableReferencedProjectLoad": true}, "files": [], "references": [{"path": "./a.json"}, {"path": "./b.json"}]}`,
+					"/project/create.json":   `{"files": [], "references": [{"path": "./c.json"}, {"path": "./a.json"}, {"path": "./b.json"}]}`,
+					"/project/a.json":        `{"files": ["a.ts"]}`,
+					"/project/b.json":        `{"files": ["main.ts", "b.ts"]}`,
+					"/project/c.json":        `{"files": ["c.ts"]}`,
+					"/project/a.ts":          `export {};`,
+					"/project/b.ts":          `export {};`,
+					"/project/c.ts":          `export {};`,
+					"/project/main.ts":       `export {};`,
+				}
+				if test.loaded {
+					files["/project/c.json"] = `{"files": ["main.ts", "c.ts"]}`
+				}
+
+				session, utils := projecttestutil.Setup(files)
+				defer session.Close()
+				ctx := context.Background()
+				if test.loaded {
+					for _, fileName := range []string{"/project/b.ts", "/project/c.ts"} {
+						session.DidOpenFile(ctx, lsproto.DocumentUri("file://"+fileName), 1, files[fileName].(string), lsproto.LanguageKindTypeScript)
+					}
+					projects := session.Snapshot().ProjectCollection
+					for _, configPath := range []string{"/project/b.json", "/project/c.json"} {
+						project := projects.ConfiguredProject(utils.PathKey(configPath))
+						assert.Assert(t, project != nil)
+						assert.Assert(t, !project.IsDirty())
+						assert.Assert(t, project.HasFile("/project/main.ts"))
+					}
+				} else {
+					assert.Assert(t, session.Snapshot().ProjectCollection.ConfiguredProject(utils.PathKey("/project/b.json")) == nil)
+				}
+
+				if test.updatedBConfig != "" {
+					assert.NilError(t, utils.FS().WriteFile("/project/b.json", test.updatedBConfig))
+					session.DidChangeWatchedFiles(ctx, []*lsproto.FileEvent{
+						{Type: lsproto.FileChangeTypeChanged, Uri: "file:///project/b.json"},
+					})
+				}
+				uri := lsproto.DocumentUri("file:///project/main.ts")
+				session.DidOpenFile(ctx, uri, 1, files["/project/main.ts"].(string), lsproto.LanguageKindTypeScript)
+				defaultProject := session.Snapshot().GetDefaultProject(uri)
+				assert.Assert(t, defaultProject != nil)
+				assert.Equal(t, defaultProject.ConfigFileName(), test.want)
+			})
+		}
+	})
+
+	t.Run("registered but unbuilt project waits for its create position", func(t *testing.T) {
+		t.Parallel()
+		files := map[string]any{
+			"/project/tsconfig.json":         `{"files": [], "references": [{"path": "./find.json"}, {"path": "./create.json"}]}`,
+			"/project/find.json":             `{"compilerOptions": {"disableReferencedProjectLoad": true}, "files": [], "references": [{"path": "./b"}]}`,
+			"/project/create.json":           `{"files": [], "references": [{"path": "./c.json"}, {"path": "./b"}]}`,
+			"/project/c.json":                `{"files": ["main.ts"]}`,
+			"/project/b/tsconfig.json":       `{"files": ["../main.ts"], "references": [{"path": "./child"}]}`,
+			"/project/b/child/tsconfig.json": `{"compilerOptions": {"composite": true}, "files": ["child.ts"]}`,
+			"/project/b/child/child.ts":      `export {};`,
+			"/project/main.ts":               `export {};`,
+		}
+		session, utils := projecttestutil.Setup(files)
+		defer session.Close()
+		ctx := context.Background()
+		session.DidOpenFile(ctx, "file:///project/b/child/child.ts", 1, files["/project/b/child/child.ts"].(string), lsproto.LanguageKindTypeScript)
+		registeredProject := session.Snapshot().ProjectCollection.ConfiguredProject(utils.PathKey("/project/b/tsconfig.json"))
+		assert.Assert(t, registeredProject != nil)
+		assert.Assert(t, registeredProject.Program == nil)
+
+		uri := lsproto.DocumentUri("file:///project/main.ts")
+		session.DidOpenFile(ctx, uri, 1, files["/project/main.ts"].(string), lsproto.LanguageKindTypeScript)
+		defaultProject := session.Snapshot().GetDefaultProject(uri)
+		assert.Assert(t, defaultProject != nil)
+		assert.Equal(t, defaultProject.ConfigFileName(), tspath.RootedFilePath("/project/c.json"))
+	})
+
+	t.Run("cached source redirect does not prune a later direct match", func(t *testing.T) {
+		t.Parallel()
+		files := map[string]any{
+			"/project/tsconfig.json": `{"files": [], "references": [{"path": "./first.json"}, {"path": "./second.json"}]}`,
+			"/project/first.json":    `{"files": ["entry.ts"], "references": [{"path": "./redirect.json"}]}`,
+			"/project/second.json":   `{"files": ["main.ts"]}`,
+			"/project/redirect.json": `{"compilerOptions": {"composite": true}, "files": ["main.ts"]}`,
+			"/project/entry.ts":      `import "./main";`,
+			"/project/main.ts":       `export const value = 1;`,
+		}
+		session, utils := projecttestutil.Setup(files)
+		defer session.Close()
+		ctx := context.Background()
+
+		entryURI := lsproto.DocumentUri("file:///project/entry.ts")
+		session.DidOpenFile(ctx, entryURI, 1, files["/project/entry.ts"].(string), lsproto.LanguageKindTypeScript)
+		first := session.Snapshot().GetDefaultProject(entryURI)
+		assert.Assert(t, first != nil)
+		assert.Equal(t, first.ConfigFileName(), tspath.RootedFilePath("/project/first.json"))
+		assert.Assert(t, !first.IsDirty())
+		assert.Assert(t, first.Program.GetSourceFile("/project/main.ts") != nil)
+		assert.Assert(t, first.IsSourceFromProjectReference(utils.PathKey("/project/main.ts")))
+
+		uri := lsproto.DocumentUri("file:///project/main.ts")
+		session.DidOpenFile(ctx, uri, 1, files["/project/main.ts"].(string), lsproto.LanguageKindTypeScript)
+		defaultProject := session.Snapshot().GetDefaultProject(uri)
+		assert.Assert(t, defaultProject != nil)
+		assert.Equal(t, defaultProject.ConfigFileName(), tspath.RootedFilePath("/project/second.json"))
+	})
 
 	t.Run("when project found is solution referencing default project directly", func(t *testing.T) {
 		t.Parallel()
@@ -264,7 +521,7 @@ func TestProjectCollectionBuilder(t *testing.T) {
                     helpers;
                 }
             `,
-			"/home/src/projects/project/app/Component.ts":	`export const Component = () => {}`,
+			"/home/src/projects/project/app/Component.ts": `export const Component = () => {}`,
 			"/home/src/projects/project/app/tsconfig.json": `{
 				"compilerOptions": {
 					"composite": true,
@@ -273,7 +530,7 @@ func TestProjectCollectionBuilder(t *testing.T) {
 				"include": ["**/*"],
 				"exclude": ["**/*-demos.*"],
 			}`,
-			"/home/src/projects/project/demos/helpers.ts":	"export const foo = 1;",
+			"/home/src/projects/project/demos/helpers.ts": "export const foo = 1;",
 			"/home/src/projects/project/demos/tsconfig.json": `{
 				"compilerOptions": {
 					"composite": true,
@@ -346,7 +603,7 @@ func TestProjectCollectionBuilder(t *testing.T) {
                     }
                 }
             `,
-			"/home/src/projects/project/src/index.ts":	`const api = {}`,
+			"/home/src/projects/project/src/index.ts": `const api = {}`,
 			"/home/src/projects/project/tsconfig.json": `{
 				"include": [
 					"src/*.d.ts",
@@ -399,8 +656,8 @@ func TestProjectCollectionBuilder(t *testing.T) {
 			"/project/lib/tsconfig.json": `{
 				"files": ["a.ts"]
 			}`,
-			"/project/lib/a.ts":	`export const a = 1;`,
-			"/project/lib/b.ts":	`export const b = 1;`,
+			"/project/lib/a.ts": `export const a = 1;`,
+			"/project/lib/b.ts": `export const b = 1;`,
 			"/project/tsconfig.json": `{
 				"files": [],
 				"references": [{ "path": "./lib" }],
@@ -408,7 +665,7 @@ func TestProjectCollectionBuilder(t *testing.T) {
 					"disableReferencedProjectLoad": true
 				}
 			}`,
-			"/project/index.ts":	``,
+			"/project/index.ts": ``,
 		}
 
 		session, _ := projecttestutil.Setup(files)
@@ -428,9 +685,9 @@ func TestProjectCollectionBuilder(t *testing.T) {
 	t.Run("inferred project root files are in stable order", func(t *testing.T) {
 		t.Parallel()
 		files := map[string]any{
-			"/project/a.ts":	`export const a = 1;`,
-			"/project/b.ts":	`export const b = 1;`,
-			"/project/c.ts":	`export const c = 1;`,
+			"/project/a.ts": `export const a = 1;`,
+			"/project/b.ts": `export const b = 1;`,
+			"/project/c.ts": `export const c = 1;`,
 		}
 
 		session, _ := projecttestutil.Setup(files)
@@ -490,7 +747,7 @@ func TestProjectCollectionBuilder(t *testing.T) {
 					},
 				]
 			}`,
-			"/script.ts":	`export const a = 1;`,
+			"/script.ts": `export const a = 1;`,
 		}
 		session, _ := projecttestutil.Setup(files)
 		session.DidOpenFile(context.Background(), "file:///script.ts", 1, files["/script.ts"].(string), lsproto.LanguageKindTypeScript)
@@ -503,9 +760,9 @@ func TestProjectCollectionBuilder(t *testing.T) {
 		// is deleted from the project root, requesting language service for the dependency
 		// correctly moves it to an inferred project.
 		files := map[string]any{
-			"/project/tsconfig.json":		`{"compilerOptions": {"strict": true}}`,
-			"/project/index.ts":			`import { helper } from "./node_modules/dep/index";`,
-			"/project/node_modules/dep/index.d.ts":	`export declare function helper(): void;`,
+			"/project/tsconfig.json":               `{"compilerOptions": {"strict": true}}`,
+			"/project/index.ts":                    `import { helper } from "./node_modules/dep/index";`,
+			"/project/node_modules/dep/index.d.ts": `export declare function helper(): void;`,
 		}
 		session, _ := projecttestutil.Setup(files)
 
@@ -562,8 +819,8 @@ func TestProjectCollectionBuilder(t *testing.T) {
 					"#utils": "./src/utils.ts"
 				}
 			}`,
-			"/home/projects/myproject/src/index.ts":	`import { add } from "#utils";`,
-			"/home/projects/myproject/src/utils.ts":	`export function add(a: number, b: number) { return a + b; }`,
+			"/home/projects/myproject/src/index.ts": `import { add } from "#utils";`,
+			"/home/projects/myproject/src/utils.ts": `export function add(a: number, b: number) { return a + b; }`,
 		}
 
 		session, utils := projecttestutil.Setup(packageJsonFiles)
@@ -587,8 +844,8 @@ func TestProjectCollectionBuilder(t *testing.T) {
 		assert.NilError(t, err)
 		session.DidChangeWatchedFiles(context.Background(), []*lsproto.FileEvent{
 			{
-				Uri:	lsproto.DocumentUri("file:///home/projects/myproject/package.json"),
-				Type:	lsproto.FileChangeTypeChanged,
+				Uri:  lsproto.DocumentUri("file:///home/projects/myproject/package.json"),
+				Type: lsproto.FileChangeTypeChanged,
 			},
 		})
 
@@ -630,7 +887,7 @@ func filesForSolutionConfigFile(solutionRefs []string, compilerOptions string, o
 		"/user/username/projects/myproject/src/main.ts": `
 			import { foo } from './helpers/functions';
 			export { foo };`,
-		"/user/username/projects/myproject/src/helpers/functions.ts":	`export const foo = 1;`,
+		"/user/username/projects/myproject/src/helpers/functions.ts": `export const foo = 1;`,
 	}
 	return files
 }
@@ -656,7 +913,7 @@ func filesForIndirectProject(projectIndex int, compilerOptions string) map[strin
 				}
 			]
 		}`, compilerOptions, projectIndex),
-		fmt.Sprintf("/user/username/projects/myproject/indirect%d/main.ts", projectIndex):	`export const indirect = 1;`,
+		fmt.Sprintf("/user/username/projects/myproject/indirect%d/main.ts", projectIndex): `export const indirect = 1;`,
 	}
 	return files
 }

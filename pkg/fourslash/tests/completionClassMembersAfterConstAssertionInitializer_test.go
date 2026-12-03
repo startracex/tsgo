@@ -28,17 +28,17 @@ class B implements A {
 	defer done()
 
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: append([]fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"def",
-					Kind:		new(lsproto.CompletionItemKindField),
-					SortText:	new(string(ls.SortTextLocationPriority)),
+					Label:    "def",
+					Kind:     new(lsproto.CompletionItemKindField),
+					SortText: new(string(ls.SortTextLocationPriority)),
 				},
 			}, CompletionClassElementKeywords...),
 		},

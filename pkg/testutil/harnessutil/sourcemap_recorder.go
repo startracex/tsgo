@@ -31,24 +31,24 @@ func (w *writerAggregator) WriteLinef(format string, args ...any) {
 }
 
 type sourceMapSpanWithDecodeErrors struct {
-	sourceMapSpan	*sourcemap.Mapping
-	decodeErrors	[]string
+	sourceMapSpan *sourcemap.Mapping
+	decodeErrors  []string
 }
 
 type decodedMapping struct {
-	sourceMapSpan	*sourcemap.Mapping
-	error		error
+	sourceMapSpan *sourcemap.Mapping
+	error         error
 }
 
 type sourceMapDecoder struct {
-	sourceMapMappings	string
-	mappings		*sourcemap.MappingsDecoder
+	sourceMapMappings string
+	mappings          *sourcemap.MappingsDecoder
 }
 
 func newSourceMapDecoder(sourceMap *sourcemap.RawSourceMap) *sourceMapDecoder {
 	return &sourceMapDecoder{
-		sourceMapMappings:	sourceMap.Mappings,
-		mappings:		sourcemap.DecodeMappings(sourceMap.Mappings),
+		sourceMapMappings: sourceMap.Mappings,
+		mappings:          sourcemap.DecodeMappings(sourceMap.Mappings),
 	}
 }
 
@@ -56,8 +56,8 @@ func (d *sourceMapDecoder) decodeNextEncodedSourceMapSpan() *decodedMapping {
 	value, done := d.mappings.Next()
 	if done {
 		mapping := &decodedMapping{
-			error:		d.mappings.Error(),
-			sourceMapSpan:	d.mappings.State(),
+			error:         d.mappings.Error(),
+			sourceMapSpan: d.mappings.State(),
 		}
 		if mapping.error == nil {
 			mapping.error = errors.New("No encoded entry found")
@@ -76,32 +76,32 @@ func (d *sourceMapDecoder) getRemainingDecodeString() string {
 }
 
 type sourceMapSpanWriter struct {
-	sourceMapRecorder	*writerAggregator
-	sourceMapSources	[]string
-	sourceMapNames		[]string
-	jsFile			*TestFile
-	jsLineMap		[]core.TextPos
-	tsCode			string
-	tsLineMap		[]core.TextPos
-	spansOnSingleLine	[]sourceMapSpanWithDecodeErrors
-	prevWrittenSourcePos	int
-	nextJsLineToWrite	int
-	spanMarkerContinues	bool
-	sourceMapDecoder	*sourceMapDecoder
+	sourceMapRecorder    *writerAggregator
+	sourceMapSources     []string
+	sourceMapNames       []string
+	jsFile               *TestFile
+	jsLineMap            []core.TextPos
+	tsCode               string
+	tsLineMap            []core.TextPos
+	spansOnSingleLine    []sourceMapSpanWithDecodeErrors
+	prevWrittenSourcePos int
+	nextJsLineToWrite    int
+	spanMarkerContinues  bool
+	sourceMapDecoder     *sourceMapDecoder
 }
 
 func newSourceMapSpanWriter(sourceMapRecorder *writerAggregator, sourceMap *sourcemap.RawSourceMap, jsFile *TestFile) *sourceMapSpanWriter {
 	writer := &sourceMapSpanWriter{
-		sourceMapRecorder:	sourceMapRecorder,
-		sourceMapSources:	sourceMap.Sources,
-		sourceMapNames:		sourceMap.Names,
-		jsFile:			jsFile,
-		jsLineMap:		core.ComputeECMALineStarts(jsFile.Content),
-		spansOnSingleLine:	make([]sourceMapSpanWithDecodeErrors, 0),
-		prevWrittenSourcePos:	0,
-		nextJsLineToWrite:	0,
-		spanMarkerContinues:	false,
-		sourceMapDecoder:	newSourceMapDecoder(sourceMap),
+		sourceMapRecorder:    sourceMapRecorder,
+		sourceMapSources:     sourceMap.Sources,
+		sourceMapNames:       sourceMap.Names,
+		jsFile:               jsFile,
+		jsLineMap:            core.ComputeECMALineStarts(jsFile.Content),
+		spansOnSingleLine:    make([]sourceMapSpanWithDecodeErrors, 0),
+		prevWrittenSourcePos: 0,
+		nextJsLineToWrite:    0,
+		spanMarkerContinues:  false,
+		sourceMapDecoder:     newSourceMapDecoder(sourceMap),
 	}
 
 	sourceMapRecorder.WriteLine("===================================================================")
@@ -161,17 +161,17 @@ func (w *sourceMapSpanWriter) recordSourceMapSpan(sourceMapSpan *sourcemap.Mappi
 		w.spansOnSingleLine = nil
 	}
 	w.spansOnSingleLine = append(w.spansOnSingleLine, sourceMapSpanWithDecodeErrors{
-		sourceMapSpan:	sourceMapSpan,
-		decodeErrors:	decodeErrors,
+		sourceMapSpan: sourceMapSpan,
+		decodeErrors:  decodeErrors,
 	})
 }
 
 func (w *sourceMapSpanWriter) recordNewSourceFileSpan(sourceMapSpan *sourcemap.Mapping, newSourceFileCode string) {
 	continuesLine := false
-	if len(w.spansOnSingleLine) > 0 && int(w.spansOnSingleLine[0].sourceMapSpan.GeneratedCharacter) == sourceMapSpan.GeneratedLine {	// !!! char == line seems like a bug in Strada?
+	if len(w.spansOnSingleLine) > 0 && int(w.spansOnSingleLine[0].sourceMapSpan.GeneratedCharacter) == sourceMapSpan.GeneratedLine { // !!! char == line seems like a bug in Strada?
 		w.writeRecordedSpans()
 		w.spansOnSingleLine = nil
-		w.nextJsLineToWrite--	// walk back one line to reprint the line
+		w.nextJsLineToWrite-- // walk back one line to reprint the line
 		continuesLine = true
 	}
 
@@ -236,9 +236,9 @@ func (w *sourceMapSpanWriter) writeRecordedSpans() {
 }
 
 type recordedSpanWriter struct {
-	markerIds	[]string
-	prevEmittedCol	int
-	w		*sourceMapSpanWriter
+	markerIds      []string
+	prevEmittedCol int
+	w              *sourceMapSpanWriter
 }
 
 func (sw *recordedSpanWriter) getMarkerId(markerIndex int) string {
@@ -298,7 +298,7 @@ func (sw *recordedSpanWriter) writeSourceMapSourceText(currentSpan *sourceMapSpa
 		currentSpan.sourceMapSpan.SourceLine,
 		currentSpan.sourceMapSpan.SourceCharacter,
 		sw.w.tsCode,
-		true,	/*allowEdits*/
+		true, /*allowEdits*/
 	)
 	var sourceText string
 	if sw.w.prevWrittenSourcePos < sourcePos {
@@ -347,7 +347,7 @@ func (sw *recordedSpanWriter) writeRecordedSpans() {
 		// Emit markers
 		sw.iterateSpans(writeSourceMapMarker)
 
-		jsFileText := w.getTextOfLine(currentJsLine+1, w.jsLineMap, w.jsFile.Content)	// TODO: Strada is wrong here, we should be looking at `currentJsLine`, not `currentJsLine+1`
+		jsFileText := w.getTextOfLine(currentJsLine+1, w.jsLineMap, w.jsFile.Content) // TODO: Strada is wrong here, we should be looking at `currentJsLine`, not `currentJsLine+1`
 		if sw.prevEmittedCol < len(jsFileText)-1 {
 			// There is remaining text on this line that will be part of next source span so write marker that continues
 			sw.writeSourceMapMarkerEx(nil /*currentSpan*/, len(w.spansOnSingleLine), len(jsFileText)-1 /*endColumn*/, true /*endContinues*/)

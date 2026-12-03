@@ -638,7 +638,7 @@ var unicodeESNextIdentifierStart = &unicode.RangeTable{
 		{0x30000, 0x3134A, 1},
 		{0x31350, 0x323AF, 1},
 	},
-	LatinOffset:	6,
+	LatinOffset: 6,
 }
 
 var unicodeESNextIdentifierPart = &unicode.RangeTable{
@@ -1387,5 +1387,5 @@ var unicodeESNextIdentifierPart = &unicode.RangeTable{
 		{0x31350, 0x323AF, 1},
 		{0xE0100, 0xE01EF, 1},
 	},
-	LatinOffset:	8,
+	LatinOffset: 8,
 }

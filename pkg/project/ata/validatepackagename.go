@@ -10,7 +10,7 @@ import (
 type NameValidationResult int
 
 const (
-	NameOk	NameValidationResult	= iota
+	NameOk NameValidationResult = iota
 	EmptyName
 	NameTooLong
 	NameStartsWithDot

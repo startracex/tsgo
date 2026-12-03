@@ -18,17 +18,17 @@ func TestCompletionResolveKeyword(t *testing.T) {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "a", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
 			CommitCharacters: &[]string{},
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"abstract",
-					Kind:		new(lsproto.CompletionItemKindKeyword),
-					SortText:	new(string(ls.SortTextGlobalsOrKeywords)),
-					Detail:		new("abstract"),
+					Label:    "abstract",
+					Kind:     new(lsproto.CompletionItemKindKeyword),
+					SortText: new(string(ls.SortTextGlobalsOrKeywords)),
+					Detail:   new("abstract"),
 				},
 			},
 		},

@@ -50,6 +50,6 @@ export default 0;`,
 import old from "../new";
 import old2 from "../new/file";
 export default 0;`,
-		"/tsconfig.json":	`{ "files": ["a.ts", "src/b.ts", "src/foo/c.ts", "src/new/index.ts", "src/new/file.ts"] }`,
+		"/tsconfig.json": `{ "files": ["a.ts", "src/b.ts", "src/foo/c.ts", "src/new/index.ts", "src/new/file.ts"] }`,
 	}, nil /*preferences*/)
 }

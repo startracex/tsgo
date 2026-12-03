@@ -493,7 +493,7 @@ func normalizedTestDirectory(path string) RootedDirectoryPath {
 
 func BenchmarkGetNormalizedAbsolutePath(b *testing.B) {
 	funcs := map[string]func(string, RootedDirectoryPath) string{
-		"GetNormalizedAbsolutePath":	GetNormalizedAbsolutePath,
+		"GetNormalizedAbsolutePath": GetNormalizedAbsolutePath,
 		"GetNormalizedAbsolutePath (old)": func(fileName string, currentDirectory RootedDirectoryPath) string {
 			return getNormalizedAbsolutePath_old(fileName, currentDirectory.AsString())
 		},
@@ -665,8 +665,8 @@ func oldHasRelativePathSegment(p string) bool {
 }
 
 var hasRelativePathSegmentTests = []struct {
-	p	string
-	bench	bool
+	p     string
+	bench bool
 }{
 	{"//", false},
 	{"foo/bar/baz", true},
@@ -705,9 +705,9 @@ func FuzzHasRelativePathSegment(f *testing.F) {
 }
 
 var pathIsRelativeTests = []struct {
-	p		string
-	isRelative	bool
-	benchmark	bool
+	p          string
+	isRelative bool
+	benchmark  bool
 }{
 	// relative
 	{".", true, false},

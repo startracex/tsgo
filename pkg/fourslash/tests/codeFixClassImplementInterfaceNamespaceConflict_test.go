@@ -20,7 +20,7 @@ class C1 implements N1.I1 {}`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Implement interface 'N1.I1'",
+		Description: "Implement interface 'N1.I1'",
 		NewFileContent: `namespace N1 {
     export interface I1 { x: number; }
 }
@@ -30,6 +30,6 @@ interface I1 {
 class C1 implements N1.I1 {
     x: number;
 }`,
-		Index:	0,
+		Index: 0,
 	})
 }

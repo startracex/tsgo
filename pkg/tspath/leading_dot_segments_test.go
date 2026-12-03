@@ -67,19 +67,19 @@ func TestResolveLeadingDotSegments(t *testing.T) {
 
 	root := RootedDirectoryPathFromNormalized("/a/b")
 	for spec, ok := range map[string]bool{
-		"./x/y.ts":	true,
-		"../x":		true,
-		"./../.././x":	true,
-		"../../x":	true,
-		"../../../x":	false,	// ascends past the root
-		"./x/../y":	false,	// dot segment after the leading ones
-		"x/./y":	false,
-		"./":		false,
-		"..":		false,
-		"./x//y":	false,
-		"./x/y/":	false,	// trailing separator needs normalization
-		"../x/y/./":	false,
-		"../x/y/../z/":	false,
+		"./x/y.ts":     true,
+		"../x":         true,
+		"./../.././x":  true,
+		"../../x":      true,
+		"../../../x":   false, // ascends past the root
+		"./x/../y":     false, // dot segment after the leading ones
+		"x/./y":        false,
+		"./":           false,
+		"..":           false,
+		"./x//y":       false,
+		"./x/y/":       false, // trailing separator needs normalization
+		"../x/y/./":    false,
+		"../x/y/../z/": false,
 	} {
 		_, got := appendPathWithLeadingDotSegments(root, spec)
 		assert.Equal(t, got, ok, "%q", spec)

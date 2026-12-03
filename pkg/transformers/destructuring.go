@@ -12,8 +12,8 @@ import (
 type FlattenLevel int
 
 const (
-	FlattenLevelAll		FlattenLevel	= iota	// Fully decompose all patterns into individual assignments/bindings
-	FlattenLevelObjectRest				// Only decompose patterns containing object rest elements
+	FlattenLevelAll        FlattenLevel = iota // Fully decompose all patterns into individual assignments/bindings
+	FlattenLevelObjectRest                     // Only decompose patterns containing object rest elements
 )
 
 // CreateAssignmentCallback is a callback used to create custom assignment expressions during destructuring flattening.
@@ -26,7 +26,7 @@ type CreateAssignmentCallback func(name *ast.IdentifierNode, value *ast.Expressi
 // export or namespace member expressions.
 func FlattenDestructuringAssignment(
 	tx *Transformer,
-	node *ast.Node,	// VariableDeclaration | DestructuringAssignment
+	node *ast.Node, // VariableDeclaration | DestructuringAssignment
 	needsValue bool,
 	level FlattenLevel,
 	createAssignmentCallback CreateAssignmentCallback,
@@ -44,11 +44,11 @@ func FlattenDestructuringAssignment(
 
 // pendingDecl tracks a pending variable declaration during binding flattening.
 type pendingDecl struct {
-	pendingExpressions	[]*ast.Node
-	name			*ast.Node
-	value			*ast.Node
-	location		core.TextRange
-	original		*ast.Node
+	pendingExpressions []*ast.Node
+	name               *ast.Node
+	value              *ast.Node
+	location           core.TextRange
+	original           *ast.Node
 }
 
 // FlattenDestructuringBinding flattens a binding pattern in a variable declaration or parameter
@@ -56,7 +56,7 @@ type pendingDecl struct {
 // declarations, or nil.
 func FlattenDestructuringBinding(
 	tx *Transformer,
-	node *ast.Node,	// VariableDeclaration | ParameterDeclaration | BindingElement
+	node *ast.Node, // VariableDeclaration | ParameterDeclaration | BindingElement
 	rval *ast.Node,
 	level FlattenLevel,
 	hoistTempVariables bool,
@@ -75,28 +75,28 @@ func FlattenDestructuringBinding(
 // flattener encapsulates the state and logic for flattening destructuring patterns.
 // It is equivalent to TypeScript's FlattenContext in destructuring.ts.
 type flattener struct {
-	tx	*Transformer
-	level	FlattenLevel
+	tx    *Transformer
+	level FlattenLevel
 
-	createAssignmentCallback	CreateAssignmentCallback
+	createAssignmentCallback CreateAssignmentCallback
 
 	// State
-	expressions			[]*ast.Node
-	declarations			[]pendingDecl
-	hasTransformedPriorElement	bool
-	hoistTempVariables		bool
+	expressions                []*ast.Node
+	declarations               []pendingDecl
+	hasTransformedPriorElement bool
+	hoistTempVariables         bool
 
 	// Mode callbacks (set by FlattenDestructuringAssignment or FlattenDestructuringBinding)
-	emitBindingOrAssignment			func(f *flattener, target *ast.Node, value *ast.Node, location core.TextRange, original *ast.Node)
-	createArrayBindingOrAssignmentPattern	func(f *flattener, elements []*ast.Node) *ast.Node
-	createObjectBindingOrAssignmentPattern	func(f *flattener, elements []*ast.Node) *ast.Node
-	createArrayBindingOrAssignmentElement	func(f *flattener, expr *ast.Node) *ast.Node
+	emitBindingOrAssignment                func(f *flattener, target *ast.Node, value *ast.Node, location core.TextRange, original *ast.Node)
+	createArrayBindingOrAssignmentPattern  func(f *flattener, elements []*ast.Node) *ast.Node
+	createObjectBindingOrAssignmentPattern func(f *flattener, elements []*ast.Node) *ast.Node
+	createArrayBindingOrAssignmentElement  func(f *flattener, expr *ast.Node) *ast.Node
 }
 
 func newFlattener(tx *Transformer, level FlattenLevel) *flattener {
 	return &flattener{
-		tx:	tx,
-		level:	level,
+		tx:    tx,
+		level: level,
 	}
 }
 
@@ -146,10 +146,10 @@ func (f *flattener) emitBinding(target *ast.Node, value *ast.Node, location core
 		f.expressions = nil
 	}
 	f.declarations = append(f.declarations, pendingDecl{
-		name:		target,
-		value:		value,
-		location:	location,
-		original:	original,
+		name:     target,
+		value:    value,
+		location: location,
+		original: original,
 	})
 }
 
@@ -368,8 +368,8 @@ func (f *flattener) flattenObjectBindingOrAssignmentPattern(parent *ast.Node, pa
 }
 
 type restIdElemPair struct {
-	id	*ast.Node
-	element	*ast.Node
+	id      *ast.Node
+	element *ast.Node
 }
 
 func (f *flattener) flattenArrayBindingOrAssignmentPattern(parent *ast.Node, pattern *ast.Node, value *ast.Node, location core.TextRange) {

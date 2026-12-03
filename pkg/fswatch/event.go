@@ -6,7 +6,7 @@ import "sync"
 type EventKind int
 
 const (
-	EventUpdate	EventKind	= iota + 1
+	EventUpdate EventKind = iota + 1
 	EventDelete
 )
 
@@ -23,27 +23,27 @@ func (k EventKind) String() string {
 
 // Event describes a single filesystem change.
 type Event struct {
-	Kind			EventKind
-	Path			string
-	includedWatchRoot	bool
+	Kind              EventKind
+	Path              string
+	includedWatchRoot bool
 }
 
 // eventEntry tracks coalescing state during a debounce batch.
 type eventEntry struct {
-	createdSeq		uint64
-	updatedSeq		uint64
-	deletedSeq		uint64
-	includedWatchRoot	bool
+	createdSeq        uint64
+	updatedSeq        uint64
+	deletedSeq        uint64
+	includedWatchRoot bool
 }
 
 // eventList coalesces filesystem events by path within a debounce window.
 //   - create after delete → update (rapid delete+recreate)
 //   - getEvents skips entries that were both created and deleted
 type eventList struct {
-	mu	sync.Mutex
-	entries	map[string]*eventEntry
-	err	error
-	seq	uint64
+	mu      sync.Mutex
+	entries map[string]*eventEntry
+	err     error
+	seq     uint64
 }
 
 // create records a new-file event for path. Both create and update

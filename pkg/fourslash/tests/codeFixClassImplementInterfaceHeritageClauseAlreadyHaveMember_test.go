@@ -29,7 +29,7 @@ class C extends D implements I { }`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Implement interface 'I'",
+		Description: "Implement interface 'I'",
 		NewFileContent: `class Base {
     foo: number;
 }
@@ -47,6 +47,6 @@ interface I {
 class C extends D implements I {
     baz: number;
 }`,
-		Index:	0,
+		Index: 0,
 	})
 }

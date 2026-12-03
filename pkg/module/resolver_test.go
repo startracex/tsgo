@@ -9,6 +9,7 @@ import (
 
 	"github.com/startracex/tsgo/pkg/ast"
 	"github.com/startracex/tsgo/pkg/collections"
+	"github.com/startracex/tsgo/pkg/contentmapper"
 	"github.com/startracex/tsgo/pkg/core"
 	"github.com/startracex/tsgo/pkg/packagejson"
 	"github.com/startracex/tsgo/pkg/testutil"
@@ -19,8 +20,8 @@ import (
 )
 
 type resolutionTestInputs struct {
-	fs	vfs.FS
-	cwd	tspath.RootedDirectoryPath
+	fs  vfs.FS
+	cwd tspath.RootedDirectoryPath
 }
 
 func (i *resolutionTestInputs) FS() vfs.FS {
@@ -41,18 +42,18 @@ func TestExtraExtensionResolution(t *testing.T) {
 		t.Run(sensitivity.String(), func(t *testing.T) {
 			t.Parallel()
 			fs := vfstest.FromMap(map[string]string{
-				"/project/blob.toml":			"",
-				"/project/other.toml":			"",
-				"/project/other.d.toml.ts":		"",
-				"/project/not-mapped.toml":		"",
-				"/project/other.part.d.toml.ts":	"",
-				"/project/other.d.part.toml.ts":	"",
+				"/project/blob.toml":            "",
+				"/project/other.toml":           "",
+				"/project/other.d.toml.ts":      "",
+				"/project/not-mapped.toml":      "",
+				"/project/other.part.d.toml.ts": "",
+				"/project/other.d.part.toml.ts": "",
 			}, sensitivity)
 			host := &resolutionTestInputs{fs: fs, cwd: "/project"}
 			resolver := NewResolver(ResolverOptions{
-				Host:			host,
-				CompilerOptions:	&core.CompilerOptions{ModuleResolution: core.ModuleResolutionKindBundler},
-				ExtraExtensions:	[]string{".toml", ".part.toml"},
+				Host:            host,
+				CompilerOptions: &core.CompilerOptions{ModuleResolution: core.ModuleResolutionKindBundler},
+				ExtraExtensions: []string{".toml", ".part.toml"},
 			})
 			for _, rebound := range []*DefaultResolver{resolver, resolver.GetResolutionData().Clone().NewResolver(host)} {
 				mapped, _, err := rebound.ResolveModuleName("./blob.toml", "/project/main.ts", core.ModuleKindESNext, nil)
@@ -76,11 +77,104 @@ func TestExtraExtensionResolution(t *testing.T) {
 	}
 }
 
+func TestExtraExtensionTypeReferenceDirectives(t *testing.T) {
+	t.Parallel()
+	fs := vfstest.FromMap(map[string]string{
+		"/project/file.box":                         "",
+		"/project/shimmed.box":                      "",
+		"/project/shimmed.d.box.ts":                 "",
+		"/project/types/pkg/package.json":           `{"types":"./index.box"}`,
+		"/project/types/pkg/index.box":              "",
+		"/project/types/shimmed-pkg/package.json":   `{"types":"./index.box"}`,
+		"/project/types/shimmed-pkg/index.box":      "",
+		"/project/types/shimmed-pkg/index.d.box.ts": "",
+	}, tspath.CaseSensitive)
+	host := &resolutionTestInputs{fs: fs, cwd: "/project"}
+	for _, test := range []struct {
+		typeRoots []tspath.RootedDirectoryPath
+		name      string
+		expected  tspath.RootedFilePath
+	}{
+		{typeRoots: []tspath.RootedDirectoryPath{}, name: "./file.box"},
+		{typeRoots: []tspath.RootedDirectoryPath{}, name: "./shimmed.box", expected: "/project/shimmed.d.box.ts"},
+		{typeRoots: []tspath.RootedDirectoryPath{"/project/types"}, name: "pkg"},
+		{typeRoots: []tspath.RootedDirectoryPath{"/project/types"}, name: "shimmed-pkg", expected: "/project/types/shimmed-pkg/index.d.box.ts"},
+	} {
+		resolver := NewResolver(ResolverOptions{
+			Host:            host,
+			CompilerOptions: &core.CompilerOptions{TypeRoots: test.typeRoots},
+			ExtraExtensions: []string{".box"},
+		})
+		result, _ := resolver.ResolveTypeReferenceDirective(test.name, "/project/main.ts", core.ModuleKindNone, nil)
+		assert.Equal(t, result.ResolvedFileName, test.expected, test.name)
+	}
+}
+
+func TestExtraExtensionIncludeModuleSuffixes(t *testing.T) {
+	t.Parallel()
+	for _, test := range []struct {
+		name     string
+		include  []string
+		expected tspath.RootedFilePath
+		mapped   bool
+	}{
+		{"unfiltered", nil, "/project/blob.native.toml", true},
+		{"excluded native suffix", []string{"blob.toml"}, "/project/blob.toml", true},
+		{"excluded all sources", []string{}, "/project/blob.d.toml.native.ts", false},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			t.Parallel()
+			fs := vfstest.FromMap(map[string]string{
+				"/project/blob.native.toml":      "",
+				"/project/blob.toml":             "",
+				"/project/blob.d.toml.native.ts": "",
+			}, tspath.CaseSensitive)
+			host := &resolutionTestInputs{fs: fs, cwd: "/project"}
+			resolver := NewResolver(ResolverOptions{
+				Host: host,
+				CompilerOptions: &core.CompilerOptions{
+					ModuleResolution: core.ModuleResolutionKindBundler,
+					ModuleSuffixes:   []string{".native", ""},
+				},
+				ExtraExtensions: []string{".toml"},
+				ContentMapperFileMatcher: contentmapper.NewFileMatcher([]*contentmapper.Mapper{{
+					Extensions: []string{".toml"}, Include: test.include,
+				}}, "/project", fs.CaseSensitivity()),
+			})
+			for _, rebound := range []*DefaultResolver{resolver, resolver.GetResolutionData().Clone().NewResolver(host)} {
+				result, _, err := rebound.ResolveModuleName("./blob.toml", "/project/main.ts", core.ModuleKindESNext, nil)
+				assert.NilError(t, err)
+				assert.Equal(t, result.ResolvedFileName, test.expected)
+				assert.Equal(t, result.ResolvedUsingExtraExtensions, test.mapped)
+			}
+		})
+	}
+}
+
+func TestExtraExtensionModuleFromTypeRoots(t *testing.T) {
+	t.Parallel()
+	fs := vfstest.FromMap(map[string]string{
+		"/project/types/data.box": "",
+	}, tspath.CaseSensitive)
+	resolver := NewResolver(ResolverOptions{
+		Host: &resolutionTestInputs{fs: fs, cwd: "/project"},
+		CompilerOptions: &core.CompilerOptions{
+			ModuleResolution: core.ModuleResolutionKindBundler,
+			TypeRoots:        []tspath.RootedDirectoryPath{"/project/types"},
+		},
+		ExtraExtensions: []string{".box"},
+	})
+	result, _, err := resolver.ResolveModuleName("data.box", "/project/main.ts", core.ModuleKindESNext, nil)
+	assert.NilError(t, err)
+	assert.Equal(t, result.ResolvedFileName, tspath.RootedFilePath("/project/types/data.box"))
+	assert.Assert(t, result.ResolvedUsingExtraExtensions)
+}
+
 func TestExtraExtensionModuleSuffixes(t *testing.T) {
 	t.Parallel()
 	for _, test := range []struct {
-		name, target	string
-		hasSource	bool
+		name, target string
+		hasSource    bool
 	}{
 		{"suffixed source", "/project/blob.native.toml", true},
 		{"declaration fallback", "/project/blob.d.toml.native.ts", false},
@@ -96,12 +190,12 @@ func TestExtraExtensionModuleSuffixes(t *testing.T) {
 			}
 			fs := vfstest.FromMap(files, tspath.CaseSensitive)
 			resolver := NewResolver(ResolverOptions{
-				Host:	&resolutionTestInputs{fs: fs, cwd: "/project"},
+				Host: &resolutionTestInputs{fs: fs, cwd: "/project"},
 				CompilerOptions: &core.CompilerOptions{
-					ModuleResolution:	core.ModuleResolutionKindBundler,
-					ModuleSuffixes:		[]string{".native", ""},
+					ModuleResolution: core.ModuleResolutionKindBundler,
+					ModuleSuffixes:   []string{".native", ""},
 				},
-				ExtraExtensions:	[]string{".toml"},
+				ExtraExtensions: []string{".toml"},
 			})
 			result, _, err := resolver.ResolveModuleName("./blob.toml", "/project/main.ts", core.ModuleKindESNext, nil)
 			assert.NilError(t, err)
@@ -114,10 +208,10 @@ func TestExtraExtensionModuleSuffixes(t *testing.T) {
 func TestCompoundExtraExtensionModuleSuffixes(t *testing.T) {
 	t.Parallel()
 	for _, test := range []struct {
-		name, target	string
-		suffixes	[]string
-		hasSource	bool
-		onlyShorter	bool
+		name, target string
+		suffixes     []string
+		hasSource    bool
+		onlyShorter  bool
 	}{
 		{"no suffix fallback", "/project/blob.d.part.toml.ts", nil, false, false},
 		{"empty suffix fallback", "/project/blob.d.part.toml.ts", []string{""}, false, false},
@@ -132,10 +226,10 @@ func TestCompoundExtraExtensionModuleSuffixes(t *testing.T) {
 		t.Run(test.name, func(t *testing.T) {
 			t.Parallel()
 			files := map[string]string{
-				"/project/blob.part.d.toml.ts":		"",
-				"/project/blob.d.part.toml.ts":		"",
-				"/project/blob.part.d.toml.native.ts":	"",
-				"/project/blob.d.part.toml.native.ts":	"",
+				"/project/blob.part.d.toml.ts":        "",
+				"/project/blob.d.part.toml.ts":        "",
+				"/project/blob.part.d.toml.native.ts": "",
+				"/project/blob.d.part.toml.native.ts": "",
 			}
 			if test.onlyShorter {
 				delete(files, "/project/blob.d.part.toml.ts")
@@ -147,12 +241,12 @@ func TestCompoundExtraExtensionModuleSuffixes(t *testing.T) {
 			}
 			fs := vfstest.FromMap(files, tspath.CaseSensitive)
 			resolver := NewResolver(ResolverOptions{
-				Host:	&resolutionTestInputs{fs: fs, cwd: "/project"},
+				Host: &resolutionTestInputs{fs: fs, cwd: "/project"},
 				CompilerOptions: &core.CompilerOptions{
-					ModuleResolution:	core.ModuleResolutionKindBundler,
-					ModuleSuffixes:		test.suffixes,
+					ModuleResolution: core.ModuleResolutionKindBundler,
+					ModuleSuffixes:   test.suffixes,
 				},
-				ExtraExtensions:	[]string{".toml", ".part.toml"},
+				ExtraExtensions: []string{".toml", ".part.toml"},
 			})
 			result, _, err := resolver.ResolveModuleName("./blob.part.toml", "/project/main.ts", core.ModuleKindESNext, nil)
 			assert.NilError(t, err)
@@ -182,17 +276,17 @@ func TestResolveModuleNameTrailingSlash(t *testing.T) {
 	t.Parallel()
 
 	fs := vfstest.FromMap(map[string]string{
-		"/repo/node_modules/pkg/package.json":	`{"name":"pkg","main":"main.js","types":"main.d.ts"}`,
-		"/repo/node_modules/pkg/main.d.ts":	"export const x: number;",
-		"/repo/node_modules/pkg/main.js":	"exports.x = 1;",
-		"/repo/src/file.ts":			"",
+		"/repo/node_modules/pkg/package.json": `{"name":"pkg","main":"main.js","types":"main.d.ts"}`,
+		"/repo/node_modules/pkg/main.d.ts":    "export const x: number;",
+		"/repo/node_modules/pkg/main.js":      "exports.x = 1;",
+		"/repo/src/file.ts":                   "",
 	}, tspath.CaseSensitive)
 	host := &resolutionTestInputs{fs: fs, cwd: "/repo"}
 	opts := &core.CompilerOptions{
-		ModuleResolution:	core.ModuleResolutionKindBundler,
-		Module:			core.ModuleKindESNext,
-		Target:			core.ScriptTargetESNext,
-		TraceResolution:	core.TSTrue,
+		ModuleResolution: core.ModuleResolutionKindBundler,
+		Module:           core.ModuleKindESNext,
+		Target:           core.ScriptTargetESNext,
+		TraceResolution:  core.TSTrue,
 	}
 	resolver := NewResolver(ResolverOptions{Host: host, CompilerOptions: opts})
 
@@ -210,14 +304,14 @@ func TestResolveModuleNameTrailingSlash(t *testing.T) {
 func TestResolutionDataCaches(t *testing.T) {
 	t.Parallel()
 	oldHost := &resolutionTestInputs{cwd: "/", fs: vfstest.FromMap(map[string]string{
-		"/src/node_modules/pkg/package.json":	`{"name":"pkg","types":"index.d.ts"}`,
-		"/src/node_modules/pkg/index.d.ts":	"export const value: number;",
+		"/src/node_modules/pkg/package.json": `{"name":"pkg","types":"index.d.ts"}`,
+		"/src/node_modules/pkg/index.d.ts":   "export const value: number;",
 	}, tspath.CaseSensitive)}
 	newHost := &resolutionTestInputs{cwd: "/", fs: vfstest.FromMap(map[string]string{
-		"/src/node_modules/pkg/package.json":	`{"name":"pkg","types":"index.d.ts"}`,
-		"/src/node_modules/pkg/index.d.ts":	"export const value: number;",
-		"/new/package.json":			`{"name":"new"}`,
-		"/missing-first/package.json":		`{"name":"missing-first"}`,
+		"/src/node_modules/pkg/package.json": `{"name":"pkg","types":"index.d.ts"}`,
+		"/src/node_modules/pkg/index.d.ts":   "export const value: number;",
+		"/new/package.json":                  `{"name":"new"}`,
+		"/missing-first/package.json":        `{"name":"missing-first"}`,
 	}, tspath.CaseSensitive)}
 	resolver := NewResolver(ResolverOptions{Host: oldHost, CompilerOptions: &core.CompilerOptions{Module: core.ModuleKindNodeNext}})
 	resolved, _, err := resolver.ResolveModuleName("pkg", "/src/index.ts", core.ModuleKindCommonJS, nil)
@@ -256,19 +350,19 @@ func TestResolveDynamicModuleNameUsingRootDirs(t *testing.T) {
 	t.Parallel()
 
 	for _, test := range []struct {
-		name		string
-		targetRoot	tspath.RootedDirectoryPath
-		targetFile	tspath.RootedFilePath
+		name       string
+		targetRoot tspath.RootedDirectoryPath
+		targetFile tspath.RootedFilePath
 	}{
 		{
-			name:		"dynamic roots",
-			targetRoot:	"^/~ts-uri~/custom/ts-nul-authority/generated",
-			targetFile:	"^/~ts-uri~/custom/ts-nul-authority/generated/~ts-uri-escape~7e74732d7572692d6573636170657e66696c65~.ts",
+			name:       "dynamic roots",
+			targetRoot: "^/~ts-uri~/custom/ts-nul-authority/generated",
+			targetFile: "^/~ts-uri~/custom/ts-nul-authority/generated/~ts-uri-escape~7e74732d7572692d6573636170657e66696c65~.ts",
 		},
 		{
-			name:		"dynamic to disk",
-			targetRoot:	"c:/generated",
-			targetFile:	"c:/generated/~ts-uri-escape~file.ts",
+			name:       "dynamic to disk",
+			targetRoot: "c:/generated",
+			targetFile: "c:/generated/~ts-uri-escape~file.ts",
 		},
 	} {
 		t.Run(test.name, func(t *testing.T) {
@@ -276,14 +370,14 @@ func TestResolveDynamicModuleNameUsingRootDirs(t *testing.T) {
 
 			const sourceFile = "^/~ts-uri~/custom/ts-nul-authority/src/main.ts"
 			fs := vfstest.FromMap(map[string]string{
-				sourceFile:			"",
-				test.targetFile.AsString():	"export const value = 1;",
+				sourceFile:                 "",
+				test.targetFile.AsString(): "export const value = 1;",
 			}, tspath.CaseSensitive)
 			host := &resolutionTestInputs{fs: fs, cwd: "^/~ts-uri~/custom/ts-nul-authority/"}
 			opts := &core.CompilerOptions{
-				ModuleResolution:	core.ModuleResolutionKindBundler,
-				Module:			core.ModuleKindESNext,
-				Target:			core.ScriptTargetESNext,
+				ModuleResolution: core.ModuleResolutionKindBundler,
+				Module:           core.ModuleKindESNext,
+				Target:           core.ScriptTargetESNext,
 				RootDirs: []tspath.RootedDirectoryPath{
 					"^/~ts-uri~/custom/ts-nul-authority/src",
 					test.targetRoot,
@@ -311,19 +405,19 @@ func TestRootDirsPreservesExceptionalDynamicSegments(t *testing.T) {
 	t.Parallel()
 
 	const (
-		sourceFile	= "^/~ts-uri~/custom/ts-nul-authority/src/~ts-uri-escape~2e2e~/main.ts"
-		targetFile	= "^/~ts-uri~/custom/ts-nul-authority/generated/~ts-uri-escape~2e2e~/dep.ts"
+		sourceFile = "^/~ts-uri~/custom/ts-nul-authority/src/~ts-uri-escape~2e2e~/main.ts"
+		targetFile = "^/~ts-uri~/custom/ts-nul-authority/generated/~ts-uri-escape~2e2e~/dep.ts"
 	)
 	fs := vfstest.FromMap(map[string]string{
-		sourceFile:	"",
-		targetFile:	"export const value = 1;",
-		"^/~ts-uri~/custom/ts-nul-authority/dep.ts":	"export const wrong = 1;",
+		sourceFile: "",
+		targetFile: "export const value = 1;",
+		"^/~ts-uri~/custom/ts-nul-authority/dep.ts": "export const wrong = 1;",
 	}, tspath.CaseSensitive)
 	host := &resolutionTestInputs{fs: fs, cwd: "^/~ts-uri~/custom/ts-nul-authority/"}
 	opts := &core.CompilerOptions{
-		ModuleResolution:	core.ModuleResolutionKindBundler,
-		Module:			core.ModuleKindESNext,
-		Target:			core.ScriptTargetESNext,
+		ModuleResolution: core.ModuleResolutionKindBundler,
+		Module:           core.ModuleKindESNext,
+		Target:           core.ScriptTargetESNext,
 		RootDirs: []tspath.RootedDirectoryPath{
 			"^/~ts-uri~/custom/ts-nul-authority/src",
 			"^/~ts-uri~/custom/ts-nul-authority/generated",
@@ -354,14 +448,14 @@ func TestRootDirsRejectsUnrepresentableDiskSegments(t *testing.T) {
 			t.Parallel()
 
 			fs := vfstest.FromMap(map[string]string{
-				sourceFile.AsString():	"",
-				"c:/dep.ts":		"export const wrong = 1;",
+				sourceFile.AsString(): "",
+				"c:/dep.ts":           "export const wrong = 1;",
 			}, tspath.CaseSensitive)
 			host := &resolutionTestInputs{fs: fs, cwd: "^/~ts-uri~/custom/ts-nul-authority/"}
 			opts := &core.CompilerOptions{
-				ModuleResolution:	core.ModuleResolutionKindBundler,
-				Module:			core.ModuleKindESNext,
-				Target:			core.ScriptTargetESNext,
+				ModuleResolution: core.ModuleResolutionKindBundler,
+				Module:           core.ModuleKindESNext,
+				Target:           core.ScriptTargetESNext,
 				RootDirs: []tspath.RootedDirectoryPath{
 					"^/~ts-uri~/custom/ts-nul-authority/src",
 					"c:/generated",
@@ -386,32 +480,32 @@ func TestRootDirsEscapesRootLikeDynamicSegments(t *testing.T) {
 	t.Parallel()
 
 	for _, test := range []struct {
-		sourceFile	tspath.RootedFilePath
-		targetFile	tspath.RootedFilePath
+		sourceFile tspath.RootedFilePath
+		targetFile tspath.RootedFilePath
 	}{
 		{
-			sourceFile:	"^/~ts-uri~/custom/ts-nul-authority/src/c:/main.ts",
-			targetFile:	"^/~ts-uri~/custom/ts-nul-authority/generated/~ts-uri-escape~633a~/dep.ts",
+			sourceFile: "^/~ts-uri~/custom/ts-nul-authority/src/c:/main.ts",
+			targetFile: "^/~ts-uri~/custom/ts-nul-authority/generated/~ts-uri-escape~633a~/dep.ts",
 		},
 		{
-			sourceFile:	"^/~ts-uri~/custom/ts-nul-authority/src/^/main.ts",
-			targetFile:	"^/~ts-uri~/custom/ts-nul-authority/generated/~ts-uri-escape~5e~/dep.ts",
+			sourceFile: "^/~ts-uri~/custom/ts-nul-authority/src/^/main.ts",
+			targetFile: "^/~ts-uri~/custom/ts-nul-authority/generated/~ts-uri-escape~5e~/dep.ts",
 		},
 	} {
 		t.Run(test.sourceFile.AsString(), func(t *testing.T) {
 			t.Parallel()
 
 			fs := vfstest.FromMap(map[string]string{
-				test.sourceFile.AsString():	"",
-				test.targetFile.AsString():	"export const value = 1;",
-				"c:/dep.ts":			"export const wrong = 1;",
-				"^/dep.ts":			"export const wrong = 1;",
+				test.sourceFile.AsString(): "",
+				test.targetFile.AsString(): "export const value = 1;",
+				"c:/dep.ts":                "export const wrong = 1;",
+				"^/dep.ts":                 "export const wrong = 1;",
 			}, tspath.CaseSensitive)
 			host := &resolutionTestInputs{fs: fs, cwd: "^/~ts-uri~/custom/ts-nul-authority/"}
 			opts := &core.CompilerOptions{
-				ModuleResolution:	core.ModuleResolutionKindBundler,
-				Module:			core.ModuleKindESNext,
-				Target:			core.ScriptTargetESNext,
+				ModuleResolution: core.ModuleResolutionKindBundler,
+				Module:           core.ModuleKindESNext,
+				Target:           core.ScriptTargetESNext,
 				RootDirs: []tspath.RootedDirectoryPath{
 					"^/~ts-uri~/custom/ts-nul-authority/src",
 					"^/~ts-uri~/custom/ts-nul-authority/generated",
@@ -431,35 +525,35 @@ func TestRootDirsPreservesRelativeDiskSuffixes(t *testing.T) {
 	t.Parallel()
 
 	for _, test := range []struct {
-		sourceFile	tspath.RootedFilePath
-		targetRoot	tspath.RootedDirectoryPath
-		targetFile	tspath.RootedFilePath
+		sourceFile tspath.RootedFilePath
+		targetRoot tspath.RootedDirectoryPath
+		targetFile tspath.RootedFilePath
 	}{
 		{
-			sourceFile:	"c:/src/^/main.ts",
-			targetRoot:	"^/~ts-uri~/custom/ts-nul-authority/generated",
-			targetFile:	"^/~ts-uri~/custom/ts-nul-authority/generated/~ts-uri-escape~5e~/dep.ts",
+			sourceFile: "c:/src/^/main.ts",
+			targetRoot: "^/~ts-uri~/custom/ts-nul-authority/generated",
+			targetFile: "^/~ts-uri~/custom/ts-nul-authority/generated/~ts-uri-escape~5e~/dep.ts",
 		},
 		{
-			sourceFile:	"c:/src/c:/main.ts",
-			targetRoot:	"d:/generated",
-			targetFile:	"d:/generated/c:/dep.ts",
+			sourceFile: "c:/src/c:/main.ts",
+			targetRoot: "d:/generated",
+			targetFile: "d:/generated/c:/dep.ts",
 		},
 	} {
 		t.Run(test.sourceFile.AsString(), func(t *testing.T) {
 			t.Parallel()
 
 			fs := vfstest.FromMap(map[string]string{
-				test.sourceFile.AsString():	"",
-				test.targetFile.AsString():	"export const value = 1;",
-				"^/dep.ts":			"export const wrong = 1;",
-				"c:/dep.ts":			"export const wrong = 1;",
+				test.sourceFile.AsString(): "",
+				test.targetFile.AsString(): "export const value = 1;",
+				"^/dep.ts":                 "export const wrong = 1;",
+				"c:/dep.ts":                "export const wrong = 1;",
 			}, tspath.CaseSensitive)
 			host := &resolutionTestInputs{fs: fs, cwd: "c:/"}
 			opts := &core.CompilerOptions{
-				ModuleResolution:	core.ModuleResolutionKindBundler,
-				Module:			core.ModuleKindESNext,
-				Target:			core.ScriptTargetESNext,
+				ModuleResolution: core.ModuleResolutionKindBundler,
+				Module:           core.ModuleKindESNext,
+				Target:           core.ScriptTargetESNext,
 				RootDirs: []tspath.RootedDirectoryPath{
 					"c:/src",
 					test.targetRoot,
@@ -479,63 +573,63 @@ func TestRootDirsPreservesRelativeDirectoryIntent(t *testing.T) {
 	t.Parallel()
 
 	for _, test := range []struct {
-		name		string
-		sourceRoot	tspath.RootedDirectoryPath
-		sourceFile	tspath.RootedFilePath
-		targetRoot	tspath.RootedDirectoryPath
-		targetFile	tspath.RootedFilePath
+		name       string
+		sourceRoot tspath.RootedDirectoryPath
+		sourceFile tspath.RootedFilePath
+		targetRoot tspath.RootedDirectoryPath
+		targetFile tspath.RootedFilePath
 	}{
 		{
-			name:		"disk to disk",
-			sourceRoot:	"c:/src",
-			sourceFile:	"c:/src/^/main.ts",
-			targetRoot:	"d:/generated",
-			targetFile:	"d:/generated/^/pkg/index.ts",
+			name:       "disk to disk",
+			sourceRoot: "c:/src",
+			sourceFile: "c:/src/^/main.ts",
+			targetRoot: "d:/generated",
+			targetFile: "d:/generated/^/pkg/index.ts",
 		},
 		{
-			name:		"disk to dynamic",
-			sourceRoot:	"c:/src",
-			sourceFile:	"c:/src/^/main.ts",
-			targetRoot:	"^/~ts-uri~/custom/ts-nul-authority/generated",
-			targetFile:	"^/~ts-uri~/custom/ts-nul-authority/generated/~ts-uri-escape~5e~/pkg/index.ts",
+			name:       "disk to dynamic",
+			sourceRoot: "c:/src",
+			sourceFile: "c:/src/^/main.ts",
+			targetRoot: "^/~ts-uri~/custom/ts-nul-authority/generated",
+			targetFile: "^/~ts-uri~/custom/ts-nul-authority/generated/~ts-uri-escape~5e~/pkg/index.ts",
 		},
 		{
-			name:		"empty suffix to dynamic",
-			sourceRoot:	"c:/src",
-			sourceFile:	"c:/src/main.ts",
-			targetRoot:	"^/~ts-uri~/custom/ts-nul-authority/generated",
-			targetFile:	"^/~ts-uri~/custom/ts-nul-authority/generated/index.ts",
+			name:       "empty suffix to dynamic",
+			sourceRoot: "c:/src",
+			sourceFile: "c:/src/main.ts",
+			targetRoot: "^/~ts-uri~/custom/ts-nul-authority/generated",
+			targetFile: "^/~ts-uri~/custom/ts-nul-authority/generated/index.ts",
 		},
 		{
-			name:		"empty suffix to disk",
-			sourceRoot:	"^/~ts-uri~/custom/ts-nul-authority/src",
-			sourceFile:	"^/~ts-uri~/custom/ts-nul-authority/src/main.ts",
-			targetRoot:	"d:/generated",
-			targetFile:	"d:/generated/index.ts",
+			name:       "empty suffix to disk",
+			sourceRoot: "^/~ts-uri~/custom/ts-nul-authority/src",
+			sourceFile: "^/~ts-uri~/custom/ts-nul-authority/src/main.ts",
+			targetRoot: "d:/generated",
+			targetFile: "d:/generated/index.ts",
 		},
 		{
-			name:		"literal empty segment to dynamic",
-			sourceRoot:	"^/~ts-uri~/custom/ts-nul-authority/src",
-			sourceFile:	"^/~ts-uri~/custom/ts-nul-authority/src/~ts-uri-escape~~/main.ts",
-			targetRoot:	"^/~ts-uri~/custom/ts-nul-authority/generated",
-			targetFile:	"^/~ts-uri~/custom/ts-nul-authority/generated/~ts-uri-escape~~/index.ts",
+			name:       "literal empty segment to dynamic",
+			sourceRoot: "^/~ts-uri~/custom/ts-nul-authority/src",
+			sourceFile: "^/~ts-uri~/custom/ts-nul-authority/src/~ts-uri-escape~~/main.ts",
+			targetRoot: "^/~ts-uri~/custom/ts-nul-authority/generated",
+			targetFile: "^/~ts-uri~/custom/ts-nul-authority/generated/~ts-uri-escape~~/index.ts",
 		},
 	} {
 		t.Run(test.name, func(t *testing.T) {
 			t.Parallel()
 
 			fs := vfstest.FromMap(map[string]string{
-				test.sourceFile.AsString():	"",
-				test.targetFile.AsString():	"export const value = 1;",
-				"^/pkg/index.ts":		"export const wrong = 1;",
-				"d:/generated.ts":		"export const wrong = 1;",
+				test.sourceFile.AsString(): "",
+				test.targetFile.AsString(): "export const value = 1;",
+				"^/pkg/index.ts":           "export const wrong = 1;",
+				"d:/generated.ts":          "export const wrong = 1;",
 			}, tspath.CaseSensitive)
 			host := &resolutionTestInputs{fs: fs, cwd: "c:/"}
 			opts := &core.CompilerOptions{
-				ModuleResolution:	core.ModuleResolutionKindBundler,
-				Module:			core.ModuleKindCommonJS,
-				Target:			core.ScriptTargetESNext,
-				RootDirs:		[]tspath.RootedDirectoryPath{test.sourceRoot, test.targetRoot},
+				ModuleResolution: core.ModuleResolutionKindBundler,
+				Module:           core.ModuleKindCommonJS,
+				Target:           core.ScriptTargetESNext,
+				RootDirs:         []tspath.RootedDirectoryPath{test.sourceRoot, test.targetRoot},
 			}
 
 			moduleName := "./pkg/"
@@ -555,20 +649,20 @@ func TestResolveDynamicPackageJSONPath(t *testing.T) {
 	t.Parallel()
 
 	const (
-		fallbackFile	= "^/~ts-uri~/custom/ts-nul-authority/node_modules/pkg/~ts-uri-escape~7e74732d7572692d6573636170657e7479706573~.d.ts"
-		targetFile	= "^/~ts-uri~/custom/ts-nul-authority/node_modules/pkg/ts3.1/~ts-uri-escape~7e74732d7572692d6573636170657e7479706573~.d.ts"
+		fallbackFile = "^/~ts-uri~/custom/ts-nul-authority/node_modules/pkg/~ts-uri-escape~7e74732d7572692d6573636170657e7479706573~.d.ts"
+		targetFile   = "^/~ts-uri~/custom/ts-nul-authority/node_modules/pkg/ts3.1/~ts-uri-escape~7e74732d7572692d6573636170657e7479706573~.d.ts"
 	)
 	fs := vfstest.FromMap(map[string]string{
-		"^/~ts-uri~/custom/ts-nul-authority/src/main.ts":			"",
-		"^/~ts-uri~/custom/ts-nul-authority/node_modules/pkg/package.json":	`{"name":"pkg","types":"~ts-uri-escape~types.d.ts","typesVersions":{"*":{"*":["ts3.1/*"]}}}`,
-		fallbackFile:	"export const fallback: number;",
-		targetFile:	"export const value: number;",
+		"^/~ts-uri~/custom/ts-nul-authority/src/main.ts":                   "",
+		"^/~ts-uri~/custom/ts-nul-authority/node_modules/pkg/package.json": `{"name":"pkg","types":"~ts-uri-escape~types.d.ts","typesVersions":{"*":{"*":["ts3.1/*"]}}}`,
+		fallbackFile: "export const fallback: number;",
+		targetFile:   "export const value: number;",
 	}, tspath.CaseSensitive)
 	host := &resolutionTestInputs{fs: fs, cwd: "^/~ts-uri~/custom/ts-nul-authority/"}
 	opts := &core.CompilerOptions{
-		ModuleResolution:	core.ModuleResolutionKindBundler,
-		Module:			core.ModuleKindESNext,
-		Target:			core.ScriptTargetESNext,
+		ModuleResolution: core.ModuleResolutionKindBundler,
+		Module:           core.ModuleKindESNext,
+		Target:           core.ScriptTargetESNext,
 	}
 
 	resolver := NewResolver(ResolverOptions{Host: host, CompilerOptions: opts})
@@ -593,19 +687,19 @@ func TestResolveDynamicPackageSubpathFile(t *testing.T) {
 	t.Parallel()
 
 	const (
-		sourceFile	= "^/~ts-uri~/custom/ts-nul-authority/src/main.ts"
-		targetFile	= "^/~ts-uri~/custom/ts-nul-authority/node_modules/pkg/~ts-uri-escape~7e74732d7572692d6573636170657e3636366636667e~.ts"
+		sourceFile = "^/~ts-uri~/custom/ts-nul-authority/src/main.ts"
+		targetFile = "^/~ts-uri~/custom/ts-nul-authority/node_modules/pkg/~ts-uri-escape~7e74732d7572692d6573636170657e3636366636667e~.ts"
 	)
 	fs := vfstest.FromMap(map[string]string{
-		sourceFile:	"",
-		"^/~ts-uri~/custom/ts-nul-authority/node_modules/pkg/package.json":	`{"name":"pkg"}`,
-		targetFile:	"export const value = 1;",
+		sourceFile: "",
+		"^/~ts-uri~/custom/ts-nul-authority/node_modules/pkg/package.json": `{"name":"pkg"}`,
+		targetFile: "export const value = 1;",
 	}, tspath.CaseSensitive)
 	host := &resolutionTestInputs{fs: fs, cwd: "^/~ts-uri~/custom/ts-nul-authority/"}
 	opts := &core.CompilerOptions{
-		ModuleResolution:	core.ModuleResolutionKindBundler,
-		Module:			core.ModuleKindESNext,
-		Target:			core.ScriptTargetESNext,
+		ModuleResolution: core.ModuleResolutionKindBundler,
+		Module:           core.ModuleKindESNext,
+		Target:           core.ScriptTargetESNext,
 	}
 
 	resolver := NewResolver(ResolverOptions{Host: host, CompilerOptions: opts})
@@ -624,21 +718,21 @@ func TestResolveDynamicESMPackageIndexFromReservedDirectory(t *testing.T) {
 	t.Parallel()
 
 	const (
-		sourceFile		= "^/~ts-uri~/custom/ts-nul-authority/src/main.ts"
-		packageName		= "~ts-uri-escape~pkg.js"
-		packageDirectory	= "^/~ts-uri~/custom/ts-nul-authority/node_modules/~ts-uri-escape~7e74732d7572692d6573636170657e706b672e6a73~"
-		targetFile		= packageDirectory + "/index.js"
+		sourceFile       = "^/~ts-uri~/custom/ts-nul-authority/src/main.ts"
+		packageName      = "~ts-uri-escape~pkg.js"
+		packageDirectory = "^/~ts-uri~/custom/ts-nul-authority/node_modules/~ts-uri-escape~7e74732d7572692d6573636170657e706b672e6a73~"
+		targetFile       = packageDirectory + "/index.js"
 	)
 	fs := vfstest.FromMap(map[string]string{
-		sourceFile:				"",
-		packageDirectory + "/package.json":	`{"name":"` + packageName + `"}`,
-		targetFile:				"exports.value = 1;",
+		sourceFile:                         "",
+		packageDirectory + "/package.json": `{"name":"` + packageName + `"}`,
+		targetFile:                         "exports.value = 1;",
 	}, tspath.CaseSensitive)
 	host := &resolutionTestInputs{fs: fs, cwd: "^/~ts-uri~/custom/ts-nul-authority/"}
 	opts := &core.CompilerOptions{
-		ModuleResolution:	core.ModuleResolutionKindBundler,
-		Module:			core.ModuleKindESNext,
-		Target:			core.ScriptTargetESNext,
+		ModuleResolution: core.ModuleResolutionKindBundler,
+		Module:           core.ModuleKindESNext,
+		Target:           core.ScriptTargetESNext,
 	}
 
 	resolver := NewResolver(ResolverOptions{Host: host, CompilerOptions: opts})
@@ -657,18 +751,18 @@ func TestResolveDynamicDottedDirectory(t *testing.T) {
 	t.Parallel()
 
 	const (
-		sourceFile	= "^/~ts-uri~/custom/ts-nul-authority/src/main.ts"
-		targetFile	= "^/~ts-uri~/custom/ts-nul-authority/src/~ts-uri-escape~7e74732d7572692d6573636170657e6469722e6a73~/index.ts"
+		sourceFile = "^/~ts-uri~/custom/ts-nul-authority/src/main.ts"
+		targetFile = "^/~ts-uri~/custom/ts-nul-authority/src/~ts-uri-escape~7e74732d7572692d6573636170657e6469722e6a73~/index.ts"
 	)
 	fs := vfstest.FromMap(map[string]string{
-		sourceFile:	"",
-		targetFile:	"export const value = 1;",
+		sourceFile: "",
+		targetFile: "export const value = 1;",
 	}, tspath.CaseSensitive)
 	host := &resolutionTestInputs{fs: fs, cwd: "^/~ts-uri~/custom/ts-nul-authority/"}
 	opts := &core.CompilerOptions{
-		ModuleResolution:	core.ModuleResolutionKindBundler,
-		Module:			core.ModuleKindCommonJS,
-		Target:			core.ScriptTargetESNext,
+		ModuleResolution: core.ModuleResolutionKindBundler,
+		Module:           core.ModuleKindCommonJS,
+		Target:           core.ScriptTargetESNext,
 	}
 
 	resolver := NewResolver(ResolverOptions{Host: host, CompilerOptions: opts})
@@ -690,15 +784,15 @@ func TestResolvedModuleCarriesCaseInsensitivePath(t *testing.T) {
 	t.Parallel()
 
 	fs := vfstest.FromMap(map[string]string{
-		"/Repo/node_modules/Pkg/package.json":	`{"name":"pkg","types":"Index.d.ts"}`,
-		"/Repo/node_modules/Pkg/Index.d.ts":	"export const x: number;",
-		"/Repo/src/file.ts":			"",
+		"/Repo/node_modules/Pkg/package.json": `{"name":"pkg","types":"Index.d.ts"}`,
+		"/Repo/node_modules/Pkg/Index.d.ts":   "export const x: number;",
+		"/Repo/src/file.ts":                   "",
 	}, tspath.CaseInsensitive)
 	host := &resolutionTestInputs{fs: fs, cwd: "/Repo"}
 	opts := &core.CompilerOptions{
-		ModuleResolution:	core.ModuleResolutionKindBundler,
-		Module:			core.ModuleKindESNext,
-		Target:			core.ScriptTargetESNext,
+		ModuleResolution: core.ModuleResolutionKindBundler,
+		Module:           core.ModuleKindESNext,
+		Target:           core.ScriptTargetESNext,
 	}
 	resolver := NewResolver(ResolverOptions{Host: host, CompilerOptions: opts})
 
@@ -716,15 +810,15 @@ func TestResolvedTypeReferenceDirectiveCarriesPath(t *testing.T) {
 	t.Parallel()
 
 	fs := vfstest.FromMap(map[string]string{
-		"/repo/node_modules/@types/pkg/package.json":	`{"name":"@types/pkg","types":"index.d.ts"}`,
-		"/repo/node_modules/@types/pkg/index.d.ts":	"export const x: number;",
-		"/repo/src/file.ts":				"",
+		"/repo/node_modules/@types/pkg/package.json": `{"name":"@types/pkg","types":"index.d.ts"}`,
+		"/repo/node_modules/@types/pkg/index.d.ts":   "export const x: number;",
+		"/repo/src/file.ts":                          "",
 	}, tspath.CaseInsensitive)
 	host := &resolutionTestInputs{fs: fs, cwd: "/repo"}
 	opts := &core.CompilerOptions{
-		ModuleResolution:	core.ModuleResolutionKindBundler,
-		Module:			core.ModuleKindESNext,
-		Target:			core.ScriptTargetESNext,
+		ModuleResolution: core.ModuleResolutionKindBundler,
+		Module:           core.ModuleKindESNext,
+		Target:           core.ScriptTargetESNext,
 	}
 	resolver := NewResolver(ResolverOptions{Host: host, CompilerOptions: opts})
 
@@ -747,15 +841,15 @@ func TestResolvedEntrypointCarriesPath(t *testing.T) {
 	t.Parallel()
 
 	fs := vfstest.FromMap(map[string]string{
-		"/Repo/node_modules/Pkg/package.json":	`{"name":"pkg","types":"Index.d.ts"}`,
-		"/Repo/node_modules/Pkg/Index.d.ts":	"export const x: number;",
-		"/Repo/src/file.ts":			"",
+		"/Repo/node_modules/Pkg/package.json": `{"name":"pkg","types":"Index.d.ts"}`,
+		"/Repo/node_modules/Pkg/Index.d.ts":   "export const x: number;",
+		"/Repo/src/file.ts":                   "",
 	}, tspath.CaseInsensitive)
 	host := &resolutionTestInputs{fs: fs, cwd: "/Repo"}
 	opts := &core.CompilerOptions{
-		ModuleResolution:	core.ModuleResolutionKindBundler,
-		Module:			core.ModuleKindESNext,
-		Target:			core.ScriptTargetESNext,
+		ModuleResolution: core.ModuleResolutionKindBundler,
+		Module:           core.ModuleKindESNext,
+		Target:           core.ScriptTargetESNext,
 	}
 	resolver := NewResolver(ResolverOptions{Host: host, CompilerOptions: opts})
 
@@ -789,28 +883,28 @@ func TestDynamicExportPatternEntrypointUsesLogicalName(t *testing.T) {
 	t.Parallel()
 
 	for _, test := range []struct {
-		name		string
-		packageJSON	string
-		importName	string
-		moduleSpecifier	string
+		name            string
+		packageJSON     string
+		importName      string
+		moduleSpecifier string
 	}{
 		{
-			name:			"logical wildcard match",
-			packageJSON:		`{"name":"Pkg","exports":{"./*":"./*.d.ts"}}`,
-			importName:		"Pkg/~ts-uri-escape~value",
-			moduleSpecifier:	"Pkg/~ts-uri-spec~7e74732d7572692d6573636170657e76616c7565~",
+			name:            "logical wildcard match",
+			packageJSON:     `{"name":"Pkg","exports":{"./*":"./*.d.ts"}}`,
+			importName:      "Pkg/~ts-uri-escape~value",
+			moduleSpecifier: "Pkg/~ts-uri-spec~7e74732d7572692d6573636170657e76616c7565~",
 		},
 		{
-			name:			"reserved target pattern",
-			packageJSON:		`{"name":"Pkg","exports":{"./*":"./~ts-uri-escape~*.d.ts"}}`,
-			importName:		"Pkg/value",
-			moduleSpecifier:	"Pkg/value",
+			name:            "reserved target pattern",
+			packageJSON:     `{"name":"Pkg","exports":{"./*":"./~ts-uri-escape~*.d.ts"}}`,
+			importName:      "Pkg/value",
+			moduleSpecifier: "Pkg/value",
 		},
 		{
-			name:			"reserved wildcard with trailer",
-			packageJSON:		`{"name":"Pkg","exports":{"./*":"./*-impl.d.ts"}}`,
-			importName:		"Pkg/~ts-uri-escape~value",
-			moduleSpecifier:	"Pkg/~ts-uri-spec~7e74732d7572692d6573636170657e76616c7565~",
+			name:            "reserved wildcard with trailer",
+			packageJSON:     `{"name":"Pkg","exports":{"./*":"./*-impl.d.ts"}}`,
+			importName:      "Pkg/~ts-uri-escape~value",
+			moduleSpecifier: "Pkg/~ts-uri-spec~7e74732d7572692d6573636170657e76616c7565~",
 		},
 	} {
 		t.Run(test.name, func(t *testing.T) {
@@ -822,15 +916,15 @@ func TestDynamicExportPatternEntrypointUsesLogicalName(t *testing.T) {
 				targetFile = "^/~ts-uri~/custom/ts-nul-authority/node_modules/Pkg/~ts-uri-escape~7e74732d7572692d6573636170657e76616c75652d696d706c~.d.ts"
 			}
 			fs := vfstest.FromMap(map[string]string{
-				sourceFile:	"",
-				"^/~ts-uri~/custom/ts-nul-authority/node_modules/Pkg/package.json":	test.packageJSON,
-				targetFile:	"export const value: number;",
+				sourceFile: "",
+				"^/~ts-uri~/custom/ts-nul-authority/node_modules/Pkg/package.json": test.packageJSON,
+				targetFile: "export const value: number;",
 			}, tspath.CaseSensitive)
 			host := &resolutionTestInputs{fs: fs, cwd: "^/~ts-uri~/custom/ts-nul-authority/"}
 			opts := &core.CompilerOptions{
-				ModuleResolution:	core.ModuleResolutionKindBundler,
-				Module:			core.ModuleKindESNext,
-				Target:			core.ScriptTargetESNext,
+				ModuleResolution: core.ModuleResolutionKindBundler,
+				Module:           core.ModuleKindESNext,
+				Target:           core.ScriptTargetESNext,
 			}
 			resolver := NewResolver(ResolverOptions{Host: host, CompilerOptions: opts})
 
@@ -870,20 +964,20 @@ func TestGeneratedDynamicEntrypointSpecifierResolvesEncodedFile(t *testing.T) {
 	t.Parallel()
 
 	const (
-		sourceFile	= "^/~ts-uri~/custom/ts-nul-authority/src/main.ts"
-		packageFile	= "^/~ts-uri~/custom/ts-nul-authority/node_modules/Pkg/~ts-uri-escape~7e74732d7572692d6573636170657e76616c7565~.d.ts"
-		moduleSpecifier	= "Pkg/~ts-uri-spec~7e74732d7572692d6573636170657e76616c7565~.d.ts"
+		sourceFile      = "^/~ts-uri~/custom/ts-nul-authority/src/main.ts"
+		packageFile     = "^/~ts-uri~/custom/ts-nul-authority/node_modules/Pkg/~ts-uri-escape~7e74732d7572692d6573636170657e76616c7565~.d.ts"
+		moduleSpecifier = "Pkg/~ts-uri-spec~7e74732d7572692d6573636170657e76616c7565~.d.ts"
 	)
 	fs := vfstest.FromMap(map[string]string{
-		sourceFile:	"",
-		"^/~ts-uri~/custom/ts-nul-authority/node_modules/Pkg/package.json":	`{"name":"Pkg"}`,
-		packageFile:	"export const value: number;",
+		sourceFile: "",
+		"^/~ts-uri~/custom/ts-nul-authority/node_modules/Pkg/package.json": `{"name":"Pkg"}`,
+		packageFile: "export const value: number;",
 	}, tspath.CaseSensitive)
 	host := &resolutionTestInputs{fs: fs, cwd: "^/~ts-uri~/custom/ts-nul-authority/"}
 	opts := &core.CompilerOptions{
-		ModuleResolution:	core.ModuleResolutionKindBundler,
-		Module:			core.ModuleKindESNext,
-		Target:			core.ScriptTargetESNext,
+		ModuleResolution: core.ModuleResolutionKindBundler,
+		Module:           core.ModuleKindESNext,
+		Target:           core.ScriptTargetESNext,
 	}
 	resolver := NewResolver(ResolverOptions{Host: host, CompilerOptions: opts})
 
@@ -924,23 +1018,23 @@ func TestDynamicEntrypointsEncodePhysicalPackageNameAndRootLikePath(t *testing.T
 	t.Parallel()
 
 	const (
-		sourceFile		= "^/~ts-uri~/custom/ts-nul-authority/src/main.ts"
-		physicalPackageName	= "~ts-uri-escape~7e74732d7572692d6573636170657e706b672e6a73~"
-		sourcePackageName	= "~ts-uri-spec~7e74732d7572692d6573636170657e706b672e6a73~"
-		packageDirectory	= "^/~ts-uri~/custom/ts-nul-authority/node_modules/" + physicalPackageName
-		targetFile		= packageDirectory + "/~ts-uri-escape~633a~/value.d.ts"
-		moduleSpecifier		= sourcePackageName + "/~ts-uri-spec~633a~/value.d.ts"
+		sourceFile          = "^/~ts-uri~/custom/ts-nul-authority/src/main.ts"
+		physicalPackageName = "~ts-uri-escape~7e74732d7572692d6573636170657e706b672e6a73~"
+		sourcePackageName   = "~ts-uri-spec~7e74732d7572692d6573636170657e706b672e6a73~"
+		packageDirectory    = "^/~ts-uri~/custom/ts-nul-authority/node_modules/" + physicalPackageName
+		targetFile          = packageDirectory + "/~ts-uri-escape~633a~/value.d.ts"
+		moduleSpecifier     = sourcePackageName + "/~ts-uri-spec~633a~/value.d.ts"
 	)
 	fs := vfstest.FromMap(map[string]string{
-		sourceFile:				"",
-		packageDirectory + "/package.json":	`{"name":"~ts-uri-escape~pkg.js"}`,
-		targetFile:				"export const value: number;",
+		sourceFile:                         "",
+		packageDirectory + "/package.json": `{"name":"~ts-uri-escape~pkg.js"}`,
+		targetFile:                         "export const value: number;",
 	}, tspath.CaseSensitive)
 	host := &resolutionTestInputs{fs: fs, cwd: "^/~ts-uri~/custom/ts-nul-authority/"}
 	opts := &core.CompilerOptions{
-		ModuleResolution:	core.ModuleResolutionKindBundler,
-		Module:			core.ModuleKindESNext,
-		Target:			core.ScriptTargetESNext,
+		ModuleResolution: core.ModuleResolutionKindBundler,
+		Module:           core.ModuleKindESNext,
+		Target:           core.ScriptTargetESNext,
 	}
 	resolver := NewResolver(ResolverOptions{Host: host, CompilerOptions: opts})
 
@@ -980,21 +1074,21 @@ func TestDynamicExportPatternPreservesStaticSourcePrefix(t *testing.T) {
 	t.Parallel()
 
 	const (
-		sourceFile		= "^/~ts-uri~/custom/ts-nul-authority/src/main.ts"
-		packageDirectory	= "^/~ts-uri~/custom/ts-nul-authority/node_modules/Pkg"
-		targetFile		= packageDirectory + "/foo.d.ts"
-		moduleSpecifier		= "Pkg/~ts-uri-escape~prefix/foo"
+		sourceFile       = "^/~ts-uri~/custom/ts-nul-authority/src/main.ts"
+		packageDirectory = "^/~ts-uri~/custom/ts-nul-authority/node_modules/Pkg"
+		targetFile       = packageDirectory + "/foo.d.ts"
+		moduleSpecifier  = "Pkg/~ts-uri-escape~prefix/foo"
 	)
 	fs := vfstest.FromMap(map[string]string{
-		sourceFile:				"",
-		packageDirectory + "/package.json":	`{"name":"Pkg","exports":{"./~ts-uri-escape~prefix/*":"./*.d.ts"}}`,
-		targetFile:				"export const value: number;",
+		sourceFile:                         "",
+		packageDirectory + "/package.json": `{"name":"Pkg","exports":{"./~ts-uri-escape~prefix/*":"./*.d.ts"}}`,
+		targetFile:                         "export const value: number;",
 	}, tspath.CaseSensitive)
 	host := &resolutionTestInputs{fs: fs, cwd: "^/~ts-uri~/custom/ts-nul-authority/"}
 	opts := &core.CompilerOptions{
-		ModuleResolution:	core.ModuleResolutionKindBundler,
-		Module:			core.ModuleKindESNext,
-		Target:			core.ScriptTargetESNext,
+		ModuleResolution: core.ModuleResolutionKindBundler,
+		Module:           core.ModuleKindESNext,
+		Target:           core.ScriptTargetESNext,
 	}
 	resolver := NewResolver(ResolverOptions{Host: host, CompilerOptions: opts})
 
@@ -1028,21 +1122,21 @@ func TestDynamicExportPatternKeepsPackageForRootLikeMatch(t *testing.T) {
 	t.Parallel()
 
 	const (
-		sourceFile		= "^/~ts-uri~/custom/ts-nul-authority/src/main.ts"
-		packageDirectory	= "^/~ts-uri~/custom/ts-nul-authority/node_modules/Pkg"
-		targetFile		= packageDirectory + "/~ts-uri-escape~633a~/value.d.ts"
-		moduleSpecifier		= "Pkg/~ts-uri-spec~633a~/value"
+		sourceFile       = "^/~ts-uri~/custom/ts-nul-authority/src/main.ts"
+		packageDirectory = "^/~ts-uri~/custom/ts-nul-authority/node_modules/Pkg"
+		targetFile       = packageDirectory + "/~ts-uri-escape~633a~/value.d.ts"
+		moduleSpecifier  = "Pkg/~ts-uri-spec~633a~/value"
 	)
 	fs := vfstest.FromMap(map[string]string{
-		sourceFile:				"",
-		packageDirectory + "/package.json":	`{"name":"Pkg","exports":{"./*":"./*.d.ts"}}`,
-		targetFile:				"export const value: number;",
+		sourceFile:                         "",
+		packageDirectory + "/package.json": `{"name":"Pkg","exports":{"./*":"./*.d.ts"}}`,
+		targetFile:                         "export const value: number;",
 	}, tspath.CaseSensitive)
 	host := &resolutionTestInputs{fs: fs, cwd: "^/~ts-uri~/custom/ts-nul-authority/"}
 	opts := &core.CompilerOptions{
-		ModuleResolution:	core.ModuleResolutionKindBundler,
-		Module:			core.ModuleKindESNext,
-		Target:			core.ScriptTargetESNext,
+		ModuleResolution: core.ModuleResolutionKindBundler,
+		Module:           core.ModuleKindESNext,
+		Target:           core.ScriptTargetESNext,
 	}
 	resolver := NewResolver(ResolverOptions{Host: host, CompilerOptions: opts})
 
@@ -1076,20 +1170,20 @@ func TestDynamicEntrypointsPreserveCaseDistinctFiles(t *testing.T) {
 	t.Parallel()
 
 	const (
-		sourceFile		= "^/~ts-uri~/custom/ts-nul-authority/src/main.ts"
-		packageDirectory	= "^/~ts-uri~/custom/ts-nul-authority/node_modules/Pkg"
+		sourceFile       = "^/~ts-uri~/custom/ts-nul-authority/src/main.ts"
+		packageDirectory = "^/~ts-uri~/custom/ts-nul-authority/node_modules/Pkg"
 	)
 	fs := caseInsensitiveViewFS{vfstest.FromMap(map[string]string{
-		sourceFile:				"",
-		packageDirectory + "/package.json":	`{"name":"Pkg","types":"Foo.d.ts"}`,
-		packageDirectory + "/Foo.d.ts":		"export const upper: number;",
-		packageDirectory + "/foo.d.ts":		"export const lower: number;",
+		sourceFile:                         "",
+		packageDirectory + "/package.json": `{"name":"Pkg","types":"Foo.d.ts"}`,
+		packageDirectory + "/Foo.d.ts":     "export const upper: number;",
+		packageDirectory + "/foo.d.ts":     "export const lower: number;",
 	}, tspath.CaseSensitive)}
 	host := &resolutionTestInputs{fs: fs, cwd: "^/~ts-uri~/custom/ts-nul-authority/"}
 	opts := &core.CompilerOptions{
-		ModuleResolution:	core.ModuleResolutionKindBundler,
-		Module:			core.ModuleKindESNext,
-		Target:			core.ScriptTargetESNext,
+		ModuleResolution: core.ModuleResolutionKindBundler,
+		Module:           core.ModuleKindESNext,
+		Target:           core.ScriptTargetESNext,
 	}
 	resolver := NewResolver(ResolverOptions{Host: host, CompilerOptions: opts})
 
@@ -1121,15 +1215,15 @@ func TestDiskExportPatternKeepsReservedPrefixLiteral(t *testing.T) {
 
 	const targetFile = "/repo/node_modules/pkg/~ts-uri-escape~666f6f~.d.ts"
 	fs := vfstest.FromMap(map[string]string{
-		"/repo/src/main.ts":			"",
-		"/repo/node_modules/pkg/package.json":	`{"name":"pkg","exports":{"./*":"./*.d.ts"}}`,
-		targetFile:				"export const value: number;",
+		"/repo/src/main.ts":                   "",
+		"/repo/node_modules/pkg/package.json": `{"name":"pkg","exports":{"./*":"./*.d.ts"}}`,
+		targetFile:                            "export const value: number;",
 	}, tspath.CaseSensitive)
 	host := &resolutionTestInputs{fs: fs, cwd: "/repo"}
 	opts := &core.CompilerOptions{
-		ModuleResolution:	core.ModuleResolutionKindBundler,
-		Module:			core.ModuleKindESNext,
-		Target:			core.ScriptTargetESNext,
+		ModuleResolution: core.ModuleResolutionKindBundler,
+		Module:           core.ModuleKindESNext,
+		Target:           core.ScriptTargetESNext,
 	}
 	resolver := NewResolver(ResolverOptions{Host: host, CompilerOptions: opts})
 
@@ -1160,20 +1254,20 @@ func TestDynamicExportPatternUnderExceptionalParent(t *testing.T) {
 	t.Parallel()
 
 	const (
-		sourceFile		= "^/~ts-uri~/custom/ts-nul-authority/work/~ts-uri-escape~2e2e~/src/main.ts"
-		packageDirectory	= "^/~ts-uri~/custom/ts-nul-authority/work/~ts-uri-escape~2e2e~/node_modules/Pkg"
-		targetFile		= packageDirectory + "/foo.d.ts"
+		sourceFile       = "^/~ts-uri~/custom/ts-nul-authority/work/~ts-uri-escape~2e2e~/src/main.ts"
+		packageDirectory = "^/~ts-uri~/custom/ts-nul-authority/work/~ts-uri-escape~2e2e~/node_modules/Pkg"
+		targetFile       = packageDirectory + "/foo.d.ts"
 	)
 	fs := vfstest.FromMap(map[string]string{
-		sourceFile:				"",
-		packageDirectory + "/package.json":	`{"name":"Pkg","exports":{"./*":"./*.d.ts"}}`,
-		targetFile:				"export const value: number;",
+		sourceFile:                         "",
+		packageDirectory + "/package.json": `{"name":"Pkg","exports":{"./*":"./*.d.ts"}}`,
+		targetFile:                         "export const value: number;",
 	}, tspath.CaseSensitive)
 	host := &resolutionTestInputs{fs: fs, cwd: "^/~ts-uri~/custom/ts-nul-authority/"}
 	opts := &core.CompilerOptions{
-		ModuleResolution:	core.ModuleResolutionKindBundler,
-		Module:			core.ModuleKindESNext,
-		Target:			core.ScriptTargetESNext,
+		ModuleResolution: core.ModuleResolutionKindBundler,
+		Module:           core.ModuleKindESNext,
+		Target:           core.ScriptTargetESNext,
 	}
 
 	resolver := NewResolver(ResolverOptions{Host: host, CompilerOptions: opts})
@@ -1209,20 +1303,20 @@ func TestDynamicExportPatternWithEmptyMatch(t *testing.T) {
 	t.Parallel()
 
 	const (
-		sourceFile		= "^/~ts-uri~/custom/ts-nul-authority/src/main.ts"
-		packageDirectory	= "^/~ts-uri~/custom/ts-nul-authority/node_modules/Pkg"
-		targetFile		= packageDirectory + "/index.d.ts"
+		sourceFile       = "^/~ts-uri~/custom/ts-nul-authority/src/main.ts"
+		packageDirectory = "^/~ts-uri~/custom/ts-nul-authority/node_modules/Pkg"
+		targetFile       = packageDirectory + "/index.d.ts"
 	)
 	fs := vfstest.FromMap(map[string]string{
-		sourceFile:				"",
-		packageDirectory + "/package.json":	`{"name":"Pkg","exports":{"./foo/*":"./index*.d.ts"}}`,
-		targetFile:				"export const value: number;",
+		sourceFile:                         "",
+		packageDirectory + "/package.json": `{"name":"Pkg","exports":{"./foo/*":"./index*.d.ts"}}`,
+		targetFile:                         "export const value: number;",
 	}, tspath.CaseSensitive)
 	host := &resolutionTestInputs{fs: fs, cwd: "^/~ts-uri~/custom/ts-nul-authority/"}
 	opts := &core.CompilerOptions{
-		ModuleResolution:	core.ModuleResolutionKindBundler,
-		Module:			core.ModuleKindESNext,
-		Target:			core.ScriptTargetESNext,
+		ModuleResolution: core.ModuleResolutionKindBundler,
+		Module:           core.ModuleKindESNext,
+		Target:           core.ScriptTargetESNext,
 	}
 	resolver := NewResolver(ResolverOptions{Host: host, CompilerOptions: opts})
 
@@ -1266,19 +1360,19 @@ func TestUnaddressableEmptyExportPatternIsNotAnEntrypoint(t *testing.T) {
 	t.Parallel()
 
 	const (
-		sourceFile		= "^/~ts-uri~/custom/ts-nul-authority/src/main.ts"
-		packageDirectory	= "^/~ts-uri~/custom/ts-nul-authority/node_modules/Pkg"
+		sourceFile       = "^/~ts-uri~/custom/ts-nul-authority/src/main.ts"
+		packageDirectory = "^/~ts-uri~/custom/ts-nul-authority/node_modules/Pkg"
 	)
 	fs := vfstest.FromMap(map[string]string{
-		sourceFile:				"",
-		packageDirectory + "/package.json":	`{"name":"Pkg","exports":{"./*":"./index*.d.ts"}}`,
-		packageDirectory + "/index.d.ts":	"export const value: number;",
+		sourceFile:                         "",
+		packageDirectory + "/package.json": `{"name":"Pkg","exports":{"./*":"./index*.d.ts"}}`,
+		packageDirectory + "/index.d.ts":   "export const value: number;",
 	}, tspath.CaseSensitive)
 	host := &resolutionTestInputs{fs: fs, cwd: "^/~ts-uri~/custom/ts-nul-authority/"}
 	opts := &core.CompilerOptions{
-		ModuleResolution:	core.ModuleResolutionKindBundler,
-		Module:			core.ModuleKindESNext,
-		Target:			core.ScriptTargetESNext,
+		ModuleResolution: core.ModuleResolutionKindBundler,
+		Module:           core.ModuleKindESNext,
+		Target:           core.ScriptTargetESNext,
 	}
 	resolver := NewResolver(ResolverOptions{Host: host, CompilerOptions: opts})
 
@@ -1328,14 +1422,14 @@ func TestResolveModuleNameBlockedByNullExport(t *testing.T) {
 	t.Parallel()
 
 	fs := vfstest.FromMap(map[string]string{
-		"/repo/node_modules/pkg/package.json":	`{"name":"pkg","exports":{".":null}}`,
-		"/repo/src/file.ts":			"",
+		"/repo/node_modules/pkg/package.json": `{"name":"pkg","exports":{".":null}}`,
+		"/repo/src/file.ts":                   "",
 	}, tspath.CaseSensitive)
 	host := &resolutionTestInputs{fs: fs, cwd: "/repo"}
 	opts := &core.CompilerOptions{
-		ModuleResolution:	core.ModuleResolutionKindBundler,
-		Module:			core.ModuleKindESNext,
-		Target:			core.ScriptTargetESNext,
+		ModuleResolution: core.ModuleResolutionKindBundler,
+		Module:           core.ModuleKindESNext,
+		Target:           core.ScriptTargetESNext,
 	}
 	resolver := NewResolver(ResolverOptions{Host: host, CompilerOptions: opts})
 
@@ -1352,15 +1446,15 @@ func TestResolveModuleNameExportTargetWithTrailingSlashDoesNotResolveAsFile(t *t
 	t.Parallel()
 
 	fs := vfstest.FromMap(map[string]string{
-		"/repo/node_modules/pkg/package.json":	`{"name":"pkg","exports":{".":"./index.d.ts/"}}`,
-		"/repo/node_modules/pkg/index.d.ts":	"export const x: number;",
-		"/repo/src/file.ts":			"",
+		"/repo/node_modules/pkg/package.json": `{"name":"pkg","exports":{".":"./index.d.ts/"}}`,
+		"/repo/node_modules/pkg/index.d.ts":   "export const x: number;",
+		"/repo/src/file.ts":                   "",
 	}, tspath.CaseSensitive)
 	host := &resolutionTestInputs{fs: fs, cwd: "/repo"}
 	opts := &core.CompilerOptions{
-		ModuleResolution:	core.ModuleResolutionKindBundler,
-		Module:			core.ModuleKindESNext,
-		Target:			core.ScriptTargetESNext,
+		ModuleResolution: core.ModuleResolutionKindBundler,
+		Module:           core.ModuleKindESNext,
+		Target:           core.ScriptTargetESNext,
 	}
 	resolver := NewResolver(ResolverOptions{Host: host, CompilerOptions: opts})
 
@@ -1377,9 +1471,9 @@ func TestResolveModuleNameExportTargetWithTrailingSlashDoesNotResolveAsFile(t *t
 // https://github.com/microsoft/TypeScript/tsc/issues/3526.
 type blockingFS struct {
 	vfs.FS
-	targetPath	tspath.RootedFilePath
-	gate		chan struct{}
-	arrived		chan struct{}	// each blocked goroutine sends one value
+	targetPath tspath.RootedFilePath
+	gate       chan struct{}
+	arrived    chan struct{} // each blocked goroutine sends one value
 }
 
 // waitForSignal waits for a synchronization point in these race regression
@@ -1410,14 +1504,14 @@ func (f *blockingFS) FileExists(path tspath.RootedFilePath) bool {
 // Set (reproducing the LoadOrStore race).
 type flipFileExistsFS struct {
 	vfs.FS
-	targetPath	tspath.RootedFilePath
-	callCount	atomic.Int32
-	firstArrived	chan struct{}	// closed when the first FileExists caller arrives
-	secondArrived	chan struct{}	// closed when the second FileExists caller arrives
-	firstGate	chan struct{}
-	secondGate	chan struct{}
-	readArrived	chan struct{}	// closed when ReadFile caller arrives
-	readGate	chan struct{}
+	targetPath    tspath.RootedFilePath
+	callCount     atomic.Int32
+	firstArrived  chan struct{} // closed when the first FileExists caller arrives
+	secondArrived chan struct{} // closed when the second FileExists caller arrives
+	firstGate     chan struct{}
+	secondGate    chan struct{}
+	readArrived   chan struct{} // closed when ReadFile caller arrives
+	readGate      chan struct{}
 }
 
 func (f *flipFileExistsFS) FileExists(path tspath.RootedFilePath) bool {
@@ -1426,12 +1520,12 @@ func (f *flipFileExistsFS) FileExists(path tspath.RootedFilePath) bool {
 		if n == 1 {
 			close(f.firstArrived)
 			<-f.firstGate
-			return false	// first caller: simulate "file not yet visible"
+			return false // first caller: simulate "file not yet visible"
 		}
 		if n == 2 {
 			close(f.secondArrived)
 			<-f.secondGate
-			return f.FS.FileExists(path)	// second caller: file is visible
+			return f.FS.FileExists(path) // second caller: file is visible
 		}
 	}
 	return f.FS.FileExists(path)
@@ -1470,30 +1564,30 @@ func TestResolveModuleNameTrailingSlashRace(t *testing.T) {
 		// inside `loadNodeModuleFromDirectoryWorker`, which is exactly the
 		// step that the bug skips when `candidate` and
 		// `packageInfo.PackageDirectory` mismatch.
-		pkgJSONPath:	`{"name":"pkg","types":"./typings/index.d.ts"}`,
-		"/repo/node_modules/pkg/typings/index.d.ts":	"export const x: number;",
+		pkgJSONPath: `{"name":"pkg","types":"./typings/index.d.ts"}`,
+		"/repo/node_modules/pkg/typings/index.d.ts": "export const x: number;",
 		// Distinct containing files so each `ResolveModuleName` call has a
 		// unique module-resolution-cache key.
-		"/repo/src/a/file.ts":	"",
-		"/repo/src/b/file.ts":	"",
+		"/repo/src/a/file.ts": "",
+		"/repo/src/b/file.ts": "",
 	}
 	fs := &blockingFS{
-		FS:		vfstest.FromMap(files, tspath.CaseSensitive),
-		targetPath:	pkgJSONPath,
-		gate:		make(chan struct{}),
-		arrived:	make(chan struct{}, 2),
+		FS:         vfstest.FromMap(files, tspath.CaseSensitive),
+		targetPath: pkgJSONPath,
+		gate:       make(chan struct{}),
+		arrived:    make(chan struct{}, 2),
 	}
 	host := &resolutionTestInputs{fs: fs, cwd: "/repo"}
 	opts := &core.CompilerOptions{
-		ModuleResolution:	core.ModuleResolutionKindBundler,
-		Module:			core.ModuleKindESNext,
-		Target:			core.ScriptTargetESNext,
+		ModuleResolution: core.ModuleResolutionKindBundler,
+		Module:           core.ModuleKindESNext,
+		Target:           core.ScriptTargetESNext,
 	}
 	resolver := NewResolver(ResolverOptions{Host: host, CompilerOptions: opts})
 
 	type resolutionResult struct {
-		name		string
-		resolved	bool
+		name     string
+		resolved bool
 	}
 	results := make(chan resolutionResult, 2)
 	var wg sync.WaitGroup
@@ -1539,34 +1633,34 @@ func TestResolveSubpathNilContentsRace(t *testing.T) {
 
 	const rootPkgJSON = "/repo/node_modules/pkg/package.json"
 	files := map[string]string{
-		rootPkgJSON:					`{"name":"pkg","version":"1.0.0"}`,
-		"/repo/node_modules/pkg/sub/index.d.ts":	"export declare const sub: number;",
-		"/repo/node_modules/pkg/sub/index.js":		"exports.sub = 1;",
-		"/repo/src/a/file.ts":				"",
-		"/repo/src/b/file.ts":				"",
+		rootPkgJSON:                             `{"name":"pkg","version":"1.0.0"}`,
+		"/repo/node_modules/pkg/sub/index.d.ts": "export declare const sub: number;",
+		"/repo/node_modules/pkg/sub/index.js":   "exports.sub = 1;",
+		"/repo/src/a/file.ts":                   "",
+		"/repo/src/b/file.ts":                   "",
 	}
 	fs := &flipFileExistsFS{
-		FS:		vfstest.FromMap(files, tspath.CaseSensitive),
-		targetPath:	rootPkgJSON,
-		firstArrived:	make(chan struct{}),
-		secondArrived:	make(chan struct{}),
-		firstGate:	make(chan struct{}),
-		secondGate:	make(chan struct{}),
-		readArrived:	make(chan struct{}),
-		readGate:	make(chan struct{}),
+		FS:            vfstest.FromMap(files, tspath.CaseSensitive),
+		targetPath:    rootPkgJSON,
+		firstArrived:  make(chan struct{}),
+		secondArrived: make(chan struct{}),
+		firstGate:     make(chan struct{}),
+		secondGate:    make(chan struct{}),
+		readArrived:   make(chan struct{}),
+		readGate:      make(chan struct{}),
 	}
 	host := &resolutionTestInputs{fs: fs, cwd: "/repo"}
 	opts := &core.CompilerOptions{
-		ModuleResolution:	core.ModuleResolutionKindBundler,
-		Module:			core.ModuleKindESNext,
-		Target:			core.ScriptTargetESNext,
+		ModuleResolution: core.ModuleResolutionKindBundler,
+		Module:           core.ModuleKindESNext,
+		Target:           core.ScriptTargetESNext,
 	}
 	resolver := NewResolver(ResolverOptions{Host: host, CompilerOptions: opts})
 
 	var panicked atomic.Bool
 	type resolutionResult struct {
-		containingFile	string
-		resolved	bool
+		containingFile string
+		resolved       bool
 	}
 	results := make(chan resolutionResult, 2)
 	var wg sync.WaitGroup
@@ -1623,10 +1717,10 @@ func TestNodeModulePackageRoot(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		name		string
-		path		string
-		isFolder	bool
-		want		tspath.RootedDirectoryPath
+		name     string
+		path     string
+		isFolder bool
+		want     tspath.RootedDirectoryPath
 	}{
 		{"file in package", "/a/node_modules/b/lib/index.d.ts", false, "/a/node_modules/b"},
 		{"file in scoped package", "/a/node_modules/@scope/b/lib/index.d.ts", false, "/a/node_modules/@scope/b"},
@@ -1670,34 +1764,34 @@ func TestResolvePeerDependencyNilContentsRace(t *testing.T) {
 
 	const peerPkgJSON = "/repo/node_modules/peer/package.json"
 	files := map[string]string{
-		"/repo/node_modules/pkg/package.json":	`{"name":"pkg","version":"1.0.0","types":"index.d.ts","peerDependencies":{"peer":"*"}}`,
-		"/repo/node_modules/pkg/index.d.ts":	"export declare const x: number;",
-		peerPkgJSON:				`{"name":"peer","version":"2.0.0"}`,
-		"/repo/src/a/file.ts":			"",
-		"/repo/src/b/file.ts":			"",
+		"/repo/node_modules/pkg/package.json": `{"name":"pkg","version":"1.0.0","types":"index.d.ts","peerDependencies":{"peer":"*"}}`,
+		"/repo/node_modules/pkg/index.d.ts":   "export declare const x: number;",
+		peerPkgJSON:                           `{"name":"peer","version":"2.0.0"}`,
+		"/repo/src/a/file.ts":                 "",
+		"/repo/src/b/file.ts":                 "",
 	}
 	fs := &flipFileExistsFS{
-		FS:		vfstest.FromMap(files, tspath.CaseSensitive),
-		targetPath:	peerPkgJSON,
-		firstArrived:	make(chan struct{}),
-		secondArrived:	make(chan struct{}),
-		firstGate:	make(chan struct{}),
-		secondGate:	make(chan struct{}),
-		readArrived:	make(chan struct{}),
-		readGate:	make(chan struct{}),
+		FS:            vfstest.FromMap(files, tspath.CaseSensitive),
+		targetPath:    peerPkgJSON,
+		firstArrived:  make(chan struct{}),
+		secondArrived: make(chan struct{}),
+		firstGate:     make(chan struct{}),
+		secondGate:    make(chan struct{}),
+		readArrived:   make(chan struct{}),
+		readGate:      make(chan struct{}),
 	}
 	host := &resolutionTestInputs{fs: fs, cwd: "/repo"}
 	opts := &core.CompilerOptions{
-		ModuleResolution:	core.ModuleResolutionKindBundler,
-		Module:			core.ModuleKindESNext,
-		Target:			core.ScriptTargetESNext,
+		ModuleResolution: core.ModuleResolutionKindBundler,
+		Module:           core.ModuleKindESNext,
+		Target:           core.ScriptTargetESNext,
 	}
 	resolver := NewResolver(ResolverOptions{Host: host, CompilerOptions: opts})
 
 	var panicked atomic.Bool
 	type resolutionResult struct {
-		containingFile	string
-		resolved	bool
+		containingFile string
+		resolved       bool
 	}
 	results := make(chan resolutionResult, 2)
 	var wg sync.WaitGroup

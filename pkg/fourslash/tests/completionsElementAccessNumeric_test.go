@@ -29,44 +29,44 @@ x[|./**/|]`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"0",
-					InsertText:	new("[0]"),
+					Label:      "0",
+					InsertText: new("[0]"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"The first label",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "The first label",
 						},
 					},
-					Detail:	new("(property) 0: number (lbl1)"),
+					Detail: new("(property) 0: number (lbl1)"),
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"[0]",
-							Range:		f.Ranges()[0].LSRange,
+							NewText: "[0]",
+							Range:   f.Ranges()[0].LSRange,
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:		"1",
-					InsertText:	new("[1]"),
+					Label:      "1",
+					InsertText: new("[1]"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"The second label",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "The second label",
 						},
 					},
-					Detail:	new("(property) 1: number (lbl2)"),
+					Detail: new("(property) 1: number (lbl2)"),
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"[1]",
-							Range:		f.Ranges()[0].LSRange,
+							NewText: "[1]",
+							Range:   f.Ranges()[0].LSRange,
 						},
 					},
 				},

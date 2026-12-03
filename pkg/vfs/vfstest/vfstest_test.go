@@ -23,16 +23,16 @@ func TestInsensitive(t *testing.T) {
 
 	vfs := convertMapFS(fstest.MapFS{
 		"foo/bar/baz": &fstest.MapFile{
-			Data:	contents,
-			Sys:	1234,
+			Data: contents,
+			Sys:  1234,
 		},
 		"foo/bar2/baz2": &fstest.MapFile{
-			Data:	contents,
-			Sys:	1234,
+			Data: contents,
+			Sys:  1234,
 		},
 		"foo/bar3/baz3": &fstest.MapFile{
-			Data:	contents,
-			Sys:	1234,
+			Data: contents,
+			Sys:  1234,
 		},
 	}, tspath.CaseInsensitive /*caseSensitivity*/, nil)
 
@@ -86,16 +86,16 @@ func TestInsensitiveUpper(t *testing.T) {
 
 	vfs := convertMapFS(fstest.MapFS{
 		"Foo/Bar/Baz": &fstest.MapFile{
-			Data:	contents,
-			Sys:	1234,
+			Data: contents,
+			Sys:  1234,
 		},
 		"Foo/Bar2/Baz2": &fstest.MapFile{
-			Data:	contents,
-			Sys:	1234,
+			Data: contents,
+			Sys:  1234,
 		},
 		"Foo/Bar3/Baz3": &fstest.MapFile{
-			Data:	contents,
-			Sys:	1234,
+			Data: contents,
+			Sys:  1234,
 		},
 	}, tspath.CaseInsensitive /*caseSensitivity*/, nil)
 
@@ -131,16 +131,16 @@ func TestSensitive(t *testing.T) {
 
 	vfs := convertMapFS(fstest.MapFS{
 		"foo/bar/baz": &fstest.MapFile{
-			Data:	contents,
-			Sys:	1234,
+			Data: contents,
+			Sys:  1234,
 		},
 		"foo/bar2/baz2": &fstest.MapFile{
-			Data:	contents,
-			Sys:	1234,
+			Data: contents,
+			Sys:  1234,
 		},
 		"foo/bar3/baz3": &fstest.MapFile{
-			Data:	contents,
-			Sys:	1234,
+			Data: contents,
+			Sys:  1234,
 		},
 	}, tspath.CaseSensitive /*caseSensitivity*/, nil)
 
@@ -304,8 +304,8 @@ func TestFromMap(t *testing.T) {
 		t.Parallel()
 
 		fs := FromMap(map[string]any{
-			"/string":	"hello, world",
-			"/bytes":	[]byte("hello, world"),
+			"/string": "hello, world",
+			"/bytes":  []byte("hello, world"),
 			"/mapfile": &fstest.MapFile{
 				Data: []byte("hello, world"),
 			},
@@ -328,8 +328,8 @@ func TestFromMap(t *testing.T) {
 		t.Parallel()
 
 		fs := FromMap(map[string]any{
-			"c:/string":	"hello, world",
-			"d:/bytes":	[]byte("hello, world"),
+			"c:/string": "hello, world",
+			"d:/bytes":  []byte("hello, world"),
 			"e:/mapfile": &fstest.MapFile{
 				Data: []byte("hello, world"),
 			},
@@ -353,8 +353,8 @@ func TestFromMap(t *testing.T) {
 
 		testutil.AssertPanics(t, func() {
 			FromMap(map[string]any{
-				"/string":	"hello, world",
-				"c:/bytes":	[]byte("hello, world"),
+				"/string":  "hello, world",
+				"c:/bytes": []byte("hello, world"),
 			}, tspath.CaseInsensitive)
 		}, `mixed posix and windows paths`)
 	})
@@ -404,10 +404,10 @@ func TestVFSTestMapFS(t *testing.T) {
 	t.Parallel()
 
 	fs := FromMap(map[string]string{
-		"/foo.ts":		"hello, world",
-		"/dir1/file1.ts":	"export const foo = 42;",
-		"/dir1/file2.ts":	"export const foo = 42;",
-		"/dir2/file1.ts":	"export const foo = 42;",
+		"/foo.ts":        "hello, world",
+		"/dir1/file1.ts": "export const foo = 42;",
+		"/dir1/file2.ts": "export const foo = 42;",
+		"/dir2/file1.ts": "export const foo = 42;",
 	}, tspath.CaseInsensitive /*caseSensitivity*/)
 
 	t.Run("ReadFile", func(t *testing.T) {
@@ -446,10 +446,10 @@ func TestVFSTestMapFSWindows(t *testing.T) {
 	t.Parallel()
 
 	fs := FromMap(map[string]string{
-		"c:/foo.ts":		"hello, world",
-		"c:/dir1/file1.ts":	"export const foo = 42;",
-		"c:/dir1/file2.ts":	"export const foo = 42;",
-		"c:/dir2/file1.ts":	"export const foo = 42;",
+		"c:/foo.ts":        "hello, world",
+		"c:/dir1/file1.ts": "export const foo = 42;",
+		"c:/dir1/file2.ts": "export const foo = 42;",
+		"c:/dir2/file1.ts": "export const foo = 42;",
 	}, tspath.CaseInsensitive)
 
 	t.Run("ReadFile", func(t *testing.T) {
@@ -484,9 +484,9 @@ func TestBOM(t *testing.T) {
 	const expected = "hello, world"
 
 	tests := []struct {
-		name	string
-		order	binary.ByteOrder
-		bom	[2]byte
+		name  string
+		order binary.ByteOrder
+		bom   [2]byte
 	}{
 		{"BigEndian", binary.BigEndian, [2]byte{0xFE, 0xFF}},
 		{"LittleEndian", binary.LittleEndian, [2]byte{0xFF, 0xFE}},
@@ -537,14 +537,14 @@ func TestSymlink(t *testing.T) {
 	t.Parallel()
 
 	fs := FromMap(map[string]any{
-		"/foo.ts":		"hello, world",
-		"/symlink.ts":		Symlink("/foo.ts"),
-		"/some/dir/file.ts":	"hello, world",
-		"/some/dirlink":	Symlink("/some/dir"),
-		"/a":			Symlink("/b"),
-		"/b":			Symlink("/c"),
-		"/c":			Symlink("/d"),
-		"/d/existing.ts":	"this is existing.ts",
+		"/foo.ts":           "hello, world",
+		"/symlink.ts":       Symlink("/foo.ts"),
+		"/some/dir/file.ts": "hello, world",
+		"/some/dirlink":     Symlink("/some/dir"),
+		"/a":                Symlink("/b"),
+		"/b":                Symlink("/c"),
+		"/c":                Symlink("/d"),
+		"/d/existing.ts":    "this is existing.ts",
 	}, tspath.CaseInsensitive)
 
 	t.Run("ReadFile", func(t *testing.T) {
@@ -599,14 +599,14 @@ func TestWritableFSSymlink(t *testing.T) {
 	t.Parallel()
 
 	fs := FromMap(map[string]any{
-		"/some/dir/other.ts":	"NOTHING",
-		"/other.ts":		Symlink("/some/dir/other.ts"),
-		"/some/dirlink":	Symlink("/some/dir"),
-		"/brokenlink":		Symlink("/does/not/exist"),
-		"/a":			Symlink("/b"),
-		"/b":			Symlink("/c"),
-		"/c":			Symlink("/d"),
-		"/d/existing.ts":	"hello, world",
+		"/some/dir/other.ts": "NOTHING",
+		"/other.ts":          Symlink("/some/dir/other.ts"),
+		"/some/dirlink":      Symlink("/some/dir"),
+		"/brokenlink":        Symlink("/does/not/exist"),
+		"/a":                 Symlink("/b"),
+		"/b":                 Symlink("/c"),
+		"/c":                 Symlink("/d"),
+		"/d/existing.ts":     "hello, world",
 	}, tspath.CaseInsensitive)
 
 	err := fs.WriteFile("/some/dirlink/file.ts", "hello, world")
@@ -663,10 +663,10 @@ func TestWritableFSSymlinkChain(t *testing.T) {
 	t.Parallel()
 
 	fs := FromMap(map[string]any{
-		"/a":			Symlink("/b"),
-		"/b":			Symlink("/c"),
-		"/c":			Symlink("/d"),
-		"/d/existing.ts":	"hello, world",
+		"/a":             Symlink("/b"),
+		"/b":             Symlink("/c"),
+		"/c":             Symlink("/d"),
+		"/d/existing.ts": "hello, world",
 	}, tspath.CaseInsensitive)
 
 	err := fs.WriteFile("/a/foo/bar/new.ts", "this is new.ts")
@@ -686,10 +686,10 @@ func TestWritableFSSymlinkChainNotDir(t *testing.T) {
 	t.Parallel()
 
 	fs := FromMap(map[string]any{
-		"/a":	Symlink("/b"),
-		"/b":	Symlink("/c"),
-		"/c":	Symlink("/d"),
-		"/d":	"hello, world",
+		"/a": Symlink("/b"),
+		"/b": Symlink("/c"),
+		"/c": Symlink("/d"),
+		"/d": "hello, world",
 	}, tspath.CaseInsensitive)
 
 	err := fs.WriteFile("/a/foo/bar/new.ts", "this is new.ts")
@@ -700,14 +700,14 @@ func TestWritableFSSymlinkDelete(t *testing.T) {
 	t.Parallel()
 
 	fs := FromMap(map[string]any{
-		"/some/dir/other.ts":	"NOTHING",
-		"/other.ts":		Symlink("/some/dir/other.ts"),
-		"/some/dirlink":	Symlink("/some/dir"),
-		"/brokenlink":		Symlink("/does/not/exist"),
-		"/a":			Symlink("/b"),
-		"/b":			Symlink("/c"),
-		"/c":			Symlink("/d"),
-		"/d/existing.ts":	"hello, world",
+		"/some/dir/other.ts": "NOTHING",
+		"/other.ts":          Symlink("/some/dir/other.ts"),
+		"/some/dirlink":      Symlink("/some/dir"),
+		"/brokenlink":        Symlink("/does/not/exist"),
+		"/a":                 Symlink("/b"),
+		"/b":                 Symlink("/c"),
+		"/c":                 Symlink("/d"),
+		"/d/existing.ts":     "hello, world",
 	}, tspath.CaseInsensitive)
 
 	err := fs.Remove("/a")
@@ -733,7 +733,7 @@ func TestWritableFSSymlinkDelete(t *testing.T) {
 
 	assert.Assert(t, !fs.FileExists("/brokenlink"))
 	assert.Assert(t, !fs.DirectoryExists("/brokenlink"))
-	err = fs.Remove("/does/not/exist")	// should do nothing
+	err = fs.Remove("/does/not/exist") // should do nothing
 	assert.NilError(t, err)
 	assert.Assert(t, !fs.FileExists("/brokenlink"))
 	assert.Assert(t, !fs.DirectoryExists("/brokenlink"))

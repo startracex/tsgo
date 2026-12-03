@@ -37,47 +37,47 @@ type dialFunc func(ctx context.Context, mapper *Mapper, diagnosticLocale locale.
 
 // host manages one child process per mapper identity. It is the production implementation of Host.
 type host struct {
-	ctx	context.Context
-	cancel	context.CancelFunc
-	stop	func() bool
-	dial	dialFunc
-	timing	*timingCollector
+	ctx    context.Context
+	cancel context.CancelFunc
+	stop   func() bool
+	dial   dialFunc
+	timing *timingCollector
 
-	lifecycleMu		sync.RWMutex
-	diagnosticLocale	locale.Locale
+	lifecycleMu      sync.RWMutex
+	diagnosticLocale locale.Locale
 
-	mu		sync.Mutex
-	conns		map[string]*mapperConn
-	projects	map[string]*projectEntry
-	projectLeases	map[string]*projectLease
-	nextProjectID	uint64
+	mu            sync.Mutex
+	conns         map[string]*mapperConn
+	projects      map[string]*projectEntry
+	projectLeases map[string]*projectLease
+	nextProjectID uint64
 }
 
 type projectEntry struct {
-	mapper			*Mapper
-	spec			ProjectSpec
-	projectHandle		string
-	opened			bool
-	configIdentity		string
-	watchedFiles		[]tspath.RootedFilePath
-	optionDiagnostics	[]OptionDiagnostic
+	mapper            *Mapper
+	spec              ProjectSpec
+	projectHandle     string
+	opened            bool
+	configIdentity    string
+	watchedFiles      []tspath.RootedFilePath
+	optionDiagnostics []OptionDiagnostic
 }
 
 type mapperConn struct {
-	conn	ipc.Conn
-	closer	io.Closer
+	conn   ipc.Conn
+	closer io.Closer
 	// err, when non-nil, records that this mapper failed to start; it is cached so we do not repeatedly
 	// try (and fail) to spawn a broken mapper.
-	err			error
-	positionEncoding	PositionEncoding
-	diagnosticSource	string
+	err              error
+	positionEncoding PositionEncoding
+	diagnosticSource string
 	// refs is the number of active Acquire calls retaining this identity.
-	refs	int
+	refs int
 }
 
 type operationTiming struct {
-	count		atomic.Uint64
-	duration	atomic.Int64
+	count    atomic.Uint64
+	duration atomic.Int64
 }
 
 func (t *operationTiming) record(start time.Time) {
@@ -90,20 +90,20 @@ func (t *operationTiming) snapshot() OperationTiming {
 }
 
 type timingCollector struct {
-	mu			sync.Mutex
-	mappers			map[string]*mapperTimingCollector
-	activeRequests		uint64
-	requestWaitStart	time.Time
-	requestWaitElapsed	time.Duration
+	mu                 sync.Mutex
+	mappers            map[string]*mapperTimingCollector
+	activeRequests     uint64
+	requestWaitStart   time.Time
+	requestWaitElapsed time.Duration
 }
 
 type mapperTimingCollector struct {
-	spawn		operationTiming
-	initialize	operationTiming
-	openProject	operationTiming
-	closeProject	operationTiming
-	transform	operationTiming
-	owner		*timingCollector
+	spawn        operationTiming
+	initialize   operationTiming
+	openProject  operationTiming
+	closeProject operationTiming
+	transform    operationTiming
+	owner        *timingCollector
 }
 
 func (t *timingCollector) mapper(identity string) *mapperTimingCollector {
@@ -129,11 +129,11 @@ func (t *timingCollector) snapshot() Timings {
 	result := Timings{Mappers: make(map[string]MapperTimings, len(mappers)), RequestWait: requestWait}
 	for identity, timing := range mappers {
 		result.Mappers[identity] = MapperTimings{
-			Spawn:		timing.spawn.snapshot(),
-			Initialize:	timing.initialize.snapshot(),
-			OpenProject:	timing.openProject.snapshot(),
-			CloseProject:	timing.closeProject.snapshot(),
-			Transform:	timing.transform.snapshot(),
+			Spawn:        timing.spawn.snapshot(),
+			Initialize:   timing.initialize.snapshot(),
+			OpenProject:  timing.openProject.snapshot(),
+			CloseProject: timing.closeProject.snapshot(),
+			Transform:    timing.transform.snapshot(),
 		}
 	}
 	return result
@@ -189,8 +189,8 @@ type HostOptions struct {
 
 type loggingProtocol struct {
 	ipc.Protocol
-	mapperName	string
-	logger		Logger
+	mapperName string
+	logger     Logger
 }
 
 func (p *loggingProtocol) log(direction string, message any) {
@@ -235,10 +235,10 @@ func (p *loggingProtocol) WriteError(id *jsonrpc.ID, responseError *jsonrpc.Resp
 }
 
 type stderrLogger struct {
-	mapperName	string
-	logger		Logger
-	mu		sync.Mutex
-	pending		string
+	mapperName string
+	logger     Logger
+	mu         sync.Mutex
+	pending    string
 }
 
 func (w *stderrLogger) Write(data []byte) (int, error) {
@@ -271,7 +271,7 @@ func (w *stderrLogger) log(message string) {
 
 type loggedProcess struct {
 	io.ReadWriteCloser
-	stderr	*stderrLogger
+	stderr *stderrLogger
 }
 
 func (p *loggedProcess) Close() error {
@@ -282,8 +282,8 @@ func (p *loggedProcess) Close() error {
 
 type closeOnceReadWriteCloser struct {
 	io.ReadWriteCloser
-	once	sync.Once
-	err	error
+	once sync.Once
+	err  error
 }
 
 func (c *closeOnceReadWriteCloser) Close() error {
@@ -480,10 +480,10 @@ func (h *host) openProjectLocked(ctx context.Context, entry *projectEntry) error
 	mapperTiming := h.timing.mapper(entry.mapper.Identity())
 	start := mapperTiming.startRequest()
 	raw, err := conn.Call(ctx, MethodOpenProject, OpenProjectParams{
-		ConfigFileName:		entry.spec.ConfigFileName.AsString(),
-		ProjectHandle:		entry.projectHandle,
-		Options:		entry.mapper.Options,
-		CompilerOptions:	compilerOptions,
+		ConfigFileName:  entry.spec.ConfigFileName.AsString(),
+		ProjectHandle:   entry.projectHandle,
+		Options:         entry.mapper.Options,
+		CompilerOptions: compilerOptions,
 	})
 	mapperTiming.finishRequest(&mapperTiming.openProject, start)
 	if err != nil {
@@ -534,11 +534,11 @@ func (h *host) openProjectLocked(ctx context.Context, entry *projectEntry) error
 			}
 		}
 		entry.optionDiagnostics[i] = OptionDiagnostic{
-			Mapper:		entry.mapper,
-			Path:		path,
-			Source:		diagnosticSource,
-			Code:		diagnostic.Code,
-			MessageText:	diagnostic.MessageText,
+			Mapper:      entry.mapper,
+			Path:        path,
+			Source:      diagnosticSource,
+			Code:        diagnostic.Code,
+			MessageText: diagnostic.MessageText,
 		}
 	}
 	entry.opened = true
@@ -580,8 +580,8 @@ func (h *host) Acquire(mappers []*Mapper) func() {
 // Transform sends the file's content to the mapper's process and decodes the transformed result.
 func (h *host) Transform(mapper *Mapper, request Request) (Result, error) {
 	project := h.Project(ProjectSpec{
-		Mappers:		[]*Mapper{mapper},
-		CompilerOptions:	&core.CompilerOptions{},
+		Mappers:         []*Mapper{mapper},
+		CompilerOptions: &core.CompilerOptions{},
 	})
 	defer project.Close()
 	return project.Transform(mapper, request)
@@ -598,9 +598,9 @@ func (h *host) transformLocked(mapper *Mapper, request Request, projectHandle st
 	mapperTiming := h.timing.mapper(mapper.Identity())
 	start := mapperTiming.startRequest()
 	raw, err := conn.Call(h.ctx, MethodTransform, TransformParams{
-		FileName:	request.FileName.AsString(),
-		Content:	request.Content,
-		ProjectHandle:	projectHandle,
+		FileName:      request.FileName.AsString(),
+		Content:       request.Content,
+		ProjectHandle: projectHandle,
 	})
 	mapperTiming.finishRequest(&mapperTiming.transform, start)
 	if err != nil {
@@ -671,17 +671,17 @@ func (h *host) connForLocked(mapper *Mapper) (ipc.Conn, PositionEncoding, string
 }
 
 type projectLease struct {
-	host	*host
-	key	string
-	mappers	[]*Mapper
-	entries	map[*Mapper]string
-	refs	int
-	once	sync.Once
+	host    *host
+	key     string
+	mappers []*Mapper
+	entries map[*Mapper]string
+	refs    int
+	once    sync.Once
 }
 
 type retainedProject struct {
 	*projectLease
-	once	sync.Once
+	once sync.Once
 }
 
 func (p *projectLease) retainLocked() Project {
@@ -910,8 +910,8 @@ func (h *host) release(identities []string) {
 
 func handshake(ctx context.Context, conn ipc.Conn, diagnosticLocale locale.Locale) (PositionEncoding, string, error) {
 	raw, err := conn.Call(ctx, MethodInitialize, InitializeParams{
-		Locale:			diagnosticLocale.String(),
-		PositionEncodings:	[]PositionEncoding{PositionEncodingUTF8, PositionEncodingUTF16},
+		Locale:            diagnosticLocale.String(),
+		PositionEncodings: []PositionEncoding{PositionEncodingUTF8, PositionEncodingUTF16},
 	})
 	if err != nil {
 		return "", "", err
@@ -948,10 +948,10 @@ func decodeTransformResult(raw json.Value, originalText string, positionEncoding
 		return Result{}, err
 	}
 	result := Result{
-		Text:			mapped.Text,
-		VirtualExtension:	mapped.VirtualExtension,
-		Mappings:		mapped.Mappings,
-		DiagnosticDirectives:	mapped.DiagnosticDirectives,
+		Text:                 mapped.Text,
+		VirtualExtension:     mapped.VirtualExtension,
+		Mappings:             mapped.Mappings,
+		DiagnosticDirectives: mapped.DiagnosticDirectives,
 	}
 	for supplementalIndex, supplemental := range res.Supplemental {
 		mapped, _, err := decodeMappedOutput(supplemental.MappedOutput, originalText, positionEncoding, diagnosticSource)
@@ -992,8 +992,8 @@ func decodeMappedOutput(output MappedOutput, originalText string, positionEncodi
 		return MappedResult{}, nil, &InvalidVirtualExtensionError{Extension: output.Extension}
 	}
 	result := MappedResult{
-		Text:			output.Text,
-		VirtualExtension:	output.Extension,
+		Text:             output.Text,
+		VirtualExtension: output.Extension,
 	}
 	virtualPositions, err := newPositionNormalizer(output.Text, positionEncoding)
 	if err != nil {
@@ -1034,9 +1034,9 @@ func normalizeDiagnosticDirectives(diagnosticDirectives *DiagnosticDirectives, v
 	for i, directive := range directives {
 		directiveError := func(kind DiagnosticDirectiveErrorKind) *DiagnosticDirectiveError {
 			return &DiagnosticDirectiveError{
-				Kind:			kind,
-				Index:			i,
-				SupplementalIndex:	-1,
+				Kind:              kind,
+				Index:             i,
+				SupplementalIndex: -1,
 			}
 		}
 		normalized := ast.MappedDiagnosticDirective{Source: diagnosticSource}
@@ -1090,8 +1090,8 @@ func normalizeDiagnosticDirectives(diagnosticDirectives *DiagnosticDirectives, v
 		result[i] = normalized
 	}
 	type indexedDirective struct {
-		directive	ast.MappedDiagnosticDirective
-		index		int
+		directive ast.MappedDiagnosticDirective
+		index     int
 	}
 	sorted := make([]indexedDirective, len(result))
 	for i, directive := range result {
@@ -1134,10 +1134,10 @@ func normalizeMappings(mappings *spanmap.SpanMap, virtualPositions *positionNorm
 }
 
 type positionNormalizer struct {
-	text		string
-	encoding	PositionEncoding
-	positionMap	*ast.PositionMap
-	length		int
+	text        string
+	encoding    PositionEncoding
+	positionMap *ast.PositionMap
+	length      int
 }
 
 func newPositionNormalizer(text string, encoding PositionEncoding) (*positionNormalizer, error) {

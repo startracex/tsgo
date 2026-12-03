@@ -105,8 +105,8 @@ func GetModuleSpecifiersForFileWithInfo(
 }
 
 type ambientModuleInfo struct {
-	name	tspath.ModuleSpecifier
-	symbol	*ast.Symbol
+	name   tspath.ModuleSpecifier
+	symbol *ast.Symbol
 }
 
 func tryGetModuleNameFromAmbientModule(moduleSymbol *ast.Symbol, checker CheckerShape) ambientModuleInfo {
@@ -160,9 +160,9 @@ func tryGetModuleNameFromAmbientModule(moduleSymbol *ast.Symbol, checker Checker
 }
 
 type Info struct {
-	CaseSensitivity		tspath.CaseSensitivity
-	ImportingSourceFileName	tspath.RootedFilePath
-	SourceDirectory		tspath.RootedDirectoryPath
+	CaseSensitivity         tspath.CaseSensitivity
+	ImportingSourceFileName tspath.RootedFilePath
+	SourceDirectory         tspath.RootedDirectoryPath
 }
 
 func getInfo(
@@ -170,9 +170,9 @@ func getInfo(
 	host ModuleSpecifierGenerationHost,
 ) Info {
 	return Info{
-		ImportingSourceFileName:	importingSourceFileName,
-		SourceDirectory:		importingSourceFileName.Directory(),
-		CaseSensitivity:		host.CaseSensitivity(),
+		ImportingSourceFileName: importingSourceFileName,
+		SourceDirectory:         importingSourceFileName.Directory(),
+		CaseSensitivity:         host.CaseSensitivity(),
 	}
 }
 
@@ -288,9 +288,9 @@ func GetEachFileNameOfModule(
 		for _, p := range targets {
 			if !(shouldFilterIgnoredPaths && containsIgnoredPath(p)) {
 				results = append(results, ModulePath{
-					FileName:		p,
-					IsInNodeModules:	p.ContainsLowercaseDirectorySequence("/node_modules/"),
-					IsRedirect:		referenceRedirect == p,
+					FileName:        p,
+					IsInNodeModules: p.ContainsLowercaseDirectorySequence("/node_modules/"),
+					IsRedirect:      referenceRedirect == p,
 				})
 			}
 		}
@@ -305,11 +305,11 @@ func GetEachFileNameOfModule(
 				symlinkSet, ok := symlinkCache.DirectoriesByRealpath().Load(caseSensitivity.PathKey(realPathDirectory.AsPath()))
 				if !ok {
 					return false, false
-				}	// Continue to ancestor directory
+				} // Continue to ancestor directory
 
 				// Don't want to a package to globally import from itself (importNameCodeFix_symlink_own_package.ts)
 				if caseSensitivity.ContainsFilePath(realPathDirectory, importingFileName) {
-					return false, true	// Stop search, each ancestor directory will also hit this condition
+					return false, true // Stop search, each ancestor directory will also hit this condition
 				}
 
 				for _, target := range targets {
@@ -320,11 +320,11 @@ func GetEachFileNameOfModule(
 					symlinkSet.Range(func(symlinkDirectory tspath.RootedDirectoryPath) bool {
 						option := symlinkDirectory.ResolveRelativeFile(relative)
 						results = append(results, ModulePath{
-							FileName:		option,
-							IsInNodeModules:	option.ContainsLowercaseDirectorySequence("/node_modules/"),
-							IsRedirect:		target == referenceRedirect,
+							FileName:        option,
+							IsInNodeModules: option.ContainsLowercaseDirectorySequence("/node_modules/"),
+							IsRedirect:      target == referenceRedirect,
 						})
-						shouldFilterIgnoredPaths = true	// We found a non-ignored path in symlinks, so we can reject ignored-path realpaths
+						shouldFilterIgnoredPaths = true // We found a non-ignored path in symlinks, so we can reject ignored-path realpaths
 						return true
 					})
 				}
@@ -338,9 +338,9 @@ func GetEachFileNameOfModule(
 		for _, p := range targets {
 			if !(shouldFilterIgnoredPaths && containsIgnoredPath(p)) {
 				results = append(results, ModulePath{
-					FileName:		p,
-					IsInNodeModules:	p.ContainsLowercaseDirectorySequence("/node_modules/"),
-					IsRedirect:		referenceRedirect == p,
+					FileName:        p,
+					IsInNodeModules: p.ContainsLowercaseDirectorySequence("/node_modules/"),
+					IsRedirect:      referenceRedirect == p,
 				})
 			}
 		}
@@ -802,7 +802,7 @@ func tryGetModuleNameAsNodeModule(
 				resolvedPackageRoot := pkgJsonResults.packageRootDirectory
 				blockedByExports := pkgJsonResults.blockedByExports
 				if blockedByExports {
-					return ""	// File is under this package.json, but is not publicly exported - there's no way to name it via `node_modules` resolution
+					return "" // File is under this package.json, but is not publicly exported - there's no way to name it via `node_modules` resolution
 				}
 				if pkgJsonResults.verbatimFromExports != "" {
 					return pkgJsonResults.verbatimFromExports
@@ -839,10 +839,10 @@ func tryGetModuleNameAsNodeModule(
 }
 
 type pkgJsonDirAttemptResult struct {
-	moduleFileToTry		tspath.RootedFilePath
-	packageRootDirectory	tspath.RootedDirectoryPath
-	blockedByExports	bool
-	verbatimFromExports	tspath.ModuleSpecifier
+	moduleFileToTry      tspath.RootedFilePath
+	packageRootDirectory tspath.RootedDirectoryPath
+	blockedByExports     bool
+	verbatimFromExports  tspath.ModuleSpecifier
 }
 
 func tryDirectoryWithPackageJson(
@@ -919,8 +919,8 @@ func tryDirectoryWithPackageJson(
 		}
 		if packageJsonContent != nil && packageJsonContent.Fields.Exports.Type != packagejson.JSONValueTypeNotPresent {
 			return pkgJsonDirAttemptResult{
-				moduleFileToTry:	moduleFileToTry,
-				blockedByExports:	true,
+				moduleFileToTry:  moduleFileToTry,
+				blockedByExports: true,
 			}
 		}
 	}
@@ -1071,17 +1071,17 @@ func tryGetModuleNameFromPackageJsonImports(
 	imports := info.GetContents().Fields.Imports
 	switch imports.Type {
 	case packagejson.JSONValueTypeNotPresent, packagejson.JSONValueTypeArray, packagejson.JSONValueTypeString:
-		return ""	// not present or invalid for imports
+		return "" // not present or invalid for imports
 	case packagejson.JSONValueTypeObject:
 		conditions := module.GetConditions(options, importMode)
 		top := imports.AsObject()
 		entries := top.Entries()
 		for k, value := range entries {
 			if k == "#" || k == "#/" || !strings.HasPrefix(k, "#") {
-				continue	// invalid imports entry
+				continue // invalid imports entry
 			}
 			if strings.HasPrefix(k, "#/") && options.GetModuleResolutionKind() != core.ModuleResolutionKindNodeNext && options.GetModuleResolutionKind() != core.ModuleResolutionKindBundler {
-				continue	// "#/" imports keys are only valid in nodenext/bundler
+				continue // "#/" imports keys are only valid in nodenext/bundler
 			}
 			mode := MatchingModeExact
 			if strings.HasSuffix(k, "/") {
@@ -1111,8 +1111,8 @@ func tryGetModuleNameFromPackageJsonImports(
 }
 
 type specPair struct {
-	ending	ModuleSpecifierEnding
-	value	tspath.ModuleSpecifier
+	ending ModuleSpecifierEnding
+	value  tspath.ModuleSpecifier
 }
 
 func tryGetModuleNameFromPaths(
@@ -1181,14 +1181,14 @@ func tryGetModuleNameFromPaths(
 					host,
 				)
 				candidates = append(candidates, specPair{
-					ending:	ending,
-					value:	result,
+					ending: ending,
+					value:  result,
 				})
 			}
 			if len(tspath.TryGetExtensionFromPath(pattern)) > 0 {
 				candidates = append(candidates, specPair{
-					ending:	ModuleSpecifierEndingJsExtension,
-					value:	tspath.ToModuleSpecifier(relativeToBaseUrl),
+					ending: ModuleSpecifierEndingJsExtension,
+					value:  tspath.ToModuleSpecifier(relativeToBaseUrl),
 				})
 			}
 
@@ -1196,7 +1196,7 @@ func tryGetModuleNameFromPaths(
 				for _, c := range candidates {
 					value := c.value.AsString()
 					if len(value) >= len(prefix)+len(suffix) &&
-						stringutil.HasPrefix(value, prefix, caseSensitivity.IsCaseSensitive()) &&	// TODO: possible strada bug: these are not case-switched in strada
+						stringutil.HasPrefix(value, prefix, caseSensitivity.IsCaseSensitive()) && // TODO: possible strada bug: these are not case-switched in strada
 						stringutil.HasSuffix(value, suffix, caseSensitivity.IsCaseSensitive()) &&
 						validateEnding(c, relativeToBaseUrl, fileName, compilerOptions, host) {
 						matchedStar := value[len(prefix) : len(value)-len(suffix)]
@@ -1369,9 +1369,9 @@ func tryGetModuleNameFromExportsOrImports(
 func GetModuleSpecifier(
 	compilerOptions *core.CompilerOptions,
 	host ModuleSpecifierGenerationHost,
-	importingSourceFile *ast.SourceFile,	// !!! | FutureSourceFile
+	importingSourceFile *ast.SourceFile, // !!! | FutureSourceFile
 	importingSourceFileName tspath.RootedFilePath,
-	oldImportSpecifier tspath.ModuleSpecifier,	// used only in updatingModuleSpecifier
+	oldImportSpecifier tspath.ModuleSpecifier, // used only in updatingModuleSpecifier
 	toFileName tspath.RootedFilePath,
 	options ModuleSpecifierOptions,
 ) tspath.ModuleSpecifier {
@@ -1412,9 +1412,9 @@ func UpdateModuleSpecifier(
 func getModuleSpecifierWithPreferences(
 	compilerOptions *core.CompilerOptions,
 	host ModuleSpecifierGenerationHost,
-	importingSourceFile *ast.SourceFile,	// !!! | FutureSourceFile
+	importingSourceFile *ast.SourceFile, // !!! | FutureSourceFile
 	importingSourceFileName tspath.RootedFilePath,
-	oldImportSpecifier tspath.ModuleSpecifier,	// used only in updatingModuleSpecifier
+	oldImportSpecifier tspath.ModuleSpecifier, // used only in updatingModuleSpecifier
 	toFileName tspath.RootedFilePath,
 	userPreferences UserPreferences,
 	options ModuleSpecifierOptions,

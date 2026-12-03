@@ -21,10 +21,10 @@ func TestCompletionInArrayLiteralAfterInvalidToken1(t *testing.T) {
 	defer done()
 
 	f.VerifyCompletions(t, "m1", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
 			CommitCharacters: &DefaultCommitCharacters,
 		},
-		Items:	&fourslash.CompletionsExpectedItems{},
+		Items: &fourslash.CompletionsExpectedItems{},
 	})
 }

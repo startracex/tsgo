@@ -13,32 +13,32 @@ import (
 
 // memFS holds the files mirrored into the reactor by its host.
 type memFS struct {
-	mu		sync.RWMutex
-	caseSensitivity	tspath.CaseSensitivity
-	files		map[string]*memFile
-	dirs		map[string]*memDir
+	mu              sync.RWMutex
+	caseSensitivity tspath.CaseSensitivity
+	files           map[string]*memFile
+	dirs            map[string]*memDir
 }
 
 type memFile struct {
-	path	tspath.RootedFilePath
-	content	string
-	modTime	time.Time
+	path    tspath.RootedFilePath
+	content string
+	modTime time.Time
 }
 
 type memDir struct {
-	path	tspath.RootedDirectoryPath
+	path tspath.RootedDirectoryPath
 	// Children are keyed by canonical base name and map to their original base name.
-	files	map[string]string
-	dirs	map[string]string
+	files map[string]string
+	dirs  map[string]string
 }
 
 var _ vfs.FS = (*memFS)(nil)
 
 func newMemFS(caseSensitivity tspath.CaseSensitivity) *memFS {
 	m := &memFS{
-		caseSensitivity:	caseSensitivity,
-		files:			map[string]*memFile{},
-		dirs:			map[string]*memDir{},
+		caseSensitivity: caseSensitivity,
+		files:           map[string]*memFile{},
+		dirs:            map[string]*memDir{},
 	}
 	m.ensureDir(tspath.RootedDirectoryPathFromAbsolute("/"))
 	return m
@@ -209,15 +209,15 @@ func (m *memFS) Realpath(path tspath.RootedPath) tspath.RootedPath {
 }
 
 type memFileInfo struct {
-	name	string
-	size	int64
-	mode	fs.FileMode
-	modTime	time.Time
+	name    string
+	size    int64
+	mode    fs.FileMode
+	modTime time.Time
 }
 
-func (i *memFileInfo) Name() string		{ return i.name }
-func (i *memFileInfo) Size() int64		{ return i.size }
-func (i *memFileInfo) Mode() fs.FileMode	{ return i.mode }
-func (i *memFileInfo) ModTime() time.Time	{ return i.modTime }
-func (i *memFileInfo) IsDir() bool		{ return i.mode.IsDir() }
-func (i *memFileInfo) Sys() any			{ return nil }
+func (i *memFileInfo) Name() string       { return i.name }
+func (i *memFileInfo) Size() int64        { return i.size }
+func (i *memFileInfo) Mode() fs.FileMode  { return i.mode }
+func (i *memFileInfo) ModTime() time.Time { return i.modTime }
+func (i *memFileInfo) IsDir() bool        { return i.mode.IsDir() }
+func (i *memFileInfo) Sys() any           { return nil }

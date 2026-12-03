@@ -24,10 +24,10 @@ import (
 
 type cancellingProgram struct {
 	compiler.ProgramLike
-	cancel	context.CancelFunc
-	phase	string
-	checks	int
-	emits	int
+	cancel context.CancelFunc
+	phase  string
+	checks int
+	emits  int
 }
 
 func (p *cancellingProgram) GetGlobalDiagnostics(context.Context) []*ast.Diagnostic {
@@ -67,8 +67,8 @@ func TestEmitStopsOnCancellation(t *testing.T) {
 			fs := vfstest.FromMap(map[string]any{"/project/a.ts": "export const a = 1;"}, tspath.CaseSensitive)
 			config := tsoptions.NewParsedCommandLine(&core.CompilerOptions{NoLib: core.TSTrue, ExtendedDiagnostics: core.TSTrue}, []tspath.RootedFilePath{"/project/a.ts"}, nil, "/project", tspath.CaseSensitive)
 			program, err := compiler.NewProgram(t.Context(), compiler.ProgramOptions{
-				Config:	config,
-				Host:	compiler.NewCompilerHost(fs, "/lib", nil, nil, nil),
+				Config: config,
+				Host:   compiler.NewCompilerHost(fs, "/lib", nil, nil, nil),
 			})
 			assert.NilError(t, err)
 			ctx, cancel := context.WithCancel(t.Context())
@@ -80,18 +80,18 @@ func TestEmitStopsOnCancellation(t *testing.T) {
 			var output bytes.Buffer
 			reported := false
 			result, statistics := EmitAndReportStatistics(ctx, EmitInput{
-				Sys:		&timingTestSystem{fs: fs, clock: &controlledClock{now: time.Unix(0, 0)}},
-				ProgramLike:	cancelling,
-				Program:	program,
-				Config:		config,
+				Sys:         &timingTestSystem{fs: fs, clock: &controlledClock{now: time.Unix(0, 0)}},
+				ProgramLike: cancelling,
+				Program:     program,
+				Config:      config,
 				ReportDiagnostic: func(*ast.Diagnostic) {
 					reported = true
 				},
 				ReportErrorSummary: func([]*ast.Diagnostic) {
 					reported = true
 				},
-				Writer:		&output,
-				CompileTimes:	&CompileTimes{},
+				Writer:       &output,
+				CompileTimes: &CompileTimes{},
 			})
 			assert.Equal(t, result.Status, ExitStatusCancelled)
 			assert.Assert(t, result.EmitResult.EmitSkipped)
@@ -109,9 +109,9 @@ func TestEmitStopsOnCancellation(t *testing.T) {
 
 type cancellingListingWriter struct {
 	bytes.Buffer
-	cancel		context.CancelFunc
-	cancelAfter	int
-	writes		int
+	cancel      context.CancelFunc
+	cancelAfter int
+	writes      int
 }
 
 func (w *cancellingListingWriter) Write(text []byte) (int, error) {
@@ -129,17 +129,17 @@ func TestExplainFilesStopsOnCancellation(t *testing.T) {
 		t.Run(fmt.Sprintf("writes=%d", cancelAfter), func(t *testing.T) {
 			t.Parallel()
 			fs := vfstest.FromMap(map[string]any{
-				"/project/a.ts":	"export const a = 1;",
-				"/project/b.ts":	"export const b = 2;",
+				"/project/a.ts": "export const a = 1;",
+				"/project/b.ts": "export const b = 2;",
 			}, tspath.CaseSensitive)
 			config := tsoptions.NewParsedCommandLine(&core.CompilerOptions{
-				NoLib:		core.TSTrue,
-				ListFilesOnly:	core.TSTrue,
-				ExplainFiles:	core.TSTrue,
+				NoLib:         core.TSTrue,
+				ListFilesOnly: core.TSTrue,
+				ExplainFiles:  core.TSTrue,
 			}, []tspath.RootedFilePath{"/project/a.ts", "/project/b.ts"}, nil, "/project", tspath.CaseSensitive)
 			program, err := compiler.NewProgram(t.Context(), compiler.ProgramOptions{
-				Config:	config,
-				Host:	compiler.NewCompilerHost(fs, "/lib", nil, nil, nil),
+				Config: config,
+				Host:   compiler.NewCompilerHost(fs, "/lib", nil, nil, nil),
 			})
 			assert.NilError(t, err)
 			ctx, cancel := context.WithCancel(t.Context())
@@ -148,18 +148,18 @@ func TestExplainFilesStopsOnCancellation(t *testing.T) {
 			reported := false
 
 			result, statistics := EmitAndReportStatistics(ctx, EmitInput{
-				Sys:		&timingTestSystem{fs: fs, clock: &controlledClock{now: time.Unix(0, 0)}},
-				ProgramLike:	program,
-				Program:	program,
-				Config:		config,
+				Sys:         &timingTestSystem{fs: fs, clock: &controlledClock{now: time.Unix(0, 0)}},
+				ProgramLike: program,
+				Program:     program,
+				Config:      config,
 				ReportDiagnostic: func(*ast.Diagnostic) {
 					reported = true
 				},
 				ReportErrorSummary: func([]*ast.Diagnostic) {
 					reported = true
 				},
-				Writer:		output,
-				CompileTimes:	&CompileTimes{},
+				Writer:       output,
+				CompileTimes: &CompileTimes{},
 			})
 
 			assert.Equal(t, result.Status, ExitStatusCancelled)
@@ -174,8 +174,8 @@ func TestExplainFilesStopsOnCancellation(t *testing.T) {
 
 type contentMapperLoggingTestSystem struct {
 	*timingTestSystem
-	enabled	bool
-	stderr	bytes.Buffer
+	enabled bool
+	stderr  bytes.Buffer
 }
 
 func (s *contentMapperLoggingTestSystem) GetEnvironmentVariable(name string) (string, bool) {
@@ -205,15 +205,15 @@ func TestContentMapperLoggerEnvironmentVariable(t *testing.T) {
 }
 
 type controlledClock struct {
-	mu			sync.Mutex
-	now			time.Time
-	nestedEmitInProgress	bool
-	nestedEmitCalls		int
+	mu                   sync.Mutex
+	now                  time.Time
+	nestedEmitInProgress bool
+	nestedEmitCalls      int
 }
 
 type fileClock struct {
-	mu	sync.Mutex
-	now	time.Time
+	mu  sync.Mutex
+	now time.Time
 }
 
 func (c *fileClock) Now() time.Time {
@@ -255,22 +255,22 @@ func (c *controlledClock) SinceStart() time.Duration {
 }
 
 type timingTestSystem struct {
-	fs	vfs.FS
-	clock	*controlledClock
+	fs    vfs.FS
+	clock *controlledClock
 }
 
-func (s *timingTestSystem) Writer() io.Writer					{ return io.Discard }
-func (s *timingTestSystem) ErrorWriter() io.Writer				{ return io.Discard }
-func (s *timingTestSystem) FS() vfs.FS						{ return s.fs }
-func (s *timingTestSystem) DefaultLibraryPath() tspath.RootedDirectoryPath	{ return "/lib" }
-func (s *timingTestSystem) GetCurrentDirectory() tspath.RootedDirectoryPath	{ return "/project" }
-func (s *timingTestSystem) WriteOutputIsTTY() bool				{ return false }
-func (s *timingTestSystem) GetWidthOfTerminal() int				{ return 0 }
+func (s *timingTestSystem) Writer() io.Writer                               { return io.Discard }
+func (s *timingTestSystem) ErrorWriter() io.Writer                          { return io.Discard }
+func (s *timingTestSystem) FS() vfs.FS                                      { return s.fs }
+func (s *timingTestSystem) DefaultLibraryPath() tspath.RootedDirectoryPath  { return "/lib" }
+func (s *timingTestSystem) GetCurrentDirectory() tspath.RootedDirectoryPath { return "/project" }
+func (s *timingTestSystem) WriteOutputIsTTY() bool                          { return false }
+func (s *timingTestSystem) GetWidthOfTerminal() int                         { return 0 }
 func (s *timingTestSystem) GetEnvironmentVariable(name string) (string, bool) {
 	return "", false
 }
-func (s *timingTestSystem) Now() time.Time		{ return s.clock.Now() }
-func (s *timingTestSystem) SinceStart() time.Duration	{ return s.clock.SinceStart() }
+func (s *timingTestSystem) Now() time.Time            { return s.clock.Now() }
+func (s *timingTestSystem) SinceStart() time.Duration { return s.clock.SinceStart() }
 
 func (s *timingTestSystem) Spawn([]string, string, io.Writer) (io.ReadWriteCloser, error) {
 	return nil, errors.New("spawn not implemented in timingTestSystem")
@@ -298,19 +298,19 @@ export interface Box {
 }
 export const make = (): Box => ({ value: "ok" });
 `,
-		"/project/spoke.ts":	`import { make, type Box } from "./hub"; export const value: Box = make();`,
+		"/project/spoke.ts": `import { make, type Box } from "./hub"; export const value: Box = make();`,
 	}
 	clock := &controlledClock{now: time.Unix(0, 0)}
 	sys := &timingTestSystem{
-		fs:	vfstest.FromMapWithClock(files, tspath.CaseSensitive, &fileClock{}),
-		clock:	clock,
+		fs:    vfstest.FromMapWithClock(files, tspath.CaseSensitive, &fileClock{}),
+		clock: clock,
 	}
 	options := &core.CompilerOptions{
-		Declaration:		core.TSTrue,
-		Incremental:		core.TSTrue,
-		Module:			core.ModuleKindESNext,
-		NoEmit:			core.TSTrue,
-		TsBuildInfoFile:	"/project/tsconfig.tsbuildinfo",
+		Declaration:     core.TSTrue,
+		Incremental:     core.TSTrue,
+		Module:          core.ModuleKindESNext,
+		NoEmit:          core.TSTrue,
+		TsBuildInfoFile: "/project/tsconfig.tsbuildinfo",
 	}
 	currentDirectory := tspath.RootedDirectoryPath("/project")
 	config := tsoptions.NewParsedCommandLine(options, core.Map([]string{"/lib/lib.d.ts", "/project/hub.ts", "/project/spoke.ts"}, func(fileName string) tspath.RootedFilePath {
@@ -320,8 +320,8 @@ export const make = (): Box => ({ value: "ok" });
 	compile := func(oldProgram *incremental.Program) (*incremental.Program, *CompileTimes) {
 		host := compiler.NewCachedFSCompilerHost(sys.FS(), sys.DefaultLibraryPath(), nil, nil, nil)
 		program, err := compiler.NewProgram(t.Context(), compiler.ProgramOptions{
-			Config:	config,
-			Host:	host,
+			Config: config,
+			Host:   host,
 		})
 		assert.NilError(t, err)
 		if program.GetSourceFile("/lib/lib.d.ts") == nil {
@@ -330,17 +330,17 @@ export const make = (): Box => ({ value: "ok" });
 		incrementalProgram := incremental.NewProgram(program, oldProgram, incremental.CreateHost(host), clock.NestedEmitNow, false)
 		times := &CompileTimes{}
 		EmitFilesAndReportErrors(t.Context(), EmitInput{
-			Sys:			sys,
-			ProgramLike:		incrementalProgram,
-			Program:		program,
-			Config:			config,
-			ReportDiagnostic:	QuietDiagnosticReporter,
-			ReportErrorSummary:	QuietDiagnosticsReporter,
-			Writer:			io.Discard,
+			Sys:                sys,
+			ProgramLike:        incrementalProgram,
+			Program:            program,
+			Config:             config,
+			ReportDiagnostic:   QuietDiagnosticReporter,
+			ReportErrorSummary: QuietDiagnosticsReporter,
+			Writer:             io.Discard,
 			WriteFile: func(fileName tspath.RootedFilePath, text string, data *compiler.WriteFileData) error {
 				return sys.fs.WriteFile(fileName, text)
 			},
-			CompileTimes:	times,
+			CompileTimes: times,
 		})
 		return incrementalProgram, times
 	}

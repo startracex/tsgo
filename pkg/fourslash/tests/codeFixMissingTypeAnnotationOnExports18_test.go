@@ -20,11 +20,11 @@ export class A {
 	defer done()
 	f.VerifyCodeFixAvailable(t, []string{"Add return type 'number'"})
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Add return type 'number'",
+		Description: "Add return type 'number'",
 		NewFileContent: `function foo() { return 42; }
 export class A {
     readonly a = (): number => foo();
 }`,
-		Index:	0,
+		Index: 0,
 	})
 }

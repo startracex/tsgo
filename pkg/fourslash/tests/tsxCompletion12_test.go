@@ -37,45 +37,45 @@ let opt4 = <Opt wrong /*5*/ />;`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, []string{"1", "5"}, &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				"propString",
 				"propx",
 				&lsproto.CompletionItem{
-					Label:		"optional?",
-					InsertText:	new("optional"),
-					FilterText:	new("optional"),
-					Kind:		new(lsproto.CompletionItemKindField),
-					SortText:	new(string(ls.SortTextOptionalMember)),
+					Label:      "optional?",
+					InsertText: new("optional"),
+					FilterText: new("optional"),
+					Kind:       new(lsproto.CompletionItemKindField),
+					SortText:   new(string(ls.SortTextOptionalMember)),
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, "2", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				"propString",
 				"propx",
 				&lsproto.CompletionItem{
-					Label:		"optional?",
-					FilterText:	new("optional"),
-					Kind:		new(lsproto.CompletionItemKindField),
-					SortText:	new(string(ls.SortTextOptionalMember)),
+					Label:      "optional?",
+					FilterText: new("optional"),
+					Kind:       new(lsproto.CompletionItemKindField),
+					SortText:   new(string(ls.SortTextOptionalMember)),
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						InsertReplaceEdit: &lsproto.InsertReplaceEdit{
-							NewText:	"optional",
-							Insert:		f.Ranges()[0].LSRange,
-							Replace:	f.Ranges()[0].LSRange,
+							NewText: "optional",
+							Insert:  f.Ranges()[0].LSRange,
+							Replace: f.Ranges()[0].LSRange,
 						},
 					},
 				},
@@ -83,29 +83,29 @@ let opt4 = <Opt wrong /*5*/ />;`
 		},
 	})
 	f.VerifyCompletions(t, "3", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				"propString",
 				&lsproto.CompletionItem{
-					Label:		"optional?",
-					InsertText:	new("optional"),
-					FilterText:	new("optional"),
-					Kind:		new(lsproto.CompletionItemKindField),
-					SortText:	new(string(ls.SortTextOptionalMember)),
+					Label:      "optional?",
+					InsertText: new("optional"),
+					FilterText: new("optional"),
+					Kind:       new(lsproto.CompletionItemKindField),
+					SortText:   new(string(ls.SortTextOptionalMember)),
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, "4", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{

@@ -22,37 +22,37 @@ someMo/**/`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: CompletionGlobalsPlus(
 				[]fourslash.CompletionsExpectedItem{
 					&lsproto.CompletionItem{
-						Label:	"someModule",
+						Label: "someModule",
 						Data: &lsproto.CompletionItemData{
 							AutoImport: &lsproto.AutoImportFix{
 								ModuleSpecifier: "./someModule",
 							},
 						},
-						Detail:			new("const someModule: 0"),
-						Kind:			new(lsproto.CompletionItemKindVariable),
-						AdditionalTextEdits:	fourslash.AnyTextEdits,
-						SortText:		new(string(ls.SortTextAutoImportSuggestions)),
+						Detail:              new("const someModule: 0"),
+						Kind:                new(lsproto.CompletionItemKindVariable),
+						AdditionalTextEdits: fourslash.AnyTextEdits,
+						SortText:            new(string(ls.SortTextAutoImportSuggestions)),
 					},
 					&lsproto.CompletionItem{
-						Label:	"someModule",
+						Label: "someModule",
 						Data: &lsproto.CompletionItemData{
 							AutoImport: &lsproto.AutoImportFix{
 								ModuleSpecifier: "./someModule",
 							},
 						},
-						Detail:			new("(property) default: 1"),
-						Kind:			new(lsproto.CompletionItemKindField),
-						AdditionalTextEdits:	fourslash.AnyTextEdits,
-						SortText:		new(string(ls.SortTextAutoImportSuggestions)),
+						Detail:              new("(property) default: 1"),
+						Kind:                new(lsproto.CompletionItemKindField),
+						AdditionalTextEdits: fourslash.AnyTextEdits,
+						SortText:            new(string(ls.SortTextAutoImportSuggestions)),
 					},
 				},
 				true,
@@ -60,10 +60,10 @@ someMo/**/`
 		},
 	})
 	f.VerifyApplyCodeActionFromCompletion(t, new(""), &fourslash.ApplyCodeActionFromCompletionOptions{
-		Name:		"someModule",
-		Source:		"./someModule",
-		AutoImportFix:	&lsproto.AutoImportFix{},
-		Description:	"Add import from \"./someModule\"",
+		Name:          "someModule",
+		Source:        "./someModule",
+		AutoImportFix: &lsproto.AutoImportFix{},
+		Description:   "Add import from \"./someModule\"",
 		NewFileContent: new(`import { someModule } from "./someModule";
 
 someMo`),

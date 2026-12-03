@@ -55,7 +55,7 @@ func classHasDeclaredOrExplicitlyAssignedName(emitContext *printer.EmitContext, 
 	return node.Name() != nil || classHasExplicitlyAssignedName(emitContext, node)
 }
 
-type anonymousFunctionDefinition = ast.Node	// ClassExpression | FunctionExpression | ArrowFunction
+type anonymousFunctionDefinition = ast.Node // ClassExpression | FunctionExpression | ArrowFunction
 
 // Indicates whether an expression is an anonymous function definition.
 //
@@ -249,7 +249,7 @@ func injectClassNamedEvaluationHelperBlockIfMissing(
 
 func finishTransformNamedEvaluation(
 	emitContext *printer.EmitContext,
-	expression *ast.Node,	// WrappedExpression<AnonymousFunctionDefinition>,
+	expression *ast.Node, // WrappedExpression<AnonymousFunctionDefinition>,
 	assignedName *ast.Expression,
 	ignoreEmptyStringLiteral bool,
 ) *ast.Expression {
@@ -303,10 +303,10 @@ func transformNamedEvaluationOfShorthandAssignmentProperty(emitContext *printer.
 	objectAssignmentInitializer := finishTransformNamedEvaluation(emitContext, node.ObjectAssignmentInitializer, assignedName, ignoreEmptyStringLiteral)
 	return factory.UpdateShorthandPropertyAssignment(
 		node,
-		nil,	/*modifiers*/
+		nil, /*modifiers*/
 		node.Name(),
-		nil,	/*postfixToken*/
-		nil,	/*typeNode*/
+		nil, /*postfixToken*/
+		nil, /*typeNode*/
 		node.EqualsToken,
 		objectAssignmentInitializer,
 	)
@@ -338,8 +338,8 @@ func transformNamedEvaluationOfVariableDeclaration(emitContext *printer.EmitCont
 	return factory.UpdateVariableDeclaration(
 		node,
 		node.Name(),
-		nil,	/*exclamationToken*/
-		nil,	/*typeNode*/
+		nil, /*exclamationToken*/
+		nil, /*typeNode*/
 		initializer,
 	)
 }
@@ -371,11 +371,11 @@ func transformNamedEvaluationOfParameterDeclaration(emitContext *printer.EmitCon
 	initializer := finishTransformNamedEvaluation(emitContext, node.Initializer, assignedName, ignoreEmptyStringLiteral)
 	return factory.UpdateParameterDeclaration(
 		node,
-		nil,	/*modifiers*/
+		nil, /*modifiers*/
 		node.DotDotDotToken,
 		node.Name(),
-		nil,	/*questionToken*/
-		nil,	/*typeNode*/
+		nil, /*questionToken*/
+		nil, /*typeNode*/
 		initializer,
 	)
 }
@@ -429,8 +429,8 @@ func transformNamedEvaluationOfPropertyDeclaration(emitContext *printer.EmitCont
 		node,
 		node.Modifiers(),
 		name,
-		nil,	/*postfixToken*/
-		nil,	/*typeNode*/
+		nil, /*postfixToken*/
+		nil, /*typeNode*/
 		initializer,
 	)
 }
@@ -472,9 +472,9 @@ func transformNamedEvaluationOfAssignmentExpression(emitContext *printer.EmitCon
 	right := finishTransformNamedEvaluation(emitContext, node.Right, assignedName, ignoreEmptyStringLiteral)
 	return factory.UpdateBinaryExpression(
 		node,
-		nil,	/*modifiers*/
+		nil, /*modifiers*/
 		node.Left,
-		nil,	/*typeNode*/
+		nil, /*typeNode*/
 		node.OperatorToken,
 		right,
 	)
@@ -502,9 +502,9 @@ func transformNamedEvaluationOfExportAssignment(emitContext *printer.EmitContext
 	expression := finishTransformNamedEvaluation(emitContext, node.Expression, assignedName, ignoreEmptyStringLiteral)
 	return factory.UpdateExportAssignment(
 		node,
-		nil,	/*modifiers*/
+		nil, /*modifiers*/
 		node.IsExportEquals,
-		nil,	/*typeNode*/
+		nil, /*typeNode*/
 		expression,
 	)
 }

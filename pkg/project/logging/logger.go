@@ -37,10 +37,10 @@ type Logger interface {
 var _ Logger = (*logger)(nil)
 
 type logger struct {
-	mu	sync.Mutex
-	verbose	bool
-	writer	io.Writer
-	prefix	func() string
+	mu      sync.Mutex
+	verbose bool
+	writer  io.Writer
+	prefix  func() string
 }
 
 func (l *logger) Log(msg ...any) {
@@ -117,7 +117,7 @@ func (l *logger) Infof(format string, args ...any) {
 
 func NewLogger(output io.Writer) Logger {
 	return &logger{
-		writer:	output,
+		writer: output,
 		prefix: func() string {
 			return formatTime(time.Now())
 		},

@@ -31,36 +31,36 @@ const i: I = {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, []string{"a"}, &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"d",
-					SortText:	new(string(ls.SortTextLocationPriority)),
-					Kind:		new(lsproto.CompletionItemKindField),
+					Label:    "d",
+					SortText: new(string(ls.SortTextLocationPriority)),
+					Kind:     new(lsproto.CompletionItemKindField),
 				},
 				&lsproto.CompletionItem{
-					Label:		"c?",
-					InsertText:	new("c"),
-					FilterText:	new("c"),
-					SortText:	new(string(ls.SortTextOptionalMember)),
-					Kind:		new(lsproto.CompletionItemKindField),
+					Label:      "c?",
+					InsertText: new("c"),
+					FilterText: new("c"),
+					SortText:   new(string(ls.SortTextOptionalMember)),
+					Kind:       new(lsproto.CompletionItemKindField),
 				},
 				&lsproto.CompletionItem{
-					Label:		"a",
-					SortText:	new(string(ls.SortTextMemberDeclaredBySpreadAssignment)),
-					Kind:		new(lsproto.CompletionItemKindField),
+					Label:    "a",
+					SortText: new(string(ls.SortTextMemberDeclaredBySpreadAssignment)),
+					Kind:     new(lsproto.CompletionItemKindField),
 				},
 				&lsproto.CompletionItem{
-					Label:		"B?",
-					InsertText:	new("B"),
-					FilterText:	new("B"),
-					SortText:	new(string(ls.SortTextMemberDeclaredBySpreadAssignment)),
-					Kind:		new(lsproto.CompletionItemKindField),
+					Label:      "B?",
+					InsertText: new("B"),
+					FilterText: new("B"),
+					SortText:   new(string(ls.SortTextMemberDeclaredBySpreadAssignment)),
+					Kind:       new(lsproto.CompletionItemKindField),
 				},
 			},
 		},

@@ -6,8 +6,8 @@ import (
 )
 
 type trailingSemicolonDeferringWriter struct {
-	inner			EmitTextWriter
-	hasPendingSemicolon	bool
+	inner               EmitTextWriter
+	hasPendingSemicolon bool
 }
 
 func getTrailingSemicolonDeferringWriter(writer EmitTextWriter) EmitTextWriter {

@@ -16,30 +16,30 @@ import (
 // SyncConn manages bidirectional communication with synchronous request handling.
 // Requests are handled one at a time inline, and outgoing calls are serialized.
 type SyncConn struct {
-	rwc		io.ReadWriteCloser
-	protocol	Protocol
-	handler		Handler
+	rwc      io.ReadWriteCloser
+	protocol Protocol
+	handler  Handler
 
 	// timing, when non-nil, accumulates the wall-clock time spent handling each
 	// request. Clients retrieve the collected data via a getServerTiming request.
-	timing	*timingCollector
+	timing *timingCollector
 
 	// mu serializes all protocol operations (reads and writes).
 	// This ensures that concurrent calls from handler goroutines (e.g., project code
 	// spawning goroutines that invoke filesystem callbacks) don't corrupt the stream.
-	mu	sync.Mutex
+	mu sync.Mutex
 
-	calls	int
-	reading	bool
-	turn	sync.Cond
+	calls   int
+	reading bool
+	turn    sync.Cond
 }
 
 // NewSyncConn creates a new sync connection with the given transport and handler.
 func NewSyncConn(rwc io.ReadWriteCloser, protocol Protocol, handler Handler) *SyncConn {
 	c := &SyncConn{
-		rwc:		rwc,
-		protocol:	protocol,
-		handler:	handler,
+		rwc:      rwc,
+		protocol: protocol,
+		handler:  handler,
 	}
 	c.turn.L = &c.mu
 	return c
@@ -138,8 +138,8 @@ func (c *SyncConn) handleRequest(ctx context.Context, msg *Message, depth int) (
 
 			c.lockTurn(depth)
 			writeErr := c.protocol.WriteError(msg.ID, &jsonrpc.ResponseError{
-				Code:		jsonrpc.CodeInternalError,
-				Message:	err.Error(),
+				Code:    jsonrpc.CodeInternalError,
+				Message: err.Error(),
 			})
 			c.mu.Unlock()
 
@@ -161,8 +161,8 @@ func (c *SyncConn) handleRequest(ctx context.Context, msg *Message, depth int) (
 	var writeErr error
 	if err != nil {
 		writeErr = c.protocol.WriteError(msg.ID, &jsonrpc.ResponseError{
-			Code:		jsonrpc.CodeInternalError,
-			Message:	err.Error(),
+			Code:    jsonrpc.CodeInternalError,
+			Message: err.Error(),
 		})
 	} else {
 		writeErr = c.protocol.WriteResponse(msg.ID, result)

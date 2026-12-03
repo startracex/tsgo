@@ -13,20 +13,20 @@ import (
 
 type ESModuleTransformer struct {
 	transformers.Transformer
-	compilerOptions				*core.CompilerOptions
-	resolver				binder.ReferenceResolver
-	getEmitModuleFormatOfFile		func(file ast.HasFileName) core.ModuleKind
-	contentMapperExtensionRewrites		[]tspath.ExtensionRewrite
-	contentMapperExtensionForFileName	func(tspath.RootedFilePath) string
-	caseSensitivity				tspath.CaseSensitivity
-	currentSourceFile			*ast.SourceFile
-	importRequireStatements			*importRequireStatements
-	helperNameSubstitutions			map[string]*ast.IdentifierNode
+	compilerOptions                   *core.CompilerOptions
+	resolver                          binder.ReferenceResolver
+	getEmitModuleFormatOfFile         func(file ast.HasFileName) core.ModuleKind
+	contentMapperExtensionRewrites    []tspath.ExtensionRewrite
+	contentMapperExtensionForFileName func(tspath.RootedFilePath) string
+	caseSensitivity                   tspath.CaseSensitivity
+	currentSourceFile                 *ast.SourceFile
+	importRequireStatements           *importRequireStatements
+	helperNameSubstitutions           map[string]*ast.IdentifierNode
 }
 
 type importRequireStatements struct {
-	statements		[]*ast.Statement
-	requireHelperName	*ast.IdentifierNode
+	statements        []*ast.Statement
+	requireHelperName *ast.IdentifierNode
 }
 
 func NewESModuleTransformer(opts *transformers.TransformOptions) *transformers.Transformer {
@@ -112,7 +112,7 @@ func (tx *ESModuleTransformer) visitImportDeclaration(node *ast.ImportDeclaratio
 	updatedModuleSpecifier := rewriteModuleSpecifier(tx.EmitContext(), node.ModuleSpecifier, tx.compilerOptions, tx.contentMapperExtensionRewrites, tx.caseSensitivity, tx.currentSourceFile, tx.contentMapperExtensionForFileName)
 	return tx.Factory().UpdateImportDeclaration(
 		node,
-		nil,	/*modifiers*/
+		nil, /*modifiers*/
 		tx.Visitor().VisitNode(node.ImportClause),
 		updatedModuleSpecifier,
 		tx.Visitor().VisitNode(node.Attributes),
@@ -132,13 +132,13 @@ func (tx *ESModuleTransformer) visitImportEqualsDeclaration(node *ast.ImportEqua
 	}
 
 	varStatement := tx.Factory().NewVariableStatement(
-		nil,	/*modifiers*/
+		nil, /*modifiers*/
 		tx.Factory().NewVariableDeclarationList(
 			tx.Factory().NewNodeList([]*ast.Node{
 				tx.Factory().NewVariableDeclaration(
 					node.Name().Clone(tx.Factory()),
-					nil,	/*exclamationToken*/
-					nil,	/*type*/
+					nil, /*exclamationToken*/
+					nil, /*type*/
 					tx.createRequireCall(node.AsNode()),
 				),
 			}),
@@ -157,19 +157,19 @@ func (tx *ESModuleTransformer) visitImportEqualsDeclaration(node *ast.ImportEqua
 func (tx *ESModuleTransformer) appendExportsOfImportEqualsDeclaration(statements []*ast.Statement, node *ast.ImportEqualsDeclaration) []*ast.Statement {
 	if ast.HasSyntacticModifier(node.AsNode(), ast.ModifierFlagsExport) {
 		statements = append(statements, tx.Factory().NewExportDeclaration(
-			nil,	/*modifiers*/
-			false,	/*isTypeOnly*/
+			nil,   /*modifiers*/
+			false, /*isTypeOnly*/
 			tx.Factory().NewNamedExports(
 				tx.Factory().NewNodeList([]*ast.Node{
 					tx.Factory().NewExportSpecifier(
-						false,	/*isTypeOnly*/
-						nil,	/*propertyName*/
+						false, /*isTypeOnly*/
+						nil,   /*propertyName*/
 						node.Name().Clone(tx.Factory()),
 					),
 				}),
 			),
-			nil,	/*moduleSpecifier*/
-			nil,	/*attributes*/
+			nil, /*moduleSpecifier*/
+			nil, /*attributes*/
 		))
 	}
 	return statements
@@ -187,7 +187,7 @@ func (tx *ESModuleTransformer) visitExportAssignment(node *ast.ExportAssignment)
 		tx.Factory().NewAssignmentExpression(
 			tx.Factory().NewPropertyAccessExpression(
 				tx.Factory().NewIdentifier("module"),
-				nil,	/*questionDotToken*/
+				nil, /*questionDotToken*/
 				tx.Factory().NewIdentifier("exports"),
 				ast.NodeFlagsNone,
 			),
@@ -208,8 +208,8 @@ func (tx *ESModuleTransformer) visitExportDeclaration(node *ast.ExportDeclaratio
 		// Either ill-formed or don't need to be transformed.
 		return tx.Factory().UpdateExportDeclaration(
 			node,
-			nil,	/*modifiers*/
-			false,	/*isTypeOnly*/
+			nil,   /*modifiers*/
+			false, /*isTypeOnly*/
 			node.ExportClause,
 			updatedModuleSpecifier,
 			tx.Visitor().VisitNode(node.Attributes),
@@ -219,10 +219,10 @@ func (tx *ESModuleTransformer) visitExportDeclaration(node *ast.ExportDeclaratio
 	oldIdentifier := node.ExportClause.Name()
 	synthName := tx.Factory().NewGeneratedNameForNode(oldIdentifier)
 	importDecl := tx.Factory().NewImportDeclaration(
-		nil,	/*modifiers*/
+		nil, /*modifiers*/
 		tx.Factory().NewImportClause(
-			ast.KindUnknown,	/*phaseModifier*/
-			nil,			/*name*/
+			ast.KindUnknown, /*phaseModifier*/
+			nil,             /*name*/
 			tx.Factory().NewNamespaceImport(synthName),
 		),
 		updatedModuleSpecifier,
@@ -235,15 +235,15 @@ func (tx *ESModuleTransformer) visitExportDeclaration(node *ast.ExportDeclaratio
 		exportDecl = tx.Factory().NewExportAssignment(nil /*modifiers*/, false /*isExportEquals*/, nil /*typeNode*/, synthName)
 	} else {
 		exportDecl = tx.Factory().NewExportDeclaration(
-			nil,	/*modifiers*/
-			false,	/*isTypeOnly*/
+			nil,   /*modifiers*/
+			false, /*isTypeOnly*/
 			tx.Factory().NewNamedExports(
 				tx.Factory().NewNodeList([]*ast.Node{
 					tx.Factory().NewExportSpecifier(false /*isTypeOnly*/, synthName, oldIdentifier),
 				}),
 			),
-			nil,	/*moduleSpecifier*/
-			nil,	/*attributes*/
+			nil, /*moduleSpecifier*/
+			nil, /*attributes*/
 		)
 	}
 	tx.EmitContext().SetOriginal(exportDecl, node.AsNode())
@@ -288,7 +288,7 @@ func (tx *ESModuleTransformer) visitImportOrRequireCall(node *ast.CallExpression
 		node,
 		expression,
 		node.QuestionDotToken,
-		nil,	/*typeArguments*/
+		nil, /*typeArguments*/
 		argumentList,
 		node.Flags,
 	)
@@ -305,8 +305,8 @@ func (tx *ESModuleTransformer) createRequireCall(node *ast.Node /*ImportDeclarat
 	if tx.compilerOptions.GetEmitModuleKind() == core.ModuleKindPreserve {
 		return tx.Factory().NewCallExpression(
 			tx.Factory().NewIdentifier("require"),
-			nil,	/*questionDotToken*/
-			nil,	/*typeArguments*/
+			nil, /*questionDotToken*/
+			nil, /*typeArguments*/
 			tx.Factory().NewNodeList(args),
 			ast.NodeFlagsNone,
 		)
@@ -315,14 +315,14 @@ func (tx *ESModuleTransformer) createRequireCall(node *ast.Node /*ImportDeclarat
 	if tx.importRequireStatements == nil {
 		createRequireName := tx.Factory().NewUniqueNameEx("_createRequire", printer.AutoGenerateOptions{Flags: printer.GeneratedIdentifierFlagsOptimistic | printer.GeneratedIdentifierFlagsFileLevel})
 		importStatement := tx.Factory().NewImportDeclaration(
-			nil,	/*modifiers*/
+			nil, /*modifiers*/
 			tx.Factory().NewImportClause(
-				ast.KindUnknown,	/*phaseModifier*/
-				nil,			/*name*/
+				ast.KindUnknown, /*phaseModifier*/
+				nil,             /*name*/
 				tx.Factory().NewNamedImports(
 					tx.Factory().NewNodeList([]*ast.Node{
 						tx.Factory().NewImportSpecifier(
-							false,	/*isTypeOnly*/
+							false, /*isTypeOnly*/
 							tx.Factory().NewIdentifier("createRequire"),
 							createRequireName,
 						),
@@ -330,27 +330,27 @@ func (tx *ESModuleTransformer) createRequireCall(node *ast.Node /*ImportDeclarat
 				),
 			),
 			tx.Factory().NewStringLiteral("module", ast.TokenFlagsNone),
-			nil,	/*attributes*/
+			nil, /*attributes*/
 		)
 		tx.EmitContext().AddEmitFlags(importStatement, printer.EFCustomPrologue)
 
 		requireHelperName := tx.Factory().NewUniqueNameEx("__require", printer.AutoGenerateOptions{Flags: printer.GeneratedIdentifierFlagsOptimistic | printer.GeneratedIdentifierFlagsFileLevel})
 		requireStatement := tx.Factory().NewVariableStatement(
-			nil,	/*modifiers*/
+			nil, /*modifiers*/
 			tx.Factory().NewVariableDeclarationList(
 				tx.Factory().NewNodeList([]*ast.Node{
 					tx.Factory().NewVariableDeclaration(
 						requireHelperName,
-						nil,	/*exclamationToken*/
-						nil,	/*type*/
+						nil, /*exclamationToken*/
+						nil, /*type*/
 						tx.Factory().NewCallExpression(
 							createRequireName.Clone(tx.Factory()),
-							nil,	/*questionDotToken*/
-							nil,	/*typeArguments*/
+							nil, /*questionDotToken*/
+							nil, /*typeArguments*/
 							tx.Factory().NewNodeList([]*ast.Expression{
 								tx.Factory().NewPropertyAccessExpression(
 									tx.Factory().NewMetaProperty(ast.KindImportKeyword, tx.Factory().NewIdentifier("meta")),
-									nil,	/*questionDotToken*/
+									nil, /*questionDotToken*/
 									tx.Factory().NewIdentifier("url"),
 									ast.NodeFlagsNone,
 								),
@@ -364,15 +364,15 @@ func (tx *ESModuleTransformer) createRequireCall(node *ast.Node /*ImportDeclarat
 		)
 		tx.EmitContext().AddEmitFlags(requireStatement, printer.EFCustomPrologue)
 		tx.importRequireStatements = &importRequireStatements{
-			statements:		[]*ast.Statement{importStatement, requireStatement},
-			requireHelperName:	requireHelperName,
+			statements:        []*ast.Statement{importStatement, requireStatement},
+			requireHelperName: requireHelperName,
 		}
 	}
 
 	return tx.Factory().NewCallExpression(
 		tx.importRequireStatements.requireHelperName.Clone(tx.Factory()),
-		nil,	/*questionDotToken*/
-		nil,	/*typeArguments*/
+		nil, /*questionDotToken*/
+		nil, /*typeArguments*/
 		tx.Factory().NewNodeList(args),
 		ast.NodeFlagsNone,
 	)

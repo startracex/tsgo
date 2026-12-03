@@ -24,10 +24,10 @@ var fixClassIncorrectlyImplementsInterfaceErrorCodes = []int32{
 }
 
 var FixClassIncorrectlyImplementsInterfaceProvider = &CodeFixProvider{
-	ErrorCodes:		fixClassIncorrectlyImplementsInterfaceErrorCodes,
-	GetCodeActions:		getCodeActionsToFixClassIncorrectlyImplementsInterface,
-	FixIds:			[]string{fixClassIncorrectlyImplementsInterfaceFixID},
-	GetAllCodeActions:	getAllCodeActionsToFixClassIncorrectlyImplementsInterface,
+	ErrorCodes:        fixClassIncorrectlyImplementsInterfaceErrorCodes,
+	GetCodeActions:    getCodeActionsToFixClassIncorrectlyImplementsInterface,
+	FixIds:            []string{fixClassIncorrectlyImplementsInterfaceFixID},
+	GetAllCodeActions: getAllCodeActionsToFixClassIncorrectlyImplementsInterface,
 }
 
 func getCodeActionsToFixClassIncorrectlyImplementsInterface(context context.Context, fixContext *CodeFixContext) ([]*CodeAction, error) {
@@ -57,10 +57,10 @@ func getCodeActionsToFixClassIncorrectlyImplementsInterface(context context.Cont
 		}
 
 		actions = append(actions, &CodeAction{
-			Description:		diagnostics.Implement_interface_0.Localize(locale, scanner.GetTextOfNode(implementedTypeNode)),
-			Changes:		changes,
-			FixID:			fixClassIncorrectlyImplementsInterfaceFixID,
-			FixAllDescription:	diagnostics.Implement_all_unimplemented_interfaces.Localize(locale),
+			Description:       diagnostics.Implement_interface_0.Localize(locale, scanner.GetTextOfNode(implementedTypeNode)),
+			Changes:           changes,
+			FixID:             fixClassIncorrectlyImplementsInterfaceFixID,
+			FixAllDescription: diagnostics.Implement_all_unimplemented_interfaces.Localize(locale),
 		})
 	}
 	return actions, nil
@@ -101,8 +101,8 @@ func getAllCodeActionsToFixClassIncorrectlyImplementsInterface(context context.C
 	}
 
 	return &CombinedCodeActions{
-		Description:	diagnostics.Implement_all_unimplemented_interfaces.Localize(locale.FromContext(context)),
-		Changes:	changes,
+		Description: diagnostics.Implement_all_unimplemented_interfaces.Localize(locale.FromContext(context)),
+		Changes:     changes,
 	}, nil
 }
 

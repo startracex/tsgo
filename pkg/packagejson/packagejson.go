@@ -6,26 +6,26 @@ import (
 )
 
 type HeaderFields struct {
-	Name	Expected[string]	`json:"name"`
-	Version	Expected[string]	`json:"version"`
-	Type	Expected[string]	`json:"type"`
+	Name    Expected[string] `json:"name"`
+	Version Expected[string] `json:"version"`
+	Type    Expected[string] `json:"type"`
 }
 
 type PathFields struct {
-	TSConfig	Expected[string]	`json:"tsconfig"`
-	Main		Expected[string]	`json:"main"`
-	Types		Expected[string]	`json:"types"`
-	Typings		Expected[string]	`json:"typings"`
-	TypesVersions	JSONValue		`json:"typesVersions"`
-	Imports		ExportsOrImports	`json:"imports"`
-	Exports		ExportsOrImports	`json:"exports"`
+	TSConfig      Expected[string] `json:"tsconfig"`
+	Main          Expected[string] `json:"main"`
+	Types         Expected[string] `json:"types"`
+	Typings       Expected[string] `json:"typings"`
+	TypesVersions JSONValue        `json:"typesVersions"`
+	Imports       ExportsOrImports `json:"imports"`
+	Exports       ExportsOrImports `json:"exports"`
 }
 
 type DependencyFields struct {
-	Dependencies		Expected[map[string]string]	`json:"dependencies"`
-	DevDependencies		Expected[map[string]string]	`json:"devDependencies"`
-	PeerDependencies	Expected[map[string]string]	`json:"peerDependencies"`
-	OptionalDependencies	Expected[map[string]string]	`json:"optionalDependencies"`
+	Dependencies         Expected[map[string]string] `json:"dependencies"`
+	DevDependencies      Expected[map[string]string] `json:"devDependencies"`
+	PeerDependencies     Expected[map[string]string] `json:"peerDependencies"`
+	OptionalDependencies Expected[map[string]string] `json:"optionalDependencies"`
 }
 
 // HasDependency returns true if the package.json has a dependency with the given name
@@ -111,15 +111,15 @@ type Fields struct {
 	HeaderFields
 	PathFields
 	DependencyFields
-	ContentMapper	Expected[ContentMapperFields]	`json:"-"`
+	ContentMapper Expected[ContentMapperFields] `json:"-"`
 }
 
 type ContentMapperFields struct {
-	Extensions		Expected[[]string]		`json:"extensions"`
-	Exec			Expected[[]string]		`json:"exec"`
-	CompilerOptions		Expected[[]string]		`json:"compilerOptions"`
-	DynamicConfig		Expected[bool]			`json:"dynamicConfig"`
-	OutputExtensions	Expected[map[string]string]	`json:"outputExtensions"`
+	Extensions       Expected[[]string]          `json:"extensions"`
+	Exec             Expected[[]string]          `json:"exec"`
+	CompilerOptions  Expected[[]string]          `json:"compilerOptions"`
+	DynamicConfig    Expected[bool]              `json:"dynamicConfig"`
+	OutputExtensions Expected[map[string]string] `json:"outputExtensions"`
 }
 
 type typeScriptFields struct {
@@ -131,16 +131,16 @@ func Parse(data []byte) (Fields, error) {
 		HeaderFields
 		PathFields
 		DependencyFields
-		TypeScript	Expected[typeScriptFields]	`json:"typescript"`
+		TypeScript Expected[typeScriptFields] `json:"typescript"`
 	}
 	if err := json.Unmarshal(data, &parsed, json.AllowDuplicateNames(true)); err != nil {
 		return Fields{}, err
 	}
 	typeScript, _ := parsed.TypeScript.GetValue()
 	return Fields{
-		HeaderFields:		parsed.HeaderFields,
-		PathFields:		parsed.PathFields,
-		DependencyFields:	parsed.DependencyFields,
-		ContentMapper:		typeScript.ContentMapper,
+		HeaderFields:     parsed.HeaderFields,
+		PathFields:       parsed.PathFields,
+		DependencyFields: parsed.DependencyFields,
+		ContentMapper:    typeScript.ContentMapper,
 	}, nil
 }

@@ -12,14 +12,14 @@ import (
 )
 
 func newPipeListener(dir string) (net.Listener, func() error, error) {
-	if err := os.Mkdir(dir, 0o700); err != nil {	//nolint:forbidigo
+	if err := os.Mkdir(dir, 0o700); err != nil { //nolint:forbidigo
 		return nil, nil, fmt.Errorf("create private socket directory: %w", err)
 	}
 	return listenInPrivatePipeDirectory(dir)
 }
 
 func newPrivatePipeListener(_ string) (net.Listener, func() error, error) {
-	dir, err := os.MkdirTemp("", "typescript-api-")	//nolint:forbidigo
+	dir, err := os.MkdirTemp("", "typescript-api-") //nolint:forbidigo
 	if err != nil {
 		return nil, nil, fmt.Errorf("create private socket directory: %w", err)
 	}
@@ -27,20 +27,20 @@ func newPrivatePipeListener(_ string) (net.Listener, func() error, error) {
 }
 
 func listenInPrivatePipeDirectory(dir string) (net.Listener, func() error, error) {
-	socketPath := filepath.Join(dir, "socket")	//nolint:forbidigo
+	socketPath := filepath.Join(dir, "socket") //nolint:forbidigo
 	cleanup := func() error {
-		socketErr := os.Remove(socketPath)	//nolint:forbidigo
+		socketErr := os.Remove(socketPath) //nolint:forbidigo
 		if errors.Is(socketErr, fs.ErrNotExist) {
 			socketErr = nil
 		}
-		dirErr := os.Remove(dir)	//nolint:forbidigo
+		dirErr := os.Remove(dir) //nolint:forbidigo
 		if errors.Is(dirErr, fs.ErrNotExist) {
 			dirErr = nil
 		}
 		return errors.Join(socketErr, dirErr)
 	}
 
-	if err := os.Chmod(dir, 0o700); err != nil {	//nolint:forbidigo
+	if err := os.Chmod(dir, 0o700); err != nil { //nolint:forbidigo
 		return nil, nil, errors.Join(fmt.Errorf("set private socket directory permissions: %w", err), cleanup())
 	}
 
@@ -48,7 +48,7 @@ func listenInPrivatePipeDirectory(dir string) (net.Listener, func() error, error
 	if err != nil {
 		return nil, nil, errors.Join(fmt.Errorf("listen on private socket: %w", err), cleanup())
 	}
-	if err := os.Chmod(socketPath, 0o600); err != nil {	//nolint:forbidigo
+	if err := os.Chmod(socketPath, 0o600); err != nil { //nolint:forbidigo
 		return nil, nil, errors.Join(fmt.Errorf("set private socket permissions: %w", err), listener.Close(), cleanup())
 	}
 	return listener, cleanup, nil

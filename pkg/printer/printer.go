@@ -33,32 +33,32 @@ import (
 )
 
 type PrinterOptions struct {
-	RemoveComments		bool
-	NewLine			core.NewLineKind
-	OmitTrailingSemicolon	bool
-	NoEmitHelpers		bool
+	RemoveComments        bool
+	NewLine               core.NewLineKind
+	OmitTrailingSemicolon bool
+	NoEmitHelpers         bool
 	// Module                        core.ModuleKind
 	// ModuleResolution              core.ModuleResolutionKind
-	Target				core.ScriptTarget
-	SourceMap			bool
-	InlineSourceMap			bool
-	InlineSources			bool
-	OmitBraceSourceMapPositions	bool
+	Target                      core.ScriptTarget
+	SourceMap                   bool
+	InlineSourceMap             bool
+	InlineSources               bool
+	OmitBraceSourceMapPositions bool
 	// ExtendedDiagnostics           bool
-	OnlyPrintJSDocStyle	bool
-	NeverAsciiEscape	bool
+	OnlyPrintJSDocStyle bool
+	NeverAsciiEscape    bool
 	// StripInternal                 bool
-	PreserveSourceNewlines		bool
-	TerminateUnterminatedLiterals	bool	// !!!
+	PreserveSourceNewlines        bool
+	TerminateUnterminatedLiterals bool // !!!
 }
 
 type PrintHandlers struct {
 	// A hook used by the Printer when generating unique names to avoid collisions with
 	// globally defined names that exist outside of the current source file.
-	HasGlobalName	func(name string) bool
+	HasGlobalName func(name string) bool
 	// MapSourcePosition composes source-map positions before they reach the generator.
 	// Returning ok=false emits a generated-only mapping.
-	MapSourcePosition	func(source sourcemap.Source, pos int) (mappedSource sourcemap.Source, mappedPos int, ok bool)
+	MapSourcePosition func(source sourcemap.Source, pos int) (mappedSource sourcemap.Source, mappedPos int, ok bool)
 
 	// !!!
 	////// A hook used by the Printer to provide notifications prior to emitting a node. A
@@ -106,75 +106,75 @@ type PrintHandlers struct {
 	////OnEmitSourceMapOfToken func(nodeOpt *ast.Node | undefined, token: ast.Kind, writeKind WriteKind, pos int, emitCallback func(token ast.Kind, writeKind WriteKind, pos int) int) int
 	////OnEmitSourceMapOfPosition func(pos int)
 
-	OnBeforeEmitNode	func(nodeOpt *ast.Node)
-	OnAfterEmitNode		func(nodeOpt *ast.Node)
-	OnBeforeEmitNodeList	func(nodesOpt *ast.NodeList)
-	OnAfterEmitNodeList	func(nodesOpt *ast.NodeList)
-	OnBeforeEmitToken	func(nodeOpt *ast.TokenNode)
-	OnAfterEmitToken	func(nodeOpt *ast.TokenNode)
+	OnBeforeEmitNode     func(nodeOpt *ast.Node)
+	OnAfterEmitNode      func(nodeOpt *ast.Node)
+	OnBeforeEmitNodeList func(nodesOpt *ast.NodeList)
+	OnAfterEmitNodeList  func(nodesOpt *ast.NodeList)
+	OnBeforeEmitToken    func(nodeOpt *ast.TokenNode)
+	OnAfterEmitToken     func(nodeOpt *ast.TokenNode)
 }
 
 type Printer struct {
 	PrintHandlers
-	Options					PrinterOptions
-	emitContext				*EmitContext
-	currentSourceFile			*ast.SourceFile
-	uniqueHelperNames			map[string]*ast.IdentifierNode
-	externalHelpersModuleName		*ast.IdentifierNode
-	nextListElementPos			int
-	writer					EmitTextWriter
-	ownWriter				EmitTextWriter
-	writeKind				WriteKind
-	sourceMapsDisabled			bool
-	sourceMapGenerator			*sourcemap.Generator
-	sourceMapSource				sourcemap.Source
-	sourceMapSourceIndex			sourcemap.SourceIndex
-	sourceMapSourceIsJson			bool
-	sourceMapLineCharCache			*lineCharacterCache
-	mostRecentSourceMapSource		sourcemap.Source
-	mostRecentSourceMapSourceIndex		sourcemap.SourceIndex
-	containerPos				int
-	containerEnd				int
-	declarationListContainerEnd		int
-	detachedCommentsInfo			core.Stack[detachedCommentsInfo]
-	commentsDisabled			bool
-	inExtends				bool	// whether we are emitting the `extends` clause of a ConditionalTypeNode or InferTypeNode
-	nameGenerator				NameGenerator
-	makeFileLevelOptimisticUniqueName	func(string) string
-	commentStateArena			core.Arena[commentState]
-	sourceMapStateArena			core.Arena[sourceMapState]
-	IdToSymbol				map[*ast.IdentifierNode]*ast.Symbol
+	Options                           PrinterOptions
+	emitContext                       *EmitContext
+	currentSourceFile                 *ast.SourceFile
+	uniqueHelperNames                 map[string]*ast.IdentifierNode
+	externalHelpersModuleName         *ast.IdentifierNode
+	nextListElementPos                int
+	writer                            EmitTextWriter
+	ownWriter                         EmitTextWriter
+	writeKind                         WriteKind
+	sourceMapsDisabled                bool
+	sourceMapGenerator                *sourcemap.Generator
+	sourceMapSource                   sourcemap.Source
+	sourceMapSourceIndex              sourcemap.SourceIndex
+	sourceMapSourceIsJson             bool
+	sourceMapLineCharCache            *lineCharacterCache
+	mostRecentSourceMapSource         sourcemap.Source
+	mostRecentSourceMapSourceIndex    sourcemap.SourceIndex
+	containerPos                      int
+	containerEnd                      int
+	declarationListContainerEnd       int
+	detachedCommentsInfo              core.Stack[detachedCommentsInfo]
+	commentsDisabled                  bool
+	inExtends                         bool // whether we are emitting the `extends` clause of a ConditionalTypeNode or InferTypeNode
+	nameGenerator                     NameGenerator
+	makeFileLevelOptimisticUniqueName func(string) string
+	commentStateArena                 core.Arena[commentState]
+	sourceMapStateArena               core.Arena[sourceMapState]
+	IdToSymbol                        map[*ast.IdentifierNode]*ast.Symbol
 }
 
 type detachedCommentsInfo struct {
-	nodePos			int
-	detachedCommentEndPos	int
+	nodePos               int
+	detachedCommentEndPos int
 }
 
 type commentState struct {
-	emitFlags			EmitFlags	// holds the emit flags for the current node
-	commentRange			core.TextRange	// holds the comment range calculated for the current node
-	containerPos			int		// captures the value of containerPos prior to entering an node
-	containerEnd			int		// captures the value of containerEnd prior to entering an node
-	declarationListContainerEnd	int		// captures the value of declarationListContainerEnd prior to entering an node
+	emitFlags                   EmitFlags      // holds the emit flags for the current node
+	commentRange                core.TextRange // holds the comment range calculated for the current node
+	containerPos                int            // captures the value of containerPos prior to entering an node
+	containerEnd                int            // captures the value of containerEnd prior to entering an node
+	declarationListContainerEnd int            // captures the value of declarationListContainerEnd prior to entering an node
 }
 
 type sourceMapState struct {
-	emitFlags		EmitFlags	// holds the emit flags for the current node
-	sourceMapRange		core.TextRange	// holds the source map range calculated for the current node
-	hasTokenSourceMapRange	bool		// captures whether the source map range was set for the current node
+	emitFlags              EmitFlags      // holds the emit flags for the current node
+	sourceMapRange         core.TextRange // holds the source map range calculated for the current node
+	hasTokenSourceMapRange bool           // captures whether the source map range was set for the current node
 }
 
 type printerState struct {
-	commentState	*commentState
-	sourceMapState	*sourceMapState
+	commentState   *commentState
+	sourceMapState *sourceMapState
 }
 
 func NewPrinter(options PrinterOptions, handlers PrintHandlers, emitContext *EmitContext) *Printer {
 	printer := &Printer{
-		PrintHandlers:	handlers,
-		Options:	options,
-		emitContext:	emitContext,
+		PrintHandlers: handlers,
+		Options:       options,
+		emitContext:   emitContext,
 	}
 	// wire up name generator
 	if printer.emitContext == nil {
@@ -268,7 +268,7 @@ func (p *Printer) getTextOfNode(node *ast.Node, includeTrivia bool) string {
 type WriteKind int
 
 const (
-	WriteKindNone	WriteKind	= iota
+	WriteKindNone WriteKind = iota
 	WriteKindKeyword
 	WriteKindOperator
 	WriteKindPunctuation
@@ -1039,7 +1039,7 @@ func (p *Printer) emitNumericLiteral(node *ast.NumericLiteral) {
 
 func (p *Printer) emitBigIntLiteral(node *ast.BigIntLiteral) {
 	state := p.enterNode(node.AsNode())
-	p.emitLiteral(node.AsNode(), getLiteralTextFlagsNone)	// TODO: Preserve numeric literal separators after Strada migration
+	p.emitLiteral(node.AsNode(), getLiteralTextFlagsNone) // TODO: Preserve numeric literal separators after Strada migration
 	p.exitNode(node.AsNode(), state)
 }
 
@@ -1158,7 +1158,7 @@ func (p *Printer) emitIdentifierReference(node *ast.Identifier) {
 			// Substitute `__helper` with `tslib_1.__helper`
 			helper := p.emitContext.Factory.NewPropertyAccessExpression(
 				p.externalHelpersModuleName.Clone(p.emitContext.Factory),
-				nil,	/*questionDotToken*/
+				nil, /*questionDotToken*/
 				node.Clone(p.emitContext.Factory),
 				ast.NodeFlagsNone,
 			)
@@ -1378,7 +1378,7 @@ func (p *Printer) emitModifierList(parentNode *ast.Node, modifiers *ast.Modifier
 		// use consistent formatting for each chunk
 		type Mode int
 		const (
-			ModeNone	Mode	= iota
+			ModeNone Mode = iota
 			ModeModifiers
 			ModeDecorators
 		)
@@ -1418,7 +1418,7 @@ func (p *Printer) emitModifierList(parentNode *ast.Node, modifiers *ast.Modifier
 					parentNode,
 					modifiers.Nodes[start:pos],
 					core.IfElse(lastMode == ModeModifiers, LFModifiers, LFDecorators),
-					false,	/*hasTrailingComma*/
+					false, /*hasTrailingComma*/
 					textRange,
 				)
 			}
@@ -1506,7 +1506,7 @@ func (p *Printer) emitTypeParameters(parentNode *ast.Node, nodes *ast.TypeParame
 	if nodes == nil {
 		return
 	}
-	p.emitList((*Printer).emitTypeParameterDeclarationNode, parentNode, nodes, LFTypeParameters|core.IfElse(ast.IsArrowFunction(parentNode) /*p.shouldAllowTrailingComma(parentNode, nodes)*/, LFAllowTrailingComma, LFNone))	// TODO: preserve trailing comma after Strada migration
+	p.emitList((*Printer).emitTypeParameterDeclarationNode, parentNode, nodes, LFTypeParameters|core.IfElse(ast.IsArrowFunction(parentNode) /*p.shouldAllowTrailingComma(parentNode, nodes)*/, LFAllowTrailingComma, LFNone)) // TODO: preserve trailing comma after Strada migration
 }
 
 func (p *Printer) emitSignatureTypeArgumentsOrParameters(node *ast.Node) {
@@ -1540,7 +1540,7 @@ func (p *Printer) emitInitializer(node *ast.Expression, equalTokenPos int, conte
 
 func (p *Printer) emitParameters(parentNode *ast.Node, parameters *ast.ParameterList) {
 	p.generateAllNames(parameters)
-	p.emitList((*Printer).emitParameterDeclarationNode, parentNode, parameters, LFParameters /*|core.IfElse(p.shouldAllowTrailingComma(parentNode, parameters), LFAllowTrailingComma, LFNone)*/)	// TODO: preserve trailing comma after Strada migration
+	p.emitList((*Printer).emitParameterDeclarationNode, parentNode, parameters, LFParameters /*|core.IfElse(p.shouldAllowTrailingComma(parentNode, parameters), LFAllowTrailingComma, LFNone)*/) // TODO: preserve trailing comma after Strada migration
 }
 
 func canEmitSimpleArrowHead(parentNode *ast.Node, parameters *ast.ParameterList) bool {
@@ -1552,17 +1552,17 @@ func canEmitSimpleArrowHead(parentNode *ast.Node, parameters *ast.ParameterList)
 	parent := parentNode.AsArrowFunction()
 	parameter := parameters.Nodes[0].AsParameterDeclaration()
 
-	return parameter.Pos() == parent.Pos() &&	// may not have parsed tokens between start of parent and parameter
-		parent.TypeParameters == nil &&	// parent may not have type parameters
-		parent.Type == nil &&	// parent may not have return type annotation
-		(parent.Modifiers() == nil || len(parent.Modifiers().Nodes) == 0) &&	// parent may not have modifiers
-		!parameters.HasTrailingComma() &&	// parameters may not have a trailing comma
-		parameter.Modifiers() == nil &&	// parameter may not have decorators or modifiers
-		parameter.DotDotDotToken == nil &&	// parameter may not be rest
-		parameter.QuestionToken == nil &&	// parameter may not be optional
-		parameter.Type == nil &&	// parameter may not have a type annotation
-		parameter.Initializer == nil &&	// parameter may not have an initializer
-		ast.IsIdentifier(parameter.Name())	// parameter name must be identifier
+	return parameter.Pos() == parent.Pos() && // may not have parsed tokens between start of parent and parameter
+		parent.TypeParameters == nil && // parent may not have type parameters
+		parent.Type == nil && // parent may not have return type annotation
+		(parent.Modifiers() == nil || len(parent.Modifiers().Nodes) == 0) && // parent may not have modifiers
+		!parameters.HasTrailingComma() && // parameters may not have a trailing comma
+		parameter.Modifiers() == nil && // parameter may not have decorators or modifiers
+		parameter.DotDotDotToken == nil && // parameter may not be rest
+		parameter.QuestionToken == nil && // parameter may not be optional
+		parameter.Type == nil && // parameter may not have a type annotation
+		parameter.Initializer == nil && // parameter may not have an initializer
+		ast.IsIdentifier(parameter.Name()) // parameter name must be identifier
 }
 
 func (p *Printer) emitParametersForArrow(parentNode *ast.Node /*FunctionType | ConstructorType | ArrowFunction*/, parameters *ast.ParameterList) {
@@ -1896,7 +1896,7 @@ func (p *Printer) emitTypeArguments(parentNode *ast.Node, nodes *ast.TypeArgumen
 	if nodes == nil {
 		return
 	}
-	p.emitList((*Printer).emitTypeArgument, parentNode, nodes, LFTypeArguments /*|core.IfElse(p.shouldAllowTrailingComma(parentNode, nodes), LFAllowTrailingComma, LFNone)*/)	// TODO: preserve trailing comma after Strada migration
+	p.emitList((*Printer).emitTypeArgument, parentNode, nodes, LFTypeArguments /*|core.IfElse(p.shouldAllowTrailingComma(parentNode, nodes), LFAllowTrailingComma, LFNone)*/) // TODO: preserve trailing comma after Strada migration
 }
 
 // emitDisplayTypeArguments prints type arguments recorded for display. They can
@@ -2072,7 +2072,7 @@ func (p *Printer) emitIntersectionTypeConstituent(node *ast.TypeNode) {
 
 func (p *Printer) emitIntersectionType(node *ast.IntersectionTypeNode) {
 	state := p.enterNode(node.AsNode())
-	p.emitList((*Printer).emitIntersectionTypeConstituent, node.AsNode(), node.Types, LFIntersectionTypeConstituents /*, parenthesizer.parenthesizeConstituentTypeOfIntersectionType*/)	// !!!
+	p.emitList((*Printer).emitIntersectionTypeConstituent, node.AsNode(), node.Types, LFIntersectionTypeConstituents /*, parenthesizer.parenthesizeConstituentTypeOfIntersectionType*/) // !!!
 	p.exitNode(node.AsNode(), state)
 }
 
@@ -2871,10 +2871,10 @@ func (p *Printer) getBinaryExpressionPrecedence(node *ast.BinaryExpression) (lef
 
 func (p *Printer) emitBinaryExpression(node *ast.BinaryExpression) {
 	leftPrec, rightPrec := p.getBinaryExpressionPrecedence(node)
-	if emittedLeft := ast.SkipPartiallyEmittedExpressions(node.Left); ast.NodeIsSynthesized(emittedLeft) && emittedLeft.Kind == ast.KindBinaryExpression && mixingBinaryOperatorsRequiresParentheses(node.OperatorToken.Kind, emittedLeft.AsBinaryExpression().OperatorToken.Kind) {
+	if emittedLeft := ast.SkipPartiallyEmittedExpressions(node.Left); isSynthesizedForEmit(emittedLeft) && emittedLeft.Kind == ast.KindBinaryExpression && mixingBinaryOperatorsRequiresParentheses(node.OperatorToken.Kind, emittedLeft.AsBinaryExpression().OperatorToken.Kind) {
 		leftPrec = ast.OperatorPrecedenceHighest
 	}
-	if emittedRight := ast.SkipPartiallyEmittedExpressions(node.Right); ast.NodeIsSynthesized(emittedRight) && emittedRight.Kind == ast.KindBinaryExpression && mixingBinaryOperatorsRequiresParentheses(node.OperatorToken.Kind, emittedRight.AsBinaryExpression().OperatorToken.Kind) {
+	if emittedRight := ast.SkipPartiallyEmittedExpressions(node.Right); isSynthesizedForEmit(emittedRight) && emittedRight.Kind == ast.KindBinaryExpression && mixingBinaryOperatorsRequiresParentheses(node.OperatorToken.Kind, emittedRight.AsBinaryExpression().OperatorToken.Kind) {
 		rightPrec = ast.OperatorPrecedenceHighest
 	}
 	state := p.enterNode(node.AsNode())
@@ -2883,7 +2883,7 @@ func (p *Printer) emitBinaryExpression(node *ast.BinaryExpression) {
 	linesAfterOperator := p.getLinesBetweenNodes(node.AsNode(), node.OperatorToken, node.Right)
 	p.writeLinesAndIndent(linesBeforeOperator, node.OperatorToken.Kind != ast.KindCommaToken /*writeSpaceIfNotIndenting*/)
 	p.emitTokenNodeEx(node.OperatorToken, tefNoSourceMaps)
-	p.writeLinesAndIndent(linesAfterOperator, true /*writeSpaceIfNotIndenting*/)	// Binary operators should have a space before the comment starts
+	p.writeLinesAndIndent(linesAfterOperator, true /*writeSpaceIfNotIndenting*/) // Binary operators should have a space before the comment starts
 	p.emitExpression(node.Right, rightPrec)
 	p.decreaseIndentIf(linesAfterOperator > 0)
 	p.decreaseIndentIf(linesBeforeOperator > 0)
@@ -3023,8 +3023,8 @@ func (p *Printer) emitMetaProperty(node *ast.MetaProperty) {
 func (p *Printer) emitPartiallyEmittedExpression(node *ast.PartiallyEmittedExpression) {
 	// avoid reprinting parens for nested partially emitted expressions
 	type entry struct {
-		node	*ast.PartiallyEmittedExpression
-		state	printerState
+		node  *ast.PartiallyEmittedExpression
+		state printerState
 	}
 	var stack core.Stack[entry]
 	for {
@@ -3065,8 +3065,7 @@ func (p *Printer) syntheticLeadingCommentWillEmitNewLine(comment SynthesizedComm
 }
 
 func (p *Printer) hasSyntheticLeadingCommentIntroducingNewLine(node *ast.Expression) bool {
-	return p.emitContext.EmitFlags(node)&EFNoLeadingComments == 0 &&
-		slices.ContainsFunc(p.emitContext.GetSyntheticLeadingComments(node), p.syntheticLeadingCommentWillEmitNewLine)
+	return slices.ContainsFunc(p.emitContext.GetSyntheticLeadingComments(node), p.syntheticLeadingCommentWillEmitNewLine)
 }
 
 func (p *Printer) willEmitLeadingNewLine(node *ast.Expression) bool {
@@ -4367,7 +4366,7 @@ func (p *Printer) emitJsxAttributeLike(node *ast.JsxAttributeLike) {
 
 func (p *Printer) emitJsxExpression(node *ast.JsxExpression) {
 	state := p.enterNode(node.AsNode())
-	if node.Expression != nil || !p.commentsDisabled && !ast.NodeIsSynthesized(node.AsNode()) && p.hasCommentsAtPosition(node.Pos()) {	// preserve empty expressions if they contain comments!
+	if node.Expression != nil || !p.commentsDisabled && !ast.NodeIsSynthesized(node.AsNode()) && p.hasCommentsAtPosition(node.Pos()) { // preserve empty expressions if they contain comments!
 		indented := p.currentSourceFile != nil && !ast.NodeIsSynthesized(node.AsNode()) && GetLinesBetweenPositions(p.currentSourceFile, node.Pos(), node.End()) != 0
 		p.increaseIndentIf(indented)
 		end := p.emitToken(ast.KindOpenBraceToken, node.Pos(), WriteKindPunctuation, node.AsNode())
@@ -4702,7 +4701,7 @@ func (p *Printer) emitSourceFile(node *ast.SourceFile) {
 		node.Statements,
 		LFMultiLine,
 		index,
-		-1,	/*count*/
+		-1, /*count*/
 	)
 	p.popNameGenerationScope(node.AsNode())
 	p.emitDetachedCommentsAfterStatementList(node.AsNode(), node.Statements.Loc, state)
@@ -4773,7 +4772,7 @@ func (p *Printer) emitListRange(emit func(p *Printer, node *ast.Node), parentNod
 	if format&LFBracketsMask != 0 {
 		p.writePunctuation(getOpeningBracket(format))
 		if isEmpty && !isNil {
-			p.emitTrailingComments(children.Pos(), commentSeparatorBefore)	// Emit comments within empty lists
+			p.emitTrailingComments(children.Pos(), commentSeparatorBefore) // Emit comments within empty lists
 		}
 	}
 
@@ -4800,7 +4799,7 @@ func (p *Printer) emitListRange(emit func(p *Printer, node *ast.Node), parentNod
 
 	if format&LFBracketsMask != 0 {
 		if isEmpty && !isNil {
-			p.emitLeadingComments(children.End(), false /*elided*/)	// Emit comments within empty lists
+			p.emitLeadingComments(children.End(), false /*elided*/) // Emit comments within empty lists
 		}
 		p.writePunctuation(getClosingBracket(format))
 	}
@@ -4878,6 +4877,10 @@ func (p *Printer) hasTrailingComma(parentNode *ast.Node, children *ast.NodeList)
 	}
 
 	return false
+}
+
+func isArrayHole(node *ast.Node) bool {
+	return ast.IsOmittedExpression(node) || ast.IsBindingElement(node) && node.Name() == nil
 }
 
 func (p *Printer) writeDelimiter(format ListFormat) {
@@ -5004,7 +5007,8 @@ func (p *Printer) emitListItems(
 
 	// Write a trailing comma, if requested.
 	skipTrailingComments := p.commentsDisabled || !p.shouldEmitTrailingComments(previousSibling)
-	emitTrailingComma := hasTrailingComma && format&LFAllowTrailingComma != 0 && format&LFCommaDelimited != 0
+	// A trailing hole is only an element if it is followed by a comma.
+	emitTrailingComma := (hasTrailingComma || previousSibling != nil && isArrayHole(previousSibling)) && format&LFAllowTrailingComma != 0 && format&LFCommaDelimited != 0
 	if emitTrailingComma {
 		if previousSibling != nil && !skipTrailingComments {
 			p.emitToken(ast.KindCommaToken, previousSibling.End(), WriteKindPunctuation, previousSibling)
@@ -5479,9 +5483,6 @@ func (p *Printer) emitTrailingCommentsOfNode(node *ast.Node, emitFlags EmitFlags
 }
 
 func (p *Printer) emitLeadingSyntheticCommentsOfNode(node *ast.Node, emitFlags EmitFlags) {
-	if emitFlags&EFNoLeadingComments != 0 {
-		return
-	}
 	synth := p.emitContext.GetSyntheticLeadingComments(node)
 	for _, c := range synth {
 		p.emitLeadingSynthesizedComment(c)
@@ -5501,9 +5502,6 @@ func (p *Printer) emitLeadingSynthesizedComment(comment SynthesizedComment) {
 }
 
 func (p *Printer) emitTrailingSyntheticCommentsOfNode(node *ast.Node, emitFlags EmitFlags) {
-	if emitFlags&EFNoTrailingComments != 0 {
-		return
-	}
 	synth := p.emitContext.GetSyntheticTrailingComments(node)
 	for _, c := range synth {
 		p.emitTrailingSynthesizedComment(c)
@@ -5768,7 +5766,7 @@ func (p *Printer) emitDetachedComments(textRange core.TextRange) (result detache
 type commentSeparator uint32
 
 const (
-	commentSeparatorNone	commentSeparator	= iota
+	commentSeparatorNone commentSeparator = iota
 	commentSeparatorBefore
 	commentSeparatorAfter
 )
@@ -6212,11 +6210,11 @@ func (p *Printer) exitTokenNode(node *ast.Node, previousState printerState) {
 type tokenEmitFlags uint32
 
 const (
-	tefNoComments	tokenEmitFlags	= 1 << iota
+	tefNoComments tokenEmitFlags = 1 << iota
 	tefIndentLeadingComments
 	tefNoSourceMaps
 
-	tefNone	tokenEmitFlags	= 0
+	tefNone tokenEmitFlags = 0
 )
 
 func (p *Printer) enterToken(token ast.Kind, pos int, contextNode *ast.Node, flags tokenEmitFlags) (printerState, int) {
@@ -6234,91 +6232,91 @@ func (p *Printer) exitToken(token ast.Kind, pos int, contextNode *ast.Node, prev
 type ListFormat int
 
 const (
-	LFNone	ListFormat	= 0
+	LFNone ListFormat = 0
 
 	// Line separators
-	LFSingleLine	ListFormat	= 0		// Prints the list on a single line (default).
-	LFMultiLine	ListFormat	= 1 << 0	// Prints the list on multiple lines.
-	LFPreserveLines	ListFormat	= 1 << 1	// Prints the list using line preservation if possible.
-	LFLinesMask	ListFormat	= LFSingleLine | LFMultiLine | LFPreserveLines
+	LFSingleLine    ListFormat = 0      // Prints the list on a single line (default).
+	LFMultiLine     ListFormat = 1 << 0 // Prints the list on multiple lines.
+	LFPreserveLines ListFormat = 1 << 1 // Prints the list using line preservation if possible.
+	LFLinesMask     ListFormat = LFSingleLine | LFMultiLine | LFPreserveLines
 
 	// Delimiters
-	LFNotDelimited		ListFormat	= 0		// There is no delimiter between list items (default).
-	LFBarDelimited		ListFormat	= 1 << 2	// Each list item is space-and-bar (" |") delimited.
-	LFAmpersandDelimited	ListFormat	= 1 << 3	// Each list item is space-and-ampersand (" &") delimited.
-	LFCommaDelimited	ListFormat	= 1 << 4	// Each list item is comma (",") delimited.
-	LFAsteriskDelimited	ListFormat	= 1 << 5	// Each list item is asterisk ("\n *") delimited, used with JSDoc.
-	LFDelimitersMask	ListFormat	= LFBarDelimited | LFAmpersandDelimited | LFCommaDelimited | LFAsteriskDelimited
+	LFNotDelimited       ListFormat = 0      // There is no delimiter between list items (default).
+	LFBarDelimited       ListFormat = 1 << 2 // Each list item is space-and-bar (" |") delimited.
+	LFAmpersandDelimited ListFormat = 1 << 3 // Each list item is space-and-ampersand (" &") delimited.
+	LFCommaDelimited     ListFormat = 1 << 4 // Each list item is comma (",") delimited.
+	LFAsteriskDelimited  ListFormat = 1 << 5 // Each list item is asterisk ("\n *") delimited, used with JSDoc.
+	LFDelimitersMask     ListFormat = LFBarDelimited | LFAmpersandDelimited | LFCommaDelimited | LFAsteriskDelimited
 
-	LFAllowTrailingComma	ListFormat	= 1 << 6	// Write a trailing comma (",") if present.
+	LFAllowTrailingComma ListFormat = 1 << 6 // Write a trailing comma (",") if present.
 
 	// Whitespace
-	LFIndented		ListFormat	= 1 << 7	// The list should be indented.
-	LFSpaceBetweenBraces	ListFormat	= 1 << 8	// Inserts a space after the opening brace and before the closing brace.
-	LFSpaceBetweenSiblings	ListFormat	= 1 << 9	// Inserts a space between each sibling node.
+	LFIndented             ListFormat = 1 << 7 // The list should be indented.
+	LFSpaceBetweenBraces   ListFormat = 1 << 8 // Inserts a space after the opening brace and before the closing brace.
+	LFSpaceBetweenSiblings ListFormat = 1 << 9 // Inserts a space between each sibling node.
 
 	// Brackets/Braces
-	LFBraces		ListFormat	= 1 << 10	// The list is surrounded by "{" and "}".
-	LFParenthesis		ListFormat	= 1 << 11	// The list is surrounded by "(" and ")".
-	LFAngleBrackets		ListFormat	= 1 << 12	// The list is surrounded by "<" and ">".
-	LFSquareBrackets	ListFormat	= 1 << 13	// The list is surrounded by "[" and "]".
-	LFBracketsMask		ListFormat	= LFBraces | LFParenthesis | LFAngleBrackets | LFSquareBrackets
+	LFBraces         ListFormat = 1 << 10 // The list is surrounded by "{" and "}".
+	LFParenthesis    ListFormat = 1 << 11 // The list is surrounded by "(" and ")".
+	LFAngleBrackets  ListFormat = 1 << 12 // The list is surrounded by "<" and ">".
+	LFSquareBrackets ListFormat = 1 << 13 // The list is surrounded by "[" and "]".
+	LFBracketsMask   ListFormat = LFBraces | LFParenthesis | LFAngleBrackets | LFSquareBrackets
 
-	LFOptionalIfNil		ListFormat	= 1 << 14	// Do not emit brackets if the list is nil.
-	LFOptionalIfEmpty	ListFormat	= 1 << 15	// Do not emit brackets if the list is empty.
-	LFOptional		ListFormat	= LFOptionalIfNil | LFOptionalIfEmpty
+	LFOptionalIfNil   ListFormat = 1 << 14 // Do not emit brackets if the list is nil.
+	LFOptionalIfEmpty ListFormat = 1 << 15 // Do not emit brackets if the list is empty.
+	LFOptional        ListFormat = LFOptionalIfNil | LFOptionalIfEmpty
 
 	// Other
-	LFPreferNewLine		ListFormat	= 1 << 16	// Prefer adding a LineTerminator between synthesized nodes.
-	LFNoTrailingNewLine	ListFormat	= 1 << 17	// Do not emit a trailing NewLine for a MultiLine list.
-	LFNoInterveningComments	ListFormat	= 1 << 18	// Do not emit comments between each node
-	LFNoSpaceIfEmpty	ListFormat	= 1 << 19	// If the literal is empty, do not add spaces between braces.
-	LFSingleElement		ListFormat	= 1 << 20
-	LFSpaceAfterList	ListFormat	= 1 << 21	// Add space after list
+	LFPreferNewLine         ListFormat = 1 << 16 // Prefer adding a LineTerminator between synthesized nodes.
+	LFNoTrailingNewLine     ListFormat = 1 << 17 // Do not emit a trailing NewLine for a MultiLine list.
+	LFNoInterveningComments ListFormat = 1 << 18 // Do not emit comments between each node
+	LFNoSpaceIfEmpty        ListFormat = 1 << 19 // If the literal is empty, do not add spaces between braces.
+	LFSingleElement         ListFormat = 1 << 20
+	LFSpaceAfterList        ListFormat = 1 << 21 // Add space after list
 
 	// Precomputed Formats
-	LFModifiers			ListFormat	= LFSingleLine | LFSpaceBetweenSiblings | LFNoInterveningComments | LFSpaceAfterList
-	LFHeritageClauses		ListFormat	= LFSingleLine | LFSpaceBetweenSiblings
-	LFSingleLineTypeLiteralMembers	ListFormat	= LFSingleLine | LFSpaceBetweenBraces | LFSpaceBetweenSiblings
-	LFMultiLineTypeLiteralMembers	ListFormat	= LFMultiLine | LFIndented | LFOptionalIfEmpty
+	LFModifiers                    ListFormat = LFSingleLine | LFSpaceBetweenSiblings | LFNoInterveningComments | LFSpaceAfterList
+	LFHeritageClauses              ListFormat = LFSingleLine | LFSpaceBetweenSiblings
+	LFSingleLineTypeLiteralMembers ListFormat = LFSingleLine | LFSpaceBetweenBraces | LFSpaceBetweenSiblings
+	LFMultiLineTypeLiteralMembers  ListFormat = LFMultiLine | LFIndented | LFOptionalIfEmpty
 
-	LFSingleLineTupleTypeElements		ListFormat	= LFCommaDelimited | LFSpaceBetweenSiblings | LFSingleLine
-	LFMultiLineTupleTypeElements		ListFormat	= LFCommaDelimited | LFIndented | LFSpaceBetweenSiblings | LFMultiLine
-	LFUnionTypeConstituents			ListFormat	= LFBarDelimited | LFSpaceBetweenSiblings | LFSingleLine
-	LFIntersectionTypeConstituents		ListFormat	= LFAmpersandDelimited | LFSpaceBetweenSiblings | LFSingleLine
-	LFObjectBindingPatternElements		ListFormat	= LFSingleLine | LFAllowTrailingComma | LFSpaceBetweenBraces | LFCommaDelimited | LFSpaceBetweenSiblings | LFNoSpaceIfEmpty
-	LFArrayBindingPatternElements		ListFormat	= LFSingleLine | LFAllowTrailingComma | LFCommaDelimited | LFSpaceBetweenSiblings | LFNoSpaceIfEmpty
-	LFObjectLiteralExpressionProperties	ListFormat	= LFPreserveLines | LFCommaDelimited | LFSpaceBetweenSiblings | LFSpaceBetweenBraces | LFIndented | LFBraces | LFNoSpaceIfEmpty
-	LFImportAttributes			ListFormat	= LFPreserveLines | LFCommaDelimited | LFSpaceBetweenSiblings | LFSpaceBetweenBraces | LFIndented | LFBraces | LFNoSpaceIfEmpty
-	LFArrayLiteralExpressionElements	ListFormat	= LFPreserveLines | LFCommaDelimited | LFSpaceBetweenSiblings | LFAllowTrailingComma | LFIndented | LFSquareBrackets
-	LFCommaListElements			ListFormat	= LFCommaDelimited | LFSpaceBetweenSiblings | LFSingleLine
-	LFCallExpressionArguments		ListFormat	= LFCommaDelimited | LFSpaceBetweenSiblings | LFSingleLine | LFParenthesis
-	LFNewExpressionArguments		ListFormat	= LFCommaDelimited | LFSpaceBetweenSiblings | LFSingleLine | LFParenthesis | LFOptionalIfNil
-	LFTemplateExpressionSpans		ListFormat	= LFSingleLine | LFNoInterveningComments
-	LFSingleLineBlockStatements		ListFormat	= LFSpaceBetweenBraces | LFSpaceBetweenSiblings | LFSingleLine
-	LFMultiLineBlockStatements		ListFormat	= LFIndented | LFMultiLine
-	LFVariableDeclarationList		ListFormat	= LFCommaDelimited | LFSpaceBetweenSiblings | LFSingleLine
-	LFSingleLineFunctionBodyStatements	ListFormat	= LFSingleLine | LFSpaceBetweenSiblings | LFSpaceBetweenBraces
-	LFMultiLineFunctionBodyStatements	ListFormat	= LFMultiLine
-	LFClassHeritageClauses			ListFormat	= LFSingleLine
-	LFClassMembers				ListFormat	= LFIndented | LFMultiLine
-	LFInterfaceMembers			ListFormat	= LFIndented | LFMultiLine
-	LFEnumMembers				ListFormat	= LFCommaDelimited | LFIndented | LFMultiLine
-	LFCaseBlockClauses			ListFormat	= LFIndented | LFMultiLine
-	LFNamedImportsOrExportsElements		ListFormat	= LFCommaDelimited | LFSpaceBetweenSiblings | LFAllowTrailingComma | LFSingleLine | LFSpaceBetweenBraces | LFNoSpaceIfEmpty
-	LFJsxElementOrFragmentChildren		ListFormat	= LFSingleLine | LFNoInterveningComments
-	LFJsxElementAttributes			ListFormat	= LFSingleLine | LFSpaceBetweenSiblings | LFNoInterveningComments
-	LFCaseOrDefaultClauseStatements		ListFormat	= LFIndented | LFMultiLine | LFNoTrailingNewLine | LFOptionalIfEmpty
-	LFHeritageClauseTypes			ListFormat	= LFCommaDelimited | LFSpaceBetweenSiblings | LFSingleLine
-	LFSourceFileStatements			ListFormat	= LFMultiLine | LFNoTrailingNewLine
-	LFDecorators				ListFormat	= LFMultiLine | LFOptional | LFSpaceAfterList
-	LFTypeArguments				ListFormat	= LFCommaDelimited | LFSpaceBetweenSiblings | LFSingleLine | LFAngleBrackets | LFOptional
-	LFTypeParameters			ListFormat	= LFCommaDelimited | LFSpaceBetweenSiblings | LFSingleLine | LFAngleBrackets | LFOptional
-	LFParameters				ListFormat	= LFCommaDelimited | LFSpaceBetweenSiblings | LFSingleLine | LFParenthesis
-	LFSingleArrowParameter			ListFormat	= LFCommaDelimited | LFSpaceBetweenSiblings | LFSingleLine
-	LFIndexSignatureParameters		ListFormat	= LFCommaDelimited | LFSpaceBetweenSiblings | LFSingleLine | LFIndented | LFSquareBrackets
-	LFJSDocComment				ListFormat	= LFMultiLine | LFAsteriskDelimited
-	LFImportClauseEntries			ListFormat	= LFImportAttributes	// Deprecated: Use LFImportAttributes
+	LFSingleLineTupleTypeElements       ListFormat = LFCommaDelimited | LFSpaceBetweenSiblings | LFSingleLine
+	LFMultiLineTupleTypeElements        ListFormat = LFCommaDelimited | LFIndented | LFSpaceBetweenSiblings | LFMultiLine
+	LFUnionTypeConstituents             ListFormat = LFBarDelimited | LFSpaceBetweenSiblings | LFSingleLine
+	LFIntersectionTypeConstituents      ListFormat = LFAmpersandDelimited | LFSpaceBetweenSiblings | LFSingleLine
+	LFObjectBindingPatternElements      ListFormat = LFSingleLine | LFAllowTrailingComma | LFSpaceBetweenBraces | LFCommaDelimited | LFSpaceBetweenSiblings | LFNoSpaceIfEmpty
+	LFArrayBindingPatternElements       ListFormat = LFSingleLine | LFAllowTrailingComma | LFCommaDelimited | LFSpaceBetweenSiblings | LFNoSpaceIfEmpty
+	LFObjectLiteralExpressionProperties ListFormat = LFPreserveLines | LFCommaDelimited | LFSpaceBetweenSiblings | LFSpaceBetweenBraces | LFIndented | LFBraces | LFNoSpaceIfEmpty
+	LFImportAttributes                  ListFormat = LFPreserveLines | LFCommaDelimited | LFSpaceBetweenSiblings | LFSpaceBetweenBraces | LFIndented | LFBraces | LFNoSpaceIfEmpty
+	LFArrayLiteralExpressionElements    ListFormat = LFPreserveLines | LFCommaDelimited | LFSpaceBetweenSiblings | LFAllowTrailingComma | LFIndented | LFSquareBrackets
+	LFCommaListElements                 ListFormat = LFCommaDelimited | LFSpaceBetweenSiblings | LFSingleLine
+	LFCallExpressionArguments           ListFormat = LFCommaDelimited | LFSpaceBetweenSiblings | LFSingleLine | LFParenthesis
+	LFNewExpressionArguments            ListFormat = LFCommaDelimited | LFSpaceBetweenSiblings | LFSingleLine | LFParenthesis | LFOptionalIfNil
+	LFTemplateExpressionSpans           ListFormat = LFSingleLine | LFNoInterveningComments
+	LFSingleLineBlockStatements         ListFormat = LFSpaceBetweenBraces | LFSpaceBetweenSiblings | LFSingleLine
+	LFMultiLineBlockStatements          ListFormat = LFIndented | LFMultiLine
+	LFVariableDeclarationList           ListFormat = LFCommaDelimited | LFSpaceBetweenSiblings | LFSingleLine
+	LFSingleLineFunctionBodyStatements  ListFormat = LFSingleLine | LFSpaceBetweenSiblings | LFSpaceBetweenBraces
+	LFMultiLineFunctionBodyStatements   ListFormat = LFMultiLine
+	LFClassHeritageClauses              ListFormat = LFSingleLine
+	LFClassMembers                      ListFormat = LFIndented | LFMultiLine
+	LFInterfaceMembers                  ListFormat = LFIndented | LFMultiLine
+	LFEnumMembers                       ListFormat = LFCommaDelimited | LFIndented | LFMultiLine
+	LFCaseBlockClauses                  ListFormat = LFIndented | LFMultiLine
+	LFNamedImportsOrExportsElements     ListFormat = LFCommaDelimited | LFSpaceBetweenSiblings | LFAllowTrailingComma | LFSingleLine | LFSpaceBetweenBraces | LFNoSpaceIfEmpty
+	LFJsxElementOrFragmentChildren      ListFormat = LFSingleLine | LFNoInterveningComments
+	LFJsxElementAttributes              ListFormat = LFSingleLine | LFSpaceBetweenSiblings | LFNoInterveningComments
+	LFCaseOrDefaultClauseStatements     ListFormat = LFIndented | LFMultiLine | LFNoTrailingNewLine | LFOptionalIfEmpty
+	LFHeritageClauseTypes               ListFormat = LFCommaDelimited | LFSpaceBetweenSiblings | LFSingleLine
+	LFSourceFileStatements              ListFormat = LFMultiLine | LFNoTrailingNewLine
+	LFDecorators                        ListFormat = LFMultiLine | LFOptional | LFSpaceAfterList
+	LFTypeArguments                     ListFormat = LFCommaDelimited | LFSpaceBetweenSiblings | LFSingleLine | LFAngleBrackets | LFOptional
+	LFTypeParameters                    ListFormat = LFCommaDelimited | LFSpaceBetweenSiblings | LFSingleLine | LFAngleBrackets | LFOptional
+	LFParameters                        ListFormat = LFCommaDelimited | LFSpaceBetweenSiblings | LFSingleLine | LFParenthesis
+	LFSingleArrowParameter              ListFormat = LFCommaDelimited | LFSpaceBetweenSiblings | LFSingleLine
+	LFIndexSignatureParameters          ListFormat = LFCommaDelimited | LFSpaceBetweenSiblings | LFSingleLine | LFIndented | LFSquareBrackets
+	LFJSDocComment                      ListFormat = LFMultiLine | LFAsteriskDelimited
+	LFImportClauseEntries               ListFormat = LFImportAttributes // Deprecated: Use LFImportAttributes
 )
 
 func getOpeningBracket(format ListFormat) string {

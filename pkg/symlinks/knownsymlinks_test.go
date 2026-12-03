@@ -25,8 +25,8 @@ func TestSetDirectory(t *testing.T) {
 	cache := NewKnownSymlinks(tspath.CaseSensitive)
 	symlinkPath := tspath.CaseSensitive.PathKey(tspath.RootedPath("/test/symlink"))
 	realDirectory := &KnownDirectoryLink{
-		Real:		tspath.RootedDirectoryPath("/real/path"),
-		RealPath:	tspath.CaseSensitive.PathKey(tspath.RootedPath("/real/path")),
+		Real:     tspath.RootedDirectoryPath("/real/path"),
+		RealPath: tspath.CaseSensitive.PathKey(tspath.RootedPath("/real/path")),
 	}
 
 	cache.SetDirectory("/test/symlink", symlinkPath, realDirectory)
@@ -63,8 +63,8 @@ func TestKnownDirectoryLinkPreservesChildSpelling(t *testing.T) {
 	symlink := tspath.RootedDirectoryPath("/Project/Node_Modules/pkg")
 	symlinkPath := tspath.CaseInsensitive.PathKey(symlink.AsPath())
 	cache.SetDirectory(symlink, symlinkPath, &KnownDirectoryLink{
-		Real:		tspath.RootedDirectoryPath("/Real/Package"),
-		RealPath:	tspath.PathKey("/real/package"),
+		Real:     tspath.RootedDirectoryPath("/Real/Package"),
+		RealPath: tspath.PathKey("/real/package"),
 	})
 
 	link, ok := cache.Directories().Load(symlinkPath)
@@ -131,46 +131,46 @@ func TestGuessDirectorySymlink(t *testing.T) {
 	cache := NewKnownSymlinks(tspath.CaseSensitive)
 
 	tests := []struct {
-		name		string
-		a		string
-		b		string
-		cwd		string
-		expected	[2]string	// [commonResolved, commonOriginal]
+		name     string
+		a        string
+		b        string
+		cwd      string
+		expected [2]string // [commonResolved, commonOriginal]
 	}{
 		{
-			name:		"identical paths",
-			a:		"/test/path/file.ts",
-			b:		"/test/path/file.ts",
-			cwd:		"/test/dir",
-			expected:	[2]string{"/", "/"},
+			name:     "identical paths",
+			a:        "/test/path/file.ts",
+			b:        "/test/path/file.ts",
+			cwd:      "/test/dir",
+			expected: [2]string{"/", "/"},
 		},
 		{
-			name:		"different files same directory",
-			a:		"/test/path/file1.ts",
-			b:		"/test/path/file2.ts",
-			cwd:		"/test/dir",
-			expected:	[2]string{"", ""},
+			name:     "different files same directory",
+			a:        "/test/path/file1.ts",
+			b:        "/test/path/file2.ts",
+			cwd:      "/test/dir",
+			expected: [2]string{"", ""},
 		},
 		{
-			name:		"different directories",
-			a:		"/test/path1/file.ts",
-			b:		"/test/path2/file.ts",
-			cwd:		"/test/dir",
-			expected:	[2]string{"/test/path1", "/test/path2"},
+			name:     "different directories",
+			a:        "/test/path1/file.ts",
+			b:        "/test/path2/file.ts",
+			cwd:      "/test/dir",
+			expected: [2]string{"/test/path1", "/test/path2"},
 		},
 		{
-			name:		"node_modules paths",
-			a:		"/test/node_modules/pkg/file.ts",
-			b:		"/test/node_modules/pkg/file.ts",
-			cwd:		"/test/dir",
-			expected:	[2]string{"/test/node_modules/pkg", "/test/node_modules/pkg"},
+			name:     "node_modules paths",
+			a:        "/test/node_modules/pkg/file.ts",
+			b:        "/test/node_modules/pkg/file.ts",
+			cwd:      "/test/dir",
+			expected: [2]string{"/test/node_modules/pkg", "/test/node_modules/pkg"},
 		},
 		{
-			name:		"scoped package paths",
-			a:		"/test/node_modules/@scope/pkg/file.ts",
-			b:		"/test/node_modules/@scope/pkg/file.ts",
-			cwd:		"/test/dir",
-			expected:	[2]string{"/test/node_modules/@scope/pkg", "/test/node_modules/@scope/pkg"},
+			name:     "scoped package paths",
+			a:        "/test/node_modules/@scope/pkg/file.ts",
+			b:        "/test/node_modules/@scope/pkg/file.ts",
+			cwd:      "/test/dir",
+			expected: [2]string{"/test/node_modules/@scope/pkg", "/test/node_modules/@scope/pkg"},
 		},
 	}
 
@@ -197,15 +197,15 @@ func TestIsNodeModulesOrScopedPackageDirectory(t *testing.T) {
 	cache := NewKnownSymlinks(tspath.CaseSensitive)
 
 	tests := []struct {
-		name		string
-		dir		string
-		expected	bool
+		name     string
+		dir      string
+		expected bool
 	}{
 		{"node_modules", "node_modules", true},
 		{"scoped package", "@scope", true},
 		{"regular directory", "src", false},
 		{"empty string", "", false},
-		{"case insensitive node_modules", "NODE_MODULES", false},	// The function is case sensitive
+		{"case insensitive node_modules", "NODE_MODULES", false}, // The function is case sensitive
 		{"case insensitive scoped", "@SCOPE", true},
 	}
 
@@ -226,25 +226,25 @@ func TestSetSymlinksFromResolutions(t *testing.T) {
 
 	// Mock resolution data
 	resolvedModules := []struct {
-		originalPath	string
-		resolvedPath	string
-		moduleName	string
-		mode		core.ResolutionMode
-		filePath	tspath.PathKey
+		originalPath string
+		resolvedPath string
+		moduleName   string
+		mode         core.ResolutionMode
+		filePath     tspath.PathKey
 	}{
 		{
-			originalPath:	"/test/original/file1.ts",
-			resolvedPath:	"/test/resolved/file1.ts",
-			moduleName:	"module1",
-			mode:		core.ResolutionModeNone,
-			filePath:	tspath.CaseSensitive.PathKey(tspath.RootedPath("/test/source.ts")),
+			originalPath: "/test/original/file1.ts",
+			resolvedPath: "/test/resolved/file1.ts",
+			moduleName:   "module1",
+			mode:         core.ResolutionModeNone,
+			filePath:     tspath.CaseSensitive.PathKey(tspath.RootedPath("/test/source.ts")),
 		},
 		{
-			originalPath:	"/test/original/file2.ts",
-			resolvedPath:	"/test/resolved/file2.ts",
-			moduleName:	"module2",
-			mode:		core.ResolutionModeNone,
-			filePath:	tspath.CaseSensitive.PathKey(tspath.RootedPath("/test/source.ts")),
+			originalPath: "/test/original/file2.ts",
+			resolvedPath: "/test/resolved/file2.ts",
+			moduleName:   "module2",
+			mode:         core.ResolutionModeNone,
+			filePath:     tspath.CaseSensitive.PathKey(tspath.RootedPath("/test/source.ts")),
 		},
 	}
 
@@ -252,8 +252,8 @@ func TestSetSymlinksFromResolutions(t *testing.T) {
 	forEachResolvedModule := func(callback func(resolution *module.ResolvedModule, moduleName string, mode core.ResolutionMode, filePath tspath.PathKey), file *ast.SourceFile) {
 		for _, res := range resolvedModules {
 			resolution := &module.ResolvedModule{
-				OriginalPath:		tspath.RootedFilePathFromAbsolute(res.originalPath),
-				ResolvedFileName:	tspath.RootedFilePathFromAbsolute(res.resolvedPath),
+				OriginalPath:     tspath.RootedFilePathFromAbsolute(res.originalPath),
+				ResolvedFileName: tspath.RootedFilePathFromAbsolute(res.resolvedPath),
 			}
 			callback(resolution, res.moduleName, res.mode, res.filePath)
 		}
@@ -292,8 +292,8 @@ func TestKnownSymlinksThreadSafety(t *testing.T) {
 
 			symlinkPath := tspath.CaseSensitive.PathKey(tspath.RootedPathFromNormalized("/test/symlink" + string(rune(id))))
 			realDirectory := &KnownDirectoryLink{
-				Real:		tspath.RootedDirectoryPathFromAbsolute("/real/path" + string(rune(id))),
-				RealPath:	tspath.CaseSensitive.PathKey(tspath.RootedPathFromNormalized("/real/path" + string(rune(id)))),
+				Real:     tspath.RootedDirectoryPathFromAbsolute("/real/path" + string(rune(id))),
+				RealPath: tspath.CaseSensitive.PathKey(tspath.RootedPathFromNormalized("/real/path" + string(rune(id)))),
 			}
 
 			cache.SetDirectory(tspath.RootedDirectoryPathFromNormalized("/test/symlink"+string(rune(id))), symlinkPath, realDirectory)

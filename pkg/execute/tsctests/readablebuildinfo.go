@@ -13,77 +13,77 @@ import (
 )
 
 type readableBuildInfo struct {
-	buildInfo	*incremental.BuildInfo
-	Version		string	`json:"version,omitzero"`
+	buildInfo *incremental.BuildInfo
+	Version   string `json:"version,omitzero"`
 
 	// Common between incremental and tsc -b buildinfo for non incremental programs
-	Errors			bool				`json:"errors,omitzero"`
-	CheckPending		bool				`json:"checkPending,omitzero"`
-	Root			[]*readableBuildInfoRoot	`json:"root,omitzero"`
-	PackageJsons		[]string			`json:"packageJsons,omitzero"`
-	MissingPackageJsons	[]string			`json:"missingPackageJsons,omitzero"`
+	Errors              bool                     `json:"errors,omitzero"`
+	CheckPending        bool                     `json:"checkPending,omitzero"`
+	Root                []*readableBuildInfoRoot `json:"root,omitzero"`
+	PackageJsons        []string                 `json:"packageJsons,omitzero"`
+	MissingPackageJsons []string                 `json:"missingPackageJsons,omitzero"`
 
 	// IncrementalProgram info
-	FileNames			[]string					`json:"fileNames,omitzero"`
-	FileInfos			[]*readableBuildInfoFileInfo			`json:"fileInfos,omitzero"`
-	FileIdsList			[][]string					`json:"fileIdsList,omitzero"`
-	Options				*collections.OrderedMap[string, any]		`json:"options,omitzero"`
-	ReferencedMap			*collections.OrderedMap[string, []string]	`json:"referencedMap,omitzero"`
-	SemanticDiagnosticsPerFile	[]*readableBuildInfoSemanticDiagnostic		`json:"semanticDiagnosticsPerFile,omitzero"`
-	EmitDiagnosticsPerFile		[]*readableBuildInfoDiagnosticsOfFile		`json:"emitDiagnosticsPerFile,omitzero"`
-	ChangeFileSet			[]string					`json:"changeFileSet,omitzero"`	// List of changed files in the program, not the whole set of files
-	AffectedFilesPendingEmit	[]*readableBuildInfoFilePendingEmit		`json:"affectedFilesPendingEmit,omitzero"`
-	LatestChangedDtsFile		string						`json:"latestChangedDtsFile,omitzero"`	// Because this is only output file in the program, we dont need fileId to deduplicate name
-	EmitSignatures			[]*readableBuildInfoEmitSignature		`json:"emitSignatures,omitzero"`
-	ResolvedRoot			[]*readableBuildInfoResolvedRoot		`json:"resolvedRoot,omitzero"`
-	Size				int						`json:"size,omitzero"`	// Size of the build info file
+	FileNames                  []string                                  `json:"fileNames,omitzero"`
+	FileInfos                  []*readableBuildInfoFileInfo              `json:"fileInfos,omitzero"`
+	FileIdsList                [][]string                                `json:"fileIdsList,omitzero"`
+	Options                    *collections.OrderedMap[string, any]      `json:"options,omitzero"`
+	ReferencedMap              *collections.OrderedMap[string, []string] `json:"referencedMap,omitzero"`
+	SemanticDiagnosticsPerFile []*readableBuildInfoSemanticDiagnostic    `json:"semanticDiagnosticsPerFile,omitzero"`
+	EmitDiagnosticsPerFile     []*readableBuildInfoDiagnosticsOfFile     `json:"emitDiagnosticsPerFile,omitzero"`
+	ChangeFileSet              []string                                  `json:"changeFileSet,omitzero"` // List of changed files in the program, not the whole set of files
+	AffectedFilesPendingEmit   []*readableBuildInfoFilePendingEmit       `json:"affectedFilesPendingEmit,omitzero"`
+	LatestChangedDtsFile       string                                    `json:"latestChangedDtsFile,omitzero"` // Because this is only output file in the program, we dont need fileId to deduplicate name
+	EmitSignatures             []*readableBuildInfoEmitSignature         `json:"emitSignatures,omitzero"`
+	ResolvedRoot               []*readableBuildInfoResolvedRoot          `json:"resolvedRoot,omitzero"`
+	Size                       int                                       `json:"size,omitzero"` // Size of the build info file
 
 	// NonIncrementalProgram info
-	SemanticErrors	bool	`json:"semanticErrors,omitzero"`
+	SemanticErrors bool `json:"semanticErrors,omitzero"`
 }
 
 type readableBuildInfoRoot struct {
-	Files		[]string			`json:"files,omitzero"`
-	Original	*incremental.BuildInfoRoot	`json:"original,omitzero"`
+	Files    []string                   `json:"files,omitzero"`
+	Original *incremental.BuildInfoRoot `json:"original,omitzero"`
 }
 
 type readableBuildInfoFileInfo struct {
-	FileName		string				`json:"fileName,omitzero"`
-	Version			string				`json:"version,omitzero"`
-	Signature		string				`json:"signature,omitzero"`
-	AffectsGlobalScope	bool				`json:"affectsGlobalScope,omitzero"`
-	ImpliedNodeFormat	string				`json:"impliedNodeFormat,omitzero"`
-	Original		*incremental.BuildInfoFileInfo	`json:"original,omitzero"`	// Original file path, if available
+	FileName           string                         `json:"fileName,omitzero"`
+	Version            string                         `json:"version,omitzero"`
+	Signature          string                         `json:"signature,omitzero"`
+	AffectsGlobalScope bool                           `json:"affectsGlobalScope,omitzero"`
+	ImpliedNodeFormat  string                         `json:"impliedNodeFormat,omitzero"`
+	Original           *incremental.BuildInfoFileInfo `json:"original,omitzero"` // Original file path, if available
 }
 
 type readableBuildInfoDiagnostic struct {
 	// incrementalBuildInfoFileId if it is for a File thats other than its stored for
-	File			string					`json:"file,omitzero"`
-	NoFile			bool					`json:"noFile,omitzero"`
-	Pos			int					`json:"pos,omitzero"`
-	End			int					`json:"end,omitzero"`
-	Code			int32					`json:"code,omitzero"`
-	Category		diagnostics.Category			`json:"category,omitzero"`
-	MessageKey		diagnostics.Key				`json:"messageKey,omitzero"`
-	MessageArgs		[]string				`json:"messageArgs,omitzero"`
-	MessageChain		[]*readableBuildInfoDiagnostic		`json:"messageChain,omitzero"`
-	RelatedInformation	[]*readableBuildInfoDiagnostic		`json:"relatedInformation,omitzero"`
-	ReportsUnnecessary	bool					`json:"reportsUnnecessary,omitzero"`
-	ReportsDeprecated	bool					`json:"reportsDeprecated,omitzero"`
-	SkippedOnNoEmit		bool					`json:"skippedOnNoEmit,omitzero"`
-	RepopulateInfo		*readableBuildInfoRepopulateInfo	`json:"repopulateInfo,omitzero"`
+	File               string                           `json:"file,omitzero"`
+	NoFile             bool                             `json:"noFile,omitzero"`
+	Pos                int                              `json:"pos,omitzero"`
+	End                int                              `json:"end,omitzero"`
+	Code               int32                            `json:"code,omitzero"`
+	Category           diagnostics.Category             `json:"category,omitzero"`
+	MessageKey         diagnostics.Key                  `json:"messageKey,omitzero"`
+	MessageArgs        []string                         `json:"messageArgs,omitzero"`
+	MessageChain       []*readableBuildInfoDiagnostic   `json:"messageChain,omitzero"`
+	RelatedInformation []*readableBuildInfoDiagnostic   `json:"relatedInformation,omitzero"`
+	ReportsUnnecessary bool                             `json:"reportsUnnecessary,omitzero"`
+	ReportsDeprecated  bool                             `json:"reportsDeprecated,omitzero"`
+	SkippedOnNoEmit    bool                             `json:"skippedOnNoEmit,omitzero"`
+	RepopulateInfo     *readableBuildInfoRepopulateInfo `json:"repopulateInfo,omitzero"`
 }
 
 type readableBuildInfoRepopulateInfo struct {
-	Kind		ast.RepopulateDiagnosticKind	`json:"kind"`
-	ModuleReference	string				`json:"moduleReference,omitzero"`
-	Mode		core.ResolutionMode		`json:"mode,omitzero"`
-	PackageName	string				`json:"packageName,omitzero"`
+	Kind            ast.RepopulateDiagnosticKind `json:"kind"`
+	ModuleReference string                       `json:"moduleReference,omitzero"`
+	Mode            core.ResolutionMode          `json:"mode,omitzero"`
+	PackageName     string                       `json:"packageName,omitzero"`
 }
 
 type readableBuildInfoDiagnosticsOfFile struct {
-	file		string
-	diagnostics	[]*readableBuildInfoDiagnostic
+	file        string
+	diagnostics []*readableBuildInfoDiagnostic
 }
 
 func (r *readableBuildInfoDiagnosticsOfFile) MarshalJSON() ([]byte, error) {
@@ -109,16 +109,16 @@ func (r *readableBuildInfoDiagnosticsOfFile) UnmarshalJSON(data []byte) error {
 		return fmt.Errorf("invalid diagnostics in readableBuildInfoDiagnosticsOfFile: expected []*readableBuildInfoDiagnostic, got %T", fileIdAndDiagnostics[1])
 	} else {
 		*r = readableBuildInfoDiagnosticsOfFile{
-			file:		file,
-			diagnostics:	diagnostics,
+			file:        file,
+			diagnostics: diagnostics,
 		}
 		return nil
 	}
 }
 
 type readableBuildInfoSemanticDiagnostic struct {
-	file		string					// File is not in changedSet and still doesnt have cached diagnostics
-	diagnostics	*readableBuildInfoDiagnosticsOfFile	// Diagnostics for file
+	file        string                              // File is not in changedSet and still doesnt have cached diagnostics
+	diagnostics *readableBuildInfoDiagnosticsOfFile // Diagnostics for file
 }
 
 func (r *readableBuildInfoSemanticDiagnostic) MarshalJSON() ([]byte, error) {
@@ -147,9 +147,9 @@ func (r *readableBuildInfoSemanticDiagnostic) UnmarshalJSON(data []byte) error {
 }
 
 type readableBuildInfoFilePendingEmit struct {
-	file		string
-	emitKind	string
-	original	*incremental.BuildInfoFilePendingEmit
+	file     string
+	emitKind string
+	original *incremental.BuildInfoFilePendingEmit
 }
 
 func (b *readableBuildInfoFilePendingEmit) MarshalJSON() ([]byte, error) {
@@ -179,24 +179,24 @@ func (b *readableBuildInfoFilePendingEmit) UnmarshalJSON(data []byte) error {
 		return fmt.Errorf("invalid original in readableBuildInfoFilePendingEmit: expected *incremental.BuildInfoFilePendingEmit, got %T", fileIdAndEmitKind[2])
 	}
 	*b = readableBuildInfoFilePendingEmit{
-		file:		file,
-		emitKind:	emitKind,
-		original:	original,
+		file:     file,
+		emitKind: emitKind,
+		original: original,
 	}
 	return nil
 }
 
 type readableBuildInfoEmitSignature struct {
-	File			string					`json:"file,omitzero"`
-	Signature		string					`json:"signature,omitzero"`
-	DiffersOnlyInDtsMap	bool					`json:"differsOnlyInDtsMap,omitzero"`
-	DiffersInOptions	bool					`json:"differsInOptions,omitzero"`
-	Original		*incremental.BuildInfoEmitSignature	`json:"original,omitzero"`
+	File                string                              `json:"file,omitzero"`
+	Signature           string                              `json:"signature,omitzero"`
+	DiffersOnlyInDtsMap bool                                `json:"differsOnlyInDtsMap,omitzero"`
+	DiffersInOptions    bool                                `json:"differsInOptions,omitzero"`
+	Original            *incremental.BuildInfoEmitSignature `json:"original,omitzero"`
 }
 
 type readableBuildInfoResolvedRoot struct {
-	Resolved	string
-	Root		string
+	Resolved string
+	Root     string
 }
 
 func (b *readableBuildInfoResolvedRoot) MarshalJSON() ([]byte, error) {
@@ -209,24 +209,24 @@ func (b *readableBuildInfoResolvedRoot) UnmarshalJSON(data []byte) error {
 		return fmt.Errorf("invalid BuildInfoResolvedRoot: %s", data)
 	}
 	*b = readableBuildInfoResolvedRoot{
-		Resolved:	resolvedAndRoot[0],
-		Root:		resolvedAndRoot[1],
+		Resolved: resolvedAndRoot[0],
+		Root:     resolvedAndRoot[1],
 	}
 	return nil
 }
 
 func toReadableBuildInfo(buildInfo *incremental.BuildInfo, buildInfoText string) string {
 	readable := readableBuildInfo{
-		buildInfo:		buildInfo,
-		Version:		buildInfo.Version,
-		Errors:			buildInfo.Errors,
-		CheckPending:		buildInfo.CheckPending,
-		FileNames:		buildInfoPathsAsStrings(buildInfo.FileNames),
-		LatestChangedDtsFile:	buildInfo.LatestChangedDtsFile.AsString(),
-		SemanticErrors:		buildInfo.SemanticErrors,
-		PackageJsons:		buildInfoPathsAsStrings(buildInfo.PackageJsons),
-		MissingPackageJsons:	buildInfoPathsAsStrings(buildInfo.MissingPackageJsons),
-		Size:			len(buildInfoText),
+		buildInfo:            buildInfo,
+		Version:              buildInfo.Version,
+		Errors:               buildInfo.Errors,
+		CheckPending:         buildInfo.CheckPending,
+		FileNames:            buildInfoPathsAsStrings(buildInfo.FileNames),
+		LatestChangedDtsFile: buildInfo.LatestChangedDtsFile.AsString(),
+		SemanticErrors:       buildInfo.SemanticErrors,
+		PackageJsons:         buildInfoPathsAsStrings(buildInfo.PackageJsons),
+		MissingPackageJsons:  buildInfoPathsAsStrings(buildInfo.MissingPackageJsons),
+		Size:                 len(buildInfoText),
 	}
 	if buildInfo.Options != nil {
 		readable.Options = &buildInfo.Options.OrderedMap
@@ -267,20 +267,20 @@ func (r *readableBuildInfo) toReadableBuildInfoDiagnostic(diagnostics []*increme
 			file = r.toFilePath(d.File)
 		}
 		return &readableBuildInfoDiagnostic{
-			File:			file,
-			NoFile:			d.NoFile,
-			Pos:			d.Pos,
-			End:			d.End,
-			Code:			d.Code,
-			Category:		d.Category,
-			MessageKey:		d.MessageKey,
-			MessageArgs:		d.MessageArgs,
-			MessageChain:		r.toReadableBuildInfoDiagnostic(d.MessageChain),
-			RelatedInformation:	r.toReadableBuildInfoDiagnostic(d.RelatedInformation),
-			ReportsUnnecessary:	d.ReportsUnnecessary,
-			ReportsDeprecated:	d.ReportsDeprecated,
-			SkippedOnNoEmit:	d.SkippedOnNoEmit,
-			RepopulateInfo:		toReadableBuildInfoRepopulateInfo(d.RepopulateInfo),
+			File:               file,
+			NoFile:             d.NoFile,
+			Pos:                d.Pos,
+			End:                d.End,
+			Code:               d.Code,
+			Category:           d.Category,
+			MessageKey:         d.MessageKey,
+			MessageArgs:        d.MessageArgs,
+			MessageChain:       r.toReadableBuildInfoDiagnostic(d.MessageChain),
+			RelatedInformation: r.toReadableBuildInfoDiagnostic(d.RelatedInformation),
+			ReportsUnnecessary: d.ReportsUnnecessary,
+			ReportsDeprecated:  d.ReportsDeprecated,
+			SkippedOnNoEmit:    d.SkippedOnNoEmit,
+			RepopulateInfo:     toReadableBuildInfoRepopulateInfo(d.RepopulateInfo),
 		}
 	})
 }
@@ -290,17 +290,17 @@ func toReadableBuildInfoRepopulateInfo(info *incremental.BuildInfoRepopulateInfo
 		return nil
 	}
 	return &readableBuildInfoRepopulateInfo{
-		Kind:			info.Kind,
-		ModuleReference:	info.ModuleReference,
-		Mode:			info.Mode,
-		PackageName:		info.PackageName,
+		Kind:            info.Kind,
+		ModuleReference: info.ModuleReference,
+		Mode:            info.Mode,
+		PackageName:     info.PackageName,
 	}
 }
 
 func (r *readableBuildInfo) toReadableBuildInfoDiagnosticsOfFile(diagnostics *incremental.BuildInfoDiagnosticsOfFile) *readableBuildInfoDiagnosticsOfFile {
 	return &readableBuildInfoDiagnosticsOfFile{
-		file:		r.toFilePath(diagnostics.FileId),
-		diagnostics:	r.toReadableBuildInfoDiagnostic(diagnostics.Diagnostics),
+		file:        r.toFilePath(diagnostics.FileId),
+		diagnostics: r.toReadableBuildInfoDiagnostic(diagnostics.Diagnostics),
 	}
 }
 
@@ -312,12 +312,12 @@ func (r *readableBuildInfo) setFileInfos() {
 			original = nil
 		}
 		return &readableBuildInfoFileInfo{
-			FileName:		r.toFilePath(incremental.BuildInfoFileId(index + 1)),
-			Version:		fileInfo.Version(),
-			Signature:		fileInfo.Signature(),
-			AffectsGlobalScope:	fileInfo.AffectsGlobalScope(),
-			ImpliedNodeFormat:	fileInfo.ImpliedNodeFormat().String(),
-			Original:		original,
+			FileName:           r.toFilePath(incremental.BuildInfoFileId(index + 1)),
+			Version:            fileInfo.Version(),
+			Signature:          fileInfo.Signature(),
+			AffectsGlobalScope: fileInfo.AffectsGlobalScope(),
+			ImpliedNodeFormat:  fileInfo.ImpliedNodeFormat().String(),
+			Original:           original,
 		}
 	})
 }
@@ -336,8 +336,8 @@ func (r *readableBuildInfo) setRoot() {
 			}
 		}
 		return &readableBuildInfoRoot{
-			Files:		files,
-			Original:	original,
+			Files:    files,
+			Original: original,
 		}
 	})
 }
@@ -386,9 +386,9 @@ func (r *readableBuildInfo) setAffectedFilesPendingEmit() {
 	r.AffectedFilesPendingEmit = core.Map(r.buildInfo.AffectedFilesPendingEmit, func(pendingEmit *incremental.BuildInfoFilePendingEmit) *readableBuildInfoFilePendingEmit {
 		emitKind := core.IfElse(pendingEmit.EmitKind == 0, fullEmitKind, pendingEmit.EmitKind)
 		return &readableBuildInfoFilePendingEmit{
-			file:		r.toFilePath(pendingEmit.FileId),
-			emitKind:	toReadableFileEmitKind(emitKind),
-			original:	pendingEmit,
+			file:     r.toFilePath(pendingEmit.FileId),
+			emitKind: toReadableFileEmitKind(emitKind),
+			original: pendingEmit,
 		}
 	})
 }
@@ -436,11 +436,11 @@ func toReadableFileEmitKind(fileEmitKind incremental.FileEmitKind) string {
 func (r *readableBuildInfo) setEmitSignatures() {
 	r.EmitSignatures = core.Map(r.buildInfo.EmitSignatures, func(signature *incremental.BuildInfoEmitSignature) *readableBuildInfoEmitSignature {
 		return &readableBuildInfoEmitSignature{
-			File:			r.toFilePath(signature.FileId),
-			Signature:		signature.Signature,
-			DiffersOnlyInDtsMap:	signature.DiffersOnlyInDtsMap,
-			DiffersInOptions:	signature.DiffersInOptions,
-			Original:		signature,
+			File:                r.toFilePath(signature.FileId),
+			Signature:           signature.Signature,
+			DiffersOnlyInDtsMap: signature.DiffersOnlyInDtsMap,
+			DiffersInOptions:    signature.DiffersInOptions,
+			Original:            signature,
 		}
 	})
 }
@@ -448,8 +448,8 @@ func (r *readableBuildInfo) setEmitSignatures() {
 func (r *readableBuildInfo) setResolvedRoot() {
 	r.ResolvedRoot = core.Map(r.buildInfo.ResolvedRoot, func(original *incremental.BuildInfoResolvedRoot) *readableBuildInfoResolvedRoot {
 		return &readableBuildInfoResolvedRoot{
-			Resolved:	r.toFilePath(original.Resolved),
-			Root:		r.toFilePath(original.Root),
+			Resolved: r.toFilePath(original.Resolved),
+			Root:     r.toFilePath(original.Root),
 		}
 	})
 }

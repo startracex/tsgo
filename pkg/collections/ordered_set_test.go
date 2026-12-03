@@ -39,7 +39,7 @@ func TestOrderedSet(t *testing.T) {
 	assert.Equal(t, s2.Size(), 0)
 }
 
-func TestOrderedSetWithSizeHint(t *testing.T) {	//nolint:paralleltest
+func TestOrderedSetWithSizeHint(t *testing.T) { //nolint:paralleltest
 	const N = 1024
 
 	allocs := testing.AllocsPerRun(10, func() {

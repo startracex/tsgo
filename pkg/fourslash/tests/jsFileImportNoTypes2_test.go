@@ -35,16 +35,16 @@ import /**/`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"TestClassBaseline",
-					InsertText:	new("import { TestClassBaseline } from \"./baseline\";"),
+					Label:      "TestClassBaseline",
+					InsertText: new("import { TestClassBaseline } from \"./baseline\";"),
 					Data: &lsproto.CompletionItemData{
 						AutoImport: &lsproto.AutoImportFix{
 							ModuleSpecifier: "./baseline",
@@ -52,8 +52,8 @@ import /**/`
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:		"TestClassExportList",
-					InsertText:	new("import { TestClassExportList } from \"./exportList\";"),
+					Label:      "TestClassExportList",
+					InsertText: new("import { TestClassExportList } from \"./exportList\";"),
 					Data: &lsproto.CompletionItemData{
 						AutoImport: &lsproto.AutoImportFix{
 							ModuleSpecifier: "./exportList",
@@ -61,8 +61,8 @@ import /**/`
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:		"TestClassReExport",
-					InsertText:	new("import { TestClassReExport } from \"./reExport\";"),
+					Label:      "TestClassReExport",
+					InsertText: new("import { TestClassReExport } from \"./reExport\";"),
 					Data: &lsproto.CompletionItemData{
 						AutoImport: &lsproto.AutoImportFix{
 							ModuleSpecifier: "./reExport",
@@ -70,8 +70,8 @@ import /**/`
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:		"TestDefaultClass",
-					InsertText:	new("import TestDefaultClass from \"./default\";"),
+					Label:      "TestDefaultClass",
+					InsertText: new("import TestDefaultClass from \"./default\";"),
 					Data: &lsproto.CompletionItemData{
 						AutoImport: &lsproto.AutoImportFix{
 							ModuleSpecifier: "./default",

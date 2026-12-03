@@ -12,16 +12,16 @@ import (
 func TestTranspileConditionalOptions(t *testing.T) {
 	t.Parallel()
 	for _, mode := range []struct {
-		declaration	bool
-		wantMap		core.Tristate
+		declaration bool
+		wantMap     core.Tristate
 	}{
 		{false, core.TSFalse},
 		{true, core.TSTrue},
 	} {
 		for _, test := range []struct {
-			verbatim	core.Tristate
-			isolated	core.Tristate
-			want		core.Tristate
+			verbatim core.Tristate
+			isolated core.Tristate
+			want     core.Tristate
 		}{
 			{core.TSUnknown, core.TSUnknown, core.TSTrue},
 			{core.TSFalse, core.TSFalse, core.TSTrue},
@@ -30,9 +30,9 @@ func TestTranspileConditionalOptions(t *testing.T) {
 			{core.TSTrue, core.TSTrue, core.TSTrue},
 		} {
 			options := &core.CompilerOptions{
-				VerbatimModuleSyntax:	test.verbatim,
-				IsolatedModules:	test.isolated,
-				DeclarationMap:		core.TSTrue,
+				VerbatimModuleSyntax: test.verbatim,
+				IsolatedModules:      test.isolated,
+				DeclarationMap:       core.TSTrue,
 			}
 			setOptionsForTranspile(options, mode.declaration)
 			if options.IsolatedModules != test.want || options.DeclarationMap != mode.wantMap {
@@ -57,20 +57,20 @@ func TestTranspileClearsInapplicableOptions(t *testing.T) {
 			t.Parallel()
 
 			options := &core.CompilerOptions{
-				Incremental:			core.TSTrue,
-				Declaration:			core.TSTrue,
-				EmitDeclarationOnly:		core.TSTrue,
-				NoEmit:				core.TSTrue,
-				Lib:				[]string{"missing.d.ts"},
-				OutFile:			"/other/output.js",
-				Composite:			core.TSTrue,
-				TsBuildInfoFile:		"/other/buildinfo",
-				Paths:				collections.NewOrderedMapFromList([]collections.MapEntry[string, []string]{{Key: "*", Value: []string{"/missing/*"}}}),
-				RootDirs:			[]tspath.RootedDirectoryPath{"/missing"},
-				Types:				[]string{"missing"},
-				AllowImportingTsExtensions:	core.TSTrue,
-				NoEmitOnError:			core.TSTrue,
-				DeclarationDir:			"/other/declarations",
+				Incremental:                core.TSTrue,
+				Declaration:                core.TSTrue,
+				EmitDeclarationOnly:        core.TSTrue,
+				NoEmit:                     core.TSTrue,
+				Lib:                        []string{"missing.d.ts"},
+				OutFile:                    "/other/output.js",
+				Composite:                  core.TSTrue,
+				TsBuildInfoFile:            "/other/buildinfo",
+				Paths:                      collections.NewOrderedMapFromList([]collections.MapEntry[string, []string]{{Key: "*", Value: []string{"/missing/*"}}}),
+				RootDirs:                   []tspath.RootedDirectoryPath{"/missing"},
+				Types:                      []string{"missing"},
+				AllowImportingTsExtensions: core.TSTrue,
+				NoEmitOnError:              core.TSTrue,
+				DeclarationDir:             "/other/declarations",
 			}
 			before := options.Clone()
 			const source = "export const value: number = 1;"

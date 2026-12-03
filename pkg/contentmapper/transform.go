@@ -12,8 +12,8 @@ import (
 
 // SourceFiles is the canonical output and its unnamed supplemental compiler inputs.
 type SourceFiles struct {
-	Canonical	*ast.SourceFile
-	Supplemental	[]*ast.SourceFile
+	Canonical    *ast.SourceFile
+	Supplemental []*ast.SourceFile
 }
 
 // TransformAndParse runs the given content mapper's transform for a content-mapped source file and
@@ -34,8 +34,8 @@ func TransformAndParse(
 		return SourceFiles{}, NewTransformError(TransformErrorKindProject, err)
 	}
 	result, err := project.Transform(mapper, Request{
-		FileName:	parseOptions.FileName,
-		Content:	content,
+		FileName: parseOptions.FileName,
+		Content:  content,
 	})
 	if err != nil {
 		return SourceFiles{}, err
@@ -95,26 +95,26 @@ func ParseResult(parseOptions ast.SourceFileParseOptions, content string, mapper
 	}
 	mapperIdentity := mapper.Identity()
 	sourceFile.SetContentMapperInfo(ast.ContentMapperSourceFileInfo{
-		ContentMapper:			mapperIdentity,
-		TransformIdentity:		transformIdentity,
-		ParseOptions:			baseParseOptions,
-		VirtualFileName:		virtualFileName,
-		OriginalText:			content,
-		SpanMap:			result.Mappings,
-		DiagnosticDirectives:		result.DiagnosticDirectives,
-		SupplementalSourceFiles:	files.Supplemental,
+		ContentMapper:           mapperIdentity,
+		TransformIdentity:       transformIdentity,
+		ParseOptions:            baseParseOptions,
+		VirtualFileName:         virtualFileName,
+		OriginalText:            content,
+		SpanMap:                 result.Mappings,
+		DiagnosticDirectives:    result.DiagnosticDirectives,
+		SupplementalSourceFiles: files.Supplemental,
 	})
 	for i, file := range files.Supplemental {
 		supplemental := result.Supplemental[i]
 		file.SetContentMapperInfo(ast.ContentMapperSourceFileInfo{
-			ContentMapper:		mapperIdentity,
-			TransformIdentity:	transformIdentity,
-			ParseOptions:		baseParseOptions,
-			VirtualFileName:	file.FileName(),
-			OriginalText:		content,
-			SpanMap:		supplemental.Mappings,
-			DiagnosticDirectives:	supplemental.DiagnosticDirectives,
-			CanonicalSourceFile:	sourceFile,
+			ContentMapper:        mapperIdentity,
+			TransformIdentity:    transformIdentity,
+			ParseOptions:         baseParseOptions,
+			VirtualFileName:      file.FileName(),
+			OriginalText:         content,
+			SpanMap:              supplemental.Mappings,
+			DiagnosticDirectives: supplemental.DiagnosticDirectives,
+			CanonicalSourceFile:  sourceFile,
 		})
 	}
 	return files, nil

@@ -29,20 +29,20 @@ export default abstract class ExpressionParser extends Tokenizer {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"errorBuilder",
-					InsertText:	new("errorBuilder(): (pos: number, lineStart: number, curLine: number) => void {\n}"),
-					FilterText:	new("errorBuilder"),
+					Label:      "errorBuilder",
+					InsertText: new("errorBuilder(): (pos: number, lineStart: number, curLine: number) => void {\n}"),
+					FilterText: new("errorBuilder"),
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
+		UserPreferences: &lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
 	})
 }

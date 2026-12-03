@@ -11,12 +11,12 @@ import (
 
 type ChangeTrackerWriter struct {
 	textWriter
-	lastNonTriviaPosition	int
-	pos			map[triviaPositionKey]int
-	end			map[triviaPositionKey]int
+	lastNonTriviaPosition int
+	pos                   map[triviaPositionKey]int
+	end                   map[triviaPositionKey]int
 }
 
-type triviaPositionKey interface {	// *astNode | *ast.NodeList
+type triviaPositionKey interface { // *astNode | *ast.NodeList
 	Pos() int
 	End() int
 }
@@ -27,10 +27,10 @@ func NewChangeTrackerWriter(newline string, indentSize int) *ChangeTrackerWriter
 		indentSize = defaultIndentSize
 	}
 	ctw := &ChangeTrackerWriter{
-		newLine:	newline, indentSize: indentSize,
-		lastNonTriviaPosition:	0,
-		pos:			map[triviaPositionKey]int{},
-		end:			map[triviaPositionKey]int{},
+		newLine: newline, indentSize: indentSize,
+		lastNonTriviaPosition: 0,
+		pos:                   map[triviaPositionKey]int{},
+		end:                   map[triviaPositionKey]int{},
 	}
 	ctw.textWriter.Clear()
 	return ctw
@@ -107,12 +107,12 @@ func (ct *ChangeTrackerWriter) setLastNonTriviaPosition(s string, force bool) {
 func (ct *ChangeTrackerWriter) AssignPositionsToNode(node *ast.Node, factory *ast.NodeFactory) *ast.Node {
 	var visitor *ast.NodeVisitor
 	visitor = &ast.NodeVisitor{
-		Visit:		func(n *ast.Node) *ast.Node { return ct.assignPositionsToNodeWorker(n, visitor) },
-		Factory:	factory,
+		Visit:   func(n *ast.Node) *ast.Node { return ct.assignPositionsToNodeWorker(n, visitor) },
+		Factory: factory,
 		Hooks: ast.NodeVisitorHooks{
-			VisitNode:	ct.assignPositionsToNodeWorker,
-			VisitNodes:	ct.assignPositionsToNodeArray,
-			VisitToken:	ct.assignPositionsToNodeWorker,
+			VisitNode:  ct.assignPositionsToNodeWorker,
+			VisitNodes: ct.assignPositionsToNodeArray,
+			VisitToken: ct.assignPositionsToNodeWorker,
 			VisitModifiers: func(modifiers *ast.ModifierList, v *ast.NodeVisitor) *ast.ModifierList {
 				if modifiers != nil {
 					newNodeList := ct.assignPositionsToNodeArray(&modifiers.NodeList, v)
@@ -182,7 +182,7 @@ func (ct *ChangeTrackerWriter) WriteTrailingSemicolon(text string) {
 	ct.textWriter.WriteTrailingSemicolon(text)
 	ct.setLastNonTriviaPosition(text, false)
 }
-func (ct *ChangeTrackerWriter) WriteComment(text string)	{ ct.textWriter.WriteComment(text) }
+func (ct *ChangeTrackerWriter) WriteComment(text string) { ct.textWriter.WriteComment(text) }
 func (ct *ChangeTrackerWriter) WriteKeyword(text string) {
 	ct.textWriter.WriteKeyword(text)
 	ct.setLastNonTriviaPosition(text, false)
@@ -222,12 +222,12 @@ func (ct *ChangeTrackerWriter) WriteSymbol(text string, symbol *ast.Symbol) {
 	ct.textWriter.WriteSymbol(text, symbol)
 	ct.setLastNonTriviaPosition(text, false)
 }
-func (ct *ChangeTrackerWriter) WriteLine()			{ ct.textWriter.WriteLine() }
-func (ct *ChangeTrackerWriter) WriteLineForce(force bool)	{ ct.textWriter.WriteLineForce(force) }
-func (ct *ChangeTrackerWriter) IncreaseIndent()			{ ct.textWriter.IncreaseIndent() }
-func (ct *ChangeTrackerWriter) DecreaseIndent()			{ ct.textWriter.DecreaseIndent() }
-func (ct *ChangeTrackerWriter) Clear()				{ ct.textWriter.Clear(); ct.lastNonTriviaPosition = 0 }
-func (ct *ChangeTrackerWriter) String() string			{ return ct.textWriter.String() }
+func (ct *ChangeTrackerWriter) WriteLine()                { ct.textWriter.WriteLine() }
+func (ct *ChangeTrackerWriter) WriteLineForce(force bool) { ct.textWriter.WriteLineForce(force) }
+func (ct *ChangeTrackerWriter) IncreaseIndent()           { ct.textWriter.IncreaseIndent() }
+func (ct *ChangeTrackerWriter) DecreaseIndent()           { ct.textWriter.DecreaseIndent() }
+func (ct *ChangeTrackerWriter) Clear()                    { ct.textWriter.Clear(); ct.lastNonTriviaPosition = 0 }
+func (ct *ChangeTrackerWriter) String() string            { return ct.textWriter.String() }
 func (ct *ChangeTrackerWriter) RawWrite(s string) {
 	ct.textWriter.RawWrite(s)
 	ct.setLastNonTriviaPosition(s, false)
@@ -237,13 +237,13 @@ func (ct *ChangeTrackerWriter) WriteLiteral(s string) {
 	ct.textWriter.WriteLiteral(s)
 	ct.setLastNonTriviaPosition(s, true)
 }
-func (ct *ChangeTrackerWriter) GetTextPos() int			{ return ct.textWriter.GetTextPos() }
-func (ct *ChangeTrackerWriter) GetLine() int			{ return ct.textWriter.GetLine() }
-func (ct *ChangeTrackerWriter) GetColumn() core.UTF16Offset	{ return ct.textWriter.GetColumn() }
-func (ct *ChangeTrackerWriter) GetIndent() int			{ return ct.textWriter.GetIndent() }
-func (ct *ChangeTrackerWriter) IsAtStartOfLine() bool		{ return ct.textWriter.IsAtStartOfLine() }
+func (ct *ChangeTrackerWriter) GetTextPos() int             { return ct.textWriter.GetTextPos() }
+func (ct *ChangeTrackerWriter) GetLine() int                { return ct.textWriter.GetLine() }
+func (ct *ChangeTrackerWriter) GetColumn() core.UTF16Offset { return ct.textWriter.GetColumn() }
+func (ct *ChangeTrackerWriter) GetIndent() int              { return ct.textWriter.GetIndent() }
+func (ct *ChangeTrackerWriter) IsAtStartOfLine() bool       { return ct.textWriter.IsAtStartOfLine() }
 
-func (ct *ChangeTrackerWriter) HasTrailingComment() bool	{ return ct.textWriter.HasTrailingComment() }
+func (ct *ChangeTrackerWriter) HasTrailingComment() bool { return ct.textWriter.HasTrailingComment() }
 
 func (ct *ChangeTrackerWriter) HasTrailingWhitespace() bool {
 	return ct.textWriter.HasTrailingWhitespace()

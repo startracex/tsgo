@@ -38,8 +38,8 @@ card.se/*incoming*/ttings;
 
 	propertyCompletions := func(items ...fourslash.CompletionsExpectedItem) *fourslash.CompletionsExpectedList {
 		return &fourslash.CompletionsExpectedList{
-			ItemDefaults:	&fourslash.CompletionsExpectedItemDefaults{CommitCharacters: &DefaultCommitCharacters, EditRange: Ignored},
-			Items:		&fourslash.CompletionsExpectedItems{Includes: items},
+			ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{CommitCharacters: &DefaultCommitCharacters, EditRange: Ignored},
+			Items:        &fourslash.CompletionsExpectedItems{Includes: items},
 		}
 	}
 	f.VerifyCompletions(t, "exact", propertyCompletions("title"))
@@ -64,8 +64,8 @@ settings./*boundary*/</script>
 	defer done()
 
 	f.VerifyCompletions(t, "boundary", &fourslash.CompletionsExpectedList{
-		ItemDefaults:	&fourslash.CompletionsExpectedItemDefaults{CommitCharacters: &DefaultCommitCharacters, EditRange: Ignored},
-		Items:		&fourslash.CompletionsExpectedItems{Includes: []fourslash.CompletionsExpectedItem{"color", "size"}},
+		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{CommitCharacters: &DefaultCommitCharacters, EditRange: Ignored},
+		Items:        &fourslash.CompletionsExpectedItems{Includes: []fourslash.CompletionsExpectedItem{"color", "size"}},
 	})
 }
 
@@ -80,13 +80,13 @@ export const foo = 1;
 
 	f.VerifyCompletions(t, "completion", &fourslash.CompletionsExpectedList{
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
+			CommitCharacters: &DefaultCommitCharacters,
 			EditRange: &fourslash.EditRange{
-				Insert:		f.Ranges()[0],
-				Replace:	f.Ranges()[0],
+				Insert:  f.Ranges()[0],
+				Replace: f.Ranges()[0],
 			},
 		},
-		Items:	&fourslash.CompletionsExpectedItems{Includes: []fourslash.CompletionsExpectedItem{"foo"}},
+		Items: &fourslash.CompletionsExpectedItems{Includes: []fourslash.CompletionsExpectedItem{"foo"}},
 	})
 }
 
@@ -129,28 +129,28 @@ import {} from "./[|/*loadedPath*/Lo|]";
 import {} from "./[|/*unloadedPath*/Un|]";
 `
 	f, done := fourslash.NewFourslashWithOptions(t, content, &fourslash.FourslashOptions{
-		ContentMapperSpawner:	contentmappertest.NewSpawner(),
-		RunExternalCode:	true,
+		ContentMapperSpawner: contentmappertest.NewSpawner(),
+		RunExternalCode:      true,
 	})
 	defer done()
 
 	pathCompletion := func(label string, rangeIndex int) *fourslash.CompletionsExpectedList {
 		return &fourslash.CompletionsExpectedList{
-			IsIncomplete:	false,
+			IsIncomplete: false,
 			ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-				CommitCharacters:	&[]string{},
-				EditRange:		Ignored,
+				CommitCharacters: &[]string{},
+				EditRange:        Ignored,
 			},
 			Items: &fourslash.CompletionsExpectedItems{
 				Includes: []fourslash.CompletionsExpectedItem{
 					&lsproto.CompletionItem{
-						Label:	label,
-						Detail:	new(label),
-						Kind:	new(lsproto.CompletionItemKindFile),
+						Label:  label,
+						Detail: new(label),
+						Kind:   new(lsproto.CompletionItemKindFile),
 						TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 							TextEdit: &lsproto.TextEdit{
-								NewText:	label,
-								Range:		f.Ranges()[rangeIndex].LSRange,
+								NewText: label,
+								Range:   f.Ranges()[rangeIndex].LSRange,
 							},
 						},
 					},

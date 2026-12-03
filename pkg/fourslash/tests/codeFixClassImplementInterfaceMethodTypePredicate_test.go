@@ -19,7 +19,7 @@ class C implements I {}`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Implement interface 'I'",
+		Description: "Implement interface 'I'",
 		NewFileContent: `interface I {
     f(i: any): i is I;
     f(): this is I;
@@ -32,6 +32,6 @@ class C implements I {
         throw new Error("Method not implemented.");
     }
 }`,
-		Index:	0,
+		Index: 0,
 	})
 }

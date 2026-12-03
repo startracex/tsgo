@@ -89,36 +89,36 @@ switch (z) {
 	defer done()
 
 	f.VerifyCompletions(t, "1", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:			"case E.B: ...",
-					InsertText:		new("case E.B:$1"),
-					SortText:		new(string(ls.SortTextGlobalsOrKeywords)),
-					InsertTextFormat:	new(lsproto.InsertTextFormatSnippet),
+					Label:            "case E.B: ...",
+					InsertText:       new("case E.B:$1"),
+					SortText:         new(string(ls.SortTextGlobalsOrKeywords)),
+					InsertTextFormat: new(lsproto.InsertTextFormatSnippet),
 				},
 			},
 		},
 	})
 
 	f.VerifyCompletions(t, "2", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:			`case "2": ...`,
-					InsertText:		new(`case "2":$1`),
-					SortText:		new(string(ls.SortTextGlobalsOrKeywords)),
-					InsertTextFormat:	new(lsproto.InsertTextFormatSnippet),
+					Label:            `case "2": ...`,
+					InsertText:       new(`case "2":$1`),
+					SortText:         new(string(ls.SortTextGlobalsOrKeywords)),
+					InsertTextFormat: new(lsproto.InsertTextFormatSnippet),
 				},
 			},
 		},
@@ -126,54 +126,54 @@ switch (z) {
 
 	// F.A and F.B (no C because C's value is the same as A's)
 	f.VerifyCompletions(t, "3", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:			"case F.A: ...",
-					InsertText:		new("case F.A:$1\ncase F.B:$2"),
-					SortText:		new(string(ls.SortTextGlobalsOrKeywords)),
-					InsertTextFormat:	new(lsproto.InsertTextFormatSnippet),
+					Label:            "case F.A: ...",
+					InsertText:       new("case F.A:$1\ncase F.B:$2"),
+					SortText:         new(string(ls.SortTextGlobalsOrKeywords)),
+					InsertTextFormat: new(lsproto.InsertTextFormatSnippet),
 				},
 			},
 		},
 	})
 
 	f.VerifyCompletions(t, "4", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:			"case G.C: ...",
-					InsertText:		new("case G.C:$1\ncase G.D:$2\ncase G.E:$3\ncase G.DorE:$4"),
-					SortText:		new(string(ls.SortTextGlobalsOrKeywords)),
-					InsertTextFormat:	new(lsproto.InsertTextFormatSnippet),
+					Label:            "case G.C: ...",
+					InsertText:       new("case G.C:$1\ncase G.D:$2\ncase G.E:$3\ncase G.DorE:$4"),
+					SortText:         new(string(ls.SortTextGlobalsOrKeywords)),
+					InsertTextFormat: new(lsproto.InsertTextFormatSnippet),
 				},
 			},
 		},
 	})
 
 	f.VerifyCompletions(t, "5", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:			"case G.D: ...",
-					InsertText:		new("case G.D:$1\ncase G.E:$2\ncase G.DorE:$3"),
-					SortText:		new(string(ls.SortTextGlobalsOrKeywords)),
-					InsertTextFormat:	new(lsproto.InsertTextFormatSnippet),
+					Label:            "case G.D: ...",
+					InsertText:       new("case G.D:$1\ncase G.E:$2\ncase G.DorE:$3"),
+					SortText:         new(string(ls.SortTextGlobalsOrKeywords)),
+					InsertTextFormat: new(lsproto.InsertTextFormatSnippet),
 				},
 			},
 		},
@@ -181,10 +181,10 @@ switch (z) {
 
 	// No exhaustive case completion offered here because the switch is already exhaustive
 	f.VerifyCompletions(t, "6", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: append(

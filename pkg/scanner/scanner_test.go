@@ -28,9 +28,9 @@ func TestNormalizeJSDocTypeSourceText(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		name		string
-		text		string
-		expectedLines	[]string
+		name          string
+		text          string
+		expectedLines []string
 	}{
 		{name: "single line", text: " \t* \tFoo", expectedLines: []string{"Foo"}},
 		{name: "ECMAScript line breaks", text: "Foo\r\n * Bar\r\t* Baz\u2028 * Qux\u2029* Quux", expectedLines: []string{"Foo", "Bar", "Baz", "Qux", "Quux"}},
@@ -66,9 +66,9 @@ func TestIsJSDocTypeExpressionOrChild(t *testing.T) {
 	jsDocTagChild := node(factory.NewIdentifier("T"), ast.NodeFlagsJSDoc, jsDocTag)
 
 	tests := []struct {
-		name		string
-		node		*ast.Node
-		expected	bool
+		name     string
+		node     *ast.Node
+		expected bool
 	}{
 		{name: "type expression", node: factory.NewJSDocTypeExpression(ordinaryType), expected: true},
 		{name: "JSDoc type", node: jsDocType, expected: true},
@@ -114,9 +114,9 @@ func TestConflictMarkerLineStart(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		name		string
-		prefix		string
-		expected	bool
+		name     string
+		prefix   string
+		expected bool
 	}{
 		{name: "start of file", expected: true},
 		{name: "line feed", prefix: "\n", expected: true},
@@ -174,12 +174,12 @@ func TestLookupKeywordMatchesKeywordMap(t *testing.T) {
 func TestRegExpLiteralReplacementCharacterInClassRange(t *testing.T) {
 	t.Parallel()
 
-	fffd := string(utf8.RuneError)	// U+FFFD, encoded as the 3-byte UTF-8 sequence
+	fffd := string(utf8.RuneError) // U+FFFD, encoded as the 3-byte UTF-8 sequence
 	assert.Equal(t, len(fffd), 3)
 
 	tests := []struct {
-		name	string
-		text	string
+		name string
+		text string
 	}{
 		{name: "range ending in literal U+FFFD", text: `export const r = /[\uFFF9-` + fffd + `]/;`},
 		{name: "range ending in literal U+FFFD with u flag", text: `export const r = /[\uFFF9-` + fffd + `]/u;`},

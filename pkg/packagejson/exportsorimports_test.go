@@ -19,8 +19,8 @@ func TestExports(t *testing.T) {
 
 func testExports(t *testing.T, unmarshal func([]byte, any) error) {
 	type Exports struct {
-		Imports	packagejson.ExportsOrImports	`json:"imports"`
-		Exports	packagejson.ExportsOrImports	`json:"exports"`
+		Imports packagejson.ExportsOrImports `json:"imports"`
+		Exports packagejson.ExportsOrImports `json:"exports"`
 	}
 
 	var e Exports

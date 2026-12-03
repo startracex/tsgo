@@ -16,9 +16,9 @@ func TestProcessChanges(t *testing.T) {
 	// Helper to create test overlayFS
 	createOverlayFS := func() *overlayFS {
 		testFS := vfstest.FromMap(map[string]string{
-			"/test1.ts":	"// existing content",
-			"/test2.ts":	"// existing content",
-			"/script":	"// extensionless content",
+			"/test1.ts": "// existing content",
+			"/test2.ts": "// existing content",
+			"/script":   "// extensionless content",
 		}, tspath.CaseInsensitive /* caseSensitivity */)
 		return newOverlayFS(
 			testFS,
@@ -29,8 +29,8 @@ func TestProcessChanges(t *testing.T) {
 
 	// Test URI constants
 	const (
-		testURI1	= lsproto.DocumentUri("file:///test1.ts")
-		testURI2	= lsproto.DocumentUri("file:///test2.ts")
+		testURI1 = lsproto.DocumentUri("file:///test1.ts")
+		testURI2 = lsproto.DocumentUri("file:///test2.ts")
 	)
 
 	t.Run("multiple opens should panic", func(t *testing.T) {
@@ -39,18 +39,18 @@ func TestProcessChanges(t *testing.T) {
 
 		changes := []FileChange{
 			{
-				Kind:		FileChangeKindOpen,
-				URI:		testURI1,
-				Version:	1,
-				Content:	"const x = 1;",
-				LanguageKind:	lsproto.LanguageKindTypeScript,
+				Kind:         FileChangeKindOpen,
+				URI:          testURI1,
+				Version:      1,
+				Content:      "const x = 1;",
+				LanguageKind: lsproto.LanguageKindTypeScript,
 			},
 			{
-				Kind:		FileChangeKindOpen,
-				URI:		testURI2,
-				Version:	1,
-				Content:	"const y = 2;",
-				LanguageKind:	lsproto.LanguageKindTypeScript,
+				Kind:         FileChangeKindOpen,
+				URI:          testURI2,
+				Version:      1,
+				Content:      "const y = 2;",
+				LanguageKind: lsproto.LanguageKindTypeScript,
 			},
 		}
 
@@ -71,12 +71,12 @@ func TestProcessChanges(t *testing.T) {
 
 		changes := []FileChange{
 			{
-				Kind:	FileChangeKindWatchCreate,
-				URI:	testURI1,
+				Kind: FileChangeKindWatchCreate,
+				URI:  testURI1,
 			},
 			{
-				Kind:	FileChangeKindWatchDelete,
-				URI:	testURI1,
+				Kind: FileChangeKindWatchDelete,
+				URI:  testURI1,
 			},
 		}
 
@@ -90,12 +90,12 @@ func TestProcessChanges(t *testing.T) {
 
 		changes := []FileChange{
 			{
-				Kind:	FileChangeKindWatchDelete,
-				URI:	testURI1,
+				Kind: FileChangeKindWatchDelete,
+				URI:  testURI1,
 			},
 			{
-				Kind:	FileChangeKindWatchCreate,
-				URI:	testURI1,
+				Kind: FileChangeKindWatchCreate,
+				URI:  testURI1,
 			},
 		}
 
@@ -112,16 +112,16 @@ func TestProcessChanges(t *testing.T) {
 
 		changes := []FileChange{
 			{
-				Kind:	FileChangeKindWatchChange,
-				URI:	testURI1,
+				Kind: FileChangeKindWatchChange,
+				URI:  testURI1,
 			},
 			{
-				Kind:	FileChangeKindWatchChange,
-				URI:	testURI1,
+				Kind: FileChangeKindWatchChange,
+				URI:  testURI1,
 			},
 			{
-				Kind:	FileChangeKindWatchChange,
-				URI:	testURI1,
+				Kind: FileChangeKindWatchChange,
+				URI:  testURI1,
 			},
 		}
 
@@ -139,19 +139,19 @@ func TestProcessChanges(t *testing.T) {
 		// First create an overlay
 		fs.processChanges([]FileChange{
 			{
-				Kind:		FileChangeKindOpen,
-				URI:		testURI1,
-				Version:	1,
-				Content:	"const x = 1;",
-				LanguageKind:	lsproto.LanguageKindTypeScript,
+				Kind:         FileChangeKindOpen,
+				URI:          testURI1,
+				Version:      1,
+				Content:      "const x = 1;",
+				LanguageKind: lsproto.LanguageKindTypeScript,
 			},
 		})
 		// Then save
 		assert.NilError(t, fs.host.WriteFile(testURI1.FileName(), "const x = 1;"))
 		result, _ := fs.processChanges([]FileChange{
 			{
-				Kind:	FileChangeKindSave,
-				URI:	testURI1,
+				Kind: FileChangeKindSave,
+				URI:  testURI1,
 			},
 		})
 		assert.Equal(t, result.Changed.Len(), 0)
@@ -170,11 +170,11 @@ func TestProcessChanges(t *testing.T) {
 		const savedContent = "const x = 1;"
 		fs.processChanges([]FileChange{
 			{
-				Kind:		FileChangeKindOpen,
-				URI:		testURI1,
-				Version:	1,
-				Content:	savedContent,
-				LanguageKind:	lsproto.LanguageKindTypeScript,
+				Kind:         FileChangeKindOpen,
+				URI:          testURI1,
+				Version:      1,
+				Content:      savedContent,
+				LanguageKind: lsproto.LanguageKindTypeScript,
 			},
 		})
 		assert.NilError(t, fs.host.WriteFile(testURI1.FileName(), savedContent))
@@ -182,9 +182,9 @@ func TestProcessChanges(t *testing.T) {
 		result, _ := fs.processChanges([]FileChange{
 			{Kind: FileChangeKindSave, URI: testURI1},
 			{
-				Kind:		FileChangeKindChange,
-				URI:		testURI1,
-				Version:	2,
+				Kind:    FileChangeKindChange,
+				URI:     testURI1,
+				Version: 2,
 				Changes: []lsproto.TextDocumentContentChangePartialOrWholeDocument{{
 					WholeDocument: &lsproto.TextDocumentContentChangeWholeDocument{Text: "const x = 2;"},
 				}},
@@ -196,9 +196,9 @@ func TestProcessChanges(t *testing.T) {
 	})
 
 	for _, test := range []struct {
-		name		string
-		diskChange	FileChangeKind
-		transition	FileChangeKind
+		name       string
+		diskChange FileChangeKind
+		transition FileChangeKind
 	}{
 		{name: "watch then open", diskChange: FileChangeKindWatchChange, transition: FileChangeKindOpen},
 		{name: "save then reopen", diskChange: FileChangeKindSave, transition: FileChangeKindOpen},
@@ -210,11 +210,11 @@ func TestProcessChanges(t *testing.T) {
 			const savedContent = "const x = 1;"
 			if test.diskChange == FileChangeKindSave {
 				fs.processChanges([]FileChange{{
-					Kind:		FileChangeKindOpen,
-					URI:		testURI1,
-					Version:	1,
-					Content:	savedContent,
-					LanguageKind:	lsproto.LanguageKindTypeScript,
+					Kind:         FileChangeKindOpen,
+					URI:          testURI1,
+					Version:      1,
+					Content:      savedContent,
+					LanguageKind: lsproto.LanguageKindTypeScript,
 				}})
 			}
 			assert.NilError(t, fs.host.WriteFile(testURI1.FileName(), savedContent))
@@ -222,11 +222,11 @@ func TestProcessChanges(t *testing.T) {
 			result, _ := fs.processChanges([]FileChange{
 				{Kind: test.diskChange, URI: testURI1},
 				{
-					Kind:		test.transition,
-					URI:		testURI1,
-					Version:	2,
-					Content:	savedContent,
-					LanguageKind:	lsproto.LanguageKindTypeScript,
+					Kind:         test.transition,
+					URI:          testURI1,
+					Version:      2,
+					Content:      savedContent,
+					LanguageKind: lsproto.LanguageKindTypeScript,
 				},
 			})
 
@@ -242,11 +242,11 @@ func TestProcessChanges(t *testing.T) {
 
 		fs.processChanges([]FileChange{
 			{
-				Kind:		FileChangeKindOpen,
-				URI:		uri,
-				Version:	1,
-				Content:	"export const x = 1;",
-				LanguageKind:	lsproto.LanguageKind("mts"),
+				Kind:         FileChangeKindOpen,
+				URI:          uri,
+				Version:      1,
+				Content:      "export const x = 1;",
+				LanguageKind: lsproto.LanguageKind("mts"),
 			},
 		})
 
@@ -262,11 +262,11 @@ func TestProcessChanges(t *testing.T) {
 
 		fs.processChanges([]FileChange{
 			{
-				Kind:		FileChangeKindOpen,
-				URI:		uri,
-				Version:	1,
-				Content:	"const x = 1;",
-				LanguageKind:	lsproto.LanguageKind("plaintext"),
+				Kind:         FileChangeKindOpen,
+				URI:          uri,
+				Version:      1,
+				Content:      "const x = 1;",
+				LanguageKind: lsproto.LanguageKind("plaintext"),
 			},
 		})
 
@@ -291,11 +291,11 @@ func TestProcessChanges(t *testing.T) {
 		// First create an overlay
 		fs.processChanges([]FileChange{
 			{
-				Kind:		FileChangeKindOpen,
-				URI:		testURI1,
-				Version:	1,
-				Content:	"const x = 1;",
-				LanguageKind:	lsproto.LanguageKindTypeScript,
+				Kind:         FileChangeKindOpen,
+				URI:          testURI1,
+				Version:      1,
+				Content:      "const x = 1;",
+				LanguageKind: lsproto.LanguageKindTypeScript,
 			},
 		})
 		assert.Assert(t, !fs.GetFile(testURI1.FileName()).MatchesDiskText())
@@ -304,8 +304,8 @@ func TestProcessChanges(t *testing.T) {
 		assert.NilError(t, fs.host.WriteFile(testURI1.FileName(), "const x = 1;"))
 		fs.processChanges([]FileChange{
 			{
-				Kind:	FileChangeKindSave,
-				URI:	testURI1,
+				Kind: FileChangeKindSave,
+				URI:  testURI1,
 			},
 		})
 		assert.Assert(t, fs.GetFile(testURI1.FileName()).MatchesDiskText())
@@ -314,8 +314,8 @@ func TestProcessChanges(t *testing.T) {
 		assert.NilError(t, fs.host.WriteFile(testURI1.FileName(), "const x = 2;"))
 		result, _ := fs.processChanges([]FileChange{
 			{
-				Kind:	FileChangeKindWatchChange,
-				URI:	testURI1,
+				Kind: FileChangeKindWatchChange,
+				URI:  testURI1,
 			},
 		})
 		assert.Equal(t, result.Changed.Len(), 0)
@@ -326,18 +326,18 @@ func TestProcessChanges(t *testing.T) {
 	t.Run("save and watch create compare overlay with disk in either order", func(t *testing.T) {
 		t.Parallel()
 		for _, test := range []struct {
-			name	string
-			changes	[]FileChange
+			name    string
+			changes []FileChange
 		}{
 			{
-				name:	"save then create",
+				name: "save then create",
 				changes: []FileChange{
 					{Kind: FileChangeKindSave, URI: testURI1},
 					{Kind: FileChangeKindWatchCreate, URI: testURI1},
 				},
 			},
 			{
-				name:	"create then save",
+				name: "create then save",
 				changes: []FileChange{
 					{Kind: FileChangeKindWatchCreate, URI: testURI1},
 					{Kind: FileChangeKindSave, URI: testURI1},
@@ -350,11 +350,11 @@ func TestProcessChanges(t *testing.T) {
 				const overlayContent = "const value = 'overlay';"
 				fs.processChanges([]FileChange{
 					{
-						Kind:		FileChangeKindOpen,
-						URI:		testURI1,
-						Version:	1,
-						Content:	overlayContent,
-						LanguageKind:	lsproto.LanguageKindTypeScript,
+						Kind:         FileChangeKindOpen,
+						URI:          testURI1,
+						Version:      1,
+						Content:      overlayContent,
+						LanguageKind: lsproto.LanguageKindTypeScript,
 					},
 				})
 				assert.NilError(t, fs.host.WriteFile(testURI1.FileName(), "const value = 'disk';"))
@@ -378,8 +378,8 @@ func TestProcessChanges(t *testing.T) {
 		// that is not managed by the LSP server (e.g., package.json).
 		result, _ := fs.processChanges([]FileChange{
 			{
-				Kind:	FileChangeKindSave,
-				URI:	testURI1,
+				Kind: FileChangeKindSave,
+				URI:  testURI1,
 			},
 		})
 		// Should be treated as a disk change
@@ -392,24 +392,24 @@ func TestProcessChanges(t *testing.T) {
 
 		fs.processChanges([]FileChange{
 			{
-				Kind:		FileChangeKindOpen,
-				URI:		testURI1,
-				Version:	1,
-				Content:	"const x = 1;",
-				LanguageKind:	lsproto.LanguageKindTypeScript,
+				Kind:         FileChangeKindOpen,
+				URI:          testURI1,
+				Version:      1,
+				Content:      "const x = 1;",
+				LanguageKind: lsproto.LanguageKindTypeScript,
 			},
 		})
 		fs.processChanges([]FileChange{
 			{
-				Kind:	FileChangeKindClose,
-				URI:	testURI1,
+				Kind: FileChangeKindClose,
+				URI:  testURI1,
 			},
 		})
 
 		result, _ := fs.processChanges([]FileChange{
 			{
-				Kind:	FileChangeKindClose,
-				URI:	testURI1,
+				Kind: FileChangeKindClose,
+				URI:  testURI1,
 			},
 		})
 
@@ -417,9 +417,9 @@ func TestProcessChanges(t *testing.T) {
 
 		result, _ = fs.processChanges([]FileChange{
 			{
-				Kind:		FileChangeKindChange,
-				URI:		testURI1,
-				Version:	2,
+				Kind:    FileChangeKindChange,
+				URI:     testURI1,
+				Version: 2,
 				Changes: []lsproto.TextDocumentContentChangePartialOrWholeDocument{
 					{
 						WholeDocument: &lsproto.TextDocumentContentChangeWholeDocument{
@@ -440,26 +440,26 @@ func TestProcessChanges(t *testing.T) {
 		// First create an overlay
 		fs.processChanges([]FileChange{
 			{
-				Kind:		FileChangeKindOpen,
-				URI:		testURI1,
-				Version:	1,
-				Content:	"const x = 1;",
-				LanguageKind:	lsproto.LanguageKindTypeScript,
+				Kind:         FileChangeKindOpen,
+				URI:          testURI1,
+				Version:      1,
+				Content:      "const x = 1;",
+				LanguageKind: lsproto.LanguageKindTypeScript,
 			},
 		})
 
 		// Now close and reopen in the same batch (like Neovim does for file reload)
 		result, _ := fs.processChanges([]FileChange{
 			{
-				Kind:	FileChangeKindClose,
-				URI:	testURI1,
+				Kind: FileChangeKindClose,
+				URI:  testURI1,
 			},
 			{
-				Kind:		FileChangeKindOpen,
-				URI:		testURI1,
-				Version:	0,
-				Content:	"const x = 2;",
-				LanguageKind:	lsproto.LanguageKindTypeScript,
+				Kind:         FileChangeKindOpen,
+				URI:          testURI1,
+				Version:      0,
+				Content:      "const x = 2;",
+				LanguageKind: lsproto.LanguageKindTypeScript,
 			},
 		})
 

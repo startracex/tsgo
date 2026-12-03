@@ -59,7 +59,7 @@ func (l *LanguageService) ProvideCompletion(
 		file,
 		position,
 		triggerCharacter,
-		false,	/*includeSymbols*/
+		false, /*includeSymbols*/
 	)
 	if err != nil {
 		return lsproto.CompletionItemsOrListOrNull{}, err
@@ -92,7 +92,7 @@ func (l *LanguageService) filterContentMappedAutoImports(ctx context.Context, pr
 			l.FormatOptions(),
 			l.converters,
 			l.UserPreferences(),
-			false,	/*includeSymbolNameInDescription*/
+			false, /*includeSymbolNameInDescription*/
 		)
 		if !ok {
 			continue
@@ -110,14 +110,14 @@ func (l *LanguageService) GetCompletionsAtPosition(ctx context.Context, file *as
 
 type CompletionItem struct {
 	*lsproto.CompletionItem
-	Symbol	*ast.Symbol	// non-nil for symbol completions when IncludeSymbols is set; nil otherwise
+	Symbol *ast.Symbol // non-nil for symbol completions when IncludeSymbols is set; nil otherwise
 }
 
 type CompletionList struct {
-	IsIncomplete	bool
-	ItemDefaults	*lsproto.CompletionItemDefaults
-	ApplyKind	*lsproto.CompletionItemApplyKinds
-	Items		[]*CompletionItem
+	IsIncomplete bool
+	ItemDefaults *lsproto.CompletionItemDefaults
+	ApplyKind    *lsproto.CompletionItemApplyKinds
+	Items        []*CompletionItem
 }
 
 func ensureItemData(file *ast.SourceFile, pos int, list *lsproto.CompletionList) *lsproto.CompletionList {
@@ -127,10 +127,10 @@ func ensureItemData(file *ast.SourceFile, pos int, list *lsproto.CompletionList)
 	for _, item := range list.Items {
 		if item.Data == nil {
 			item.Data = &lsproto.CompletionItemData{
-				FileName:		file.OriginalFileName().AsString(),
-				Position:		int32(pos),
-				SupplementalFileIndex:	supplementalFileIndex(file),
-				Name:			item.Label,
+				FileName:              file.OriginalFileName().AsString(),
+				Position:              int32(pos),
+				SupplementalFileIndex: supplementalFileIndex(file),
+				Name:                  item.Label,
 			}
 		}
 	}
@@ -165,37 +165,37 @@ func sourceFileForSupplementalFileIndex(file *ast.SourceFile, index *int32) *ast
 type completionData = any
 
 type completionDataData struct {
-	symbols			[]*ast.Symbol
-	autoImports		[]*autoimport.FixAndExport
-	completionKind		CompletionKind
-	isInSnippetScope	bool
+	symbols          []*ast.Symbol
+	autoImports      []*autoimport.FixAndExport
+	completionKind   CompletionKind
+	isInSnippetScope bool
 	// Note that the presence of this alone doesn't mean that we need a conversion. Only do that if the completion is not an ordinary identifier.
-	propertyAccessToConvert		*ast.PropertyAccessExpressionNode
-	isNewIdentifierLocation		bool
-	location			*ast.Node
-	keywordFilters			KeywordCompletionFilters
-	literals			[]literalValue
-	symbolToOriginInfoMap		map[int]*symbolOriginInfo
-	symbolToSortTextMap		map[ast.SymbolId]SortText
-	recommendedCompletion		*ast.Symbol
-	previousToken			*ast.Node
-	contextToken			*ast.Node
-	jsxInitializer			jsxInitializer
-	insideJSDocTagTypeExpression	bool
-	isTypeOnlyLocation		bool
+	propertyAccessToConvert      *ast.PropertyAccessExpressionNode
+	isNewIdentifierLocation      bool
+	location                     *ast.Node
+	keywordFilters               KeywordCompletionFilters
+	literals                     []literalValue
+	symbolToOriginInfoMap        map[int]*symbolOriginInfo
+	symbolToSortTextMap          map[ast.SymbolId]SortText
+	recommendedCompletion        *ast.Symbol
+	previousToken                *ast.Node
+	contextToken                 *ast.Node
+	jsxInitializer               jsxInitializer
+	insideJSDocTagTypeExpression bool
+	isTypeOnlyLocation           bool
 	// In JSX tag name and attribute names, identifiers like "my-tag" or "aria-name" is valid identifier.
-	isJsxIdentifierExpected		bool
-	isRightOfOpenTag		bool
-	isRightOfDotOrQuestionDot	bool
-	importStatementCompletion	*importStatementCompletionInfo	// !!!
-	hasUnresolvedAutoImports	bool				// !!!
+	isJsxIdentifierExpected   bool
+	isRightOfOpenTag          bool
+	isRightOfDotOrQuestionDot bool
+	importStatementCompletion *importStatementCompletionInfo // !!!
+	hasUnresolvedAutoImports  bool                           // !!!
 	// flags CompletionInfoFlags // !!!
-	defaultCommitCharacters	[]string
+	defaultCommitCharacters []string
 }
 
 type completionDataKeyword struct {
-	keywordCompletions	[]*CompletionItem
-	isNewIdentifierLocation	bool
+	keywordCompletions      []*CompletionItem
+	isNewIdentifierLocation bool
 }
 
 type completionDataJSDocTagName struct{}
@@ -207,34 +207,34 @@ type completionDataJSDocParameterName struct {
 }
 
 type importStatementCompletionInfo struct {
-	isKeywordOnlyCompletion		bool
-	keywordCompletion		ast.Kind	// TokenKind
-	isNewIdentifierLocation		bool
-	isTopLevelTypeOnly		bool
-	couldBeTypeOnlyImportSpecifier	bool
-	replacementSpan			*lsproto.Range
+	isKeywordOnlyCompletion        bool
+	keywordCompletion              ast.Kind // TokenKind
+	isNewIdentifierLocation        bool
+	isTopLevelTypeOnly             bool
+	couldBeTypeOnlyImportSpecifier bool
+	replacementSpan                *lsproto.Range
 }
 
 // If we're after the `=` sign but no identifier has been typed yet,
 // value will be `true` but initializer will be `nil`.
 type jsxInitializer struct {
-	isInitializer	bool
-	initializer	*ast.IdentifierNode
+	isInitializer bool
+	initializer   *ast.IdentifierNode
 }
 
 type KeywordCompletionFilters int
 
 const (
-	KeywordCompletionFiltersNone				KeywordCompletionFilters	= iota	// No keywords
-	KeywordCompletionFiltersAll									// Every possible kewyord
-	KeywordCompletionFiltersClassElementKeywords							// Keywords inside class body
-	KeywordCompletionFiltersInterfaceElementKeywords						// Keywords inside interface body
-	KeywordCompletionFiltersConstructorParameterKeywords						// Keywords at constructor parameter
-	KeywordCompletionFiltersFunctionLikeBodyKeywords						// Keywords at function like body
+	KeywordCompletionFiltersNone                         KeywordCompletionFilters = iota // No keywords
+	KeywordCompletionFiltersAll                                                          // Every possible kewyord
+	KeywordCompletionFiltersClassElementKeywords                                         // Keywords inside class body
+	KeywordCompletionFiltersInterfaceElementKeywords                                     // Keywords inside interface body
+	KeywordCompletionFiltersConstructorParameterKeywords                                 // Keywords at constructor parameter
+	KeywordCompletionFiltersFunctionLikeBodyKeywords                                     // Keywords at function like body
 	KeywordCompletionFiltersTypeAssertionKeywords
 	KeywordCompletionFiltersTypeKeywords
-	KeywordCompletionFiltersTypeKeyword	// Literally just `type`
-	KeywordCompletionFiltersLast		= KeywordCompletionFiltersTypeKeyword
+	KeywordCompletionFiltersTypeKeyword // Literally just `type`
+	KeywordCompletionFiltersLast        = KeywordCompletionFiltersTypeKeyword
 )
 
 func keywordFiltersFromSyntaxKind(keywordCompletion ast.Kind) KeywordCompletionFilters {
@@ -249,7 +249,7 @@ func keywordFiltersFromSyntaxKind(keywordCompletion ast.Kind) KeywordCompletionF
 type CompletionKind int
 
 const (
-	CompletionKindNone	CompletionKind	= iota
+	CompletionKindNone CompletionKind = iota
 	CompletionKindObjectPropertyDeclaration
 	CompletionKindGlobal
 	CompletionKindPropertyAccess
@@ -270,15 +270,15 @@ var emptyCommitCharacters = []string{}
 type SortText string
 
 const (
-	SortTextLocalDeclarationPriority		SortText	= "10"
-	SortTextLocationPriority			SortText	= "11"
-	SortTextOptionalMember				SortText	= "12"
-	SortTextMemberDeclaredBySpreadAssignment	SortText	= "13"
-	SortTextSuggestedClassMembers			SortText	= "14"
-	SortTextGlobalsOrKeywords			SortText	= "15"
-	SortTextAutoImportSuggestions			SortText	= "16"
-	SortTextClassMemberSnippets			SortText	= "17"
-	SortTextJavascriptIdentifiers			SortText	= "18"
+	SortTextLocalDeclarationPriority         SortText = "10"
+	SortTextLocationPriority                 SortText = "11"
+	SortTextOptionalMember                   SortText = "12"
+	SortTextMemberDeclaredBySpreadAssignment SortText = "13"
+	SortTextSuggestedClassMembers            SortText = "14"
+	SortTextGlobalsOrKeywords                SortText = "15"
+	SortTextAutoImportSuggestions            SortText = "16"
+	SortTextClassMemberSnippets              SortText = "17"
+	SortTextJavascriptIdentifiers            SortText = "18"
 )
 
 func DeprecateSortText(original SortText) SortText {
@@ -296,7 +296,7 @@ func SortBelow(original SortText) SortText {
 type symbolOriginInfoKind int
 
 const (
-	symbolOriginInfoKindThisType	symbolOriginInfoKind	= 1 << iota
+	symbolOriginInfoKindThisType symbolOriginInfoKind = 1 << iota
 	symbolOriginInfoKindSymbolMember
 	symbolOriginInfoKindPromise
 	symbolOriginInfoKindNullable
@@ -307,10 +307,10 @@ const (
 )
 
 type symbolOriginInfo struct {
-	kind			symbolOriginInfoKind
-	isDefaultExport		bool
-	isFromPackageJson	bool
-	data			any
+	kind              symbolOriginInfoKind
+	isDefaultExport   bool
+	isFromPackageJson bool
+	data              any
 }
 
 func (origin *symbolOriginInfo) symbolName() string {
@@ -323,9 +323,9 @@ func (origin *symbolOriginInfo) symbolName() string {
 }
 
 type symbolOriginInfoObjectLiteralMethod struct {
-	insertText	string
-	labelDetails	*lsproto.CompletionItemLabelDetails
-	isSnippet	bool
+	insertText   string
+	labelDetails *lsproto.CompletionItemLabelDetails
+	isSnippet    bool
 }
 
 func (s *symbolOriginInfo) asObjectLiteralMethod() *symbolOriginInfoObjectLiteralMethod {
@@ -353,17 +353,17 @@ type completionSource string
 
 const (
 	// Completions that require `this.` insertion text.
-	completionSourceThisProperty	completionSource	= "ThisProperty/"
+	completionSourceThisProperty completionSource = "ThisProperty/"
 	// Auto-import that comes attached to a class member snippet.
-	completionSourceClassMemberSnippet	completionSource	= "ClassMemberSnippet/"
+	completionSourceClassMemberSnippet completionSource = "ClassMemberSnippet/"
 	// A type-only import that needs to be promoted in order to be used at the completion location.
-	completionSourceTypeOnlyAlias	completionSource	= "TypeOnlyAlias/"
+	completionSourceTypeOnlyAlias completionSource = "TypeOnlyAlias/"
 	// Auto-import that comes attached to an object literal method snippet.
-	completionSourceObjectLiteralMethodSnippet	completionSource	= "ObjectLiteralMethodSnippet/"
+	completionSourceObjectLiteralMethodSnippet completionSource = "ObjectLiteralMethodSnippet/"
 	// Case completions for switch statements.
-	completionSourceSwitchCases	completionSource	= "SwitchCases/"
+	completionSourceSwitchCases completionSource = "SwitchCases/"
 	// Completions for an object literal expression.
-	completionSourceObjectLiteralMemberWithComma	completionSource	= "ObjectLiteralMemberWithComma/"
+	completionSourceObjectLiteralMemberWithComma completionSource = "ObjectLiteralMemberWithComma/"
 )
 
 // Value is set to false for global variables or completions from external module exports,
@@ -376,7 +376,7 @@ type literalValue any
 type globalsSearch int
 
 const (
-	globalsSearchContinue	globalsSearch	= iota
+	globalsSearchContinue globalsSearch = iota
 	globalsSearchSuccess
 	globalsSearchFail
 )
@@ -392,10 +392,10 @@ func (l *CompletionList) toLSP() *lsproto.CompletionList {
 		}
 	}
 	return &lsproto.CompletionList{
-		IsIncomplete:	l.IsIncomplete,
-		ItemDefaults:	l.ItemDefaults,
-		ApplyKind:	l.ApplyKind,
-		Items:		items,
+		IsIncomplete: l.IsIncomplete,
+		ItemDefaults: l.ItemDefaults,
+		ApplyKind:    l.ApplyKind,
+		Items:        items,
 	}
 }
 
@@ -646,12 +646,12 @@ func (l *LanguageService) getCompletionData(
 				return &completionDataKeyword{
 					keywordCompletions: []*CompletionItem{{
 						CompletionItem: &lsproto.CompletionItem{
-							Label:		scanner.TokenToString(importStatementCompletionInfo.keywordCompletion),
-							Kind:		new(lsproto.CompletionItemKindKeyword),
-							SortText:	new(string(SortTextGlobalsOrKeywords)),
+							Label:    scanner.TokenToString(importStatementCompletionInfo.keywordCompletion),
+							Kind:     new(lsproto.CompletionItemKindKeyword),
+							SortText: new(string(SortTextGlobalsOrKeywords)),
 						},
 					}},
-					isNewIdentifierLocation:	importStatementCompletionInfo.isNewIdentifierLocation,
+					isNewIdentifierLocation: importStatementCompletionInfo.isNewIdentifierLocation,
 				}, nil
 			}
 			keywordFilters = keywordFiltersFromSyntaxKind(importStatementCompletionInfo.keywordCompletion)
@@ -823,7 +823,7 @@ func (l *LanguageService) getCompletionData(
 		})
 
 		if computedPropertyName != nil {
-			leftMostName := getLeftMostName(computedPropertyName.Expression())	// The completion is for `Symbol`, not `iterator`.
+			leftMostName := getLeftMostName(computedPropertyName.Expression()) // The completion is for `Symbol`, not `iterator`.
 			var nameSymbol *ast.Symbol
 			if leftMostName != nil {
 				nameSymbol = typeChecker.GetSymbolAtLocation(leftMostName)
@@ -868,7 +868,7 @@ func (l *LanguageService) getCompletionData(
 		if isRightOfQuestionDot && len(typeChecker.GetCallSignatures(t)) != 0 {
 			isNewIdentifierLocation = true
 			if defaultCommitCharacters == nil {
-				defaultCommitCharacters = slices.Clone(allCommitCharacters)	// Only invalid commit character here would be `(`.
+				defaultCommitCharacters = slices.Clone(allCommitCharacters) // Only invalid commit character here would be `(`.
 			}
 		}
 
@@ -1146,8 +1146,8 @@ func (l *LanguageService) getCompletionData(
 					func(propertySymbol *ast.Symbol) bool {
 						return typeChecker.IsPropertyAccessible(
 							objectLikeContainer,
-							false,	/*isSuper*/
-							false,	/*isWrite*/
+							false, /*isSuper*/
+							false, /*isWrite*/
 							typeForObject,
 							propertySymbol,
 						)
@@ -1516,8 +1516,8 @@ func (l *LanguageService) getCompletionData(
 					declaration.Name() != nil &&
 					ast.IsComputedPropertyName(declaration.Name()) {
 					origin := &symbolOriginInfo{
-						kind:	symbolOriginInfoKindComputedPropertyName,
-						data:	&symbolOriginInfoComputedPropertyName{symbolName: typeChecker.SymbolToString(symbol)},
+						kind: symbolOriginInfoKindComputedPropertyName,
+						data: &symbolOriginInfoComputedPropertyName{symbolName: typeChecker.SymbolToString(symbol)},
 					}
 					symbolToOriginInfoMap[index] = origin
 				}
@@ -1638,8 +1638,8 @@ func (l *LanguageService) getCompletionData(
 				typeOnlyAliasDeclaration := core.Find(symbol.Declarations(), ast.IsTypeOnlyImportDeclaration)
 				if typeOnlyAliasDeclaration != nil {
 					origin := &symbolOriginInfo{
-						kind:	symbolOriginInfoKindTypeOnlyAlias,
-						data:	&symbolOriginInfoTypeOnlyAlias{declaration: typeOnlyAliasDeclaration},
+						kind: symbolOriginInfoKindTypeOnlyAlias,
+						data: &symbolOriginInfoTypeOnlyAlias{declaration: typeOnlyAliasDeclaration},
 					}
 					symbolToOriginInfoMap[index] = origin
 				}
@@ -1650,7 +1650,7 @@ func (l *LanguageService) getCompletionData(
 		if scopeNode.Kind != ast.KindSourceFile {
 			thisType := typeChecker.TryGetThisTypeAtEx(
 				scopeNode,
-				false,	/*includeGlobalThis*/
+				false, /*includeGlobalThis*/
 				core.IfElse(ast.IsClassLike(scopeNode.Parent), scopeNode, nil),
 			)
 			if thisType != nil && !isProbablyGlobalType(thisType, file, typeChecker) {
@@ -1774,29 +1774,29 @@ func (l *LanguageService) getCompletionData(
 	}
 
 	return &completionDataData{
-		symbols:			symbols,
-		autoImports:			autoImports,
-		completionKind:			completionKind,
-		isInSnippetScope:		isInSnippetScope,
-		propertyAccessToConvert:	propertyAccessToConvert,
-		isNewIdentifierLocation:	isNewIdentifierLocation,
-		location:			location,
-		keywordFilters:			keywordFilters,
-		literals:			literals,
-		symbolToOriginInfoMap:		symbolToOriginInfoMap,
-		symbolToSortTextMap:		symbolToSortTextMap,
-		recommendedCompletion:		recommendedCompletion,
-		previousToken:			previousToken,
-		contextToken:			contextToken,
-		jsxInitializer:			jsxInitializer,
-		insideJSDocTagTypeExpression:	insideJSDocTagTypeExpression,
-		isTypeOnlyLocation:		isTypeOnlyLocation,
-		isJsxIdentifierExpected:	isJsxIdentifierExpected,
-		isRightOfOpenTag:		isRightOfOpenTag,
-		isRightOfDotOrQuestionDot:	isRightOfDot || isRightOfQuestionDot,
-		importStatementCompletion:	importStatementCompletion,
-		hasUnresolvedAutoImports:	hasUnresolvedAutoImports,
-		defaultCommitCharacters:	defaultCommitCharacters,
+		symbols:                      symbols,
+		autoImports:                  autoImports,
+		completionKind:               completionKind,
+		isInSnippetScope:             isInSnippetScope,
+		propertyAccessToConvert:      propertyAccessToConvert,
+		isNewIdentifierLocation:      isNewIdentifierLocation,
+		location:                     location,
+		keywordFilters:               keywordFilters,
+		literals:                     literals,
+		symbolToOriginInfoMap:        symbolToOriginInfoMap,
+		symbolToSortTextMap:          symbolToSortTextMap,
+		recommendedCompletion:        recommendedCompletion,
+		previousToken:                previousToken,
+		contextToken:                 contextToken,
+		jsxInitializer:               jsxInitializer,
+		insideJSDocTagTypeExpression: insideJSDocTagTypeExpression,
+		isTypeOnlyLocation:           isTypeOnlyLocation,
+		isJsxIdentifierExpected:      isJsxIdentifierExpected,
+		isRightOfOpenTag:             isRightOfOpenTag,
+		isRightOfDotOrQuestionDot:    isRightOfDot || isRightOfQuestionDot,
+		importStatementCompletion:    importStatementCompletion,
+		hasUnresolvedAutoImports:     hasUnresolvedAutoImports,
+		defaultCommitCharacters:      defaultCommitCharacters,
 	}, nil
 }
 
@@ -1806,8 +1806,8 @@ func keywordCompletionData(
 	isNewIdentifierLocation bool,
 ) *completionDataKeyword {
 	return &completionDataKeyword{
-		keywordCompletions:		getKeywordCompletions(keywordFilters, filterOutTSOnlyKeywords),
-		isNewIdentifierLocation:	isNewIdentifierLocation,
+		keywordCompletions:      getKeywordCompletions(keywordFilters, filterOutTSOnlyKeywords),
+		isNewIdentifierLocation: isNewIdentifierLocation,
 	}
 }
 
@@ -1872,7 +1872,7 @@ func (l *LanguageService) completionInfoFromData(
 		ctx,
 		typeChecker,
 		data,
-		nil,	/*replacementToken*/
+		nil, /*replacementToken*/
 		position,
 		file,
 		compilerOptions,
@@ -1946,9 +1946,9 @@ func (l *LanguageService) completionInfoFromData(
 	)
 
 	return &CompletionList{
-		IsIncomplete:	data.hasUnresolvedAutoImports,
-		ItemDefaults:	itemDefaults,
-		Items:		sortedEntries,
+		IsIncomplete: data.hasUnresolvedAutoImports,
+		ItemDefaults: itemDefaults,
+		Items:        sortedEntries,
 	}, nil
 }
 
@@ -2098,14 +2098,14 @@ func (l *LanguageService) getCompletionEntriesFromSymbols(
 			},
 			file,
 			position,
-			false,	/*isMemberCompletion*/
+			false, /*isMemberCompletion*/
 			isSnippet,
-			data.importStatementCompletion == nil,	/*hasAction*/
-			false,					/*preselect*/
+			data.importStatementCompletion == nil, /*hasAction*/
+			false,                                 /*preselect*/
 			autoImport.Fix.ModuleSpecifier,
 			autoImport.Fix.AutoImportFix,
-			nil,	/*additionalTextEdits*/
-			nil,	/*detail*/
+			nil, /*additionalTextEdits*/
+			nil, /*detail*/
 		)
 
 		entry.Data.IsImportStatementCompletion = data.importStatementCompletion != nil
@@ -2172,10 +2172,10 @@ func createCompletionItemForLiteral(
 	isJsxInitializer bool,
 ) *lsproto.CompletionItem {
 	item := &lsproto.CompletionItem{
-		Label:			completionNameForLiteral(file, preferences, literal),
-		Kind:			new(lsproto.CompletionItemKindConstant),
-		SortText:		new(string(SortTextLocationPriority)),
-		CommitCharacters:	new([]string{}),
+		Label:            completionNameForLiteral(file, preferences, literal),
+		Kind:             new(lsproto.CompletionItemKindConstant),
+		SortText:         new(string(SortTextLocationPriority)),
+		CommitCharacters: new([]string{}),
 	}
 	if isJsxInitializer {
 		insertText := "{" + item.Label + "}"
@@ -2478,24 +2478,24 @@ func (l *LanguageService) createCompletionItem(
 		hasAction,
 		preselect,
 		source,
-		nil,	/*autoImportFix*/
+		nil, /*autoImportFix*/
 		additionalTextEdits,
-		nil,	/*detail*/
+		nil, /*detail*/
 	), nil
 }
 
 type memberCompletionEntry struct {
-	insertText		string
-	filterText		string
-	isSnippet		bool
-	additionalTextEdits	[]*lsproto.TextEdit
+	insertText          string
+	filterText          string
+	isSnippet           bool
+	additionalTextEdits []*lsproto.TextEdit
 }
 
 func (l *LanguageService) getEntryForObjectLiteralMethodCompletion(ctx context.Context, typeChecker *checker.Checker, symbol *ast.Symbol, enclosingDeclaration *ast.Node, file *ast.SourceFile) *symbolOriginInfoObjectLiteralMethod {
 	snippetPrinter := createSnippetPrinter(printer.PrinterOptions{
-		RemoveComments:	true,
-		NewLine:	core.GetNewLineKind(l.FormatOptions().NewLineCharacter),
-		Target:		l.GetProgram().Options().GetEmitScriptTarget(),
+		RemoveComments: true,
+		NewLine:        core.GetNewLineKind(l.FormatOptions().NewLineCharacter),
+		Target:         l.GetProgram().Options().GetEmitScriptTarget(),
 	}, nil /*emitContext*/)
 
 	isSnippet := clientSupportsItemSnippet(ctx)
@@ -2508,11 +2508,11 @@ func (l *LanguageService) getEntryForObjectLiteralMethodCompletion(ctx context.C
 	insertText += ","
 
 	return &symbolOriginInfoObjectLiteralMethod{
-		insertText:	insertText,
+		insertText: insertText,
 		labelDetails: &lsproto.CompletionItemLabelDetails{
 			Detail: new(l.printObjectLiteralMethodLabelDetail(method, file, snippetPrinter.factory)),
 		},
-		isSnippet:	isSnippet,
+		isSnippet: isSnippet,
 	}
 }
 
@@ -2563,11 +2563,11 @@ func (l *LanguageService) createObjectLiteralMethod(snippetPrinter *snippetPrint
 	parameters := make([]*ast.Node, 0, len(typeNode.AsFunctionTypeNode().Parameters.Nodes))
 	for _, parameter := range typeNode.AsFunctionTypeNode().Parameters.Nodes {
 		parameters = append(parameters, factory.NewParameterDeclaration(
-			nil,	/*modifiers*/
+			nil, /*modifiers*/
 			parameter.AsParameterDeclaration().DotDotDotToken,
 			parameter.Name().Clone(factory),
-			nil,	/*questionToken*/
-			nil,	/*typeNode*/
+			nil, /*questionToken*/
+			nil, /*typeNode*/
 			parameter.AsParameterDeclaration().Initializer,
 		))
 	}
@@ -2578,14 +2578,14 @@ func (l *LanguageService) createObjectLiteralMethod(snippetPrinter *snippetPrint
 	}
 
 	return factory.NewMethodDeclaration(
-		nil,	/*modifiers*/
-		nil,	/*asteriskToken*/
+		nil, /*modifiers*/
+		nil, /*asteriskToken*/
 		declaration.Name().Clone(factory),
-		nil,	/*postfixToken*/
-		nil,	/*typeParameters*/
+		nil, /*postfixToken*/
+		nil, /*typeParameters*/
 		factory.NewNodeList(parameters),
-		nil,	/*typeNode*/
-		nil,	/*fullSignature*/
+		nil, /*typeNode*/
+		nil, /*fullSignature*/
 		body,
 	)
 }
@@ -2603,8 +2603,8 @@ func isObjectLiteralMethodCompletionCandidateDeclaration(declaration *ast.Node) 
 }
 
 type objectLiteralMethodSymbol struct {
-	symbol	*ast.Symbol
-	origin	*symbolOriginInfo
+	symbol *ast.Symbol
+	origin *symbolOriginInfo
 }
 
 func (l *LanguageService) collectObjectLiteralMethodSymbols(ctx context.Context, typeChecker *checker.Checker, members []*ast.Symbol, enclosingDeclaration *ast.Node, file *ast.SourceFile) []objectLiteralMethodSymbol {
@@ -2627,10 +2627,10 @@ func (l *LanguageService) collectObjectLiteralMethodSymbols(ctx context.Context,
 			continue
 		}
 		methods = append(methods, objectLiteralMethodSymbol{
-			symbol:	member,
+			symbol: member,
 			origin: &symbolOriginInfo{
-				kind:	symbolOriginInfoKindObjectLiteralMethod,
-				data:	entry,
+				kind: symbolOriginInfoKindObjectLiteralMethod,
+				data: entry,
 			},
 		})
 	}
@@ -2644,7 +2644,7 @@ func isObjectLiteralMethodSymbol(symbol *ast.Symbol) bool {
 func (l *LanguageService) printObjectLiteralMethodLabelDetail(method *ast.Node, file *ast.SourceFile, factory *ast.NodeFactory) string {
 	methodDeclaration := method.AsMethodDeclaration()
 	methodSignature := factory.NewMethodSignatureDeclaration(
-		nil,	/*modifiers*/
+		nil, /*modifiers*/
 		factory.NewIdentifier(""),
 		methodDeclaration.PostfixToken,
 		methodDeclaration.TypeParameters,
@@ -2652,10 +2652,10 @@ func (l *LanguageService) printObjectLiteralMethodLabelDetail(method *ast.Node, 
 		methodDeclaration.Type,
 	)
 	signaturePrinter := printer.NewPrinter(printer.PrinterOptions{
-		RemoveComments:		true,
-		OmitTrailingSemicolon:	true,
-		NewLine:		core.GetNewLineKind(l.FormatOptions().NewLineCharacter),
-		Target:			l.GetProgram().Options().GetEmitScriptTarget(),
+		RemoveComments:        true,
+		OmitTrailingSemicolon: true,
+		NewLine:               core.GetNewLineKind(l.FormatOptions().NewLineCharacter),
+		Target:                l.GetProgram().Options().GetEmitScriptTarget(),
 	}, printer.PrintHandlers{}, nil /*emitContext*/)
 	return signaturePrinter.Emit(methodSignature, file)
 }
@@ -2689,8 +2689,8 @@ func (l *LanguageService) getEntryForMemberCompletion(ctx context.Context, typeC
 	}
 	if presentModifiers.eraseRange != nil {
 		additionalTextEdits = append(additionalTextEdits, &lsproto.TextEdit{
-			Range:		*presentModifiers.eraseRange,
-			NewText:	"",
+			Range:   *presentModifiers.eraseRange,
+			NewText: "",
 		})
 	}
 
@@ -2714,10 +2714,10 @@ func (l *LanguageService) getEntryForMemberCompletion(ctx context.Context, typeC
 
 	if len(completionNodes) == 0 {
 		return &memberCompletionEntry{
-			insertText:		name,
-			filterText:		name,
-			isSnippet:		isSnippet,
-			additionalTextEdits:	additionalTextEdits,
+			insertText:          name,
+			filterText:          name,
+			isSnippet:           isSnippet,
+			additionalTextEdits: additionalTextEdits,
 		}, nil
 	}
 
@@ -2744,9 +2744,9 @@ func (l *LanguageService) getEntryForMemberCompletion(ctx context.Context, typeC
 	modifiers |= allowedAndPresent
 	newLine := l.FormatOptions().NewLineCharacter
 	snippetPrinter := createSnippetPrinter(printer.PrinterOptions{
-		RemoveComments:	true,
-		NewLine:	core.GetNewLineKind(newLine),
-		Target:		l.GetProgram().Options().GetEmitScriptTarget(),
+		RemoveComments: true,
+		NewLine:        core.GetNewLineKind(newLine),
+		Target:         l.GetProgram().Options().GetEmitScriptTarget(),
 	}, changeTracker.EmitContext)
 
 	var decoratedNode *ast.Node
@@ -2770,17 +2770,17 @@ func (l *LanguageService) getEntryForMemberCompletion(ctx context.Context, typeC
 	}
 
 	return &memberCompletionEntry{
-		insertText:		insertText,
-		filterText:		name,
-		isSnippet:		isSnippet,
-		additionalTextEdits:	additionalTextEdits,
+		insertText:          insertText,
+		filterText:          name,
+		isSnippet:           isSnippet,
+		additionalTextEdits: additionalTextEdits,
 	}, nil
 }
 
 type presentMemberModifiers struct {
-	modifiers	ast.ModifierFlags
-	decorators	[]*ast.Node
-	eraseRange	*lsproto.Range
+	modifiers  ast.ModifierFlags
+	decorators []*ast.Node
+	eraseRange *lsproto.Range
 }
 
 func (l *LanguageService) getPresentMemberModifiers(contextToken *ast.Node, file *ast.SourceFile, position int) presentMemberModifiers {
@@ -2830,9 +2830,9 @@ func (l *LanguageService) getPresentMemberModifiers(contextToken *ast.Node, file
 	}
 
 	return presentMemberModifiers{
-		modifiers:	modifiers,
-		decorators:	decorators,
-		eraseRange:	eraseRange,
+		modifiers:  modifiers,
+		decorators: decorators,
+		eraseRange: eraseRange,
 	}
 }
 
@@ -2867,8 +2867,8 @@ func createModifierList(factory *ast.NodeFactory, flags ast.ModifierFlags, decor
 func createSnippetTabStopBody(factory *ast.NodeFactory, emitContext *printer.EmitContext) *ast.FunctionBody {
 	emptyStatement := factory.NewEmptyStatement()
 	emitContext.SetSnippetElement(emptyStatement, printer.SnippetElement{
-		Kind:	printer.SnippetKindTabStop,
-		Order:	0,
+		Kind:  printer.SnippetKindTabStop,
+		Order: 0,
 	})
 	return factory.NewBlock(factory.NewNodeList([]*ast.Node{emptyStatement}), true /*multiLine*/)
 }
@@ -3438,8 +3438,8 @@ func getFirstSymbolInChain(symbol *ast.Symbol, enclosingDeclaration *ast.Node, t
 	chain := typeChecker.GetAccessibleSymbolChain(
 		symbol,
 		enclosingDeclaration,
-		ast.SymbolFlagsAll,	/*meaning*/
-		false,			/*useOnlyExternalAliasing*/
+		ast.SymbolFlagsAll, /*meaning*/
+		false,              /*useOnlyExternalAliasing*/
 	)
 	if len(chain) > 0 {
 		return chain[0]
@@ -3863,14 +3863,14 @@ func CompareCompletionEntries(a, b *lsproto.CompletionItem) int {
 }
 
 var (
-	keywordCompletionsCache	= collections.SyncMap[KeywordCompletionFilters, []*lsproto.CompletionItem]{}
-	allKeywordCompletions	= sync.OnceValue(func() []*lsproto.CompletionItem {
+	keywordCompletionsCache = collections.SyncMap[KeywordCompletionFilters, []*lsproto.CompletionItem]{}
+	allKeywordCompletions   = sync.OnceValue(func() []*lsproto.CompletionItem {
 		result := make([]*lsproto.CompletionItem, 0, ast.KindLastKeyword-ast.KindFirstKeyword+1)
 		for i := ast.KindFirstKeyword; i <= ast.KindLastKeyword; i++ {
 			result = append(result, &lsproto.CompletionItem{
-				Label:		scanner.TokenToString(i),
-				Kind:		new(lsproto.CompletionItemKindKeyword),
-				SortText:	new(string(SortTextGlobalsOrKeywords)),
+				Label:    scanner.TokenToString(i),
+				Kind:     new(lsproto.CompletionItemKindKeyword),
+				SortText: new(string(SortTextGlobalsOrKeywords)),
 			})
 		}
 		return result
@@ -4036,9 +4036,9 @@ func getContextualKeywords(file *ast.SourceFile, contextToken *ast.Node, positio
 			contextToken == parent.ModuleSpecifier() &&
 			tokenLine == currentLine {
 			entries = append(entries, &lsproto.CompletionItem{
-				Label:		scanner.TokenToString(ast.KindAssertKeyword),
-				Kind:		new(lsproto.CompletionItemKindKeyword),
-				SortText:	new(string(SortTextGlobalsOrKeywords)),
+				Label:    scanner.TokenToString(ast.KindAssertKeyword),
+				Kind:     new(lsproto.CompletionItemKindKeyword),
+				SortText: new(string(SortTextGlobalsOrKeywords)),
 			})
 		}
 	}
@@ -4062,10 +4062,10 @@ func (l *LanguageService) getJSCompletionEntries(
 			uniqueNames.Add(name)
 			sortedEntries = append(sortedEntries, &CompletionItem{
 				CompletionItem: &lsproto.CompletionItem{
-					Label:			name,
-					Kind:			new(lsproto.CompletionItemKindText),
-					SortText:		new(string(SortTextJavascriptIdentifiers)),
-					CommitCharacters:	new([]string{}),
+					Label:            name,
+					Kind:             new(lsproto.CompletionItemKindText),
+					SortText:         new(string(SortTextJavascriptIdentifiers)),
+					CommitCharacters: new([]string{}),
 				},
 			})
 		}
@@ -4886,15 +4886,15 @@ func (l *LanguageService) setItemDefaults(
 			return itemDefaults
 		}
 		insertRange := lsproto.Range{
-			Start:	optionalReplacementSpan.Start,
-			End:	end,
+			Start: optionalReplacementSpan.Start,
+			End:   end,
 		}
 		if clientSupportsDefaultEditRange(ctx) {
 			itemDefaults = core.OrElse(itemDefaults, &lsproto.CompletionItemDefaults{})
 			itemDefaults.EditRange = &lsproto.RangeOrEditRangeWithInsertReplace{
 				EditRangeWithInsertReplace: &lsproto.EditRangeWithInsertReplace{
-					Insert:		insertRange,
-					Replace:	*optionalReplacementSpan,
+					Insert:  insertRange,
+					Replace: *optionalReplacementSpan,
 				},
 			}
 			for _, item := range items {
@@ -4903,9 +4903,9 @@ func (l *LanguageService) setItemDefaults(
 				if item.InsertText != nil && item.TextEdit == nil {
 					item.TextEdit = &lsproto.TextEditOrInsertReplaceEdit{
 						InsertReplaceEdit: &lsproto.InsertReplaceEdit{
-							NewText:	*item.InsertText,
-							Insert:		insertRange,
-							Replace:	*optionalReplacementSpan,
+							NewText: *item.InsertText,
+							Insert:  insertRange,
+							Replace: *optionalReplacementSpan,
 						},
 					}
 					item.InsertText = nil
@@ -4916,9 +4916,9 @@ func (l *LanguageService) setItemDefaults(
 				if item.TextEdit == nil {
 					item.TextEdit = &lsproto.TextEditOrInsertReplaceEdit{
 						InsertReplaceEdit: &lsproto.InsertReplaceEdit{
-							NewText:	*core.OrElse(item.InsertText, &item.Label),
-							Insert:		insertRange,
-							Replace:	*optionalReplacementSpan,
+							NewText: *core.OrElse(item.InsertText, &item.Label),
+							Insert:  insertRange,
+							Replace: *optionalReplacementSpan,
 						},
 					}
 				}
@@ -4947,9 +4947,9 @@ func (l *LanguageService) specificKeywordCompletionInfo(
 		optionalReplacementSpan,
 	)
 	return &CompletionList{
-		IsIncomplete:	false,
-		ItemDefaults:	itemDefaults,
-		Items:		items,
+		IsIncomplete: false,
+		ItemDefaults: itemDefaults,
+		Items:        items,
 	}
 }
 
@@ -4999,25 +4999,25 @@ func (l *LanguageService) getJsxClosingTagCompletion(
 
 	lspItem := l.createLSPCompletionItem(
 		ctx,
-		fullClosingTag,	/*name*/
-		"",		/*insertText*/
-		"",		/*filterText*/
+		fullClosingTag, /*name*/
+		"",             /*insertText*/
+		"",             /*filterText*/
 		SortTextLocationPriority,
 		lsutil.ScriptElementKindClassElement,
-		lsutil.ScriptElementKindModifierNone,	/*kindModifiers*/
-		nil,					/*replacementSpan*/
-		nil,					/*commitCharacters*/
-		nil,					/*labelDetails*/
+		lsutil.ScriptElementKindModifierNone, /*kindModifiers*/
+		nil,                                  /*replacementSpan*/
+		nil,                                  /*commitCharacters*/
+		nil,                                  /*labelDetails*/
 		file,
 		position,
-		true,	/*isMemberCompletion*/
-		false,	/*isSnippet*/
-		false,	/*hasAction*/
-		false,	/*preselect*/
-		"",	/*source*/
-		nil,	/*autoImportEntryData*/	// !!! jsx autoimports
-		nil,	/*additionalTextEdits*/
-		nil,	/*detail*/
+		true,  /*isMemberCompletion*/
+		false, /*isSnippet*/
+		false, /*hasAction*/
+		false, /*preselect*/
+		"",    /*source*/
+		nil,   /*autoImportEntryData*/ // !!! jsx autoimports
+		nil,   /*additionalTextEdits*/
+		nil,   /*detail*/
 	)
 	item := &CompletionItem{
 		CompletionItem: lspItem,
@@ -5033,9 +5033,9 @@ func (l *LanguageService) getJsxClosingTagCompletion(
 	)
 
 	return &CompletionList{
-		IsIncomplete:	false,
-		ItemDefaults:	itemDefaults,
-		Items:		items,
+		IsIncomplete: false,
+		ItemDefaults: itemDefaults,
+		Items:        items,
 	}
 }
 
@@ -5063,12 +5063,12 @@ func (l *LanguageService) createLSPCompletionItem(
 ) *lsproto.CompletionItem {
 	kind := getCompletionsSymbolKind(elementKind)
 	data := &lsproto.CompletionItemData{
-		FileName:		file.OriginalFileName().AsString(),
-		Position:		int32(position),
-		SupplementalFileIndex:	supplementalFileIndex(file),
-		Source:			source,
-		Name:			name,
-		AutoImport:		autoImportFix,
+		FileName:              file.OriginalFileName().AsString(),
+		Position:              int32(position),
+		SupplementalFileIndex: supplementalFileIndex(file),
+		Source:                source,
+		Name:                  name,
+		AutoImport:            autoImportFix,
 	}
 
 	// Text edit
@@ -5076,8 +5076,8 @@ func (l *LanguageService) createLSPCompletionItem(
 	if replacementSpan != nil {
 		textEdit = &lsproto.TextEditOrInsertReplaceEdit{
 			TextEdit: &lsproto.TextEdit{
-				NewText:	core.IfElse(insertText == "", name, insertText),
-				Range:		*replacementSpan,
+				NewText: core.IfElse(insertText == "", name, insertText),
+				Range:   *replacementSpan,
 			},
 		}
 	}
@@ -5118,20 +5118,20 @@ func (l *LanguageService) createLSPCompletionItem(
 	}
 
 	return &lsproto.CompletionItem{
-		Label:			name,
-		LabelDetails:		labelDetails,
-		Kind:			&kind,
-		Tags:			tags,
-		Detail:			detail,
-		Preselect:		boolToPtr(preselect),
-		SortText:		new(string(sortText)),
-		FilterText:		strPtrTo(filterText),
-		InsertText:		strPtrTo(insertText),
-		InsertTextFormat:	insertTextFormat,
-		TextEdit:		textEdit,
-		CommitCharacters:	commitCharacters,
-		AdditionalTextEdits:	additionalTextEdits,
-		Data:			data,
+		Label:               name,
+		LabelDetails:        labelDetails,
+		Kind:                &kind,
+		Tags:                tags,
+		Detail:              detail,
+		Preselect:           boolToPtr(preselect),
+		SortText:            new(string(sortText)),
+		FilterText:          strPtrTo(filterText),
+		InsertText:          strPtrTo(insertText),
+		InsertTextFormat:    insertTextFormat,
+		TextEdit:            textEdit,
+		CommitCharacters:    commitCharacters,
+		AdditionalTextEdits: additionalTextEdits,
+		Data:                data,
 	}
 }
 
@@ -5156,9 +5156,9 @@ func (l *LanguageService) getLabelCompletionsAtPosition(
 		optionalReplacementSpan,
 	)
 	return &CompletionList{
-		IsIncomplete:	false,
-		ItemDefaults:	itemDefaults,
-		Items:		items,
+		IsIncomplete: false,
+		ItemDefaults: itemDefaults,
+		Items:        items,
 	}
 }
 
@@ -5182,24 +5182,24 @@ func (l *LanguageService) getLabelStatementCompletions(
 				lspItem := l.createLSPCompletionItem(
 					ctx,
 					name,
-					"",	/*insertText*/
-					"",	/*filterText*/
+					"", /*insertText*/
+					"", /*filterText*/
 					SortTextLocationPriority,
 					lsutil.ScriptElementKindLabel,
-					lsutil.ScriptElementKindModifierNone,	/*kindModifiers*/
-					nil,					/*replacementSpan*/
-					nil,					/*commitCharacters*/
-					nil,					/*labelDetails*/
+					lsutil.ScriptElementKindModifierNone, /*kindModifiers*/
+					nil,                                  /*replacementSpan*/
+					nil,                                  /*commitCharacters*/
+					nil,                                  /*labelDetails*/
 					file,
 					position,
-					false,	/*isMemberCompletion*/
-					false,	/*isSnippet*/
-					false,	/*hasAction*/
-					false,	/*preselect*/
-					"",	/*source*/
-					nil,	/*autoImportEntryData*/
-					nil,	/*additionalTextEdits*/
-					nil,	/*detail*/
+					false, /*isMemberCompletion*/
+					false, /*isSnippet*/
+					false, /*hasAction*/
+					false, /*preselect*/
+					"",    /*source*/
+					nil,   /*autoImportEntryData*/
+					nil,   /*additionalTextEdits*/
+					nil,   /*detail*/
 				)
 				items = append(items, &CompletionItem{
 					CompletionItem: lspItem,
@@ -5252,36 +5252,36 @@ func isSolelyIdentifierDefinitionLocation(
 		return containingNodeKind == ast.KindVariableDeclaration ||
 			isVariableDeclarationListButNotTypeArgument(contextToken, file, typeChecker) ||
 			containingNodeKind == ast.KindVariableStatement ||
-			containingNodeKind == ast.KindEnumDeclaration ||	// enum a { foo, |
+			containingNodeKind == ast.KindEnumDeclaration || // enum a { foo, |
 			isFunctionLikeButNotConstructor(containingNodeKind) ||
-			containingNodeKind == ast.KindInterfaceDeclaration ||	// interface A<T, |
-			containingNodeKind == ast.KindArrayBindingPattern ||	// var [x, y|
-			containingNodeKind == ast.KindTypeAliasDeclaration ||	// type Map, K, |
+			containingNodeKind == ast.KindInterfaceDeclaration || // interface A<T, |
+			containingNodeKind == ast.KindArrayBindingPattern || // var [x, y|
+			containingNodeKind == ast.KindTypeAliasDeclaration || // type Map, K, |
 			// class A<T, |
 			// var C = class D<T, |
 			(ast.IsClassLike(parent) && parent.TypeParameterList() != nil && parent.TypeParameterList().End() >= contextToken.Pos())
 	case ast.KindDotToken:
-		return containingNodeKind == ast.KindArrayBindingPattern	// var [.|
+		return containingNodeKind == ast.KindArrayBindingPattern // var [.|
 	case ast.KindColonToken:
-		return containingNodeKind == ast.KindBindingElement	// var {x :html|
+		return containingNodeKind == ast.KindBindingElement // var {x :html|
 	case ast.KindOpenBracketToken:
-		return containingNodeKind == ast.KindArrayBindingPattern	// var [x|
+		return containingNodeKind == ast.KindArrayBindingPattern // var [x|
 	case ast.KindOpenParenToken:
 		return containingNodeKind == ast.KindCatchClause || isFunctionLikeButNotConstructor(containingNodeKind)
 	case ast.KindOpenBraceToken:
-		return containingNodeKind == ast.KindEnumDeclaration	// enum a { |
+		return containingNodeKind == ast.KindEnumDeclaration // enum a { |
 	case ast.KindLessThanToken:
-		return containingNodeKind == ast.KindClassDeclaration ||	// class A< |
-			containingNodeKind == ast.KindClassExpression ||	// var C = class D< |
-			containingNodeKind == ast.KindInterfaceDeclaration ||	// interface A< |
-			containingNodeKind == ast.KindTypeAliasDeclaration ||	// type List< |
+		return containingNodeKind == ast.KindClassDeclaration || // class A< |
+			containingNodeKind == ast.KindClassExpression || // var C = class D< |
+			containingNodeKind == ast.KindInterfaceDeclaration || // interface A< |
+			containingNodeKind == ast.KindTypeAliasDeclaration || // type List< |
 			ast.IsFunctionLikeKind(containingNodeKind)
 	case ast.KindStaticKeyword:
 		return containingNodeKind == ast.KindPropertyDeclaration &&
 			!ast.IsClassLike(parent.Parent)
 	case ast.KindDotDotDotToken:
 		return containingNodeKind == ast.KindParameter ||
-			(parent.Parent != nil && parent.Parent.Kind == ast.KindArrayBindingPattern)	// var [...z|
+			(parent.Parent != nil && parent.Parent.Kind == ast.KindArrayBindingPattern) // var [...z|
 	case ast.KindPublicKeyword, ast.KindPrivateKeyword, ast.KindProtectedKeyword:
 		return containingNodeKind == ast.KindParameter && !ast.IsConstructorDeclaration(parent.Parent)
 	case ast.KindAsKeyword:
@@ -5464,9 +5464,9 @@ func clientSupportsDefaultEditRange(ctx context.Context) bool {
 }
 
 type argumentInfoForCompletions struct {
-	invocation	*ast.CallLikeExpression
-	argumentIndex	int
-	argumentCount	int
+	invocation    *ast.CallLikeExpression
+	argumentIndex int
+	argumentCount int
 }
 
 func getArgumentInfoForCompletions(node *ast.Node, position int, file *ast.SourceFile, typeChecker *checker.Checker) *argumentInfoForCompletions {
@@ -5475,9 +5475,9 @@ func getArgumentInfoForCompletions(node *ast.Node, position int, file *ast.Sourc
 		return nil
 	}
 	return &argumentInfoForCompletions{
-		invocation:	info.invocation.callInvocation.node,
-		argumentIndex:	info.argumentIndex,
-		argumentCount:	info.argumentCount,
+		invocation:    info.invocation.callInvocation.node,
+		argumentIndex: info.argumentIndex,
+		argumentCount: info.argumentCount,
 	}
 }
 
@@ -5492,17 +5492,17 @@ func getArgumentInfoForCompletions(node *ast.Node, position int, file *ast.Sourc
 // generate for an auto-import.
 const (
 	// Completions that require `this.` insertion text
-	SourceThisProperty	= "ThisProperty/"
+	SourceThisProperty = "ThisProperty/"
 	// Auto-import that comes attached to a class member snippet
-	SourceClassMemberSnippet	= "ClassMemberSnippet/"
+	SourceClassMemberSnippet = "ClassMemberSnippet/"
 	// A type-only import that needs to be promoted in order to be used at the completion location
-	SourceTypeOnlyAlias	= "TypeOnlyAlias/"
+	SourceTypeOnlyAlias = "TypeOnlyAlias/"
 	// Auto-import that comes attached to an object literal method snippet
-	SourceObjectLiteralMethodSnippet	= "ObjectLiteralMethodSnippet/"
+	SourceObjectLiteralMethodSnippet = "ObjectLiteralMethodSnippet/"
 	// Case completions for switch statements
-	SourceSwitchCases	= "SwitchCases/"
+	SourceSwitchCases = "SwitchCases/"
 	// Completions for an object literal expression
-	SourceObjectLiteralMemberWithComma	= "ObjectLiteralMemberWithComma/"
+	SourceObjectLiteralMemberWithComma = "ObjectLiteralMemberWithComma/"
 )
 
 func (l *LanguageService) ResolveCompletionItem(
@@ -5627,20 +5627,20 @@ func (l *LanguageService) getCompletionItemDetails(
 }
 
 type detailsData struct {
-	symbol	*symbolDetails
-	request	*completionData
-	literal	*literalValue
-	cases	*struct{}
+	symbol  *symbolDetails
+	request *completionData
+	literal *literalValue
+	cases   *struct{}
 }
 
 type symbolDetails struct {
-	symbol			*ast.Symbol
-	location		*ast.Node
-	origin			*symbolOriginInfo
-	previousToken		*ast.Node
-	contextToken		*ast.Node
-	jsxInitializer		jsxInitializer
-	isTypeOnlyLocation	bool
+	symbol             *ast.Symbol
+	location           *ast.Node
+	origin             *symbolOriginInfo
+	previousToken      *ast.Node
+	contextToken       *ast.Node
+	jsxInitializer     jsxInitializer
+	isTypeOnlyLocation bool
 }
 
 func (l *LanguageService) getSymbolCompletionFromItemData(
@@ -5701,13 +5701,13 @@ func (l *LanguageService) getSymbolCompletionFromItemData(
 				itemData.Source == string(completionSourceObjectLiteralMemberWithComma)) {
 			return detailsData{
 				symbol: &symbolDetails{
-					symbol:			symbol,
-					location:		data.location,
-					origin:			origin,
-					previousToken:		data.previousToken,
-					contextToken:		data.contextToken,
-					jsxInitializer:		data.jsxInitializer,
-					isTypeOnlyLocation:	data.isTypeOnlyLocation,
+					symbol:             symbol,
+					location:           data.location,
+					origin:             origin,
+					previousToken:      data.previousToken,
+					contextToken:       data.contextToken,
+					jsxInitializer:     data.jsxInitializer,
+					isTypeOnlyLocation: data.isTypeOnlyLocation,
 				},
 			}
 		}
@@ -5736,8 +5736,8 @@ func createCompletionDetails(
 	if documentation != "" {
 		item.Documentation = &lsproto.StringOrMarkupContent{
 			MarkupContent: &lsproto.MarkupContent{
-				Kind:	docFormat,
-				Value:	documentation,
+				Kind:  docFormat,
+				Value: documentation,
 			},
 		}
 	}
@@ -5746,9 +5746,9 @@ func createCompletionDetails(
 
 type codeAction struct {
 	// Description of the code action to display in the UI of the editor
-	description	string
+	description string
 	// Text changes to apply to each file as part of the code action
-	changes	[]*lsproto.TextEdit
+	changes []*lsproto.TextEdit
 }
 
 func (l *LanguageService) createCompletionDetailsForSymbol(
@@ -6013,12 +6013,12 @@ func (l *LanguageService) jsDocCompletionInfo(
 		file,
 		items,
 		&defaultCommitCharacters,
-		nil,	/*optionalReplacementSpan*/
+		nil, /*optionalReplacementSpan*/
 	)
 	return &CompletionList{
-		IsIncomplete:	false,
-		ItemDefaults:	itemDefaults,
-		Items:		items,
+		IsIncomplete: false,
+		ItemDefaults: itemDefaults,
+		Items:        items,
 	}
 }
 
@@ -6113,9 +6113,9 @@ var jsDocTagNameCompletionItems = sync.OnceValue(func() []*lsproto.CompletionIte
 	items := make([]*lsproto.CompletionItem, 0, len(jsDocTagNames))
 	for _, tagName := range jsDocTagNames {
 		item := &lsproto.CompletionItem{
-			Label:		tagName,
-			Kind:		new(lsproto.CompletionItemKindKeyword),
-			SortText:	new(string(SortTextLocationPriority)),
+			Label:    tagName,
+			Kind:     new(lsproto.CompletionItemKindKeyword),
+			SortText: new(string(SortTextLocationPriority)),
 		}
 		items = append(items, item)
 	}
@@ -6126,9 +6126,9 @@ var jsDocTagCompletionItems = sync.OnceValue(func() []*lsproto.CompletionItem {
 	items := make([]*lsproto.CompletionItem, 0, len(jsDocTagNames))
 	for _, tagName := range jsDocTagNames {
 		item := &lsproto.CompletionItem{
-			Label:		"@" + tagName,
-			Kind:		new(lsproto.CompletionItemKindKeyword),
-			SortText:	new(string(SortTextLocationPriority)),
+			Label:    "@" + tagName,
+			Kind:     new(lsproto.CompletionItemKindKeyword),
+			SortText: new(string(SortTextLocationPriority)),
 		}
 		items = append(items, item)
 	}
@@ -6172,7 +6172,7 @@ func getJSDocParameterCompletions(
 
 	isJS := ast.IsSourceFileJS(file)
 	// isSnippet := clientSupportsItemSnippet(clientOptions)
-	isSnippet := false	// !!! need snippet printer
+	isSnippet := false // !!! need snippet printer
 	paramTagCount := 0
 	var tags []*ast.Node
 	if jsDoc.AsJSDoc().Tags != nil {
@@ -6193,7 +6193,7 @@ func getJSDocParameterCompletions(
 			// This parameter is already annotated.
 			return nil
 		}
-		if ast.IsIdentifier(param.Name()) {	// Named parameter
+		if ast.IsIdentifier(param.Name()) { // Named parameter
 			tabstopCounter := 1
 			paramName := param.Name().Text()
 			displayText := getJSDocParamAnnotation(
@@ -6225,7 +6225,7 @@ func getJSDocParameterCompletions(
 					&tabstopCounter,
 				)
 			}
-			if tagNameOnly {	// Remove `@`
+			if tagNameOnly { // Remove `@`
 				displayText = displayText[1:]
 				if snippetText != "" {
 					snippetText = snippetText[1:]
@@ -6234,11 +6234,11 @@ func getJSDocParameterCompletions(
 
 			return &CompletionItem{
 				CompletionItem: &lsproto.CompletionItem{
-					Label:			displayText,
-					Kind:			new(lsproto.CompletionItemKindVariable),
-					SortText:		new(string(SortTextLocationPriority)),
-					InsertText:		strPtrTo(snippetText),
-					InsertTextFormat:	core.IfElse(isSnippet, new(lsproto.InsertTextFormatSnippet), nil),
+					Label:            displayText,
+					Kind:             new(lsproto.CompletionItemKindVariable),
+					SortText:         new(string(SortTextLocationPriority)),
+					InsertText:       strPtrTo(snippetText),
+					InsertTextFormat: core.IfElse(isSnippet, new(lsproto.InsertTextFormatSnippet), nil),
 				},
 			}
 		} else if paramIndex == paramTagCount {
@@ -6273,17 +6273,17 @@ func getJSDocParameterCompletions(
 				snippetText = strings.Join(snippetTextResult, options.NewLine.GetNewLineCharacter()+"* ")
 			}
 			displayText := strings.Join(displayTextResult, options.NewLine.GetNewLineCharacter()+"* ")
-			if tagNameOnly {	// Remove `@`
+			if tagNameOnly { // Remove `@`
 				displayText = strings.TrimPrefix(displayText, "@")
 				snippetText = strings.TrimPrefix(snippetText, "@")
 			}
 			return &CompletionItem{
 				CompletionItem: &lsproto.CompletionItem{
-					Label:			displayText,
-					Kind:			new(lsproto.CompletionItemKindVariable),
-					SortText:		new(string(SortTextLocationPriority)),
-					InsertText:		strPtrTo(snippetText),
-					InsertTextFormat:	core.IfElse(isSnippet, new(lsproto.InsertTextFormatSnippet), nil),
+					Label:            displayText,
+					Kind:             new(lsproto.CompletionItemKindVariable),
+					SortText:         new(string(SortTextLocationPriority)),
+					InsertText:       strPtrTo(snippetText),
+					InsertTextFormat: core.IfElse(isSnippet, new(lsproto.InsertTextFormatSnippet), nil),
 				},
 			}
 		}
@@ -6333,7 +6333,7 @@ func getJSDocParamAnnotation(
 						inferredType,
 						ast.FindAncestor(initializer, ast.IsFunctionLike),
 						builderFlags,
-						nil,	/*idToSymbol*/
+						nil, /*idToSymbol*/
 					)
 					if typeNode != nil {
 						if *emitContext == nil {
@@ -6514,7 +6514,7 @@ func jsDocParamElementWorker(
 	preferences lsutil.UserPreferences,
 	counter *int,
 ) []string {
-	if ast.IsIdentifier(element.Name()) {	// `{ b }` or `{ b: newB }`
+	if ast.IsIdentifier(element.Name()) { // `{ b }` or `{ b: newB }`
 		var propertyName string
 		if element.PropertyName() != nil {
 			propertyName, _ = ast.TryGetTextOfPropertyName(element.PropertyName())
@@ -6540,7 +6540,7 @@ func jsDocParamElementWorker(
 				counter,
 			),
 		}
-	} else if element.PropertyName() != nil {	// `{ b: {...} }` or `{ b: [...] }`
+	} else if element.PropertyName() != nil { // `{ b: {...} }` or `{ b: [...] }`
 		propertyName, _ := ast.TryGetTextOfPropertyName(element.PropertyName())
 		if propertyName == "" {
 			return nil
@@ -6595,9 +6595,9 @@ func getJSDocParameterNameCompletions(tag *ast.JSDocParameterOrPropertyTag) []*C
 
 		return &CompletionItem{
 			CompletionItem: &lsproto.CompletionItem{
-				Label:		name,
-				Kind:		new(lsproto.CompletionItemKindVariable),
-				SortText:	new(string(SortTextLocationPriority)),
+				Label:    name,
+				Kind:     new(lsproto.CompletionItemKindVariable),
+				SortText: new(string(SortTextLocationPriority)),
 			},
 		}
 	})
@@ -6665,7 +6665,7 @@ func (l *LanguageService) getExhaustiveCaseSnippets(
 					return nil, nil
 				}
 				elements = append(elements, expr)
-			} else if value := t.AsLiteralType().Value(); !tracker.hasValue(value) {	// Literals
+			} else if value := t.AsLiteralType().Value(); !tracker.hasValue(value) { // Literals
 				switch v := value.(type) {
 				case jsnum.PseudoBigInt:
 					var bigInt *ast.Node
@@ -6699,8 +6699,8 @@ func (l *LanguageService) getExhaustiveCaseSnippets(
 		})
 		newLineChar := l.FormatOptions().NewLineCharacter
 		printer := createSnippetPrinter(printer.PrinterOptions{
-			RemoveComments:	true,
-			NewLine:	core.GetNewLineKind(newLineChar),
+			RemoveComments: true,
+			NewLine:        core.GetNewLineKind(newLineChar),
 		}, nil /*emitContext*/)
 		printNode := func(node *ast.Node) string { return printer.printAndFormatNode(ctx, node, file) }
 		insertText := strings.Join(core.MapIndex(newClauses, func(clause *ast.Node, i int) string {
@@ -6721,18 +6721,18 @@ func (l *LanguageService) getExhaustiveCaseSnippets(
 		}
 
 		return &lsproto.CompletionItem{
-			Label:			name,
-			Kind:			new(lsproto.CompletionItemKindSnippet),
-			SortText:		new(string(SortTextGlobalsOrKeywords)),
-			InsertText:		strPtrTo(insertText),
-			AdditionalTextEdits:	additionalTextEdits,
-			InsertTextFormat:	core.IfElse(clientSupportsItemSnippet(ctx), new(lsproto.InsertTextFormatSnippet), nil),
+			Label:               name,
+			Kind:                new(lsproto.CompletionItemKindSnippet),
+			SortText:            new(string(SortTextGlobalsOrKeywords)),
+			InsertText:          strPtrTo(insertText),
+			AdditionalTextEdits: additionalTextEdits,
+			InsertTextFormat:    core.IfElse(clientSupportsItemSnippet(ctx), new(lsproto.InsertTextFormatSnippet), nil),
 			Data: &lsproto.CompletionItemData{
-				FileName:		file.OriginalFileName().AsString(),
-				Position:		int32(position),
-				SupplementalFileIndex:	supplementalFileIndex(file),
-				Name:			name,
-				Source:			string(completionSourceSwitchCases),
+				FileName:              file.OriginalFileName().AsString(),
+				Position:              int32(position),
+				SupplementalFileIndex: supplementalFileIndex(file),
+				Name:                  name,
+				Source:                string(completionSourceSwitchCases),
 			},
 		}, nil
 	}
@@ -6806,18 +6806,18 @@ func entityNameToExpression(
 	}
 	return factory.NewPropertyAccessExpression(
 		entityNameToExpression(entityName.AsQualifiedName().Left, factory),
-		nil,	/*questionDotToken*/
+		nil, /*questionDotToken*/
 		entityName.AsQualifiedName().Right,
 		ast.NodeFlagsNone,
 	)
 }
 
 type snippetPrinter struct {
-	baseWriter	*printer.ChangeTrackerWriter
-	emitContext	*printer.EmitContext
-	printer		*printer.Printer
-	writer		*snippetEmitTextWriter
-	factory		*ast.NodeFactory
+	baseWriter  *printer.ChangeTrackerWriter
+	emitContext *printer.EmitContext
+	printer     *printer.Printer
+	writer      *snippetEmitTextWriter
+	factory     *ast.NodeFactory
 }
 
 /** Snippet-escaping version of `printer.printNode`. */
@@ -6850,8 +6850,8 @@ func (p *snippetPrinter) printAndFormatNodeWithSettings(ctx context.Context, nod
 		nodeWithPos,
 		syntheticFile,
 		sourceFile.LanguageVariant,
-		0,	/*initialIndentation*/
-		0,	/*delta*/
+		0, /*initialIndentation*/
+		0, /*delta*/
 	)
 
 	allChanges := changes
@@ -6873,18 +6873,18 @@ func createSnippetPrinter(options printer.PrinterOptions, emitContext *printer.E
 		ChangeTrackerWriter: baseWriter,
 	}
 	return &snippetPrinter{
-		baseWriter:	baseWriter,
-		emitContext:	emitContext,
-		printer:	printer,
-		writer:		writer,
-		factory:	emitContext.Factory.AsNodeFactory(),
+		baseWriter:  baseWriter,
+		emitContext: emitContext,
+		printer:     printer,
+		writer:      writer,
+		factory:     emitContext.Factory.AsNodeFactory(),
 	}
 }
 
 // Override base writer methods to perform snippet escaping.
 type snippetEmitTextWriter struct {
 	*printer.ChangeTrackerWriter
-	escapes	[]core.TextChange
+	escapes []core.TextChange
 }
 
 func (w *snippetEmitTextWriter) Write(s string) {
@@ -6924,8 +6924,8 @@ func (w *snippetEmitTextWriter) escapingWrite(s string, write func()) {
 		w.escapes = append(
 			w.escapes,
 			core.TextChange{
-				NewText:	escaped,
-				TextRange:	core.NewTextRange(start, end),
+				NewText:   escaped,
+				TextRange: core.NewTextRange(start, end),
 			},
 		)
 	} else {

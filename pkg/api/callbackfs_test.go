@@ -62,8 +62,8 @@ func TestCallbackFSStatAndEntries(t *testing.T) {
 	fs := newCallbackFS(base, []string{"stat", "getAccessibleEntries"}, nil)
 	conn := &callbackTestConn{
 		responses: map[string]json.Value{
-			callbackStat:			[]byte(`{"kind":"value","value":{"mode":33060,"size":12,"mtime":"2024-01-02T03:04:05.000Z"}}`),
-			callbackGetAccessibleEntries:	[]byte(`{"kind":"value","value":{"files":["link.ts"],"directories":["pkg"],"symlinks":["link.ts","pkg"]}}`),
+			callbackStat:                 []byte(`{"kind":"value","value":{"mode":33060,"size":12,"mtime":"2024-01-02T03:04:05.000Z"}}`),
+			callbackGetAccessibleEntries: []byte(`{"kind":"value","value":{"files":["link.ts"],"directories":["pkg"],"symlinks":["link.ts","pkg"]}}`),
 		},
 	}
 	fs.SetConnection(t.Context(), conn)
@@ -103,9 +103,9 @@ func TestNodeFileModeToGoFileMode(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		name	string
-		node	uint32
-		goMode	iofs.FileMode
+		name   string
+		node   uint32
+		goMode iofs.FileMode
 	}{
 		{name: "directory", node: 0o040755, goMode: iofs.ModeDir | 0o755},
 		{name: "regular", node: 0o100644, goMode: 0o644},
@@ -177,9 +177,9 @@ func TestCallbackFSPerCallFakeStat(t *testing.T) {
 	fs := newCallbackFS(base, []string{"stat", "directoryExists", "fileExists"}, nil)
 	fs.SetConnection(t.Context(), &callbackTestConn{
 		responses: map[string]json.Value{
-			callbackStat:			[]byte(`{"kind":"fakeStat"}`),
-			callbackDirectoryExists:	[]byte(`{"kind":"value","value":false}`),
-			callbackFileExists:		[]byte(`{"kind":"value","value":true}`),
+			callbackStat:            []byte(`{"kind":"fakeStat"}`),
+			callbackDirectoryExists: []byte(`{"kind":"value","value":false}`),
+			callbackFileExists:      []byte(`{"kind":"value","value":true}`),
 		},
 	})
 

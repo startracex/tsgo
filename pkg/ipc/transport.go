@@ -16,8 +16,8 @@ type Transport interface {
 
 // PipeTransport accepts connections on a Unix domain socket or Windows named pipe.
 type PipeTransport struct {
-	listener	net.Listener
-	cleanup		func() error
+	listener net.Listener
+	cleanup  func() error
 }
 
 // NewPipeTransport creates a new pipe transport.
@@ -29,8 +29,8 @@ func NewPipeTransport(path string) (*PipeTransport, error) {
 		return nil, err
 	}
 	return &PipeTransport{
-		listener:	listener,
-		cleanup:	cleanup,
+		listener: listener,
+		cleanup:  cleanup,
 	}, nil
 }
 
@@ -41,8 +41,8 @@ func NewPrivatePipeTransport(name string) (*PipeTransport, error) {
 		return nil, err
 	}
 	return &PipeTransport{
-		listener:	listener,
-		cleanup:	cleanup,
+		listener: listener,
+		cleanup:  cleanup,
 	}, nil
 }
 
@@ -68,16 +68,16 @@ func (t *PipeTransport) Path() string {
 // StdioTransport wraps stdin/stdout as a single connection transport.
 // It only accepts one connection.
 type StdioTransport struct {
-	stdin	io.ReadCloser
-	stdout	io.WriteCloser
-	used	bool
+	stdin  io.ReadCloser
+	stdout io.WriteCloser
+	used   bool
 }
 
 // NewStdioTransport creates a transport using the given stdin/stdout.
 func NewStdioTransport(stdin io.ReadCloser, stdout io.WriteCloser) *StdioTransport {
 	return &StdioTransport{
-		stdin:	stdin,
-		stdout:	stdout,
+		stdin:  stdin,
+		stdout: stdout,
 	}
 }
 
@@ -88,10 +88,10 @@ func (t *StdioTransport) Accept() (io.ReadWriteCloser, error) {
 	}
 	t.used = true
 	return &stdioConn{
-		Reader:	t.stdin,
-		Writer:	t.stdout,
-		stdin:	t.stdin,
-		stdout:	t.stdout,
+		Reader: t.stdin,
+		Writer: t.stdout,
+		stdin:  t.stdin,
+		stdout: t.stdout,
 	}, nil
 }
 
@@ -103,8 +103,8 @@ func (t *StdioTransport) Close() error {
 type stdioConn struct {
 	io.Reader
 	io.Writer
-	stdin	io.ReadCloser
-	stdout	io.WriteCloser
+	stdin  io.ReadCloser
+	stdout io.WriteCloser
 }
 
 func (c *stdioConn) Close() error {

@@ -9,7 +9,7 @@ import (
 	"gotest.tools/v3/assert"
 )
 
-func TestLocal(t *testing.T)	{ runCompilerTests(t) }	//nolint:paralleltest
+func TestLocal(t *testing.T) { runCompilerTests(t) } //nolint:paralleltest
 
 func runCompilerTests(t *testing.T) {
 	t.Parallel()

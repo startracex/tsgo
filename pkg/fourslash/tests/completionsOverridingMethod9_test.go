@@ -28,27 +28,27 @@ class Foo implements IFoo {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"a?",
-					InsertText:	new("a?: number;"),
-					FilterText:	new("a"),
-					SortText:	new(string(ls.SortTextLocationPriority)),
+					Label:      "a?",
+					InsertText: new("a?: number;"),
+					FilterText: new("a"),
+					SortText:   new(string(ls.SortTextLocationPriority)),
 				},
 				&lsproto.CompletionItem{
-					Label:		"b?",
-					InsertText:	new("b(x: number): void {\n}"),
-					FilterText:	new("b"),
-					SortText:	new(string(ls.SortTextLocationPriority)),
+					Label:      "b?",
+					InsertText: new("b(x: number): void {\n}"),
+					FilterText: new("b"),
+					SortText:   new(string(ls.SortTextLocationPriority)),
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
+		UserPreferences: &lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
 	})
 }

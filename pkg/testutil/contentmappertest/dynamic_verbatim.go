@@ -12,13 +12,13 @@ import (
 
 // ProjectLifecycle records mapper project protocol calls.
 type ProjectLifecycle struct {
-	Opens	atomic.Int32
-	Closes	atomic.Int32
+	Opens  atomic.Int32
+	Closes atomic.Int32
 }
 
 type dynamicVerbatimHandler struct {
 	verbatimHandler
-	lifecycle	*ProjectLifecycle
+	lifecycle *ProjectLifecycle
 }
 
 func (h dynamicVerbatimHandler) HandleRequest(ctx context.Context, method string, params json.Value) (any, error) {
@@ -35,9 +35,9 @@ func (h dynamicVerbatimHandler) HandleRequest(ctx context.Context, method string
 		var diagnostics []contentmapper.OptionDiagnosticResult
 		if string(p.Options) == `{"plugins":[{"name":1}]}` {
 			diagnostics = []contentmapper.OptionDiagnosticResult{{
-				Path:		[]json.Value{json.Value(`"plugins"`), json.Value(`0`), json.Value(`"name"`)},
-				MessageText:	"Option 'name' requires a string.",
-				Code:		123,
+				Path:        []json.Value{json.Value(`"plugins"`), json.Value(`0`), json.Value(`"name"`)},
+				MessageText: "Option 'name' requires a string.",
+				Code:        123,
 			}}
 		}
 		watchDirectory := tspath.GetDirectoryPath(p.ConfigFileName)
@@ -45,9 +45,9 @@ func (h dynamicVerbatimHandler) HandleRequest(ctx context.Context, method string
 			watchDirectory = "/"
 		}
 		return contentmapper.OpenProjectResult{
-			ConfigIdentity:		identity,
-			WatchedFiles:		[]string{tspath.CombinePaths(watchDirectory, "mapper.config.json")},
-			OptionDiagnostics:	diagnostics,
+			ConfigIdentity:    identity,
+			WatchedFiles:      []string{tspath.CombinePaths(watchDirectory, "mapper.config.json")},
+			OptionDiagnostics: diagnostics,
 		}, nil
 	case contentmapper.MethodCloseProject:
 		if h.lifecycle != nil {

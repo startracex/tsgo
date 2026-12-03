@@ -29,27 +29,27 @@ class Sub extends Base {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "a", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"foo",
-					InsertText:	new("protected foo: string;"),
-					FilterText:	new("foo"),
-					SortText:	new(string(ls.SortTextLocationPriority)),
+					Label:      "foo",
+					InsertText: new("protected foo: string;"),
+					FilterText: new("foo"),
+					SortText:   new(string(ls.SortTextLocationPriority)),
 				},
 				&lsproto.CompletionItem{
-					Label:		"bar?",
-					InsertText:	new("protected bar?: number | undefined;"),
-					FilterText:	new("bar"),
-					SortText:	new(string(ls.SortTextLocationPriority)),
+					Label:      "bar?",
+					InsertText: new("protected bar?: number | undefined;"),
+					FilterText: new("bar"),
+					SortText:   new(string(ls.SortTextLocationPriority)),
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
+		UserPreferences: &lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
 	})
 }

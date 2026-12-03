@@ -29,8 +29,8 @@ import (
 
 type cancellingCompilerHost struct {
 	CompilerHost
-	cancel	context.CancelFunc
-	reads	int
+	cancel context.CancelFunc
+	reads  int
 }
 
 func (h *cancellingCompilerHost) GetSourceFile(options ast.SourceFileParseOptions) *ast.SourceFile {
@@ -43,25 +43,25 @@ func (h *cancellingCompilerHost) GetSourceFile(options ast.SourceFileParseOption
 func TestProgramLoadingStopsOnCancellation(t *testing.T) {
 	t.Parallel()
 	fs := vfstest.FromMap(map[string]any{
-		"/src/a.ts":	"export const a = 1;",
-		"/src/b.ts":	"export const b = 2;",
+		"/src/a.ts": "export const a = 1;",
+		"/src/b.ts": "export const b = 2;",
 	}, tspath.CaseSensitive)
 	config := tsoptions.NewParsedCommandLine(&core.CompilerOptions{NoLib: core.TSTrue}, []tspath.RootedFilePath{"/src/a.ts", "/src/b.ts"}, nil, "/src", tspath.CaseSensitive)
 	ctx, cancel := context.WithCancel(t.Context())
 	defer cancel()
 	host := &cancellingCompilerHost{CompilerHost: NewCompilerHost(fs, "/", nil, nil, nil), cancel: cancel}
 	program, err := NewProgram(ctx, ProgramOptions{
-		Config:		config,
-		SingleThreaded:	core.TSTrue,
-		Host:		host,
+		Config:         config,
+		SingleThreaded: core.TSTrue,
+		Host:           host,
 	})
 	assert.ErrorIs(t, err, context.Canceled)
 	assert.Assert(t, program == nil)
 	assert.Equal(t, host.reads, 1)
 
 	program, err = NewProgram(ctx, ProgramOptions{
-		Config:	config,
-		Host:	host,
+		Config: config,
+		Host:   host,
 	})
 	assert.ErrorIs(t, err, context.Canceled)
 	assert.Assert(t, program == nil)
@@ -137,11 +137,11 @@ func TestIncludeReasonDiagnosticsAreProgramLocal(t *testing.T) {
 func TestProgramHostsAndFactories(t *testing.T) {
 	t.Parallel()
 	files := map[string]any{
-		"/src/tsconfig.json":	`{"compilerOptions":{"noLib":true,"module":"nodenext"},"files":["index.ts"]}`,
+		"/src/tsconfig.json": `{"compilerOptions":{"noLib":true,"module":"nodenext"},"files":["index.ts"]}`,
 		"/src/index.ts": `/// <reference types="dep" />
 import { value } from "./dep.js"; export const result = value;`,
-		"/src/dep.ts":	"export const value = 1;",
-		"/src/node_modules/@types/dep/index.d.ts":	"export {};",
+		"/src/dep.ts": "export const value = 1;",
+		"/src/node_modules/@types/dep/index.d.ts": "export {};",
 	}
 	fs := vfstest.FromMap(files, tspath.CaseSensitive)
 	host := NewCompilerHost(fs, "/", nil, nil, nil)
@@ -150,9 +150,9 @@ import { value } from "./dep.js"; export const result = value;`,
 	var pools, resolvers int
 	tr := new(tracing.Tracing)
 	p, err := NewProgram(t.Context(), ProgramOptions{
-		Config:		config,
-		Host:		host,
-		Tracing:	tr,
+		Config:  config,
+		Host:    host,
+		Tracing: tr,
 		CreateCheckerPool: func(p *Program) CheckerPool {
 			pools++
 			assert.Equal(t, p.Tracing(), tr)
@@ -163,8 +163,8 @@ import { value } from "./dep.js"; export const result = value;`,
 			resolverFiles := maps.Clone(files)
 			resolverFiles["/factory-only/package.json"] = `{"name":"factory-host"}`
 			options.Host = &compilerResolutionHost{
-				host:		NewCompilerHost(vfstest.FromMap(resolverFiles, tspath.CaseSensitive), "/", nil, nil, nil),
-				baseDirectory:	"/",
+				host:          NewCompilerHost(vfstest.FromMap(resolverFiles, tspath.CaseSensitive), "/", nil, nil, nil),
+				baseDirectory: "/",
 			}
 			return module.NewResolver(options)
 		},
@@ -250,12 +250,12 @@ func TestClonedProgramProjectReferenceResolution(t *testing.T) {
 		t.Run(map[bool]string{false: "realpaths", true: "preserveSymlinks"}[preserveSymlinks], func(t *testing.T) {
 			t.Parallel()
 			files := map[string]any{
-				"/src/tsconfig.json":		`{"compilerOptions":{"noLib":true,"module":"nodenext"},"files":["index.ts"],"references":[{"path":"../reference"}]}`,
-				"/src/index.ts":		`import { value } from "reference"; export const result = value;`,
-				"/src/node_modules/reference":	vfstest.Symlink("/reference"),
-				"/reference/tsconfig.json":	`{"compilerOptions":{"composite":true,"outDir":"dist"},"files":["index.ts"]}`,
-				"/reference/package.json":	`{"name":"reference","version":"1.0.0","types":"dist/index.d.ts"}`,
-				"/reference/index.ts":		"export const value = 1;",
+				"/src/tsconfig.json":          `{"compilerOptions":{"noLib":true,"module":"nodenext"},"files":["index.ts"],"references":[{"path":"../reference"}]}`,
+				"/src/index.ts":               `import { value } from "reference"; export const result = value;`,
+				"/src/node_modules/reference": vfstest.Symlink("/reference"),
+				"/reference/tsconfig.json":    `{"compilerOptions":{"composite":true,"outDir":"dist"},"files":["index.ts"]}`,
+				"/reference/package.json":     `{"name":"reference","version":"1.0.0","types":"dist/index.d.ts"}`,
+				"/reference/index.ts":         "export const value = 1;",
 			}
 			fs := vfstest.FromMap(files, tspath.CaseSensitive)
 			host := NewCompilerHost(fs, "/", nil, nil, nil)
@@ -286,15 +286,15 @@ func TestClonedProgramProjectReferenceResolution(t *testing.T) {
 }
 
 type testFile struct {
-	fileName	string
-	contents	string
+	fileName string
+	contents string
 }
 
 type programTest struct {
-	testName	string
-	files		[]testFile
-	expectedFiles	[]string
-	target		core.ScriptTarget
+	testName      string
+	files         []testFile
+	expectedFiles []string
+	target        core.ScriptTarget
 }
 
 var esnextLibs = []string{
@@ -402,7 +402,7 @@ var esnextLibs = []string{
 
 var programTestCases = []programTest{
 	{
-		testName:	"BasicFileOrdering",
+		testName: "BasicFileOrdering",
 		files: []testFile{
 			{fileName: "c:/dev/src/index.ts", contents: "/// <reference path='c:/dev/src2/a/5.ts' />\n/// <reference path='c:/dev/src2/a/10.ts' />"},
 			{fileName: "c:/dev/src2/a/5.ts", contents: "/// <reference path='4.ts' />"},
@@ -430,10 +430,10 @@ var programTestCases = []programTest{
 				"c:/dev/src2/a/10.ts",
 				"c:/dev/src/index.ts",
 			}),
-		target:	core.ScriptTargetESNext,
+		target: core.ScriptTargetESNext,
 	},
 	{
-		testName:	"FileOrderingImports",
+		testName: "FileOrderingImports",
 		files: []testFile{
 			{fileName: "c:/dev/src/index.ts", contents: "import * as five from '../src2/a/5.ts';\nimport * as ten from '../src2/a/10.ts';"},
 			{fileName: "c:/dev/src2/a/5.ts", contents: "import * as four from './4.ts';"},
@@ -461,10 +461,10 @@ var programTestCases = []programTest{
 				"c:/dev/src2/a/10.ts",
 				"c:/dev/src/index.ts",
 			}),
-		target:	core.ScriptTargetESNext,
+		target: core.ScriptTargetESNext,
 	},
 	{
-		testName:	"FileOrderingCycles",
+		testName: "FileOrderingCycles",
 		files: []testFile{
 			{fileName: "c:/dev/src/index.ts", contents: "import * as five from '../src2/a/5.ts';\nimport * as ten from '../src2/a/10.ts';"},
 			{fileName: "c:/dev/src2/a/5.ts", contents: "import * as four from './4.ts';"},
@@ -492,7 +492,7 @@ var programTestCases = []programTest{
 				"c:/dev/src2/a/10.ts",
 				"c:/dev/src/index.ts",
 			}),
-		target:	core.ScriptTargetESNext,
+		target: core.ScriptTargetESNext,
 	},
 }
 
@@ -519,8 +519,8 @@ func TestProgram(t *testing.T) {
 			opts := core.CompilerOptions{Target: testCase.target}
 
 			program, err := NewProgram(t.Context(), ProgramOptions{
-				Config:	tsoptions.NewParsedCommandLine(&opts, []tspath.RootedFilePath{"c:/dev/src/index.ts"}, nil, "c:/dev/src", fs.CaseSensitivity()),
-				Host:	NewCompilerHost(fs, bundled.LibPath(), nil, nil, nil),
+				Config: tsoptions.NewParsedCommandLine(&opts, []tspath.RootedFilePath{"c:/dev/src/index.ts"}, nil, "c:/dev/src", fs.CaseSensitivity()),
+				Host:   NewCompilerHost(fs, bundled.LibPath(), nil, nil, nil),
 			})
 
 			assert.NilError(t, err)
@@ -537,9 +537,9 @@ func TestProgram(t *testing.T) {
 func TestImportSourceProgram(t *testing.T) {
 	t.Parallel()
 	for _, test := range []struct {
-		name		string
-		source		string
-		evaluation	string
+		name       string
+		source     string
+		evaluation string
 	}{
 		{"static", `import source a from "./a.js";`, `import { a as value } from "./a.js";`},
 		{"dynamic", `import.source("./a.js");`, `import("./a.js");`},
@@ -548,9 +548,9 @@ func TestImportSourceProgram(t *testing.T) {
 			t.Parallel()
 			content := test.source + `import source b from "missing"; import.source("other");`
 			files := map[string]any{
-				"/src/tsconfig.json":	`{"compilerOptions":{"module":"esnext","noLib":true},"files":["index.ts"]}`,
-				"/src/index.ts":	content,
-				"/src/a.ts":		"export const a = 1;",
+				"/src/tsconfig.json": `{"compilerOptions":{"module":"esnext","noLib":true},"files":["index.ts"]}`,
+				"/src/index.ts":      content,
+				"/src/a.ts":          "export const a = 1;",
 			}
 			fs := vfstest.FromMap(files, tspath.CaseSensitive)
 			host := NewCompilerHost(fs, "/", nil, nil, nil)
@@ -616,8 +616,8 @@ func TestIncludeProcessorDiagnosticsWithMissingFileCasing(t *testing.T) {
 	// List both casings as root files. The first one (/src/MyFile.ts) will fail
 	// to load because it does not exist on the case-sensitive filesystem.
 	program, err := NewProgram(t.Context(), ProgramOptions{
-		Config:	tsoptions.NewParsedCommandLine(&opts, []tspath.RootedFilePath{"/src/MyFile.ts", "/src/myFile.ts"}, nil, "/", fs.CaseSensitivity()),
-		Host:	NewCompilerHost(fs, bundled.LibPath(), nil, nil, nil),
+		Config: tsoptions.NewParsedCommandLine(&opts, []tspath.RootedFilePath{"/src/MyFile.ts", "/src/myFile.ts"}, nil, "/", fs.CaseSensitivity()),
+		Host:   NewCompilerHost(fs, bundled.LibPath(), nil, nil, nil),
 	})
 
 	assert.NilError(t, err)
@@ -655,8 +655,8 @@ func BenchmarkNewProgram(b *testing.B) {
 
 			opts := core.CompilerOptions{Target: testCase.target}
 			programOpts := ProgramOptions{
-				Config:	tsoptions.NewParsedCommandLine(&opts, []tspath.RootedFilePath{"c:/dev/src/index.ts"}, nil, "c:/dev/src", fs.CaseSensitivity()),
-				Host:	NewCompilerHost(fs, bundled.LibPath(), nil, nil, nil),
+				Config: tsoptions.NewParsedCommandLine(&opts, []tspath.RootedFilePath{"c:/dev/src/index.ts"}, nil, "c:/dev/src", fs.CaseSensitivity()),
+				Host:   NewCompilerHost(fs, bundled.LibPath(), nil, nil, nil),
 			}
 
 			for b.Loop() {
@@ -674,8 +674,8 @@ func BenchmarkNewProgram(b *testing.B) {
 		parsed, errors := tsoptions.GetParsedCommandLineOfConfigFile(rootPath.ResolveFile("tsconfig.json"), nil, nil, tsoptions.NewDefaultParseConfigHost(fs), nil)
 		assert.Equal(b, len(errors), 0, "Expected no errors in parsed command line")
 		opts := ProgramOptions{
-			Config:	parsed,
-			Host:	host,
+			Config: parsed,
+			Host:   host,
 		}
 
 		for b.Loop() {
@@ -689,8 +689,8 @@ func BenchmarkNewProgram(b *testing.B) {
 func TestUpdateProgramCommonJSFile(t *testing.T) {
 	t.Parallel()
 	files := map[string]any{
-		"/src/tsconfig.json":	`{"compilerOptions":{"allowJs":true,"noLib":true},"files":["index.js"]}`,
-		"/src/index.js":	"exports.a = 1;",
+		"/src/tsconfig.json": `{"compilerOptions":{"allowJs":true,"noLib":true},"files":["index.js"]}`,
+		"/src/index.js":      "exports.a = 1;",
 	}
 	fs := vfstest.FromMap(files, tspath.CaseSensitive)
 	config, diagnostics := tsoptions.GetParsedCommandLineOfConfigFile("/src/tsconfig.json", nil, nil, tsoptions.NewDefaultParseConfigHost(fs), nil)

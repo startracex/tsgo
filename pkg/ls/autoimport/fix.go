@@ -29,26 +29,26 @@ import (
 )
 
 type newImportBinding struct {
-	kind		lsproto.ImportKind
-	propertyName	string
-	name		string
-	addAsTypeOnly	lsproto.AddAsTypeOnly
+	kind          lsproto.ImportKind
+	propertyName  string
+	name          string
+	addAsTypeOnly lsproto.AddAsTypeOnly
 }
 
 type Fix struct {
 	*lsproto.AutoImportFix
 
-	ModuleSpecifierKind		modulespecifiers.ResultKind
-	IsReExport			bool
-	ModuleFileName			tspath.RootedFilePath
-	TypeOnlyAliasDeclaration	*ast.Declaration
+	ModuleSpecifierKind      modulespecifiers.ResultKind
+	IsReExport               bool
+	ModuleFileName           tspath.RootedFilePath
+	TypeOnlyAliasDeclaration *ast.Declaration
 }
 
 type addToExistingImportFix struct {
-	importClauseOrBindingPattern	*ast.ImportClauseOrBindingPattern
+	importClauseOrBindingPattern *ast.ImportClauseOrBindingPattern
 	// One of `defaultImport` or `namedImports` will be present
-	defaultImport	*newImportBinding
-	namedImport	*newImportBinding
+	defaultImport *newImportBinding
+	namedImport   *newImportBinding
 }
 
 // Edits produces the text edits and a human-readable description for the fix. The returned bool is false
@@ -197,9 +197,9 @@ func getAddToExistingImportFix(file *ast.SourceFile, fix *Fix) *addToExistingImp
 	defaultImport := core.IfElse(fix.ImportKind == lsproto.ImportKindDefault, &newImportBinding{kind: lsproto.ImportKindDefault, name: fix.Name, addAsTypeOnly: fix.AddAsTypeOnly}, nil)
 	namedImports := core.IfElse(fix.ImportKind == lsproto.ImportKindNamed, &newImportBinding{kind: lsproto.ImportKindNamed, name: fix.Name, addAsTypeOnly: fix.AddAsTypeOnly}, nil)
 	return &addToExistingImportFix{
-		importClauseOrBindingPattern:	importClauseOrBindingPattern,
-		defaultImport:			defaultImport,
-		namedImport:			namedImports,
+		importClauseOrBindingPattern: importClauseOrBindingPattern,
+		defaultImport:                defaultImport,
+		namedImport:                  namedImports,
 	}
 }
 
@@ -274,7 +274,7 @@ func addToExistingImport(
 							propertyName = spec.PropertyName
 						}
 						syntheticSpec := ct.NodeFactory.NewImportSpecifier(
-							true,	// isTypeOnly
+							true, // isTypeOnly
 							propertyName,
 							spec.Name(),
 						)
@@ -357,7 +357,7 @@ func getNewImports(
 	quotePreference lsutil.QuotePreference,
 	defaultImport *newImportBinding,
 	namedImports []*newImportBinding,
-	namespaceLikeImport *newImportBinding,	// { lsproto.importKind: lsproto.ImportKind.CommonJS | lsproto.ImportKind.Namespace; }
+	namespaceLikeImport *newImportBinding, // { lsproto.importKind: lsproto.ImportKind.CommonJS | lsproto.ImportKind.Namespace; }
 	compilerOptions *core.CompilerOptions,
 	preferences lsutil.UserPreferences,
 ) []*ast.AnyImportSyntax {
@@ -587,14 +587,14 @@ func (v *View) GetFixes(export *Export, forJSX bool, isValidTypeOnlyUseSite bool
 		return []*Fix{
 			{
 				AutoImportFix: &lsproto.AutoImportFix{
-					Kind:			lsproto.AutoImportFixKindJsdocTypeImport,
-					ModuleSpecifier:	moduleSpecifier.AsString(),
-					Name:			export.Name(),
-					UsagePosition:		usagePosition,
+					Kind:            lsproto.AutoImportFixKindJsdocTypeImport,
+					ModuleSpecifier: moduleSpecifier.AsString(),
+					Name:            export.Name(),
+					UsagePosition:   usagePosition,
 				},
-				ModuleSpecifierKind:	moduleSpecifierKind,
-				IsReExport:		export.Target.ModuleID != export.ModuleID,
-				ModuleFileName:		export.ModuleFileName,
+				ModuleSpecifierKind: moduleSpecifierKind,
+				IsReExport:          export.Target.ModuleID != export.ModuleID,
+				ModuleFileName:      export.ModuleFileName,
 			},
 		}
 	}
@@ -614,16 +614,16 @@ func (v *View) GetFixes(export *Export, forJSX bool, isValidTypeOnlyUseSite bool
 
 	return append(fixes, &Fix{
 		AutoImportFix: &lsproto.AutoImportFix{
-			Kind:			lsproto.AutoImportFixKindAddNew,
-			ImportKind:		importKind,
-			ModuleSpecifier:	moduleSpecifier.AsString(),
-			Name:			name,
-			UseRequire:		v.shouldUseRequire(),
-			AddAsTypeOnly:		addAsTypeOnly,
+			Kind:            lsproto.AutoImportFixKindAddNew,
+			ImportKind:      importKind,
+			ModuleSpecifier: moduleSpecifier.AsString(),
+			Name:            name,
+			UseRequire:      v.shouldUseRequire(),
+			AddAsTypeOnly:   addAsTypeOnly,
 		},
-		ModuleSpecifierKind:	moduleSpecifierKind,
-		IsReExport:		export.Target.ModuleID != export.ModuleID,
-		ModuleFileName:		export.ModuleFileName,
+		ModuleSpecifierKind: moduleSpecifierKind,
+		IsReExport:          export.Target.ModuleID != export.ModuleID,
+		ModuleFileName:      export.ModuleFileName,
 	})
 }
 
@@ -659,14 +659,14 @@ func (v *View) tryUseExistingNamespaceImport(export *Export, usagePosition *lspr
 		}
 		return &Fix{
 			AutoImportFix: &lsproto.AutoImportFix{
-				Kind:			lsproto.AutoImportFixKindUseNamespace,
-				Name:			export.Name(),
-				ModuleSpecifier:	existingImport.moduleSpecifier,
-				ImportKind:		lsproto.ImportKindNamespace,
-				AddAsTypeOnly:		lsproto.AddAsTypeOnlyAllowed,
-				ImportIndex:		int32(existingImport.index),
-				UsagePosition:		usagePosition,
-				NamespacePrefix:	namespacePrefix,
+				Kind:            lsproto.AutoImportFixKindUseNamespace,
+				Name:            export.Name(),
+				ModuleSpecifier: existingImport.moduleSpecifier,
+				ImportKind:      lsproto.ImportKindNamespace,
+				AddAsTypeOnly:   lsproto.AddAsTypeOnlyAllowed,
+				ImportIndex:     int32(existingImport.index),
+				UsagePosition:   usagePosition,
+				NamespacePrefix: namespacePrefix,
 			},
 		}
 	}
@@ -729,12 +729,12 @@ func (v *View) tryAddToExistingImport(
 			if (importKind == lsproto.ImportKindNamed || importKind == lsproto.ImportKindDefault) && existingImport.node.Name().Kind == ast.KindObjectBindingPattern {
 				fix := &Fix{
 					AutoImportFix: &lsproto.AutoImportFix{
-						Kind:			lsproto.AutoImportFixKindAddToExisting,
-						Name:			export.Name(),
-						ImportKind:		importKind,
-						ImportIndex:		int32(existingImport.index),
-						ModuleSpecifier:	existingImport.moduleSpecifier,
-						AddAsTypeOnly:		addAsTypeOnly,
+						Kind:            lsproto.AutoImportFixKindAddToExisting,
+						Name:            export.Name(),
+						ImportKind:      importKind,
+						ImportIndex:     int32(existingImport.index),
+						ModuleSpecifier: existingImport.moduleSpecifier,
+						AddAsTypeOnly:   addAsTypeOnly,
 					},
 				}
 				// Variable declarations are never type-only.
@@ -780,12 +780,12 @@ func (v *View) tryAddToExistingImport(
 
 		fix := &Fix{
 			AutoImportFix: &lsproto.AutoImportFix{
-				Kind:			lsproto.AutoImportFixKindAddToExisting,
-				Name:			export.Name(),
-				ImportKind:		importKind,
-				ImportIndex:		int32(existingImport.index),
-				ModuleSpecifier:	existingImport.moduleSpecifier,
-				AddAsTypeOnly:		addAsTypeOnly,
+				Kind:            lsproto.AutoImportFixKindAddToExisting,
+				Name:            export.Name(),
+				ImportKind:      importKind,
+				ImportIndex:     int32(existingImport.index),
+				ModuleSpecifier: existingImport.moduleSpecifier,
+				AddAsTypeOnly:   addAsTypeOnly,
 			},
 		}
 
@@ -849,9 +849,9 @@ func getImportKind(importingFile *ast.SourceFile, export *Export, program *compi
 }
 
 type existingImport struct {
-	node		*ast.Node
-	moduleSpecifier	string
-	index		int
+	node            *ast.Node
+	moduleSpecifier string
+	index           int
 }
 
 func (v *View) getExistingImports() *collections.MultiMap[ModuleID, existingImport] {
@@ -896,7 +896,7 @@ func (v *View) shouldUseRequire() bool {
 type fileSyntaxKind int
 
 const (
-	fileSyntaxKindAmbiguous	fileSyntaxKind	= iota
+	fileSyntaxKindAmbiguous fileSyntaxKind = iota
 	fileSyntaxKindESM
 	fileSyntaxKindCJS
 )
@@ -1137,12 +1137,12 @@ func promoteFromTypeOnly(
 						propertyName = changes.NodeFactory.NewIdentifier(spec.PropertyName.Text()).AsIdentifier().AsNode()
 					}
 					newSpecifier := changes.NodeFactory.NewImportSpecifier(
-						false,	// isTypeOnly = false
+						false, // isTypeOnly = false
 						propertyName,
 						changes.NodeFactory.NewIdentifier(spec.Name().Text()),
 					)
 					specifierComparer, _ := lsutil.GetNamedImportSpecifierComparerWithDetection(
-						spec.Parent.Parent.Parent,	// ImportDeclaration
+						spec.Parent.Parent.Parent, // ImportDeclaration
 						sourceFile,
 						preferences,
 					)
@@ -1246,7 +1246,7 @@ func promoteImportClause(
 
 				// If the alias declaration is an ImportSpecifier and the list is sorted,
 				// move it to index 0 (since it will be the only non-type-only import)
-				if isSorted.IsFalse() == false &&	// isSorted !== false
+				if isSorted.IsFalse() == false && // isSorted !== false
 					aliasDeclaration != nil &&
 					aliasDeclaration.Kind == ast.KindImportSpecifier {
 					// Find the index of the alias declaration

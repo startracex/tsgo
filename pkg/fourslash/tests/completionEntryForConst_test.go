@@ -21,49 +21,49 @@ const e = 1
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, []string{"1"}, &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"c",
-					Detail:	new("const c: \"s\""),
-					Kind:	new(lsproto.CompletionItemKindVariable),
+					Label:  "c",
+					Detail: new("const c: \"s\""),
+					Kind:   new(lsproto.CompletionItemKindVariable),
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, []string{"2"}, &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"d",
-					Detail:	new("const d: 1"),
-					Kind:	new(lsproto.CompletionItemKindVariable),
+					Label:  "d",
+					Detail: new("const d: 1"),
+					Kind:   new(lsproto.CompletionItemKindVariable),
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, []string{"3"}, &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"e",
-					Detail:	new("const e: 1"),
-					Kind:	new(lsproto.CompletionItemKindVariable),
+					Label:  "e",
+					Detail: new("const e: 1"),
+					Kind:   new(lsproto.CompletionItemKindVariable),
 				},
 			},
 		},

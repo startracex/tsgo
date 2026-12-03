@@ -6,9 +6,9 @@ import (
 )
 
 type Transformer struct {
-	emitContext	*printer.EmitContext
-	factory		*printer.NodeFactory
-	visitor		*ast.NodeVisitor
+	emitContext *printer.EmitContext
+	factory     *printer.NodeFactory
+	visitor     *ast.NodeVisitor
 }
 
 func (tx *Transformer) NewTransformer(visit func(node *ast.Node) *ast.Node, emitContext *printer.EmitContext) *Transformer {

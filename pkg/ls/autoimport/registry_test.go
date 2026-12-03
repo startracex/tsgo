@@ -112,7 +112,7 @@ func TestRegistryLifecycle(t *testing.T) {
 				},
 				"files": ["index.ts"]
 			}`,
-			projectRoot + "/index.ts":	"",
+			projectRoot + "/index.ts": "",
 			projectRoot + "/utils.ts": `export const foo = 1;
 export const bar = 2;`,
 		}
@@ -189,9 +189,9 @@ export const bar = 2;`,
 	t.Run("node_modules buckets get deleted when no open files can reference them", func(t *testing.T) {
 		t.Parallel()
 		fixture := autoimporttestutil.SetupMonorepoLifecycleSession(t, autoimporttestutil.MonorepoSetupConfig{
-			Root:			monorepoProjectRoot,
-			Name:			"monorepo",
-			NodeModuleNames:	[]string{"pkg-root"},
+			Root:            monorepoProjectRoot,
+			Name:            "monorepo",
+			NodeModuleNames: []string{"pkg-root"},
 			Packages: []autoimporttestutil.MonorepoPackageConfig{
 				{FileCount: 1, Name: "package-a", NodeModuleNames: []string{"pkg-a"}},
 				{FileCount: 1, Name: "package-b", NodeModuleNames: []string{"pkg-b"}},
@@ -356,15 +356,15 @@ export const bar = 2;`,
 		packageAIndex := tspath.CombinePaths(packageADir, "index.js")
 
 		fixture := autoimporttestutil.SetupMonorepoLifecycleSession(t, autoimporttestutil.MonorepoSetupConfig{
-			Root:			monorepoRoot,
-			Name:			"monorepo",
-			NodeModuleNames:	[]string{"pkg1", "pkg2", "pkg3"},
-			DependencyNames:	[]string{"pkg1"},
+			Root:            monorepoRoot,
+			Name:            "monorepo",
+			NodeModuleNames: []string{"pkg1", "pkg2", "pkg3"},
+			DependencyNames: []string{"pkg1"},
 			Packages: []autoimporttestutil.MonorepoPackageConfig{
 				{
-					FileCount:		0,
-					Name:			"a",
-					DependencyNames:	[]string{"pkg1", "pkg2"},
+					FileCount:       0,
+					Name:            "a",
+					DependencyNames: []string{"pkg1", "pkg2"},
 				},
 			},
 			ExtraFiles: []autoimporttestutil.TextFileSpec{
@@ -427,24 +427,24 @@ export const bar = 2;`,
 		packageBIndex := tspath.CombinePaths(packageBDir, "index.ts")
 
 		fixture := autoimporttestutil.SetupMonorepoLifecycleSession(t, autoimporttestutil.MonorepoSetupConfig{
-			Root:	monorepoRoot,
-			Name:	"monorepo",
+			Root: monorepoRoot,
+			Name: "monorepo",
 			// Both pkg-listed and pkg-unlisted exist in node_modules
-			NodeModuleNames:	[]string{"pkg-listed", "pkg-unlisted"},
+			NodeModuleNames: []string{"pkg-listed", "pkg-unlisted"},
 			// But only pkg-listed is in the root package.json dependencies
-			DependencyNames:	[]string{"pkg-listed"},
+			DependencyNames: []string{"pkg-listed"},
 			Packages: []autoimporttestutil.MonorepoPackageConfig{
 				{
-					FileCount:	0,
-					Name:		"a",
+					FileCount: 0,
+					Name:      "a",
 					// package-a only lists pkg-listed in its package.json
-					DependencyNames:	[]string{"pkg-listed"},
+					DependencyNames: []string{"pkg-listed"},
 				},
 				{
-					FileCount:	0,
-					Name:		"b",
+					FileCount: 0,
+					Name:      "b",
 					// package-b also only lists pkg-listed in its package.json
-					DependencyNames:	[]string{"pkg-listed"},
+					DependencyNames: []string{"pkg-listed"},
 				},
 			},
 			ExtraFiles: []autoimporttestutil.TextFileSpec{
@@ -553,7 +553,7 @@ export declare const otherValue: string;`,
 			projectAIndex: `console.log("hello");
 `,
 			// Symlink: project-b is accessible via node_modules
-			tspath.CombinePaths(projectADir, "node_modules", "project-b"):	vfstest.Symlink(projectBDir),
+			tspath.CombinePaths(projectADir, "node_modules", "project-b"): vfstest.Symlink(projectBDir),
 		}
 
 		session, _ := projecttestutil.Setup(files)
@@ -682,18 +682,18 @@ export declare const otherValue: string;`,
 			projectAIndex: `console.log("hello");
 `,
 			// Symlink: local workspace package (realpath outside node_modules)
-			tspath.CombinePaths(projectADir, "node_modules", "project-b"):	vfstest.Symlink(projectBDir),
+			tspath.CombinePaths(projectADir, "node_modules", "project-b"): vfstest.Symlink(projectBDir),
 			// Symlink: pnpm-style registry package (realpath inside node_modules/.pnpm)
-			tspath.CombinePaths(projectADir, "node_modules", "other-pkg"):	vfstest.Symlink(pnpmStoreDir),
+			tspath.CombinePaths(projectADir, "node_modules", "other-pkg"): vfstest.Symlink(pnpmStoreDir),
 		}
 
 		session, _ := projecttestutil.SetupWithOptions(files, &project.SessionOptions{
-			CurrentDirectory:	tspath.RootedDirectoryPathFromNormalized(monorepoRoot),
-			DefaultLibraryPath:	bundled.LibPath(),
-			PositionEncoding:	lsproto.PositionEncodingKindUTF8,
-			WatchEnabled:		true,
-			LoggingEnabled:		true,
-			PushDiagnosticsEnabled:	true,
+			CurrentDirectory:       tspath.RootedDirectoryPathFromNormalized(monorepoRoot),
+			DefaultLibraryPath:     bundled.LibPath(),
+			PositionEncoding:       lsproto.PositionEncodingKindUTF8,
+			WatchEnabled:           true,
+			LoggingEnabled:         true,
+			PushDiagnosticsEnabled: true,
 		})
 		t.Cleanup(session.Close)
 		ctx := context.Background()
@@ -810,8 +810,8 @@ export const a = b;
 export const b = a;
 `,
 			// Circular workspace links
-			tspath.CombinePaths(packageADir, "node_modules", "pkg-b"):	vfstest.Symlink(packageBDir),
-			tspath.CombinePaths(packageBDir, "node_modules", "pkg-a"):	vfstest.Symlink(packageADir),
+			tspath.CombinePaths(packageADir, "node_modules", "pkg-b"): vfstest.Symlink(packageBDir),
+			tspath.CombinePaths(packageBDir, "node_modules", "pkg-a"): vfstest.Symlink(packageADir),
 		}
 
 		session, _ := projecttestutil.Setup(files)
@@ -917,14 +917,14 @@ export const b = a;
 				},
 				"include": ["src"]
 			}`,
-			appIndex:	"export const app = 1;\n",
+			appIndex: "export const app = 1;\n",
 			tspath.CombinePaths(sharedPkgDir, "package.json"): `{
 				"name": "shared",
 				"version": "1.0.0",
 				"types": "index.d.ts"
 			}`,
-			tspath.CombinePaths(sharedPkgDir, "index.d.ts"):	"export declare const sharedValue: 1;\n",
-			tspath.CombinePaths(appDir, "node_modules", "shared"):	vfstest.Symlink(sharedPkgDir),
+			tspath.CombinePaths(sharedPkgDir, "index.d.ts"):       "export declare const sharedValue: 1;\n",
+			tspath.CombinePaths(appDir, "node_modules", "shared"): vfstest.Symlink(sharedPkgDir),
 		}
 
 		session, _ := projecttestutil.Setup(files)
@@ -954,7 +954,7 @@ func TestContentMappedNodeModulesFileUsesProjectBucket(t *testing.T) {
 			"compilerOptions": { "module": "esnext", "moduleResolution": "bundler", "strict": true, "skipLibCheck": true },
 			"contentMappers": [ { "package": "mapper", "extensions": [".vue"] } ]
 		}`,
-		"/home/project/node_modules/mapper/package.json":	contentmappertest.PackageJSON(contentmappertest.ComponentMapper),
+		"/home/project/node_modules/mapper/package.json": contentmappertest.PackageJSON(contentmappertest.ComponentMapper),
 		"/home/project/node_modules/profile-package/ProfileCard.vue": `<component name="ProfileCard">
 <script lang="ts">
 export const profileTitle = "Profile";
@@ -963,17 +963,17 @@ export const profileTitle = "Profile";
 <script lang="ts">
 export const hiddenTitle = "Hidden";
 </script>`,
-		"/home/project/node_modules/profile-package/ordinary.ts":	`export const ordinary = true;`,
+		"/home/project/node_modules/profile-package/ordinary.ts": `export const ordinary = true;`,
 		"/home/project/load.ts": `import "profile-package/ProfileCard.vue";
 import "profile-package/ordinary";`,
-		"/home/project/main.ts":	`profileTitle;`,
+		"/home/project/main.ts": `profileTitle;`,
 	}
 	init, _ := projecttestutil.GetSessionInitOptions(files, &project.SessionOptions{
-		CurrentDirectory:	"/home/project",
-		DefaultLibraryPath:	bundled.LibPath(),
-		TypingsLocation:	projecttestutil.TestTypingsLocation,
-		PositionEncoding:	lsproto.PositionEncodingKindUTF8,
-		RunExternalCode:	true,
+		CurrentDirectory:   "/home/project",
+		DefaultLibraryPath: bundled.LibPath(),
+		TypingsLocation:    projecttestutil.TestTypingsLocation,
+		PositionEncoding:   lsproto.PositionEncodingKindUTF8,
+		RunExternalCode:    true,
 	}, nil)
 	init.Spawner = contentmappertest.NewSpawner()
 	session := project.NewSession(init)
@@ -1026,30 +1026,30 @@ func TestHiddenDirectoriesInNodeModules(t *testing.T) {
 				}
 			}`,
 			// Deep import: "some-pkg/debug" — resolves through the subdirectory package.json
-			projectRoot + "/index.ts":	`import { debug } from "some-pkg/debug";`,
+			projectRoot + "/index.ts": `import { debug } from "some-pkg/debug";`,
 
 			// Real package that should be indexed normally
-			projectRoot + "/node_modules/real-package/package.json":	`{"name":"real-package","version":"1.0.0","types":"index.d.ts"}`,
-			projectRoot + "/node_modules/real-package/index.d.ts":		"export declare const realExport: number;\n",
+			projectRoot + "/node_modules/real-package/package.json": `{"name":"real-package","version":"1.0.0","types":"index.d.ts"}`,
+			projectRoot + "/node_modules/real-package/index.d.ts":   "export declare const realExport: number;\n",
 
 			// Symlink: node_modules/some-pkg -> .yarn-store/.../package/
-			projectRoot + "/node_modules/some-pkg":	vfstest.Symlink(pkgStoreDir),
+			projectRoot + "/node_modules/some-pkg": vfstest.Symlink(pkgStoreDir),
 
 			// Root package.json with name+version but NO "exports" field.
 			// This is key: without exports, the resolver resolves deep imports
 			// through the subdirectory package.json, not the root.
-			pkgStoreDir + "/package.json":	`{"name":"some-pkg","version":"1.0.0","types":"index.d.ts"}`,
-			pkgStoreDir + "/index.d.ts":	"export declare const something: number;\n",
+			pkgStoreDir + "/package.json": `{"name":"some-pkg","version":"1.0.0","types":"index.d.ts"}`,
+			pkgStoreDir + "/index.d.ts":   "export declare const something: number;\n",
 			// Subdirectory package.json for the deep import — no name or version,
 			// just a main field. This is normal for packages that expose subpaths
 			// without using the "exports" field.
-			pkgStoreDir + "/debug/package.json":	`{"main":"./debug.js","types":"./debug.d.ts"}`,
-			pkgStoreDir + "/debug/debug.d.ts":	"export declare function debug(msg: string): void;\n",
-			pkgStoreDir + "/debug/debug.js":	"exports.debug = function(msg) { console.log(msg); };\n",
+			pkgStoreDir + "/debug/package.json": `{"main":"./debug.js","types":"./debug.d.ts"}`,
+			pkgStoreDir + "/debug/debug.d.ts":   "export declare function debug(msg: string): void;\n",
+			pkgStoreDir + "/debug/debug.js":     "exports.debug = function(msg) { console.log(msg); };\n",
 
 			// Other content in the hidden store that should never be crawled
-			storeDir + "/other-pkg-npm-2.0.0-def456/package/package.json":	`{"name":"other-pkg","version":"1.0.0","types":"index.d.ts"}`,
-			storeDir + "/other-pkg-npm-2.0.0-def456/package/index.d.ts":	"export declare const other: string;\n",
+			storeDir + "/other-pkg-npm-2.0.0-def456/package/package.json": `{"name":"other-pkg","version":"1.0.0","types":"index.d.ts"}`,
+			storeDir + "/other-pkg-npm-2.0.0-def456/package/index.d.ts":   "export declare const other: string;\n",
 		}
 
 		session, _ := projecttestutil.Setup(files)
@@ -1093,15 +1093,15 @@ func TestAutoImportEntrypointDirectorySearch(t *testing.T) {
 			"name": "test-project",
 			"dependencies": { "my-pkg": "*" }
 		}`,
-		projectRoot + "/index.ts":	`import { main } from "my-pkg";`,
+		projectRoot + "/index.ts": `import { main } from "my-pkg";`,
 		// Package with NO "exports" field and multiple files.
 		// Without the preference, only the main entrypoint is found.
 		// With the preference, directory search finds all .d.ts files.
-		pkgDir + "/package.json":	`{"name":"my-pkg","version":"1.0.0","types":"index.d.ts"}`,
-		pkgDir + "/index.d.ts":		"export declare const main: number;\n",
-		pkgDir + "/extra.d.ts":		"export declare const extra: string;\n",
-		pkgDir + "/nested/deep.d.ts":	"export declare const deep: boolean;\n",
-		pkgDir + "/nested/deeper.d.ts":	"export declare const deeper: boolean;\n",
+		pkgDir + "/package.json":       `{"name":"my-pkg","version":"1.0.0","types":"index.d.ts"}`,
+		pkgDir + "/index.d.ts":         "export declare const main: number;\n",
+		pkgDir + "/extra.d.ts":         "export declare const extra: string;\n",
+		pkgDir + "/nested/deep.d.ts":   "export declare const deep: boolean;\n",
+		pkgDir + "/nested/deeper.d.ts": "export declare const deeper: boolean;\n",
 	}
 
 	t.Run("default limits to main entrypoint", func(t *testing.T) {
@@ -1220,8 +1220,8 @@ func TestAutoImportEntrypointDirectorySearch(t *testing.T) {
 }
 
 const (
-	lifecycleProjectRoot	= "/home/src/autoimport-lifecycle"
-	monorepoProjectRoot	= "/home/src/autoimport-monorepo"
+	lifecycleProjectRoot = "/home/src/autoimport-lifecycle"
+	monorepoProjectRoot  = "/home/src/autoimport-monorepo"
 )
 
 func TestUpdateIndexesConcurrentMapSafety(t *testing.T) {
@@ -1233,7 +1233,7 @@ func TestUpdateIndexesConcurrentMapSafety(t *testing.T) {
 		projectRoot + "/tsconfig.json": `{
 			"compilerOptions": { "module": "esnext", "target": "esnext", "strict": true }
 		}`,
-		projectRoot + "/index.ts":	"export {};\n",
+		projectRoot + "/index.ts": "export {};\n",
 	}
 	for i := range packageCount {
 		pkgDir := fmt.Sprintf("%s/node_modules/pkg%d", projectRoot, i)
@@ -1281,8 +1281,8 @@ func TestUnsavedExportAfterAutoImportsComputed(t *testing.T) {
 	t.Parallel()
 	root := "/home/src/proj"
 	files := map[string]any{
-		root + "/exporter.ts":		"",
-		root + "/tsconfig.json":	`{"compilerOptions":{"module":"esnext","moduleResolution":"bundler","strict":true,"noEmit":true},"include":["*.ts"]}`,
+		root + "/exporter.ts":   "",
+		root + "/tsconfig.json": `{"compilerOptions":{"module":"esnext","moduleResolution":"bundler","strict":true,"noEmit":true},"include":["*.ts"]}`,
 	}
 	session, _ := projecttestutil.Setup(files)
 	t.Cleanup(session.Close)

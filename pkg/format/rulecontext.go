@@ -15,8 +15,8 @@ import (
 ///
 
 type (
-	optionSelector			= func(options lsutil.FormatCodeSettings) core.Tristate
-	anyOptionSelector[T comparable]	= func(options lsutil.FormatCodeSettings) T
+	optionSelector                  = func(options lsutil.FormatCodeSettings) core.Tristate
+	anyOptionSelector[T comparable] = func(options lsutil.FormatCodeSettings) T
 )
 
 func semicolonOption(options lsutil.FormatCodeSettings) lsutil.SemicolonPreference {
@@ -290,7 +290,7 @@ func isFunctionDeclContext(context *FormattingContext) bool {
 		// case ast.KindSimpleArrowFunctionExpression:
 		// case ast.KindParenthesizedArrowFunctionExpression:
 		fallthrough
-	case ast.KindInterfaceDeclaration:	// This one is not truly a function, but for formatting purposes, it acts just like one
+	case ast.KindInterfaceDeclaration: // This one is not truly a function, but for formatting purposes, it acts just like one
 		return true
 	}
 
@@ -472,7 +472,7 @@ func isModuleDeclContext(context *FormattingContext) bool {
 }
 
 func isObjectTypeContext(context *FormattingContext) bool {
-	return context.contextNode.Kind == ast.KindTypeLiteral	// && context.contextNode.parent.Kind != ast.KindInterfaceDeclaration;
+	return context.contextNode.Kind == ast.KindTypeLiteral // && context.contextNode.parent.Kind != ast.KindInterfaceDeclaration;
 }
 
 func isConstructorSignatureContext(context *FormattingContext) bool {

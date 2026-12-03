@@ -53,17 +53,17 @@ func createNotNullCondition(emitContext *printer.EmitContext, left *ast.Node, ri
 // within async function or async generator bodies. It is embedded by both asyncTransformer
 // and forawaitTransformer to share the tracking logic.
 type superAccessState struct {
-	factory	*printer.NodeFactory
+	factory *printer.NodeFactory
 
 	// Keeps track of property names accessed on super (`super.x`) within async functions.
-	capturedSuperProperties	*collections.OrderedSet[string]
+	capturedSuperProperties *collections.OrderedSet[string]
 	// Whether the async function contains an element access on super (`super[x]`).
-	hasSuperElementAccess		bool
-	hasSuperPropertyAssignment	bool
+	hasSuperElementAccess      bool
+	hasSuperPropertyAssignment bool
 
-	superBinding		*ast.IdentifierNode
-	superIndexBinding	*ast.IdentifierNode
-	superAccessVisitor	*ast.NodeVisitor
+	superBinding       *ast.IdentifierNode
+	superIndexBinding  *ast.IdentifierNode
+	superAccessVisitor *ast.NodeVisitor
 }
 
 func (s *superAccessState) initSuperAccessVisitor(emitContext *printer.EmitContext, factory *printer.NodeFactory) {
@@ -282,8 +282,8 @@ func createAccessorPropertyBackingField(f *printer.NodeFactory, node *ast.Proper
 		node,
 		modifiers,
 		f.NewGeneratedPrivateNameForNodeEx(node.Name(), printer.AutoGenerateOptions{Suffix: "_accessor_storage"}),
-		nil,	/*postfixToken*/
-		nil,	/*typeNode*/
+		nil, /*postfixToken*/
+		nil, /*typeNode*/
 		initializer,
 	)
 }

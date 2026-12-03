@@ -23,20 +23,20 @@ object./**/`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"bar",
-					Detail:	new("(property) bar: any"),
+					Label:  "bar",
+					Detail: new("(property) bar: any"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"foo",
-					Detail:	new("(method) foo(bar: any): any"),
+					Label:  "foo",
+					Detail: new("(method) foo(bar: any): any"),
 				},
 			},
 		},

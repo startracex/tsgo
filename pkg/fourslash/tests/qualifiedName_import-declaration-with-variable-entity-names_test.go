@@ -25,16 +25,16 @@ var x = Alpha.[|{| "name" : "mem" |}x|]`
 	defer done()
 	f.GoToMarker(t, "import")
 	f.VerifyCompletions(t, nil, &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"x",
-					Detail:	new("var Alpha.x: number"),
+					Label:  "x",
+					Detail: new("var Alpha.x: number"),
 				},
 			},
 		},

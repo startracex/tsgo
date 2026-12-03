@@ -20,24 +20,24 @@ function foo() {
 	defer done()
 	f.VerifyWorkspaceSymbol(t, []*fourslash.VerifyWorkspaceSymbolCase{
 		{
-			Pattern:	"c",
-			Preferences:	nil,
+			Pattern:     "c",
+			Preferences: nil,
 			Exact: new([]*lsproto.SymbolInformation{
 				{
-					Name:		"c",
-					Kind:		lsproto.SymbolKindVariable,
-					Location:	f.Ranges()[0].LSLocation(),
+					Name:     "c",
+					Kind:     lsproto.SymbolKindVariable,
+					Location: f.Ranges()[0].LSLocation(),
 				},
 			}),
 		}, {
-			Pattern:	"d",
-			Preferences:	nil,
+			Pattern:     "d",
+			Preferences: nil,
 			Exact: new([]*lsproto.SymbolInformation{
 				{
-					Name:		"d",
-					Kind:		lsproto.SymbolKindVariable,
-					Location:	f.Ranges()[1].LSLocation(),
-					ContainerName:	new("foo"),
+					Name:          "d",
+					Kind:          lsproto.SymbolKindVariable,
+					Location:      f.Ranges()[1].LSLocation(),
+					ContainerName: new("foo"),
 				},
 			}),
 		},

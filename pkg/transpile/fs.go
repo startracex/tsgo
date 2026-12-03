@@ -11,7 +11,7 @@ import (
 // panics.
 type transpileFS struct {
 	vfs.FS
-	files	map[tspath.RootedFilePath]string
+	files map[tspath.RootedFilePath]string
 }
 
 var _ vfs.FS = (*transpileFS)(nil)

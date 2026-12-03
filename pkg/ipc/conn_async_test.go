@@ -28,8 +28,8 @@ func (noOpHandler) HandleNotification(context.Context, string, json.Value) error
 }
 
 type queuedProtocol struct {
-	messages	[]*ipc.Message
-	responseErr	error
+	messages    []*ipc.Message
+	responseErr error
 }
 
 func (p *queuedProtocol) ReadMessage() (*ipc.Message, error) {
@@ -58,8 +58,8 @@ func (p *queuedProtocol) WriteError(*jsonrpc.ID, *jsonrpc.ResponseError) error {
 }
 
 type blockingHandler struct {
-	started	chan struct{}
-	release	chan struct{}
+	started chan struct{}
+	release chan struct{}
 }
 
 func (h *blockingHandler) HandleRequest(context.Context, string, json.Value) (any, error) {
@@ -95,8 +95,8 @@ func TestAsyncConnRunWaitsForHandlers(t *testing.T) {
 		{Method: "notification"},
 	}}
 	handler := &blockingHandler{
-		started:	make(chan struct{}, 2),
-		release:	make(chan struct{}),
+		started: make(chan struct{}, 2),
+		release: make(chan struct{}),
 	}
 	conn := ipc.NewAsyncConnWithProtocol(nil, protocol, handler)
 
@@ -135,8 +135,8 @@ func TestAsyncConnResponseWriteFailureWithNilTransport(t *testing.T) {
 	responseErr := errors.New("response write failed")
 	id := jsonrpc.NewIDString("1")
 	protocol := &queuedProtocol{
-		messages:	[]*ipc.Message{{ID: id, Method: "request"}},
-		responseErr:	responseErr,
+		messages:    []*ipc.Message{{ID: id, Method: "request"}},
+		responseErr: responseErr,
 	}
 	conn := ipc.NewAsyncConnWithProtocol(nil, protocol, noOpHandler{})
 
@@ -145,8 +145,8 @@ func TestAsyncConnResponseWriteFailureWithNilTransport(t *testing.T) {
 }
 
 type closeSignal struct {
-	closed	chan struct{}
-	once	sync.Once
+	closed chan struct{}
+	once   sync.Once
 }
 
 func (*closeSignal) Read([]byte) (int, error) {
@@ -163,9 +163,9 @@ func (c *closeSignal) Close() error {
 }
 
 type failingResponseProtocol struct {
-	closed		<-chan struct{}
-	requestRead	bool
-	responseErr	error
+	closed      <-chan struct{}
+	requestRead bool
+	responseErr error
 }
 
 func (p *failingResponseProtocol) ReadMessage() (*ipc.Message, error) {
@@ -245,8 +245,8 @@ func TestAsyncConnTerminalErrorIncludesResponseWriteFailure(t *testing.T) {
 	responseErr := errors.New("response write failed")
 	rwc := &closeSignal{closed: make(chan struct{})}
 	protocol := &failingResponseProtocol{
-		closed:		rwc.closed,
-		responseErr:	responseErr,
+		closed:      rwc.closed,
+		responseErr: responseErr,
 	}
 	conn := ipc.NewAsyncConnWithProtocol(rwc, protocol, noOpHandler{})
 
@@ -264,8 +264,8 @@ func TestAsyncConnRunWaitsForRequestAfterPeerCloses(t *testing.T) {
 		defer client.Close()
 		defer server.Close()
 		handler := &blockingHandler{
-			started:	make(chan struct{}, 1),
-			release:	make(chan struct{}),
+			started: make(chan struct{}, 1),
+			release: make(chan struct{}),
 		}
 		defer func() {
 			select {

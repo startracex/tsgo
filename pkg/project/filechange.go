@@ -14,7 +14,7 @@ type FileChangeExpander interface {
 type FileChangeKind int
 
 const (
-	FileChangeKindOpen	FileChangeKind	= iota
+	FileChangeKindOpen FileChangeKind = iota
 	FileChangeKindClose
 	FileChangeKindChange
 	FileChangeKindSave
@@ -28,34 +28,34 @@ func (k FileChangeKind) IsWatchKind() bool {
 }
 
 type FileChange struct {
-	Kind		FileChangeKind
-	URI		lsproto.DocumentUri
-	Version		int32								// Only set for Open/Change
-	Content		string								// Only set for Open
-	LanguageKind	lsproto.LanguageKind						// Only set for Open
-	Changes		[]lsproto.TextDocumentContentChangePartialOrWholeDocument	// Only set for Change
+	Kind         FileChangeKind
+	URI          lsproto.DocumentUri
+	Version      int32                                                     // Only set for Open/Change
+	Content      string                                                    // Only set for Open
+	LanguageKind lsproto.LanguageKind                                      // Only set for Open
+	Changes      []lsproto.TextDocumentContentChangePartialOrWholeDocument // Only set for Change
 }
 
 type FileChangeSummary struct {
 	// Only one file can be opened at a time per request
-	Opened	lsproto.DocumentUri
+	Opened lsproto.DocumentUri
 	// Reopened is set if a close and open occurred for the same file in a single batch of changes.
-	Reopened	lsproto.DocumentUri
-	Closed		collections.Set[lsproto.DocumentUri]
-	Changed		collections.Set[lsproto.DocumentUri]
+	Reopened lsproto.DocumentUri
+	Closed   collections.Set[lsproto.DocumentUri]
+	Changed  collections.Set[lsproto.DocumentUri]
 	// Only set when file watching is enabled
-	Created	collections.Set[lsproto.DocumentUri]
+	Created collections.Set[lsproto.DocumentUri]
 	// Only set when file watching is enabled
-	Deleted	collections.Set[lsproto.DocumentUri]
+	Deleted collections.Set[lsproto.DocumentUri]
 
 	// DiskChanged records disk changes, including those hidden by overlays, for consumers that read directly from disk.
-	DiskChanged	collections.Set[lsproto.DocumentUri]
+	DiskChanged collections.Set[lsproto.DocumentUri]
 
 	// IncludesWatchChangeOutsideNodeModules is true if the summary includes a create, change, or delete watch
 	// event of a file outside a node_modules directory.
-	IncludesWatchChangeOutsideNodeModules	bool
+	IncludesWatchChangeOutsideNodeModules bool
 	// InvalidateAll indicates that all cached file state should be discarded.
-	InvalidateAll	bool
+	InvalidateAll bool
 }
 
 func (f FileChangeSummary) Clone() FileChangeSummary {

@@ -39,11 +39,11 @@ func TestUpdateShapeSignatureCachedResult(t *testing.T) {
 		t.Skip("bundled files are not embedded")
 	}
 	fs := bundled.WrapFS(vfstest.FromMap(map[string]string{
-		"/tsconfig.json":	`{"compilerOptions":{"strict":true,"noEmit":true,"incremental":true,"skipLibCheck":true}}`,
-		"/a.ts":		`export const a = 1;`,
-		"/b.ts":		`import { a } from "./a"; export const b = a; declare global { interface Window { fromB: string; } }`,
-		"/c.ts":		`export const c = window.fromB;`,
-		"/d.ts":		`import { b } from "./b"; export const d = 2;`,
+		"/tsconfig.json": `{"compilerOptions":{"strict":true,"noEmit":true,"incremental":true,"skipLibCheck":true}}`,
+		"/a.ts":          `export const a = 1;`,
+		"/b.ts":          `import { a } from "./a"; export const b = a; declare global { interface Window { fromB: string; } }`,
+		"/c.ts":          `export const c = window.fromB;`,
+		"/d.ts":          `import { b } from "./b"; export const d = 2;`,
 	}, tspath.CaseSensitive))
 	buildAndEmitTestProgram(t, fs)
 	// A rebuild replaces the version-based signatures of a, b and d with computed ones.
@@ -78,9 +78,9 @@ func TestCollectFilesAffectedByChangedDefaultLibrary(t *testing.T) {
 	}
 	const libPath = "/node_modules/@typescript/lib-dom/index.d.ts"
 	fs := bundled.WrapFS(vfstest.FromMap(map[string]string{
-		"/tsconfig.json":	`{"compilerOptions":{"strict":true,"noEmit":true,"incremental":true,"lib":["es5","dom"],"libReplacement":true}}`,
-		libPath:		`interface DOMInterface { value: string; }`,
-		"/a.ts":		`export const a = 1;`,
+		"/tsconfig.json": `{"compilerOptions":{"strict":true,"noEmit":true,"incremental":true,"lib":["es5","dom"],"libReplacement":true}}`,
+		libPath:          `interface DOMInterface { value: string; }`,
+		"/a.ts":          `export const a = 1;`,
 	}, tspath.CaseSensitive))
 	buildAndEmitTestProgram(t, fs)
 

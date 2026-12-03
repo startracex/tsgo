@@ -25,31 +25,31 @@ import (
 )
 
 type extendsResult struct {
-	options				*parsedCompilerOptions
-	include				[]any
-	exclude				[]any
-	files				[]any
-	contentMappers			[]any
-	contentMappersConfigFile	tspath.RootedFilePath
-	contentMapperSourceFile		*ast.SourceFile
-	compileOnSave			bool
-	extendedSourceFiles		collections.Set[tspath.RootedFilePath]
+	options                  *parsedCompilerOptions
+	include                  []any
+	exclude                  []any
+	files                    []any
+	contentMappers           []any
+	contentMappersConfigFile tspath.RootedFilePath
+	contentMapperSourceFile  *ast.SourceFile
+	compileOnSave            bool
+	extendedSourceFiles      collections.Set[tspath.RootedFilePath]
 }
 
 type configFileSpecs struct {
-	filesSpecs	any
+	filesSpecs any
 	// Present to report errors (user specified specs), validatedIncludeSpecs are used for file name matching
-	includeSpecs	any
+	includeSpecs any
 	// Present to report errors (user specified specs), validatedExcludeSpecs are used for file name matching
-	excludeSpecs				any
-	validatedFilesSpec			[]tspath.FileSpec
-	validatedFileNames			[]tspath.RootedFilePath
-	fileSpecByPath				map[tspath.PathKey]tspath.FileSpec
-	validatedIncludeSpecs			[]tspath.PathPattern
-	validatedExcludeSpecs			[]tspath.PathPattern
-	validatedFilesSpecBeforeSubstitution	[]tspath.FileSpec
-	validatedIncludeSpecsBeforeSubstitution	[]tspath.PathPattern
-	isDefaultIncludeSpec			bool
+	excludeSpecs                            any
+	validatedFilesSpec                      []tspath.FileSpec
+	validatedFileNames                      []tspath.RootedFilePath
+	fileSpecByPath                          map[tspath.PathKey]tspath.FileSpec
+	validatedIncludeSpecs                   []tspath.PathPattern
+	validatedExcludeSpecs                   []tspath.PathPattern
+	validatedFilesSpecBeforeSubstitution    []tspath.FileSpec
+	validatedIncludeSpecsBeforeSubstitution []tspath.PathPattern
+	isDefaultIncludeSpec                    bool
 }
 
 func (c *configFileSpecs) getMatchedIncludeSpec(fileName tspath.RootedFilePath, currentDirectory tspath.RootedDirectoryPath, caseSensitivity tspath.CaseSensitivity) tspath.PathPattern {
@@ -74,9 +74,9 @@ type ExtendedConfigCache interface {
 }
 
 type ExtendedConfigCacheEntry struct {
-	extendedResult	*TsConfigSourceFile
-	extendedConfig	*parsedTsconfig
-	errors		[]*ast.Diagnostic
+	extendedResult *TsConfigSourceFile
+	extendedConfig *parsedTsconfig
+	errors         []*ast.Diagnostic
 }
 
 func (e *ExtendedConfigCacheEntry) ExtendedFileNames() []tspath.RootedFilePath {
@@ -87,23 +87,23 @@ func (e *ExtendedConfigCacheEntry) ExtendedFileNames() []tspath.RootedFilePath {
 }
 
 type parsedTsconfig struct {
-	raw				any
-	options				*parsedCompilerOptions
-	typeAcquisition			*core.TypeAcquisition
-	extendedConfigPaths		[]tspath.RootedFilePath
-	contentMappersConfigFile	tspath.RootedFilePath
-	contentMapperSourceFile		*ast.SourceFile
+	raw                      any
+	options                  *parsedCompilerOptions
+	typeAcquisition          *core.TypeAcquisition
+	extendedConfigPaths      []tspath.RootedFilePath
+	contentMappersConfigFile tspath.RootedFilePath
+	contentMapperSourceFile  *ast.SourceFile
 }
 
 type parsedCompilerOptions struct {
 	*core.CompilerOptions
-	unresolvedPaths	unresolvedCompilerOptionPaths
+	unresolvedPaths unresolvedCompilerOptionPaths
 }
 
 func (o *parsedCompilerOptions) ParseOption(key string, value any) {
 	(&compilerOptionsParser{
-		CompilerOptions:	o.CompilerOptions,
-		unresolvedPaths:	o.unresolvedPaths,
+		CompilerOptions: o.CompilerOptions,
+		unresolvedPaths: o.unresolvedPaths,
 	}).ParseOption(key, value)
 }
 
@@ -122,7 +122,7 @@ func parseOwnConfigOfJsonSourceFile(
 		keyText string,
 		value any,
 		propertyAssignment *ast.PropertyAssignment,
-		parentOption *CommandLineOption,	// TsConfigOnlyOption,
+		parentOption *CommandLineOption, // TsConfigOnlyOption,
 		option *CommandLineOption,
 	) (any, []*ast.Diagnostic) {
 		// Ensure value is verified except for extends which is handled in its own way for error reporting
@@ -157,12 +157,12 @@ func parseOwnConfigOfJsonSourceFile(
 						propertySetErrors = append(propertySetErrors, createUnknownOptionError(
 							keyText,
 							unknownNameDiag,
-							"",	/*unknownOptionErrorText*/
+							"", /*unknownOptionErrorText*/
 							propertyAssignment.Name(),
 							sourceFile,
-							nil,	/*alternateMode*/
-							nil,	/*unknownDidYouMeanDiagnostic*/
-							nil,	/*optionsNameMap*/
+							nil, /*alternateMode*/
+							nil, /*unknownDidYouMeanDiagnostic*/
+							nil, /*optionsNameMap*/
 						))
 					}
 				} else {
@@ -203,18 +203,18 @@ func parseOwnConfigOfJsonSourceFile(
 		))
 	}
 	return &parsedTsconfig{
-		raw:				json,
-		options:			compilerOptions,
-		typeAcquisition:		typeAcquisition,
-		extendedConfigPaths:		extendedConfigPaths,
-		contentMappersConfigFile:	configFileName,
+		raw:                      json,
+		options:                  compilerOptions,
+		typeAcquisition:          typeAcquisition,
+		extendedConfigPaths:      extendedConfigPaths,
+		contentMappersConfigFile: configFileName,
 	}, errors
 }
 
 type TsConfigSourceFile struct {
-	ExtendedSourceFiles	[]tspath.RootedFilePath
-	configFileSpecs		*configFileSpecs
-	SourceFile		*ast.SourceFile
+	ExtendedSourceFiles []tspath.RootedFilePath
+	configFileSpecs     *configFileSpecs
+	SourceFile          *ast.SourceFile
 }
 
 func tsconfigToSourceFile(tsconfigSourceFile *TsConfigSourceFile) *ast.SourceFile {
@@ -226,8 +226,8 @@ func tsconfigToSourceFile(tsconfigSourceFile *TsConfigSourceFile) *ast.SourceFil
 
 func NewTsconfigSourceFileFromFilePath(configFileName tspath.RootedFilePath, configPath tspath.PathKey, configSourceText string) *TsConfigSourceFile {
 	sourceFile := parser.ParseSourceFile(ast.SourceFileParseOptions{
-		FileName:	configFileName,
-		PathKey:	configPath,
+		FileName: configFileName,
+		PathKey:  configPath,
 	}, configSourceText, core.ScriptKindJSON)
 	return &TsConfigSourceFile{
 		SourceFile: sourceFile,
@@ -235,8 +235,8 @@ func NewTsconfigSourceFileFromFilePath(configFileName tspath.RootedFilePath, con
 }
 
 type jsonConversionNotifier struct {
-	rootOptions	*CommandLineOption
-	onPropertySet	func(keyText string, value any, propertyAssignment *ast.PropertyAssignment, parentOption *CommandLineOption, option *CommandLineOption) (any, []*ast.Diagnostic)
+	rootOptions   *CommandLineOption
+	onPropertySet func(keyText string, value any, propertyAssignment *ast.PropertyAssignment, parentOption *CommandLineOption, option *CommandLineOption) (any, []*ast.Diagnostic)
 }
 
 func convertConfigFileToObject(
@@ -408,7 +408,7 @@ func convertJsonOption(
 	if isCompilerOptionsValue(opt, value) {
 		switch opt.Kind {
 		case CommandLineOptionTypeList:
-			return convertJsonOptionOfListType(opt, value, basePath, propertyAssignment, valueExpression, sourceFile)	// as ArrayLiteralExpression | undefined
+			return convertJsonOptionOfListType(opt, value, basePath, propertyAssignment, valueExpression, sourceFile) // as ArrayLiteralExpression | undefined
 		case CommandLineOptionTypeListOrElement:
 			if reflect.TypeOf(value).Kind() == reflect.Slice {
 				return convertJsonOptionOfListType(opt, value, basePath, propertyAssignment, valueExpression, sourceFile)
@@ -525,9 +525,9 @@ func getExtendsConfigPath(
 }
 
 type tsConfigOptions struct {
-	prop		map[string][]string
-	references	[]*core.ProjectReference
-	notDefined	string
+	prop       map[string][]string
+	references []*core.ProjectReference
+	notDefined string
 }
 
 type CommandLineOptionNameMap map[string]*CommandLineOption
@@ -632,8 +632,8 @@ func convertArrayLiteralExpressionToJson(
 // jsonText is the text of the config file
 func ParseConfigFileTextToJson(fileName tspath.RootedFilePath, path tspath.PathKey, jsonText string) (any, []*ast.Diagnostic) {
 	jsonSourceFile := parser.ParseSourceFile(ast.SourceFileParseOptions{
-		FileName:	fileName,
-		PathKey:	path,
+		FileName: fileName,
+		PathKey:  path,
 	}, jsonText, core.ScriptKindJSON)
 	config, errors := convertConfigFileToObject(jsonSourceFile /*jsonConversionNotifier*/, nil)
 	if len(jsonSourceFile.Diagnostics()) > 0 {
@@ -761,7 +761,7 @@ func convertPropertyValueToJson(sourceFile *ast.SourceFile, valueExpression *ast
 		return true, nil
 	case ast.KindFalseKeyword:
 		return false, nil
-	case ast.KindNullKeyword:	// todo: how to manage null
+	case ast.KindNullKeyword: // todo: how to manage null
 		return nil, nil
 
 	case ast.KindStringLiteral:
@@ -774,7 +774,7 @@ func convertPropertyValueToJson(sourceFile *ast.SourceFile, valueExpression *ast
 		return float64(jsnum.FromString(valueExpression.Text())), nil
 	case ast.KindPrefixUnaryExpression:
 		if valueExpression.AsPrefixUnaryExpression().Operator != ast.KindMinusToken || valueExpression.AsPrefixUnaryExpression().Operand.Kind != ast.KindNumericLiteral {
-			break	// not valid JSON syntax
+			break // not valid JSON syntax
 		}
 		return float64(-jsnum.FromString(valueExpression.AsPrefixUnaryExpression().Operand.Text())), nil
 	case ast.KindObjectLiteralExpression:
@@ -867,8 +867,8 @@ func convertToObject(sourceFile *ast.SourceFile) (any, []*ast.Diagnostic) {
 func convertCompilerOptionsFromJsonWorker(jsonOptions any, basePath tspath.RootedDirectoryPath, configFileName tspath.RootedFilePath) (*parsedCompilerOptions, []*ast.Diagnostic) {
 	options := getDefaultCompilerOptions(configFileName)
 	_, errors := convertOptionsFromJson(CommandLineCompilerOptionsMap, jsonOptions, basePath, &compilerOptionsParser{
-		CompilerOptions:	options.CompilerOptions,
-		unresolvedPaths:	options.unresolvedPaths,
+		CompilerOptions: options.CompilerOptions,
+		unresolvedPaths: options.unresolvedPaths,
 	})
 	if configFileName != "" {
 		options.ConfigFilePath = configFileName
@@ -906,11 +906,11 @@ func parseOwnConfigOfJson(
 		errors = append(errors, err...)
 	}
 	parsedConfig := &parsedTsconfig{
-		raw:				json,
-		options:			options,
-		typeAcquisition:		typeAcquisition,
-		extendedConfigPaths:		extendedConfigPaths,
-		contentMappersConfigFile:	configFileName,
+		raw:                      json,
+		options:                  options,
+		typeAcquisition:          typeAcquisition,
+		extendedConfigPaths:      extendedConfigPaths,
+		contentMappersConfigFile: configFileName,
 	}
 	return parsedConfig, errors
 }
@@ -920,8 +920,8 @@ func readJsonConfigFile(fileName tspath.RootedFilePath, path tspath.PathKey, rea
 	if text != "" {
 		return &TsConfigSourceFile{
 			SourceFile: parser.ParseSourceFile(ast.SourceFileParseOptions{
-				FileName:	fileName,
-				PathKey:	path,
+				FileName: fileName,
+				PathKey:  path,
 			}, text, core.ScriptKindJSON),
 		}, diagnostic
 	} else {
@@ -1119,8 +1119,8 @@ func parseConfig(
 		resolutionStack = append(resolutionStack, resolvedPath)
 		var result *extendsResult = &extendsResult{
 			options: &parsedCompilerOptions{
-				CompilerOptions:	&core.CompilerOptions{},
-				unresolvedPaths:	make(unresolvedCompilerOptionPaths),
+				CompilerOptions: &core.CompilerOptions{},
+				unresolvedPaths: make(unresolvedCompilerOptionPaths),
 			},
 		}
 		for _, extendedConfigPath := range ownConfig.extendedConfigPaths {
@@ -1158,8 +1158,8 @@ func parseConfig(
 const defaultIncludeSpec = "**/*"
 
 type propOfRaw struct {
-	sliceValue	[]any
-	wrongValue	string
+	sliceValue []any
+	wrongValue string
 }
 
 func isStringValue(value any) bool {
@@ -1322,17 +1322,17 @@ func parseJsonConfigFileContentWorker(
 		}
 	}
 	configFileSpecs := configFileSpecs{
-		filesSpecs:					fileSpecs.sliceValue,
-		includeSpecs:					includeSpecs.sliceValue,
-		excludeSpecs:					excludeSpecs.sliceValue,
-		validatedFilesSpec:				validatedFilesSpec,
-		validatedFileNames:				validatedFileNames,
-		fileSpecByPath:					fileSpecByPath,
-		validatedIncludeSpecs:				validatedIncludeSpecs,
-		validatedExcludeSpecs:				validatedExcludeSpecs,
-		validatedFilesSpecBeforeSubstitution:		validatedFilesSpecBeforeSubstitution,
-		validatedIncludeSpecsBeforeSubstitution:	validatedIncludeSpecsBeforeSubstitution,
-		isDefaultIncludeSpec:				isDefaultIncludeSpec,
+		filesSpecs:                              fileSpecs.sliceValue,
+		includeSpecs:                            includeSpecs.sliceValue,
+		excludeSpecs:                            excludeSpecs.sliceValue,
+		validatedFilesSpec:                      validatedFilesSpec,
+		validatedFileNames:                      validatedFileNames,
+		fileSpecByPath:                          fileSpecByPath,
+		validatedIncludeSpecs:                   validatedIncludeSpecs,
+		validatedExcludeSpecs:                   validatedExcludeSpecs,
+		validatedFilesSpecBeforeSubstitution:    validatedFilesSpecBeforeSubstitution,
+		validatedIncludeSpecsBeforeSubstitution: validatedIncludeSpecsBeforeSubstitution,
+		isDefaultIncludeSpec:                    isDefaultIncludeSpec,
 	}
 
 	if sourceFile != nil {
@@ -1485,9 +1485,9 @@ func parseJsonConfigFileContentWorker(
 		})
 	}
 	type extensionOutput struct {
-		extension, output	string
-		mapper			*contentmapper.Mapper
-		mapped			bool
+		extension, output string
+		mapper            *contentmapper.Mapper
+		mapped            bool
 	}
 	var extensionOutputs []extensionOutput
 	for _, mapper := range contentMappers {
@@ -1497,7 +1497,7 @@ func parseJsonConfigFileContentWorker(
 				output = extension
 			}
 			extensionOutputs = append(extensionOutputs, extensionOutput{
-				extension:	canonicalExtension(extension), output: canonicalExtension(output), mapper: mapper, mapped: ok,
+				extension: canonicalExtension(extension), output: canonicalExtension(output), mapper: mapper, mapped: ok,
 			})
 		}
 	}
@@ -1582,9 +1582,9 @@ func parseJsonConfigFileContentWorker(
 					errors = append(errors, createDiagnosticAtProjectReferenceProperty(sourceFile, index, "circular", diagnostics.Compiler_option_0_requires_a_value_of_type_1, "reference.circular", "boolean"))
 				}
 				projectReferences = append(projectReferences, &core.ProjectReference{
-					Path:		tspath.ToRootedPath(ref.path, basePath),
-					OriginalPath:	ref.path,
-					Circular:	ref.reference.Circular,
+					Path:         tspath.ToRootedPath(ref.path, basePath),
+					OriginalPath: ref.path,
+					Circular:     ref.reference.Circular,
 				})
 			}
 		}
@@ -1600,21 +1600,21 @@ func parseJsonConfigFileContentWorker(
 	}
 	return &ParsedCommandLine{
 		ParsedConfig: &ParsedOptions{
-			CompilerOptions:	parsedConfig.options.CompilerOptions,
-			TypeAcquisition:	parsedConfig.typeAcquisition,
-			FileNames:		fileNames,
-			ProjectReferences:	getProjectReferences(basePathForFileNames),
-			ContentMappers:		contentMappers,
+			CompilerOptions:   parsedConfig.options.CompilerOptions,
+			TypeAcquisition:   parsedConfig.typeAcquisition,
+			FileNames:         fileNames,
+			ProjectReferences: getProjectReferences(basePathForFileNames),
+			ContentMappers:    contentMappers,
 		},
-		ConfigFile:	sourceFile,
-		Raw:		parsedConfig.raw,
-		Errors:		errors,
-		CompileOnSave:	compileOnSave,
+		ConfigFile:    sourceFile,
+		Raw:           parsedConfig.raw,
+		Errors:        errors,
+		CompileOnSave: compileOnSave,
 
-		configFileSpecs:	&configFileSpecs,
-		baseDirectory:		basePathForFileNames,
-		caseSensitivity:	fs.CaseSensitivity(),
-		literalFileNamesLen:	literalFileNamesLen,
+		configFileSpecs:     &configFileSpecs,
+		baseDirectory:       basePathForFileNames,
+		caseSensitivity:     fs.CaseSensitivity(),
+		literalFileNamesLen: literalFileNamesLen,
 	}
 }
 
@@ -1917,11 +1917,11 @@ func getSubstitutedStringArrayWithConfigDirTemplate[T ~string](list []T, basePat
 
 // extensionSiblings computes keys of files that differ from file only by extension.
 type extensionSiblings struct {
-	file	tspath.RootedFilePath
-	key	tspath.PathKey
-	ext	string
+	file tspath.RootedFilePath
+	key  tspath.PathKey
+	ext  string
 	// keyMapper is set when sibling keys cannot be derived from the file's key.
-	keyMapper	func(tspath.RootedFilePath) tspath.PathKey
+	keyMapper func(tspath.RootedFilePath) tspath.PathKey
 }
 
 func newExtensionSiblings(file tspath.RootedFilePath, key tspath.PathKey, keyMapper func(tspath.RootedFilePath) tspath.PathKey) extensionSiblings {
@@ -1992,7 +1992,7 @@ func removeWildcardFilesWithLowerPriorityExtension[V any](siblings *extensionSib
 // extraExtensions are additional file extensions (e.g. from content mappers) to treat as supported.
 func getFileNamesFromConfigSpecs(
 	configFileSpecs configFileSpecs,
-	basePath tspath.RootedDirectoryPath,	// considering this is the current directory
+	basePath tspath.RootedDirectoryPath, // considering this is the current directory
 	options *core.CompilerOptions,
 	host vfs.FS,
 	extraExtensions []string,

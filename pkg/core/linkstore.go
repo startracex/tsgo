@@ -7,8 +7,8 @@ import (
 // Links store
 
 type LinkStore[K comparable, V any] struct {
-	entries	map[K]*V
-	arena	Arena[V]
+	entries map[K]*V
+	arena   Arena[V]
 }
 
 func (s *LinkStore[K, V]) Get(key K) *V {
@@ -34,9 +34,9 @@ func (s *LinkStore[K, V]) TryGet(key K) *V {
 }
 
 const (
-	LinkPageShift	= 8
-	LinkPageSize	= 1 << LinkPageShift
-	LinkPageMask	= LinkPageSize - 1
+	LinkPageShift = 8
+	LinkPageSize  = 1 << LinkPageShift
+	LinkPageMask  = LinkPageSize - 1
 )
 
 // PagedLinkStore implements a sparse-array-like structure for storing elements keyed by dense uint64 keys.
@@ -44,8 +44,8 @@ const (
 // an index of pages is maintained in a growable list.
 
 type PagedLinkStore[V any] struct {
-	pages	[]*[LinkPageSize]*V
-	arena	Arena[V]
+	pages []*[LinkPageSize]*V
+	arena Arena[V]
 }
 
 func (s *PagedLinkStore[V]) Get(key uint64) *V {

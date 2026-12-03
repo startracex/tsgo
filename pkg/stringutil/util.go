@@ -18,29 +18,29 @@ func IsWhiteSpaceSingleLine(ch rune) bool {
 	// It is explicitly not a line-break as it isn't in the exact set specified by EcmaScript.
 	switch ch {
 	case
-		' ',	// space
-		'\t',	// tab
-		'\v',	// verticalTab
-		'\f',	// formFeed
-		0x0085,	// nextLine
-		0x00A0,	// nonBreakingSpace
-		0x1680,	// ogham
-		0x2000,	// enQuad
-		0x2001,	// emQuad
-		0x2002,	// enSpace
-		0x2003,	// emSpace
-		0x2004,	// threePerEmSpace
-		0x2005,	// fourPerEmSpace
-		0x2006,	// sixPerEmSpace
-		0x2007,	// figureSpace
-		0x2008,	// punctuationEmSpace
-		0x2009,	// thinSpace
-		0x200A,	// hairSpace
-		0x200B,	// zeroWidthSpace
-		0x202F,	// narrowNoBreakSpace
-		0x205F,	// mathematicalSpace
-		0x3000,	// ideographicSpace
-		0xFEFF:	// byteOrderMark
+		' ',    // space
+		'\t',   // tab
+		'\v',   // verticalTab
+		'\f',   // formFeed
+		0x0085, // nextLine
+		0x00A0, // nonBreakingSpace
+		0x1680, // ogham
+		0x2000, // enQuad
+		0x2001, // emQuad
+		0x2002, // enSpace
+		0x2003, // emSpace
+		0x2004, // threePerEmSpace
+		0x2005, // fourPerEmSpace
+		0x2006, // sixPerEmSpace
+		0x2007, // figureSpace
+		0x2008, // punctuationEmSpace
+		0x2009, // thinSpace
+		0x200A, // hairSpace
+		0x200B, // zeroWidthSpace
+		0x202F, // narrowNoBreakSpace
+		0x205F, // mathematicalSpace
+		0x3000, // ideographicSpace
+		0xFEFF: // byteOrderMark
 		return true
 	}
 	return false
@@ -59,10 +59,10 @@ func IsLineBreak(ch rune) bool {
 	// breaking characters are treated as white space but not as line terminators.
 	switch ch {
 	case
-		'\n',	// lineFeed
-		'\r',	// carriageReturn
-		0x2028,	// lineSeparator
-		0x2029:	// paragraphSeparator
+		'\n',   // lineFeed
+		'\r',   // carriageReturn
+		0x2028, // lineSeparator
+		0x2029: // paragraphSeparator
 		return true
 	}
 	return false
@@ -85,7 +85,7 @@ func IsASCIILetter(ch rune) bool {
 }
 
 func SplitLines(text string) []string {
-	lines := make([]string, 0, strings.Count(text, "\n")+1)	// preallocate
+	lines := make([]string, 0, strings.Count(text, "\n")+1) // preallocate
 	start := 0
 	pos := 0
 	for pos < len(text) {
@@ -184,19 +184,19 @@ func getByteOrderMarkLength(text string) int {
 		ch0 := text[0]
 		if ch0 == 0xfe {
 			if len(text) >= 2 && text[1] == 0xff {
-				return 2	// utf16be
+				return 2 // utf16be
 			}
 			return 0
 		}
 		if ch0 == 0xff {
 			if len(text) >= 2 && text[1] == 0xfe {
-				return 2	// utf16le
+				return 2 // utf16le
 			}
 			return 0
 		}
 		if ch0 == 0xef {
 			if len(text) >= 3 && text[1] == 0xbb && text[2] == 0xbf {
-				return 3	// utf8
+				return 3 // utf8
 			}
 			return 0
 		}
@@ -308,16 +308,16 @@ const (
 	//   byte0 = 0xE0 | (cp >> 12)          == 0xED
 	//   byte1 = 0x80 | ((cp >> 6) & 0x3F)
 	//   byte2 = 0x80 | (cp & 0x3F)
-	surrogateUTF8Lead	= 0xED		// byte0, shared by the whole U+D000–U+DFFF block
-	surrogateUTF8LeadBits	= 0xD000	// (surrogateUTF8Lead & 0x0F) << 12, byte0's decoded contribution
-	utf8ContMarker		= 0x80		// continuation byte marker / min value (10xxxxxx)
-	utf8ContMax		= 0xBF		// continuation byte max value
-	utf8ContMask		= 0x3F		// data bits carried by a continuation byte
+	surrogateUTF8Lead     = 0xED   // byte0, shared by the whole U+D000–U+DFFF block
+	surrogateUTF8LeadBits = 0xD000 // (surrogateUTF8Lead & 0x0F) << 12, byte0's decoded contribution
+	utf8ContMarker        = 0x80   // continuation byte marker / min value (10xxxxxx)
+	utf8ContMax           = 0xBF   // continuation byte max value
+	utf8ContMask          = 0x3F   // data bits carried by a continuation byte
 
 	// byte1 bounds that pin the block down to the surrogate range U+D800–U+DFFF:
 	// 0xD800 -> 0xA0, 0xDFFF -> 0xBF.
-	surrogateUTF8Byte1Min	= 0xA0
-	surrogateUTF8Byte1Max	= 0xBF
+	surrogateUTF8Byte1Min = 0xA0
+	surrogateUTF8Byte1Max = 0xBF
 )
 
 func EncodeJSStringRune(ch rune) string {

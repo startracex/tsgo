@@ -80,9 +80,9 @@ func TestCallbackASMTouchesOnlySafeRegisters(t *testing.T) {
 
 	// Set of registers safe to touch when called from C.
 	safe := map[string]bool{
-		"RSP":	true, "ZR": true, "ZRW": true, "PC": true,
+		"RSP": true, "ZR": true, "ZRW": true, "PC": true,
 		// Frame/link registers: managed by our prologue/epilogue.
-		"R29":	true, "R30": true,
+		"R29": true, "R30": true,
 	}
 	// Caller-saved general-purpose: R0-R17.
 	for i := range 18 {

@@ -29,12 +29,12 @@ func TestGetContentMapperForFileNameUsesHostCaseSensitivity(t *testing.T) {
 	t.Parallel()
 	mapper := &contentmapper.Mapper{Extensions: []string{".vue"}}
 	insensitive := &ParsedCommandLine{
-		ParsedConfig:		&ParsedOptions{ContentMappers: []*contentmapper.Mapper{mapper}},
-		caseSensitivity:	tspath.CaseInsensitive,
+		ParsedConfig:    &ParsedOptions{ContentMappers: []*contentmapper.Mapper{mapper}},
+		caseSensitivity: tspath.CaseInsensitive,
 	}
 	sensitive := &ParsedCommandLine{
-		ParsedConfig:		&ParsedOptions{ContentMappers: []*contentmapper.Mapper{mapper}},
-		caseSensitivity:	tspath.CaseSensitive,
+		ParsedConfig:    &ParsedOptions{ContentMappers: []*contentmapper.Mapper{mapper}},
+		caseSensitivity: tspath.CaseSensitive,
 	}
 	assert.Equal(t, insensitive.GetContentMapperForFileName("/src/Component.VUE"), mapper)
 	assert.Assert(t, sensitive.GetContentMapperForFileName("/src/Component.VUE") == nil)
@@ -55,9 +55,9 @@ func TestContentMapperIncludeInheritance(t *testing.T) {
 		"/shared/node_modules/mapper/package.json": `{
 			"name": "mapper", "typescript": {"contentMapper": {"exec": ["run"], "extensions": [".toml"]}}
 		}`,
-		"/shared/src/a.toml":		"",
-		"/project/local/b.toml":	"",
-		"/project/other/c.toml":	"",
+		"/shared/src/a.toml":    "",
+		"/project/local/b.toml": "",
+		"/project/other/c.toml": "",
 	}, tspath.CaseSensitive)
 	config, errors := GetParsedCommandLineOfConfigFile(
 		"/project/tsconfig.json", &core.CompilerOptions{RunExternalCode: core.TSTrue}, nil, NewDefaultParseConfigHost(fs), nil,
@@ -73,8 +73,8 @@ func TestContentMapperManifestExtensionValidation(t *testing.T) {
 		t.Run(extensions, func(t *testing.T) {
 			t.Parallel()
 			fs := vfstest.FromMap(map[string]string{
-				"/project/tsconfig.json":	`{"contentMappers": [{"package": "mapper"}]}`,
-				"/project/index.ts":		"",
+				"/project/tsconfig.json": `{"contentMappers": [{"package": "mapper"}]}`,
+				"/project/index.ts":      "",
 				"/project/node_modules/mapper/package.json": `{
 					"name": "mapper", "typescript": {"contentMapper": {"exec": ["run"], "extensions": ` + extensions + `}}
 				}`,
@@ -99,8 +99,8 @@ func TestContentMapperFilteredDuplicateExtensions(t *testing.T) {
 		t.Run(definition, func(t *testing.T) {
 			t.Parallel()
 			fs := vfstest.FromMap(map[string]string{
-				"/project/tsconfig.json":	`{"contentMappers": [` + definition + `]}`,
-				"/project/index.ts":		"",
+				"/project/tsconfig.json": `{"contentMappers": [` + definition + `]}`,
+				"/project/index.ts":      "",
 				"/project/node_modules/mapper/package.json": `{
 					"name": "mapper", "typescript": {"contentMapper": {"exec": ["run"], "extensions": [".toml", ".toml"]}}
 				}`,
@@ -118,59 +118,59 @@ func TestContentMapperFilteredDuplicateExtensions(t *testing.T) {
 func TestContentMapperOutputExtensionConsistency(t *testing.T) {
 	t.Parallel()
 	for _, test := range []struct {
-		name			string
-		definitions		string
-		conflict		bool
-		conflictingExtension	string
+		name                 string
+		definitions          string
+		conflict             bool
+		conflictingExtension string
 	}{
 		{
-			name:	"same extension agrees",
+			name: "same extension agrees",
 			definitions: `[
 				{"package": "mapper", "include": ["src"], "outputExtensions": {".vue": ".js"}},
 				{"package": "mapper", "outputExtensions": {".vue": ".js"}}
 			]`,
 		},
 		{
-			name:	"same extension conflicts",
+			name: "same extension conflicts",
 			definitions: `[
 				{"package": "mapper", "include": ["src"], "outputExtensions": {".vue": ".js"}},
 				{"package": "mapper", "outputExtensions": {".vue": ".mjs"}}
 			]`,
-			conflict:	true,
+			conflict: true,
 		},
 		{
-			name:	"implicit identity conflicts",
+			name: "implicit identity conflicts",
 			definitions: `[
 				{"package": "mapper"},
 				{"package": "mapper", "include": ["src"], "outputExtensions": {".vue": ".js"}}
 			]`,
-			conflict:	true,
+			conflict: true,
 		},
 		{
-			name:	"suffix overlap produces the same name",
+			name: "suffix overlap produces the same name",
 			definitions: `[
 				{"package": "mapper", "extensions": [".part.vue"], "include": ["src"], "outputExtensions": {".part.vue": ".part.js"}},
 				{"package": "mapper", "outputExtensions": {".vue": ".js"}}
 			]`,
 		},
 		{
-			name:	"suffix overlap produces different names",
+			name: "suffix overlap produces different names",
 			definitions: `[
 				{"package": "mapper", "extensions": [".part.vue"], "include": ["src"], "outputExtensions": {".part.vue": ".js"}},
 				{"package": "mapper", "outputExtensions": {".vue": ".js"}}
 			]`,
-			conflict:		true,
-			conflictingExtension:	".part.vue",
+			conflict:             true,
+			conflictingExtension: ".part.vue",
 		},
 		{
-			name:	"unfiltered overlap preserves legacy behavior",
+			name: "unfiltered overlap preserves legacy behavior",
 			definitions: `[
 				{"package": "mapper", "extensions": [".part.vue"], "outputExtensions": {".part.vue": ".js"}},
 				{"package": "mapper", "outputExtensions": {".vue": ".js"}}
 			]`,
 		},
 		{
-			name:	"filtered overlap within one registration",
+			name: "filtered overlap within one registration",
 			definitions: `[
 				{"package": "mapper", "extensions": [".vue", ".part.vue"], "include": ["src"], "outputExtensions": {".vue": ".js", ".part.vue": ".mjs"}}
 			]`,
@@ -179,8 +179,8 @@ func TestContentMapperOutputExtensionConsistency(t *testing.T) {
 		t.Run(test.name, func(t *testing.T) {
 			t.Parallel()
 			fs := vfstest.FromMap(map[string]string{
-				"/project/tsconfig.json":	`{"contentMappers": ` + test.definitions + `}`,
-				"/project/index.ts":		"",
+				"/project/tsconfig.json": `{"contentMappers": ` + test.definitions + `}`,
+				"/project/index.ts":      "",
 				"/project/node_modules/mapper/package.json": `{
 					"name": "mapper", "typescript": {"contentMapper": {"exec": ["run"], "extensions": [".vue"]}}
 				}`,
@@ -205,47 +205,47 @@ func TestContentMapperOutputExtensionConsistency(t *testing.T) {
 func TestContentMapperOutputConflictLocations(t *testing.T) {
 	t.Parallel()
 	for _, test := range []struct {
-		name, first, second, manifest	string
-		secondPackage, secondManifest	string
-		extended, unresolved		bool
-		noMapping, inheritedOutput	bool
+		name, first, second, manifest string
+		secondPackage, secondManifest string
+		extended, unresolved          bool
+		noMapping, inheritedOutput    bool
 	}{
 		{
-			name:	"same package with disjoint includes",
-			first:	`"outputExtensions": {".vue": ".js"},`, second: `"outputExtensions": {".vue": ".mjs"},`,
+			name:  "same package with disjoint includes",
+			first: `"outputExtensions": {".vue": ".js"},`, second: `"outputExtensions": {".vue": ".mjs"},`,
 		},
 		{
-			name:		"manifest default overridden in tsconfig",
-			manifest:	`, "outputExtensions": {".vue": ".js"}`, second: `"outputExtensions": {".vue": ".mjs"},`,
-			inheritedOutput:	true,
+			name:     "manifest default overridden in tsconfig",
+			manifest: `, "outputExtensions": {".vue": ".js"}`, second: `"outputExtensions": {".vue": ".mjs"},`,
+			inheritedOutput: true,
 		},
 		{
-			name:		"tsconfig overridden by manifest default",
-			manifest:	`, "outputExtensions": {".vue": ".mjs"}`, first: `"outputExtensions": {".vue": ".js"},`,
+			name:     "tsconfig overridden by manifest default",
+			manifest: `, "outputExtensions": {".vue": ".mjs"}`, first: `"outputExtensions": {".vue": ".js"},`,
 		},
 		{
-			name:	"implicit identity", second: `"outputExtensions": {".vue": ".mjs"},`,
-			noMapping:	true,
+			name: "implicit identity", second: `"outputExtensions": {".vue": ".mjs"},`,
+			noMapping: true,
 		},
 		{
-			name:	"implicit identity on second registration",
-			first:	`"outputExtensions": {".vue": ".js"},`,
+			name:  "implicit identity on second registration",
+			first: `"outputExtensions": {".vue": ".js"},`,
 		},
 		{
-			name:	"inherited registrations",
-			first:	`"outputExtensions": {".vue": ".js"},`, second: `"outputExtensions": {".vue": ".mjs"},`,
-			extended:	true,
+			name:  "inherited registrations",
+			first: `"outputExtensions": {".vue": ".js"},`, second: `"outputExtensions": {".vue": ".mjs"},`,
+			extended: true,
 		},
 		{
-			name:		"different package manifests",
-			manifest:	`, "outputExtensions": {".vue": ".js"}`,
-			secondPackage:	"other-mapper", secondManifest: `, "outputExtensions": {".vue": ".mjs"}`,
-			inheritedOutput:	true,
+			name:          "different package manifests",
+			manifest:      `, "outputExtensions": {".vue": ".js"}`,
+			secondPackage: "other-mapper", secondManifest: `, "outputExtensions": {".vue": ".mjs"}`,
+			inheritedOutput: true,
 		},
 		{
-			name:	"unresolved registration before conflict",
-			first:	`"outputExtensions": {".vue": ".js"},`, second: `"outputExtensions": {".vue": ".mjs"},`,
-			unresolved:	true,
+			name:  "unresolved registration before conflict",
+			first: `"outputExtensions": {".vue": ".js"},`, second: `"outputExtensions": {".vue": ".mjs"},`,
+			unresolved: true,
 		},
 	} {
 		t.Run(test.name, func(t *testing.T) {
@@ -258,8 +258,8 @@ func TestContentMapperOutputConflictLocations(t *testing.T) {
 				configText = strings.Replace(configText, `"contentMappers": [`, `"contentMappers": [{"package": "missing", "extensions": [".test"]},`, 1)
 			}
 			files := map[string]string{
-				"/project/tsconfig.json":	configText,
-				"/project/index.ts":		"",
+				"/project/tsconfig.json": configText,
+				"/project/index.ts":      "",
 				"/project/node_modules/mapper/package.json": `{
 					"name": "mapper", "typescript": {"contentMapper": {"exec": ["run"], "extensions": [".vue"]` + test.manifest + `}}
 				}`,
@@ -299,8 +299,8 @@ func TestContentMapperOutputConflictLocations(t *testing.T) {
 			}
 			assert.Equal(t, related.Localize(locale.Default), relatedText)
 			for _, location := range []struct {
-				diagnostic	*ast.Diagnostic
-				text		string
+				diagnostic *ast.Diagnostic
+				text       string
 			}{
 				{diagnostic, secondRegistration},
 				{related, firstRegistration},
@@ -326,13 +326,13 @@ func TestContentMapperIncludeAndManifestExtensions(t *testing.T) {
 				"name": "mapper",
 				"typescript": { "contentMapper": { "exec": ["run"], "extensions": [".toml"] } }
 			}`,
-		"/project/src/config.toml":		"",
-		"/project/src/.hidden/config.toml":	"",
-		"/project/blob.toml":			"",
-		"/project/other.toml":			"",
-		"/project/index.ts":			"",
-		"/project/node_modules/pkg/blob.toml":	"",
-		"/project/node_modules/pkg/other.toml":	"",
+		"/project/src/config.toml":             "",
+		"/project/src/.hidden/config.toml":     "",
+		"/project/blob.toml":                   "",
+		"/project/other.toml":                  "",
+		"/project/index.ts":                    "",
+		"/project/node_modules/pkg/blob.toml":  "",
+		"/project/node_modules/pkg/other.toml": "",
 	}, tspath.CaseSensitive)
 	commandLine, errors := GetParsedCommandLineOfConfigFile(
 		"/project/tsconfig.json",
@@ -380,9 +380,9 @@ func TestContentMapperIncludeReloadAndEmptyFilter(t *testing.T) {
 						"compilerOptions": {"noLib": true},
 						"contentMappers": [{"package": "mapper", "extensions": [".toml"], "include": ` + include + `}]
 					}`,
-				"/project/index.ts":	"",
-				"/project/src/a.toml":	"",
-				"/project/other.toml":	"",
+				"/project/index.ts":   "",
+				"/project/src/a.toml": "",
+				"/project/other.toml": "",
 				"/project/node_modules/mapper/package.json": `{
 						"name": "mapper", "typescript": {"contentMapper": {"exec": ["run"], "extensions": [".vue"]}}
 					}`,
@@ -404,10 +404,10 @@ func TestGetOutputFileNamesExcludesMapperOwnedOutputs(t *testing.T) {
 	currentDirectory := tspath.RootedDirectoryPath("/")
 	commandLine := NewParsedCommandLine(
 		&core.CompilerOptions{
-			OutDir:		"/dist",
-			Declaration:	core.TSTrue,
-			DeclarationMap:	core.TSTrue,
-			SourceMap:	core.TSTrue,
+			OutDir:         "/dist",
+			Declaration:    core.TSTrue,
+			DeclarationMap: core.TSTrue,
+			SourceMap:      core.TSTrue,
 		},
 		[]tspath.RootedFilePath{tspath.ToRootedFilePath("/src/Component.vue", currentDirectory)},
 		nil,
@@ -440,9 +440,9 @@ func TestContentMapperOutputPathsUseWinningMapper(t *testing.T) {
 func TestContentMapperExtensionRewritesPreserveLongestExtension(t *testing.T) {
 	t.Parallel()
 	mapper := &contentmapper.Mapper{
-		Extensions:	[]string{".z", ".y.z", ".identity.y.z", ".unmapped.y.z"},
+		Extensions: []string{".z", ".y.z", ".identity.y.z", ".unmapped.y.z"},
 		OutputExtensions: map[string]string{
-			".z":	".js", ".y.z": ".mjs", ".identity.y.z": ".identity.y.z",
+			".z": ".js", ".y.z": ".mjs", ".identity.y.z": ".identity.y.z",
 		},
 	}
 	commandLine := NewParsedCommandLine(
@@ -472,10 +472,10 @@ func TestContentMapperExtensionRewritesPreserveLongestExtension(t *testing.T) {
 func TestContentMapperExtensionRewriteRuntimeFlags(t *testing.T) {
 	t.Parallel()
 	for _, test := range []struct {
-		name		string
-		include		[]string
-		fallback	bool
-		wantRuntime	[]bool
+		name        string
+		include     []string
+		fallback    bool
+		wantRuntime []bool
 	}{
 		{name: "unfiltered", wantRuntime: []bool{true}},
 		{name: "filtered", include: []string{"src"}, wantRuntime: []bool{false}},
@@ -486,11 +486,11 @@ func TestContentMapperExtensionRewriteRuntimeFlags(t *testing.T) {
 			t.Parallel()
 			commandLine := NewParsedCommandLine(&core.CompilerOptions{}, nil, nil, "/", tspath.CaseSensitive)
 			commandLine.ParsedConfig.ContentMappers = []*contentmapper.Mapper{{
-				Extensions:	[]string{".toml"}, Include: test.include, OutputExtensions: map[string]string{".toml": ".js"},
+				Extensions: []string{".toml"}, Include: test.include, OutputExtensions: map[string]string{".toml": ".js"},
 			}}
 			if test.fallback {
 				commandLine.ParsedConfig.ContentMappers = append(commandLine.ParsedConfig.ContentMappers, &contentmapper.Mapper{
-					Extensions:	[]string{".toml"}, OutputExtensions: map[string]string{".toml": ".js"},
+					Extensions: []string{".toml"}, OutputExtensions: map[string]string{".toml": ".js"},
 				})
 			}
 			rewrites := commandLine.ContentMapperExtensionRewrites()
@@ -504,10 +504,10 @@ func TestContentMapperExtensionRewriteRuntimeFlags(t *testing.T) {
 	}
 }
 
-func TestContentMapperExtensionRewritesAreCached(t *testing.T) {	//nolint:paralleltest,tparallel // AllocsPerRun cannot run in parallel tests.
+func TestContentMapperExtensionRewritesAreCached(t *testing.T) { //nolint:paralleltest,tparallel // AllocsPerRun cannot run in parallel tests.
 	mapper := &contentmapper.Mapper{
-		Extensions:		[]string{".astro", ".y.z"},
-		OutputExtensions:	map[string]string{".astro": ".js", ".y.z": ".mjs"},
+		Extensions:       []string{".astro", ".y.z"},
+		OutputExtensions: map[string]string{".astro": ".js", ".y.z": ".mjs"},
 	}
 	commandLine := NewParsedCommandLine(
 		&core.CompilerOptions{}, nil, nil,
@@ -533,8 +533,8 @@ func TestContentMapperExtensionRewritesAreCached(t *testing.T) {	//nolint:parall
 
 type contentMapperTestParseConfigHost struct {
 	ParseConfigHost
-	allowed			bool
-	packageDirectory	tspath.RootedDirectoryPath
+	allowed          bool
+	packageDirectory tspath.RootedDirectoryPath
 }
 
 func (h *contentMapperTestParseConfigHost) IsContentMapperPackageAllowed(packageDirectory tspath.RootedDirectoryPath) bool {
@@ -557,15 +557,15 @@ func TestParseConfigHostContentMapperAuthorization(t *testing.T) {
 					"compilerOptions": { "noLib": true },
 					"contentMappers": [{ "package": "mapper", "extensions": [".vue"] }]
 				}`,
-				"/project/index.ts":	"",
+				"/project/index.ts": "",
 				"/project/node_modules/mapper/package.json": `{
 					"name": "mapper",
 					"typescript": { "contentMapper": { "exec": ["run"] } }
 				}`,
 			}, tspath.CaseSensitive)
 			host := &contentMapperTestParseConfigHost{
-				ParseConfigHost:	NewDefaultParseConfigHost(fs),
-				allowed:		allowed,
+				ParseConfigHost: NewDefaultParseConfigHost(fs),
+				allowed:         allowed,
 			}
 			commandLine, errors := GetParsedCommandLineOfConfigFile(
 				"/project/tsconfig.json",
@@ -688,8 +688,8 @@ func TestResolveContentMapperManifestPaths(t *testing.T) {
 	t.Parallel()
 
 	for _, test := range []struct {
-		packageName		string
-		packageDirectory	tspath.RootedDirectoryPath
+		packageName      string
+		packageDirectory tspath.RootedDirectoryPath
 	}{
 		{".", "/home/project"},
 		{"..", "/home"},
@@ -707,7 +707,7 @@ func TestResolveContentMapperManifestPaths(t *testing.T) {
 					"name": "unrelated",
 					"typescript": { "contentMapper": { "exec": ["run"] } }
 				}`,
-				"/home/package.json":	`{"name": "unrelated"}`,
+				"/home/package.json": `{"name": "unrelated"}`,
 			}
 			files[test.packageDirectory.ResolveFile("package.json").AsString()] = `{
 				"name": "mapper",
@@ -746,10 +746,10 @@ func TestResolveContentMapperManifestMissingPaths(t *testing.T) {
 		t.Run(packageName, func(t *testing.T) {
 			t.Parallel()
 			fs := vfstest.FromMap(map[string]string{
-				"/home/package.json":				`{"name": "unrelated"}`,
-				"/home/node_modules/unrelated/package.json":	`{"name": "unrelated"}`,
-				"/home/no-manifest/index.js":			"",
-				"/home/file":					"",
+				"/home/package.json":                        `{"name": "unrelated"}`,
+				"/home/node_modules/unrelated/package.json": `{"name": "unrelated"}`,
+				"/home/no-manifest/index.js":                "",
+				"/home/file":                                "",
 			}, tspath.CaseSensitive)
 			_, _, diagnostic := resolveContentMapperManifest(NewDefaultParseConfigHost(fs), "/home/project/tsconfig.json", packageName)
 			assert.Assert(t, diagnostic != nil)

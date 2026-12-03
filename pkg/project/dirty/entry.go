@@ -1,11 +1,11 @@
 package dirty
 
 type mapEntry[K comparable, V any] struct {
-	key		K
-	original	V
-	value		V
-	dirty		bool
-	delete		bool
+	key      K
+	original V
+	value    V
+	dirty    bool
+	delete   bool
 }
 
 func (e *mapEntry[K, V]) Key() K {

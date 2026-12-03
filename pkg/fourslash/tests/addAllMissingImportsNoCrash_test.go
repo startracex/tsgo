@@ -27,7 +27,7 @@ interface Testing {
 	defer done()
 	f.GoToFile(t, "file2.ts")
 	f.VerifyCodeFixAll(t, fourslash.VerifyCodeFixAllOptions{
-		FixID:	"fixMissingImport",
+		FixID: "fixMissingImport",
 		NewFileContent: `import { Test1, Test2, Test3, Test4 } from './file1';
 interface Testing {
     test1: Test1;

@@ -34,6 +34,6 @@ import old from "./src/new";`,
 import old from "./new";`,
 		"/src/foo/a.ts": `/// <reference path="../new.ts" />
 import old from "../new";`,
-		"/tsconfig.json":	`{ "files": ["a.ts", "src/a.ts", "src/foo/a.ts", "src/new.ts"] }`,
+		"/tsconfig.json": `{ "files": ["a.ts", "src/a.ts", "src/foo/a.ts", "src/new.ts"] }`,
 	}, nil /*preferences*/)
 }

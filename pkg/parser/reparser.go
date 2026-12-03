@@ -47,7 +47,7 @@ func (p *Parser) checkNonIdentifierName(name *ast.Node) *ast.Node {
 	}
 	if ast.IsIdentifier(name) && !scanner.IsValidIdentifier(name.AsIdentifier().Text) {
 		errLoc := name.Loc
-		if errLoc.Len() == 0 {	// missing name, emit error on the character before the missing name node
+		if errLoc.Len() == 0 { // missing name, emit error on the character before the missing name node
 			errLoc = core.NewTextRange(name.Loc.Pos()-1, name.Loc.Pos())
 		}
 		p.parseErrorAtRange(errLoc, diagnostics.Identifier_expected)
@@ -324,7 +324,7 @@ func (p *Parser) gatherTypeParameters(j *ast.Node, typedefOrCallback bool) *ast.
 					p.factory.DeepCloneReparseModifiers(tp.Modifiers()),
 					p.addDeepCloneReparse(p.checkNonIdentifierName(tp.Name())),
 					p.addDeepCloneReparse(constraint.Type()),
-					nil,	// expression
+					nil, // expression
 					p.addDeepCloneReparse(tp.AsTypeParameterDeclaration().DefaultType),
 				)
 				p.finishReparsedNode(reparse, tp)
@@ -386,7 +386,7 @@ func (p *Parser) reparseHosted(tag *ast.Node, parent *ast.Node, jsDoc *ast.Node)
 				parent.AsMutable().SetExpression(p.makeNewCast(
 					p.addDeepCloneReparse(tag.TypeExpression().Type()),
 					parent.Expression(),
-					true,	/*isAssertion*/
+					true, /*isAssertion*/
 				))
 				p.finishMutatedNode(parent)
 				return
@@ -408,7 +408,7 @@ func (p *Parser) reparseHosted(tag *ast.Node, parent *ast.Node, jsDoc *ast.Node)
 						declaration.AsMutable().SetInitializer(p.makeNewCast(
 							p.addDeepCloneReparse(tag.TypeExpression().Type()),
 							declaration.Initializer(),
-							false,	/*isAssertion*/
+							false, /*isAssertion*/
 						))
 						p.finishMutatedNode(declaration)
 						break
@@ -420,7 +420,7 @@ func (p *Parser) reparseHosted(tag *ast.Node, parent *ast.Node, jsDoc *ast.Node)
 				parent.AsMutable().SetInitializer(p.makeNewCast(
 					p.addDeepCloneReparse(tag.TypeExpression().Type()),
 					parent.Initializer(),
-					false,	/*isAssertion*/
+					false, /*isAssertion*/
 				))
 				p.finishMutatedNode(parent)
 			}
@@ -430,7 +430,7 @@ func (p *Parser) reparseHosted(tag *ast.Node, parent *ast.Node, jsDoc *ast.Node)
 				shorthand.ObjectAssignmentInitializer = p.makeNewCast(
 					p.addDeepCloneReparse(tag.AsJSDocSatisfiesTag().TypeExpression.Type()),
 					shorthand.ObjectAssignmentInitializer,
-					false,	/*isAssertion*/
+					false, /*isAssertion*/
 				)
 				p.finishMutatedNode(parent)
 			}
@@ -439,7 +439,7 @@ func (p *Parser) reparseHosted(tag *ast.Node, parent *ast.Node, jsDoc *ast.Node)
 				parent.AsMutable().SetExpression(p.makeNewCast(
 					p.addDeepCloneReparse(tag.TypeExpression().Type()),
 					parent.Expression(),
-					false,	/*isAssertion*/
+					false, /*isAssertion*/
 				))
 				p.finishMutatedNode(parent)
 			}
@@ -450,7 +450,7 @@ func (p *Parser) reparseHosted(tag *ast.Node, parent *ast.Node, jsDoc *ast.Node)
 					bin.Right = p.makeNewCast(
 						p.addDeepCloneReparse(tag.TypeExpression().Type()),
 						bin.Right,
-						false,	/*isAssertion*/
+						false, /*isAssertion*/
 					)
 					p.finishMutatedNode(bin.AsNode())
 				}
@@ -495,12 +495,12 @@ func (p *Parser) reparseHosted(tag *ast.Node, parent *ast.Node, jsDoc *ast.Node)
 			params := fun.Parameters()
 			if len(params) == 0 || (params[0].Name().Kind != ast.KindThisKeyword && !ast.IsThisIdentifier(params[0].Name())) {
 				thisParam := p.factory.NewParameterDeclaration(
-					nil,	/* decorators */
-					nil,	/* modifiers */
+					nil, /* decorators */
+					nil, /* modifiers */
 					p.factory.NewIdentifier("this"),
-					nil,	/* questionToken */
-					nil,	/* type */
-					nil,	/* initializer */
+					nil, /* questionToken */
+					nil, /* type */
+					nil, /* initializer */
 				)
 				if tag.AsJSDocThisTag().TypeExpression != nil {
 					thisParam.AsParameterDeclaration().Type = p.addDeepCloneReparse(tag.AsJSDocThisTag().TypeExpression.Type())

@@ -16,47 +16,47 @@ import (
 func TestGetNodeModulePathParts(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
-		path				tspath.RootedFilePath
-		topLevelNodeModulesSearchRoot	tspath.RootedDirectoryPath
-		topLevelNodeModulesDirectory	tspath.RootedDirectoryPath
-		packageRootDirectory		tspath.RootedDirectoryPath
-		packageName			string
-		packageRelativePath		tspath.RelativePath
-		hasNestedNodeModules		bool
-		isDirectNodeModulesFile		bool
+		path                          tspath.RootedFilePath
+		topLevelNodeModulesSearchRoot tspath.RootedDirectoryPath
+		topLevelNodeModulesDirectory  tspath.RootedDirectoryPath
+		packageRootDirectory          tspath.RootedDirectoryPath
+		packageName                   string
+		packageRelativePath           tspath.RelativePath
+		hasNestedNodeModules          bool
+		isDirectNodeModulesFile       bool
 	}{
 		{
-			path:				"/workspace/node_modules/pkg/lib/index.d.ts",
-			topLevelNodeModulesSearchRoot:	"/workspace",
-			topLevelNodeModulesDirectory:	"/workspace/node_modules",
-			packageRootDirectory:		"/workspace/node_modules/pkg",
-			packageName:			"pkg",
-			packageRelativePath:		"lib/index.d.ts",
+			path:                          "/workspace/node_modules/pkg/lib/index.d.ts",
+			topLevelNodeModulesSearchRoot: "/workspace",
+			topLevelNodeModulesDirectory:  "/workspace/node_modules",
+			packageRootDirectory:          "/workspace/node_modules/pkg",
+			packageName:                   "pkg",
+			packageRelativePath:           "lib/index.d.ts",
 		},
 		{
-			path:				"/node_modules/@scope/pkg/index.d.ts",
-			topLevelNodeModulesSearchRoot:	"/",
-			topLevelNodeModulesDirectory:	"/node_modules",
-			packageRootDirectory:		"/node_modules/@scope/pkg",
-			packageName:			"@scope/pkg",
-			packageRelativePath:		"index.d.ts",
+			path:                          "/node_modules/@scope/pkg/index.d.ts",
+			topLevelNodeModulesSearchRoot: "/",
+			topLevelNodeModulesDirectory:  "/node_modules",
+			packageRootDirectory:          "/node_modules/@scope/pkg",
+			packageName:                   "@scope/pkg",
+			packageRelativePath:           "index.d.ts",
 		},
 		{
-			path:				"c:/node_modules/pkg/index.d.ts",
-			topLevelNodeModulesSearchRoot:	"c:/",
-			topLevelNodeModulesDirectory:	"c:/node_modules",
-			packageRootDirectory:		"c:/node_modules/pkg",
-			packageName:			"pkg",
-			packageRelativePath:		"index.d.ts",
+			path:                          "c:/node_modules/pkg/index.d.ts",
+			topLevelNodeModulesSearchRoot: "c:/",
+			topLevelNodeModulesDirectory:  "c:/node_modules",
+			packageRootDirectory:          "c:/node_modules/pkg",
+			packageName:                   "pkg",
+			packageRelativePath:           "index.d.ts",
 		},
 		{
-			path:				"/workspace/node_modules/pkg/node_modules/@scope/dep/index.d.ts",
-			topLevelNodeModulesSearchRoot:	"/workspace",
-			topLevelNodeModulesDirectory:	"/workspace/node_modules",
-			packageRootDirectory:		"/workspace/node_modules/pkg/node_modules/@scope/dep",
-			packageName:			"@scope/dep",
-			packageRelativePath:		"index.d.ts",
-			hasNestedNodeModules:		true,
+			path:                          "/workspace/node_modules/pkg/node_modules/@scope/dep/index.d.ts",
+			topLevelNodeModulesSearchRoot: "/workspace",
+			topLevelNodeModulesDirectory:  "/workspace/node_modules",
+			packageRootDirectory:          "/workspace/node_modules/pkg/node_modules/@scope/dep",
+			packageName:                   "@scope/dep",
+			packageRelativePath:           "index.d.ts",
+			hasNestedNodeModules:          true,
 		},
 	}
 
@@ -96,12 +96,12 @@ func TestGetNodeModulePathParts(t *testing.T) {
 
 // Mock host for testing
 type mockModuleSpecifierGenerationHost struct {
-	currentDir		tspath.RootedDirectoryPath
-	contentMapperExtensions	[]string
-	caseSensitivity		tspath.CaseSensitivity
-	symlinkCache		*symlinks.KnownSymlinks
-	existingFiles		map[tspath.RootedFilePath]bool
-	fileExistsCalls		[]tspath.RootedFilePath
+	currentDir              tspath.RootedDirectoryPath
+	contentMapperExtensions []string
+	caseSensitivity         tspath.CaseSensitivity
+	symlinkCache            *symlinks.KnownSymlinks
+	existingFiles           map[tspath.RootedFilePath]bool
+	fileExistsCalls         []tspath.RootedFilePath
 }
 
 func (h *mockModuleSpecifierGenerationHost) BaseDirectory() tspath.RootedDirectoryPath {
@@ -153,7 +153,7 @@ func (h *mockModuleSpecifierGenerationHost) FileExists(path tspath.RootedFilePat
 	if h.existingFiles != nil {
 		return h.existingFiles[path]
 	}
-	return true	// Mock implementation
+	return true // Mock implementation
 }
 
 func (h *mockModuleSpecifierGenerationHost) GetNearestAncestorDirectoryWithPackageJson(dirname tspath.RootedDirectoryPath) tspath.RootedDirectoryPath {
@@ -179,41 +179,41 @@ func (h *mockModuleSpecifierGenerationHost) GetModeForUsageLocation(file ast.Has
 func TestGetEachFileNameOfModule(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
-		name		string
-		importingFile	string
-		importedFile	string
-		preferSymlinks	bool
-		expectedCount	int
-		expectedPaths	[]string
+		name           string
+		importingFile  string
+		importedFile   string
+		preferSymlinks bool
+		expectedCount  int
+		expectedPaths  []string
 	}{
 		{
-			name:		"basic file path",
-			importingFile:	"/project/src/main.ts",
-			importedFile:	"/project/lib/utils.ts",
-			preferSymlinks:	false,
-			expectedCount:	1,
-			expectedPaths:	[]string{"/project/lib/utils.ts"},
+			name:           "basic file path",
+			importingFile:  "/project/src/main.ts",
+			importedFile:   "/project/lib/utils.ts",
+			preferSymlinks: false,
+			expectedCount:  1,
+			expectedPaths:  []string{"/project/lib/utils.ts"},
 		},
 		{
-			name:		"symlink preference false",
-			importingFile:	"/project/src/main.ts",
-			importedFile:	"/project/lib/utils.ts",
-			preferSymlinks:	false,
-			expectedCount:	1,
+			name:           "symlink preference false",
+			importingFile:  "/project/src/main.ts",
+			importedFile:   "/project/lib/utils.ts",
+			preferSymlinks: false,
+			expectedCount:  1,
 		},
 		{
-			name:		"symlink preference true",
-			importingFile:	"/project/src/main.ts",
-			importedFile:	"/project/lib/utils.ts",
-			preferSymlinks:	true,
-			expectedCount:	1,
+			name:           "symlink preference true",
+			importingFile:  "/project/src/main.ts",
+			importedFile:   "/project/lib/utils.ts",
+			preferSymlinks: true,
+			expectedCount:  1,
 		},
 		{
-			name:		"ignored path with no alternatives",
-			importingFile:	"/project/src/main.ts",
-			importedFile:	"/project/node_modules/.pnpm/file.ts",
-			preferSymlinks:	false,
-			expectedCount:	1,	// Should return 1 because there's no better option (all paths are ignored)
+			name:           "ignored path with no alternatives",
+			importingFile:  "/project/src/main.ts",
+			importedFile:   "/project/node_modules/.pnpm/file.ts",
+			preferSymlinks: false,
+			expectedCount:  1, // Should return 1 because there's no better option (all paths are ignored)
 		},
 	}
 
@@ -221,9 +221,9 @@ func TestGetEachFileNameOfModule(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
 			host := &mockModuleSpecifierGenerationHost{
-				currentDir:		"/project",
-				caseSensitivity:	tspath.CaseSensitive,
-				symlinkCache:		symlinks.NewKnownSymlinks(tspath.CaseSensitive),
+				currentDir:      "/project",
+				caseSensitivity: tspath.CaseSensitive,
+				symlinkCache:    symlinks.NewKnownSymlinks(tspath.CaseSensitive),
 			}
 
 			result := GetEachFileNameOfModule(
@@ -261,15 +261,15 @@ func TestGetEachFileNameOfModule(t *testing.T) {
 func TestGetEachFileNameOfModuleWithSymlinks(t *testing.T) {
 	t.Parallel()
 	host := &mockModuleSpecifierGenerationHost{
-		currentDir:		"/project",
-		caseSensitivity:	tspath.CaseSensitive,
-		symlinkCache:		symlinks.NewKnownSymlinks(tspath.CaseSensitive),
+		currentDir:      "/project",
+		caseSensitivity: tspath.CaseSensitive,
+		symlinkCache:    symlinks.NewKnownSymlinks(tspath.CaseSensitive),
 	}
 
 	symlinkPath := tspath.CaseSensitive.PathKey(tspath.RootedPath("/project/symlink"))
 	realDirectory := &symlinks.KnownDirectoryLink{
-		Real:		tspath.RootedDirectoryPath("/real/path"),
-		RealPath:	tspath.CaseSensitive.PathKey(tspath.RootedPath("/real/path")),
+		Real:     tspath.RootedDirectoryPath("/real/path"),
+		RealPath: tspath.CaseSensitive.PathKey(tspath.RootedPath("/real/path")),
 	}
 	host.symlinkCache.SetDirectory("/project/symlink", symlinkPath, realDirectory)
 
@@ -292,29 +292,29 @@ func TestGetEachFileNameOfModuleWithSymlinks(t *testing.T) {
 func TestModuleSpecifierContainsNodeModules(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
-		name		string
-		path		string
-		expected	bool
+		name     string
+		path     string
+		expected bool
 	}{
 		{
-			name:		"contains node_modules",
-			path:		"/project/node_modules/lodash/index.js",
-			expected:	true,
+			name:     "contains node_modules",
+			path:     "/project/node_modules/lodash/index.js",
+			expected: true,
 		},
 		{
-			name:		"does not contain node_modules",
-			path:		"/project/src/utils.ts",
-			expected:	false,
+			name:     "does not contain node_modules",
+			path:     "/project/src/utils.ts",
+			expected: false,
 		},
 		{
-			name:		"node_modules in middle",
-			path:		"/project/packages/node_modules/pkg/file.js",
-			expected:	true,
+			name:     "node_modules in middle",
+			path:     "/project/packages/node_modules/pkg/file.js",
+			expected: true,
 		},
 		{
-			name:		"empty path",
-			path:		"",
-			expected:	false,
+			name:     "empty path",
+			path:     "",
+			expected: false,
 		},
 	}
 
@@ -347,19 +347,19 @@ func TestIsPackageMainFilePreservesDirectoryIntent(t *testing.T) {
 func TestContainsIgnoredPath(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
-		name		string
-		path		string
-		expected	bool
+		name     string
+		path     string
+		expected bool
 	}{
 		{
-			name:		"ignored path",
-			path:		"/project/node_modules/.pnpm/file.ts",
-			expected:	true,
+			name:     "ignored path",
+			path:     "/project/node_modules/.pnpm/file.ts",
+			expected: true,
 		},
 		{
-			name:		"not ignored path",
-			path:		"/project/src/file.ts",
-			expected:	false,
+			name:     "not ignored path",
+			path:     "/project/src/file.ts",
+			expected: false,
 		},
 	}
 
@@ -377,24 +377,24 @@ func TestContainsIgnoredPath(t *testing.T) {
 func TestTryGetRealFileNameForNonJSDeclarationFileName(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
-		name		string
-		fileName	string
-		expected	string
+		name     string
+		fileName string
+		expected string
 	}{
 		{
-			name:		"json declaration file",
-			fileName:	"/project/foo.d.json.ts",
-			expected:	"/project/foo.json",
+			name:     "json declaration file",
+			fileName: "/project/foo.d.json.ts",
+			expected: "/project/foo.json",
 		},
 		{
-			name:		"multi-dot source extension declaration file",
-			fileName:	"/project/foo.module.d.css.ts",
-			expected:	"/project/foo.module.css",
+			name:     "multi-dot source extension declaration file",
+			fileName: "/project/foo.module.d.css.ts",
+			expected: "/project/foo.module.css",
 		},
 		{
-			name:		"plain dts file ignored",
-			fileName:	"/project/foo.d.ts",
-			expected:	"",
+			name:     "plain dts file ignored",
+			fileName: "/project/foo.d.ts",
+			expected: "",
 		},
 	}
 
@@ -411,8 +411,8 @@ func TestTryGetRealFileNameForNonJSDeclarationFileName(t *testing.T) {
 func TestProcessEndingChecksRootedFilePath(t *testing.T) {
 	t.Parallel()
 	host := &mockModuleSpecifierGenerationHost{
-		currentDir:		"/wrong",
-		caseSensitivity:	tspath.CaseSensitive,
+		currentDir:      "/wrong",
+		caseSensitivity: tspath.CaseSensitive,
 		existingFiles: map[tspath.RootedFilePath]bool{
 			"/project/src/lib.ts": true,
 		},
@@ -436,8 +436,8 @@ func TestProcessEndingChecksRootedFilePath(t *testing.T) {
 func TestIsPathRelativeToParent(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
-		path		tspath.RelativePath
-		expected	bool
+		path     tspath.RelativePath
+		expected bool
 	}{
 		{path: "..", expected: true},
 		{path: "../sibling.ts", expected: true},
@@ -458,8 +458,8 @@ func TestTryGetModuleNameFromExportsOrImports(t *testing.T) {
 		t.Parallel()
 
 		exports := packagejson.ExportsOrImports{
-			Type:	packagejson.JSONValueTypeString,
-			Value:	"./dist/internal/",
+			Type:  packagejson.JSONValueTypeString,
+			Value: "./dist/internal/",
 		}
 		host := &mockModuleSpecifierGenerationHost{caseSensitivity: tspath.CaseSensitive}
 		if result := tryGetModuleNameFromExportsOrImports(
@@ -496,19 +496,19 @@ func TestTryGetModuleNameFromExportsOrImports(t *testing.T) {
 		t.Parallel()
 
 		tests := []struct {
-			name		string
-			targetFilePath	string
-			expected	string
+			name           string
+			targetFilePath string
+			expected       string
 		}{
 			{
-				name:		"match",
-				targetFilePath:	"/pkg/src/things/thing1/index.ts",
-				expected:	"./src/things/thing1",
+				name:           "match",
+				targetFilePath: "/pkg/src/things/thing1/index.ts",
+				expected:       "./src/things/thing1",
 			},
 			{
-				name:		"mismatch with matching leading and trailing strings",
-				targetFilePath:	"/pkg/src/things/index.ts",
-				expected:	"",
+				name:           "mismatch with matching leading and trailing strings",
+				targetFilePath: "/pkg/src/things/index.ts",
+				expected:       "",
 			},
 		}
 
@@ -522,8 +522,8 @@ func TestTryGetModuleNameFromExportsOrImports(t *testing.T) {
 					"/pkg",
 					"./src/things/*",
 					packagejson.ExportsOrImports{
-						Type:	packagejson.JSONValueTypeString,
-						Value:	"./src/things/*/index.js",
+						Type:  packagejson.JSONValueTypeString,
+						Value: "./src/things/*/index.js",
 					},
 					[]string{},
 					MatchingModePattern,

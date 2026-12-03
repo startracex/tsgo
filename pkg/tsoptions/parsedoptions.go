@@ -9,12 +9,12 @@ import (
 )
 
 type ParsedOptions struct {
-	CompilerOptions	*core.CompilerOptions	`json:"compilerOptions"`
-	TypeAcquisition	*core.TypeAcquisition	`json:"typeAcquisition"`
+	CompilerOptions *core.CompilerOptions `json:"compilerOptions"`
+	TypeAcquisition *core.TypeAcquisition `json:"typeAcquisition"`
 
-	FileNames		[]tspath.RootedFilePath		`json:"fileNames"`
-	ProjectReferences	[]*core.ProjectReference	`json:"projectReferences"`
-	ContentMappers		[]*contentmapper.Mapper		`json:"contentMappers"`
+	FileNames         []tspath.RootedFilePath  `json:"fileNames"`
+	ProjectReferences []*core.ProjectReference `json:"projectReferences"`
+	ContentMappers    []*contentmapper.Mapper  `json:"contentMappers"`
 }
 
 // Equals compares parsed configuration values using each option type's equality semantics.

@@ -12,15 +12,15 @@ import (
 var _ EmitTextWriter = &textWriter{}
 
 type textWriter struct {
-	newLine			string
-	indentSize		int
-	builder			strings.Builder
-	lastWritten		string
-	indent			int
-	lineStart		bool
-	lineCount		int
-	linePos			int
-	hasTrailingCommentState	bool
+	newLine                 string
+	indentSize              int
+	builder                 strings.Builder
+	lastWritten             string
+	indent                  int
+	lineStart               bool
+	lineCount               int
+	linePos                 int
+	hasTrailingCommentState bool
 }
 
 func (w *textWriter) Clear() {

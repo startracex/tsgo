@@ -37,6 +37,9 @@ func canProduceDiagnostics(node *ast.Node) bool {
 		ast.IsParameterDeclaration(node) ||
 		ast.IsTypeParameterDeclaration(node) ||
 		ast.IsExpressionWithTypeArguments(node) ||
+		(ast.IsTypeReferenceNode(node) &&
+			ast.IsHeritageClause(node.Parent) &&
+			!ast.IsClassExpression(node.Parent.Parent)) ||
 		ast.IsImportEqualsDeclaration(node) ||
 		ast.IsTypeAliasDeclaration(node) ||
 		ast.IsJSTypeAliasDeclaration(node) ||
@@ -45,7 +48,7 @@ func canProduceDiagnostics(node *ast.Node) bool {
 		ast.IsPropertyAccessExpression(node) ||
 		ast.IsElementAccessExpression(node) ||
 		ast.IsBinaryExpression(node) ||
-		ast.IsCallExpression(node)	// || // !!! TODO: JSDoc support
+		ast.IsCallExpression(node) // || // !!! TODO: JSDoc support
 	/* ast.IsJSDocTypeAlias(node); */
 }
 
@@ -134,7 +137,7 @@ func maskModifierFlags(node *ast.Node, modifierMask ast.ModifierFlags, modifierA
 		flags ^= ast.ModifierFlagsExport
 	}
 	if flags&ast.ModifierFlagsDefault != 0 && flags&ast.ModifierFlagsAmbient != 0 {
-		flags ^= ast.ModifierFlagsAmbient	// `declare` is never required alongside `default` (and would be an error if printed)
+		flags ^= ast.ModifierFlagsAmbient // `declare` is never required alongside `default` (and would be an error if printed)
 	}
 	return flags
 }

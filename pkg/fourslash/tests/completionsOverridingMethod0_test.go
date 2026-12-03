@@ -110,188 +110,188 @@ class ISub extends IBase {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "a", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"foo",
-					TextEdit:	InsertReplaceTextEdit("foo(param1: string, param2: boolean): Promise<void> {\n}", f.Ranges()[0].LSRange),
-					FilterText:	new("foo"),
-					SortText:	new(string(ls.SortTextLocationPriority)),
+					Label:      "foo",
+					TextEdit:   InsertReplaceTextEdit("foo(param1: string, param2: boolean): Promise<void> {\n}", f.Ranges()[0].LSRange),
+					FilterText: new("foo"),
+					SortText:   new(string(ls.SortTextLocationPriority)),
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
+		UserPreferences: &lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
 	})
 	f.VerifyCompletions(t, "b", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"foo",
-					TextEdit:	InsertReplaceTextEdit("foo(a: string, b: string): string {\n}", f.Ranges()[1].LSRange),
-					FilterText:	new("foo"),
-					SortText:	new(string(ls.SortTextLocationPriority)),
+					Label:      "foo",
+					TextEdit:   InsertReplaceTextEdit("foo(a: string, b: string): string {\n}", f.Ranges()[1].LSRange),
+					FilterText: new("foo"),
+					SortText:   new(string(ls.SortTextLocationPriority)),
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
+		UserPreferences: &lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
 	})
 	f.VerifyCompletions(t, "c", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"foo",
-					TextEdit:	InsertReplaceTextEdit("foo(a: string): string {\n}", f.Ranges()[2].LSRange),
-					FilterText:	new("foo"),
-					SortText:	new(string(ls.SortTextLocationPriority)),
+					Label:      "foo",
+					TextEdit:   InsertReplaceTextEdit("foo(a: string): string {\n}", f.Ranges()[2].LSRange),
+					FilterText: new("foo"),
+					SortText:   new(string(ls.SortTextLocationPriority)),
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
+		UserPreferences: &lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
 	})
 	f.VerifyCompletions(t, "d", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"foo",
-					TextEdit:	InsertReplaceTextEdit("foo(a: string): string {\n}", f.Ranges()[3].LSRange),
-					FilterText:	new("foo"),
-					SortText:	new(string(ls.SortTextLocationPriority)),
+					Label:      "foo",
+					TextEdit:   InsertReplaceTextEdit("foo(a: string): string {\n}", f.Ranges()[3].LSRange),
+					FilterText: new("foo"),
+					SortText:   new(string(ls.SortTextLocationPriority)),
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
+		UserPreferences: &lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
 	})
 	f.VerifyCompletions(t, "e", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"foo",
-					TextEdit:	InsertReplaceTextEdit("foo(a: string): string {\n}", f.Ranges()[4].LSRange),
-					FilterText:	new("foo"),
-					SortText:	new(string(ls.SortTextLocationPriority)),
+					Label:      "foo",
+					TextEdit:   InsertReplaceTextEdit("foo(a: string): string {\n}", f.Ranges()[4].LSRange),
+					FilterText: new("foo"),
+					SortText:   new(string(ls.SortTextLocationPriority)),
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
+		UserPreferences: &lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
 	})
 	f.VerifyCompletions(t, "f", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"foo",
-					TextEdit:	InsertReplaceTextEdit("foo(a: string): string {\n}", f.Ranges()[5].LSRange),
-					FilterText:	new("foo"),
-					SortText:	new(string(ls.SortTextLocationPriority)),
+					Label:      "foo",
+					TextEdit:   InsertReplaceTextEdit("foo(a: string): string {\n}", f.Ranges()[5].LSRange),
+					FilterText: new("foo"),
+					SortText:   new(string(ls.SortTextLocationPriority)),
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
+		UserPreferences: &lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
 	})
 	f.VerifyCompletions(t, "g", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"foo",
-					TextEdit:	InsertReplaceTextEdit("foo(a: string): string;\nfoo(a: undefined, b: number): string;\nfoo(a: unknown, b?: unknown): string {\n}", f.Ranges()[6].LSRange),
-					FilterText:	new("foo"),
-					SortText:	new(string(ls.SortTextLocationPriority)),
+					Label:      "foo",
+					TextEdit:   InsertReplaceTextEdit("foo(a: string): string;\nfoo(a: undefined, b: number): string;\nfoo(a: unknown, b?: unknown): string {\n}", f.Ranges()[6].LSRange),
+					FilterText: new("foo"),
+					SortText:   new(string(ls.SortTextLocationPriority)),
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
+		UserPreferences: &lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
 	})
 	f.VerifyCompletions(t, "h1", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Excludes: []string{
 				"met",
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
+		UserPreferences: &lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
 	})
 	f.VerifyCompletions(t, "h2", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:			"met",
-					InsertText:		new("static met(n: number): number {\n}"),
-					FilterText:		new("met"),
-					SortText:		new(string(ls.SortTextLocationPriority)),
-					AdditionalTextEdits:	fourslash.AnyTextEdits,
+					Label:               "met",
+					InsertText:          new("static met(n: number): number {\n}"),
+					FilterText:          new("met"),
+					SortText:            new(string(ls.SortTextLocationPriority)),
+					AdditionalTextEdits: fourslash.AnyTextEdits,
 					Data: &lsproto.CompletionItemData{
 						Source: "ClassMemberSnippet/",
 					},
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
+		UserPreferences: &lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
 	})
 	f.VerifyCompletions(t, "i", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"met",
-					InsertText:	new("met<T>(t: T): T {\n}"),
-					FilterText:	new("met"),
-					SortText:	new(string(ls.SortTextLocationPriority)),
+					Label:      "met",
+					InsertText: new("met<T>(t: T): T {\n}"),
+					FilterText: new("met"),
+					SortText:   new(string(ls.SortTextLocationPriority)),
 				},
 				&lsproto.CompletionItem{
-					Label:		"metcons",
-					InsertText:	new("metcons<T extends string | number>(t: T): T {\n}"),
-					FilterText:	new("metcons"),
-					SortText:	new(string(ls.SortTextLocationPriority)),
+					Label:      "metcons",
+					InsertText: new("metcons<T extends string | number>(t: T): T {\n}"),
+					FilterText: new("metcons"),
+					SortText:   new(string(ls.SortTextLocationPriority)),
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
+		UserPreferences: &lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
 	})
 }

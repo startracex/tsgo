@@ -19,10 +19,10 @@ export function isString(value: unknown) {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Add return type 'value is string'",
+		Description: "Add return type 'value is string'",
 		NewFileContent: `export function isString(value: unknown): value is string {
   return typeof value === "string";
 }`,
-		Index:	0,
+		Index: 0,
 	})
 }

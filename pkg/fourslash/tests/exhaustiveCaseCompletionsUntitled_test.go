@@ -33,18 +33,18 @@ switch (e) {
 	defer done()
 	// Locally defined enum should provide exhaustive case completions in untitled file
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:			"case E.A: ...",
-					InsertText:		new("case E.A:$1\ncase E.B:$2\ncase E.C:$3"),
-					SortText:		new(string(ls.SortTextGlobalsOrKeywords)),
-					InsertTextFormat:	new(lsproto.InsertTextFormatSnippet),
+					Label:            "case E.A: ...",
+					InsertText:       new("case E.A:$1\ncase E.B:$2\ncase E.C:$3"),
+					SortText:         new(string(ls.SortTextGlobalsOrKeywords)),
+					InsertTextFormat: new(lsproto.InsertTextFormatSnippet),
 				},
 			},
 		},
@@ -77,18 +77,18 @@ switch (direction) {
 	defer done()
 	// Globally declared enum should provide exhaustive case completions in untitled file
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:			"case Direction.Up: ...",
-					InsertText:		new("case Direction.Up:$1\ncase Direction.Down:$2\ncase Direction.Left:$3\ncase Direction.Right:$4"),
-					SortText:		new(string(ls.SortTextGlobalsOrKeywords)),
-					InsertTextFormat:	new(lsproto.InsertTextFormatSnippet),
+					Label:            "case Direction.Up: ...",
+					InsertText:       new("case Direction.Up:$1\ncase Direction.Down:$2\ncase Direction.Left:$3\ncase Direction.Right:$4"),
+					SortText:         new(string(ls.SortTextGlobalsOrKeywords)),
+					InsertTextFormat: new(lsproto.InsertTextFormatSnippet),
 				},
 			},
 		},
@@ -114,18 +114,18 @@ switch (status) {
 	defer done()
 	// String literal unions should provide exhaustive case completions in untitled file
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:			`case "error": ...`,
-					InsertText:		new(`case "error":$1` + "\n" + `case "pending":$2` + "\n" + `case "success":$3`),
-					SortText:		new(string(ls.SortTextGlobalsOrKeywords)),
-					InsertTextFormat:	new(lsproto.InsertTextFormatSnippet),
+					Label:            `case "error": ...`,
+					InsertText:       new(`case "error":$1` + "\n" + `case "pending":$2` + "\n" + `case "success":$3`),
+					SortText:         new(string(ls.SortTextGlobalsOrKeywords)),
+					InsertTextFormat: new(lsproto.InsertTextFormatSnippet),
 				},
 			},
 		},
@@ -158,18 +158,18 @@ switch (s) {
 	}), content)
 	defer done()
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:			"case Status.Active: ...",
-					InsertText:		new("case Status.Active:$1\ncase Status.Inactive:$2\ncase Status.Pending:$3"),
-					SortText:		new(string(ls.SortTextGlobalsOrKeywords)),
-					InsertTextFormat:	new(lsproto.InsertTextFormatSnippet),
+					Label:            "case Status.Active: ...",
+					InsertText:       new("case Status.Active:$1\ncase Status.Inactive:$2\ncase Status.Pending:$3"),
+					SortText:         new(string(ls.SortTextGlobalsOrKeywords)),
+					InsertTextFormat: new(lsproto.InsertTextFormatSnippet),
 				},
 			},
 		},

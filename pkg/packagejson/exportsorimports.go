@@ -8,7 +8,7 @@ import (
 type objectKind int8
 
 const (
-	objectKindUnknown	objectKind	= iota
+	objectKindUnknown objectKind = iota
 	objectKindSubpaths
 	objectKindConditions
 	objectKindImports
@@ -17,7 +17,7 @@ const (
 
 type ExportsOrImports struct {
 	JSONValue
-	objectKind	objectKind
+	objectKind objectKind
 }
 
 var _ json.UnmarshalerFrom = (*ExportsOrImports)(nil)

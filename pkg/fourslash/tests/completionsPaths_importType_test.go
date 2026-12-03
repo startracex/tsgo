@@ -26,21 +26,21 @@ type B = import(".//*2*/");
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "1", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"package",
-					Kind:	new(lsproto.CompletionItemKindFolder),
-					Detail:	new("package"),
+					Label:  "package",
+					Kind:   new(lsproto.CompletionItemKindFolder),
+					Detail: new("package"),
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"package",
-							Range:		f.Ranges()[0].LSRange,
+							NewText: "package",
+							Range:   f.Ranges()[0].LSRange,
 						},
 					},
 				},
@@ -48,43 +48,43 @@ type B = import(".//*2*/");
 		},
 	})
 	f.VerifyCompletions(t, "3", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"package",
-					Kind:	new(lsproto.CompletionItemKindFolder),
-					Detail:	new("package"),
+					Label:  "package",
+					Kind:   new(lsproto.CompletionItemKindFolder),
+					Detail: new("package"),
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, "2", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"node_modules",
-					Kind:	new(lsproto.CompletionItemKindFolder),
-					Detail:	new("node_modules"),
+					Label:  "node_modules",
+					Kind:   new(lsproto.CompletionItemKindFolder),
+					Detail: new("node_modules"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"ns",
-					Kind:	new(lsproto.CompletionItemKindFile),
-					Detail:	new("ns.ts"),
+					Label:  "ns",
+					Kind:   new(lsproto.CompletionItemKindFile),
+					Detail: new("ns.ts"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"user",
-					Kind:	new(lsproto.CompletionItemKindFile),
-					Detail:	new("user.js"),
+					Label:  "user",
+					Kind:   new(lsproto.CompletionItemKindFile),
+					Detail: new("user.js"),
 				},
 			},
 		},

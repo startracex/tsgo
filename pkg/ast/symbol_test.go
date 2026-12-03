@@ -121,7 +121,7 @@ func TestSymbolHotRecordLayout(t *testing.T) {
 	assert.Equal(t, unsafe.Sizeof(ast.SymbolWithData{}), unsafe.Sizeof(ast.Symbol{})+8*unsafe.Sizeof((*ast.Node)(nil)))
 }
 
-func TestSymbolNilExtraFieldsDoNotAllocate(t *testing.T) {	//nolint:paralleltest
+func TestSymbolNilExtraFieldsDoNotAllocate(t *testing.T) { //nolint:paralleltest
 	var arena ast.SymbolExtraArena
 	symbol := ast.NewSymbol()
 	allocs := testing.AllocsPerRun(10, func() {

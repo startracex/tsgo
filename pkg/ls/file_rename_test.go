@@ -15,12 +15,12 @@ import (
 // case-insensitivity-dependent path logic; every other method panics if called.
 type caseInsensitiveHost struct{}
 
-func (caseInsensitiveHost) CaseSensitivity() tspath.CaseSensitivity	{ return tspath.CaseInsensitive }
+func (caseInsensitiveHost) CaseSensitivity() tspath.CaseSensitivity { return tspath.CaseInsensitive }
 
 func (caseInsensitiveHost) ReadFile(path tspath.RootedFilePath) (string, bool) {
 	panic("not implemented")
 }
-func (caseInsensitiveHost) Converters() *lsconv.Converters	{ panic("not implemented") }
+func (caseInsensitiveHost) Converters() *lsconv.Converters { panic("not implemented") }
 func (caseInsensitiveHost) GetPreferences(activeFile string) lsutil.UserPreferences {
 	panic("not implemented")
 }
@@ -32,7 +32,7 @@ func (caseInsensitiveHost) GetWorkspaceFolders() []WorkspaceFolder {
 func (caseInsensitiveHost) GetECMALineInfo(fileName tspath.RootedFilePath) *sourcemap.ECMALineInfo {
 	panic("not implemented")
 }
-func (caseInsensitiveHost) AutoImportRegistry() *autoimport.Registry	{ panic("not implemented") }
+func (caseInsensitiveHost) AutoImportRegistry() *autoimport.Registry { panic("not implemented") }
 func (caseInsensitiveHost) ReadDirectory(path tspath.RootedDirectoryPath, extensions []string, excludes []string, includes []string, depth int) []tspath.RootedFilePath {
 	panic("not implemented")
 }
@@ -45,7 +45,7 @@ func (caseInsensitiveHost) DirectoryExists(path tspath.RootedDirectoryPath) bool
 	panic("not implemented")
 }
 
-func (caseInsensitiveHost) FileExists(path tspath.RootedFilePath) bool	{ panic("not implemented") }
+func (caseInsensitiveHost) FileExists(path tspath.RootedFilePath) bool { panic("not implemented") }
 
 func TestTryRemoveIndexFileName(t *testing.T) {
 	t.Parallel()

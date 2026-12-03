@@ -26,12 +26,12 @@ foo/**/
 
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
 		Items: &fourslash.CompletionsExpectedItems{
-			Excludes:	[]string{"foo-bar"},
-			Includes:	[]fourslash.CompletionsExpectedItem{"fooBar"},
+			Excludes: []string{"foo-bar"},
+			Includes: []fourslash.CompletionsExpectedItem{"fooBar"},
 		},
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&util.DefaultCommitCharacters,
-			EditRange:		util.Ignored,
+			CommitCharacters: &util.DefaultCommitCharacters,
+			EditRange:        util.Ignored,
 		},
 	})
 }

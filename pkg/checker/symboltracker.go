@@ -6,9 +6,9 @@ import (
 )
 
 type SymbolTrackerImpl struct {
-	context			*NodeBuilderContext
-	inner			nodebuilder.SymbolTracker
-	DisableTrackSymbol	bool
+	context            *NodeBuilderContext
+	inner              nodebuilder.SymbolTracker
+	DisableTrackSymbol bool
 }
 
 func NewSymbolTrackerImpl(context *NodeBuilderContext, tracker nodebuilder.SymbolTracker) *SymbolTrackerImpl {

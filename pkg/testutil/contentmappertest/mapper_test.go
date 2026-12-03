@@ -32,26 +32,26 @@ func TestMain(m *testing.M) {
 // stdio adapts the process's stdin/stdout to an io.ReadWriteCloser for the mapper server.
 type stdio struct{}
 
-func (stdio) Read(p []byte) (int, error)	{ return os.Stdin.Read(p) }
-func (stdio) Write(p []byte) (int, error)	{ return os.Stdout.Write(p) }
-func (stdio) Close() error			{ return nil }
+func (stdio) Read(p []byte) (int, error)  { return os.Stdin.Read(p) }
+func (stdio) Write(p []byte) (int, error) { return os.Stdout.Write(p) }
+func (stdio) Close() error                { return nil }
 
 func testMapper() *contentmapper.Mapper {
 	return &contentmapper.Mapper{
-		Package:		contentmappertest.PackageName,
-		Extensions:		[]string{".box"},
-		Name:			contentmappertest.PackageName,
-		Version:		"1.0.0",
-		Exec:			[]string{contentmappertest.TransformingMapper},
-		CompilerOptions:	contentmappertest.DeclaredOptions,
-		PackageDirectory:	"/node_modules/" + contentmappertest.PackageName,
+		Package:          contentmappertest.PackageName,
+		Extensions:       []string{".box"},
+		Name:             contentmappertest.PackageName,
+		Version:          "1.0.0",
+		Exec:             []string{contentmappertest.TransformingMapper},
+		CompilerOptions:  contentmappertest.DeclaredOptions,
+		PackageDirectory: "/node_modules/" + contentmappertest.PackageName,
 	}
 }
 
 func transformRequest() contentmapper.Request {
 	return contentmapper.Request{
-		FileName:	"/app.box",
-		Content:	"export const version = #{target};\n",
+		FileName: "/app.box",
+		Content:  "export const version = #{target};\n",
 	}
 }
 
@@ -68,9 +68,9 @@ func TestOutOfProcess(t *testing.T) {
 	request := transformRequest()
 	compilerOptions := &core.CompilerOptions{Target: core.ScriptTargetES2020}
 	project := host.Project(contentmapper.ProjectSpec{
-		ConfigFileName:		"/tsconfig.json",
-		Mappers:		[]*contentmapper.Mapper{mapper},
-		CompilerOptions:	compilerOptions,
+		ConfigFileName:  "/tsconfig.json",
+		Mappers:         []*contentmapper.Mapper{mapper},
+		CompilerOptions: compilerOptions,
 	})
 	defer project.Close()
 
@@ -105,13 +105,13 @@ func (execSpawner) Spawn(command []string, dir string, stderr io.Writer) (io.Rea
 // process adapts a spawned subprocess's stdio to an io.ReadWriteCloser: reads come from its stdout, writes
 // go to its stdin, and Close tears the process down.
 type process struct {
-	cmd	*exec.Cmd
-	stdin	io.WriteCloser
-	stdout	io.ReadCloser
+	cmd    *exec.Cmd
+	stdin  io.WriteCloser
+	stdout io.ReadCloser
 }
 
-func (p *process) Read(b []byte) (int, error)	{ return p.stdout.Read(b) }
-func (p *process) Write(b []byte) (int, error)	{ return p.stdin.Write(b) }
+func (p *process) Read(b []byte) (int, error)  { return p.stdout.Read(b) }
+func (p *process) Write(b []byte) (int, error) { return p.stdin.Write(b) }
 
 func (p *process) Close() error {
 	_ = p.stdin.Close()

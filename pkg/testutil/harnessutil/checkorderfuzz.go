@@ -29,16 +29,16 @@ import (
 // differ. TS_CHECK_ORDER_FUZZ_SEED=s runs only seed s.
 
 type fuzzQuery struct {
-	file	*ast.SourceFile
-	node	*ast.Node	// nil to get the diagnostics of file
-	index	int		// of node in fuzzNodes(file)
-	kind	fuzzQueryKind
+	file  *ast.SourceFile
+	node  *ast.Node // nil to get the diagnostics of file
+	index int       // of node in fuzzNodes(file)
+	kind  fuzzQueryKind
 }
 
 type fuzzQueryKind int
 
 const (
-	fuzzQueryType	fuzzQueryKind	= iota
+	fuzzQueryType fuzzQueryKind = iota
 	fuzzQuerySymbol
 	fuzzQueryContextualType
 	fuzzQuerySignature
@@ -59,21 +59,21 @@ const (
 )
 
 var fuzzQueryKindNames = [...]string{
-	fuzzQueryType:			"type",
-	fuzzQuerySymbol:		"symbol",
-	fuzzQueryContextualType:	"contextual type",
-	fuzzQuerySignature:		"signature",
-	fuzzQueryTypeOfSymbol:		"type of symbol",
-	fuzzQueryMembers:		"members",
-	fuzzQueryDerivedTypes:		"derived types",
-	fuzzQueryHover:			"hover",
-	fuzzQueryDefinition:		"definition",
-	fuzzQuerySignatureHelp:		"signature help",
-	fuzzQueryCompletion:		"completions",
-	fuzzQueryReferences:		"references",
-	fuzzQueryHighlights:		"highlights",
-	fuzzQueryTypeDefinition:	"type definition",
-	fuzzQueryImplementation:	"implementation",
+	fuzzQueryType:           "type",
+	fuzzQuerySymbol:         "symbol",
+	fuzzQueryContextualType: "contextual type",
+	fuzzQuerySignature:      "signature",
+	fuzzQueryTypeOfSymbol:   "type of symbol",
+	fuzzQueryMembers:        "members",
+	fuzzQueryDerivedTypes:   "derived types",
+	fuzzQueryHover:          "hover",
+	fuzzQueryDefinition:     "definition",
+	fuzzQuerySignatureHelp:  "signature help",
+	fuzzQueryCompletion:     "completions",
+	fuzzQueryReferences:     "references",
+	fuzzQueryHighlights:     "highlights",
+	fuzzQueryTypeDefinition: "type definition",
+	fuzzQueryImplementation: "implementation",
 }
 
 func (q fuzzQuery) String() string {

@@ -29,10 +29,10 @@ func requiredKey(name string) *lsproto.CompletionItem {
 // optionalKey is the completion of an optional property, whose name is `name` (already quoted).
 func optionalKey(name string) *lsproto.CompletionItem {
 	return &lsproto.CompletionItem{
-		Label:		name + "?",
-		InsertText:	new(name),
-		FilterText:	new(name),
-		SortText:	new(string(ls.SortTextOptionalMember)),
+		Label:      name + "?",
+		InsertText: new(name),
+		FilterText: new(name),
+		SortText:   new(string(ls.SortTextOptionalMember)),
 	}
 }
 
@@ -43,12 +43,12 @@ func verifyObjectLiteralKeyCompletions(t *testing.T, f *fourslash.FourslashTest,
 		expected[i] = item
 	}
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
-		Items:	&fourslash.CompletionsExpectedItems{Exact: expected},
+		Items: &fourslash.CompletionsExpectedItems{Exact: expected},
 	})
 }
 

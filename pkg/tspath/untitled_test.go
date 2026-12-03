@@ -35,17 +35,17 @@ func TestUntitledPathEdgeCases(t *testing.T) {
 	t.Parallel()
 	// Test edge cases
 	testCases := []struct {
-		path		string
-		expected	int
-		isRooted	bool
+		path     string
+		expected int
+		isRooted bool
 	}{
-		{"^/", 2, true},	// Minimal untitled path
-		{"^/untitled/ts-nul-authority/test", 2, true},	// Normal untitled path
-		{"^", 0, false},	// Just ^ is not rooted
-		{"^x", 0, false},	// ^x is not untitled
-		{"^^/", 0, false},	// ^^/ is not untitled
-		{"x^/", 0, false},	// x^/ is not untitled (doesn't start with ^)
-		{"^/untitled/ts-nul-authority/path/with/deeper/structure", 2, true},	// Deeper path
+		{"^/", 2, true}, // Minimal untitled path
+		{"^/untitled/ts-nul-authority/test", 2, true}, // Normal untitled path
+		{"^", 0, false},   // Just ^ is not rooted
+		{"^x", 0, false},  // ^x is not untitled
+		{"^^/", 0, false}, // ^^/ is not untitled
+		{"x^/", 0, false}, // x^/ is not untitled (doesn't start with ^)
+		{"^/untitled/ts-nul-authority/path/with/deeper/structure", 2, true}, // Deeper path
 	}
 
 	for _, tc := range testCases {

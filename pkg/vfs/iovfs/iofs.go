@@ -122,28 +122,28 @@ func From(fsys fs.FS, caseSensitivity tspath.CaseSensitivity) FsWithSys {
 				return sub
 			},
 		},
-		caseSensitivity:	caseSensitivity,
-		realpath:		realpath,
-		writeFile:		writeFile,
-		appendFile:		appendFile,
-		mkdirAll:		mkdirAll,
-		remove:			remove,
-		chtimes:		chtimes,
-		fsys:			fsys,
+		caseSensitivity: caseSensitivity,
+		realpath:        realpath,
+		writeFile:       writeFile,
+		appendFile:      appendFile,
+		mkdirAll:        mkdirAll,
+		remove:          remove,
+		chtimes:         chtimes,
+		fsys:            fsys,
 	}
 }
 
 type ioFS struct {
-	common	internal.Common
+	common internal.Common
 
-	caseSensitivity	tspath.CaseSensitivity
-	realpath	func(path string) (string, error)
-	writeFile	func(path string, content string) error
-	appendFile	func(path string, content string) error
-	mkdirAll	func(path string) error
-	remove		func(path string) error
-	chtimes		func(path string, aTime time.Time, mTime time.Time) error
-	fsys		fs.FS
+	caseSensitivity tspath.CaseSensitivity
+	realpath        func(path string) (string, error)
+	writeFile       func(path string, content string) error
+	appendFile      func(path string, content string) error
+	mkdirAll        func(path string) error
+	remove          func(path string) error
+	chtimes         func(path string, aTime time.Time, mTime time.Time) error
+	fsys            fs.FS
 }
 
 var _ FsWithSys = (*ioFS)(nil)

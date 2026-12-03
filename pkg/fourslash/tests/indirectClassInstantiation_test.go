@@ -30,41 +30,41 @@ inst2.blah/*b*/;`
 	defer done()
 	f.GoToMarker(t, "a")
 	f.VerifyCompletions(t, nil, &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				"property",
 				&lsproto.CompletionItem{
-					Label:		"blah",
-					SortText:	new(string(ls.SortTextJavascriptIdentifiers)),
+					Label:    "blah",
+					SortText: new(string(ls.SortTextJavascriptIdentifiers)),
 				},
 				&lsproto.CompletionItem{
-					Label:		"class2",
-					SortText:	new(string(ls.SortTextJavascriptIdentifiers)),
+					Label:    "class2",
+					SortText: new(string(ls.SortTextJavascriptIdentifiers)),
 				},
 				&lsproto.CompletionItem{
-					Label:		"constructor",
-					SortText:	new(string(ls.SortTextJavascriptIdentifiers)),
+					Label:    "constructor",
+					SortText: new(string(ls.SortTextJavascriptIdentifiers)),
 				},
 				&lsproto.CompletionItem{
-					Label:		"inst2",
-					SortText:	new(string(ls.SortTextJavascriptIdentifiers)),
+					Label:    "inst2",
+					SortText: new(string(ls.SortTextJavascriptIdentifiers)),
 				},
 				&lsproto.CompletionItem{
-					Label:		"instance",
-					SortText:	new(string(ls.SortTextJavascriptIdentifiers)),
+					Label:    "instance",
+					SortText: new(string(ls.SortTextJavascriptIdentifiers)),
 				},
 				&lsproto.CompletionItem{
-					Label:		"prototype",
-					SortText:	new(string(ls.SortTextJavascriptIdentifiers)),
+					Label:    "prototype",
+					SortText: new(string(ls.SortTextJavascriptIdentifiers)),
 				},
 				&lsproto.CompletionItem{
-					Label:		"TestObj",
-					SortText:	new(string(ls.SortTextJavascriptIdentifiers)),
+					Label:    "TestObj",
+					SortText: new(string(ls.SortTextJavascriptIdentifiers)),
 				},
 			},
 		},

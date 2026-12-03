@@ -12,10 +12,10 @@ type pathComparer struct {
 // Watch roots are prepared before publication and are immutable thereafter.
 // Event paths are local to one routing operation and folded only on demand.
 type comparisonPath struct {
-	path	string
-	folded	string
-	ready	bool
-	cache	*comparisonCache
+	path   string
+	folded string
+	ready  bool
+	cache  *comparisonCache
 }
 
 // Shared only within a synchronous callback/termination pass, never published

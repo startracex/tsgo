@@ -33,40 +33,40 @@ x.anotherProperty./*2*/;`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "1", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"toLocaleString",
-					Detail:	new("(method) toLocaleString(): string (+1 overload)"),
+					Label:  "toLocaleString",
+					Detail: new("(method) toLocaleString(): string (+1 overload)"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"Returns a date converted to a string using the current locale.",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "Returns a date converted to a string using the current locale.",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"toString",
-					Detail:	new("(method) toString(): string (+1 overload)"),
+					Label:  "toString",
+					Detail: new("(method) toString(): string (+1 overload)"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"Returns a string representation of a string.",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "Returns a string representation of a string.",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"valueOf",
-					Detail:	new("(method) valueOf(): string | number"),
+					Label:  "valueOf",
+					Detail: new("(method) valueOf(): string | number"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"Returns the primitive value of the specified object.",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "Returns the primitive value of the specified object.",
 						},
 					},
 				},
@@ -74,10 +74,10 @@ x.anotherProperty./*2*/;`
 		},
 	})
 	f.VerifyCompletions(t, "2", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{

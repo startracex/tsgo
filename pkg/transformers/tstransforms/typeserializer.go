@@ -9,18 +9,18 @@ import (
 )
 
 type metadataSerializer struct {
-	resolver		printer.EmitResolver
-	languageVersion		core.ScriptTarget
-	strictNullChecks	bool
-	f			*printer.NodeFactory
-	ec			*printer.EmitContext
-	c			metadataSerializerContext
+	resolver         printer.EmitResolver
+	languageVersion  core.ScriptTarget
+	strictNullChecks bool
+	f                *printer.NodeFactory
+	ec               *printer.EmitContext
+	c                metadataSerializerContext
 }
 
 type metadataSerializerContext struct {
-	currentLexicalScope			*ast.Node
-	currentNameScope			*ast.Node
-	serializingConditionalTypeBranch	bool
+	currentLexicalScope              *ast.Node
+	currentNameScope                 *ast.Node
+	serializingConditionalTypeBranch bool
 }
 
 func newMetadataSerializer(resolver printer.EmitResolver, f *printer.NodeFactory, ec *printer.EmitContext, languageVersion core.ScriptTarget, strictNullChecks bool) *metadataSerializer {
@@ -247,24 +247,24 @@ func (s *metadataSerializer) serializeUnionOrIntersectionConstituents(types []*a
 		typeNode = ast.SkipTypeParentheses(typeNode)
 		if typeNode.Kind == ast.KindNeverKeyword {
 			if isIntersection {
-				return s.f.NewVoidZeroExpression()	// Reduce to `never` in an intersection
+				return s.f.NewVoidZeroExpression() // Reduce to `never` in an intersection
 			}
-			continue	// Elide `never` in a union
+			continue // Elide `never` in a union
 		}
 
 		if typeNode.Kind == ast.KindUnknownKeyword {
 			if !isIntersection {
-				return s.f.NewIdentifier("Object")	// Reduce to `unknown` in a union
+				return s.f.NewIdentifier("Object") // Reduce to `unknown` in a union
 			}
-			continue	// Elide `unknown` in an intersection
+			continue // Elide `unknown` in an intersection
 		}
 
 		if typeNode.Kind == ast.KindAnyKeyword {
-			return s.f.NewIdentifier("Object")	// Reduce to `any` in a union or intersection
+			return s.f.NewIdentifier("Object") // Reduce to `any` in a union or intersection
 		}
 
 		if !s.strictNullChecks && ((ast.IsLiteralTypeNode(typeNode) && typeNode.AsLiteralTypeNode().Literal.Kind == ast.KindNullKeyword) || typeNode.Kind == ast.KindUndefinedKeyword) {
-			continue	// Elide null and undefined from unions for metadata, just like what we did prior to the implementation of strict null checks
+			continue // Elide null and undefined from unions for metadata, just like what we did prior to the implementation of strict null checks
 		}
 
 		serializedConstituent := s.serializeTypeNode(typeNode)
@@ -290,7 +290,7 @@ func (s *metadataSerializer) serializeUnionOrIntersectionConstituents(types []*a
 	if serializedType != nil {
 		return serializedType
 	}
-	return s.f.NewVoidZeroExpression()	// Fallback is only hit if all union constituents are null/undefined/never
+	return s.f.NewVoidZeroExpression() // Fallback is only hit if all union constituents are null/undefined/never
 }
 
 func (s *metadataSerializer) serializeLiteralOfLiteralTypeNode(node *ast.Node) *ast.Node {
@@ -410,8 +410,8 @@ func (s *metadataSerializer) serializeEntityNameAsExpression(node *ast.EntityNam
 		// a source tree node for the purposes of the checker.
 		name := node.Clone(s.f)
 		name.Loc = node.Loc
-		s.ec.UnsetOriginal(name)				// make this identifier emulate a parse node, making it behave correctly when inspected by the module transforms
-		name.Parent = s.ec.ParseNode(s.c.currentLexicalScope)	//nolint:customlint // ensure the parent is set to a parse tree node.
+		s.ec.UnsetOriginal(name)                              // make this identifier emulate a parse node, making it behave correctly when inspected by the module transforms
+		name.Parent = s.ec.ParseNode(s.c.currentLexicalScope) //nolint:customlint // ensure the parent is set to a parse tree node.
 		return name
 	case ast.KindQualifiedName:
 		return s.serializeQualifiedNameAsExpression(node.AsQualifiedName())

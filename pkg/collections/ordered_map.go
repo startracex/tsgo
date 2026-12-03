@@ -14,9 +14,9 @@ import (
 
 // OrderedMap is an insertion ordered map.
 type OrderedMap[K comparable, V any] struct {
-	_	noCopy
-	keys	[]K
-	mp	map[K]V
+	_    noCopy
+	keys []K
+	mp   map[K]V
 }
 
 // noCopy may be embedded into structs which must not be copied
@@ -27,8 +27,8 @@ type OrderedMap[K comparable, V any] struct {
 type noCopy struct{}
 
 // Lock is a no-op used by -copylocks checker from `go vet`.
-func (*noCopy) Lock()	{}
-func (*noCopy) Unlock()	{}
+func (*noCopy) Lock()   {}
+func (*noCopy) Unlock() {}
 
 // NewOrderedMapWithSizeHint creates a new OrderedMap with a hint for the number of elements it will contain.
 func NewOrderedMapWithSizeHint[K comparable, V any](hint int) *OrderedMap[K, V] {
@@ -38,14 +38,14 @@ func NewOrderedMapWithSizeHint[K comparable, V any](hint int) *OrderedMap[K, V] 
 
 func newMapWithSizeHint[K comparable, V any](hint int) OrderedMap[K, V] {
 	return OrderedMap[K, V]{
-		keys:	make([]K, 0, hint),
-		mp:	make(map[K]V, hint),
+		keys: make([]K, 0, hint),
+		mp:   make(map[K]V, hint),
 	}
 }
 
 type MapEntry[K comparable, V any] struct {
-	Key	K
-	Value	V
+	Key   K
+	Value V
 }
 
 func NewOrderedMapFromList[K comparable, V any](items []MapEntry[K, V]) *OrderedMap[K, V] {
@@ -107,16 +107,20 @@ func (m *OrderedMap[K, V]) Delete(key K) (V, bool) {
 	}
 
 	delete(m.mp, key)
+
+	// Avoid scanning the keys when removing entries from the end.
+	if last := len(m.keys) - 1; m.keys[last] == key {
+		var zero K
+		m.keys[last] = zero
+		m.keys = m.keys[:last]
+		return v, true
+	}
+
 	i := slices.Index(m.keys, key)
-	// If we're just removing the first or last element, avoid shifting everything around.
 	if i == 0 {
 		var zero K
 		m.keys[0] = zero
 		m.keys = m.keys[1:]
-	} else if end := len(m.keys) - 1; i == end {
-		var zero K
-		m.keys[end] = zero
-		m.keys = m.keys[:end]
 	} else {
 		m.keys = slices.Delete(m.keys, i, i+1)
 	}
@@ -207,8 +211,8 @@ func (m *OrderedMap[K, V]) Clone() *OrderedMap[K, V] {
 
 func (m *OrderedMap[K, V]) clone() OrderedMap[K, V] {
 	return OrderedMap[K, V]{
-		keys:	slices.Clone(m.keys),
-		mp:	maps.Clone(m.mp),
+		keys: slices.Clone(m.keys),
+		mp:   maps.Clone(m.mp),
 	}
 }
 
@@ -278,17 +282,17 @@ func (m *OrderedMap[K, V]) UnmarshalJSONFrom(dec *json.Decoder) error {
 	if err != nil {
 		return err
 	}
-	if token.Kind() == 'n' {	// json.Null.Kind()
+	if token.Kind() == 'n' { // json.Null.Kind()
 		// By convention, to approximate the behavior of Unmarshal itself,
 		// Unmarshalers implement UnmarshalJSON([]byte("null")) as a no-op.
 		// https://pkg.go.dev/encoding/json#Unmarshaler
 		// TODO: reconsider
 		return nil
 	}
-	if token.Kind() != '{' {	// json.ObjectStart.Kind()
+	if token.Kind() != '{' { // json.ObjectStart.Kind()
 		return errors.New("cannot unmarshal non-object JSON value into Map")
 	}
-	for dec.PeekKind() != '}' {	// json.ObjectEnd.Kind()
+	for dec.PeekKind() != '}' { // json.ObjectEnd.Kind()
 		var key K
 		var value V
 		if err := json.UnmarshalDecode(dec, &key); err != nil {

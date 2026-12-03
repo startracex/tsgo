@@ -57,20 +57,20 @@ var x = fo/*15*/o2;`
 	defer done()
 	f.VerifyQuickInfoAt(t, "1", "var myVariable: number", "This is my variable")
 	f.VerifyCompletions(t, "2", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"myVariable",
-					Detail:	new("var myVariable: number"),
+					Label:  "myVariable",
+					Detail: new("var myVariable: number"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"This is my variable",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "This is my variable",
 						},
 					},
 				},
@@ -78,30 +78,30 @@ var x = fo/*15*/o2;`
 		},
 	})
 	f.VerifyCompletions(t, "3", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"myVariable",
-					Detail:	new("var myVariable: number"),
+					Label:  "myVariable",
+					Detail: new("var myVariable: number"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"This is my variable",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "This is my variable",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"d",
-					Detail:	new("var d: number"),
+					Label:  "d",
+					Detail: new("var d: number"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"d variable",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "d variable",
 						},
 					},
 				},
@@ -109,30 +109,30 @@ var x = fo/*15*/o2;`
 		},
 	})
 	f.VerifyCompletions(t, "4", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"foo",
-					Detail:	new("function foo(): void"),
+					Label:  "foo",
+					Detail: new("function foo(): void"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"foos comment",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "foos comment",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"fooVar",
-					Detail:	new("var fooVar: () => void"),
+					Label:  "fooVar",
+					Detail: new("var fooVar: () => void"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"fooVar comment",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "fooVar comment",
 						},
 					},
 				},
@@ -146,30 +146,30 @@ var x = fo/*15*/o2;`
 	f.VerifySignatureHelp(t, fourslash.VerifySignatureHelpOptions{DocComment: "fooVar comment"})
 	f.VerifyQuickInfoAt(t, "6q", "var fooVar: () => void", "fooVar comment")
 	f.VerifyCompletions(t, "7", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"foo",
-					Detail:	new("function foo(): void"),
+					Label:  "foo",
+					Detail: new("function foo(): void"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"foos comment",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "foos comment",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"fooVar",
-					Detail:	new("var fooVar: () => void"),
+					Label:  "fooVar",
+					Detail: new("var fooVar: () => void"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"fooVar comment",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "fooVar comment",
 						},
 					},
 				},
@@ -184,20 +184,20 @@ var x = fo/*15*/o2;`
 	f.VerifyQuickInfoAt(t, "9q", "var fooVar: () => void", "fooVar comment")
 	f.VerifyQuickInfoAt(t, "9aq", "var fooVar: () => void", "fooVar comment")
 	f.VerifyCompletions(t, "10", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"i",
-					Detail:	new("var i: c"),
+					Label:  "i",
+					Detail: new("var i: c"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"instance comment",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "instance comment",
 						},
 					},
 				},
@@ -205,20 +205,20 @@ var x = fo/*15*/o2;`
 		},
 	})
 	f.VerifyCompletions(t, "11", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"i1_i",
-					Detail:	new("var i1_i: i1"),
+					Label:  "i1_i",
+					Detail: new("var i1_i: i1"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"interface instance comments",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "interface instance comments",
 						},
 					},
 				},

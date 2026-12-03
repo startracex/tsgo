@@ -7,22 +7,22 @@ import (
 // NodeVisitor
 
 type NodeVisitor struct {
-	Visit	func(node *Node) *Node	// Required. The callback used to visit a node
-	Factory	*NodeFactory		// Required. The NodeFactory used to produce new nodes when passed to VisitEachChild
-	Hooks	NodeVisitorHooks	// Hooks to be invoked when visiting a node
+	Visit   func(node *Node) *Node // Required. The callback used to visit a node
+	Factory *NodeFactory           // Required. The NodeFactory used to produce new nodes when passed to VisitEachChild
+	Hooks   NodeVisitorHooks       // Hooks to be invoked when visiting a node
 }
 
 // These hooks are used to intercept the default behavior of the visitor
 type NodeVisitorHooks struct {
-	VisitNode		func(node *Node, v *NodeVisitor) *Node					// Overrides visiting a Node. Only invoked by the VisitEachChild method on a given Node subtype.
-	VisitToken		func(node *TokenNode, v *NodeVisitor) *Node				// Overrides visiting a TokenNode. Only invoked by the VisitEachChild method on a given Node subtype.
-	VisitNodes		func(nodes *NodeList, v *NodeVisitor) *NodeList				// Overrides visiting a NodeList. Only invoked by the VisitEachChild method on a given Node subtype.
-	VisitModifiers		func(nodes *ModifierList, v *NodeVisitor) *ModifierList			// Overrides visiting a ModifierList. Only invoked by the VisitEachChild method on a given Node subtype.
-	VisitEmbeddedStatement	func(node *Statement, v *NodeVisitor) *Statement			// Overrides visiting a Node when it is the embedded statement body of an iteration statement, `if` statement, or `with` statement. Only invoked by the VisitEachChild method on a given Node subtype.
-	VisitIterationBody	func(node *Statement, v *NodeVisitor) *Statement			// Overrides visiting a Node when it is the embedded statement body of an iteration statement. Only invoked by the VisitEachChild method on a given Node subtype.
-	VisitParameters		func(nodes *ParameterList, v *NodeVisitor) *ParameterList		// Overrides visiting a ParameterList. Only invoked by the VisitEachChild method on a given Node subtype.
-	VisitFunctionBody	func(node *BlockOrExpression, v *NodeVisitor) *BlockOrExpression	// Overrides visiting a function body. Only invoked by the VisitEachChild method on a given Node subtype.
-	VisitTopLevelStatements	func(nodes *StatementList, v *NodeVisitor) *StatementList		// Overrides visiting a variable environment. Only invoked by the VisitEachChild method on a given Node subtype.
+	VisitNode               func(node *Node, v *NodeVisitor) *Node                           // Overrides visiting a Node. Only invoked by the VisitEachChild method on a given Node subtype.
+	VisitToken              func(node *TokenNode, v *NodeVisitor) *Node                      // Overrides visiting a TokenNode. Only invoked by the VisitEachChild method on a given Node subtype.
+	VisitNodes              func(nodes *NodeList, v *NodeVisitor) *NodeList                  // Overrides visiting a NodeList. Only invoked by the VisitEachChild method on a given Node subtype.
+	VisitModifiers          func(nodes *ModifierList, v *NodeVisitor) *ModifierList          // Overrides visiting a ModifierList. Only invoked by the VisitEachChild method on a given Node subtype.
+	VisitEmbeddedStatement  func(node *Statement, v *NodeVisitor) *Statement                 // Overrides visiting a Node when it is the embedded statement body of an iteration statement, `if` statement, or `with` statement. Only invoked by the VisitEachChild method on a given Node subtype.
+	VisitIterationBody      func(node *Statement, v *NodeVisitor) *Statement                 // Overrides visiting a Node when it is the embedded statement body of an iteration statement. Only invoked by the VisitEachChild method on a given Node subtype.
+	VisitParameters         func(nodes *ParameterList, v *NodeVisitor) *ParameterList        // Overrides visiting a ParameterList. Only invoked by the VisitEachChild method on a given Node subtype.
+	VisitFunctionBody       func(node *BlockOrExpression, v *NodeVisitor) *BlockOrExpression // Overrides visiting a function body. Only invoked by the VisitEachChild method on a given Node subtype.
+	VisitTopLevelStatements func(nodes *StatementList, v *NodeVisitor) *StatementList        // Overrides visiting a variable environment. Only invoked by the VisitEachChild method on a given Node subtype.
 }
 
 func NewNodeVisitor(visit func(node *Node) *Node, factory *NodeFactory, hooks NodeVisitorHooks) *NodeVisitor {
@@ -152,7 +152,7 @@ func (v *NodeVisitor) VisitSlice(nodes []*Node) (result []*Node, changed bool) {
 			for {
 				// finish prior loop
 				switch {
-				case visited == nil:	// do nothing
+				case visited == nil: // do nothing
 				case visited.Kind == KindSyntaxList:
 					updated = append(updated, visited.AsSyntaxList().Children...)
 				default:

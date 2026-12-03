@@ -18,9 +18,9 @@ func TestExtendedConfigCacheExtendsCircularity(t *testing.T) {
 		// Regression test: a tsconfig extends cycle should produce an error,
 		// not a deadlock when using the tsc ExtendedConfigCache.
 		files := map[string]any{
-			"/project/tsconfig.json":	`{"extends": "./base.json"}`,
-			"/project/base.json":		`{"extends": "./base.json"}`,
-			"/project/main.ts":		`// Hello World!`,
+			"/project/tsconfig.json": `{"extends": "./base.json"}`,
+			"/project/base.json":     `{"extends": "./base.json"}`,
+			"/project/main.ts":       `// Hello World!`,
 		}
 
 		fs := vfstest.FromMap(files, tspath.CaseInsensitive /*caseSensitivity*/)
@@ -38,9 +38,9 @@ func TestExtendedConfigCacheExtendsCircularity(t *testing.T) {
 
 		// Two config files that extend each other.
 		files := map[string]any{
-			"/project/tsconfig.json":	`{"extends": "./other.json"}`,
-			"/project/other.json":		`{"extends": "./tsconfig.json"}`,
-			"/project/main.ts":		`// Hello World!`,
+			"/project/tsconfig.json": `{"extends": "./other.json"}`,
+			"/project/other.json":    `{"extends": "./tsconfig.json"}`,
+			"/project/main.ts":       `// Hello World!`,
 		}
 
 		fs := vfstest.FromMap(files, tspath.CaseInsensitive /*caseSensitivity*/)
@@ -59,9 +59,9 @@ func TestExtendedConfigCacheExtendsCircularity(t *testing.T) {
 		// On a case-insensitive FS, ./Base.json and ./base.json resolve to the same
 		// cache entry. The cycle check must use canonical paths to avoid deadlock.
 		files := map[string]any{
-			"/project/tsconfig.json":	`{"extends": "./Base.json"}`,
-			"/project/base.json":		`{"extends": "./base.json"}`,
-			"/project/main.ts":		`// Hello World!`,
+			"/project/tsconfig.json": `{"extends": "./Base.json"}`,
+			"/project/base.json":     `{"extends": "./base.json"}`,
+			"/project/main.ts":       `// Hello World!`,
 		}
 
 		fs := vfstest.FromMap(files, tspath.CaseInsensitive /*caseSensitivity*/)
@@ -79,8 +79,8 @@ func TestExtendedConfigCacheNullExtendsDoesNotPanic(t *testing.T) {
 	t.Parallel()
 
 	files := map[string]any{
-		"/project/tsconfig.json":	`{"extends": null}`,
-		"/project/main.ts":		`// Hello World!`,
+		"/project/tsconfig.json": `{"extends": null}`,
+		"/project/main.ts":       `// Hello World!`,
 	}
 
 	fs := vfstest.FromMap(files, tspath.CaseInsensitive /*caseSensitivity*/)

@@ -23,20 +23,20 @@ import (
 )
 
 type stateBaseline struct {
-	baseline	strings.Builder
-	fsDiffer	*fsbaselineutil.FSDiffer
-	isInitialized	bool
+	baseline      strings.Builder
+	fsDiffer      *fsbaselineutil.FSDiffer
+	isInitialized bool
 
-	serializedProjects		map[string]projectInfo
-	serializedOpenFiles		map[tspath.RootedFilePath]*openFileInfo
-	serializedConfigFileRegistry	*project.ConfigFileRegistry
+	serializedProjects           map[string]projectInfo
+	serializedOpenFiles          map[tspath.RootedFilePath]*openFileInfo
+	serializedConfigFileRegistry *project.ConfigFileRegistry
 }
 
 func newStateBaseline(fsFromMap iovfs.FsWithSys) *stateBaseline {
 	stateBaseline := &stateBaseline{
 		fsDiffer: &fsbaselineutil.FSDiffer{
-			FS:		fsFromMap,
-			WrittenFiles:	&collections.SyncSet[tspath.RootedFilePath]{},
+			FS:           fsFromMap,
+			WrittenFiles: &collections.SyncSet[tspath.RootedFilePath]{},
 		},
 	}
 	fmt.Fprintf(&stateBaseline.baseline, "CaseSensitivity: %v\n", fsFromMap.CaseSensitivity())
@@ -45,8 +45,8 @@ func newStateBaseline(fsFromMap iovfs.FsWithSys) *stateBaseline {
 }
 
 type requestOrMessage struct {
-	Method	lsproto.Method	`json:"method"`
-	Params	any		`json:"params,omitzero"`
+	Method lsproto.Method `json:"method"`
+	Params any            `json:"params,omitzero"`
 }
 
 func (f *FourslashTest) baselineRequestOrNotification(t *testing.T, method lsproto.Method, params any) {
@@ -74,8 +74,8 @@ func (f *FourslashTest) baselineProjectsAfterNotification(t *testing.T, fileName
 			Uri: lsconv.FileNameToDocumentURI(fileName),
 		},
 		Position: lsproto.Position{
-			Line:		uint32(0),
-			Character:	uint32(0),
+			Line:      uint32(0),
+			Character: uint32(0),
 		},
 	})
 	assert.Assert(t, resultOk)
@@ -112,18 +112,18 @@ func (f *FourslashTest) serializedState(t *testing.T) string {
 type projectInfo = *compiler.Program
 
 type openFileInfo struct {
-	defaultProjectName	string
-	allProjects		[]string
+	defaultProjectName string
+	allProjects        []string
 }
 
 type diffTableOptions struct {
-	indent		string
-	sortKeys	bool
+	indent   string
+	sortKeys bool
 }
 
 type diffTable struct {
-	diff	collections.OrderedMap[string, string]
-	options	diffTableOptions
+	diff    collections.OrderedMap[string, string]
+	options diffTableOptions
 }
 
 func (d *diffTable) add(key, value string) {
@@ -156,9 +156,9 @@ func (d *diffTable) print(w io.Writer, header string) {
 }
 
 type diffTableWriter[T ~string] struct {
-	hasChange	bool
-	header		string
-	diffs		map[T]func(io.Writer)
+	hasChange bool
+	header    string
+	diffs     map[T]func(io.Writer)
 }
 
 func newDiffTableWriter[T ~string](header string) *diffTableWriter[T] {

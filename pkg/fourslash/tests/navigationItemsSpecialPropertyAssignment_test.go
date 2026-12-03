@@ -27,64 +27,64 @@ Cls.prototype.[|instanceMethod|] = function() {};`
 	defer done()
 	f.VerifyWorkspaceSymbol(t, []*fourslash.VerifyWorkspaceSymbolCase{
 		{
-			Pattern:	"x",
-			Preferences:	nil,
+			Pattern:     "x",
+			Preferences: nil,
 			Exact: new([]*lsproto.SymbolInformation{
 				{
-					Name:		"x",
-					Kind:		lsproto.SymbolKindVariable,
-					Location:	f.Ranges()[0].LSLocation(),
+					Name:     "x",
+					Kind:     lsproto.SymbolKindVariable,
+					Location: f.Ranges()[0].LSLocation(),
 				},
 			}),
 		}, {
-			Pattern:	"z",
-			Preferences:	nil,
+			Pattern:     "z",
+			Preferences: nil,
 			Exact: new([]*lsproto.SymbolInformation{
 				{
-					Name:		"z",
-					Kind:		lsproto.SymbolKindVariable,
-					Location:	f.Ranges()[1].LSLocation(),
+					Name:     "z",
+					Kind:     lsproto.SymbolKindVariable,
+					Location: f.Ranges()[1].LSLocation(),
 				},
 			}),
 		}, {
-			Pattern:	"instanceProp",
-			Preferences:	nil,
+			Pattern:     "instanceProp",
+			Preferences: nil,
 			Exact: new([]*lsproto.SymbolInformation{
 				{
-					Name:		"instanceProp",
-					Kind:		lsproto.SymbolKindProperty,
-					Location:	f.Ranges()[2].LSLocation(),
-					ContainerName:	new("Cls"),
+					Name:          "instanceProp",
+					Kind:          lsproto.SymbolKindProperty,
+					Location:      f.Ranges()[2].LSLocation(),
+					ContainerName: new("Cls"),
 				},
 			}),
 		}, {
-			Pattern:	"staticMethod",
-			Preferences:	nil,
+			Pattern:     "staticMethod",
+			Preferences: nil,
 			Exact: new([]*lsproto.SymbolInformation{
 				{
-					Name:		"staticMethod",
-					Kind:		lsproto.SymbolKindProperty,
-					Location:	f.Ranges()[3].LSLocation(),
+					Name:     "staticMethod",
+					Kind:     lsproto.SymbolKindProperty,
+					Location: f.Ranges()[3].LSLocation(),
 				},
 			}),
 		}, {
-			Pattern:	"staticProperty",
-			Preferences:	nil,
+			Pattern:     "staticProperty",
+			Preferences: nil,
 			Exact: new([]*lsproto.SymbolInformation{
 				{
-					Name:		"staticProperty",
-					Kind:		lsproto.SymbolKindProperty,
-					Location:	f.Ranges()[4].LSLocation(),
+					Name:     "staticProperty",
+					Kind:     lsproto.SymbolKindProperty,
+					Location: f.Ranges()[4].LSLocation(),
 				},
 			}),
 		}, {
-			Pattern:	"instanceMethod",
-			Preferences:	nil,
+			Pattern:     "instanceMethod",
+			Preferences: nil,
 			Exact: new([]*lsproto.SymbolInformation{
 				{
-					Name:		"instanceMethod",
-					Kind:		lsproto.SymbolKindProperty,
-					Location:	f.Ranges()[5].LSLocation(),
+					Name:     "instanceMethod",
+					Kind:     lsproto.SymbolKindProperty,
+					Location: f.Ranges()[5].LSLocation(),
 				},
 			}),
 		},

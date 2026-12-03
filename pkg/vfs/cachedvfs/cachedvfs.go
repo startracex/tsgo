@@ -10,14 +10,14 @@ import (
 )
 
 type FS struct {
-	fs	vfs.FS
-	enabled	atomic.Bool
+	fs      vfs.FS
+	enabled atomic.Bool
 
-	directoryExistsCache		collections.SyncMap[tspath.RootedDirectoryPath, bool]
-	fileExistsCache			collections.SyncMap[tspath.RootedFilePath, bool]
-	getAccessibleEntriesCache	collections.SyncMap[tspath.RootedDirectoryPath, vfs.Entries]
-	realpathCache			collections.SyncMap[tspath.RootedPath, tspath.RootedPath]
-	statCache			collections.SyncMap[tspath.RootedPath, vfs.FileInfo]
+	directoryExistsCache      collections.SyncMap[tspath.RootedDirectoryPath, bool]
+	fileExistsCache           collections.SyncMap[tspath.RootedFilePath, bool]
+	getAccessibleEntriesCache collections.SyncMap[tspath.RootedDirectoryPath, vfs.Entries]
+	realpathCache             collections.SyncMap[tspath.RootedPath, tspath.RootedPath]
+	statCache                 collections.SyncMap[tspath.RootedPath, vfs.FileInfo]
 }
 
 var _ vfs.FS = (*FS)(nil)

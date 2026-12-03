@@ -25,7 +25,7 @@ export const extensions = {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFixAll(t, fourslash.VerifyCodeFixAllOptions{
-		FixID:	"fixMissingTypeAnnotationOnExports",
+		FixID: "fixMissingTypeAnnotationOnExports",
 		NewFileContent: `export const extensions = {
     /**
      */

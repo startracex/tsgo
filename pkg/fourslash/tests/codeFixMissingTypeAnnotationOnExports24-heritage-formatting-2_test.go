@@ -23,7 +23,7 @@ export class Point3D2 extends mixin(Point2D) {
 	defer done()
 	f.VerifyCodeFixAvailable(t, []string{"Extract base class to variable"})
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Extract base class to variable",
+		Description: "Extract base class to variable",
 		NewFileContent: `function mixin<T extends new (...a: any) => any>(ctor: T): T {
     return ctor;
 }
@@ -32,6 +32,6 @@ const Point3D2Base: typeof Point2D = mixin(Point2D);
 export class Point3D2 extends Point3D2Base {
     z = 0;
 }`,
-		Index:	0,
+		Index: 0,
 	})
 }

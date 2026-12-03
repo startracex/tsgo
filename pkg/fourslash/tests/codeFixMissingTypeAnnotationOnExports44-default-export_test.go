@@ -18,9 +18,9 @@ export default 1 + 1;`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Extract default export to variable",
+		Description: "Extract default export to variable",
 		NewFileContent: `const _default_1: number = 1 + 1;
 export default _default_1;`,
-		Index:	0,
+		Index: 0,
 	})
 }

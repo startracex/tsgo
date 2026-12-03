@@ -18,44 +18,44 @@ import (
 type classFacts int
 
 const (
-	classFactsNone						classFacts	= 0
-	classFactsClassWasDecorated				classFacts	= 1 << 0
-	classFactsNeedsClassConstructorReference		classFacts	= 1 << 1
-	classFactsNeedsClassSuperReference			classFacts	= 1 << 2
-	classFactsNeedsSubstitutionForThisInClassStaticField	classFacts	= 1 << 3
-	classFactsWillHoistInitializersToConstructor		classFacts	= 1 << 4
+	classFactsNone                                       classFacts = 0
+	classFactsClassWasDecorated                          classFacts = 1 << 0
+	classFactsNeedsClassConstructorReference             classFacts = 1 << 1
+	classFactsNeedsClassSuperReference                   classFacts = 1 << 2
+	classFactsNeedsSubstitutionForThisInClassStaticField classFacts = 1 << 3
+	classFactsWillHoistInitializersToConstructor         classFacts = 1 << 4
 )
 
 // privateIdentifierKind represents the kind of private identifier declaration.
 // privateIdentifierInfo stores information about a private identifier during transformation.
 type privateIdentifierInfo struct {
-	kind	printer.PrivateIdentifierKind
+	kind printer.PrivateIdentifierKind
 	// brandCheckIdentifier can contain:
 	//  - For instance field: The WeakMap that will be the storage for the field.
 	//  - For instance methods or accessors: The WeakSet that will be used for brand checking.
 	//  - For static members: The constructor that will be used for brand checking.
-	brandCheckIdentifier	*ast.IdentifierNode
+	brandCheckIdentifier *ast.IdentifierNode
 	// isStatic stores if the identifier is static or not.
-	isStatic	bool
+	isStatic bool
 	// isValid stores if the identifier declaration is valid or not. Reserved names (e.g. #constructor)
 	// or duplicate identifiers are considered invalid.
-	isValid	bool
+	isValid bool
 	// variableName contains the variable that will serve as the storage for a static field.
-	variableName	*ast.IdentifierNode
+	variableName *ast.IdentifierNode
 	// methodName is the identifier for a variable that will contain the private method implementation.
-	methodName	*ast.IdentifierNode
+	methodName *ast.IdentifierNode
 	// getterName is the identifier for a variable that will contain the private get accessor implementation, if any.
-	getterName	*ast.IdentifierNode
+	getterName *ast.IdentifierNode
 	// setterName is the identifier for a variable that will contain the private set accessor implementation, if any.
-	setterName	*ast.IdentifierNode
+	setterName *ast.IdentifierNode
 }
 
 // privateEnvironmentData stores class-scoped environment data for private identifiers.
 type privateEnvironmentData struct {
 	// className is used for prefixing generated variable names.
-	className	*ast.IdentifierNode
+	className *ast.IdentifierNode
 	// weakSetName is used for brand check on private methods.
-	weakSetName	*ast.IdentifierNode
+	weakSetName *ast.IdentifierNode
 }
 
 // privateEnvironment stores a map of private identifier names to their transform info.
@@ -63,78 +63,78 @@ type privateEnvironmentData struct {
 // and one for generated identifiers (keyed by original AST node). This prevents collisions
 // when different auto-accessors produce generated backing field names with the same text.
 type privateEnvironment struct {
-	data			privateEnvironmentData
-	members			map[string]*privateIdentifierInfo
-	generatedIdentifiers	map[*ast.Node]*privateIdentifierInfo
+	data                 privateEnvironmentData
+	members              map[string]*privateIdentifierInfo
+	generatedIdentifiers map[*ast.Node]*privateIdentifierInfo
 }
 
 // classLexicalEnvironment stores information about the lexical environment of a class.
 type classLexicalEnvironment struct {
-	facts	classFacts
+	facts classFacts
 	// classConstructor is used for brand checks on static members, and `this` references in static initializers.
-	classConstructor	*ast.IdentifierNode
-	classThis		*ast.IdentifierNode
+	classConstructor *ast.IdentifierNode
+	classThis        *ast.IdentifierNode
 	// superClassReference is used for `super` references in static initializers.
-	superClassReference	*ast.IdentifierNode
+	superClassReference *ast.IdentifierNode
 }
 
 // classLexicalEnv is a linked list of class lexical environments.
 type classLexicalEnv struct {
-	previous	*classLexicalEnv
-	data		*classLexicalEnvironment
-	privateEnv	*privateEnvironment
+	previous   *classLexicalEnv
+	data       *classLexicalEnvironment
+	privateEnv *privateEnvironment
 }
 
 type classFieldsTransformer struct {
 	transformers.Transformer
-	compilerOptions	*core.CompilerOptions
-	resolver	binder.ReferenceResolver
+	compilerOptions *core.CompilerOptions
+	resolver        binder.ReferenceResolver
 
 	// Computed configuration flags
-	shouldTransformInitializersUsingSet			bool
-	shouldTransformInitializersUsingDefine			bool
-	shouldTransformInitializers				bool
-	shouldTransformPrivateElementsOrClassStaticBlocks	bool
-	shouldTransformAutoAccessors				bool
-	shouldTransformThisInStaticInitializers			bool
-	shouldTransformSuperInStaticInitializers		bool
-	shouldTransformPrivateStaticElementsInFile		bool
-	legacyDecorators					bool
+	shouldTransformInitializersUsingSet               bool
+	shouldTransformInitializersUsingDefine            bool
+	shouldTransformInitializers                       bool
+	shouldTransformPrivateElementsOrClassStaticBlocks bool
+	shouldTransformAutoAccessors                      bool
+	shouldTransformThisInStaticInitializers           bool
+	shouldTransformSuperInStaticInitializers          bool
+	shouldTransformPrivateStaticElementsInFile        bool
+	legacyDecorators                                  bool
 
 	// pendingExpressions tracks what computed name expressions originating from elided names
 	// must be inlined at the next execution site, in document order.
-	pendingExpressions	[]*ast.Expression
+	pendingExpressions []*ast.Expression
 	// pendingStatements tracks what computed name expression statements and static property
 	// initializers must be emitted at the next execution site, in document order (for decorated classes).
-	pendingStatements	[]*ast.Statement
-	lexicalEnvironment	*classLexicalEnv
-	currentClassContainer	*ast.ClassLikeDeclaration
-	currentClassElement	*ast.ClassElement
+	pendingStatements     []*ast.Statement
+	lexicalEnvironment    *classLexicalEnv
+	currentClassContainer *ast.ClassLikeDeclaration
+	currentClassElement   *ast.ClassElement
 	// classAliases maps class declarations to alias identifiers for substituting class name
 	// references in static initializers. Replaces Strada's onSubstituteNode/trySubstituteClassAlias.
-	classAliases			map[*ast.Node]*ast.IdentifierNode
-	enclosingClassDeclarations	collections.Set[*ast.Node]
-	inIterationStatement		bool
+	classAliases               map[*ast.Node]*ast.IdentifierNode
+	enclosingClassDeclarations collections.Set[*ast.Node]
+	inIterationStatement       bool
 	// insideComputedPropertyName replaces Strada's onEmitNode for ComputedPropertyName, which
 	// switches to the outer lexical environment. Used by visitThisExpression() to apply
 	// the outer environment's substitution without requiring currentClassElement to be static.
-	insideComputedPropertyName	bool
-	parentNode			*ast.Node
-	currentNode			*ast.Node
+	insideComputedPropertyName bool
+	parentNode                 *ast.Node
+	currentNode                *ast.Node
 
 	// Visitors
-	modifierVisitor			*ast.NodeVisitor
-	discardedValueVisitor		*ast.NodeVisitor
-	heritageClauseVisitor		*ast.NodeVisitor
-	assignmentTargetVisitor		*ast.NodeVisitor
-	classElementVisitor		*ast.NodeVisitor
-	accessorFieldResultVisitor	*ast.NodeVisitor
-	arrayAssignmentElementVisitor	*ast.NodeVisitor
-	objectAssignmentElementVisitor	*ast.NodeVisitor
-	substitutionVisitor		*ast.NodeVisitor
+	modifierVisitor                *ast.NodeVisitor
+	discardedValueVisitor          *ast.NodeVisitor
+	heritageClauseVisitor          *ast.NodeVisitor
+	assignmentTargetVisitor        *ast.NodeVisitor
+	classElementVisitor            *ast.NodeVisitor
+	accessorFieldResultVisitor     *ast.NodeVisitor
+	arrayAssignmentElementVisitor  *ast.NodeVisitor
+	objectAssignmentElementVisitor *ast.NodeVisitor
+	substitutionVisitor            *ast.NodeVisitor
 
 	// Pre-bound callbacks to avoid repeated closure allocation.
-	isAnonymousClassNeedingAssignedName	func(*anonymousFunctionDefinition) bool
+	isAnonymousClassNeedingAssignedName func(*anonymousFunctionDefinition) bool
 }
 
 func newClassFieldsTransformer(opts *transformers.TransformOptions) *transformers.Transformer {
@@ -149,9 +149,9 @@ func newClassFieldsTransformer(opts *transformers.TransformOptions) *transformer
 	}
 
 	tx := &classFieldsTransformer{
-		compilerOptions:	opts.CompilerOptions,
-		resolver:		opts.Resolver,
-		legacyDecorators:	opts.CompilerOptions.ExperimentalDecorators.IsTrue(),
+		compilerOptions:  opts.CompilerOptions,
+		resolver:         opts.Resolver,
+		legacyDecorators: opts.CompilerOptions.ExperimentalDecorators.IsTrue(),
 	}
 
 	// Always transform field initializers using Set semantics when `useDefineForClassFields: false`.
@@ -910,7 +910,7 @@ func (tx *classFieldsTransformer) transformPrivateFieldInitializer(node *ast.Pro
 			statement := tx.transformPropertyOrClassStaticBlock(node.AsNode(), tx.Factory().NewThisExpression())
 			if statement != nil {
 				return tx.Factory().NewClassStaticBlockDeclaration(
-					nil,	/*modifiers*/
+					nil, /*modifiers*/
 					tx.Factory().NewBlock(tx.Factory().NewNodeList([]*ast.Node{statement}), true /*multiLine*/),
 				)
 			}
@@ -926,9 +926,9 @@ func (tx *classFieldsTransformer) transformPrivateFieldInitializer(node *ast.Pro
 			node,
 			tx.Visitor().VisitModifiers(node.Modifiers()),
 			node.Name(),
-			nil,	/*postfixToken*/
-			nil,	/*typeNode*/
-			nil,	/*initializer*/
+			nil, /*postfixToken*/
+			nil, /*typeNode*/
+			nil, /*initializer*/
 		)
 	}
 
@@ -940,8 +940,8 @@ func (tx *classFieldsTransformer) transformPrivateFieldInitializer(node *ast.Pro
 		node,
 		tx.modifierVisitor.VisitModifiers(node.Modifiers()),
 		tx.visitPropertyName(node.Name()),
-		nil,	/*postfixToken*/
-		nil,	/*typeNode*/
+		nil, /*postfixToken*/
+		nil, /*typeNode*/
 		tx.Visitor().VisitNode(node.Initializer),
 	)
 }
@@ -965,7 +965,7 @@ func (tx *classFieldsTransformer) transformPublicFieldInitializer(node *ast.Prop
 			initializerStatement := tx.transformPropertyOrClassStaticBlock(node.AsNode(), tx.Factory().NewThisExpression())
 			if initializerStatement != nil {
 				staticBlock := tx.Factory().NewClassStaticBlockDeclaration(
-					nil,	/*modifiers*/
+					nil, /*modifiers*/
 					tx.Factory().NewBlock(tx.Factory().NewNodeList([]*ast.Node{initializerStatement}), false),
 				)
 
@@ -984,8 +984,8 @@ func (tx *classFieldsTransformer) transformPublicFieldInitializer(node *ast.Prop
 		node,
 		tx.modifierVisitor.VisitModifiers(node.Modifiers()),
 		tx.visitPropertyName(node.Name()),
-		nil,	/*postfixToken*/
-		nil,	/*typeNode*/
+		nil, /*postfixToken*/
+		nil, /*typeNode*/
 		tx.Visitor().VisitNode(node.Initializer),
 	)
 }
@@ -1298,8 +1298,8 @@ func (tx *classFieldsTransformer) visitCallExpression(node *ast.CallExpression) 
 			return tx.Factory().UpdateCallExpression(
 				node,
 				tx.Factory().NewPropertyAccessExpression(visitedTarget, node.QuestionDotToken, tx.Factory().NewIdentifier("call"), ast.NodeFlagsOptionalChain),
-				nil,	/*questionDotToken*/
-				nil,	/*typeArguments*/
+				nil, /*questionDotToken*/
+				nil, /*typeArguments*/
 				tx.Factory().NewNodeList(allArgs),
 				node.Flags,
 			)
@@ -1307,8 +1307,8 @@ func (tx *classFieldsTransformer) visitCallExpression(node *ast.CallExpression) 
 		return tx.Factory().UpdateCallExpression(
 			node,
 			tx.Factory().NewPropertyAccessExpression(visitedTarget, nil, tx.Factory().NewIdentifier("call"), ast.NodeFlagsNone),
-			nil,	/*questionDotToken*/
-			nil,	/*typeArguments*/
+			nil, /*questionDotToken*/
+			nil, /*typeArguments*/
 			tx.Factory().NewNodeList(allArgs),
 			node.Flags,
 		)
@@ -1345,16 +1345,16 @@ func (tx *classFieldsTransformer) visitTaggedTemplateExpression(node *ast.Tagged
 		visitedTarget := tx.Factory().RestoreOuterExpressions(node.Tag, tx.Visitor().VisitNode(target), ast.OEKAll)
 		bindExpr := tx.Factory().NewCallExpression(
 			tx.Factory().NewPropertyAccessExpression(visitedTarget, nil, tx.Factory().NewIdentifier("bind"), ast.NodeFlagsNone),
-			nil,	/*questionDotToken*/
-			nil,	/*typeArguments*/
+			nil, /*questionDotToken*/
+			nil, /*typeArguments*/
 			tx.Factory().NewNodeList([]*ast.Node{tx.Visitor().VisitNode(thisArg)}),
 			ast.NodeFlagsNone,
 		)
 		return tx.Factory().UpdateTaggedTemplateExpression(
 			node,
 			bindExpr,
-			nil,	/*questionDotToken*/
-			nil,	/*typeArguments*/
+			nil, /*questionDotToken*/
+			nil, /*typeArguments*/
 			tx.Visitor().VisitNode(node.Template),
 			node.Flags,
 		)
@@ -1376,8 +1376,8 @@ func (tx *classFieldsTransformer) visitTaggedTemplateExpression(node *ast.Tagged
 		return tx.Factory().UpdateTaggedTemplateExpression(
 			node,
 			invocation,
-			nil,	/*questionDotToken*/
-			nil,	/*typeArguments*/
+			nil, /*questionDotToken*/
+			nil, /*typeArguments*/
 			tx.Visitor().VisitNode(node.Template),
 			node.Flags,
 		)
@@ -1846,7 +1846,7 @@ func (tx *classFieldsTransformer) visitExpressionWithTypeArgumentsInHeritageClau
 		return tx.Factory().UpdateExpressionWithTypeArguments(
 			node,
 			tx.Factory().NewAssignmentExpression(temp, tx.Visitor().VisitNode(node.Expression)),
-			nil,	/*typeArguments*/
+			nil, /*typeArguments*/
 		)
 	}
 	return tx.heritageClauseVisitor.VisitEachChild(node.AsNode())
@@ -2006,7 +2006,7 @@ func (tx *classFieldsTransformer) visitClassDeclarationInNewClassLexicalEnvironm
 		classDecl,
 		modifiers,
 		name,
-		nil,	/*typeParameters*/
+		nil, /*typeParameters*/
 		heritageClauses,
 		members,
 	)
@@ -2121,7 +2121,7 @@ func (tx *classFieldsTransformer) visitClassExpressionInNewClassLexicalEnvironme
 		classExpr,
 		modifiers,
 		classExpr.Name(),
-		nil,	/*typeParameters*/
+		nil, /*typeParameters*/
 		heritageClauses,
 		members,
 	)
@@ -2310,12 +2310,12 @@ func (tx *classFieldsTransformer) transformClassMembers(node *ast.Node) (members
 			temp := tx.Factory().NewTempVariable()
 			tx.EmitContext().AddVariableDeclaration(temp)
 			arrow := tx.Factory().NewArrowFunction(
-				nil,				/*modifiers*/
-				nil,				/*typeParameters*/
-				tx.Factory().NewNodeList(nil),	/*parameters*/
-				nil,				/*returnType*/
-				nil,				/*fullSignature*/
-				tx.Factory().NewToken(ast.KindEqualsGreaterThanToken),	/*equalsGreaterThanToken*/
+				nil,                           /*modifiers*/
+				nil,                           /*typeParameters*/
+				tx.Factory().NewNodeList(nil), /*parameters*/
+				nil,                           /*returnType*/
+				nil,                           /*fullSignature*/
+				tx.Factory().NewToken(ast.KindEqualsGreaterThanToken), /*equalsGreaterThanToken*/
 				tx.Factory().NewBlock(tx.Factory().NewNodeList([]*ast.Node{statement}), false /*multiline*/),
 			)
 			prologue = tx.Factory().NewAssignmentExpression(temp, arrow)
@@ -2376,7 +2376,7 @@ func (tx *classFieldsTransformer) createBrandCheckWeakSetForPrivateMethods() {
 			weakSetName,
 			tx.Factory().NewNewExpression(
 				tx.Factory().NewIdentifier("WeakSet"),
-				nil,	/*typeArguments*/
+				nil, /*typeArguments*/
 				tx.Factory().NewNodeList(nil),
 			),
 		),
@@ -2417,11 +2417,11 @@ func (tx *classFieldsTransformer) transformConstructor(constructor *ast.Construc
 		debug.Assert(parameters != nil)
 		return tx.Factory().UpdateConstructorDeclaration(
 			constructor,
-			nil,	/*modifiers*/
-			nil,	/*typeParameters*/
+			nil, /*modifiers*/
+			nil, /*typeParameters*/
 			parameters,
-			nil,	/*returnType*/
-			nil,	/*fullSignature*/
+			nil, /*returnType*/
+			nil, /*fullSignature*/
 			body,
 		)
 	}
@@ -2431,11 +2431,11 @@ func (tx *classFieldsTransformer) transformConstructor(constructor *ast.Construc
 	}
 
 	result := tx.Factory().NewConstructorDeclaration(
-		nil,	/*modifiers*/
-		nil,	/*typeParameters*/
+		nil, /*modifiers*/
+		nil, /*typeParameters*/
 		parameters,
-		nil,	/*returnType*/
-		nil,	/*fullSignature*/
+		nil, /*returnType*/
+		nil, /*fullSignature*/
 		body,
 	)
 	result.Loc = container.Loc
@@ -2464,7 +2464,7 @@ func (tx *classFieldsTransformer) transformConstructorBodyWorker(
 		tryBlockStatements := tx.transformConstructorBodyWorker(
 			nil,
 			tryBlock.Statements.Nodes,
-			0,	/*statementOffset*/
+			0, /*statementOffset*/
 			superPath,
 			superPathDepth+1,
 			initializerStatements,
@@ -2613,8 +2613,8 @@ func (tx *classFieldsTransformer) transformConstructorBody(container *ast.Node, 
 			superCall := tx.Factory().NewExpressionStatement(
 				tx.Factory().NewCallExpression(
 					tx.Factory().NewKeywordExpression(ast.KindSuperKeyword),
-					nil,	/*typeArguments*/
-					nil,	/*questionDotToken*/
+					nil, /*typeArguments*/
+					nil, /*questionDotToken*/
 					tx.Factory().NewNodeList([]*ast.Node{
 						tx.Factory().NewSpreadElement(tx.Factory().NewIdentifier("arguments")),
 					}),
@@ -2804,7 +2804,7 @@ func (tx *classFieldsTransformer) transformPropertyWorker(property *ast.Property
 
 	initializer := tx.Visitor().VisitNode(property.Initializer)
 	propertyOriginalNode := tx.EmitContext().MostOriginal(property.AsNode())
-	if ast.IsParameterPropertyDeclaration(propertyOriginalNode, propertyOriginalNode.Parent) && ast.IsIdentifier(propertyName) {	//nolint:customlint // MostOriginal returns parse-tree nodes, and this parent relationship is intentional.
+	if ast.IsParameterPropertyDeclaration(propertyOriginalNode, propertyOriginalNode.Parent) && ast.IsIdentifier(propertyName) { //nolint:customlint // MostOriginal returns parse-tree nodes, and this parent relationship is intentional.
 		// A parameter-property declaration always overrides the initializer. The only time a parameter-property
 		// declaration *should* have an initializer is when decorators have added initializers that need to run before
 		// any other initializer
@@ -2972,26 +2972,26 @@ func (tx *classFieldsTransformer) addPrivateIdentifierPropertyDeclarationToEnvir
 		}
 		variableName := tx.createHoistedVariableForPrivateName(name, "")
 		tx.setPrivateIdentifier(env, name, &privateIdentifierInfo{
-			kind:			printer.PrivateIdentifierKindField,
-			isStatic:		true,
-			brandCheckIdentifier:	brandCheckIdentifier,
-			variableName:		variableName,
-			isValid:		isValid,
+			kind:                 printer.PrivateIdentifierKindField,
+			isStatic:             true,
+			brandCheckIdentifier: brandCheckIdentifier,
+			variableName:         variableName,
+			isValid:              isValid,
 		})
 	} else {
 		weakMapName := tx.createHoistedVariableForPrivateName(name, "")
 		tx.setPrivateIdentifier(env, name, &privateIdentifierInfo{
-			kind:			printer.PrivateIdentifierKindField,
-			isStatic:		false,
-			brandCheckIdentifier:	weakMapName,
-			isValid:		isValid,
+			kind:                 printer.PrivateIdentifierKindField,
+			isStatic:             false,
+			brandCheckIdentifier: weakMapName,
+			isValid:              isValid,
 		})
 		tx.addPendingExpressions(
 			tx.Factory().NewAssignmentExpression(
 				weakMapName,
 				tx.Factory().NewNewExpression(
 					tx.Factory().NewIdentifier("WeakMap"),
-					nil,	/*typeArguments*/
+					nil, /*typeArguments*/
 					tx.Factory().NewNodeList(nil),
 				),
 			),
@@ -3012,11 +3012,11 @@ func (tx *classFieldsTransformer) addPrivateIdentifierMethodToEnvironment(name *
 		brandCheckIdentifier = env.data.weakSetName
 	}
 	tx.setPrivateIdentifier(env, name, &privateIdentifierInfo{
-		kind:			printer.PrivateIdentifierKindMethod,
-		methodName:		methodName,
-		brandCheckIdentifier:	brandCheckIdentifier,
-		isStatic:		isStatic,
-		isValid:		isValid,
+		kind:                 printer.PrivateIdentifierKindMethod,
+		methodName:           methodName,
+		brandCheckIdentifier: brandCheckIdentifier,
+		isStatic:             isStatic,
+		isValid:              isValid,
 	})
 }
 
@@ -3038,11 +3038,11 @@ func (tx *classFieldsTransformer) addPrivateIdentifierGetAccessorToEnvironment(n
 		previousInfo.getterName = getterName
 	} else {
 		tx.setPrivateIdentifier(env, name, &privateIdentifierInfo{
-			kind:			printer.PrivateIdentifierKindAccessor,
-			getterName:		getterName,
-			brandCheckIdentifier:	brandCheckIdentifier,
-			isStatic:		isStatic,
-			isValid:		isValid,
+			kind:                 printer.PrivateIdentifierKindAccessor,
+			getterName:           getterName,
+			brandCheckIdentifier: brandCheckIdentifier,
+			isStatic:             isStatic,
+			isValid:              isValid,
 		})
 	}
 }
@@ -3065,11 +3065,11 @@ func (tx *classFieldsTransformer) addPrivateIdentifierSetAccessorToEnvironment(n
 		previousInfo.setterName = setterName
 	} else {
 		tx.setPrivateIdentifier(env, name, &privateIdentifierInfo{
-			kind:			printer.PrivateIdentifierKindAccessor,
-			setterName:		setterName,
-			brandCheckIdentifier:	brandCheckIdentifier,
-			isStatic:		isStatic,
-			isValid:		isValid,
+			kind:                 printer.PrivateIdentifierKindAccessor,
+			setterName:           setterName,
+			brandCheckIdentifier: brandCheckIdentifier,
+			isStatic:             isStatic,
+			isValid:              isValid,
 		})
 	}
 }
@@ -3090,12 +3090,12 @@ func (tx *classFieldsTransformer) addPrivateIdentifierAutoAccessorToEnvironment(
 	}
 
 	tx.setPrivateIdentifier(env, name, &privateIdentifierInfo{
-		kind:			printer.PrivateIdentifierKindAccessor,
-		getterName:		getterName,
-		setterName:		setterName,
-		brandCheckIdentifier:	brandCheckIdentifier,
-		isStatic:		isStatic,
-		isValid:		isValid,
+		kind:                 printer.PrivateIdentifierKindAccessor,
+		getterName:           getterName,
+		setterName:           setterName,
+		brandCheckIdentifier: brandCheckIdentifier,
+		isStatic:             isStatic,
+		isValid:              isValid,
 	})
 }
 
@@ -3146,13 +3146,13 @@ func (tx *classFieldsTransformer) createHoistedVariableForClass(nameText string,
 	if env.data.className != nil {
 		prefix := "_" + env.data.className.Text() + "_"
 		identifier = tx.Factory().NewUniqueNameEx(prefix+nameText, printer.AutoGenerateOptions{
-			Flags:	printer.GeneratedIdentifierFlagsOptimistic | printer.GeneratedIdentifierFlagsReservedInNestedScopes,
-			Suffix:	suffix,
+			Flags:  printer.GeneratedIdentifierFlagsOptimistic | printer.GeneratedIdentifierFlagsReservedInNestedScopes,
+			Suffix: suffix,
 		})
 	} else {
 		identifier = tx.Factory().NewUniqueNameEx("_"+nameText, printer.AutoGenerateOptions{
-			Flags:	printer.GeneratedIdentifierFlagsOptimistic | printer.GeneratedIdentifierFlagsReservedInNestedScopes,
-			Suffix:	suffix,
+			Flags:  printer.GeneratedIdentifierFlagsOptimistic | printer.GeneratedIdentifierFlagsReservedInNestedScopes,
+			Suffix: suffix,
 		})
 	}
 	if tx.requiresBlockScopedVar() {
@@ -3172,9 +3172,9 @@ func (tx *classFieldsTransformer) createHoistedVariableForClassFromNode(name *as
 		prefix = "_"
 	}
 	identifier := tx.Factory().NewGeneratedNameForNodeEx(name, printer.AutoGenerateOptions{
-		Flags:	printer.GeneratedIdentifierFlagsOptimistic | printer.GeneratedIdentifierFlagsReservedInNestedScopes,
-		Prefix:	prefix,
-		Suffix:	suffix,
+		Flags:  printer.GeneratedIdentifierFlagsOptimistic | printer.GeneratedIdentifierFlagsReservedInNestedScopes,
+		Prefix: prefix,
+		Suffix: suffix,
 	})
 	if tx.requiresBlockScopedVar() {
 		tx.EmitContext().AddLexicalDeclaration(identifier)
@@ -3192,7 +3192,7 @@ func (tx *classFieldsTransformer) createHoistedVariableForPrivateName(name *ast.
 	}
 	text := name.Text()
 	if len(text) >= 1 && text[0] == '#' {
-		text = text[1:]	// strip leading '#'
+		text = text[1:] // strip leading '#'
 	}
 	return tx.createHoistedVariableForClass(text, name, suffix)
 }
@@ -3485,7 +3485,7 @@ func (tx *classFieldsTransformer) createCallBinding(node *ast.Node) (thisArg *as
 			thisArg = tx.Factory().NewTempVariable()
 			tx.EmitContext().AddVariableDeclaration(thisArg)
 			target = tx.Factory().NewPropertyAccessExpression(
-				tx.Factory().NewParenthesizedExpression(	// TODO: do we even need these?
+				tx.Factory().NewParenthesizedExpression( // TODO: do we even need these?
 					tx.Factory().NewAssignmentExpression(thisArg, expr.Expression),
 				),
 				nil,
@@ -3524,10 +3524,10 @@ func (tx *classFieldsTransformer) createAccessorPropertyGetRedirector(node *ast.
 	return tx.Factory().NewGetAccessorDeclaration(
 		modifiers,
 		name,
-		nil,	/*typeParameters*/
+		nil, /*typeParameters*/
 		tx.Factory().NewNodeList([]*ast.Node{}),
-		nil,	/*returnType*/
-		nil,	/*fullSignature*/
+		nil, /*returnType*/
+		nil, /*fullSignature*/
 		body,
 	)
 }
@@ -3535,12 +3535,12 @@ func (tx *classFieldsTransformer) createAccessorPropertyGetRedirector(node *ast.
 func (tx *classFieldsTransformer) createAccessorPropertySetRedirector(node *ast.PropertyDeclaration, modifiers *ast.ModifierList, name *ast.PropertyName, receiver *ast.Expression) *ast.Node {
 	backingFieldName := tx.Factory().NewGeneratedPrivateNameForNodeEx(node.Name(), printer.AutoGenerateOptions{Suffix: "_accessor_storage"})
 	valueParam := tx.Factory().NewParameterDeclaration(
-		nil,	/*modifiers*/
-		nil,	/*dotDotDotToken*/
+		nil, /*modifiers*/
+		nil, /*dotDotDotToken*/
 		tx.Factory().NewIdentifier("value"),
-		nil,	/*questionToken*/
-		nil,	/*typeNode*/
-		nil,	/*initializer*/
+		nil, /*questionToken*/
+		nil, /*typeNode*/
+		nil, /*initializer*/
 	)
 	assignExpr := tx.Factory().NewAssignmentExpression(
 		tx.Factory().NewPropertyAccessExpression(
@@ -3556,10 +3556,10 @@ func (tx *classFieldsTransformer) createAccessorPropertySetRedirector(node *ast.
 	return tx.Factory().NewSetAccessorDeclaration(
 		modifiers,
 		name,
-		nil,	/*typeParameters*/
+		nil, /*typeParameters*/
 		tx.Factory().NewNodeList([]*ast.Node{valueParam}),
-		nil,	/*returnType*/
-		nil,	/*fullSignature*/
+		nil, /*returnType*/
+		nil, /*fullSignature*/
 		body,
 	)
 }

@@ -55,6 +55,6 @@ import a2 from "../../b";
 import a3 from "../../foo/c";
 import f from "./file";
 export default 0;`,
-		"/tsconfig.json":	`{ "files": ["a.ts", "src/b.ts", "src/foo/c.ts", "src/newDir/new/index.ts", "src/newDir/new/file.ts"] }`,
+		"/tsconfig.json": `{ "files": ["a.ts", "src/b.ts", "src/foo/c.ts", "src/newDir/new/index.ts", "src/newDir/new/file.ts"] }`,
 	}, nil /*preferences*/)
 }

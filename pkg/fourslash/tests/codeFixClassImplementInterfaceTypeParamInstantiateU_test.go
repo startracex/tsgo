@@ -15,11 +15,11 @@ class C<U> implements I<U> {}`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Implement interface 'I<U>'",
+		Description: "Implement interface 'I<U>'",
 		NewFileContent: `interface I<T> { x: T; }
 class C<U> implements I<U> {
     x: U;
 }`,
-		Index:	0,
+		Index: 0,
 	})
 }

@@ -13,8 +13,8 @@ import (
 func TestOptionEnumStrings(t *testing.T) {
 	t.Parallel()
 	for _, test := range []struct {
-		value	interface{ String() string }
-		want	string
+		value interface{ String() string }
+		want  string
 	}{
 		{core.ModuleResolutionKindClassic, "Classic"},
 		{core.ModuleResolutionKindNode10, "Node10"},
@@ -32,8 +32,8 @@ func TestOptionEnumStrings(t *testing.T) {
 		}
 	}
 	for _, test := range []struct {
-		value	interface{ String() string }
-		want	string
+		value interface{ String() string }
+		want  string
 	}{
 		{core.ModuleResolutionKindUnknown, "should not use zero value of ModuleResolutionKind"},
 		{core.ModuleResolutionKind(-1), "unhandled case in ModuleResolutionKind.String"},
@@ -155,8 +155,8 @@ func TestCompilerOptionsEquality(t *testing.T) {
 		want := reflect.DeepEqual(a, b)
 		if a != nil && b != nil {
 			type pathEntry struct {
-				key	string
-				value	[]string
+				key   string
+				value []string
 			}
 			entries := func(paths *collections.OrderedMap[string, []string]) []pathEntry {
 				var result []pathEntry
@@ -354,10 +354,10 @@ func TestCompilerOptionInvalidationStrictDefaults(t *testing.T) {
 		t.Fatal("Disabling implied strict options must invalidate cached results")
 	}
 	a = &core.CompilerOptions{
-		Strict:	core.TSFalse, NoImplicitAny: core.TSFalse, NoImplicitThis: core.TSFalse,
-		StrictBindCallApply:	core.TSFalse, StrictBuiltinIteratorReturn: core.TSFalse,
-		StrictFunctionTypes:	core.TSFalse, StrictNullChecks: core.TSTrue,
-		StrictPropertyInitialization:	core.TSFalse, UseUnknownInCatchVariables: core.TSFalse,
+		Strict: core.TSFalse, NoImplicitAny: core.TSFalse, NoImplicitThis: core.TSFalse,
+		StrictBindCallApply: core.TSFalse, StrictBuiltinIteratorReturn: core.TSFalse,
+		StrictFunctionTypes: core.TSFalse, StrictNullChecks: core.TSTrue,
+		StrictPropertyInitialization: core.TSFalse, UseUnknownInCatchVariables: core.TSFalse,
 	}
 	b = a.Clone()
 	b.Strict = core.TSTrue
@@ -371,8 +371,8 @@ func TestCompilerOptionConfigDirSubstitution(t *testing.T) {
 
 	handleOptionConfigDirTemplateSubstitution(nil, "/config")
 	tests := []struct {
-		option	string
-		field	string
+		option string
+		field  string
 	}{
 		{option: "generateCpuProfile", field: "GenerateCpuProfile"},
 		{option: "generateTrace", field: "GenerateTrace"},
@@ -387,8 +387,8 @@ func TestCompilerOptionConfigDirSubstitution(t *testing.T) {
 		t.Run(test.field, func(t *testing.T) {
 			t.Parallel()
 			options := &parsedCompilerOptions{
-				CompilerOptions:	&core.CompilerOptions{},
-				unresolvedPaths:	unresolvedCompilerOptionPaths{test.option: "${configDir}/output"},
+				CompilerOptions: &core.CompilerOptions{},
+				unresolvedPaths: unresolvedCompilerOptionPaths{test.option: "${configDir}/output"},
 			}
 			handleOptionConfigDirTemplateSubstitution(options, "/config")
 			actual, ok := PathValueAsString(reflect.ValueOf(options.CompilerOptions).Elem().FieldByName(test.field).Interface())
@@ -410,8 +410,8 @@ func TestCompilerOptionConfigDirSubstitutionCopyOnWrite(t *testing.T) {
 				optionName = "typeRoots"
 			}
 			options := &parsedCompilerOptions{
-				CompilerOptions:	&core.CompilerOptions{},
-				unresolvedPaths:	unresolvedCompilerOptionPaths{optionName: []any{"${configDir}/types", "unchanged"}},
+				CompilerOptions: &core.CompilerOptions{},
+				unresolvedPaths: unresolvedCompilerOptionPaths{optionName: []any{"${configDir}/types", "unchanged"}},
 			}
 			handleOptionConfigDirTemplateSubstitution(options, "/config")
 			values, ok := PathValuesAsStrings(reflect.ValueOf(options.CompilerOptions).Elem().FieldByName(fieldName).Interface())

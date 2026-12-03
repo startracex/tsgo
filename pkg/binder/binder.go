@@ -18,81 +18,81 @@ type ContainerFlags int32
 const (
 	// The current node is not a container, and no container manipulation should happen before
 	// recursing into it.
-	ContainerFlagsNone	ContainerFlags	= 0
+	ContainerFlagsNone ContainerFlags = 0
 	// The current node is a container.  It should be set as the current container (and block-
 	// container) before recursing into it.  The current node does not have locals.  Examples:
 	//
 	//      Classes, ObjectLiterals, TypeLiterals, Interfaces...
-	ContainerFlagsIsContainer	ContainerFlags	= 1 << 0
+	ContainerFlagsIsContainer ContainerFlags = 1 << 0
 	// The current node is a block-scoped-container.  It should be set as the current block-
 	// container before recursing into it.  Examples:
 	//
 	//      Blocks (when not parented by functions), Catch clauses, For/For-in/For-of statements...
-	ContainerFlagsIsBlockScopedContainer	ContainerFlags	= 1 << 1
+	ContainerFlagsIsBlockScopedContainer ContainerFlags = 1 << 1
 	// The current node is the container of a control flow path. The current control flow should
 	// be saved and restored, and a new control flow initialized within the container.
-	ContainerFlagsIsControlFlowContainer				ContainerFlags	= 1 << 2
-	ContainerFlagsIsFunctionLike					ContainerFlags	= 1 << 3
-	ContainerFlagsIsFunctionExpression				ContainerFlags	= 1 << 4
-	ContainerFlagsHasLocals						ContainerFlags	= 1 << 5
-	ContainerFlagsIsInterface					ContainerFlags	= 1 << 6
-	ContainerFlagsIsObjectLiteralOrClassExpressionMethodOrAccessor	ContainerFlags	= 1 << 7
-	ContainerFlagsIsThisContainer					ContainerFlags	= 1 << 8
-	ContainerFlagsPropagatesThisKeyword				ContainerFlags	= 1 << 9
+	ContainerFlagsIsControlFlowContainer                           ContainerFlags = 1 << 2
+	ContainerFlagsIsFunctionLike                                   ContainerFlags = 1 << 3
+	ContainerFlagsIsFunctionExpression                             ContainerFlags = 1 << 4
+	ContainerFlagsHasLocals                                        ContainerFlags = 1 << 5
+	ContainerFlagsIsInterface                                      ContainerFlags = 1 << 6
+	ContainerFlagsIsObjectLiteralOrClassExpressionMethodOrAccessor ContainerFlags = 1 << 7
+	ContainerFlagsIsThisContainer                                  ContainerFlags = 1 << 8
+	ContainerFlagsPropagatesThisKeyword                            ContainerFlags = 1 << 9
 )
 
 type ExpandoAssignmentInfo struct {
-	node			*ast.Node
-	container		*ast.Node
-	blockScopeContainer	*ast.Node
+	node                *ast.Node
+	container           *ast.Node
+	blockScopeContainer *ast.Node
 }
 
 type Binder struct {
-	file		*ast.SourceFile
-	bindFunc	func(*ast.Node) bool
-	unreachableFlow	*ast.FlowNode
+	file            *ast.SourceFile
+	bindFunc        func(*ast.Node) bool
+	unreachableFlow *ast.FlowNode
 
-	container		*ast.Node
-	thisContainer		*ast.Node
-	blockScopeContainer	*ast.Node
-	lastContainer		*ast.Node
-	currentFlow		*ast.FlowNode
-	currentBreakTarget	*ast.FlowLabel
-	currentContinueTarget	*ast.FlowLabel
-	currentReturnTarget	*ast.FlowLabel
-	currentTrueTarget	*ast.FlowLabel
-	currentFalseTarget	*ast.FlowLabel
-	currentExceptionTarget	*ast.FlowLabel
-	preSwitchCaseFlow	*ast.FlowNode
-	activeLabelList		*ActiveLabel
-	emitFlags		ast.NodeFlags
-	seenThisKeyword		bool
-	hasExplicitReturn	bool
-	hasFlowEffects		bool
-	inAssignmentPattern	bool
-	seenParseError		bool
-	symbolCount		int
-	notConstEnumOnlyModules	collections.Set[*ast.Symbol]
-	symbolWithDataArena	core.Arena[ast.SymbolWithData]
-	symbolExtraArena	ast.SymbolExtraArena
-	flowNodeArena		core.Arena[ast.FlowNode]
-	flowListArena		core.Arena[ast.FlowList]
-	singleDeclarationsArena	core.Arena[*ast.Node]
-	expandoAssignments	[]ExpandoAssignmentInfo
+	container               *ast.Node
+	thisContainer           *ast.Node
+	blockScopeContainer     *ast.Node
+	lastContainer           *ast.Node
+	currentFlow             *ast.FlowNode
+	currentBreakTarget      *ast.FlowLabel
+	currentContinueTarget   *ast.FlowLabel
+	currentReturnTarget     *ast.FlowLabel
+	currentTrueTarget       *ast.FlowLabel
+	currentFalseTarget      *ast.FlowLabel
+	currentExceptionTarget  *ast.FlowLabel
+	preSwitchCaseFlow       *ast.FlowNode
+	activeLabelList         *ActiveLabel
+	emitFlags               ast.NodeFlags
+	seenThisKeyword         bool
+	hasExplicitReturn       bool
+	hasFlowEffects          bool
+	inAssignmentPattern     bool
+	seenParseError          bool
+	symbolCount             int
+	notConstEnumOnlyModules collections.Set[*ast.Symbol]
+	symbolWithDataArena     core.Arena[ast.SymbolWithData]
+	symbolExtraArena        ast.SymbolExtraArena
+	flowNodeArena           core.Arena[ast.FlowNode]
+	flowListArena           core.Arena[ast.FlowList]
+	singleDeclarationsArena core.Arena[*ast.Node]
+	expandoAssignments      []ExpandoAssignmentInfo
 
-	seenCommonJSModuleIndicator	bool
+	seenCommonJSModuleIndicator bool
 }
 
 type ActiveLabel struct {
-	next		*ActiveLabel
-	breakTarget	*ast.FlowLabel
-	continueTarget	*ast.FlowLabel
-	name		string
-	referenced	bool
+	next           *ActiveLabel
+	breakTarget    *ast.FlowLabel
+	continueTarget *ast.FlowLabel
+	name           string
+	referenced     bool
 }
 
-func (label *ActiveLabel) BreakTarget() *ast.FlowNode		{ return label.breakTarget }
-func (label *ActiveLabel) ContinueTarget() *ast.FlowNode	{ return label.continueTarget }
+func (label *ActiveLabel) BreakTarget() *ast.FlowNode    { return label.breakTarget }
+func (label *ActiveLabel) ContinueTarget() *ast.FlowNode { return label.continueTarget }
 
 func BindSourceFile(file *ast.SourceFile) {
 	// This is constructed this way to make the compiler "out-line" the function,
@@ -105,7 +105,7 @@ func BindSourceFile(file *ast.SourceFile) {
 var binderPool = sync.Pool{
 	New: func() any {
 		b := &Binder{}
-		b.bindFunc = b.bind	// Allocate closure once
+		b.bindFunc = b.bind // Allocate closure once
 		return b
 	},
 }
@@ -1041,9 +1041,9 @@ func (b *Binder) bindModuleExportsAssignment(node *ast.Node) {
 
 func (b *Binder) bindExpandoPropertyAssignment(node *ast.Node) {
 	b.expandoAssignments = append(b.expandoAssignments, ExpandoAssignmentInfo{
-		node:			node,
-		container:		b.container,
-		blockScopeContainer:	b.blockScopeContainer,
+		node:                node,
+		container:           b.container,
+		blockScopeContainer: b.blockScopeContainer,
 	})
 }
 
@@ -2192,11 +2192,11 @@ func (b *Binder) bindLabeledStatement(node *ast.Node) {
 	stmt := node.AsLabeledStatement()
 	postStatementLabel := b.createBranchLabel()
 	b.activeLabelList = &ActiveLabel{
-		next:		b.activeLabelList,
-		name:		stmt.Label.Text(),
-		breakTarget:	postStatementLabel,
-		continueTarget:	nil,
-		referenced:	false,
+		next:           b.activeLabelList,
+		name:           stmt.Label.Text(),
+		breakTarget:    postStatementLabel,
+		continueTarget: nil,
+		referenced:     false,
 	}
 	b.bind(stmt.Label)
 	b.bind(stmt.Statement)
@@ -2688,7 +2688,7 @@ func isNarrowableReference(node *ast.Node) bool {
 
 func hasNarrowableArgument(expr *ast.Node) bool {
 	call := expr.AsCallExpression()
-	for _, argument := range call.Arguments.Nodes {	//nolint:modernize
+	for _, argument := range call.Arguments.Nodes { //nolint:modernize
 		if containsNarrowableReference(argument) {
 			return true
 		}

@@ -20,7 +20,7 @@ foo["b"] = "C"`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Add annotation of type '{ (): void; a: string; b: string; }'",
+		Description: "Add annotation of type '{ (): void; a: string; b: string; }'",
 		NewFileContent: `const foo: {
     (): void;
     a: string;
@@ -28,6 +28,6 @@ foo["b"] = "C"`
 } = () => {}
 foo["a"] = "A";
 foo["b"] = "C"`,
-		Index:	1,
+		Index: 1,
 	})
 }

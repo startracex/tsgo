@@ -98,19 +98,19 @@ func TestAutoImportTransitiveLeak(t *testing.T) {
 	defer done()
 
 	f.VerifyCompletions(t, "fooCompletion", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"foo",
-					SortText:	new(string(ls.SortTextLocationPriority)),
+					Label:    "foo",
+					SortText: new(string(ls.SortTextLocationPriority)),
 				},
 			},
-			Excludes:	[]string{"fooInternal"},
+			Excludes: []string{"fooInternal"},
 		},
 	})
 }

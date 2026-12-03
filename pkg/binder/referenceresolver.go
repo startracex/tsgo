@@ -16,28 +16,28 @@ type ReferenceResolver interface {
 }
 
 type ReferenceResolverHooks struct {
-	ResolveName				func(location *ast.Node, name string, meaning ast.SymbolFlags, nameNotFoundMessage *diagnostics.Message, isUse bool, excludeGlobals bool) *ast.Symbol
-	GetResolvedSymbol			func(*ast.Node) *ast.Symbol
-	GetMergedSymbol				func(*ast.Symbol) *ast.Symbol
-	GetParentOfSymbol			func(*ast.Symbol) *ast.Symbol
-	GetSymbolOfDeclaration			func(*ast.Declaration) *ast.Symbol
-	GetTypeOnlyAliasDeclaration		func(symbol *ast.Symbol, include ast.SymbolFlags) *ast.Declaration
-	GetExportSymbolOfValueSymbolIfExported	func(*ast.Symbol) *ast.Symbol
-	GetElementAccessExpressionName		func(*ast.ElementAccessExpression) (string, bool)
+	ResolveName                            func(location *ast.Node, name string, meaning ast.SymbolFlags, nameNotFoundMessage *diagnostics.Message, isUse bool, excludeGlobals bool) *ast.Symbol
+	GetResolvedSymbol                      func(*ast.Node) *ast.Symbol
+	GetMergedSymbol                        func(*ast.Symbol) *ast.Symbol
+	GetParentOfSymbol                      func(*ast.Symbol) *ast.Symbol
+	GetSymbolOfDeclaration                 func(*ast.Declaration) *ast.Symbol
+	GetTypeOnlyAliasDeclaration            func(symbol *ast.Symbol, include ast.SymbolFlags) *ast.Declaration
+	GetExportSymbolOfValueSymbolIfExported func(*ast.Symbol) *ast.Symbol
+	GetElementAccessExpressionName         func(*ast.ElementAccessExpression) (string, bool)
 }
 
 var _ ReferenceResolver = &referenceResolver{}
 
 type referenceResolver struct {
-	resolver	*NameResolver
-	options		*core.CompilerOptions
-	hooks		ReferenceResolverHooks
+	resolver *NameResolver
+	options  *core.CompilerOptions
+	hooks    ReferenceResolverHooks
 }
 
 func NewReferenceResolver(options *core.CompilerOptions, hooks ReferenceResolverHooks) ReferenceResolver {
 	return &referenceResolver{
-		options:	options,
-		hooks:		hooks,
+		options: options,
+		hooks:   hooks,
 	}
 }
 

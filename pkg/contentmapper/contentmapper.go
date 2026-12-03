@@ -31,37 +31,37 @@ var ErrProjectUnavailable = errors.New("content mapper project is unavailable")
 // Definition is a content mapper as declared in a tsconfig's "contentMappers": the npm package that
 // implements the mapper, its effective file extensions, and an optional project-relative include filter.
 type Definition struct {
-	Package		string		`json:"package"`
-	Extensions	[]string	`json:"extensions"`
-	Include		[]string	`json:"include,omitzero"`
+	Package    string   `json:"package"`
+	Extensions []string `json:"extensions"`
+	Include    []string `json:"include,omitzero"`
 	// OutputExtensions contains the resolved mapping after applying manifest defaults and project overrides.
 	// It determines declaration filenames and their module format; canonical virtual outputs must agree.
-	OutputExtensions	map[string]string	`json:"outputExtensions,omitzero"`
-	Options			json.Value		`json:"options,omitempty"`
+	OutputExtensions map[string]string `json:"outputExtensions,omitzero"`
+	Options          json.Value        `json:"options,omitempty"`
 }
 
 // Manifest is the content-mapper information read from a package's package.json: its name and version
 // (which form the mapper's identity), the argv used to run it, and the compiler options it declares it
 // depends on.
 type Manifest struct {
-	Name			string
-	Version			string
-	Exec			[]string
-	CompilerOptions		[]string
-	DynamicConfig		bool
-	DefaultOutputExtensions	map[string]string
-	DefaultExtensions	[]string
+	Name                    string
+	Version                 string
+	Exec                    []string
+	CompilerOptions         []string
+	DynamicConfig           bool
+	DefaultOutputExtensions map[string]string
+	DefaultExtensions       []string
 }
 
 // Mapper is a resolved content mapper: its tsconfig Definition combined with the Manifest resolved from
 // the package's package.json, plus the package directory used as the mapper's working directory.
 type Mapper struct {
 	Definition
-	Manifest	`json:"-"`
+	Manifest `json:"-"`
 	// PackageDirectory is the real path directory returned by package resolution for package-based mappers.
-	PackageDirectory	tspath.RootedDirectoryPath	`json:"-"`
+	PackageDirectory tspath.RootedDirectoryPath `json:"-"`
 	// ContributionID is provided by an LSP client extension for inferred project content mappers.
-	ContributionID	string	`json:"-"`
+	ContributionID string `json:"-"`
 }
 
 func IsSupportedVirtualExtension(extension string) bool {

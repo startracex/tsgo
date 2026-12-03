@@ -7,9 +7,9 @@ import (
 )
 
 type refCountCacheEntry[V any] struct {
-	mu		sync.Mutex
-	value		V
-	refCount	int
+	mu       sync.Mutex
+	value    V
+	refCount int
 }
 
 type RefCountCacheOptions struct {
@@ -19,10 +19,10 @@ type RefCountCacheOptions struct {
 }
 
 type RefCountCache[K comparable, V any, AcquireArgs any] struct {
-	Options	RefCountCacheOptions
-	entries	collections.SyncMap[K, *refCountCacheEntry[V]]
+	Options RefCountCacheOptions
+	entries collections.SyncMap[K, *refCountCacheEntry[V]]
 
-	parse	func(K, AcquireArgs) V
+	parse func(K, AcquireArgs) V
 }
 
 func NewRefCountCache[K comparable, V any, AcquireArgs any](
@@ -30,8 +30,8 @@ func NewRefCountCache[K comparable, V any, AcquireArgs any](
 	parse func(K, AcquireArgs) V,
 ) *RefCountCache[K, V, AcquireArgs] {
 	return &RefCountCache[K, V, AcquireArgs]{
-		Options:	options,
-		parse:		parse,
+		Options: options,
+		parse:   parse,
 	}
 }
 

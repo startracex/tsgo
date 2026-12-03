@@ -27,21 +27,21 @@ class SubComponent extends Component<{}> {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "$", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"setState",
-					InsertText:	new("setState(stateHandler: (oldState: {}, newState: {}) => void): void {\n}"),
-					FilterText:	new("setState"),
-					SortText:	new(string(ls.SortTextLocationPriority)),
+					Label:      "setState",
+					InsertText: new("setState(stateHandler: (oldState: {}, newState: {}) => void): void {\n}"),
+					FilterText: new("setState"),
+					SortText:   new(string(ls.SortTextLocationPriority)),
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
+		UserPreferences: &lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
 	})
 }

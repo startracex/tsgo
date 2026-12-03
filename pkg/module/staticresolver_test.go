@@ -13,14 +13,14 @@ func TestStaticResolver(t *testing.T) {
 	t.Parallel()
 
 	fs := vfstest.FromMap(map[string]string{
-		"/repo/node_modules/fallback/package.json":	`{"name":"fallback","types":"index.d.ts"}`,
-		"/repo/node_modules/fallback/index.d.ts":	"export {};",
+		"/repo/node_modules/fallback/package.json": `{"name":"fallback","types":"index.d.ts"}`,
+		"/repo/node_modules/fallback/index.d.ts":   "export {};",
 	}, tspath.CaseSensitive)
 	fallback := NewResolver(ResolverOptions{
-		Host:	&resolutionTestInputs{fs: fs, cwd: "/repo"},
+		Host: &resolutionTestInputs{fs: fs, cwd: "/repo"},
 		CompilerOptions: &core.CompilerOptions{
-			Module:			core.ModuleKindESNext,
-			ModuleResolution:	core.ModuleResolutionKindBundler,
+			Module:           core.ModuleKindESNext,
+			ModuleResolution: core.ModuleResolutionKindBundler,
 		},
 	})
 	esm := core.ResolutionModeESM
@@ -40,10 +40,10 @@ func TestStaticResolver(t *testing.T) {
 	resolver := NewStaticResolver(fallback, resolutions)
 
 	tests := []struct {
-		name			string
-		containingFile		tspath.RootedFilePath
-		mode			core.ResolutionMode
-		resolvedFileName	tspath.RootedFilePath
+		name             string
+		containingFile   tspath.RootedFilePath
+		mode             core.ResolutionMode
+		resolvedFileName tspath.RootedFilePath
 	}{
 		{name: "provided", containingFile: "/repo/src/index.ts", mode: core.ResolutionModeESM, resolvedFileName: "/directory-esm.d.ts"},
 		{name: "provided", containingFile: "/repo/src/index.ts", mode: core.ResolutionModeCommonJS, resolvedFileName: "/directory.d.ts"},

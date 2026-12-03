@@ -25,9 +25,9 @@ f<A<B<C<number>>>, /*nested*/;
 
 	f.GoToMarker(t, "nested")
 	f.VerifySignatureHelp(t, fourslash.VerifySignatureHelpOptions{
-		Text:		"f<T, U>(): void",
-		ParameterName:	"U",
-		ParameterSpan:	"U",
-		ParameterCount:	2,
+		Text:           "f<T, U>(): void",
+		ParameterName:  "U",
+		ParameterSpan:  "U",
+		ParameterCount: 2,
 	})
 }

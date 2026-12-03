@@ -41,9 +41,9 @@ func TestRootedFilePathRewriteExtension(t *testing.T) {
 		{Source: ".identity.y.z", Target: ".identity.y.z"},
 	}
 	for _, test := range []struct {
-		path, expected	string
-		caseSensitivity	tspath.CaseSensitivity
-		changed		bool
+		path, expected  string
+		caseSensitivity tspath.CaseSensitivity
+		changed         bool
 	}{
 		{"/src/Widget.y.z", "/src/Widget.mjs", tspath.CaseSensitive, true},
 		{"/src/Widget.Y.Z", "/src/Widget.mjs", tspath.CaseInsensitive, true},
@@ -62,8 +62,8 @@ func TestModuleSpecifierShouldRewriteExtension(t *testing.T) {
 	t.Parallel()
 	rewrites := []tspath.ExtensionRewrite{{Source: ".astro", Target: ".js"}}
 	for _, test := range []struct {
-		specifier	string
-		expected	bool
+		specifier string
+		expected  bool
 	}{
 		{"./Card.astro", true},
 		{"../Card.astro", true},

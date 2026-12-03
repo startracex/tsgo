@@ -22,20 +22,20 @@ func (c dtsMayChange) addFileToAffectedFilesPendingEmit(filePath tspath.PathKey,
 }
 
 type updatedSignature struct {
-	mu		sync.Mutex
-	signature	string
-	kind		SignatureUpdateKind
+	mu        sync.Mutex
+	signature string
+	kind      SignatureUpdateKind
 }
 
 type affectedFilesHandler struct {
-	ctx					context.Context
-	program					*Program
-	hasAllFilesExcludingDefaultLibraryFile	atomic.Bool
-	updatedSignatures			collections.SyncMap[tspath.PathKey, *updatedSignature]
-	dtsMayChange				[]dtsMayChange
-	filesToRemoveDiagnostics		collections.SyncSet[tspath.PathKey]
-	cleanedDiagnosticsOfLibFiles		sync.Once
-	seenFileAndReferences			collections.SyncMap[tspath.PathKey, bool]
+	ctx                                    context.Context
+	program                                *Program
+	hasAllFilesExcludingDefaultLibraryFile atomic.Bool
+	updatedSignatures                      collections.SyncMap[tspath.PathKey, *updatedSignature]
+	dtsMayChange                           []dtsMayChange
+	filesToRemoveDiagnostics               collections.SyncSet[tspath.PathKey]
+	cleanedDiagnosticsOfLibFiles           sync.Once
+	seenFileAndReferences                  collections.SyncMap[tspath.PathKey, bool]
 }
 
 func (h *affectedFilesHandler) getDtsMayChange(affectedFilePath tspath.PathKey, affectedFileEmitKind FileEmitKind) dtsMayChange {
@@ -71,8 +71,8 @@ func (h *affectedFilesHandler) computeDtsSignature(file *ast.SourceFile) string 
 	done := h.program.beginNestedEmit()
 	defer done()
 	h.program.program.Emit(h.ctx, compiler.EmitOptions{
-		TargetSourceFiles:	core.SingleElementSlice(file),
-		EmitOnly:		compiler.EmitOnlyBuilderSignature,
+		TargetSourceFiles: core.SingleElementSlice(file),
+		EmitOnly:          compiler.EmitOnlyBuilderSignature,
 		WriteFile: func(fileName tspath.RootedFilePath, text string, data *compiler.WriteFileData) error {
 			if !fileName.IsDeclarationFile() {
 				panic("File extension for signature expected to be dts, got : " + fileName.AsString())

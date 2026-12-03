@@ -9,10 +9,10 @@ import (
 )
 
 type Result struct {
-	Value			any
-	IsSyntacticallyString	bool
-	ResolvedOtherFiles	bool
-	HasExternalReferences	bool
+	Value                 any
+	IsSyntacticallyString bool
+	ResolvedOtherFiles    bool
+	HasExternalReferences bool
 }
 
 func NewResult(value any, isSyntacticallyString bool, resolvedOtherFiles bool, hasExternalReferences bool) Result {

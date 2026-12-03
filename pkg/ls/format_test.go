@@ -15,29 +15,29 @@ import (
 func TestNonOverlappingFormattingRanges(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
-		name		string
-		candidates	[]core.TextRange
-		want		[]core.TextRange
+		name       string
+		candidates []core.TextRange
+		want       []core.TextRange
 	}{
 		{
-			name:		"sorts disjoint ranges",
-			candidates:	[]core.TextRange{core.NewTextRange(10, 15), core.NewTextRange(0, 5)},
-			want:		[]core.TextRange{core.NewTextRange(0, 5), core.NewTextRange(10, 15)},
+			name:       "sorts disjoint ranges",
+			candidates: []core.TextRange{core.NewTextRange(10, 15), core.NewTextRange(0, 5)},
+			want:       []core.TextRange{core.NewTextRange(0, 5), core.NewTextRange(10, 15)},
 		},
 		{
-			name:		"prefers longest range with same start",
-			candidates:	[]core.TextRange{core.NewTextRange(0, 10), core.NewTextRange(0, 20)},
-			want:		[]core.TextRange{core.NewTextRange(0, 20)},
+			name:       "prefers longest range with same start",
+			candidates: []core.TextRange{core.NewTextRange(0, 10), core.NewTextRange(0, 20)},
+			want:       []core.TextRange{core.NewTextRange(0, 20)},
 		},
 		{
-			name:		"discards fully covered range",
-			candidates:	[]core.TextRange{core.NewTextRange(5, 15), core.NewTextRange(0, 20)},
-			want:		[]core.TextRange{core.NewTextRange(0, 20)},
+			name:       "discards fully covered range",
+			candidates: []core.TextRange{core.NewTextRange(5, 15), core.NewTextRange(0, 20)},
+			want:       []core.TextRange{core.NewTextRange(0, 20)},
 		},
 		{
-			name:		"trims overlapping prefix",
-			candidates:	[]core.TextRange{core.NewTextRange(5, 15), core.NewTextRange(0, 10)},
-			want:		[]core.TextRange{core.NewTextRange(0, 10), core.NewTextRange(10, 15)},
+			name:       "trims overlapping prefix",
+			candidates: []core.TextRange{core.NewTextRange(5, 15), core.NewTextRange(0, 10)},
+			want:       []core.TextRange{core.NewTextRange(0, 10), core.NewTextRange(10, 15)},
 		},
 	}
 	for _, test := range tests {
@@ -61,8 +61,8 @@ func TestGetFormattingEditsAfterKeystroke_EmptyFile(t *testing.T) {
 	// Create an empty file
 	text := ""
 	sourceFile := parser.ParseSourceFile(ast.SourceFileParseOptions{
-		FileName:	"/index.ts",
-		PathKey:	"/index.ts",
+		FileName: "/index.ts",
+		PathKey:  "/index.ts",
 	}, text, core.ScriptKindTS)
 
 	// Create language service with nil program (we're only testing the formatting function)
@@ -77,7 +77,7 @@ func TestGetFormattingEditsAfterKeystroke_EmptyFile(t *testing.T) {
 		ctx,
 		sourceFile,
 		options,
-		0,	// position
+		0, // position
 		"\n",
 	)
 
@@ -91,8 +91,8 @@ func TestGetFormattingEditsAfterKeystroke_SimpleStatement(t *testing.T) {
 	// Create a file with a simple statement
 	text := "const x = 1"
 	sourceFile := parser.ParseSourceFile(ast.SourceFileParseOptions{
-		FileName:	"/index.ts",
-		PathKey:	"/index.ts",
+		FileName: "/index.ts",
+		PathKey:  "/index.ts",
 	}, text, core.ScriptKindTS)
 
 	// Create language service with nil program
@@ -107,7 +107,7 @@ func TestGetFormattingEditsAfterKeystroke_SimpleStatement(t *testing.T) {
 		ctx,
 		sourceFile,
 		options,
-		len(text),	// position at end of file
+		len(text), // position at end of file
 		"\n",
 	)
 
@@ -121,34 +121,34 @@ func TestGetFormattingEditsForRange_FunctionBody(t *testing.T) {
 	t.Parallel()
 
 	testCases := []struct {
-		name		string
-		text		string
-		startPos	int
-		endPos		int
+		name     string
+		text     string
+		startPos int
+		endPos   int
 	}{
 		{
-			name:		"return statement in function",
-			text:		"function foo() {\n    return (1  + 2);\n}",
-			startPos:	21,	// Start of "return"
-			endPos:		38,	// End of ");"
+			name:     "return statement in function",
+			text:     "function foo() {\n    return (1  + 2);\n}",
+			startPos: 21, // Start of "return"
+			endPos:   38, // End of ");"
 		},
 		{
-			name:		"function with newline after keyword",
-			text:		"function\nf() {\n}",
-			startPos:	9,	// After "function\n"
-			endPos:		13,	// Inside or after function
+			name:     "function with newline after keyword",
+			text:     "function\nf() {\n}",
+			startPos: 9,  // After "function\n"
+			endPos:   13, // Inside or after function
 		},
 		{
-			name:		"empty function body",
-			text:		"function f() {\n  \n}",
-			startPos:	15,	// Inside body
-			endPos:		17,	// Inside body
+			name:     "empty function body",
+			text:     "function f() {\n  \n}",
+			startPos: 15, // Inside body
+			endPos:   17, // Inside body
 		},
 		{
-			name:		"after function closing brace",
-			text:		"function f() {\n}",
-			startPos:	15,	// After closing brace
-			endPos:		15,
+			name:     "after function closing brace",
+			text:     "function f() {\n}",
+			startPos: 15, // After closing brace
+			endPos:   15,
 		},
 	}
 
@@ -156,8 +156,8 @@ func TestGetFormattingEditsForRange_FunctionBody(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			t.Parallel()
 			sourceFile := parser.ParseSourceFile(ast.SourceFileParseOptions{
-				FileName:	"/test.ts",
-				PathKey:	"/test.ts",
+				FileName: "/test.ts",
+				PathKey:  "/test.ts",
 			}, tc.text, core.ScriptKindTS)
 
 			langService := &LanguageService{}
@@ -173,7 +173,7 @@ func TestGetFormattingEditsForRange_FunctionBody(t *testing.T) {
 			)
 
 			// Should not panic
-			_ = edits	// Just ensuring no panic
+			_ = edits // Just ensuring no panic
 		})
 	}
 }

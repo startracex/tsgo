@@ -10,18 +10,18 @@ import (
 // canonical declaration output to the declaration files emitted for its supplemental files.
 // This ensures that consumers loading the canonical declaration also include the supplemental types.
 type SupplementalReferencesTransformer struct {
-	host			DeclarationEmitHost
-	supplementalFiles	[]*ast.SourceFile
-	declarationFilePath	tspath.RootedFilePath
-	forceDeclarationPaths	bool
+	host                  DeclarationEmitHost
+	supplementalFiles     []*ast.SourceFile
+	declarationFilePath   tspath.RootedFilePath
+	forceDeclarationPaths bool
 }
 
 func NewSupplementalReferencesTransformer(host DeclarationEmitHost, sourceFile *ast.SourceFile, declarationFilePath tspath.RootedFilePath, forceDeclarationPaths bool) *SupplementalReferencesTransformer {
 	return &SupplementalReferencesTransformer{
-		host:			host,
-		supplementalFiles:	sourceFile.SupplementalSourceFiles(),
-		declarationFilePath:	declarationFilePath,
-		forceDeclarationPaths:	forceDeclarationPaths,
+		host:                  host,
+		supplementalFiles:     sourceFile.SupplementalSourceFiles(),
+		declarationFilePath:   declarationFilePath,
+		forceDeclarationPaths: forceDeclarationPaths,
 	}
 }
 
@@ -39,8 +39,8 @@ func (t *SupplementalReferencesTransformer) TransformSourceFile(sourceFile *ast.
 			panic("supplemental declaration output must share a root with the primary declaration")
 		}
 		sourceFile.ReferencedFiles = append(sourceFile.ReferencedFiles, &ast.FileReference{
-			TextRange:	core.NewTextRange(-1, -1),
-			FileName:	relativePath.AsModuleSpecifier().AsString(),
+			TextRange: core.NewTextRange(-1, -1),
+			FileName:  relativePath.AsModuleSpecifier().AsString(),
 		})
 	}
 	return sourceFile

@@ -44,44 +44,44 @@ import { } from "/**/";`
 	defer done()
 	f.MarkTestAsStradaServer()
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"#component-blah",
-					Kind:	new(lsproto.CompletionItemKindFile),
-					Detail:	new("#component-blah.ts"),
+					Label:  "#component-blah",
+					Kind:   new(lsproto.CompletionItemKindFile),
+					Detail: new("#component-blah.ts"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"#component-index",
-					Kind:	new(lsproto.CompletionItemKindFile),
-					Detail:	new("#component-index.ts"),
+					Label:  "#component-index",
+					Kind:   new(lsproto.CompletionItemKindFile),
+					Detail: new("#component-index.ts"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"#component-subfolder",
-					Kind:	new(lsproto.CompletionItemKindFolder),
-					Detail:	new("#component-subfolder"),
+					Label:  "#component-subfolder",
+					Kind:   new(lsproto.CompletionItemKindFolder),
+					Detail: new("#component-subfolder"),
 				},
 			},
 		},
 	})
 	f.Insert(t, "#component-subfolder/")
 	f.VerifyCompletions(t, nil, &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"one",
-					Kind:	new(lsproto.CompletionItemKindFile),
-					Detail:	new("one.ts"),
+					Label:  "one",
+					Kind:   new(lsproto.CompletionItemKindFile),
+					Detail: new("one.ts"),
 				},
 			},
 		},

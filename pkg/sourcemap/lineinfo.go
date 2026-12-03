@@ -3,14 +3,14 @@ package sourcemap
 import "github.com/startracex/tsgo/pkg/core"
 
 type ECMALineInfo struct {
-	text		string
-	lineStarts	core.ECMALineStarts
+	text       string
+	lineStarts core.ECMALineStarts
 }
 
 func CreateECMALineInfo(text string, lineStarts core.ECMALineStarts) *ECMALineInfo {
 	return &ECMALineInfo{
-		text:		text,
-		lineStarts:	lineStarts,
+		text:       text,
+		lineStarts: lineStarts,
 	}
 }
 

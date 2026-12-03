@@ -10,14 +10,14 @@ import (
 
 type OutputRecorderFS struct {
 	vfs.FS
-	outputsMut	sync.Mutex
-	outputsMap	map[tspath.RootedFilePath]int
-	outputs		[]recordedOutput
+	outputsMut sync.Mutex
+	outputsMap map[tspath.RootedFilePath]int
+	outputs    []recordedOutput
 }
 
 type recordedOutput struct {
-	path	tspath.RootedFilePath
-	file	*TestFile
+	path tspath.RootedFilePath
+	file *TestFile
 }
 
 func NewOutputRecorderFS(fs vfs.FS) vfs.FS {

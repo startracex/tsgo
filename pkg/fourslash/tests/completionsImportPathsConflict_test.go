@@ -33,33 +33,33 @@ import {} from "@reduxjs/toolkit";
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"configureStore",
+					Label: "configureStore",
 					Data: &lsproto.CompletionItemData{
 						AutoImport: &lsproto.AutoImportFix{
 							ModuleSpecifier: "@reduxjs/toolkit",
 						},
 					},
-					AdditionalTextEdits:	fourslash.AnyTextEdits,
-					SortText:		new(string(ls.SortTextAutoImportSuggestions)),
+					AdditionalTextEdits: fourslash.AnyTextEdits,
+					SortText:            new(string(ls.SortTextAutoImportSuggestions)),
 				},
 			},
 		},
 	})
 	f.VerifyApplyCodeActionFromCompletion(t, new(""), &fourslash.ApplyCodeActionFromCompletionOptions{
-		Name:	"configureStore",
-		Source:	"@reduxjs/toolkit",
+		Name:   "configureStore",
+		Source: "@reduxjs/toolkit",
 		AutoImportFix: &lsproto.AutoImportFix{
 			ModuleSpecifier: "@reduxjs/toolkit",
 		},
-		Description:	"Update import from \"@reduxjs/toolkit\"",
+		Description: "Update import from \"@reduxjs/toolkit\"",
 		NewFileContent: new(`import { configureStore } from "@reduxjs/toolkit";
 `),
 	})

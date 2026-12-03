@@ -16,68 +16,68 @@ import (
 type RepopulateDiagnosticKind int
 
 const (
-	RepopulateModeMismatch		RepopulateDiagnosticKind	= 1
-	RepopulateModuleNotFound	RepopulateDiagnosticKind	= 2
+	RepopulateModeMismatch   RepopulateDiagnosticKind = 1
+	RepopulateModuleNotFound RepopulateDiagnosticKind = 2
 )
 
 // RepopulateDiagnosticInfo stores information needed to recompute a diagnostic chain entry
 // during incremental builds when the program state may have changed.
 type RepopulateDiagnosticInfo struct {
-	Kind		RepopulateDiagnosticKind
-	ModuleReference	string
-	Mode		core.ResolutionMode
-	PackageName	string
+	Kind            RepopulateDiagnosticKind
+	ModuleReference string
+	Mode            core.ResolutionMode
+	PackageName     string
 }
 
 // Diagnostic
 
 type Diagnostic struct {
-	file		*SourceFile
-	loc		core.TextRange
-	code		int32
-	category	diagnostics.Category
+	file     *SourceFile
+	loc      core.TextRange
+	code     int32
+	category diagnostics.Category
 	// source, when non-empty, is a custom prefix (e.g. a content mapper's name) shown instead of "TS"
 	// before the code. It marks the diagnostic as coming from an external source whose ranges point
 	// into the file's original, untransformed text.
-	source	string
+	source string
 	// Original message; may be nil.
-	message	*diagnostics.Message
+	message *diagnostics.Message
 	// messageText is an already-localized message used when message is nil, e.g. a diagnostic
 	// deserialized from an external process that owns its own localization.
-	messageText		string
-	messageKey		diagnostics.Key
-	messageArgs		[]string
-	messageChain		[]*Diagnostic
-	relatedInformation	[]*Diagnostic
-	reportsUnnecessary	bool
-	reportsDeprecated	bool
-	skippedOnNoEmit		bool
-	repopulateInfo		*RepopulateDiagnosticInfo
+	messageText        string
+	messageKey         diagnostics.Key
+	messageArgs        []string
+	messageChain       []*Diagnostic
+	relatedInformation []*Diagnostic
+	reportsUnnecessary bool
+	reportsDeprecated  bool
+	skippedOnNoEmit    bool
+	repopulateInfo     *RepopulateDiagnosticInfo
 }
 
-func (d *Diagnostic) File() *SourceFile				{ return d.file }
-func (d *Diagnostic) Pos() int					{ return d.loc.Pos() }
-func (d *Diagnostic) End() int					{ return d.loc.End() }
-func (d *Diagnostic) Len() int					{ return d.loc.Len() }
-func (d *Diagnostic) Loc() core.TextRange			{ return d.loc }
-func (d *Diagnostic) Code() int32				{ return d.code }
-func (d *Diagnostic) Category() diagnostics.Category		{ return d.category }
-func (d *Diagnostic) Source() string				{ return d.source }
-func (d *Diagnostic) MessageText() string			{ return d.messageText }
-func (d *Diagnostic) MessageKey() diagnostics.Key		{ return d.messageKey }
-func (d *Diagnostic) MessageArgs() []string			{ return d.messageArgs }
-func (d *Diagnostic) MessageChain() []*Diagnostic		{ return d.messageChain }
-func (d *Diagnostic) RelatedInformation() []*Diagnostic		{ return d.relatedInformation }
-func (d *Diagnostic) ReportsUnnecessary() bool			{ return d.reportsUnnecessary }
-func (d *Diagnostic) ReportsDeprecated() bool			{ return d.reportsDeprecated }
-func (d *Diagnostic) SkippedOnNoEmit() bool			{ return d.skippedOnNoEmit }
-func (d *Diagnostic) RepopulateInfo() *RepopulateDiagnosticInfo	{ return d.repopulateInfo }
+func (d *Diagnostic) File() *SourceFile                         { return d.file }
+func (d *Diagnostic) Pos() int                                  { return d.loc.Pos() }
+func (d *Diagnostic) End() int                                  { return d.loc.End() }
+func (d *Diagnostic) Len() int                                  { return d.loc.Len() }
+func (d *Diagnostic) Loc() core.TextRange                       { return d.loc }
+func (d *Diagnostic) Code() int32                               { return d.code }
+func (d *Diagnostic) Category() diagnostics.Category            { return d.category }
+func (d *Diagnostic) Source() string                            { return d.source }
+func (d *Diagnostic) MessageText() string                       { return d.messageText }
+func (d *Diagnostic) MessageKey() diagnostics.Key               { return d.messageKey }
+func (d *Diagnostic) MessageArgs() []string                     { return d.messageArgs }
+func (d *Diagnostic) MessageChain() []*Diagnostic               { return d.messageChain }
+func (d *Diagnostic) RelatedInformation() []*Diagnostic         { return d.relatedInformation }
+func (d *Diagnostic) ReportsUnnecessary() bool                  { return d.reportsUnnecessary }
+func (d *Diagnostic) ReportsDeprecated() bool                   { return d.reportsDeprecated }
+func (d *Diagnostic) SkippedOnNoEmit() bool                     { return d.skippedOnNoEmit }
+func (d *Diagnostic) RepopulateInfo() *RepopulateDiagnosticInfo { return d.repopulateInfo }
 
-func (d *Diagnostic) SetFile(file *SourceFile)				{ d.file = file }
-func (d *Diagnostic) SetLocation(loc core.TextRange)			{ d.loc = loc }
-func (d *Diagnostic) SetCategory(category diagnostics.Category)		{ d.category = category }
-func (d *Diagnostic) SetSkippedOnNoEmit()				{ d.skippedOnNoEmit = true }
-func (d *Diagnostic) SetRepopulateInfo(info *RepopulateDiagnosticInfo)	{ d.repopulateInfo = info }
+func (d *Diagnostic) SetFile(file *SourceFile)                         { d.file = file }
+func (d *Diagnostic) SetLocation(loc core.TextRange)                   { d.loc = loc }
+func (d *Diagnostic) SetCategory(category diagnostics.Category)        { d.category = category }
+func (d *Diagnostic) SetSkippedOnNoEmit()                              { d.skippedOnNoEmit = true }
+func (d *Diagnostic) SetRepopulateInfo(info *RepopulateDiagnosticInfo) { d.repopulateInfo = info }
 
 func (d *Diagnostic) SetExternalData(source string, messageText string) *Diagnostic {
 	d.source = source
@@ -177,17 +177,17 @@ func NewDiagnosticFromSerialized(
 	skippedOnNoEmit bool,
 ) *Diagnostic {
 	return &Diagnostic{
-		file:			file,
-		loc:			loc,
-		code:			code,
-		category:		category,
-		messageKey:		messageKey,
-		messageArgs:		messageArgs,
-		messageChain:		messageChain,
-		relatedInformation:	relatedInformation,
-		reportsUnnecessary:	reportsUnnecessary,
-		reportsDeprecated:	reportsDeprecated,
-		skippedOnNoEmit:	skippedOnNoEmit,
+		file:               file,
+		loc:                loc,
+		code:               code,
+		category:           category,
+		messageKey:         messageKey,
+		messageArgs:        messageArgs,
+		messageChain:       messageChain,
+		relatedInformation: relatedInformation,
+		reportsUnnecessary: reportsUnnecessary,
+		reportsDeprecated:  reportsDeprecated,
+		skippedOnNoEmit:    skippedOnNoEmit,
 	}
 }
 
@@ -203,29 +203,29 @@ func NewDiagnosticFromText(
 	reportsDeprecated bool,
 ) *Diagnostic {
 	return &Diagnostic{
-		file:			file,
-		loc:			loc,
-		code:			code,
-		category:		category,
-		message:		diagnostics.NewAdHocMessage(text),
-		messageChain:		messageChain,
-		relatedInformation:	relatedInformation,
-		reportsUnnecessary:	reportsUnnecessary,
-		reportsDeprecated:	reportsDeprecated,
+		file:               file,
+		loc:                loc,
+		code:               code,
+		category:           category,
+		message:            diagnostics.NewAdHocMessage(text),
+		messageChain:       messageChain,
+		relatedInformation: relatedInformation,
+		reportsUnnecessary: reportsUnnecessary,
+		reportsDeprecated:  reportsDeprecated,
 	}
 }
 
 func NewDiagnostic(file *SourceFile, loc core.TextRange, message *diagnostics.Message, args ...any) *Diagnostic {
 	return &Diagnostic{
-		file:			file,
-		loc:			loc,
-		code:			message.Code(),
-		category:		message.Category(),
-		message:		message,
-		messageKey:		message.Key(),
-		messageArgs:		diagnostics.StringifyArgs(args),
-		reportsUnnecessary:	message.ReportsUnnecessary(),
-		reportsDeprecated:	message.ReportsDeprecated(),
+		file:               file,
+		loc:                loc,
+		code:               message.Code(),
+		category:           message.Category(),
+		message:            message,
+		messageKey:         message.Key(),
+		messageArgs:        diagnostics.StringifyArgs(args),
+		reportsUnnecessary: message.ReportsUnnecessary(),
+		reportsDeprecated:  message.ReportsDeprecated(),
 	}
 }
 
@@ -246,24 +246,24 @@ func NewCompilerDiagnostic(message *diagnostics.Message, args ...any) *Diagnosti
 // untransformed content.
 func NewExternalDiagnostic(file *SourceFile, loc core.TextRange, source string, category diagnostics.Category, code int32, messageText string) *Diagnostic {
 	return &Diagnostic{
-		file:		file,
-		loc:		loc,
-		code:		code,
-		category:	category,
-		source:		source,
-		messageText:	messageText,
+		file:        file,
+		loc:         loc,
+		code:        code,
+		category:    category,
+		source:      source,
+		messageText: messageText,
 	}
 }
 
 type DiagnosticsCollection struct {
-	mu				sync.Mutex
-	count				int
-	fileDiagnostics			map[tspath.PathKey][]*Diagnostic
-	fileDiagnosticsSorted		collections.Set[tspath.PathKey]
-	nonFileDiagnostics		[]*Diagnostic
-	nonFileDiagnosticsSorted	bool
-	diagnosticIndex			map[diagnosticLocationKey]*Diagnostic
-	diagnosticCollisions		map[diagnosticLocationKey][]*Diagnostic
+	mu                       sync.Mutex
+	count                    int
+	fileDiagnostics          map[tspath.PathKey][]*Diagnostic
+	fileDiagnosticsSorted    collections.Set[tspath.PathKey]
+	nonFileDiagnostics       []*Diagnostic
+	nonFileDiagnosticsSorted bool
+	diagnosticIndex          map[diagnosticLocationKey]*Diagnostic
+	diagnosticCollisions     map[diagnosticLocationKey][]*Diagnostic
 }
 
 func (c *DiagnosticsCollection) Add(diagnostic *Diagnostic) *Diagnostic {
@@ -310,9 +310,9 @@ func (c *DiagnosticsCollection) Add(diagnostic *Diagnostic) *Diagnostic {
 }
 
 type diagnosticLocationKey struct {
-	path	tspath.PathKey
-	loc	core.TextRange
-	code	int32
+	path tspath.PathKey
+	loc  core.TextRange
+	code int32
 }
 
 func getDiagnosticLocationKey(diagnostic *Diagnostic) diagnosticLocationKey {
@@ -321,9 +321,9 @@ func getDiagnosticLocationKey(diagnostic *Diagnostic) diagnosticLocationKey {
 		path = diagnostic.File().PathKey()
 	}
 	return diagnosticLocationKey{
-		path:	path,
-		loc:	diagnostic.Loc(),
-		code:	diagnostic.Code(),
+		path: path,
+		loc:  diagnostic.Loc(),
+		code: diagnostic.Code(),
 	}
 }
 

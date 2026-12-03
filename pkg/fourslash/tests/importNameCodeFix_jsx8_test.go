@@ -27,9 +27,9 @@ import { Component } from "react";
 	defer done()
 	f.GoToFile(t, "/a.tsx")
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Import 'React' from \"react\"",
+		Description: "Import 'React' from \"react\"",
 		NewFileContent: `import React, { Component } from "react";
 <Component></Component>;`,
-		Index:	0,
+		Index: 0,
 	})
 }

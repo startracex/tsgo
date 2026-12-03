@@ -12,66 +12,66 @@ import (
 func TestWordIndices(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
-		input		string
-		expectedWords	[]string
+		input         string
+		expectedWords []string
 	}{
 		// Basic camelCase
 		{
-			input:		"camelCase",
-			expectedWords:	[]string{"camelCase", "Case"},
+			input:         "camelCase",
+			expectedWords: []string{"camelCase", "Case"},
 		},
 		// snake_case
 		{
-			input:		"snake_case",
-			expectedWords:	[]string{"snake_case", "case"},
+			input:         "snake_case",
+			expectedWords: []string{"snake_case", "case"},
 		},
 		// ParseURL - uppercase sequence followed by lowercase
 		{
-			input:		"ParseURL",
-			expectedWords:	[]string{"ParseURL", "URL"},
+			input:         "ParseURL",
+			expectedWords: []string{"ParseURL", "URL"},
 		},
 		// XMLHttpRequest - multiple uppercase sequences
 		{
-			input:		"XMLHttpRequest",
-			expectedWords:	[]string{"XMLHttpRequest", "HttpRequest", "Request"},
+			input:         "XMLHttpRequest",
+			expectedWords: []string{"XMLHttpRequest", "HttpRequest", "Request"},
 		},
 		// Single word lowercase
 		{
-			input:		"hello",
-			expectedWords:	[]string{"hello"},
+			input:         "hello",
+			expectedWords: []string{"hello"},
 		},
 		// Single word uppercase
 		{
-			input:		"HELLO",
-			expectedWords:	[]string{"HELLO"},
+			input:         "HELLO",
+			expectedWords: []string{"HELLO"},
 		},
 		// Mixed with numbers
 		{
-			input:		"parseHTML5Parser",
-			expectedWords:	[]string{"parseHTML5Parser", "HTML5Parser", "Parser"},
+			input:         "parseHTML5Parser",
+			expectedWords: []string{"parseHTML5Parser", "HTML5Parser", "Parser"},
 		},
 		// Underscore variations
 		{
-			input:		"__proto__",
-			expectedWords:	[]string{"__proto__", "proto__"},
+			input:         "__proto__",
+			expectedWords: []string{"__proto__", "proto__"},
 		},
 		{
-			input:		"_private_member",
-			expectedWords:	[]string{"_private_member", "member"},
+			input:         "_private_member",
+			expectedWords: []string{"_private_member", "member"},
 		},
 		// Single character
 		{
-			input:		"a",
-			expectedWords:	[]string{"a"},
+			input:         "a",
+			expectedWords: []string{"a"},
 		},
 		{
-			input:		"A",
-			expectedWords:	[]string{"A"},
+			input:         "A",
+			expectedWords: []string{"A"},
 		},
 		// Consecutive underscores
 		{
-			input:		"test__double__underscore",
-			expectedWords:	[]string{"test__double__underscore", "double__underscore", "underscore"},
+			input:         "test__double__underscore",
+			expectedWords: []string{"test__double__underscore", "double__underscore", "underscore"},
 		},
 	}
 
@@ -111,14 +111,14 @@ func TestGetPackageRealpathFuncs_FollowsNodeModulesSymlinks(t *testing.T) {
 	// resolves to /real/dep/index.d.ts — otherwise the same dep file gets different
 	// cache keys depending on which path it was reached through.
 	fs := vfstest.FromMap(map[string]any{
-		"/symlink-bin/pkg":					vfstest.Symlink("/real/bin/pkg"),
-		"/real/bin/pkg/index.d.ts":				"export declare const a: number;",
-		"/real/bin/pkg/node_modules/.package-lock.json":	"{}",
-		"/real/bin/pkg/node_modules/dep":			vfstest.Symlink("/real/dep"),
-		"/real/bin/pkg/node_modules/@scope/dep":		vfstest.Symlink("/real/scoped-dep"),
-		"/real/dep/index.d.ts":					"export declare const b: number;",
-		"/real/dep/src/utils/helper.d.ts":			"export declare const c: number;",
-		"/real/scoped-dep/index.d.ts":				"export declare const d: number;",
+		"/symlink-bin/pkg":                              vfstest.Symlink("/real/bin/pkg"),
+		"/real/bin/pkg/index.d.ts":                      "export declare const a: number;",
+		"/real/bin/pkg/node_modules/.package-lock.json": "{}",
+		"/real/bin/pkg/node_modules/dep":                vfstest.Symlink("/real/dep"),
+		"/real/bin/pkg/node_modules/@scope/dep":         vfstest.Symlink("/real/scoped-dep"),
+		"/real/dep/index.d.ts":                          "export declare const b: number;",
+		"/real/dep/src/utils/helper.d.ts":               "export declare const c: number;",
+		"/real/scoped-dep/index.d.ts":                   "export declare const d: number;",
 	}, tspath.CaseSensitive)
 
 	toRealpath, _ := getPackageRealpathFuncs(fs, "/symlink-bin/pkg")
@@ -204,13 +204,13 @@ func TestGetPackageRealpathFuncs_DuplicateCacheKeys(t *testing.T) {
 	//   /store/app-a/node_modules/shared-lib    -> symlink to /store/shared-lib/
 	//   /store/app-b/node_modules/shared-lib    -> symlink to /store/shared-lib/
 	fs := vfstest.FromMap(map[string]any{
-		"/workspace/packages/app-a":		vfstest.Symlink("/store/app-a"),
-		"/workspace/packages/app-b":		vfstest.Symlink("/store/app-b"),
-		"/store/app-a/index.d.ts":		"export declare const a: number;",
-		"/store/app-b/index.d.ts":		"export declare const b: number;",
-		"/store/app-a/node_modules/shared-lib":	vfstest.Symlink("/store/shared-lib"),
-		"/store/app-b/node_modules/shared-lib":	vfstest.Symlink("/store/shared-lib"),
-		"/store/shared-lib/index.d.ts":		"export declare const shared: string;",
+		"/workspace/packages/app-a":            vfstest.Symlink("/store/app-a"),
+		"/workspace/packages/app-b":            vfstest.Symlink("/store/app-b"),
+		"/store/app-a/index.d.ts":              "export declare const a: number;",
+		"/store/app-b/index.d.ts":              "export declare const b: number;",
+		"/store/app-a/node_modules/shared-lib": vfstest.Symlink("/store/shared-lib"),
+		"/store/app-b/node_modules/shared-lib": vfstest.Symlink("/store/shared-lib"),
+		"/store/shared-lib/index.d.ts":         "export declare const shared: string;",
 	}, tspath.CaseSensitive)
 
 	toRealpathA, _ := getPackageRealpathFuncs(fs, "/workspace/packages/app-a")
@@ -238,9 +238,9 @@ func TestGetPackageRealpathFuncs_NonSymlinkedPackageWithSymlinkedDeps(t *testing
 	t.Parallel()
 
 	fs := vfstest.FromMap(map[string]any{
-		"/real/my-pkg/index.d.ts":		"export declare const a: number;",
-		"/real/my-pkg/node_modules/dep":	vfstest.Symlink("/real/dep"),
-		"/real/dep/index.d.ts":			"export declare const b: number;",
+		"/real/my-pkg/index.d.ts":       "export declare const a: number;",
+		"/real/my-pkg/node_modules/dep": vfstest.Symlink("/real/dep"),
+		"/real/dep/index.d.ts":          "export declare const b: number;",
 	}, tspath.CaseSensitive)
 
 	toRealpath, _ := getPackageRealpathFuncs(fs, "/real/my-pkg")

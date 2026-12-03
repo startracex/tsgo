@@ -44,8 +44,12 @@ func unmarshalURI(dec *json.Decoder) (string, error) {
 		parsed.Scheme = "file"
 	}
 	if parsed.Scheme == "file" {
+		parsed.OmitHost = false
 		if parsed.Opaque != "" {
-			parsed.Path = parsed.Opaque
+			parsed.Path, err = url.PathUnescape(parsed.Opaque)
+			if err != nil {
+				return "", fmt.Errorf("invalid URI %q", value)
+			}
 			parsed.Opaque = ""
 		}
 		if parsed.Path == "" {
@@ -330,9 +334,9 @@ func jsonObjectHasKey(data []byte, keys ...string) int {
 // Inspired by https://www.youtube.com/watch?v=dab3I-HcTVk
 
 type RequestInfo[Params, Resp any] struct {
-	_	[0]Params
-	_	[0]Resp
-	Method	Method
+	_      [0]Params
+	_      [0]Resp
+	Method Method
 }
 
 func (info RequestInfo[Params, Resp]) UnmarshalResult(result any) (Resp, error) {
@@ -350,21 +354,21 @@ func (info RequestInfo[Params, Resp]) UnmarshalResult(result any) (Resp, error) 
 
 func (info RequestInfo[Params, Resp]) NewRequestMessage(id *jsonrpc.ID, params Params) *RequestMessage {
 	return &RequestMessage{
-		ID:	id,
-		Method:	info.Method,
-		Params:	params,
+		ID:     id,
+		Method: info.Method,
+		Params: params,
 	}
 }
 
 type NotificationInfo[Params any] struct {
-	_	[0]Params
-	Method	Method
+	_      [0]Params
+	Method Method
 }
 
 func (info NotificationInfo[Params]) NewNotificationMessage(params Params) *RequestMessage {
 	return &RequestMessage{
-		Method:	info.Method,
-		Params:	params,
+		Method: info.Method,
+		Params: params,
 	}
 }
 
@@ -426,7 +430,7 @@ func (Null) MarshalJSONTo(enc *json.Encoder) error {
 
 type NoParams struct{}
 
-func (NoParams) IsZero() bool	{ return true }
+func (NoParams) IsZero() bool { return true }
 
 type clientCapabilitiesKey struct{}
 
@@ -458,8 +462,8 @@ func (kind CodeActionKind) Contains(other CodeActionKind) bool {
 }
 
 const (
-	CodeActionKindSourceFixAllTs			CodeActionKind	= CodeActionKindSourceFixAll + ".ts"
-	CodeActionKindSourceOrganizeImportsTs		CodeActionKind	= CodeActionKindSourceOrganizeImports + ".ts"
-	CodeActionKindSourceRemoveUnusedImportsTs	CodeActionKind	= CodeActionKindSource + ".removeUnusedImports.ts"
-	CodeActionKindSourceSortImportsTs		CodeActionKind	= CodeActionKindSource + ".sortImports.ts"
+	CodeActionKindSourceFixAllTs              CodeActionKind = CodeActionKindSourceFixAll + ".ts"
+	CodeActionKindSourceOrganizeImportsTs     CodeActionKind = CodeActionKindSourceOrganizeImports + ".ts"
+	CodeActionKindSourceRemoveUnusedImportsTs CodeActionKind = CodeActionKindSource + ".removeUnusedImports.ts"
+	CodeActionKindSourceSortImportsTs         CodeActionKind = CodeActionKindSource + ".sortImports.ts"
 )

@@ -26,24 +26,24 @@ x./**/`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"family",
-					Detail:	new("(property) iScope<number>.family: number"),
+					Label:  "family",
+					Detail: new("(property) iScope<number>.family: number"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"moveUp",
-					Detail:	new("(property) iMover.moveUp: () => void"),
+					Label:  "moveUp",
+					Detail: new("(property) iMover.moveUp: () => void"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"watch",
-					Detail:	new("(property) iBaseScope.watch: () => void"),
+					Label:  "watch",
+					Detail: new("(property) iBaseScope.watch: () => void"),
 				},
 			},
 		},

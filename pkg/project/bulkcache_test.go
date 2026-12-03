@@ -30,13 +30,13 @@ func TestBulkCacheInvalidation(t *testing.T) {
 			},
 			"include": ["src/**/*"]
 		}`,
-		"/project/src/index.ts":	`import { helper } from "./helper"; console.log(helper);`,
-		"/project/src/helper.ts":	`export const helper = "test";`,
-		"/project/src/utils/lib.ts":	`export function util() { return "util"; }`,
+		"/project/src/index.ts":     `import { helper } from "./helper"; console.log(helper);`,
+		"/project/src/helper.ts":    `export const helper = "test";`,
+		"/project/src/utils/lib.ts": `export function util() { return "util"; }`,
 
-		"/project/node_modules/@types/node/index.d.ts":		`import "./fs"; import "./console";`,
-		"/project/node_modules/@types/node/fs.d.ts":		``,
-		"/project/node_modules/@types/node/console.d.ts":	``,
+		"/project/node_modules/@types/node/index.d.ts":   `import "./fs"; import "./console";`,
+		"/project/node_modules/@types/node/fs.d.ts":      ``,
+		"/project/node_modules/@types/node/console.d.ts": ``,
 	}
 
 	t.Run("large number of node_modules changes invalidates only node_modules cache", func(t *testing.T) {
@@ -99,11 +99,11 @@ func TestBulkCacheInvalidation(t *testing.T) {
 			// Include two files in the program to trigger a full program creation.
 			// Exclude fs.d.ts to show that its content still gets invalidated.
 			fileEvents = append(fileEvents, &lsproto.FileEvent{
-				Uri:	"file:///project/node_modules/@types/node/index.d.ts",
-				Type:	lsproto.FileChangeTypeChanged,
+				Uri:  "file:///project/node_modules/@types/node/index.d.ts",
+				Type: lsproto.FileChangeTypeChanged,
 			}, &lsproto.FileEvent{
-				Uri:	"file:///project/node_modules/@types/node/console.d.ts",
-				Type:	lsproto.FileChangeTypeChanged,
+				Uri:  "file:///project/node_modules/@types/node/console.d.ts",
+				Type: lsproto.FileChangeTypeChanged,
 			})
 
 			test(t, fileEvents, true)
@@ -119,9 +119,9 @@ func TestBulkCacheInvalidation(t *testing.T) {
 	t.Run("large all-created batch reloads cached file", func(t *testing.T) {
 		t.Parallel()
 		for _, test := range []struct {
-			name		string
-			eventCount	int
-			eventURI	lsproto.DocumentUri
+			name       string
+			eventCount int
+			eventURI   lsproto.DocumentUri
 		}{
 			{name: "single parent directory", eventURI: "file:///project/src"},
 			{name: "excessive exact file", eventCount: 1001, eventURI: "file:///project/src/helper.ts"},
@@ -141,8 +141,8 @@ func TestBulkCacheInvalidation(t *testing.T) {
 
 				fileEvents := generateFileEvents(test.eventCount, "file:///project/generated/file%d.ts", lsproto.FileChangeTypeCreated)
 				fileEvents = append(fileEvents, &lsproto.FileEvent{
-					Uri:	test.eventURI,
-					Type:	lsproto.FileChangeTypeCreated,
+					Uri:  test.eventURI,
+					Type: lsproto.FileChangeTypeCreated,
 				})
 				session.DidChangeWatchedFiles(context.Background(), fileEvents)
 
@@ -197,8 +197,8 @@ func TestBulkCacheInvalidation(t *testing.T) {
 			t.Parallel()
 			fileEvents := generateFileEvents(1001, "file:///project/generated/file%d.ts", lsproto.FileChangeTypeCreated)
 			fileEvents = append(fileEvents, &lsproto.FileEvent{
-				Uri:	"file:///project/src/rootFile.ts",
-				Type:	lsproto.FileChangeTypeCreated,
+				Uri:  "file:///project/src/rootFile.ts",
+				Type: lsproto.FileChangeTypeCreated,
 			})
 			test(t, fileEvents, true)
 		})
@@ -259,7 +259,7 @@ func TestBulkCacheInvalidation(t *testing.T) {
 		t.Parallel()
 		test := func(t *testing.T, fileEvents []*lsproto.FileEvent, expectConfigDiscovery bool, testName string) {
 			files := map[string]any{
-				"/project/src/index.ts": `console.log("test");`,	// No tsconfig initially
+				"/project/src/index.ts": `console.log("test");`, // No tsconfig initially
 			}
 			session, utils := projecttestutil.Setup(files)
 
@@ -311,8 +311,8 @@ func TestBulkCacheInvalidation(t *testing.T) {
 			fileEvents := generateFileEvents(1001, "file:///project/src/generated/file%d.ts", lsproto.FileChangeTypeCreated)
 			// Presence of any tsconfig.json file event triggers rediscovery for config for all open files
 			fileEvents = append(fileEvents, &lsproto.FileEvent{
-				Uri:	lsproto.DocumentUri("file:///project/src/generated/tsconfig.json"),
-				Type:	lsproto.FileChangeTypeCreated,
+				Uri:  lsproto.DocumentUri("file:///project/src/generated/tsconfig.json"),
+				Type: lsproto.FileChangeTypeCreated,
 			})
 			test(t, fileEvents, true, "non-node_modules changes should clear config cache")
 		})
@@ -322,7 +322,7 @@ func TestBulkCacheInvalidation(t *testing.T) {
 	t.Run("excessive changes in dist folder do not invalidate", func(t *testing.T) {
 		t.Parallel()
 		files := map[string]any{
-			"/project/src/index.ts": `console.log("test");`,	// No tsconfig initially
+			"/project/src/index.ts": `console.log("test");`, // No tsconfig initially
 		}
 		session, utils := projecttestutil.Setup(files)
 
@@ -382,7 +382,7 @@ func TestBulkCacheInvalidation(t *testing.T) {
 				"files": [],
 				"references": [{ "path": "./app" }]
 			}`,
-			"/project/app/main.ts":	`export const main = 1;`,
+			"/project/app/main.ts": `export const main = 1;`,
 		}
 
 		session, utils := projecttestutil.Setup(files)
@@ -406,8 +406,8 @@ func TestBulkCacheInvalidation(t *testing.T) {
 		// whose commandLine is nil -- and used to crash.
 		fileEvents := generateFileEvents(1001, "file:///project/app/generated/file%d.ts", lsproto.FileChangeTypeCreated)
 		fileEvents = append(fileEvents, &lsproto.FileEvent{
-			Uri:	"file:///project/newdir/tsconfig.json",
-			Type:	lsproto.FileChangeTypeCreated,
+			Uri:  "file:///project/newdir/tsconfig.json",
+			Type: lsproto.FileChangeTypeCreated,
 		})
 		session.DidChangeWatchedFiles(context.Background(), fileEvents)
 		_, err = session.GetLanguageService(context.Background(), "file:///project/app/main.ts")
@@ -420,8 +420,8 @@ func generateFileEvents(count int, pathTemplate string, changeType lsproto.FileC
 	var events []*lsproto.FileEvent
 	for i := range count {
 		events = append(events, &lsproto.FileEvent{
-			Uri:	lsproto.DocumentUri(fmt.Sprintf(pathTemplate, i)),
-			Type:	changeType,
+			Uri:  lsproto.DocumentUri(fmt.Sprintf(pathTemplate, i)),
+			Type: changeType,
 		})
 	}
 	return events

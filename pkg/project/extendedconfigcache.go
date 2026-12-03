@@ -8,17 +8,17 @@ import (
 )
 
 type ExtendedConfigParseArgs struct {
-	FileName	tspath.RootedFilePath
-	Content		string
-	FS		FileSource
-	ConfigFS	vfs.FS
-	ResolutionStack	[]tspath.PathKey
-	Cache		tsoptions.ExtendedConfigCache
+	FileName        tspath.RootedFilePath
+	Content         string
+	FS              FileSource
+	ConfigFS        vfs.FS
+	ResolutionStack []tspath.PathKey
+	Cache           tsoptions.ExtendedConfigCache
 }
 
 type ExtendedConfigCacheEntry struct {
 	*tsoptions.ExtendedConfigCacheEntry
-	Hash	xxh3.Uint128
+	Hash xxh3.Uint128
 }
 
 type ExtendedConfigCache = OwnerCache[tspath.PathKey, *ExtendedConfigCacheEntry, ExtendedConfigParseArgs]

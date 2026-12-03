@@ -53,10 +53,10 @@ func (l *LanguageService) ProvideLinkedEditingRange(ctx context.Context, params 
 		return lsproto.LinkedEditingRangeResponse{
 			LinkedEditingRanges: &lsproto.LinkedEditingRanges{
 				Ranges: []lsproto.Range{
-					{Start: openLineChar, End: openLineChar},	// only return start position for opening tag since the length of a fragment is always 3 and it is unlikely user will type in the middle of a fragment tag
+					{Start: openLineChar, End: openLineChar}, // only return start position for opening tag since the length of a fragment is always 3 and it is unlikely user will type in the middle of a fragment tag
 					{Start: closeLineChar, End: closeLineChar},
 				},
-				WordPattern:	jsxTagWordPattern,
+				WordPattern: jsxTagWordPattern,
 			},
 		}, nil
 	} else {
@@ -109,7 +109,7 @@ func (l *LanguageService) ProvideLinkedEditingRange(ctx context.Context, params 
 					openRange,
 					closeRange,
 				},
-				WordPattern:	jsxTagWordPattern,
+				WordPattern: jsxTagWordPattern,
 			},
 		}, nil
 	}

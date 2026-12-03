@@ -21,37 +21,37 @@ f("/*2*/`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "1", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"Option 1",
+					Label: "Option 1",
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"Option 1",
-							Range:		f.Ranges()[0].LSRange,
+							NewText: "Option 1",
+							Range:   f.Ranges()[0].LSRange,
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"Option 2",
+					Label: "Option 2",
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"Option 2",
-							Range:		f.Ranges()[0].LSRange,
+							NewText: "Option 2",
+							Range:   f.Ranges()[0].LSRange,
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"Option 3",
+					Label: "Option 3",
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"Option 3",
-							Range:		f.Ranges()[0].LSRange,
+							NewText: "Option 3",
+							Range:   f.Ranges()[0].LSRange,
 						},
 					},
 				},
@@ -59,37 +59,37 @@ f("/*2*/`
 		},
 	})
 	f.VerifyCompletions(t, "2", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"Option 1",
+					Label: "Option 1",
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"Option 1",
-							Range:		f.Ranges()[1].LSRange,
+							NewText: "Option 1",
+							Range:   f.Ranges()[1].LSRange,
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"Option 2",
+					Label: "Option 2",
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"Option 2",
-							Range:		f.Ranges()[1].LSRange,
+							NewText: "Option 2",
+							Range:   f.Ranges()[1].LSRange,
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"Option 3",
+					Label: "Option 3",
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"Option 3",
-							Range:		f.Ranges()[1].LSRange,
+							NewText: "Option 3",
+							Range:   f.Ranges()[1].LSRange,
 						},
 					},
 				},

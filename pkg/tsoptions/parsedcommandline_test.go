@@ -21,29 +21,29 @@ func TestParsedCommandLine(t *testing.T) {
 		noFilesFS := vfstest.FromMap(noFiles, tspath.CaseSensitive)
 
 		files := map[string]string{
-			"/dev/a.ts":		"",
-			"/dev/a.d.ts":		"",
-			"/dev/a.js":		"",
-			"/dev/b.ts":		"",
-			"/dev/b.js":		"",
-			"/dev/c.d.ts":		"",
-			"/dev/z/a.ts":		"",
-			"/dev/z/abz.ts":	"",
-			"/dev/z/aba.ts":	"",
-			"/dev/z/b.ts":		"",
-			"/dev/z/bbz.ts":	"",
-			"/dev/z/bba.ts":	"",
-			"/dev/x/a.ts":		"",
-			"/dev/x/aa.ts":		"",
-			"/dev/x/b.ts":		"",
-			"/dev/x/y/a.ts":	"",
-			"/dev/x/y/b.ts":	"",
-			"/dev/js/a.js":		"",
-			"/dev/js/b.js":		"",
-			"/dev/js/d.min.js":	"",
-			"/dev/js/ab.min.js":	"",
-			"/ext/ext.ts":		"",
-			"/ext/b/a..b.ts":	"",
+			"/dev/a.ts":         "",
+			"/dev/a.d.ts":       "",
+			"/dev/a.js":         "",
+			"/dev/b.ts":         "",
+			"/dev/b.js":         "",
+			"/dev/c.d.ts":       "",
+			"/dev/z/a.ts":       "",
+			"/dev/z/abz.ts":     "",
+			"/dev/z/aba.ts":     "",
+			"/dev/z/b.ts":       "",
+			"/dev/z/bbz.ts":     "",
+			"/dev/z/bba.ts":     "",
+			"/dev/x/a.ts":       "",
+			"/dev/x/aa.ts":      "",
+			"/dev/x/b.ts":       "",
+			"/dev/x/y/a.ts":     "",
+			"/dev/x/y/b.ts":     "",
+			"/dev/js/a.js":      "",
+			"/dev/js/b.js":      "",
+			"/dev/js/d.min.js":  "",
+			"/dev/js/ab.min.js": "",
+			"/ext/ext.ts":       "",
+			"/ext/b/a..b.ts":    "",
 		}
 
 		assertMatches := func(t *testing.T, parsedCommandLine *tsoptions.ParsedCommandLine, files map[string]string, matches []string) {
@@ -293,8 +293,8 @@ func TestParsedCommandLine(t *testing.T) {
 		// "other/outside.ts" is not under rootDir, so computing the common source
 		// directory must not append a "not under rootDir" diagnostic to Errors.
 		fs := tsoptionstest.NewVFS(map[string]string{
-			"/dev/src/index.ts":		"",
-			"/dev/other/outside.ts":	"",
+			"/dev/src/index.ts":     "",
+			"/dev/other/outside.ts": "",
 		}, tspath.CaseSensitive)
 		parsedCommandLine := tsoptions.ParseJsonSourceFileConfigFileContent(
 			tsoptions.NewTsconfigSourceFileFromFilePath(

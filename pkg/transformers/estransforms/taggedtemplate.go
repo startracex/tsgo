@@ -14,9 +14,9 @@ var newlineNormalizer = strings.NewReplacer("\r\n", "\n", "\r", "\n")
 
 type taggedTemplateTransformer struct {
 	transformers.Transformer
-	currentSourceFile	*ast.SourceFile
+	currentSourceFile *ast.SourceFile
 
-	taggedTemplateStringDeclarations	[]*ast.Node
+	taggedTemplateStringDeclarations []*ast.Node
 }
 
 func newTaggedTemplateLiftRestrictionTransformer(opts *transformers.TransformOptions) *transformers.Transformer {
@@ -48,7 +48,7 @@ func (tx *taggedTemplateTransformer) visitSourceFile(node *ast.SourceFile) *ast.
 		statements := append(
 			slices.Clip(visitedSourceFile.Statements.Nodes),
 			tx.Factory().NewVariableStatement(
-				nil,	/*modifiers*/
+				nil, /*modifiers*/
 				tx.Factory().NewVariableDeclarationList(
 					tx.Factory().NewNodeList(tx.taggedTemplateStringDeclarations),
 					ast.NodeFlagsNone,
@@ -79,7 +79,7 @@ func (tx *taggedTemplateTransformer) processTaggedTemplateExpression(node *ast.T
 	f := tx.Factory()
 
 	// Build up the template arguments and the raw and cooked strings for the template.
-	templateArguments := []*ast.Node{nil}	// placeholder for the template object
+	templateArguments := []*ast.Node{nil} // placeholder for the template object
 	var cookedStrings []*ast.Node
 	var rawStrings []*ast.Node
 

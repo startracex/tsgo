@@ -38,13 +38,13 @@ declare module './thing' {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Implement interface 'Parts'",
+		Description: "Implement interface 'Parts'",
 		NewFileContent: `import { Event } from '../event/event';
 import { Parts } from './parts';
 export class Extended implements Parts {
     options: Event;
 }`,
-		Index:			0,
-		UserPreferences:	&lsutil.UserPreferences{AutoImportFileExcludePatterns: []string{"src/thing.ts"}},
+		Index:           0,
+		UserPreferences: &lsutil.UserPreferences{AutoImportFileExcludePatterns: []string{"src/thing.ts"}},
 	})
 }

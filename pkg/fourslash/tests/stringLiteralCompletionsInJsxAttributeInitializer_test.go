@@ -25,10 +25,10 @@ const a5 = <Foo b={"somethingelse"} c={0} /*5*/ />`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, []string{"1", "2"}, &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
@@ -37,10 +37,10 @@ const a5 = <Foo b={"somethingelse"} c={0} /*5*/ />`
 		},
 	})
 	f.VerifyCompletions(t, []string{"3", "4"}, &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Excludes: []string{
@@ -49,10 +49,10 @@ const a5 = <Foo b={"somethingelse"} c={0} /*5*/ />`
 		},
 	})
 	f.VerifyCompletions(t, []string{"5"}, &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Excludes: []string{
@@ -81,30 +81,30 @@ const b = <Foo value=[|"/*container*/"|] />;
 	}
 	verify := func(marker string, items ...fourslash.CompletionsExpectedItem) {
 		f.VerifyCompletions(t, marker, &fourslash.CompletionsExpectedList{
-			IsIncomplete:	false,
+			IsIncomplete: false,
 			ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-				CommitCharacters:	&DefaultCommitCharacters,
-				EditRange:		Ignored,
+				CommitCharacters: &DefaultCommitCharacters,
+				EditRange:        Ignored,
 			},
-			Items:	&fourslash.CompletionsExpectedItems{Includes: items},
+			Items: &fourslash.CompletionsExpectedItems{Includes: items},
 		})
 	}
 	verify("raw", &lsproto.CompletionItem{
-		Label:		`a'b&c\z`,
-		TextEdit:	textEdit(f.Ranges()[0].LSRange, `a'b&c\z`),
+		Label:    `a'b&c\z`,
+		TextEdit: textEdit(f.Ranges()[0].LSRange, `a'b&c\z`),
 	})
 	verify("container",
 		&lsproto.CompletionItem{
-			Label:		`a"b`,
-			InsertText:	new(`{"a\"b"}`),
-			FilterText:	new(`"a"b`),
-			TextEdit:	textEdit(f.Ranges()[1].LSRange, `{"a\"b"}`),
+			Label:      `a"b`,
+			InsertText: new(`{"a\"b"}`),
+			FilterText: new(`"a"b`),
+			TextEdit:   textEdit(f.Ranges()[1].LSRange, `{"a\"b"}`),
 		},
 		&lsproto.CompletionItem{
-			Label:		`&amp;`,
-			InsertText:	new(`{"&amp;"}`),
-			FilterText:	new(`"&amp;`),
-			TextEdit:	textEdit(f.Ranges()[1].LSRange, `{"&amp;"}`),
+			Label:      `&amp;`,
+			InsertText: new(`{"&amp;"}`),
+			FilterText: new(`"&amp;`),
+			TextEdit:   textEdit(f.Ranges()[1].LSRange, `{"&amp;"}`),
 		},
 	)
 }
@@ -121,9 +121,9 @@ const b = <Foo count=/*count*/ />;
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	for _, test := range []struct {
-		marker		string
-		label		string
-		insertText	string
+		marker     string
+		label      string
+		insertText string
 	}{
 		{"value", `"a'b&c\\z"`, `"a'b&c\z"`},
 		{"value", `"a\"b"`, `'a"b'`},
@@ -135,12 +135,12 @@ const b = <Foo count=/*count*/ />;
 			item.InsertText = &test.insertText
 		}
 		f.VerifyCompletions(t, test.marker, &fourslash.CompletionsExpectedList{
-			IsIncomplete:	false,
+			IsIncomplete: false,
 			ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-				CommitCharacters:	&DefaultCommitCharacters,
-				EditRange:		Ignored,
+				CommitCharacters: &DefaultCommitCharacters,
+				EditRange:        Ignored,
 			},
-			Items:	&fourslash.CompletionsExpectedItems{Includes: []fourslash.CompletionsExpectedItem{item}},
+			Items: &fourslash.CompletionsExpectedItems{Includes: []fourslash.CompletionsExpectedItem{item}},
 		})
 	}
 }
@@ -157,17 +157,17 @@ const b = <Foo value=/*initializer*/ />;
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "quoted", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		`\ud800`,
-					InsertText:	new(`{"\uD800"}`),
-					FilterText:	new(`"\ud800`),
+					Label:      `\ud800`,
+					InsertText: new(`{"\uD800"}`),
+					FilterText: new(`"\ud800`),
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{NewText: `{"\uD800"}`, Range: f.Ranges()[0].LSRange},
 					},
@@ -176,17 +176,17 @@ const b = <Foo value=/*initializer*/ />;
 		},
 	})
 	f.VerifyCompletions(t, "initializer", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:			`"\ud800"`,
-					InsertText:		new(`{"\uD800"}`),
-					CommitCharacters:	&[]string{},
+					Label:            `"\ud800"`,
+					InsertText:       new(`{"\uD800"}`),
+					CommitCharacters: &[]string{},
 				},
 			},
 		},

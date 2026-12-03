@@ -31,43 +31,43 @@ import {} from "foo/dir//*1*/";
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "0", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"a",
-					Kind:	new(lsproto.CompletionItemKindFile),
-					Detail:	new("a.ts"),
+					Label:  "a",
+					Kind:   new(lsproto.CompletionItemKindFile),
+					Detail: new("a.ts"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"b",
-					Kind:	new(lsproto.CompletionItemKindFile),
-					Detail:	new("b.ts"),
+					Label:  "b",
+					Kind:   new(lsproto.CompletionItemKindFile),
+					Detail: new("b.ts"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"dir",
-					Kind:	new(lsproto.CompletionItemKindFolder),
-					Detail:	new("dir"),
+					Label:  "dir",
+					Kind:   new(lsproto.CompletionItemKindFolder),
+					Detail: new("dir"),
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, "1", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"x",
-					Kind:	new(lsproto.CompletionItemKindFile),
-					Detail:	new("x.ts"),
+					Label:  "x",
+					Kind:   new(lsproto.CompletionItemKindFile),
+					Detail: new("x.ts"),
 				},
 			},
 		},

@@ -66,8 +66,8 @@ func requireKqueueDescriptorClosed(t *testing.T, fd int) {
 	}
 }
 
-func TestKqueueReplacedFileDescriptorLifetime(t *testing.T) {	//nolint:paralleltest // Controls descriptor reuse within this process.
-	for _, shutdown := range []bool{false, true} {	//nolint:paralleltest // Controls descriptor reuse within this process.
+func TestKqueueReplacedFileDescriptorLifetime(t *testing.T) { //nolint:paralleltest // Controls descriptor reuse within this process.
+	for _, shutdown := range []bool{false, true} { //nolint:paralleltest // Controls descriptor reuse within this process.
 		name := "close-watch"
 		if shutdown {
 			name = "shutdown"
@@ -142,8 +142,8 @@ func TestKqueueReplacedFileDescriptorLifetime(t *testing.T) {	//nolint:parallelt
 	}
 }
 
-func TestKqueueRootReplacementDescriptorLifetime(t *testing.T) {	//nolint:paralleltest // Controls descriptor reuse within this process.
-	for _, rename := range []bool{false, true} {	//nolint:paralleltest // Controls descriptor reuse within this process.
+func TestKqueueRootReplacementDescriptorLifetime(t *testing.T) { //nolint:paralleltest // Controls descriptor reuse within this process.
+	for _, rename := range []bool{false, true} { //nolint:paralleltest // Controls descriptor reuse within this process.
 		name := "delete"
 		if rename {
 			name = "rename"
@@ -285,7 +285,7 @@ func TestKqueueUnopenedRecursiveEntryRemoval(t *testing.T) {
 	expectContains(t, rec, EventUpdate, link)
 }
 
-func TestKqueueReplacementWatchBeforeParentDispatch(t *testing.T) {	//nolint:paralleltest // Locates descriptors to control kernel event delivery.
+func TestKqueueReplacementWatchBeforeParentDispatch(t *testing.T) { //nolint:paralleltest // Locates descriptors to control kernel event delivery.
 	w, impl := newTestKqueueWatcher(t)
 	_, _ = subscribeFor(t, newTmpDir(t), w)
 	root := newTmpDir(t)

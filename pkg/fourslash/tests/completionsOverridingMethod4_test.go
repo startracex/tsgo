@@ -42,24 +42,24 @@ class Gossip extends Secret {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "a", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"hint",
-					InsertText:	new("protected hint(): string {\n}"),
-					FilterText:	new("hint"),
-					SortText:	new(string(ls.SortTextLocationPriority)),
+					Label:      "hint",
+					InsertText: new("protected hint(): string {\n}"),
+					FilterText: new("hint"),
+					SortText:   new(string(ls.SortTextLocationPriority)),
 				},
 				&lsproto.CompletionItem{
-					Label:		"refuse",
-					InsertText:	new("public refuse(): string {\n}"),
-					FilterText:	new("refuse"),
-					SortText:	new(string(ls.SortTextLocationPriority)),
+					Label:      "refuse",
+					InsertText: new("public refuse(): string {\n}"),
+					FilterText: new("refuse"),
+					SortText:   new(string(ls.SortTextLocationPriority)),
 				},
 			},
 			Excludes: []string{
@@ -67,6 +67,6 @@ class Gossip extends Secret {
 				"#secret",
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
+		UserPreferences: &lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
 	})
 }

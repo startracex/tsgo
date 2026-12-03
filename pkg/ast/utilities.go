@@ -15,10 +15,10 @@ import (
 // Atomic ids
 
 var (
-	nextNodeId		atomic.Uint64
-	nextSymbolId		atomic.Uint64
-	nextNodeBlockId		atomic.Uint64
-	nextSymbolBlockId	atomic.Uint64
+	nextNodeId        atomic.Uint64
+	nextSymbolId      atomic.Uint64
+	nextNodeBlockId   atomic.Uint64
+	nextSymbolBlockId atomic.Uint64
 )
 
 func GetNodeId(node *Node) NodeId {
@@ -46,13 +46,13 @@ func GetSymbolId(symbol *Symbol) SymbolId {
 }
 
 const (
-	BlockIdOffset	= 0x1_0000_0000_0000
-	BlockIdSize	= core.LinkPageSize
+	BlockIdOffset = 0x1_0000_0000_0000
+	BlockIdSize   = core.LinkPageSize
 )
 
 type NodeIdGenerator struct {
-	nextId	uint64
-	lastId	uint64
+	nextId uint64
+	lastId uint64
 }
 
 func (a *NodeIdGenerator) GetNodeId(node *Node) NodeId {
@@ -72,8 +72,8 @@ func (a *NodeIdGenerator) GetNodeId(node *Node) NodeId {
 }
 
 type SymbolIdGenerator struct {
-	nextId	uint64
-	lastId	uint64
+	nextId uint64
+	lastId uint64
 }
 
 func (a *SymbolIdGenerator) GetSymbolId(symbol *Symbol) SymbolId {
@@ -423,9 +423,9 @@ func IsOptionalChainRoot(node *Expression) bool {
 //     the end of the chain starting at `a?.`)
 func IsOutermostOptionalChain(node *Expression) bool {
 	parent := node.Parent
-	return !IsOptionalChain(parent) ||	// cases 1, 2, and 3
-		IsOptionalChainRoot(parent) ||	// case 4
-		node != parent.Expression()	// case 5
+	return !IsOptionalChain(parent) || // cases 1, 2, and 3
+		IsOptionalChainRoot(parent) || // case 4
+		node != parent.Expression() // case 5
 }
 
 // Determines whether a node is the expression preceding an optional chain (i.e. `a` in `a?.b`).
@@ -819,19 +819,19 @@ func IsPrologueDirective(node *Node) bool {
 type OuterExpressionKinds uint16
 
 const (
-	OEKParentheses						OuterExpressionKinds	= 1 << 0
-	OEKTypeAssertions					OuterExpressionKinds	= 1 << 1
-	OEKNonNullAssertions					OuterExpressionKinds	= 1 << 2
-	OEKPartiallyEmittedExpressions				OuterExpressionKinds	= 1 << 3
-	OEKExpressionsWithTypeArguments				OuterExpressionKinds	= 1 << 4
-	OEKSatisfies						OuterExpressionKinds	= 1 << 5
-	OEKExcludeJSDocTypeAssertion				OuterExpressionKinds	= 1 << 6
-	OEKAssignments						OuterExpressionKinds	= 1 << 7
-	OEKComma						OuterExpressionKinds	= 1 << 8
-	OEKAssertions									= OEKTypeAssertions | OEKNonNullAssertions | OEKSatisfies
-	OEKAll										= OEKParentheses | OEKAssertions | OEKPartiallyEmittedExpressions | OEKExpressionsWithTypeArguments
-	OEKAllExceptAssertionsOrExpressionsWithTypeArguments				= OEKAll &^ OEKAssertions &^ OEKExpressionsWithTypeArguments
-	OEKExpressionTypePassthrough							= OEKParentheses | OEKAssignments | OEKComma
+	OEKParentheses                                       OuterExpressionKinds = 1 << 0
+	OEKTypeAssertions                                    OuterExpressionKinds = 1 << 1
+	OEKNonNullAssertions                                 OuterExpressionKinds = 1 << 2
+	OEKPartiallyEmittedExpressions                       OuterExpressionKinds = 1 << 3
+	OEKExpressionsWithTypeArguments                      OuterExpressionKinds = 1 << 4
+	OEKSatisfies                                         OuterExpressionKinds = 1 << 5
+	OEKExcludeJSDocTypeAssertion                         OuterExpressionKinds = 1 << 6
+	OEKAssignments                                       OuterExpressionKinds = 1 << 7
+	OEKComma                                             OuterExpressionKinds = 1 << 8
+	OEKAssertions                                                             = OEKTypeAssertions | OEKNonNullAssertions | OEKSatisfies
+	OEKAll                                                                    = OEKParentheses | OEKAssertions | OEKPartiallyEmittedExpressions | OEKExpressionsWithTypeArguments
+	OEKAllExceptAssertionsOrExpressionsWithTypeArguments                      = OEKAll &^ OEKAssertions &^ OEKExpressionsWithTypeArguments
+	OEKExpressionTypePassthrough                                              = OEKParentheses | OEKAssignments | OEKComma
 )
 
 // Determines whether node is an "outer expression" of the provided kinds
@@ -925,8 +925,8 @@ func newParentInChildrenSetter() func(node *Node) bool {
 	// Consolidate state into one allocation.
 	// Similar to https://go.dev/cl/552375.
 	var state struct {
-		parent	*Node
-		visit	func(*Node) bool
+		parent *Node
+		visit  func(*Node) bool
 	}
 
 	state.visit = func(node *Node) bool {
@@ -998,7 +998,7 @@ func FindAncestorKind(node *Node, kind Kind) *Node {
 type FindAncestorResult int32
 
 const (
-	FindAncestorFalse	FindAncestorResult	= iota
+	FindAncestorFalse FindAncestorResult = iota
 	FindAncestorTrue
 	FindAncestorQuit
 )
@@ -1572,7 +1572,7 @@ func GetAssignedName(node *Node) *Node {
 type JSDeclarationKind int
 
 const (
-	JSDeclarationKindNone	JSDeclarationKind	= iota
+	JSDeclarationKindNone JSDeclarationKind = iota
 	// module.exports = expr, except for module.exports = exports
 	JSDeclarationKindModuleExports
 	// exports.name = expr
@@ -2306,11 +2306,11 @@ func IsBlockScope(node *Node, parentNode *Node) bool {
 type SemanticMeaning int32
 
 const (
-	SemanticMeaningNone		SemanticMeaning	= 0
-	SemanticMeaningValue		SemanticMeaning	= 1 << 0
-	SemanticMeaningType		SemanticMeaning	= 1 << 1
-	SemanticMeaningNamespace	SemanticMeaning	= 1 << 2
-	SemanticMeaningAll		SemanticMeaning	= SemanticMeaningValue | SemanticMeaningType | SemanticMeaningNamespace
+	SemanticMeaningNone      SemanticMeaning = 0
+	SemanticMeaningValue     SemanticMeaning = 1 << 0
+	SemanticMeaningType      SemanticMeaning = 1 << 1
+	SemanticMeaningNamespace SemanticMeaning = 1 << 2
+	SemanticMeaningAll       SemanticMeaning = SemanticMeaningValue | SemanticMeaningType | SemanticMeaningNamespace
 )
 
 func GetMeaningFromDeclaration(node *Node) SemanticMeaning {
@@ -2428,7 +2428,7 @@ func popAncestor(ancestors []*Node, node *Node) ([]*Node, *Node) {
 type ModuleInstanceState int32
 
 const (
-	ModuleInstanceStateUnknown	ModuleInstanceState	= iota
+	ModuleInstanceStateUnknown ModuleInstanceState = iota
 	ModuleInstanceStateNonInstantiated
 	ModuleInstanceStateInstantiated
 	ModuleInstanceStateConstEnumOnly
@@ -2918,7 +2918,7 @@ func GetPragmaFromSourceFile(file *SourceFile, name string) *Pragma {
 	if file != nil {
 		for i := range file.Pragmas {
 			if file.Pragmas[i].Name == name {
-				result = &file.Pragmas[i]	// Last one wins
+				result = &file.Pragmas[i] // Last one wins
 			}
 		}
 	}
@@ -3878,14 +3878,14 @@ func HasDecorators(node *Node) bool {
 }
 
 type hasFileNameImpl struct {
-	fileName	tspath.RootedFilePath
-	path		tspath.PathKey
+	fileName tspath.RootedFilePath
+	path     tspath.PathKey
 }
 
 func NewHasFileName(fileName tspath.RootedFilePath, path tspath.PathKey) HasFileName {
 	return &hasFileNameImpl{
-		fileName:	fileName,
-		path:		path,
+		fileName: fileName,
+		path:     path,
 	}
 }
 
@@ -4462,10 +4462,10 @@ func ChildIsDecorated(useLegacyDecorators bool, node *Node, parent *Node) bool {
 }
 
 type AllAccessorDeclarations struct {
-	FirstAccessor	*AccessorDeclaration
-	SecondAccessor	*AccessorDeclaration
-	SetAccessor	*SetAccessorDeclaration
-	GetAccessor	*GetAccessorDeclaration
+	FirstAccessor  *AccessorDeclaration
+	SecondAccessor *AccessorDeclaration
+	SetAccessor    *SetAccessorDeclaration
+	GetAccessor    *GetAccessorDeclaration
 }
 
 func GetAllAccessorDeclarationsForDeclaration(accessor *AccessorDeclaration, declarationsOfSymbol []*Node) AllAccessorDeclarations {
@@ -4511,10 +4511,10 @@ func GetAllAccessorDeclarationsForDeclaration(accessor *AccessorDeclaration, dec
 	}
 
 	return AllAccessorDeclarations{
-		FirstAccessor:	firstAccessor,
-		SecondAccessor:	secondAccessor,
-		SetAccessor:	setAccessor,
-		GetAccessor:	getAccessor,
+		FirstAccessor:  firstAccessor,
+		SecondAccessor: secondAccessor,
+		SetAccessor:    setAccessor,
+		GetAccessor:    getAccessor,
 	}
 }
 

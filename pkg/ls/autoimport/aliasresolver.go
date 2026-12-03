@@ -14,20 +14,20 @@ import (
 )
 
 type pathAndFileName struct {
-	path		tspath.PathKey
-	fileName	tspath.RootedFilePath
+	path     tspath.PathKey
+	fileName tspath.RootedFilePath
 }
 
 type aliasResolver struct {
-	caseSensitivity	tspath.CaseSensitivity
-	host		RegistryCloneHost
-	moduleResolver	module.Resolver
+	caseSensitivity tspath.CaseSensitivity
+	host            RegistryCloneHost
+	moduleResolver  module.Resolver
 
-	rootFiles	[]*ast.SourceFile
+	rootFiles []*ast.SourceFile
 	// symlinks maps from realpath to symlinked path and file name
-	symlinks			map[tspath.PathKey]pathAndFileName
-	onFailedAmbientModuleLookup	func(source ast.HasFileName, moduleName string)
-	resolvedModules			collections.SyncMap[tspath.PathKey, *collections.SyncMap[module.ModeAwareCacheKey, *module.ResolvedModule]]
+	symlinks                    map[tspath.PathKey]pathAndFileName
+	onFailedAmbientModuleLookup func(source ast.HasFileName, moduleName string)
+	resolvedModules             collections.SyncMap[tspath.PathKey, *collections.SyncMap[module.ModeAwareCacheKey, *module.ResolvedModule]]
 }
 
 func newAliasResolver(
@@ -38,12 +38,12 @@ func newAliasResolver(
 	onFailedAmbientModuleLookup func(source ast.HasFileName, moduleName string),
 ) *aliasResolver {
 	r := &aliasResolver{
-		caseSensitivity:		host.FS().CaseSensitivity(),
-		host:				host,
-		moduleResolver:			moduleResolver,
-		rootFiles:			rootFiles,
-		symlinks:			symlinks,
-		onFailedAmbientModuleLookup:	onFailedAmbientModuleLookup,
+		caseSensitivity:             host.FS().CaseSensitivity(),
+		host:                        host,
+		moduleResolver:              moduleResolver,
+		rootFiles:                   rootFiles,
+		symlinks:                    symlinks,
+		onFailedAmbientModuleLookup: onFailedAmbientModuleLookup,
 	}
 	return r
 }

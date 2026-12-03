@@ -14,22 +14,22 @@ import (
 
 type CommonJSModuleTransformer struct {
 	transformers.Transformer
-	topLevelVisitor				*ast.NodeVisitor	// visits statements at top level of a module
-	topLevelNestedVisitor			*ast.NodeVisitor	// visits nested statements at top level of a module
-	discardedValueVisitor			*ast.NodeVisitor	// visits expressions whose values would be discarded at runtime
-	assignmentPatternVisitor		*ast.NodeVisitor	// visits assignment patterns in a destructuring assignment
-	compilerOptions				*core.CompilerOptions
-	resolver				binder.ReferenceResolver
-	getEmitModuleFormatOfFile		func(file ast.HasFileName) core.ModuleKind
-	moduleKind				core.ModuleKind
-	languageVersion				core.ScriptTarget
-	currentSourceFile			*ast.SourceFile
-	currentModuleInfo			*externalModuleInfo
-	parentNode				*ast.Node	// used for ancestor tracking via pushNode/popNode to detect expression identifiers
-	currentNode				*ast.Node	// used for ancestor tracking via pushNode/popNode to detect expression identifiers
-	contentMapperExtensionRewrites		[]tspath.ExtensionRewrite
-	contentMapperExtensionForFileName	func(tspath.RootedFilePath) string
-	caseSensitivity				tspath.CaseSensitivity
+	topLevelVisitor                   *ast.NodeVisitor // visits statements at top level of a module
+	topLevelNestedVisitor             *ast.NodeVisitor // visits nested statements at top level of a module
+	discardedValueVisitor             *ast.NodeVisitor // visits expressions whose values would be discarded at runtime
+	assignmentPatternVisitor          *ast.NodeVisitor // visits assignment patterns in a destructuring assignment
+	compilerOptions                   *core.CompilerOptions
+	resolver                          binder.ReferenceResolver
+	getEmitModuleFormatOfFile         func(file ast.HasFileName) core.ModuleKind
+	moduleKind                        core.ModuleKind
+	languageVersion                   core.ScriptTarget
+	currentSourceFile                 *ast.SourceFile
+	currentModuleInfo                 *externalModuleInfo
+	parentNode                        *ast.Node // used for ancestor tracking via pushNode/popNode to detect expression identifiers
+	currentNode                       *ast.Node // used for ancestor tracking via pushNode/popNode to detect expression identifiers
+	contentMapperExtensionRewrites    []tspath.ExtensionRewrite
+	contentMapperExtensionForFileName func(tspath.RootedFilePath) string
+	caseSensitivity                   tspath.CaseSensitivity
 }
 
 func NewCommonJSModuleTransformer(opts *transformers.TransformOptions) *transformers.Transformer {
@@ -261,26 +261,26 @@ func (tx *CommonJSModuleTransformer) createUnderscoreUnderscoreESModule() *ast.S
 		tx.Factory().NewCallExpression(
 			tx.Factory().NewPropertyAccessExpression(
 				tx.Factory().NewIdentifier("Object"),
-				nil,	/*questionDotToken*/
+				nil, /*questionDotToken*/
 				tx.Factory().NewIdentifier("defineProperty"),
 				ast.NodeFlagsNone,
 			),
-			nil,	/*questionDotToken*/
-			nil,	/*typeArguments*/
+			nil, /*questionDotToken*/
+			nil, /*typeArguments*/
 			tx.Factory().NewNodeList([]*ast.Node{
 				tx.Factory().NewIdentifier("exports"),
 				tx.Factory().NewStringLiteral("__esModule", ast.TokenFlagsNone),
 				tx.Factory().NewObjectLiteralExpression(
 					tx.Factory().NewNodeList([]*ast.Node{
 						tx.Factory().NewPropertyAssignment(
-							nil,	/*modifiers*/
+							nil, /*modifiers*/
 							tx.Factory().NewIdentifier("value"),
-							nil,	/*postfixToken*/
-							nil,	/*typeNode*/
+							nil, /*postfixToken*/
+							nil, /*typeNode*/
 							tx.Factory().NewTrueExpression(),
 						),
 					}),
-					false,	/*multiLine*/
+					false, /*multiLine*/
 				),
 			}),
 			ast.NodeFlagsNone,
@@ -318,7 +318,7 @@ func (tx *CommonJSModuleTransformer) transformCommonJSModule(node *ast.SourceFil
 				if nextId.Kind == ast.KindStringLiteral {
 					left = tx.Factory().NewElementAccessExpression(
 						tx.Factory().NewIdentifier("exports"),
-						nil,	/*questionDotToken*/
+						nil, /*questionDotToken*/
 						tx.Factory().NewStringLiteralFromNode(nextId),
 						ast.NodeFlagsNone,
 					)
@@ -327,7 +327,7 @@ func (tx *CommonJSModuleTransformer) transformCommonJSModule(node *ast.SourceFil
 					tx.EmitContext().SetEmitFlags(name, printer.EFNoSourceMap|printer.EFNoComments)
 					left = tx.Factory().NewPropertyAccessExpression(
 						tx.Factory().NewIdentifier("exports"),
-						nil,	/*questionDotToken*/
+						nil, /*questionDotToken*/
 						name,
 						ast.NodeFlagsNone,
 					)
@@ -395,7 +395,7 @@ func (tx *CommonJSModuleTransformer) appendExportEqualsIfNeeded(statements []*as
 				tx.Factory().NewAssignmentExpression(
 					tx.Factory().NewPropertyAccessExpression(
 						tx.Factory().NewIdentifier("module"),
-						nil,	/*questionDotToken*/
+						nil, /*questionDotToken*/
 						tx.Factory().NewIdentifier("exports"),
 						ast.NodeFlagsNone,
 					),
@@ -604,47 +604,47 @@ func (tx *CommonJSModuleTransformer) createExportExpression(name *ast.ModuleExpo
 		expression = tx.Factory().NewCallExpression(
 			tx.Factory().NewPropertyAccessExpression(
 				tx.Factory().NewIdentifier("Object"),
-				nil,	/*questionDotToken*/
+				nil, /*questionDotToken*/
 				tx.Factory().NewIdentifier("defineProperty"),
 				ast.NodeFlagsNone,
 			),
-			nil,	/*questionDotToken*/
-			nil,	/*typeArguments*/
+			nil, /*questionDotToken*/
+			nil, /*typeArguments*/
 			tx.Factory().NewNodeList([]*ast.Node{
 				tx.Factory().NewIdentifier("exports"),
 				tx.Factory().NewStringLiteralFromNode(name),
 				tx.Factory().NewObjectLiteralExpression(
 					tx.Factory().NewNodeList([]*ast.Node{
 						tx.Factory().NewPropertyAssignment(
-							nil,	/*modifiers*/
+							nil, /*modifiers*/
 							tx.Factory().NewIdentifier("enumerable"),
-							nil,	/*postfixToken*/
-							nil,	/*typeNode*/
+							nil, /*postfixToken*/
+							nil, /*typeNode*/
 							tx.Factory().NewTrueExpression(),
 						),
 						tx.Factory().NewPropertyAssignment(
-							nil,	/*modifiers*/
+							nil, /*modifiers*/
 							tx.Factory().NewIdentifier("get"),
-							nil,	/*postfixToken*/
-							nil,	/*typeNode*/
+							nil, /*postfixToken*/
+							nil, /*typeNode*/
 							tx.Factory().NewFunctionExpression(
-								nil,	/*modifiers*/
-								nil,	/*asteriskToken*/
-								nil,	/*name*/
-								nil,	/*typeParameters*/
+								nil, /*modifiers*/
+								nil, /*asteriskToken*/
+								nil, /*name*/
+								nil, /*typeParameters*/
 								tx.Factory().NewNodeList([]*ast.Node{}),
-								nil,	/*type*/
-								nil,	/*fullSignature*/
+								nil, /*type*/
+								nil, /*fullSignature*/
 								tx.Factory().NewBlock(
 									tx.Factory().NewNodeList([]*ast.Node{
 										tx.Factory().NewReturnStatement(value),
 									}),
-									false,	/*multiLine*/
+									false, /*multiLine*/
 								),
 							),
 						),
 					}),
-					false,	/*multiLine*/
+					false, /*multiLine*/
 				),
 			}),
 			ast.NodeFlagsNone,
@@ -657,7 +657,7 @@ func (tx *CommonJSModuleTransformer) createExportExpression(name *ast.ModuleExpo
 			//  exports["<name>"] = <value>;
 			left = tx.Factory().NewElementAccessExpression(
 				tx.Factory().NewIdentifier("exports"),
-				nil,	/*questionDotToken*/
+				nil, /*questionDotToken*/
 				tx.Factory().NewStringLiteralFromNode(name),
 				ast.NodeFlagsNone,
 			)
@@ -666,7 +666,7 @@ func (tx *CommonJSModuleTransformer) createExportExpression(name *ast.ModuleExpo
 			//  exports.<name> = <value>;
 			left = tx.Factory().NewPropertyAccessExpression(
 				tx.Factory().NewIdentifier("exports"),
-				nil,	/*questionDotToken*/
+				nil, /*questionDotToken*/
 				name.Clone(tx.Factory()),
 				ast.NodeFlagsNone,
 			)
@@ -688,8 +688,8 @@ func (tx *CommonJSModuleTransformer) createRequireCall(node *ast.Node /*ImportDe
 	}
 	return tx.Factory().NewCallExpression(
 		tx.Factory().NewIdentifier("require"),
-		nil,	/*questionDotToken*/
-		nil,	/*typeArguments*/
+		nil, /*questionDotToken*/
+		nil, /*typeArguments*/
 		tx.Factory().NewNodeList(args),
 		ast.NodeFlagsNone,
 	)
@@ -730,8 +730,8 @@ func (tx *CommonJSModuleTransformer) visitTopLevelImportDeclaration(node *ast.Im
 			variables,
 			tx.Factory().NewVariableDeclaration(
 				namespaceDeclaration.Name().Clone(tx.Factory()),
-				nil,	/*exclamationToken*/
-				nil,	/*type*/
+				nil, /*exclamationToken*/
+				nil, /*type*/
 				tx.getHelperExpressionForImport(node, tx.createRequireCall(node.AsNode())),
 			),
 		)
@@ -744,8 +744,8 @@ func (tx *CommonJSModuleTransformer) visitTopLevelImportDeclaration(node *ast.Im
 			variables,
 			tx.Factory().NewVariableDeclaration(
 				tx.Factory().NewGeneratedNameForNode(node.AsNode()),
-				nil,	/*exclamationToken*/
-				nil,	/*type*/
+				nil, /*exclamationToken*/
+				nil, /*type*/
 				tx.getHelperExpressionForImport(node, tx.createRequireCall(node.AsNode())),
 			),
 		)
@@ -755,8 +755,8 @@ func (tx *CommonJSModuleTransformer) visitTopLevelImportDeclaration(node *ast.Im
 				variables,
 				tx.Factory().NewVariableDeclaration(
 					namespaceDeclaration.Name().Clone(tx.Factory()),
-					nil,	/*exclamationToken*/
-					nil,	/*type*/
+					nil, /*exclamationToken*/
+					nil, /*type*/
 					tx.Factory().NewGeneratedNameForNode(node.AsNode()),
 				),
 			)
@@ -764,7 +764,7 @@ func (tx *CommonJSModuleTransformer) visitTopLevelImportDeclaration(node *ast.Im
 	}
 
 	varStatement := tx.Factory().NewVariableStatement(
-		nil,	/*modifiers*/
+		nil, /*modifiers*/
 		tx.Factory().NewVariableDeclarationList(
 			tx.Factory().NewNodeList(variables),
 			ast.NodeFlagsConst,
@@ -792,7 +792,7 @@ func (tx *CommonJSModuleTransformer) visitTopLevelImportEqualsDeclaration(node *
 				node.Name(),
 				tx.createRequireCall(node.AsNode()),
 				&node.Loc,
-				false,	/*liveBinding*/
+				false, /*liveBinding*/
 			),
 		)
 
@@ -802,13 +802,13 @@ func (tx *CommonJSModuleTransformer) visitTopLevelImportEqualsDeclaration(node *
 	} else {
 		// import m = require("mod");
 		statement := tx.Factory().NewVariableStatement(
-			nil,	/*modifiers*/
+			nil, /*modifiers*/
 			tx.Factory().NewVariableDeclarationList(
 				tx.Factory().NewNodeList([]*ast.VariableDeclarationNode{
 					tx.Factory().NewVariableDeclaration(
 						node.Name().Clone(tx.Factory()),
-						nil,	/*exclamationToken*/
-						nil,	/*typeNode*/
+						nil, /*exclamationToken*/
+						nil, /*typeNode*/
 						tx.createRequireCall(node.AsNode()),
 					),
 				}),
@@ -836,13 +836,13 @@ func (tx *CommonJSModuleTransformer) visitTopLevelExportDeclaration(node *ast.Ex
 		// export { x, y } from "mod";
 		var statements []*ast.Statement
 		varStatement := tx.Factory().NewVariableStatement(
-			nil,	/*modifiers*/
+			nil, /*modifiers*/
 			tx.Factory().NewVariableDeclarationList(
 				tx.Factory().NewNodeList([]*ast.VariableDeclarationNode{
 					tx.Factory().NewVariableDeclaration(
 						generatedName,
-						nil,	/*exclamationToken*/
-						nil,	/*type*/
+						nil, /*exclamationToken*/
+						nil, /*type*/
 						tx.createRequireCall(node.AsNode()),
 					),
 				}),
@@ -881,8 +881,8 @@ func (tx *CommonJSModuleTransformer) visitTopLevelExportDeclaration(node *ast.Ex
 				tx.createExportExpression(
 					exportName,
 					exportedValue,
-					nil,	/*location*/
-					true,	/*liveBinding*/
+					nil,  /*location*/
+					true, /*liveBinding*/
 				),
 			)
 			tx.EmitContext().SetOriginal(statement, specifier.AsNode())
@@ -909,8 +909,8 @@ func (tx *CommonJSModuleTransformer) visitTopLevelExportDeclaration(node *ast.Ex
 					node,
 					tx.createRequireCall(node.AsNode()),
 				),
-				nil,	/*location*/
-				false,	/*liveBinding*/
+				nil,   /*location*/
+				false, /*liveBinding*/
 			),
 		)
 		tx.EmitContext().SetOriginal(statement, node.AsNode())
@@ -935,9 +935,9 @@ func (tx *CommonJSModuleTransformer) visitTopLevelExportAssignment(node *ast.Exp
 	return tx.createExportStatement(
 		tx.Factory().NewIdentifier("default"),
 		tx.Visitor().VisitNode(node.Expression),
-		&node.Loc,	/*location*/
-		true,		/*allowComments*/
-		false,		/*liveBinding*/
+		&node.Loc, /*location*/
+		true,      /*allowComments*/
+		false,     /*liveBinding*/
 	)
 }
 
@@ -948,10 +948,10 @@ func (tx *CommonJSModuleTransformer) visitTopLevelFunctionDeclaration(node *ast.
 			transformers.ExtractModifiers(tx.EmitContext(), node.Modifiers(), ^ast.ModifierFlagsExportDefault),
 			node.AsteriskToken,
 			tx.Factory().GetDeclarationName(node.AsNode()),
-			nil,	/*typeParameters*/
+			nil, /*typeParameters*/
 			tx.Visitor().VisitNodes(node.Parameters),
-			nil,	/*type*/
-			nil,	/*fullSignature*/
+			nil, /*type*/
+			nil, /*fullSignature*/
 			tx.Visitor().VisitNode(node.Body),
 		)
 	} else {
@@ -966,7 +966,7 @@ func (tx *CommonJSModuleTransformer) visitTopLevelClassDeclaration(node *ast.Cla
 			node,
 			tx.Visitor().VisitModifiers(transformers.ExtractModifiers(tx.EmitContext(), node.Modifiers(), ^ast.ModifierFlagsExportDefault)),
 			tx.Factory().GetDeclarationName(node.AsNode()),
-			nil,	/*typeParameters*/
+			nil, /*typeParameters*/
 			tx.Visitor().VisitNodes(node.HeritageClauses),
 			tx.Visitor().VisitNodes(node.Members),
 		))
@@ -1047,13 +1047,13 @@ func (tx *CommonJSModuleTransformer) visitTopLevelVariableStatement(node *ast.Va
 					variable = tx.Factory().UpdateVariableDeclaration(
 						v,
 						v.Name(),
-						nil,	/*exclamationToken*/
-						nil,	/*type*/
+						nil, /*exclamationToken*/
+						nil, /*type*/
 						tx.createExportExpression(
 							v.Name(),
 							tx.Visitor().VisitNode(v.Initializer),
 							nil,
-							false,	/*liveBinding*/
+							false, /*liveBinding*/
 						),
 					)
 				}
@@ -1071,7 +1071,7 @@ func (tx *CommonJSModuleTransformer) visitTopLevelVariableStatement(node *ast.Va
 
 				propertyAccess := tx.Factory().NewPropertyAccessExpression(
 					tx.Factory().NewIdentifier("exports"),
-					nil,	/*questionDotToken*/
+					nil, /*questionDotToken*/
 					v.Name(),
 					ast.NodeFlagsNone,
 				)
@@ -1130,7 +1130,7 @@ func (tx *CommonJSModuleTransformer) transformInitializedVariable(node *ast.Vari
 	}
 	propertyAccess := tx.Factory().NewPropertyAccessExpression(
 		tx.Factory().NewIdentifier("exports"),
-		nil,	/*questionDotToken*/
+		nil, /*questionDotToken*/
 		name,
 		ast.NodeFlagsNone,
 	)
@@ -1172,7 +1172,7 @@ func (tx *CommonJSModuleTransformer) visitTopLevelNestedForStatement(node *ast.F
 			body := tx.EmitContext().VisitIterationBody(node.Statement, tx.topLevelNestedVisitor)
 			statements = append(statements, tx.Factory().UpdateForStatement(
 				node,
-				nil,	/*initializer*/
+				nil, /*initializer*/
 				condition,
 				incrementor,
 				body,
@@ -1330,7 +1330,7 @@ func (tx *CommonJSModuleTransformer) visitTopLevelNestedTryStatement(node *ast.T
 func (tx *CommonJSModuleTransformer) visitTopLevelNestedCatchClause(node *ast.CatchClause) *ast.Node {
 	return tx.Factory().UpdateCatchClause(
 		node,
-		node.VariableDeclaration,
+		tx.Visitor().VisitNode(node.VariableDeclaration),
 		tx.topLevelNestedVisitor.VisitNode(node.Block),
 	)
 }
@@ -1431,7 +1431,7 @@ func (tx *CommonJSModuleTransformer) visitDestructuringAssignment(node *ast.Bina
 		return transformers.FlattenDestructuringAssignment(
 			&tx.Transformer,
 			node.AsNode(),
-			!valueIsDiscarded,	/*needsValue*/
+			!valueIsDiscarded, /*needsValue*/
 			transformers.FlattenLevelAll,
 			tx.createAllExportExpressions,
 		)
@@ -1508,7 +1508,7 @@ func (tx *CommonJSModuleTransformer) createAllExportExpressions(name *ast.Identi
 			tx.EmitContext().AddEmitFlags(exportName, printer.EFNoComments|printer.EFNoSourceMap)
 			propertyAccess := tx.Factory().NewPropertyAccessExpression(
 				tx.Factory().NewIdentifier("exports"),
-				nil,	/*questionDotToken*/
+				nil, /*questionDotToken*/
 				exportName,
 				ast.NodeFlagsNone,
 			)
@@ -1530,7 +1530,7 @@ func (tx *CommonJSModuleTransformer) createAllExportExpressions(name *ast.Identi
 		tx.EmitContext().AddEmitFlags(exportName, printer.EFNoComments|printer.EFNoSourceMap)
 		propertyAccess := tx.Factory().NewPropertyAccessExpression(
 			tx.Factory().NewIdentifier("exports"),
-			nil,	/*questionDotToken*/
+			nil, /*questionDotToken*/
 			exportName,
 			ast.NodeFlagsNone,
 		)
@@ -1553,10 +1553,10 @@ func (tx *CommonJSModuleTransformer) isDirectExport(name *ast.IdentifierNode) bo
 func (tx *CommonJSModuleTransformer) visitAssignmentProperty(node *ast.PropertyAssignment) *ast.Node {
 	return tx.Factory().UpdatePropertyAssignment(
 		node,
-		nil,	/*modifiers*/
+		nil, /*modifiers*/
 		tx.Visitor().VisitNode(node.Name()),
-		nil,	/*postfixToken*/
-		nil,	/*typeNode*/
+		nil, /*postfixToken*/
+		nil, /*typeNode*/
 		tx.assignmentPatternVisitor.VisitNode(node.Initializer),
 	)
 }
@@ -1566,10 +1566,10 @@ func (tx *CommonJSModuleTransformer) visitShorthandAssignmentProperty(node *ast.
 	if ast.IsIdentifier(target) {
 		return tx.Factory().UpdateShorthandPropertyAssignment(
 			node,
-			nil,	/*modifiers*/
+			nil, /*modifiers*/
 			target,
-			nil,	/*postfixToken*/
-			nil,	/*typeNode*/
+			nil, /*postfixToken*/
+			nil, /*typeNode*/
 			node.EqualsToken,
 			tx.Visitor().VisitNode(node.ObjectAssignmentInitializer),
 		)
@@ -1580,18 +1580,18 @@ func (tx *CommonJSModuleTransformer) visitShorthandAssignmentProperty(node *ast.
 			equalsToken = tx.Factory().NewToken(ast.KindEqualsToken)
 		}
 		target = tx.Factory().NewBinaryExpression(
-			nil,	/*modifiers*/
+			nil, /*modifiers*/
 			target,
-			nil,	/*typeNode*/
+			nil, /*typeNode*/
 			equalsToken,
 			tx.Visitor().VisitNode(node.ObjectAssignmentInitializer),
 		)
 	}
 	updated := tx.Factory().NewPropertyAssignment(
-		nil,	/*modifiers*/
+		nil, /*modifiers*/
 		node.Name(),
-		nil,	/*postfixToken*/
-		nil,	/*typeNode*/
+		nil, /*postfixToken*/
+		nil, /*typeNode*/
 		target,
 	)
 	tx.EmitContext().SetOriginal(updated, node.AsNode())
@@ -1619,9 +1619,9 @@ func (tx *CommonJSModuleTransformer) visitAssignmentElement(node *ast.Node) *ast
 		if n.OperatorToken.Kind == ast.KindEqualsToken {
 			return tx.Factory().UpdateBinaryExpression(
 				n,
-				nil,	/*modifiers*/
+				nil, /*modifiers*/
 				tx.visitDestructuringAssignmentTarget(n.Left),
-				nil,	/*typeNode*/
+				nil, /*typeNode*/
 				n.OperatorToken,
 				tx.Visitor().VisitNode(n.Right),
 			)
@@ -1670,20 +1670,20 @@ func (tx *CommonJSModuleTransformer) visitDestructuringAssignmentTargetNoStack(n
 			statement := tx.Factory().NewExpressionStatement(expression)
 			statementList := tx.Factory().NewNodeList([]*ast.Node{statement})
 			param := tx.Factory().NewParameterDeclaration(
-				nil,	/*modifiers*/
-				nil,	/*dotDotDotToken*/
+				nil, /*modifiers*/
+				nil, /*dotDotDotToken*/
 				value,
-				nil,	/*questionToken*/
-				nil,	/*type*/
-				nil,	/*initializer*/
+				nil, /*questionToken*/
+				nil, /*type*/
+				nil, /*initializer*/
 			)
 			valueSetter := tx.Factory().NewSetAccessorDeclaration(
-				nil,	/*modifiers*/
+				nil, /*modifiers*/
 				tx.Factory().NewIdentifier("value"),
-				nil,	/*typeParameters*/
+				nil, /*typeParameters*/
 				tx.Factory().NewNodeList([]*ast.Node{param}),
-				nil,	/*returnType*/
-				nil,	/*fullSignature*/
+				nil, /*returnType*/
+				nil, /*fullSignature*/
 				tx.Factory().NewBlock(statementList, false /*multiLine*/),
 			)
 			propertyList := tx.Factory().NewNodeList([]*ast.Node{valueSetter})
@@ -1791,7 +1791,7 @@ func (tx *CommonJSModuleTransformer) visitPostfixUnaryExpression(node *ast.Postf
 				tx.EmitContext().AssignCommentAndSourceMapRanges(expression, node.AsNode())
 			}
 
-			expression = tx.Factory().NewCommaExpression(expression, node.Operand.Clone(tx.Factory()))
+			expression = tx.Factory().NewCommaExpression(expression, tx.Visitor().VisitNode(node.Operand.Clone(tx.Factory())))
 			tx.EmitContext().AssignCommentAndSourceMapRanges(expression, node.AsNode())
 
 			for _, exportName := range exportedNames {
@@ -1843,7 +1843,7 @@ func (tx *CommonJSModuleTransformer) visitCallExpression(node *ast.CallExpressio
 			node,
 			expression,
 			node.QuestionDotToken,
-			nil,	/*typeArguments*/
+			nil, /*typeArguments*/
 			tx.Visitor().VisitNodes(node.Arguments),
 			node.Flags,
 		)
@@ -1908,12 +1908,12 @@ func (tx *CommonJSModuleTransformer) createImportCallExpressionCommonJS(arg *ast
 	promiseResolveCall := tx.Factory().NewCallExpression(
 		tx.Factory().NewPropertyAccessExpression(
 			tx.Factory().NewIdentifier("Promise"),
-			nil,	/*questionDotToken*/
+			nil, /*questionDotToken*/
 			tx.Factory().NewIdentifier("resolve"),
 			ast.NodeFlagsNone,
 		),
-		nil,	/*questionDotToken*/
-		nil,	/*typeArguments*/
+		nil, /*questionDotToken*/
+		nil, /*typeArguments*/
 		tx.Factory().NewNodeList(promiseResolveArguments),
 		ast.NodeFlagsNone,
 	)
@@ -1930,8 +1930,8 @@ func (tx *CommonJSModuleTransformer) createImportCallExpressionCommonJS(arg *ast
 	requireCall := tx.Factory().NewImportStarHelper(
 		tx.Factory().NewCallExpression(
 			tx.Factory().NewIdentifier("require"),
-			nil,	/*questionDotToken*/
-			nil,	/*typeArguments*/
+			nil, /*questionDotToken*/
+			nil, /*typeArguments*/
 			tx.Factory().NewNodeList(requireArguments),
 			ast.NodeFlagsNone,
 		),
@@ -1941,35 +1941,35 @@ func (tx *CommonJSModuleTransformer) createImportCallExpressionCommonJS(arg *ast
 	if needSyncEval {
 		parameters = []*ast.ParameterDeclarationNode{
 			tx.Factory().NewParameterDeclaration(
-				nil,	/*modifiers*/
-				nil,	/*dotDotDotToken*/
+				nil, /*modifiers*/
+				nil, /*dotDotDotToken*/
 				tx.Factory().NewIdentifier("s"),
-				nil,	/*questionToken*/
-				nil,	/*type*/
-				nil,	/*initializer*/
+				nil, /*questionToken*/
+				nil, /*type*/
+				nil, /*initializer*/
 			),
 		}
 	}
 
 	function := tx.Factory().NewArrowFunction(
-		nil,	/*modifiers*/
-		nil,	/*typeParameters*/
+		nil, /*modifiers*/
+		nil, /*typeParameters*/
 		tx.Factory().NewNodeList(parameters),
-		nil,	/*type*/
-		nil,	/*fullSignature*/
-		tx.Factory().NewToken(ast.KindEqualsGreaterThanToken),	/*equalsGreaterThanToken*/
+		nil, /*type*/
+		nil, /*fullSignature*/
+		tx.Factory().NewToken(ast.KindEqualsGreaterThanToken), /*equalsGreaterThanToken*/
 		requireCall,
 	)
 
 	downleveledImport := tx.Factory().NewCallExpression(
 		tx.Factory().NewPropertyAccessExpression(
 			promiseResolveCall,
-			nil,	/*questionDotToken*/
+			nil, /*questionDotToken*/
 			tx.Factory().NewIdentifier("then"),
 			ast.NodeFlagsNone,
 		),
-		nil,	/*questionDotToken*/
-		nil,	/*typeArguments*/
+		nil, /*questionDotToken*/
+		nil, /*typeArguments*/
 		tx.Factory().NewNodeList([]*ast.Expression{function}),
 		ast.NodeFlagsNone,
 	)
@@ -2003,7 +2003,7 @@ func (tx *CommonJSModuleTransformer) shimOrRewriteImportOrRequireCall(node *ast.
 		node,
 		expression,
 		node.QuestionDotToken,
-		nil,	/*typeArguments*/
+		nil, /*typeArguments*/
 		argumentsList,
 		node.Flags,
 	)
@@ -2025,8 +2025,8 @@ func (tx *CommonJSModuleTransformer) visitTaggedTemplateExpression(node *ast.Tag
 		updated := tx.Factory().UpdateTaggedTemplateExpression(
 			node,
 			expression,
-			nil,	/*questionDotToken*/
-			nil,	/*typeArguments*/
+			nil, /*questionDotToken*/
+			nil, /*typeArguments*/
 			tx.Visitor().VisitNode(node.Template),
 			node.Flags,
 		)
@@ -2059,10 +2059,10 @@ func (tx *CommonJSModuleTransformer) visitShorthandPropertyAssignment(node *ast.
 	}
 	return tx.Factory().UpdateShorthandPropertyAssignment(
 		node,
-		nil,	/*modifiers*/
+		nil, /*modifiers*/
 		exportedOrImportedName,
-		nil,	/*postfixToken*/
-		nil,	/*typeNode*/
+		nil, /*postfixToken*/
+		nil, /*typeNode*/
 		node.EqualsToken,
 		tx.Visitor().VisitNode(node.ObjectAssignmentInitializer),
 	)
@@ -2086,7 +2086,7 @@ func (tx *CommonJSModuleTransformer) visitExpressionIdentifier(node *ast.Identif
 		if exportContainer != nil && ast.IsSourceFile(exportContainer) {
 			reference := tx.Factory().NewPropertyAccessExpression(
 				tx.Factory().NewIdentifier("exports"),
-				nil,	/*questionDotToken*/
+				nil, /*questionDotToken*/
 				node.Clone(tx.Factory()),
 				ast.NodeFlagsNone,
 			)
@@ -2099,8 +2099,8 @@ func (tx *CommonJSModuleTransformer) visitExpressionIdentifier(node *ast.Identif
 		if importDeclaration != nil {
 			if ast.IsImportClause(importDeclaration) {
 				reference := tx.Factory().NewPropertyAccessExpression(
-					tx.Factory().NewGeneratedNameForNode(importDeclaration.Parent),	//nolint:customlint // Resolver returns parse-tree declarations; Parent is used to find the owning import declaration.
-					nil,	/*questionDotToken*/
+					tx.Factory().NewGeneratedNameForNode(importDeclaration.Parent), //nolint:customlint // Resolver returns parse-tree declarations; Parent is used to find the owning import declaration.
+					nil, /*questionDotToken*/
 					tx.Factory().NewIdentifier("default"),
 					ast.NodeFlagsNone,
 				)
@@ -2116,7 +2116,7 @@ func (tx *CommonJSModuleTransformer) visitExpressionIdentifier(node *ast.Identif
 				if ast.IsStringLiteral(name) {
 					reference = tx.Factory().NewElementAccessExpression(
 						target,
-						nil,	/*questionDotToken*/
+						nil, /*questionDotToken*/
 						tx.Factory().NewStringLiteralFromNode(name),
 						ast.NodeFlagsNone,
 					)
@@ -2125,7 +2125,7 @@ func (tx *CommonJSModuleTransformer) visitExpressionIdentifier(node *ast.Identif
 					tx.EmitContext().AddEmitFlags(referenceName, printer.EFNoSourceMap|printer.EFNoComments)
 					reference = tx.Factory().NewPropertyAccessExpression(
 						target,
-						nil,	/*questionDotToken*/
+						nil, /*questionDotToken*/
 						referenceName,
 						ast.NodeFlagsNone,
 					)

@@ -21,108 +21,108 @@ import (
 
 type NodeOptions struct {
 	// Text to be inserted before the new node
-	Prefix	string
+	Prefix string
 
 	// Text to be inserted after the new node
-	Suffix	string
+	Suffix string
 
 	// Text of inserted node will be formatted with this indentation, otherwise indentation will be inferred from the old node
-	indentation	*int
+	indentation *int
 
 	// Text of inserted node will be formatted with this delta, otherwise delta will be inferred from the new node kind
-	delta	*int
+	delta *int
 
 	LeadingTriviaOption
 	TrailingTriviaOption
-	joiner	string
+	joiner string
 }
 
 type LeadingTriviaOption int
 
 const (
-	LeadingTriviaOptionNone		LeadingTriviaOption	= 0
-	LeadingTriviaOptionExclude	LeadingTriviaOption	= 1
-	LeadingTriviaOptionIncludeAll	LeadingTriviaOption	= 2
-	LeadingTriviaOptionJSDoc	LeadingTriviaOption	= 3
-	LeadingTriviaOptionStartLine	LeadingTriviaOption	= 4
+	LeadingTriviaOptionNone       LeadingTriviaOption = 0
+	LeadingTriviaOptionExclude    LeadingTriviaOption = 1
+	LeadingTriviaOptionIncludeAll LeadingTriviaOption = 2
+	LeadingTriviaOptionJSDoc      LeadingTriviaOption = 3
+	LeadingTriviaOptionStartLine  LeadingTriviaOption = 4
 )
 
 type TrailingTriviaOption int
 
 const (
-	TrailingTriviaOptionNone		TrailingTriviaOption	= 0
-	TrailingTriviaOptionExclude		TrailingTriviaOption	= 1
-	TrailingTriviaOptionExcludeWhitespace	TrailingTriviaOption	= 2
-	TrailingTriviaOptionInclude		TrailingTriviaOption	= 3
+	TrailingTriviaOptionNone              TrailingTriviaOption = 0
+	TrailingTriviaOptionExclude           TrailingTriviaOption = 1
+	TrailingTriviaOptionExcludeWhitespace TrailingTriviaOption = 2
+	TrailingTriviaOptionInclude           TrailingTriviaOption = 3
 )
 
 type trackerEditKind int
 
 const (
-	trackerEditKindText			trackerEditKind	= 1
-	trackerEditKindRemove			trackerEditKind	= 2
-	trackerEditKindReplaceWithSingleNode	trackerEditKind	= 3
-	trackerEditKindReplaceWithMultipleNodes	trackerEditKind	= 4
+	trackerEditKindText                     trackerEditKind = 1
+	trackerEditKindRemove                   trackerEditKind = 2
+	trackerEditKindReplaceWithSingleNode    trackerEditKind = 3
+	trackerEditKindReplaceWithMultipleNodes trackerEditKind = 4
 )
 
 type trackerEdit struct {
-	kind	trackerEditKind
+	kind trackerEditKind
 	core.TextRange
 
-	NewText	string	// kind == text
+	NewText string // kind == text
 
-	*ast.Node			// single
-	nodes		[]*ast.Node	// multiple
-	options		NodeOptions
+	*ast.Node             // single
+	nodes     []*ast.Node // multiple
+	options   NodeOptions
 }
 
 type nodesInsertedAtStartState struct {
-	node		*ast.Node
-	sourceFile	*ast.SourceFile
+	node       *ast.Node
+	sourceFile *ast.SourceFile
 }
 
 type Tracker struct {
 	// initialized with
-	formatSettings	lsutil.FormatCodeSettings
-	newLine		string
-	converters	*lsconv.Converters
-	ctx		context.Context
+	formatSettings lsutil.FormatCodeSettings
+	newLine        string
+	converters     *lsconv.Converters
+	ctx            context.Context
 	*printer.EmitContext
 
 	*ast.NodeFactory
 
-	changes				*collections.MultiMap[*ast.SourceFile, *trackerEdit]
-	deletedNodes			[]deletedNode
-	nodesWithInsertionsAtStart	map[*ast.Node]*nodesInsertedAtStartState
+	changes                    *collections.MultiMap[*ast.SourceFile, *trackerEdit]
+	deletedNodes               []deletedNode
+	nodesWithInsertionsAtStart map[*ast.Node]*nodesInsertedAtStartState
 
 	// unmappableFiles collects the files for which an edit could not be represented within a single
 	// verbatim span of the original text. GetChanges drops their edits so a partial, corrupting change is
 	// never emitted for a content-mapped file.
-	unmappableFiles	collections.Set[tspath.RootedFilePath]
+	unmappableFiles collections.Set[tspath.RootedFilePath]
 
 	// created during call to getChanges
-	writer	*printer.ChangeTrackerWriter
+	writer *printer.ChangeTrackerWriter
 	// printer
 }
 
 type deletedNode struct {
-	sourceFile	*ast.SourceFile
-	node		*ast.Node
+	sourceFile *ast.SourceFile
+	node       *ast.Node
 }
 
 func NewTracker(ctx context.Context, compilerOptions *core.CompilerOptions, formatOptions lsutil.FormatCodeSettings, converters *lsconv.Converters) *Tracker {
 	emitContext := printer.NewEmitContext()
 	newLine := compilerOptions.NewLine.GetNewLineCharacter()
-	ctx = format.WithFormatCodeSettings(ctx, formatOptions, newLine)	// !!! formatSettings in context?
+	ctx = format.WithFormatCodeSettings(ctx, formatOptions, newLine) // !!! formatSettings in context?
 	return &Tracker{
-		EmitContext:			emitContext,
-		NodeFactory:			&emitContext.Factory.NodeFactory,
-		changes:			&collections.MultiMap[*ast.SourceFile, *trackerEdit]{},
-		ctx:				ctx,
-		converters:			converters,
-		formatSettings:			formatOptions,
-		newLine:			newLine,
-		nodesWithInsertionsAtStart:	make(map[*ast.Node]*nodesInsertedAtStartState),
+		EmitContext:                emitContext,
+		NodeFactory:                &emitContext.Factory.NodeFactory,
+		changes:                    &collections.MultiMap[*ast.SourceFile, *trackerEdit]{},
+		ctx:                        ctx,
+		converters:                 converters,
+		formatSettings:             formatOptions,
+		newLine:                    newLine,
+		nodesWithInsertionsAtStart: make(map[*ast.Node]*nodesInsertedAtStartState),
 	}
 }
 
@@ -185,8 +185,8 @@ func (t *Tracker) ReplaceNode(sourceFile *ast.SourceFile, oldNode *ast.Node, new
 	if options == nil {
 		// defaults to `useNonAdjustedPositions`
 		options = &NodeOptions{
-			LeadingTriviaOption:	LeadingTriviaOptionExclude,
-			TrailingTriviaOption:	TrailingTriviaOptionExclude,
+			LeadingTriviaOption:  LeadingTriviaOptionExclude,
+			TrailingTriviaOption: TrailingTriviaOptionExclude,
 		}
 	}
 	t.ReplaceRange(sourceFile, t.GetAdjustedRange(sourceFile, oldNode, oldNode, options.LeadingTriviaOption, options.TrailingTriviaOption), newNode, *options)
@@ -195,8 +195,8 @@ func (t *Tracker) ReplaceNode(sourceFile *ast.SourceFile, oldNode *ast.Node, new
 func (t *Tracker) ReplaceNodeWithNodes(sourceFile *ast.SourceFile, oldNode *ast.Node, newNodes []*ast.Node, options *NodeOptions) {
 	if options == nil {
 		options = &NodeOptions{
-			LeadingTriviaOption:	LeadingTriviaOptionExclude,
-			TrailingTriviaOption:	TrailingTriviaOptionExclude,
+			LeadingTriviaOption:  LeadingTriviaOptionExclude,
+			TrailingTriviaOption: TrailingTriviaOptionExclude,
 		}
 	}
 	t.ReplaceRangeWithNodes(sourceFile, t.GetAdjustedRange(sourceFile, oldNode, oldNode, options.LeadingTriviaOption, options.TrailingTriviaOption), newNodes, *options)
@@ -473,7 +473,7 @@ func (t *Tracker) InsertNodeInListAfter(sourceFile *ast.SourceFile, after *ast.N
 	// if list has only one element then we'll format is as multiline if node has comment in trailing trivia, or as singleline otherwise
 	// i.e. var x = 1 // this is x
 	//     | new element will be inserted at this position
-	separator := ast.KindCommaToken	// SyntaxKind.CommaToken | SyntaxKind.SemicolonToken
+	separator := ast.KindCommaToken // SyntaxKind.CommaToken | SyntaxKind.SemicolonToken
 	if len(containingList.Nodes) != 1 {
 		// otherwise, if list has more than one element, pick separator from the list
 		tokenBeforeInsertPosition := astnav.FindPrecedingToken(sourceFile, after.Pos())
@@ -508,8 +508,8 @@ func (t *Tracker) InsertNodeInListAfter(sourceFile *ast.SourceFile, after *ast.N
 			core.NewTextRange(int(insertLSPos), int(insertLSPos)),
 			newNode,
 			NodeOptions{
-				indentation:	&indentation,
-				Prefix:		t.newLine,
+				indentation: &indentation,
+				Prefix:      t.newLine,
 			},
 		)
 	} else {
@@ -726,8 +726,8 @@ func (t *Tracker) getInsertNodeAtStartInsertOptions(sourceFile *ast.SourceFile, 
 	hasPreviousInsertion := state != nil
 	if state == nil {
 		state = &nodesInsertedAtStartState{
-			node:		node,
-			sourceFile:	sourceFile,
+			node:       node,
+			sourceFile: sourceFile,
 		}
 		t.nodesWithInsertionsAtStart[node] = state
 	}

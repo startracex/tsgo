@@ -25,16 +25,16 @@ func TestParsedOptionsEquality(t *testing.T) {
 	check(t, &ParsedOptions{}, &ParsedOptions{})
 	makeOptions := func() *ParsedOptions {
 		result := &ParsedOptions{
-			CompilerOptions:	&core.CompilerOptions{Strict: core.TSTrue},
-			TypeAcquisition:	&core.TypeAcquisition{Enable: core.TSTrue, Include: []string{"a"}, Exclude: []string{"b"}},
-			FileNames:		[]tspath.RootedFilePath{"/a.ts", "/b.ts"},
+			CompilerOptions: &core.CompilerOptions{Strict: core.TSTrue},
+			TypeAcquisition: &core.TypeAcquisition{Enable: core.TSTrue, Include: []string{"a"}, Exclude: []string{"b"}},
+			FileNames:       []tspath.RootedFilePath{"/a.ts", "/b.ts"},
 			ProjectReferences: []*core.ProjectReference{
 				{Path: "/project", OriginalPath: "../project", Circular: true}, nil,
 			},
 			ContentMappers: []*contentmapper.Mapper{{
-				Package:	"mapper", Extensions: []string{".vue"}, Include: []string{"src"}, Options: []byte(`{"setting":true}`),
-				Name:	"mapper", Version: "1", Exec: []string{"node", "mapper.js"}, CompilerOptions: []string{"target"}, DynamicConfig: true,
-				PackageDirectory:	"/node_modules/mapper", ContributionID: "extension",
+				Package: "mapper", Extensions: []string{".vue"}, Include: []string{"src"}, Options: []byte(`{"setting":true}`),
+				Name: "mapper", Version: "1", Exec: []string{"node", "mapper.js"}, CompilerOptions: []string{"target"}, DynamicConfig: true,
+				PackageDirectory: "/node_modules/mapper", ContributionID: "extension",
 			}, nil},
 		}
 		result.ContentMappers[0].Definition.OutputExtensions = map[string]string{".vue": ".mjs"}
@@ -69,8 +69,8 @@ func TestParsedOptionsEquality(t *testing.T) {
 		}
 	}
 	for _, test := range []struct {
-		name	string
-		change	func(*ParsedOptions)
+		name   string
+		change func(*ParsedOptions)
 	}{
 		{"compiler options", func(p *ParsedOptions) { p.CompilerOptions.Strict = core.TSFalse }},
 		{"nil compiler options", func(p *ParsedOptions) { p.CompilerOptions = nil }},

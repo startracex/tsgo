@@ -17,8 +17,8 @@ func NewID(rawValue IntegerOrString) *jsonrpc.ID {
 }
 
 type Message struct {
-	Kind	jsonrpc.MessageKind
-	msg	any
+	Kind jsonrpc.MessageKind
+	msg  any
 }
 
 func (m *Message) AsRequest() *RequestMessage {
@@ -31,14 +31,14 @@ func (m *Message) AsResponse() *ResponseMessage {
 
 func (m *Message) UnmarshalJSON(data []byte) error {
 	var raw struct {
-		JSONRPC	jsonrpc.JSONRPCVersion	`json:"jsonrpc"`
-		Method	Method			`json:"method"`
-		ID	*jsonrpc.ID		`json:"id,omitzero"`
-		Params	json.Value		`json:"params"`
+		JSONRPC jsonrpc.JSONRPCVersion `json:"jsonrpc"`
+		Method  Method                 `json:"method"`
+		ID      *jsonrpc.ID            `json:"id,omitzero"`
+		Params  json.Value             `json:"params"`
 		// We don't have a method in the response, so we have no idea what to decode.
 		// Store the raw text and let the caller decode it.
-		Result	json.Value		`json:"result,omitzero"`
-		Error	*jsonrpc.ResponseError	`json:"error,omitzero"`
+		Result json.Value             `json:"result,omitzero"`
+		Error  *jsonrpc.ResponseError `json:"error,omitzero"`
 	}
 	if err := json.Unmarshal(data, &raw); err != nil {
 		return fmt.Errorf("%w: %w", ErrorCodeInvalidRequest, err)
@@ -46,9 +46,9 @@ func (m *Message) UnmarshalJSON(data []byte) error {
 	if raw.ID != nil && raw.Method == "" {
 		m.Kind = jsonrpc.MessageKindResponse
 		m.msg = &ResponseMessage{
-			ID:	raw.ID,
-			Result:	raw.Result,
-			Error:	raw.Error,
+			ID:     raw.ID,
+			Result: raw.Result,
+			Error:  raw.Error,
 		}
 		return nil
 	}
@@ -65,9 +65,9 @@ func (m *Message) UnmarshalJSON(data []byte) error {
 	}
 
 	m.msg = &RequestMessage{
-		ID:	raw.ID,
-		Method:	raw.Method,
-		Params:	params,
+		ID:     raw.ID,
+		Method: raw.Method,
+		Params: params,
 	}
 
 	return nil
@@ -80,10 +80,10 @@ func (m *Message) MarshalJSONTo(enc *json.Encoder) error {
 }
 
 type RequestMessage struct {
-	JSONRPC	jsonrpc.JSONRPCVersion	`json:"jsonrpc"`
-	ID	*jsonrpc.ID		`json:"id,omitzero"`
-	Method	Method			`json:"method"`
-	Params	any			`json:"params,omitzero"`
+	JSONRPC jsonrpc.JSONRPCVersion `json:"jsonrpc"`
+	ID      *jsonrpc.ID            `json:"id,omitzero"`
+	Method  Method                 `json:"method"`
+	Params  any                    `json:"params,omitzero"`
 }
 
 func (r *RequestMessage) Message() *Message {
@@ -92,17 +92,17 @@ func (r *RequestMessage) Message() *Message {
 		kind = jsonrpc.MessageKindNotification
 	}
 	return &Message{
-		Kind:	kind,
-		msg:	r,
+		Kind: kind,
+		msg:  r,
 	}
 }
 
 func (r *RequestMessage) UnmarshalJSON(data []byte) error {
 	var raw struct {
-		JSONRPC	jsonrpc.JSONRPCVersion	`json:"jsonrpc"`
-		ID	*jsonrpc.ID		`json:"id"`
-		Method	Method			`json:"method"`
-		Params	json.Value		`json:"params"`
+		JSONRPC jsonrpc.JSONRPCVersion `json:"jsonrpc"`
+		ID      *jsonrpc.ID            `json:"id"`
+		Method  Method                 `json:"method"`
+		Params  json.Value             `json:"params"`
 	}
 	if err := json.Unmarshal(data, &raw); err != nil {
 		return fmt.Errorf("%w: %w", ErrorCodeInvalidRequest, err)
@@ -118,15 +118,15 @@ func (r *RequestMessage) UnmarshalJSON(data []byte) error {
 }
 
 type ResponseMessage struct {
-	JSONRPC	jsonrpc.JSONRPCVersion	`json:"jsonrpc"`
-	ID	*jsonrpc.ID		`json:"id"`
-	Result	any			`json:"result,omitzero"`
-	Error	*jsonrpc.ResponseError	`json:"error,omitzero"`
+	JSONRPC jsonrpc.JSONRPCVersion `json:"jsonrpc"`
+	ID      *jsonrpc.ID            `json:"id"`
+	Result  any                    `json:"result,omitzero"`
+	Error   *jsonrpc.ResponseError `json:"error,omitzero"`
 }
 
 func (r *ResponseMessage) Message() *Message {
 	return &Message{
-		Kind:	jsonrpc.MessageKindResponse,
-		msg:	r,
+		Kind: jsonrpc.MessageKindResponse,
+		msg:  r,
 	}
 }

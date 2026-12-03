@@ -1,10 +1,10 @@
 package tspath
 
 type ExtensionRewrite struct {
-	Source	string
-	Target	string
+	Source string
+	Target string
 	// Runtime permits this rewrite in helpers for non-literal imports.
-	Runtime	bool
+	Runtime bool
 }
 
 func HasRuntimeExtensionRewrites(rewrites []ExtensionRewrite) bool {

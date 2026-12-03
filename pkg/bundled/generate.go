@@ -12,8 +12,8 @@ import (
 )
 
 const (
-	libsDir		= "libs"
-	copyrightNotice	= "CopyrightNotice.txt"
+	libsDir         = "libs"
+	copyrightNotice = "CopyrightNotice.txt"
 )
 
 func main() {

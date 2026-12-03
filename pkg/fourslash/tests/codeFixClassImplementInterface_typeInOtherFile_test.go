@@ -23,7 +23,7 @@ export class C implements I {}`
 	defer done()
 	f.GoToFile(t, "/C.ts")
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Implement interface 'I'",
+		Description: "Implement interface 'I'",
 		NewFileContent: `import { I, J } from "./I";
 export class C implements I {
     x: J;
@@ -31,6 +31,6 @@ export class C implements I {
         throw new Error("Method not implemented.");
     }
 }`,
-		Index:	0,
+		Index: 0,
 	})
 }

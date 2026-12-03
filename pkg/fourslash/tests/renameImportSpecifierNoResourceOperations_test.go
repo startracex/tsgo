@@ -18,8 +18,8 @@ export const x = 0;
 import * as a from ".//*rename*/a";`
 	capabilities := fourslash.GetDefaultCapabilities()
 	capabilities.Workspace.WorkspaceEdit = &lsproto.WorkspaceEditClientCapabilities{
-		DocumentChanges:	new(true),
-		ResourceOperations:	&[]lsproto.ResourceOperationKind{},
+		DocumentChanges:    new(true),
+		ResourceOperations: &[]lsproto.ResourceOperationKind{},
 	}
 	f, done := fourslash.NewFourslash(t, capabilities, content)
 	defer done()

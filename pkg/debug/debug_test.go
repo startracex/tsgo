@@ -23,7 +23,7 @@ func TestFailWithReason(t *testing.T) {
 
 type mockNode struct{ kind string }
 
-func (m mockNode) KindString() string	{ return m.kind }
+func (m mockNode) KindString() string { return m.kind }
 
 func TestFailBadSyntaxKindNoMessage(t *testing.T) {
 	t.Parallel()
@@ -55,7 +55,7 @@ func TestAssertNeverCustomMessageKindString(t *testing.T) {
 
 type mockStringer struct{ s string }
 
-func (m mockStringer) String() string	{ return m.s }
+func (m mockStringer) String() string { return m.s }
 
 func TestAssertNeverStringer(t *testing.T) {
 	t.Parallel()

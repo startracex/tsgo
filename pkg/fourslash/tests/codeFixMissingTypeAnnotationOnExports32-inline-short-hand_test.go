@@ -20,19 +20,19 @@ export default {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Add satisfies and an inline type assertion with 'number'",
+		Description: "Add satisfies and an inline type assertion with 'number'",
 		NewFileContent: `const x = 1;
 export default {
   x: x as number
 };`,
-		Index:	1,
+		Index: 1,
 	})
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Add satisfies and an inline type assertion with 'typeof x'",
+		Description: "Add satisfies and an inline type assertion with 'typeof x'",
 		NewFileContent: `const x = 1;
 export default {
   x: x as typeof x
 };`,
-		Index:	2,
+		Index: 2,
 	})
 }

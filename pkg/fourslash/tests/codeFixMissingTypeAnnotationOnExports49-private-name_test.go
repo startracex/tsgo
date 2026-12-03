@@ -27,7 +27,7 @@ export function three() {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Add return type '\"\"'",
+		Description: "Add return type '\"\"'",
 		NewFileContent: `export function two(): "" {
     const y = "";
     return {} as typeof y;
@@ -37,10 +37,10 @@ export function three() {
     type Z = string;
     return {} as Z;
 }`,
-		Index:	0,
+		Index: 0,
 	})
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Add return type 'string'",
+		Description: "Add return type 'string'",
 		NewFileContent: `export function two() {
     const y = "";
     return {} as typeof y;
@@ -50,6 +50,6 @@ export function three(): string {
     type Z = string;
     return {} as Z;
 }`,
-		Index:	1,
+		Index: 1,
 	})
 }

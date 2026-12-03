@@ -23,18 +23,18 @@ export let o = {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Mark array literal as const",
+		Description: "Mark array literal as const",
 		NewFileContent: `let c: string[] = [];
 export let o = {
     p: [
         ...c
     ] as const
 }`,
-		Index:		2,
-		ApplyChanges:	true,
+		Index:        2,
+		ApplyChanges: true,
 	})
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Extract to variable and replace with 'newLocal as typeof newLocal'",
+		Description: "Extract to variable and replace with 'newLocal as typeof newLocal'",
 		NewFileContent: `let c: string[] = [];
 const newLocal = [
     ...c
@@ -42,11 +42,11 @@ const newLocal = [
 export let o = {
     p: newLocal as typeof newLocal
 }`,
-		Index:		1,
-		ApplyChanges:	true,
+		Index:        1,
+		ApplyChanges: true,
 	})
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Add annotation of type 'readonly string[]'",
+		Description: "Add annotation of type 'readonly string[]'",
 		NewFileContent: `let c: string[] = [];
 const newLocal: readonly string[] = [
     ...c
@@ -54,7 +54,7 @@ const newLocal: readonly string[] = [
 export let o = {
     p: newLocal as typeof newLocal
 }`,
-		Index:		0,
-		ApplyChanges:	true,
+		Index:        0,
+		ApplyChanges: true,
 	})
 }

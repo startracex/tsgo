@@ -21,26 +21,26 @@ class Test {
 	defer done()
 	f.VerifyWorkspaceSymbol(t, []*fourslash.VerifyWorkspaceSymbolCase{
 		{
-			Pattern:	"search",
-			Preferences:	nil,
+			Pattern:     "search",
+			Preferences: nil,
 			Exact: new([]*lsproto.SymbolInformation{
 				{
-					Name:		"search1",
-					Kind:		lsproto.SymbolKindProperty,
-					Location:	f.Ranges()[0].LSLocation(),
-					ContainerName:	new("Test"),
+					Name:          "search1",
+					Kind:          lsproto.SymbolKindProperty,
+					Location:      f.Ranges()[0].LSLocation(),
+					ContainerName: new("Test"),
 				},
 				{
-					Name:		"search2",
-					Kind:		lsproto.SymbolKindProperty,
-					Location:	f.Ranges()[1].LSLocation(),
-					ContainerName:	new("Test"),
+					Name:          "search2",
+					Kind:          lsproto.SymbolKindProperty,
+					Location:      f.Ranges()[1].LSLocation(),
+					ContainerName: new("Test"),
 				},
 				{
-					Name:		"search3",
-					Kind:		lsproto.SymbolKindProperty,
-					Location:	f.Ranges()[2].LSLocation(),
-					ContainerName:	new("Test"),
+					Name:          "search3",
+					Kind:          lsproto.SymbolKindProperty,
+					Location:      f.Ranges()[2].LSLocation(),
+					ContainerName: new("Test"),
 				},
 			}),
 		},

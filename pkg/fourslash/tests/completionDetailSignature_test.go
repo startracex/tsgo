@@ -25,17 +25,17 @@ function foo(x: any): any {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "a", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
 			CommitCharacters: &DefaultCommitCharacters,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"foo",
-					Kind:		new(lsproto.CompletionItemKindFunction),
-					SortText:	new(string(ls.SortTextLocationPriority)),
-					Detail:		new("function foo(x: string): string\nfunction foo(x: number): number"),
+					Label:    "foo",
+					Kind:     new(lsproto.CompletionItemKindFunction),
+					SortText: new(string(ls.SortTextLocationPriority)),
+					Detail:   new("function foo(x: string): string\nfunction foo(x: number): number"),
 				},
 			},
 		},

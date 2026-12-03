@@ -34,10 +34,10 @@ Person.getNa/**/ = 10;`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: CompletionFunctionMembersWithPrototypePlus(
@@ -45,16 +45,16 @@ Person.getNa/**/ = 10;`
 					"getName",
 					"getNa",
 					&lsproto.CompletionItem{
-						Label:		"Person",
-						SortText:	new(string(ls.SortTextJavascriptIdentifiers)),
+						Label:    "Person",
+						SortText: new(string(ls.SortTextJavascriptIdentifiers)),
 					},
 					&lsproto.CompletionItem{
-						Label:		"name",
-						SortText:	new(string(ls.SortTextJavascriptIdentifiers)),
+						Label:    "name",
+						SortText: new(string(ls.SortTextJavascriptIdentifiers)),
 					},
 					&lsproto.CompletionItem{
-						Label:		"age",
-						SortText:	new(string(ls.SortTextJavascriptIdentifiers)),
+						Label:    "age",
+						SortText: new(string(ls.SortTextJavascriptIdentifiers)),
 					},
 				},
 			),

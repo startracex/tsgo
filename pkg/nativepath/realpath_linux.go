@@ -49,7 +49,7 @@ func Realpath(path string) (string, error) {
 	}
 	defer unix.Close(fd)
 
-	var procBuf [len(_procSelfFD) + 20]byte	// 20 digits is enough for any int64 fd
+	var procBuf [len(_procSelfFD) + 20]byte // 20 digits is enough for any int64 fd
 	n := copy(procBuf[:], _procSelfFD)
 	n += copy(procBuf[n:], strconv.Itoa(fd))
 	procPath := string(procBuf[:n])

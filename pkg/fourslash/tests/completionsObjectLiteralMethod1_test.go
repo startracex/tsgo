@@ -53,21 +53,21 @@ const p: Prop = {
 	}), content)
 	defer done()
 	f.VerifyCompletions(t, "a", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"bar",
-					SortText:	new(string(ls.ObjectLiteralPropertySortText(ls.SortTextLocationPriority, "bar"))),
+					Label:    "bar",
+					SortText: new(string(ls.ObjectLiteralPropertySortText(ls.SortTextLocationPriority, "bar"))),
 				},
 				&lsproto.CompletionItem{
-					Label:		"bar",
-					InsertText:	new("bar(x) {\n},"),
-					SortText:	new(string(ls.SortBelow(ls.ObjectLiteralPropertySortText(ls.SortTextLocationPriority, "bar")))),
+					Label:      "bar",
+					InsertText: new("bar(x) {\n},"),
+					SortText:   new(string(ls.SortBelow(ls.ObjectLiteralPropertySortText(ls.SortTextLocationPriority, "bar")))),
 					Data: &lsproto.CompletionItemData{
 						Source: "ObjectLiteralMethodSnippet/",
 					},
@@ -77,24 +77,24 @@ const p: Prop = {
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{IncludeCompletionsWithObjectLiteralMethodSnippets: core.TSTrue},
+		UserPreferences: &lsutil.UserPreferences{IncludeCompletionsWithObjectLiteralMethodSnippets: core.TSTrue},
 	})
 	f.VerifyCompletions(t, "b", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"bar",
-					SortText:	new(string(ls.ObjectLiteralPropertySortText(ls.SortTextLocationPriority, "bar"))),
+					Label:    "bar",
+					SortText: new(string(ls.ObjectLiteralPropertySortText(ls.SortTextLocationPriority, "bar"))),
 				},
 				&lsproto.CompletionItem{
-					Label:		"bar",
-					InsertText:	new("bar(x) {\n},"),
-					SortText:	new(string(ls.SortBelow(ls.ObjectLiteralPropertySortText(ls.SortTextLocationPriority, "bar")))),
+					Label:      "bar",
+					InsertText: new("bar(x) {\n},"),
+					SortText:   new(string(ls.SortBelow(ls.ObjectLiteralPropertySortText(ls.SortTextLocationPriority, "bar")))),
 					Data: &lsproto.CompletionItemData{
 						Source: "ObjectLiteralMethodSnippet/",
 					},
@@ -103,13 +103,13 @@ const p: Prop = {
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:		"foo",
-					SortText:	new(string(ls.ObjectLiteralPropertySortText(ls.SortTextLocationPriority, "foo"))),
+					Label:    "foo",
+					SortText: new(string(ls.ObjectLiteralPropertySortText(ls.SortTextLocationPriority, "foo"))),
 				},
 				&lsproto.CompletionItem{
-					Label:		"foo",
-					InsertText:	new("foo(x) {\n},"),
-					SortText:	new(string(ls.SortBelow(ls.ObjectLiteralPropertySortText(ls.SortTextLocationPriority, "foo")))),
+					Label:      "foo",
+					InsertText: new("foo(x) {\n},"),
+					SortText:   new(string(ls.SortBelow(ls.ObjectLiteralPropertySortText(ls.SortTextLocationPriority, "foo")))),
 					Data: &lsproto.CompletionItemData{
 						Source: "ObjectLiteralMethodSnippet/",
 					},
@@ -119,44 +119,44 @@ const p: Prop = {
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{IncludeCompletionsWithObjectLiteralMethodSnippets: core.TSTrue},
+		UserPreferences: &lsutil.UserPreferences{IncludeCompletionsWithObjectLiteralMethodSnippets: core.TSTrue},
 	})
 	{
 		f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 		defer done()
 		f.VerifyCompletions(t, "c", &fourslash.CompletionsExpectedList{
-			IsIncomplete:	false,
+			IsIncomplete: false,
 			ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-				CommitCharacters:	&DefaultCommitCharacters,
-				EditRange:		Ignored,
+				CommitCharacters: &DefaultCommitCharacters,
+				EditRange:        Ignored,
 			},
 			Items: &fourslash.CompletionsExpectedItems{
 				Exact: []fourslash.CompletionsExpectedItem{
 					&lsproto.CompletionItem{
-						Label:		"buzz",
-						SortText:	new(string(ls.ObjectLiteralPropertySortText(ls.SortTextLocationPriority, "buzz"))),
+						Label:    "buzz",
+						SortText: new(string(ls.ObjectLiteralPropertySortText(ls.SortTextLocationPriority, "buzz"))),
 					},
 				},
 			},
-			UserPreferences:	&lsutil.UserPreferences{IncludeCompletionsWithObjectLiteralMethodSnippets: core.TSTrue},
+			UserPreferences: &lsutil.UserPreferences{IncludeCompletionsWithObjectLiteralMethodSnippets: core.TSTrue},
 		})
 	}
 	f.VerifyCompletions(t, "d", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"\"space bar\"",
-					SortText:	new(string(ls.ObjectLiteralPropertySortText(ls.SortTextLocationPriority, "\"space bar\""))),
+					Label:    "\"space bar\"",
+					SortText: new(string(ls.ObjectLiteralPropertySortText(ls.SortTextLocationPriority, "\"space bar\""))),
 				},
 				&lsproto.CompletionItem{
-					Label:		"\"space bar\"",
-					InsertText:	new("\"space bar\"() {\n},"),
-					SortText:	new(string(ls.SortBelow(ls.ObjectLiteralPropertySortText(ls.SortTextLocationPriority, "\"space bar\"")))),
+					Label:      "\"space bar\"",
+					InsertText: new("\"space bar\"() {\n},"),
+					SortText:   new(string(ls.SortBelow(ls.ObjectLiteralPropertySortText(ls.SortTextLocationPriority, "\"space bar\"")))),
 					Data: &lsproto.CompletionItemData{
 						Source: "ObjectLiteralMethodSnippet/",
 					},
@@ -166,43 +166,43 @@ const p: Prop = {
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{IncludeCompletionsWithObjectLiteralMethodSnippets: core.TSTrue},
+		UserPreferences: &lsutil.UserPreferences{IncludeCompletionsWithObjectLiteralMethodSnippets: core.TSTrue},
 	})
 	{
 		f, done := fourslash.NewFourslash(t, fourslash.GetDefaultCapabilitiesWithOptions(&fourslash.ClientCapabilitiesOptions{
 			CompletionItem: &lsproto.ClientCompletionItemOptions{
-				SnippetSupport:		new(true),
-				LabelDetailsSupport:	new(true),
+				SnippetSupport:      new(true),
+				LabelDetailsSupport: new(true),
 			},
 		}), content)
 		defer done()
 		f.VerifyCompletions(t, "a", &fourslash.CompletionsExpectedList{
-			IsIncomplete:	false,
+			IsIncomplete: false,
 			ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-				CommitCharacters:	&DefaultCommitCharacters,
-				EditRange:		Ignored,
+				CommitCharacters: &DefaultCommitCharacters,
+				EditRange:        Ignored,
 			},
 			Items: &fourslash.CompletionsExpectedItems{
 				Includes: []fourslash.CompletionsExpectedItem{
 					&lsproto.CompletionItem{
-						Label:		"bar",
-						SortText:	new(string(ls.ObjectLiteralPropertySortText(ls.SortTextLocationPriority, "bar"))),
+						Label:    "bar",
+						SortText: new(string(ls.ObjectLiteralPropertySortText(ls.SortTextLocationPriority, "bar"))),
 					},
 					&lsproto.CompletionItem{
-						Label:		"bar",
-						InsertText:	new("bar(x) {\n    $0\n},"),
-						SortText:	new(string(ls.SortBelow(ls.ObjectLiteralPropertySortText(ls.SortTextLocationPriority, "bar")))),
+						Label:      "bar",
+						InsertText: new("bar(x) {\n    $0\n},"),
+						SortText:   new(string(ls.SortBelow(ls.ObjectLiteralPropertySortText(ls.SortTextLocationPriority, "bar")))),
 						Data: &lsproto.CompletionItemData{
 							Source: "ObjectLiteralMethodSnippet/",
 						},
-						InsertTextFormat:	new(lsproto.InsertTextFormatSnippet),
+						InsertTextFormat: new(lsproto.InsertTextFormatSnippet),
 						LabelDetails: &lsproto.CompletionItemLabelDetails{
 							Detail: new("(x)"),
 						},
 					},
 				},
 			},
-			UserPreferences:	&lsutil.UserPreferences{IncludeCompletionsWithObjectLiteralMethodSnippets: core.TSTrue},
+			UserPreferences: &lsutil.UserPreferences{IncludeCompletionsWithObjectLiteralMethodSnippets: core.TSTrue},
 		})
 	}
 	{
@@ -213,29 +213,29 @@ const p: Prop = {
 		}), content)
 		defer done()
 		f.VerifyCompletions(t, "a", &fourslash.CompletionsExpectedList{
-			IsIncomplete:	false,
+			IsIncomplete: false,
 			ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-				CommitCharacters:	&DefaultCommitCharacters,
-				EditRange:		Ignored,
+				CommitCharacters: &DefaultCommitCharacters,
+				EditRange:        Ignored,
 			},
 			Items: &fourslash.CompletionsExpectedItems{
 				Includes: []fourslash.CompletionsExpectedItem{
 					&lsproto.CompletionItem{
-						Label:		"bar",
-						SortText:	new(string(ls.ObjectLiteralPropertySortText(ls.SortTextLocationPriority, "bar"))),
+						Label:    "bar",
+						SortText: new(string(ls.ObjectLiteralPropertySortText(ls.SortTextLocationPriority, "bar"))),
 					},
 					&lsproto.CompletionItem{
-						Label:		"bar(x)",
-						InsertText:	new("bar(x) {\n    $0\n},"),
-						SortText:	new(string(ls.SortBelow(ls.ObjectLiteralPropertySortText(ls.SortTextLocationPriority, "bar")))),
+						Label:      "bar(x)",
+						InsertText: new("bar(x) {\n    $0\n},"),
+						SortText:   new(string(ls.SortBelow(ls.ObjectLiteralPropertySortText(ls.SortTextLocationPriority, "bar")))),
 						Data: &lsproto.CompletionItemData{
 							Source: "ObjectLiteralMethodSnippet/",
 						},
-						InsertTextFormat:	new(lsproto.InsertTextFormatSnippet),
+						InsertTextFormat: new(lsproto.InsertTextFormatSnippet),
 					},
 				},
 			},
-			UserPreferences:	&lsutil.UserPreferences{IncludeCompletionsWithObjectLiteralMethodSnippets: core.TSTrue},
+			UserPreferences: &lsutil.UserPreferences{IncludeCompletionsWithObjectLiteralMethodSnippets: core.TSTrue},
 		})
 	}
 }

@@ -21,7 +21,7 @@ import (
 
 type recordingContentMapperSystem struct {
 	*TestSys
-	spawner	*recordingContentMapperSpawner
+	spawner *recordingContentMapperSpawner
 }
 
 func (s *recordingContentMapperSystem) Spawn(command []string, dir string, stderr io.Writer) (io.ReadWriteCloser, error) {
@@ -29,10 +29,10 @@ func (s *recordingContentMapperSystem) Spawn(command []string, dir string, stder
 }
 
 type recordingContentMapperSpawner struct {
-	inner	contentmapper.Spawner
-	spawns	atomic.Int32
-	closes	atomic.Int32
-	closed	chan<- struct{}
+	inner  contentmapper.Spawner
+	spawns atomic.Int32
+	closes atomic.Int32
+	closed chan<- struct{}
 }
 
 func (s *recordingContentMapperSpawner) Spawn(command []string, dir string, stderr io.Writer) (io.ReadWriteCloser, error) {
@@ -46,9 +46,9 @@ func (s *recordingContentMapperSpawner) Spawn(command []string, dir string, stde
 
 type recordingContentMapperProcess struct {
 	io.ReadWriteCloser
-	closes	*atomic.Int32
-	closed	chan<- struct{}
-	once	sync.Once
+	closes *atomic.Int32
+	closed chan<- struct{}
+	once   sync.Once
 }
 
 func (p *recordingContentMapperProcess) Close() error {
@@ -70,8 +70,8 @@ func TestContentMapperBuildLifecycle(t *testing.T) {
 			"compilerOptions": { "composite": true },
 			"contentMappers": [{ "package": "mapper", "extensions": [".vue"] }]
 		}`,
-		"/home/src/workspaces/project/app.vue":					`export const app = 1;`,
-		"/home/src/workspaces/project/node_modules/mapper/package.json":	contentmappertest.PackageJSON(contentmappertest.VerbatimMapper),
+		"/home/src/workspaces/project/app.vue":                          `export const app = 1;`,
+		"/home/src/workspaces/project/node_modules/mapper/package.json": contentmappertest.PackageJSON(contentmappertest.VerbatimMapper),
 	}}
 	testSys := newTestSys(input, false)
 	spawner := &recordingContentMapperSpawner{inner: contentmappertest.NewSpawner()}
@@ -111,15 +111,15 @@ func TestContentMapperOutputExtensionsIncrementalEmit(t *testing.T) {
 				manifest := strings.Replace(contentmappertest.PackageJSON(contentmappertest.VerbatimMapper),
 					`"exec":`, `"outputExtensions": {".vue": ".js"}, "exec":`, 1)
 				input := &tscInput{files: FileMap{
-					root + "tsconfig.json":				config,
-					root + "app.vue":				`export const app = 1;`,
-					root + "main.ts":				`export { app } from "./app.vue";`,
-					root + "node_modules/mapper/package.json":	manifest,
+					root + "tsconfig.json":                    config,
+					root + "app.vue":                          `export const app = 1;`,
+					root + "main.ts":                          `export { app } from "./app.vue";`,
+					root + "node_modules/mapper/package.json": manifest,
 				}}
 				testSys := newTestSys(input, false)
 				sys := &recordingContentMapperSystem{
-					TestSys:	testSys,
-					spawner:	&recordingContentMapperSpawner{inner: contentmappertest.NewSpawner()},
+					TestSys: testSys,
+					spawner: &recordingContentMapperSpawner{inner: contentmappertest.NewSpawner()},
 				}
 				args := []string{"--pretty", "false", "--runExternalCode"}
 				if build {
@@ -171,15 +171,15 @@ func TestContentMapperIncludeIncrementalEmit(t *testing.T) {
 					}]
 				}`
 				input := &tscInput{files: FileMap{
-					root + "tsconfig.json":				config,
-					root + "main.ts":				`export function dynamic(path: string) { return import(path); }`,
-					root + "globals.d.ts":				`interface Promise<T> {} declare const Promise: any;`,
-					root + "node_modules/mapper/package.json":	contentmappertest.PackageJSON(contentmappertest.VerbatimMapper),
+					root + "tsconfig.json":                    config,
+					root + "main.ts":                          `export function dynamic(path: string) { return import(path); }`,
+					root + "globals.d.ts":                     `interface Promise<T> {} declare const Promise: any;`,
+					root + "node_modules/mapper/package.json": contentmappertest.PackageJSON(contentmappertest.VerbatimMapper),
 				}}
 				testSys := newTestSys(input, false)
 				sys := &recordingContentMapperSystem{
-					TestSys:	testSys,
-					spawner:	&recordingContentMapperSpawner{inner: contentmappertest.NewSpawner()},
+					TestSys: testSys,
+					spawner: &recordingContentMapperSpawner{inner: contentmappertest.NewSpawner()},
 				}
 				args := []string{"--pretty", "false", "--runExternalCode"}
 				if build {
@@ -217,13 +217,13 @@ func TestContentMapperSupplementalDiagnosticUsesOriginalFileName(t *testing.T) {
 			"compilerOptions": { "noEmit": true },
 			"contentMappers": [{ "package": "mapper", "extensions": [".astro"] }]
 		}`,
-		"/home/src/workspaces/project/app.astro":				`const value: string = 1;`,
-		"/home/src/workspaces/project/node_modules/mapper/package.json":	contentmappertest.PackageJSON(contentmappertest.SupplementalDiagnosticsMapper),
+		"/home/src/workspaces/project/app.astro":                        `const value: string = 1;`,
+		"/home/src/workspaces/project/node_modules/mapper/package.json": contentmappertest.PackageJSON(contentmappertest.SupplementalDiagnosticsMapper),
 	}}
 	testSys := newTestSys(input, false)
 	sys := &recordingContentMapperSystem{
-		TestSys:	testSys,
-		spawner:	&recordingContentMapperSpawner{inner: contentmappertest.NewSpawner()},
+		TestSys: testSys,
+		spawner: &recordingContentMapperSpawner{inner: contentmappertest.NewSpawner()},
 	}
 
 	result := execute.CommandLine(t.Context(), sys, []string{"--pretty", "false", "--runExternalCode"}, testSys)
@@ -243,13 +243,13 @@ func TestContentMapperBuildDetectsNewPhysicalSupplementalFile(t *testing.T) {
 			"files": ["app.vue"],
 			"contentMappers": [{ "package": "mapper", "extensions": [".vue"] }]
 		}`,
-		"/home/src/workspaces/project/app.vue":					`declare const value: number;`,
-		"/home/src/workspaces/project/node_modules/mapper/package.json":	contentmappertest.PackageJSON(contentmappertest.SupplementalMapper),
+		"/home/src/workspaces/project/app.vue":                          `declare const value: number;`,
+		"/home/src/workspaces/project/node_modules/mapper/package.json": contentmappertest.PackageJSON(contentmappertest.SupplementalMapper),
 	}}
 	testSys := newTestSys(input, false)
 	sys := &recordingContentMapperSystem{
-		TestSys:	testSys,
-		spawner:	&recordingContentMapperSpawner{inner: contentmappertest.NewSpawner()},
+		TestSys: testSys,
+		spawner: &recordingContentMapperSpawner{inner: contentmappertest.NewSpawner()},
 	}
 	args := []string{"--build", "--pretty", "false", "--runExternalCode"}
 	result := execute.CommandLine(t.Context(), sys, args, testSys)
@@ -271,13 +271,13 @@ func TestContentMapperBuildIdentityFailureExitStatus(t *testing.T) {
 			"compilerOptions": { "composite": true },
 			"contentMappers": [{ "package": "mapper", "extensions": [".vue"] }]
 		}`,
-		"/home/src/workspaces/project/app.vue":	`export const app = 1;`,
-		packageJSONPath:			contentmappertest.PackageJSON(contentmappertest.DynamicVerbatimMapper),
+		"/home/src/workspaces/project/app.vue": `export const app = 1;`,
+		packageJSONPath:                        contentmappertest.PackageJSON(contentmappertest.DynamicVerbatimMapper),
 	}}
 	testSys := newTestSys(input, false)
 	sys := &recordingContentMapperSystem{
-		TestSys:	testSys,
-		spawner:	&recordingContentMapperSpawner{inner: contentmappertest.NewSpawner()},
+		TestSys: testSys,
+		spawner: &recordingContentMapperSpawner{inner: contentmappertest.NewSpawner()},
 	}
 	args := []string{"--build", "--runExternalCode"}
 	result := execute.CommandLine(t.Context(), sys, args, testSys)
@@ -295,8 +295,8 @@ func TestContentMapperBuildIdentityFailureExitStatus(t *testing.T) {
 func TestContentMapperWatchLifecycle(t *testing.T) {
 	t.Parallel()
 	for _, test := range []struct {
-		name	string
-		args	[]string
+		name string
+		args []string
 	}{
 		{name: "watch", args: []string{"--watch", "--runExternalCode"}},
 		{name: "build watch", args: []string{"--build", "--watch", "--runExternalCode"}},
@@ -310,9 +310,9 @@ func TestContentMapperWatchLifecycle(t *testing.T) {
 					"compilerOptions": { "composite": true },
 					"contentMappers": [{ "package": "mapper-a", "extensions": [".vue"] }]
 				}`,
-					"/home/src/workspaces/project/app.vue":					`export const app = 1;`,
-					"/home/src/workspaces/project/node_modules/mapper-a/package.json":	contentmappertest.PackageJSON(contentmappertest.VerbatimMapper),
-					"/home/src/workspaces/project/node_modules/mapper-b/package.json":	strings.Replace(contentmappertest.PackageJSON(contentmappertest.VerbatimMapper), `"version": "1.0.0"`, `"version": "2.0.0"`, 1),
+					"/home/src/workspaces/project/app.vue":                            `export const app = 1;`,
+					"/home/src/workspaces/project/node_modules/mapper-a/package.json": contentmappertest.PackageJSON(contentmappertest.VerbatimMapper),
+					"/home/src/workspaces/project/node_modules/mapper-b/package.json": strings.Replace(contentmappertest.PackageJSON(contentmappertest.VerbatimMapper), `"version": "1.0.0"`, `"version": "2.0.0"`, 1),
 				}}
 				testSys := newTestSys(input, false)
 				closed := make(chan struct{}, 3)
@@ -369,8 +369,8 @@ func TestContentMapperSupplementalCollisionWatch(t *testing.T) {
 			"compilerOptions": { "noLib": true },
 			"contentMappers": [{ "package": "mapper", "extensions": [".vue"] }]
 		}`,
-		"/home/src/workspaces/project/app.vue":					`declare const value: number;`,
-		"/home/src/workspaces/project/node_modules/mapper/package.json":	contentmappertest.PackageJSON(contentmappertest.SupplementalMapper),
+		"/home/src/workspaces/project/app.vue":                          `declare const value: number;`,
+		"/home/src/workspaces/project/node_modules/mapper/package.json": contentmappertest.PackageJSON(contentmappertest.SupplementalMapper),
 	}}
 	testSys := newTestSys(input, false)
 	spawner := &recordingContentMapperSpawner{inner: contentmappertest.NewSpawner()}
@@ -401,9 +401,9 @@ func TestDynamicContentMapperWatchDependency(t *testing.T) {
 			"compilerOptions": { "composite": true },
 			"contentMappers": [{ "package": "mapper", "extensions": [".vue"] }]
 		}`,
-		mapperConfigFileName:							`{ "version": 1 }`,
-		"/home/src/workspaces/project/app.vue":					`export const app = 1;`,
-		"/home/src/workspaces/project/node_modules/mapper/package.json":	contentmappertest.PackageJSON(contentmappertest.DynamicVerbatimMapper),
+		mapperConfigFileName:                                            `{ "version": 1 }`,
+		"/home/src/workspaces/project/app.vue":                          `export const app = 1;`,
+		"/home/src/workspaces/project/node_modules/mapper/package.json": contentmappertest.PackageJSON(contentmappertest.DynamicVerbatimMapper),
 	}}
 	testSys := newTestSys(input, false)
 	lifecycle := &contentmappertest.ProjectLifecycle{}
@@ -430,23 +430,23 @@ func TestDynamicContentMapperWatchDependency(t *testing.T) {
 func TestContentMapperMixedWatchBatchForcesFullRebuild(t *testing.T) {
 	t.Parallel()
 	const (
-		mappedFileName	= "/home/src/workspaces/project/app.vue"
-		mainFileName	= "/home/src/workspaces/project/main.ts"
+		mappedFileName = "/home/src/workspaces/project/app.vue"
+		mainFileName   = "/home/src/workspaces/project/main.ts"
 	)
 	input := &tscInput{files: FileMap{
 		"/home/src/workspaces/project/tsconfig.json": `{
 			"compilerOptions": { "noLib": true },
 			"contentMappers": [{ "package": "mapper", "extensions": [".vue"] }]
 		}`,
-		mappedFileName:	`export const marker = 1 as const;`,
-		mainFileName:	`import { marker } from "./app.vue"; const check: 1 = marker;`,
-		"/home/src/workspaces/project/node_modules/mapper/package.json":	contentmappertest.PackageJSON(contentmappertest.VerbatimMapper),
+		mappedFileName: `export const marker = 1 as const;`,
+		mainFileName:   `import { marker } from "./app.vue"; const check: 1 = marker;`,
+		"/home/src/workspaces/project/node_modules/mapper/package.json": contentmappertest.PackageJSON(contentmappertest.VerbatimMapper),
 	}}
 	testSys := newTestSys(input, false)
 	testSys.currentWrite.Reset()
 	sys := &recordingContentMapperSystem{
-		TestSys:	testSys,
-		spawner:	&recordingContentMapperSpawner{inner: contentmappertest.NewSpawner()},
+		TestSys: testSys,
+		spawner: &recordingContentMapperSpawner{inner: contentmappertest.NewSpawner()},
 	}
 	ctx, cancel := context.WithCancel(t.Context())
 	defer cancel()
@@ -476,9 +476,9 @@ func TestDynamicContentMapperBuildWatchDependency(t *testing.T) {
 			"compilerOptions": { "composite": true },
 			"contentMappers": [{ "package": "mapper", "extensions": [".vue"] }]
 		}`,
-		mapperConfigFileName:							`{ "version": 1 }`,
-		"/home/src/workspaces/project/app.vue":					`export const app = 1;`,
-		"/home/src/workspaces/project/node_modules/mapper/package.json":	contentmappertest.PackageJSON(contentmappertest.DynamicVerbatimMapper),
+		mapperConfigFileName:                                            `{ "version": 1 }`,
+		"/home/src/workspaces/project/app.vue":                          `export const app = 1;`,
+		"/home/src/workspaces/project/node_modules/mapper/package.json": contentmappertest.PackageJSON(contentmappertest.DynamicVerbatimMapper),
 	}}
 	testSys := newTestSys(input, false)
 	lifecycle := &contentmappertest.ProjectLifecycle{}
@@ -508,9 +508,9 @@ func TestContentMapperBuildWatchSymlinkedManifestChange(t *testing.T) {
 			"compilerOptions": { "composite": true },
 			"contentMappers": [{ "package": "mapper", "extensions": [".vue"] }]
 		}`,
-		"/home/src/workspaces/project/app.vue":			`export const app = 1;`,
-		"/home/src/workspaces/project/node_modules/mapper":	vfstest.Symlink("/home/src/workspaces/mapper"),
-		manifestTarget:	contentmappertest.PackageJSON(contentmappertest.VerbatimMapper),
+		"/home/src/workspaces/project/app.vue":             `export const app = 1;`,
+		"/home/src/workspaces/project/node_modules/mapper": vfstest.Symlink("/home/src/workspaces/mapper"),
+		manifestTarget: contentmappertest.PackageJSON(contentmappertest.VerbatimMapper),
 	}}
 	testSys := newTestSys(input, false)
 	spawner := &recordingContentMapperSpawner{inner: contentmappertest.NewSpawner()}
@@ -534,18 +534,18 @@ func TestContentMapperBuildWatchSymlinkedManifestChange(t *testing.T) {
 func TestContentMapperWatchManifestChangeIgnoresCase(t *testing.T) {
 	t.Parallel()
 	const (
-		manifestTarget	= "/home/src/workspaces/Mapper/package.json"
-		manifestEvent	= "/home/src/workspaces/mapper/package.json"
+		manifestTarget = "/home/src/workspaces/Mapper/package.json"
+		manifestEvent  = "/home/src/workspaces/mapper/package.json"
 	)
 	input := &tscInput{
-		ignoreCase:	true,
+		ignoreCase: true,
 		files: FileMap{
 			"/home/src/workspaces/project/tsconfig.json": `{
 				"contentMappers": [{ "package": "mapper", "extensions": [".vue"] }]
 			}`,
-			"/home/src/workspaces/project/app.vue":			`export const app = 1;`,
-			"/home/src/workspaces/project/node_modules/mapper":	vfstest.Symlink("/home/src/workspaces/Mapper"),
-			manifestTarget:	contentmappertest.PackageJSON(contentmappertest.VerbatimMapper),
+			"/home/src/workspaces/project/app.vue":             `export const app = 1;`,
+			"/home/src/workspaces/project/node_modules/mapper": vfstest.Symlink("/home/src/workspaces/Mapper"),
+			manifestTarget: contentmappertest.PackageJSON(contentmappertest.VerbatimMapper),
 		},
 	}
 	testSys := newTestSys(input, false)
@@ -570,8 +570,8 @@ func TestContentMapperWatchManifestChangeIgnoresCase(t *testing.T) {
 func TestContentMapperWatchNewUppercaseExtension(t *testing.T) {
 	t.Parallel()
 	for _, test := range []struct {
-		name		string
-		ignoreCase	bool
+		name       string
+		ignoreCase bool
 	}{
 		{name: "case sensitive"},
 		{name: "case insensitive", ignoreCase: true},
@@ -581,19 +581,19 @@ func TestContentMapperWatchNewUppercaseExtension(t *testing.T) {
 			synctest.Test(t, func(t *testing.T) {
 				const root = "/home/src/workspaces/project/"
 				testSys := newTestSys(&tscInput{
-					ignoreCase:	test.ignoreCase,
+					ignoreCase: test.ignoreCase,
 					files: FileMap{
 						root + "tsconfig.json": `{
 							"compilerOptions":{"listFiles":true},
 							"contentMappers":[{"package":"mapper","extensions":[".BOX"]}]
 						}`,
-						root + "first.ts":				"export const first = 1;",
-						root + "node_modules/mapper/package.json":	contentmappertest.PackageJSON(contentmappertest.VerbatimMapper),
+						root + "first.ts":                         "export const first = 1;",
+						root + "node_modules/mapper/package.json": contentmappertest.PackageJSON(contentmappertest.VerbatimMapper),
 					},
 				}, false)
 				sys := &recordingContentMapperSystem{
-					TestSys:	testSys,
-					spawner:	&recordingContentMapperSpawner{inner: contentmappertest.NewSpawner()},
+					TestSys: testSys,
+					spawner: &recordingContentMapperSpawner{inner: contentmappertest.NewSpawner()},
 				}
 				ctx, cancel := context.WithCancel(t.Context())
 				defer cancel()
@@ -623,9 +623,9 @@ func TestContentMapperBuildWatchSymlinkedManifestDelete(t *testing.T) {
 			"compilerOptions": { "composite": true },
 			"contentMappers": [{ "package": "mapper", "extensions": [".vue"] }]
 		}`,
-		"/home/src/workspaces/project/app.vue":			`export const app = 1;`,
-		"/home/src/workspaces/project/node_modules/mapper":	vfstest.Symlink("/home/src/workspaces/mapper"),
-		manifestTarget:	contentmappertest.PackageJSON(contentmappertest.VerbatimMapper),
+		"/home/src/workspaces/project/app.vue":             `export const app = 1;`,
+		"/home/src/workspaces/project/node_modules/mapper": vfstest.Symlink("/home/src/workspaces/mapper"),
+		manifestTarget: contentmappertest.PackageJSON(contentmappertest.VerbatimMapper),
 	}}
 	testSys := newTestSys(input, false)
 	spawner := &recordingContentMapperSpawner{inner: contentmappertest.NewSpawner()}
@@ -658,11 +658,11 @@ func TestContentMapperBuildWatchSharedLifecycle(t *testing.T) {
 			"files": [],
 			"references": [{ "path": "a" }, { "path": "b" }]
 		}`,
-		"/home/src/workspaces/project/a/tsconfig.json":				mapperConfig,
-		"/home/src/workspaces/project/a/app.vue":				`export const a = 1;`,
-		"/home/src/workspaces/project/b/tsconfig.json":				mapperConfig,
-		"/home/src/workspaces/project/b/app.vue":				`export const b = 1;`,
-		"/home/src/workspaces/project/node_modules/mapper/package.json":	contentmappertest.PackageJSON(contentmappertest.VerbatimMapper),
+		"/home/src/workspaces/project/a/tsconfig.json":                  mapperConfig,
+		"/home/src/workspaces/project/a/app.vue":                        `export const a = 1;`,
+		"/home/src/workspaces/project/b/tsconfig.json":                  mapperConfig,
+		"/home/src/workspaces/project/b/app.vue":                        `export const b = 1;`,
+		"/home/src/workspaces/project/node_modules/mapper/package.json": contentmappertest.PackageJSON(contentmappertest.VerbatimMapper),
 	}}
 	testSys := newTestSys(input, false)
 	spawner := &recordingContentMapperSpawner{inner: contentmappertest.NewSpawner()}

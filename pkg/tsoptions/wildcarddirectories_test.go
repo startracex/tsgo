@@ -40,39 +40,39 @@ func TestGetWildcardDirectories_NonASCIICharacters(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		name			string
-		include			[]string
-		exclude			[]string
-		currentDirectory	tspath.RootedDirectoryPath
-		caseSensitivity		tspath.CaseSensitivity
+		name             string
+		include          []string
+		exclude          []string
+		currentDirectory tspath.RootedDirectoryPath
+		caseSensitivity  tspath.CaseSensitivity
 	}{
 		{
-			name:			"Norwegian character æ in path",
-			include:		[]string{"src/**/*.test.ts", "src/**/*.stories.ts", "src/**/*.mdx"},
-			exclude:		[]string{"node_modules"},
-			currentDirectory:	"C:/Users/TobiasLægreid/dev/app/frontend/packages/react",
-			caseSensitivity:	tspath.CaseInsensitive,
+			name:             "Norwegian character æ in path",
+			include:          []string{"src/**/*.test.ts", "src/**/*.stories.ts", "src/**/*.mdx"},
+			exclude:          []string{"node_modules"},
+			currentDirectory: "C:/Users/TobiasLægreid/dev/app/frontend/packages/react",
+			caseSensitivity:  tspath.CaseInsensitive,
 		},
 		{
-			name:			"Japanese characters in path",
-			include:		[]string{"src/**/*.ts"},
-			exclude:		[]string{"テスト"},
-			currentDirectory:	"/Users/ユーザー/プロジェクト",
-			caseSensitivity:	tspath.CaseSensitive,
+			name:             "Japanese characters in path",
+			include:          []string{"src/**/*.ts"},
+			exclude:          []string{"テスト"},
+			currentDirectory: "/Users/ユーザー/プロジェクト",
+			caseSensitivity:  tspath.CaseSensitive,
 		},
 		{
-			name:			"Chinese characters in path",
-			include:		[]string{"源代码/**/*.js"},
-			exclude:		[]string{"节点模块"},
-			currentDirectory:	"/home/用户/项目",
-			caseSensitivity:	tspath.CaseSensitive,
+			name:             "Chinese characters in path",
+			include:          []string{"源代码/**/*.js"},
+			exclude:          []string{"节点模块"},
+			currentDirectory: "/home/用户/项目",
+			caseSensitivity:  tspath.CaseSensitive,
 		},
 		{
-			name:			"Various Unicode characters",
-			include:		[]string{"src/**/*.ts"},
-			exclude:		[]string{"node_modules"},
-			currentDirectory:	"/Users/Müller/café/naïve/résumé",
-			caseSensitivity:	tspath.CaseInsensitive,
+			name:             "Various Unicode characters",
+			include:          []string{"src/**/*.ts"},
+			exclude:          []string{"node_modules"},
+			currentDirectory: "/Users/Müller/café/naïve/résumé",
+			caseSensitivity:  tspath.CaseInsensitive,
 		},
 	}
 

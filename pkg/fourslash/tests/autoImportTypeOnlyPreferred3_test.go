@@ -47,7 +47,7 @@ let x: B;`,
 	}, &lsutil.UserPreferences{PreferTypeOnlyAutoImports: core.TSTrue})
 	f.GoToFile(t, "/d.ts")
 	f.VerifyCodeFixAll(t, fourslash.VerifyCodeFixAllOptions{
-		FixID:	"fixMissingImport",
+		FixID: "fixMissingImport",
 		NewFileContent: `import { A, type B } from "./a";
 
 new A();

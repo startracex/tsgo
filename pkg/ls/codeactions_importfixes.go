@@ -46,17 +46,17 @@ const (
 
 // ImportFixProvider is the CodeFixProvider for import-related fixes
 var ImportFixProvider = &CodeFixProvider{
-	ErrorCodes:		importFixErrorCodes,
-	GetCodeActions:		getImportCodeActions,
-	FixIds:			[]string{importFixID},
-	GetAllCodeActions:	getAllImportCodeActions,
+	ErrorCodes:        importFixErrorCodes,
+	GetCodeActions:    getImportCodeActions,
+	FixIds:            []string{importFixID},
+	GetAllCodeActions: getAllImportCodeActions,
 }
 
 type fixInfo struct {
-	fix			*autoimport.Fix
-	symbolName		string
-	errorIdentifierText	string
-	isJsxNamespaceFix	bool
+	fix                 *autoimport.Fix
+	symbolName          string
+	errorIdentifierText string
+	isJsxNamespaceFix   bool
 }
 
 func getImportCodeActions(ctx context.Context, fixContext *CodeFixContext) ([]*CodeAction, error) {
@@ -85,10 +85,10 @@ func getImportCodeActions(ctx context.Context, fixContext *CodeFixContext) ([]*C
 
 		if ok {
 			actions = append(actions, &CodeAction{
-				Description:		description,
-				Changes:		edits,
-				FixID:			importFixID,
-				FixAllDescription:	diagnostics.Add_all_missing_imports.Localize(locale.FromContext(ctx)),
+				Description:       description,
+				Changes:           edits,
+				FixID:             importFixID,
+				FixAllDescription: diagnostics.Add_all_missing_imports.Localize(locale.FromContext(ctx)),
 			})
 		}
 	}
@@ -146,19 +146,19 @@ func getAllImportCodeActions(ctx context.Context, fixContext *CodeFixContext) (*
 	}
 
 	return &CombinedCodeActions{
-		Description:	diagnostics.Add_all_missing_imports.Localize(locale.FromContext(ctx)),
-		Changes:	importAdder.Edits(),
+		Description: diagnostics.Add_all_missing_imports.Localize(locale.FromContext(ctx)),
+		Changes:     importAdder.Edits(),
 	}, nil
 }
 
 // addImportFromDiagnostic finds the best import fix for a diagnostic and adds it to the adder.
 func addImportFromDiagnostic(ch *checker.Checker, importAdder autoimport.ImportAdder, diag *ast.Diagnostic, fixContext *CodeFixContext) error {
 	diagFixContext := &CodeFixContext{
-		SourceFile:	fixContext.SourceFile,
-		Span:		core.NewTextRange(diag.Pos(), diag.End()),
-		ErrorCode:	diag.Code(),
-		Program:	fixContext.Program,
-		LS:		fixContext.LS,
+		SourceFile: fixContext.SourceFile,
+		Span:       core.NewTextRange(diag.Pos(), diag.End()),
+		ErrorCode:  diag.Code(),
+		Program:    fixContext.Program,
+		LS:         fixContext.LS,
 	}
 
 	infos, err := getFixInfos(ch, diagFixContext, diag.Code(), diag.Pos())
@@ -257,9 +257,9 @@ func getFixesInfoForUMDImport(token *ast.Node, view *autoimport.View, ch *checke
 			errorIdentifierText = token.Text()
 		}
 		result = append(result, &fixInfo{
-			fix:			fix,
-			symbolName:		umdSymbol.Name(),
-			errorIdentifierText:	errorIdentifierText,
+			fix:                 fix,
+			symbolName:          umdSymbol.Name(),
+			errorIdentifierText: errorIdentifierText,
 		})
 	}
 	return result
@@ -340,10 +340,10 @@ func getFixesInfoForNonUMDImport(fixContext *CodeFixContext, symbolToken *ast.No
 			fixes := view.GetFixes(export, isJSXTagName, isValidTypeOnlyUseSite, &usagePosition)
 			for _, fix := range fixes {
 				allInfo = append(allInfo, &fixInfo{
-					fix:			fix,
-					symbolName:		symbolName,
-					errorIdentifierText:	symbolToken.Text(),
-					isJsxNamespaceFix:	symbolName != symbolToken.Text(),
+					fix:                 fix,
+					symbolName:          symbolName,
+					errorIdentifierText: symbolToken.Text(),
+					isJsxNamespaceFix:   symbolName != symbolToken.Text(),
 				})
 			}
 		}
@@ -369,13 +369,13 @@ func getTypeOnlyPromotionFix(sourceFile *ast.SourceFile, symbolToken *ast.Node, 
 		AutoImportFix: &lsproto.AutoImportFix{
 			Kind: lsproto.AutoImportFixKindPromoteTypeOnly,
 		},
-		TypeOnlyAliasDeclaration:	typeOnlyAliasDeclaration,
+		TypeOnlyAliasDeclaration: typeOnlyAliasDeclaration,
 	}
 }
 
 type symbolNameInfo struct {
-	name		string
-	isTypeOnly	bool	// whether the symbol currently resolves to a type-only import
+	name       string
+	isTypeOnly bool // whether the symbol currently resolves to a type-only import
 }
 
 func getSymbolNamesToImport(sourceFile *ast.SourceFile, ch *checker.Checker, symbolToken *ast.Node, compilerOptions *core.CompilerOptions) []symbolNameInfo {

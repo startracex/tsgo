@@ -27,21 +27,21 @@ import (
 )
 
 type diagnosticMessage struct {
-	Category		string	`json:"category"`
-	Code			int	`json:"code"`
-	ReportsUnnecessary	bool	`json:"reportsUnnecessary"`
-	ReportsDeprecated	bool	`json:"reportsDeprecated"`
+	Category           string `json:"category"`
+	Code               int    `json:"code"`
+	ReportsUnnecessary bool   `json:"reportsUnnecessary"`
+	ReportsDeprecated  bool   `json:"reportsDeprecated"`
 	// spelling error here is [sic] in Strada
-	ElidedInCompatibilityPyramid	bool	`json:"elidedInCompatabilityPyramid"`
+	ElidedInCompatibilityPyramid bool `json:"elidedInCompatabilityPyramid"`
 
-	key	string
+	key string
 }
 
 type localizationProject struct {
 	Projects []struct {
 		LocItems []struct {
-			SourceFile	string	`json:"SourceFile"`
-			Languages	string	`json:"Languages"`
+			SourceFile string `json:"SourceFile"`
+			Languages  string `json:"Languages"`
 		} `json:"LocItems"`
 	} `json:"Projects"`
 }
@@ -258,9 +258,9 @@ func generateLocalizations(knownKeys map[string]bool, locDir string, localeNames
 	}
 
 	type localeInfo struct {
-		varName		string
-		tgtCul		string
-		filename	string
+		varName  string
+		tgtCul   string
+		filename string
 	}
 
 	var locales []localeInfo
@@ -320,9 +320,9 @@ func generateLocalizations(knownKeys map[string]bool, locDir string, localeNames
 		}
 
 		locales = append(locales, localeInfo{
-			varName:	localeVar,
-			tgtCul:		tgtCul,
-			filename:	filename,
+			varName:  localeVar,
+			tgtCul:   tgtCul,
+			filename: filename,
 		})
 	}
 
@@ -424,9 +424,9 @@ func readLocalizedMessages(p string) map[string]string {
 }
 
 var (
-	multipleUnderscoreRegexp		= regexp.MustCompile(`_+`)
-	leadingUnderscoreUnlessDigitRegexp	= regexp.MustCompile(`^_+(\D)`)
-	trailingUnderscoreRegexp		= regexp.MustCompile(`_$`)
+	multipleUnderscoreRegexp           = regexp.MustCompile(`_+`)
+	leadingUnderscoreUnlessDigitRegexp = regexp.MustCompile(`^_+(\D)`)
+	trailingUnderscoreRegexp           = regexp.MustCompile(`_$`)
 )
 
 func convertPropertyName(origName string, code int) (varName string, key string) {

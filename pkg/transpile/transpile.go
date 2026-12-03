@@ -18,27 +18,27 @@ type Options struct {
 	// If nil, a default set of compiler options is used. Regardless of what is
 	// provided, a number of options are unconditionally overridden; see
 	// [TranspileModule] and [TranspileDeclaration].
-	CompilerOptions	*core.CompilerOptions
+	CompilerOptions *core.CompilerOptions
 
 	// FileName is the name given to the synthesized input file. It only needs to
 	// be provided if the source text relies on characteristics implied by the
 	// file's extension or path, e.g. its extension controls whether the file is
 	// parsed as a script or module, whether JSX syntax is allowed, etc.
 	// Defaults to "module.ts", or "module.tsx" if CompilerOptions.Jsx is set.
-	FileName	string
+	FileName string
 
 	// ReportDiagnostics indicates whether syntactic and compiler option
 	// diagnostics should be included in the result. Regardless of this setting,
 	// diagnostics produced while emitting (including declaration emit errors
 	// such as those produced by isolated declarations) are always included.
-	ReportDiagnostics	bool
+	ReportDiagnostics bool
 }
 
 // Output contains the emitted text and any requested diagnostics.
 type Output struct {
-	OutputText	string
-	Diagnostics	[]*ast.Diagnostic
-	SourceMapText	string
+	OutputText    string
+	Diagnostics   []*ast.Diagnostic
+	SourceMapText string
 }
 
 // inputDirectory is the synthetic current directory used to root the
@@ -151,9 +151,9 @@ func transpileWorker(ctx context.Context, input string, options Options, declara
 	host := compiler.NewCompilerHost(programFS, libDirectory, nil, nil, nil)
 
 	program, err := compiler.NewProgram(ctx, compiler.ProgramOptions{
-		Config:			tsoptions.NewParsedCommandLine(opts, []tspath.RootedFilePath{inputFileName}, nil, inputDirectory, programFS.CaseSensitivity()),
-		Host:			host,
-		SkipModuleResolution:	true,
+		Config:               tsoptions.NewParsedCommandLine(opts, []tspath.RootedFilePath{inputFileName}, nil, inputDirectory, programFS.CaseSensitivity()),
+		Host:                 host,
+		SkipModuleResolution: true,
 	})
 	if err != nil {
 		return nil
@@ -175,8 +175,8 @@ func transpileWorker(ctx context.Context, input string, options Options, declara
 	var outputText, sourceMapText string
 	var hasOutputText, hasSourceMapText bool
 	result := program.Emit(ctx, compiler.EmitOptions{
-		EmitOnly:	emitOnly,
-		ForceEmit:	declaration,
+		EmitOnly:  emitOnly,
+		ForceEmit: declaration,
 		WriteFile: func(fileName tspath.RootedFilePath, text string, data *compiler.WriteFileData) error {
 			if fileName.ExtensionIs(".map") {
 				debug.Assert(!hasSourceMapText, "Unexpected multiple source map outputs, file: "+fileName.AsString())
@@ -201,8 +201,8 @@ func transpileWorker(ctx context.Context, input string, options Options, declara
 	debug.Assert(hasOutputText, "Output generation failed")
 
 	return &Output{
-		OutputText:	outputText,
-		Diagnostics:	allDiagnostics,
-		SourceMapText:	sourceMapText,
+		OutputText:    outputText,
+		Diagnostics:   allDiagnostics,
+		SourceMapText: sourceMapText,
 	}
 }

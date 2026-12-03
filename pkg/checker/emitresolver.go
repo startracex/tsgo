@@ -23,27 +23,27 @@ type JSXLinks struct {
 // Links for declarations
 
 type DeclarationLinks struct {
-	isVisible core.Tristate	// if declaration is depended upon by exported declarations
+	isVisible core.Tristate // if declaration is depended upon by exported declarations
 }
 
 type DeclarationFileLinks struct {
-	aliasesMarked bool	// if file has had alias visibility marked
+	aliasesMarked bool // if file has had alias visibility marked
 }
 
 type EmitResolverLinks struct {
-	jsxLinks		core.LinkStore[*ast.Node, JSXLinks]
-	declarationLinks	core.LinkStore[*ast.Node, DeclarationLinks]
-	declarationFileLinks	core.LinkStore[*ast.Node, DeclarationFileLinks]
+	jsxLinks             core.LinkStore[*ast.Node, JSXLinks]
+	declarationLinks     core.LinkStore[*ast.Node, DeclarationLinks]
+	declarationFileLinks core.LinkStore[*ast.Node, DeclarationFileLinks]
 }
 
 type EmitResolver struct {
-	checker			*Checker
-	checkerMu		*sync.Mutex
-	emitContext		*printer.EmitContext
-	requestNodeBuilder	*NodeBuilder
-	isValueAliasDeclaration	func(node *ast.Node) bool
-	aliasMarkingVisitor	func(node *ast.Node) bool
-	referenceResolver	binder.ReferenceResolver
+	checker                 *Checker
+	checkerMu               *sync.Mutex
+	emitContext             *printer.EmitContext
+	requestNodeBuilder      *NodeBuilder
+	isValueAliasDeclaration func(node *ast.Node) bool
+	aliasMarkingVisitor     func(node *ast.Node) bool
+	referenceResolver       binder.ReferenceResolver
 }
 
 func newEmitResolver(checker *Checker, emitContext *printer.EmitContext) *EmitResolver {
@@ -176,7 +176,7 @@ func (r *EmitResolver) markLinkedAliases(node *ast.Node) {
 		exportSymbol = r.checker.getTargetOfExportSpecifier(node.Parent, ast.SymbolFlagsValue|ast.SymbolFlagsType|ast.SymbolFlagsNamespace|ast.SymbolFlagsAlias, false)
 	}
 
-	visited := make(map[ast.SymbolId]struct{}, 2)	// guard against circular imports
+	visited := make(map[ast.SymbolId]struct{}, 2) // guard against circular imports
 	for exportSymbol != nil {
 		_, seen := visited[ast.GetSymbolId(exportSymbol)]
 		if seen {
@@ -214,7 +214,7 @@ func (r *EmitResolver) IsImplementationOfOverload(node *ast.SignatureDeclaration
 	}
 	if ast.NodeIsPresent(node.Body()) {
 		if ast.IsGetAccessorDeclaration(node) || ast.IsSetAccessorDeclaration(node) {
-			return false	// Get or set accessors can never be overload implementations, but can have up to 2 signatures
+			return false // Get or set accessors can never be overload implementations, but can have up to 2 signatures
 		}
 		r.checkerMu.Lock()
 		defer r.checkerMu.Unlock()
@@ -505,10 +505,10 @@ func (r *EmitResolver) MarkLinkedReferencesRecursively(file *ast.SourceFile) {
 		var visit ast.Visitor
 		visit = func(n *ast.Node) bool {
 			if ast.IsImportEqualsDeclaration(n) && n.ModifierFlags()&ast.ModifierFlagsExport == 0 {
-				return false	// These are deferred and marked in a chain when referenced
+				return false // These are deferred and marked in a chain when referenced
 			}
 			if ast.IsImportDeclaration(n) {
-				return false	// likewise, these are ultimately what get marked by calls on other nodes - we want to skip them
+				return false // likewise, these are ultimately what get marked by calls on other nodes - we want to skip them
 			}
 			r.checker.markLinkedReferences(n, ReferenceHintUnspecified, nil /*propSymbol*/, nil /*parentType*/)
 			n.ForEachChild(visit)
@@ -531,14 +531,14 @@ func (r *EmitResolver) GetExternalModuleFileFromDeclaration(declaration *ast.Nod
 func (r *EmitResolver) getReferenceResolver() binder.ReferenceResolver {
 	if r.referenceResolver == nil {
 		r.referenceResolver = binder.NewReferenceResolver(r.checker.compilerOptions, binder.ReferenceResolverHooks{
-			ResolveName:				r.checker.resolveName,
-			GetResolvedSymbol:			r.checker.getResolvedSymbolOrNil,
-			GetMergedSymbol:			r.checker.getMergedSymbol,
-			GetParentOfSymbol:			r.checker.getParentOfSymbol,
-			GetSymbolOfDeclaration:			r.checker.getSymbolOfDeclaration,
-			GetTypeOnlyAliasDeclaration:		r.checker.getTypeOnlyAliasDeclarationEx,
-			GetExportSymbolOfValueSymbolIfExported:	r.checker.getExportSymbolOfValueSymbolIfExported,
-			GetElementAccessExpressionName:		r.checker.tryGetElementAccessExpressionName,
+			ResolveName:                            r.checker.resolveName,
+			GetResolvedSymbol:                      r.checker.getResolvedSymbolOrNil,
+			GetMergedSymbol:                        r.checker.getMergedSymbol,
+			GetParentOfSymbol:                      r.checker.getParentOfSymbol,
+			GetSymbolOfDeclaration:                 r.checker.getSymbolOfDeclaration,
+			GetTypeOnlyAliasDeclaration:            r.checker.getTypeOnlyAliasDeclarationEx,
+			GetExportSymbolOfValueSymbolIfExported: r.checker.getExportSymbolOfValueSymbolIfExported,
+			GetElementAccessExpressionName:         r.checker.tryGetElementAccessExpressionName,
 		})
 	}
 	return r.referenceResolver
@@ -677,7 +677,7 @@ func (r *EmitResolver) CreateLiteralConstValue(node *ast.Node, tracker nodebuild
 	t := r.checker.getTypeOfSymbol(r.checker.getSymbolOfDeclaration(node))
 	r.checkerMu.Unlock()
 	if t == nil {
-		return nil	// TODO: How!? Maybe this should be a panic. All symbols should have a type.
+		return nil // TODO: How!? Maybe this should be a panic. All symbols should have a type.
 	}
 
 	var enumResult *ast.Node
@@ -696,7 +696,7 @@ func (r *EmitResolver) CreateLiteralConstValue(node *ast.Node, tracker nodebuild
 		return enumResult
 	}
 	if t.flags&TypeFlagsLiteral == 0 {
-		return nil	// non-literal type
+		return nil // non-literal type
 	}
 	switch value := t.AsLiteralType().value.(type) {
 	case string:
@@ -772,7 +772,7 @@ func (r *EmitResolver) CreateLateBoundIndexSignatures(container *ast.Node, enclo
 				continue
 			}
 			if info == r.checker.anyBaseTypeIndexInfo {
-				continue	// inherited, but looks like a late-bound signature because it has no declarations
+				continue // inherited, but looks like a late-bound signature because it has no declarations
 			}
 			if len(info.components) != 0 {
 				// !!! TODO: Complete late-bound index info support - getObjectLiteralIndexInfo does not yet add late bound components to index signatures

@@ -23,17 +23,17 @@ import (
 )
 
 type Converters struct {
-	getLineMap		func(fileName tspath.RootedFilePath) *LSPLineMap
-	positionEncoding	lsproto.PositionEncodingKind
+	getLineMap       func(fileName tspath.RootedFilePath) *LSPLineMap
+	positionEncoding lsproto.PositionEncodingKind
 }
 
 type MappedSpan[T Script] struct {
-	Script	T
+	Script T
 	spanmap.MappedSpan
 }
 
 type MappedPosition[T Script] struct {
-	Script	T
+	Script T
 	spanmap.MappedPosition
 }
 
@@ -54,8 +54,8 @@ func NewConverters(
 	getLineMap func(fileName tspath.RootedFilePath) *LSPLineMap,
 ) *Converters {
 	return &Converters{
-		getLineMap:		getLineMap,
-		positionEncoding:	positionEncoding,
+		getLineMap:       getLineMap,
+		positionEncoding: positionEncoding,
 	}
 }
 
@@ -66,8 +66,8 @@ func NewConverters(
 func (c *Converters) ToLSPRange(script Script, textRange core.TextRange) (lsproto.Range, spanmap.Fidelity) {
 	script, textRange, fidelity := virtualRangeToOriginal(script, textRange, nil)
 	return lsproto.Range{
-		Start:	c.positionToLineAndCharacter(script, core.TextPos(textRange.Pos())),
-		End:	c.positionToLineAndCharacter(script, core.TextPos(textRange.End())),
+		Start: c.positionToLineAndCharacter(script, core.TextPos(textRange.Pos())),
+		End:   c.positionToLineAndCharacter(script, core.TextPos(textRange.End())),
 	}, fidelity
 }
 
@@ -78,8 +78,8 @@ func (c *Converters) ToLSPRange(script Script, textRange core.TextRange) (lsprot
 func (c *Converters) ToLSPRangeForFeature(script Script, textRange core.TextRange, feature spanmap.Feature) (lsproto.Range, spanmap.Fidelity) {
 	script, textRange, fidelity := virtualRangeToOriginal(script, textRange, &feature)
 	return lsproto.Range{
-		Start:	c.positionToLineAndCharacter(script, core.TextPos(textRange.Pos())),
-		End:	c.positionToLineAndCharacter(script, core.TextPos(textRange.End())),
+		Start: c.positionToLineAndCharacter(script, core.TextPos(textRange.Pos())),
+		End:   c.positionToLineAndCharacter(script, core.TextPos(textRange.End())),
 	}, fidelity
 }
 
@@ -107,8 +107,8 @@ func (c *Converters) ToLSPPositionForFeature(script Script, position core.TextPo
 func (c *Converters) ToLSPLocation(script Script, rng core.TextRange) (lsproto.Location, spanmap.Fidelity) {
 	lspRange, fidelity := c.ToLSPRange(script, rng)
 	return lsproto.Location{
-		Uri:	FileNameToDocumentURI(script.OriginalFileName()),
-		Range:	lspRange,
+		Uri:   FileNameToDocumentURI(script.OriginalFileName()),
+		Range: lspRange,
 	}, fidelity
 }
 
@@ -153,12 +153,12 @@ func (c *Converters) FromLSPRangeIntersectingForSourceFile(file *ast.SourceFile,
 		spans := script.SpanMap()
 		if spans == nil {
 			result = append(result, MappedSpan[*ast.SourceFile]{
-				Script:	script,
+				Script: script,
 				Span: core.NewTextRange(
 					int(c.lineAndCharacterToPosition(script, textRange.Start)),
 					int(c.lineAndCharacterToPosition(script, textRange.End)),
 				),
-				Fidelity:	spanmap.FidelityExact,
+				Fidelity: spanmap.FidelityExact,
 			})
 			continue
 		}
@@ -192,7 +192,7 @@ func (c *Converters) lspRangeToVirtual(script Script, textRange lsproto.Range, f
 				int(c.lineAndCharacterToPosition(script, textRange.Start)),
 				int(c.lineAndCharacterToPosition(script, textRange.End)),
 			),
-			Fidelity:	spanmap.FidelityExact,
+			Fidelity: spanmap.FidelityExact,
 		}}
 	}
 	// A content-mapped script's line map is its original text's, so convert against that text and then map
@@ -438,16 +438,16 @@ func (c *Converters) positionToLineAndCharacter(script Script, position core.Tex
 	}
 
 	return lsproto.Position{
-		Line:		uint32(line),
-		Character:	uint32(character),
+		Line:      uint32(line),
+		Character: uint32(character),
 	}
 }
 
 type diagnosticOptions struct {
-	reportStyleChecksAsWarnings	bool
-	relatedInformation		bool
-	tagValueSet			[]lsproto.DiagnosticTag
-	visualStudio			bool
+	reportStyleChecksAsWarnings bool
+	relatedInformation          bool
+	tagValueSet                 []lsproto.DiagnosticTag
+	visualStudio                bool
 }
 
 // DiagnosticToLSPPull converts a diagnostic for pull diagnostics (textDocument/diagnostic)
@@ -455,10 +455,10 @@ func DiagnosticToLSPPull(ctx context.Context, converters *Converters, diagnostic
 	clientCaps := lsproto.GetClientCapabilities(ctx)
 	clientDiagnosticCaps := clientCaps.TextDocument.Diagnostic
 	return diagnosticToLSP(ctx, converters, diagnostic, diagnosticOptions{
-		reportStyleChecksAsWarnings:	reportStyleChecksAsWarnings,	// !!! get through context UserPreferences
-		relatedInformation:		clientDiagnosticCaps.RelatedInformation,
-		tagValueSet:			clientDiagnosticCaps.TagSupport.ValueSet,
-		visualStudio:			clientCaps.VSSupportsVisualStudioExtensions,
+		reportStyleChecksAsWarnings: reportStyleChecksAsWarnings, // !!! get through context UserPreferences
+		relatedInformation:          clientDiagnosticCaps.RelatedInformation,
+		tagValueSet:                 clientDiagnosticCaps.TagSupport.ValueSet,
+		visualStudio:                clientCaps.VSSupportsVisualStudioExtensions,
 	})
 }
 
@@ -467,9 +467,9 @@ func DiagnosticToLSPPush(ctx context.Context, converters *Converters, diagnostic
 	clientCaps := lsproto.GetClientCapabilities(ctx)
 	clientDiagnosticCaps := clientCaps.TextDocument.PublishDiagnostics
 	return diagnosticToLSP(ctx, converters, diagnostic, diagnosticOptions{
-		relatedInformation:	clientDiagnosticCaps.RelatedInformation,
-		tagValueSet:		clientDiagnosticCaps.TagSupport.ValueSet,
-		visualStudio:		clientCaps.VSSupportsVisualStudioExtensions,
+		relatedInformation: clientDiagnosticCaps.RelatedInformation,
+		tagValueSet:        clientDiagnosticCaps.TagSupport.ValueSet,
+		visualStudio:       clientCaps.VSSupportsVisualStudioExtensions,
 	})
 }
 
@@ -506,10 +506,10 @@ func diagnosticToLSP(ctx context.Context, converters *Converters, diagnostic *as
 			}
 			relatedInformation = append(relatedInformation, &lsproto.DiagnosticRelatedInformation{
 				Location: lsproto.Location{
-					Uri:	FileNameToDocumentURI(related.File().OriginalFileName()),
-					Range:	relatedRange,
+					Uri:   FileNameToDocumentURI(related.File().OriginalFileName()),
+					Range: relatedRange,
 				},
-				Message:	related.Localize(locale),
+				Message: related.Localize(locale),
 			})
 		}
 	}
@@ -554,13 +554,13 @@ func diagnosticToLSP(ctx context.Context, converters *Converters, diagnostic *as
 	}
 
 	return &lsproto.Diagnostic{
-		Range:			lspRange,
-		Code:			code,
-		Severity:		&severity,
-		Message:		lsproto.StringOrMarkupContent{String: new(messageChainToString(diagnostic, locale))},
-		Source:			&sourceText,
-		RelatedInformation:	ptrToSliceIfNonEmpty(relatedInformation),
-		Tags:			ptrToSliceIfNonEmpty(tags),
+		Range:              lspRange,
+		Code:               code,
+		Severity:           &severity,
+		Message:            lsproto.StringOrMarkupContent{String: new(messageChainToString(diagnostic, locale))},
+		Source:             &sourceText,
+		RelatedInformation: ptrToSliceIfNonEmpty(relatedInformation),
+		Tags:               ptrToSliceIfNonEmpty(tags),
 	}
 }
 
@@ -589,15 +589,15 @@ func diagnosticScriptAndRange(file *ast.SourceFile, loc core.TextRange, source s
 // originalTextScript presents a content-mapped file's original (untransformed) text as a Script, so that
 // ranges already mapped into that text convert to the correct line/character positions.
 type originalTextScript struct {
-	fileName	tspath.RootedFilePath
-	text		string
+	fileName tspath.RootedFilePath
+	text     string
 }
 
-func (s originalTextScript) FileName() tspath.RootedFilePath		{ return s.fileName }
-func (s originalTextScript) OriginalFileName() tspath.RootedFilePath	{ return s.fileName }
-func (s originalTextScript) Text() string				{ return s.text }
-func (s originalTextScript) OriginalText() string			{ return s.text }
-func (originalTextScript) SpanMap() *spanmap.SpanMap			{ return nil }
+func (s originalTextScript) FileName() tspath.RootedFilePath         { return s.fileName }
+func (s originalTextScript) OriginalFileName() tspath.RootedFilePath { return s.fileName }
+func (s originalTextScript) Text() string                            { return s.text }
+func (s originalTextScript) OriginalText() string                    { return s.text }
+func (originalTextScript) SpanMap() *spanmap.SpanMap                 { return nil }
 
 // diagnosticSeverity maps a diagnostic category to its LSP severity.
 func diagnosticSeverity(category diagnostics.Category) lsproto.DiagnosticSeverity {

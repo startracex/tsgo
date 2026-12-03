@@ -40,34 +40,34 @@ func TestResponseErrorString(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		name	string
-		err	*jsonrpc.ResponseError
-		want	string
+		name string
+		err  *jsonrpc.ResponseError
+		want string
 	}{
 		{
-			name:	"JSON details",
+			name: "JSON details",
 			err: &jsonrpc.ResponseError{
-				Code:		jsonrpc.CodeInvalidParams,
-				Message:	"invalid params",
+				Code:    jsonrpc.CodeInvalidParams,
+				Message: "invalid params",
 				Data: struct {
 					Details []string `json:"details"`
 				}{Details: []string{`expected "name"`, "line\nbreak"}},
 			},
-			want:	"[-32602]: invalid params\n" + `{"details":["expected \"name\"","line\nbreak"]}`,
+			want: "[-32602]: invalid params\n" + `{"details":["expected \"name\"","line\nbreak"]}`,
 		},
 		{
-			name:	"nil receiver",
-			want:	"",
+			name: "nil receiver",
+			want: "",
 		},
 		{
-			name:	"nil data",
-			err:	&jsonrpc.ResponseError{Code: jsonrpc.CodeInternalError, Message: "failed"},
-			want:	"[-32603]: failed",
+			name: "nil data",
+			err:  &jsonrpc.ResponseError{Code: jsonrpc.CodeInternalError, Message: "failed"},
+			want: "[-32603]: failed",
 		},
 		{
-			name:	"unmarshalable data",
-			err:	&jsonrpc.ResponseError{Code: jsonrpc.CodeInternalError, Message: "failed", Data: make(chan int)},
-			want:	"[-32603]: failed",
+			name: "unmarshalable data",
+			err:  &jsonrpc.ResponseError{Code: jsonrpc.CodeInternalError, Message: "failed", Data: make(chan int)},
+			want: "[-32603]: failed",
 		},
 	}
 	for _, tt := range tests {
@@ -84,19 +84,19 @@ func BenchmarkMarshalCompletionResponse(b *testing.B) {
 	for i := range items {
 		sortText := "11"
 		items[i] = &CompletionItem{
-			Label:		fmt.Sprintf("symbol%d", i),
-			Kind:		new(CompletionItemKindFunction),
-			SortText:	&sortText,
+			Label:    fmt.Sprintf("symbol%d", i),
+			Kind:     new(CompletionItemKindFunction),
+			SortText: &sortText,
 			Data: &CompletionItemData{
-				FileName:	"/home/projects/src/components/chart.tsx",
-				Position:	16126,
-				Name:		fmt.Sprintf("symbol%d", i),
+				FileName: "/home/projects/src/components/chart.tsx",
+				Position: 16126,
+				Name:     fmt.Sprintf("symbol%d", i),
 			},
 		}
 	}
 	msg := (&ResponseMessage{
-		ID:	jsonrpc.NewIDInt(1),
-		Result:	CompletionItemsOrListOrNull{List: &CompletionList{Items: items}},
+		ID:     jsonrpc.NewIDInt(1),
+		Result: CompletionItemsOrListOrNull{List: &CompletionList{Items: items}},
 	}).Message()
 
 	b.ReportAllocs()

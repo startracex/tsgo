@@ -22,8 +22,8 @@ func (s UnlimitedSemaphore) TryAcquire(ctx context.Context) (release func(), acq
 var _ Semaphore = (*LimitedSemaphore)(nil)
 
 type LimitedSemaphore struct {
-	ch	chan struct{}
-	release	func()
+	ch      chan struct{}
+	release func()
 }
 
 func NewLimitedSemaphore(maxConcurrency int) *LimitedSemaphore {

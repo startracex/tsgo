@@ -31,12 +31,12 @@ func (s *Session) APIUpdate(ctx context.Context, apiFileChanges FileChangeSummar
 	}
 
 	newSnapshot := s.updateSnapshotRef(ctx, overlays, SnapshotChange{
-		apiRequest:		apiRequest,
-		fs:			fs,
-		fileSystemOverride:	fs != nil,
-		replaceFileSystem:	replaceFileSystem,
-		fileChanges:		fileChanges,
-		ataChanges:		ataChanges,
+		apiRequest:         apiRequest,
+		fs:                 fs,
+		fileSystemOverride: fs != nil,
+		replaceFileSystem:  replaceFileSystem,
+		fileChanges:        fileChanges,
+		ataChanges:         ataChanges,
 	})
 	if newSnapshot.apiError != nil {
 		apiError := newSnapshot.apiError
@@ -45,8 +45,8 @@ func (s *Session) APIUpdate(ctx context.Context, apiFileChanges FileChangeSummar
 			// The API request is rejected as a unit, but host changes were already
 			// flushed and must still advance the canonical session snapshot.
 			s.UpdateSnapshot(ctx, overlays, SnapshotChange{
-				fileChanges:	hostFileChanges,
-				ataChanges:	ataChanges,
+				fileChanges: hostFileChanges,
+				ataChanges:  ataChanges,
 			})
 		}
 		return nil, apiError

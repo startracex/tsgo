@@ -12,55 +12,55 @@ import (
 func TestBaseReader(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
-		name	string
-		input	[]byte
-		value	[]byte
-		err	string
+		name  string
+		input []byte
+		value []byte
+		err   string
 	}{
 		{
-			name:	"empty",
-			input:	[]byte("Content-Length: 0\r\n\r\n"),
-			err:	"jsonrpc: no content length",
+			name:  "empty",
+			input: []byte("Content-Length: 0\r\n\r\n"),
+			err:   "jsonrpc: no content length",
 		},
 		{
-			name:	"early end",
-			input:	[]byte("oops"),
-			err:	"EOF",
+			name:  "early end",
+			input: []byte("oops"),
+			err:   "EOF",
 		},
 		{
-			name:	"negative length",
-			input:	[]byte("Content-Length: -1\r\n\r\n"),
-			err:	"jsonrpc: invalid content length: negative value -1",
+			name:  "negative length",
+			input: []byte("Content-Length: -1\r\n\r\n"),
+			err:   "jsonrpc: invalid content length: negative value -1",
 		},
 		{
-			name:	"invalid content",
-			input:	[]byte("Content-Length: 1\r\n\r\n{"),
-			value:	[]byte("{"),
+			name:  "invalid content",
+			input: []byte("Content-Length: 1\r\n\r\n{"),
+			value: []byte("{"),
 		},
 		{
-			name:	"valid content",
-			input:	[]byte("Content-Length: 2\r\n\r\n{}"),
-			value:	[]byte("{}"),
+			name:  "valid content",
+			input: []byte("Content-Length: 2\r\n\r\n{}"),
+			value: []byte("{}"),
 		},
 		{
-			name:	"extra header values",
-			input:	[]byte("Content-Length: 2\r\nExtra: 1\r\n\r\n{}"),
-			value:	[]byte("{}"),
+			name:  "extra header values",
+			input: []byte("Content-Length: 2\r\nExtra: 1\r\n\r\n{}"),
+			value: []byte("{}"),
 		},
 		{
-			name:	"too long content length",
-			input:	[]byte("Content-Length: 100\r\n\r\n{}"),
-			err:	"jsonrpc: read content: unexpected EOF",
+			name:  "too long content length",
+			input: []byte("Content-Length: 100\r\n\r\n{}"),
+			err:   "jsonrpc: read content: unexpected EOF",
 		},
 		{
-			name:	"missing content length",
-			input:	[]byte("Content-Length: \r\n\r\n{}"),
-			err:	"jsonrpc: invalid content length: parse error: strconv.ParseInt: parsing \"\": invalid syntax",
+			name:  "missing content length",
+			input: []byte("Content-Length: \r\n\r\n{}"),
+			err:   "jsonrpc: invalid content length: parse error: strconv.ParseInt: parsing \"\": invalid syntax",
 		},
 		{
-			name:	"invalid header",
-			input:	[]byte("Nope\r\n\r\n{}"),
-			err:	"jsonrpc: invalid header: \"Nope\\r\\n\"",
+			name:  "invalid header",
+			input: []byte("Nope\r\n\r\n{}"),
+			err:   "jsonrpc: invalid header: \"Nope\\r\\n\"",
 		},
 	}
 
@@ -108,19 +108,19 @@ func (*errorReader) Read([]byte) (int, error) {
 func TestBaseWriter(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
-		name	string
-		value	[]byte
-		input	[]byte
+		name  string
+		value []byte
+		input []byte
 	}{
 		{
-			name:	"empty",
-			value:	[]byte("{}"),
-			input:	[]byte("Content-Length: 2\r\n\r\n{}"),
+			name:  "empty",
+			value: []byte("{}"),
+			input: []byte("Content-Length: 2\r\n\r\n{}"),
 		},
 		{
-			name:	"bigger object",
-			value:	[]byte("{\"key\":\"value\"}"),
-			input:	[]byte("Content-Length: 15\r\n\r\n{\"key\":\"value\"}"),
+			name:  "bigger object",
+			value: []byte("{\"key\":\"value\"}"),
+			input: []byte("Content-Length: 15\r\n\r\n{\"key\":\"value\"}"),
 		},
 	}
 

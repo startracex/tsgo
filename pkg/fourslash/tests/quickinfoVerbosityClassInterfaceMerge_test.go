@@ -23,7 +23,7 @@ const f: Foo/*2*/ = { x: 1, y: "hello" };
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyBaselineHoverWithVerbosity(t, map[string][]int{
-		"1":	{0, 1},
-		"2":	{0, 1},
+		"1": {0, 1},
+		"2": {0, 1},
 	})
 }

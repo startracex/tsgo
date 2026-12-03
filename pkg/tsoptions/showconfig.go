@@ -18,11 +18,11 @@ func computeFn[T comparable](fn func(*core.CompilerOptions) T) func(*core.Compil
 // other options. This mirrors TypeScript's computedOptions concept used in convertToTSConfig.
 type impliedOption struct {
 	// name is the Go struct field name of the CompilerOptions field (e.g., "Module").
-	name	string
+	name string
 	// dependencies lists the Go struct field names that this option depends on.
-	dependencies	[]string
+	dependencies []string
 	// compute returns the effective value of this option given compiler options.
-	compute	func(opts *core.CompilerOptions) any
+	compute func(opts *core.CompilerOptions) any
 }
 
 // impliedOptions lists the compiler options that may be implied by other options,
@@ -47,12 +47,12 @@ var impliedOptions = []impliedOption{
 
 // TSConfig represents the output structure for --showConfig
 type TSConfig struct {
-	CompilerOptions	*collections.OrderedMap[string, any]	`json:"compilerOptions"`
-	References	[]any					`json:"references,omitzero"`
-	Files		[]string				`json:"files,omitzero"`
-	Include		[]string				`json:"include,omitzero"`
-	Exclude		[]string				`json:"exclude,omitzero"`
-	CompileOnSave	*bool					`json:"compileOnSave,omitzero"`
+	CompilerOptions *collections.OrderedMap[string, any] `json:"compilerOptions"`
+	References      []any                                `json:"references,omitzero"`
+	Files           []string                             `json:"files,omitzero"`
+	Include         []string                             `json:"include,omitzero"`
+	Exclude         []string                             `json:"exclude,omitzero"`
+	CompileOnSave   *bool                                `json:"compileOnSave,omitzero"`
 }
 
 // ConvertToTSConfig generates a complete tsconfig representation for --showConfig output,

@@ -27,9 +27,9 @@ import (
 )
 
 type recordingContentMapperSpawner struct {
-	inner	contentmapper.Spawner
-	spawns	atomic.Int32
-	closes	atomic.Int32
+	inner  contentmapper.Spawner
+	spawns atomic.Int32
+	closes atomic.Int32
 }
 
 func (s *recordingContentMapperSpawner) Spawn(command []string, dir string, stderr io.Writer) (io.ReadWriteCloser, error) {
@@ -43,8 +43,8 @@ func (s *recordingContentMapperSpawner) Spawn(command []string, dir string, stde
 
 type recordingContentMapperProcess struct {
 	io.ReadWriteCloser
-	closes	*atomic.Int32
-	once	sync.Once
+	closes *atomic.Int32
+	once   sync.Once
 }
 
 func (p *recordingContentMapperProcess) Close() error {
@@ -65,15 +65,15 @@ func TestContentMapperProjectWithoutMappedFiles(t *testing.T) {
 				}`
 			}
 			files := map[string]any{
-				"/home/project/tsconfig.json":				config,
-				"/home/project/node_modules/mapper/package.json":	contentmappertest.PackageJSON(contentmappertest.TransformingMapper),
-				"/home/project/main.ts":				"export {};",
+				"/home/project/tsconfig.json":                    config,
+				"/home/project/node_modules/mapper/package.json": contentmappertest.PackageJSON(contentmappertest.TransformingMapper),
+				"/home/project/main.ts":                          "export {};",
 			}
 			init, _ := projecttestutil.GetSessionInitOptions(files, &project.SessionOptions{
-				CurrentDirectory:	"/home/project",
-				DefaultLibraryPath:	bundled.LibPath(),
-				PositionEncoding:	lsproto.PositionEncodingKindUTF8,
-				RunExternalCode:	true,
+				CurrentDirectory:   "/home/project",
+				DefaultLibraryPath: bundled.LibPath(),
+				PositionEncoding:   lsproto.PositionEncodingKindUTF8,
+				RunExternalCode:    true,
 			}, nil)
 			spawner := &recordingContentMapperSpawner{inner: contentmappertest.NewSpawner()}
 			init.Spawner = spawner
@@ -100,17 +100,17 @@ func TestContentMapperRegistryOnlyWatchRefresh(t *testing.T) {
 		"/home/project/tsconfig.json": `{
 			"files": ["main.ts"], "references": [{"path": "./lib"}]
 		}`,
-		"/home/project/main.ts":	"export {};",
+		"/home/project/main.ts": "export {};",
 		"/home/project/lib/tsconfig.json": `{
 			"compilerOptions": {"composite": true},
 			"contentMappers": [{"package": "mapper", "extensions": [".box"], "include": ["src"]}]
 		}`,
-		"/home/project/lib/src/index.ts":			"export {};",
-		"/home/project/node_modules/mapper/package.json":	contentmappertest.PackageJSON(contentmappertest.TransformingMapper),
+		"/home/project/lib/src/index.ts":                 "export {};",
+		"/home/project/node_modules/mapper/package.json": contentmappertest.PackageJSON(contentmappertest.TransformingMapper),
 	}
 	init, utils := projecttestutil.GetSessionInitOptions(files, &project.SessionOptions{
-		CurrentDirectory:	"/home/project", DefaultLibraryPath: bundled.LibPath(),
-		PositionEncoding:	lsproto.PositionEncodingKindUTF8, RunExternalCode: true, LoggingEnabled: true,
+		CurrentDirectory: "/home/project", DefaultLibraryPath: bundled.LibPath(),
+		PositionEncoding: lsproto.PositionEncodingKindUTF8, RunExternalCode: true, LoggingEnabled: true,
 	}, nil)
 	init.Spawner = contentmappertest.NewSpawner()
 	session := project.NewSession(init)
@@ -127,7 +127,7 @@ func TestContentMapperRegistryOnlyWatchRefresh(t *testing.T) {
 	assert.Assert(t, snapshot.ProjectCollection.GetProject(project.ID("/home/project/lib/tsconfig.json")) == nil)
 	before := len(utils.Client().RefreshDiagnosticsCalls())
 	session.DidChangeWatchedFiles(ctx, []*lsproto.FileEvent{{
-		Uri:	"file:///home/project/lib/src/new.box", Type: lsproto.FileChangeTypeCreated,
+		Uri: "file:///home/project/lib/src/new.box", Type: lsproto.FileChangeTypeCreated,
 	}})
 	session.WaitForBackgroundTasks()
 	assert.Assert(t, len(utils.Client().RefreshDiagnosticsCalls()) > before)
@@ -140,8 +140,8 @@ func TestContentMapperParallelFileLoading(t *testing.T) {
 			"compilerOptions": { "target": "es2020", "noLib": true },
 			"contentMappers": [ { "package": "mapper", "extensions": [".box"] } ]
 		}`,
-		"/home/project/node_modules/mapper/package.json":	contentmappertest.PackageJSON(contentmappertest.TransformingMapper),
-		"/home/project/main.ts":				"export {};",
+		"/home/project/node_modules/mapper/package.json": contentmappertest.PackageJSON(contentmappertest.TransformingMapper),
+		"/home/project/main.ts":                          "export {};",
 	}
 	// Parallel parsing reads the mapper project identity while another file initializes it.
 	const fileCount = 32
@@ -149,10 +149,10 @@ func TestContentMapperParallelFileLoading(t *testing.T) {
 		files[fmt.Sprintf("/home/project/file%d.box", i)] = "export const version = #{target};\n"
 	}
 	init, _ := projecttestutil.GetSessionInitOptions(files, &project.SessionOptions{
-		CurrentDirectory:	"/home/project",
-		DefaultLibraryPath:	bundled.LibPath(),
-		PositionEncoding:	lsproto.PositionEncodingKindUTF8,
-		RunExternalCode:	true,
+		CurrentDirectory:   "/home/project",
+		DefaultLibraryPath: bundled.LibPath(),
+		PositionEncoding:   lsproto.PositionEncodingKindUTF8,
+		RunExternalCode:    true,
 	}, nil)
 	init.Spawner = contentmappertest.NewSpawner()
 	session := project.NewSession(init)
@@ -180,19 +180,19 @@ func TestContentMapperInProject(t *testing.T) {
 			"compilerOptions": { "target": "es2020", "module": "esnext", "moduleResolution": "bundler", "strict": true },
 			"contentMappers": [ { "package": "mapper", "extensions": [".box"] } ]
 		}`,
-		"/home/project/node_modules/mapper/package.json":	contentmappertest.PackageJSON(contentmappertest.TransformingMapper),
-		"/home/project/app.box":				"export const version = #{target};\n",
-		"/home/project/main.ts":				"import { version } from \"./app.box\";\nexport const twice: number = version * 2;\n",
+		"/home/project/node_modules/mapper/package.json": contentmappertest.PackageJSON(contentmappertest.TransformingMapper),
+		"/home/project/app.box":                          "export const version = #{target};\n",
+		"/home/project/main.ts":                          "import { version } from \"./app.box\";\nexport const twice: number = version * 2;\n",
 	}
 
 	newSession := func(trusted bool) (*project.Session, *projecttestutil.SessionUtils) {
 		init, utils := projecttestutil.GetSessionInitOptions(files, &project.SessionOptions{
-			CurrentDirectory:	"/home/project",
-			DefaultLibraryPath:	bundled.LibPath(),
-			TypingsLocation:	projecttestutil.TestTypingsLocation,
-			PositionEncoding:	lsproto.PositionEncodingKindUTF8,
-			LoggingEnabled:		true,
-			RunExternalCode:	trusted,
+			CurrentDirectory:   "/home/project",
+			DefaultLibraryPath: bundled.LibPath(),
+			TypingsLocation:    projecttestutil.TestTypingsLocation,
+			PositionEncoding:   lsproto.PositionEncodingKindUTF8,
+			LoggingEnabled:     true,
+			RunExternalCode:    trusted,
 		}, nil)
 		init.Spawner = contentmappertest.NewSpawner()
 		return project.NewSession(init), utils
@@ -287,8 +287,8 @@ func TestContentMapperInProject(t *testing.T) {
 		updatedContent := "export const version = #{target};\nexport const watched = true;\n"
 		assert.NilError(t, utils.FS().WriteFile("/home/project/app.box", updatedContent))
 		session.DidChangeWatchedFiles(ctx, []*lsproto.FileEvent{{
-			Uri:	"file:///home/project/app.box",
-			Type:	lsproto.FileChangeTypeChanged,
+			Uri:  "file:///home/project/app.box",
+			Type: lsproto.FileChangeTypeChanged,
 		}})
 
 		languageService, err = session.GetLanguageService(ctx, mainURI)
@@ -339,78 +339,78 @@ func TestContentMapperPackageMustBeInWorkspace(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		name			string
-		projectDirectory	string
-		workspaceRoots		[]string
-		mapperPackage		string
-		mapperPath		string
-		mapperTarget		string
-		allowed			bool
+		name             string
+		projectDirectory string
+		workspaceRoots   []string
+		mapperPackage    string
+		mapperPath       string
+		mapperTarget     string
+		allowed          bool
 	}{
 		{
-			name:			"trusted workspace",
-			projectDirectory:	"/home/trusted",
-			workspaceRoots:		[]string{"/home/trusted"},
-			mapperPath:		"/home/trusted/node_modules/mapper/package.json",
-			allowed:		true,
+			name:             "trusted workspace",
+			projectDirectory: "/home/trusted",
+			workspaceRoots:   []string{"/home/trusted"},
+			mapperPath:       "/home/trusted/node_modules/mapper/package.json",
+			allowed:          true,
 		},
 		{
-			name:			"directory mapper in workspace",
-			projectDirectory:	"/home/trusted",
-			workspaceRoots:		[]string{"/home/trusted"},
-			mapperPackage:		"./mapper",
-			mapperPath:		"/home/trusted/mapper/package.json",
-			allowed:		true,
+			name:             "directory mapper in workspace",
+			projectDirectory: "/home/trusted",
+			workspaceRoots:   []string{"/home/trusted"},
+			mapperPackage:    "./mapper",
+			mapperPath:       "/home/trusted/mapper/package.json",
+			allowed:          true,
 		},
 		{
-			name:			"workspace directory mapper symlinked outside",
-			projectDirectory:	"/home/trusted",
-			workspaceRoots:		[]string{"/home/trusted"},
-			mapperPackage:		"./mapper",
-			mapperPath:		"/home/trusted/mapper",
-			mapperTarget:		"/home/outside/mapper",
-			allowed:		true,
+			name:             "workspace directory mapper symlinked outside",
+			projectDirectory: "/home/trusted",
+			workspaceRoots:   []string{"/home/trusted"},
+			mapperPackage:    "./mapper",
+			mapperPath:       "/home/trusted/mapper",
+			mapperTarget:     "/home/outside/mapper",
+			allowed:          true,
 		},
 		{
-			name:			"directory mapper outside workspace",
-			projectDirectory:	"/home/untrusted",
-			workspaceRoots:		[]string{"/home/trusted"},
-			mapperPackage:		"./mapper",
-			mapperPath:		"/home/untrusted/mapper/package.json",
+			name:             "directory mapper outside workspace",
+			projectDirectory: "/home/untrusted",
+			workspaceRoots:   []string{"/home/trusted"},
+			mapperPackage:    "./mapper",
+			mapperPath:       "/home/untrusted/mapper/package.json",
 		},
 		{
-			name:			"loose file outside workspace",
-			projectDirectory:	"/home/untrusted",
-			workspaceRoots:		[]string{"/home/trusted"},
-			mapperPath:		"/home/untrusted/node_modules/mapper/package.json",
+			name:             "loose file outside workspace",
+			projectDirectory: "/home/untrusted",
+			workspaceRoots:   []string{"/home/trusted"},
+			mapperPath:       "/home/untrusted/node_modules/mapper/package.json",
 		},
 		{
-			name:			"no workspace",
-			projectDirectory:	"/home/project",
-			workspaceRoots:		[]string{},
-			mapperPath:		"/home/project/node_modules/mapper/package.json",
+			name:             "no workspace",
+			projectDirectory: "/home/project",
+			workspaceRoots:   []string{},
+			mapperPath:       "/home/project/node_modules/mapper/package.json",
 		},
 		{
-			name:			"second multi-root workspace",
-			projectDirectory:	"/home/second",
-			workspaceRoots:		[]string{"/home/first", "/home/second"},
-			mapperPath:		"/home/second/node_modules/mapper/package.json",
-			allowed:		true,
+			name:             "second multi-root workspace",
+			projectDirectory: "/home/second",
+			workspaceRoots:   []string{"/home/first", "/home/second"},
+			mapperPath:       "/home/second/node_modules/mapper/package.json",
+			allowed:          true,
 		},
 		{
-			name:			"trusted node_modules symlinked outside",
-			projectDirectory:	"/home/trusted",
-			workspaceRoots:		[]string{"/home/trusted"},
-			mapperPath:		"/home/trusted/node_modules/mapper",
-			mapperTarget:		"/home/outside/mapper",
-			allowed:		true,
+			name:             "trusted node_modules symlinked outside",
+			projectDirectory: "/home/trusted",
+			workspaceRoots:   []string{"/home/trusted"},
+			mapperPath:       "/home/trusted/node_modules/mapper",
+			mapperTarget:     "/home/outside/mapper",
+			allowed:          true,
 		},
 		{
-			name:			"untrusted node_modules symlinked inside",
-			projectDirectory:	"/home/untrusted",
-			workspaceRoots:		[]string{"/home/trusted"},
-			mapperPath:		"/home/untrusted/node_modules/mapper",
-			mapperTarget:		"/home/trusted/mapper",
+			name:             "untrusted node_modules symlinked inside",
+			projectDirectory: "/home/untrusted",
+			workspaceRoots:   []string{"/home/trusted"},
+			mapperPath:       "/home/untrusted/node_modules/mapper",
+			mapperTarget:     "/home/trusted/mapper",
 		},
 	}
 
@@ -430,8 +430,8 @@ func TestContentMapperPackageMustBeInWorkspace(t *testing.T) {
 					"compilerOptions": { "target": "es2020", "module": "esnext", "moduleResolution": "bundler" },
 					"contentMappers": [ { "package": "` + mapperPackage + `", "extensions": [".box"] } ]
 				}`,
-				mainPath:	"import { version } from \"./app.box\";\nexport { version };\n",
-				boxPath:	"export const version = #{target};\n",
+				mainPath: "import { version } from \"./app.box\";\nexport { version };\n",
+				boxPath:  "export const version = #{target};\n",
 			}
 			if test.mapperTarget == "" {
 				files[test.mapperPath] = contentmappertest.PackageJSON(contentmappertest.TransformingMapper)
@@ -447,12 +447,12 @@ func TestContentMapperPackageMustBeInWorkspace(t *testing.T) {
 			currentDirectory := tspath.RootedDirectoryPathFromAbsolute(test.projectDirectory)
 			boxFilePath := tspath.RootedFilePathFromAbsolute(boxPath)
 			init, _ := projecttestutil.GetSessionInitOptions(files, &project.SessionOptions{
-				CurrentDirectory:	currentDirectory,
-				DefaultLibraryPath:	bundled.LibPath(),
-				TypingsLocation:	projecttestutil.TestTypingsLocation,
-				PositionEncoding:	lsproto.PositionEncodingKindUTF8,
-				RunExternalCode:	true,
-				InitialWorkspaceRoots:	workspaceRoots,
+				CurrentDirectory:      currentDirectory,
+				DefaultLibraryPath:    bundled.LibPath(),
+				TypingsLocation:       projecttestutil.TestTypingsLocation,
+				PositionEncoding:      lsproto.PositionEncodingKindUTF8,
+				RunExternalCode:       true,
+				InitialWorkspaceRoots: workspaceRoots,
 			}, nil)
 			spawner := &recordingContentMapperSpawner{inner: contentmappertest.NewSpawner()}
 			init.Spawner = spawner
@@ -496,25 +496,25 @@ func TestContentMapperPackageManifestChangeReloadsConfig(t *testing.T) {
 			"compilerOptions": { "target": "es2020", "module": "esnext", "moduleResolution": "bundler" },
 			"contentMappers": [{ "package": "mapper", "extensions": [".box"] }]
 		}`,
-		"/home/project/node_modules/mapper":	vfstest.Symlink("/home/mapper"),
+		"/home/project/node_modules/mapper": vfstest.Symlink("/home/mapper"),
 		packageJsonPath: `{
 			"name": "mapper",
 			"version": "1.0.0",
 			"typescript": { "contentMapper": { "exec": ["compiler-test-mapper"] } }
 		}`,
-		"/home/project/app.box":	"export const version = #{target};\n",
-		"/home/project/main.ts":	"import { version } from \"./app.box\";\n",
+		"/home/project/app.box": "export const version = #{target};\n",
+		"/home/project/main.ts": "import { version } from \"./app.box\";\n",
 	}
 	caps := &lsproto.ResolvedClientCapabilities{}
 	caps.Workspace.DidChangeWatchedFiles.RelativePatternSupport = true
 	ctx := lsproto.WithClientCapabilities(context.Background(), caps)
 	init, utils := projecttestutil.GetSessionInitOptions(files, &project.SessionOptions{
-		CurrentDirectory:	"/home/project",
-		DefaultLibraryPath:	bundled.LibPath(),
-		TypingsLocation:	projecttestutil.TestTypingsLocation,
-		PositionEncoding:	lsproto.PositionEncodingKindUTF8,
-		RunExternalCode:	true,
-		WatchEnabled:		true,
+		CurrentDirectory:   "/home/project",
+		DefaultLibraryPath: bundled.LibPath(),
+		TypingsLocation:    projecttestutil.TestTypingsLocation,
+		PositionEncoding:   lsproto.PositionEncodingKindUTF8,
+		RunExternalCode:    true,
+		WatchEnabled:       true,
 	}, nil)
 	init.BackgroundCtx = ctx
 	init.Spawner = contentmappertest.NewSpawner()
@@ -533,9 +533,9 @@ func TestContentMapperPackageManifestChangeReloadsConfig(t *testing.T) {
 	session.WaitForBackgroundTasks()
 	assert.Assert(t, utils.WatchesFile(packageJsonPath), "expected the invalid mapper package manifest to be watched")
 	assert.Assert(t, slices.ContainsFunc(utils.Client().WatchFilesCalls(), func(call struct {
-		Ctx		context.Context
-		ID		project.WatcherID
-		Watchers	[]*lsproto.FileSystemWatcher
+		Ctx      context.Context
+		ID       project.WatcherID
+		Watchers []*lsproto.FileSystemWatcher
 	},
 	) bool {
 		return slices.ContainsFunc(call.Watchers, func(watcher *lsproto.FileSystemWatcher) bool {
@@ -548,8 +548,8 @@ func TestContentMapperPackageManifestChangeReloadsConfig(t *testing.T) {
 	assert.Assert(t, strings.Contains(fixedManifest, `"version": "2.0.0"`))
 	assert.NilError(t, utils.FS().WriteFile(packageJsonPath, fixedManifest))
 	session.DidChangeWatchedFiles(ctx, []*lsproto.FileEvent{{
-		Uri:	lsproto.DocumentUri("file://" + packageJsonPath),
-		Type:	lsproto.FileChangeTypeChanged,
+		Uri:  lsproto.DocumentUri("file://" + packageJsonPath),
+		Type: lsproto.FileChangeTypeChanged,
 	}})
 
 	languageService, err := session.GetLanguageService(ctx, mainURI)
@@ -567,25 +567,25 @@ func TestRelativeSymlinkedContentMapperPackageManifestChangeReloadsConfig(t *tes
 			"compilerOptions": { "target": "es2020", "module": "esnext", "moduleResolution": "bundler" },
 			"contentMappers": [{ "package": "./mapper", "extensions": [".box"] }]
 		}`,
-		"/home/project/mapper":	vfstest.Symlink("/home/mapper"),
+		"/home/project/mapper": vfstest.Symlink("/home/mapper"),
 		packageJsonPath: `{
 			"name": "mapper",
 			"version": "1.0.0",
 			"typescript": { "contentMapper": { "exec": ["compiler-test-mapper"] } }
 		}`,
-		"/home/project/app.box":	"export const version = #{target};\n",
-		"/home/project/main.ts":	"import { version } from \"./app.box\";\n",
+		"/home/project/app.box": "export const version = #{target};\n",
+		"/home/project/main.ts": "import { version } from \"./app.box\";\n",
 	}
 	caps := &lsproto.ResolvedClientCapabilities{}
 	caps.Workspace.DidChangeWatchedFiles.RelativePatternSupport = true
 	ctx := lsproto.WithClientCapabilities(context.Background(), caps)
 	init, utils := projecttestutil.GetSessionInitOptions(files, &project.SessionOptions{
-		CurrentDirectory:	"/home/project",
-		DefaultLibraryPath:	bundled.LibPath(),
-		TypingsLocation:	projecttestutil.TestTypingsLocation,
-		PositionEncoding:	lsproto.PositionEncodingKindUTF8,
-		RunExternalCode:	true,
-		WatchEnabled:		true,
+		CurrentDirectory:   "/home/project",
+		DefaultLibraryPath: bundled.LibPath(),
+		TypingsLocation:    projecttestutil.TestTypingsLocation,
+		PositionEncoding:   lsproto.PositionEncodingKindUTF8,
+		RunExternalCode:    true,
+		WatchEnabled:       true,
 	}, nil)
 	init.BackgroundCtx = ctx
 	init.Spawner = contentmappertest.NewSpawner()
@@ -607,8 +607,8 @@ func TestRelativeSymlinkedContentMapperPackageManifestChangeReloadsConfig(t *tes
 	fixedManifest := contentmappertest.PackageJSON(contentmappertest.TransformingMapper)
 	assert.NilError(t, utils.FS().WriteFile(packageJsonPath, fixedManifest))
 	session.DidChangeWatchedFiles(ctx, []*lsproto.FileEvent{{
-		Uri:	lsproto.DocumentUri("file://" + packageJsonPath),
-		Type:	lsproto.FileChangeTypeChanged,
+		Uri:  lsproto.DocumentUri("file://" + packageJsonPath),
+		Type: lsproto.FileChangeTypeChanged,
 	}})
 
 	languageService, err := session.GetLanguageService(ctx, mainURI)
@@ -621,18 +621,18 @@ func TestRelativeSymlinkedContentMapperPackageManifestChangeReloadsConfig(t *tes
 func TestContentMapperSupplementalFileClonedOnEdit(t *testing.T) {
 	t.Parallel()
 	files := map[string]any{
-		"/home/project/tsconfig.json":				`{ "compilerOptions": { "strict": true }, "contentMappers": [{ "package": "mapper", "extensions": [".box"] }] }`,
-		"/home/project/node_modules/mapper/package.json":	contentmappertest.PackageJSON(contentmappertest.SupplementalMapper),
-		"/home/project/app.box":				"declare const supplementalValue: number;\n",
-		"/home/project/extra.d.ts":				"interface Extra {}\n",
-		"/home/project/main.ts":				"const value: number = supplementalValue;\n",
+		"/home/project/tsconfig.json":                    `{ "compilerOptions": { "strict": true }, "contentMappers": [{ "package": "mapper", "extensions": [".box"] }] }`,
+		"/home/project/node_modules/mapper/package.json": contentmappertest.PackageJSON(contentmappertest.SupplementalMapper),
+		"/home/project/app.box":                          "declare const supplementalValue: number;\n",
+		"/home/project/extra.d.ts":                       "interface Extra {}\n",
+		"/home/project/main.ts":                          "const value: number = supplementalValue;\n",
 	}
 	init, utils := projecttestutil.GetSessionInitOptions(files, &project.SessionOptions{
-		CurrentDirectory:	"/home/project",
-		DefaultLibraryPath:	bundled.LibPath(),
-		TypingsLocation:	projecttestutil.TestTypingsLocation,
-		PositionEncoding:	lsproto.PositionEncodingKindUTF8,
-		RunExternalCode:	true,
+		CurrentDirectory:   "/home/project",
+		DefaultLibraryPath: bundled.LibPath(),
+		TypingsLocation:    projecttestutil.TestTypingsLocation,
+		PositionEncoding:   lsproto.PositionEncodingKindUTF8,
+		RunExternalCode:    true,
 	}, nil)
 	init.Spawner = contentmappertest.NewSpawner()
 	session := project.NewSession(init)
@@ -655,8 +655,8 @@ func TestContentMapperSupplementalFileClonedOnEdit(t *testing.T) {
 
 	assert.NilError(t, utils.FS().WriteFile("/home/project/app.box", "declare const supplementalValue: string;\n"))
 	session.DidChangeWatchedFiles(ctx, []*lsproto.FileEvent{{
-		Uri:	"file:///home/project/app.box",
-		Type:	lsproto.FileChangeTypeChanged,
+		Uri:  "file:///home/project/app.box",
+		Type: lsproto.FileChangeTypeChanged,
 	}})
 	languageService, err = session.GetLanguageService(ctx, mainURI)
 	assert.NilError(t, err)
@@ -682,8 +682,8 @@ func TestContentMapperSupplementalFileClonedOnEdit(t *testing.T) {
 	// Changing the supplemental file's reference graph must fall back from cloning to a full rebuild.
 	assert.NilError(t, utils.FS().WriteFile("/home/project/app.box", "/// <reference path=\"./extra.d.ts\" />\ndeclare const supplementalValue: string;\n"))
 	session.DidChangeWatchedFiles(ctx, []*lsproto.FileEvent{{
-		Uri:	"file:///home/project/app.box",
-		Type:	lsproto.FileChangeTypeChanged,
+		Uri:  "file:///home/project/app.box",
+		Type: lsproto.FileChangeTypeChanged,
 	}})
 	_, err = session.GetLanguageService(ctx, mainURI)
 	assert.NilError(t, err)
@@ -694,17 +694,17 @@ func TestContentMapperSupplementalFileClonedOnEdit(t *testing.T) {
 func TestContentMapperModuleExtensionClonedOnUnrelatedEdit(t *testing.T) {
 	t.Parallel()
 	files := map[string]any{
-		"/home/project/tsconfig.json":				`{ "compilerOptions": { "rewriteRelativeImportExtensions": true }, "contentMappers": [{ "package": "mapper", "extensions": [".box"], "outputExtensions": { ".box": ".mjs" } }] }`,
-		"/home/project/node_modules/mapper/package.json":	contentmappertest.PackageJSON(contentmappertest.ModuleVerbatimMapper),
-		"/home/project/app.box":				"export const value = 1;\n",
-		"/home/project/main.ts":				`import { value } from "./app.box"; value;`,
+		"/home/project/tsconfig.json":                    `{ "compilerOptions": { "rewriteRelativeImportExtensions": true }, "contentMappers": [{ "package": "mapper", "extensions": [".box"], "outputExtensions": { ".box": ".mjs" } }] }`,
+		"/home/project/node_modules/mapper/package.json": contentmappertest.PackageJSON(contentmappertest.ModuleVerbatimMapper),
+		"/home/project/app.box":                          "export const value = 1;\n",
+		"/home/project/main.ts":                          `import { value } from "./app.box"; value;`,
 	}
 	init, _ := projecttestutil.GetSessionInitOptions(files, &project.SessionOptions{
-		CurrentDirectory:	"/home/project",
-		DefaultLibraryPath:	bundled.LibPath(),
-		TypingsLocation:	projecttestutil.TestTypingsLocation,
-		PositionEncoding:	lsproto.PositionEncodingKindUTF8,
-		RunExternalCode:	true,
+		CurrentDirectory:   "/home/project",
+		DefaultLibraryPath: bundled.LibPath(),
+		TypingsLocation:    projecttestutil.TestTypingsLocation,
+		PositionEncoding:   lsproto.PositionEncodingKindUTF8,
+		RunExternalCode:    true,
 	}, nil)
 	init.Spawner = contentmappertest.NewSpawner()
 	session := project.NewSession(init)
@@ -733,21 +733,21 @@ func TestContentMapperModuleExtensionClonedOnUnrelatedEdit(t *testing.T) {
 func TestContentMapperModuleFormatChangeRebuilds(t *testing.T) {
 	t.Parallel()
 	files := map[string]any{
-		"/home/project/tsconfig.json":				`{ "compilerOptions": { "module": "nodenext", "importHelpers": true, "noEmit": true, "rewriteRelativeImportExtensions": true }, "contentMappers": [{ "package": "mapper", "extensions": [".box"], "outputExtensions": { ".box": ".cjs" } }] }`,
-		"/home/project/package.json":				`{ "name": "project" }`,
-		"/home/project/node_modules/mapper/package.json":	contentmappertest.PackageJSON(contentmappertest.FormatVerbatimMapper),
-		"/home/project/node_modules/tslib/package.json":	`{ "name": "tslib", "version": "1.0.0", "exports": { ".": { "import": "./tslib.d.mts", "require": "./tslib.d.ts" } } }`,
-		"/home/project/node_modules/tslib/tslib.d.mts":		"export {};\n",
-		"/home/project/node_modules/tslib/tslib.d.ts":		"export {};\n",
-		"/home/project/app.box":				"// cjs\nexport const value = 1;\n",
-		"/home/project/main.ts":				"export {};\n",
+		"/home/project/tsconfig.json":                    `{ "compilerOptions": { "module": "nodenext", "importHelpers": true, "noEmit": true, "rewriteRelativeImportExtensions": true }, "contentMappers": [{ "package": "mapper", "extensions": [".box"], "outputExtensions": { ".box": ".cjs" } }] }`,
+		"/home/project/package.json":                     `{ "name": "project" }`,
+		"/home/project/node_modules/mapper/package.json": contentmappertest.PackageJSON(contentmappertest.FormatVerbatimMapper),
+		"/home/project/node_modules/tslib/package.json":  `{ "name": "tslib", "version": "1.0.0", "exports": { ".": { "import": "./tslib.d.mts", "require": "./tslib.d.ts" } } }`,
+		"/home/project/node_modules/tslib/tslib.d.mts":   "export {};\n",
+		"/home/project/node_modules/tslib/tslib.d.ts":    "export {};\n",
+		"/home/project/app.box":                          "// cjs\nexport const value = 1;\n",
+		"/home/project/main.ts":                          "export {};\n",
 	}
 	init, utils := projecttestutil.GetSessionInitOptions(files, &project.SessionOptions{
-		CurrentDirectory:	"/home/project",
-		DefaultLibraryPath:	bundled.LibPath(),
-		TypingsLocation:	projecttestutil.TestTypingsLocation,
-		PositionEncoding:	lsproto.PositionEncodingKindUTF8,
-		RunExternalCode:	true,
+		CurrentDirectory:   "/home/project",
+		DefaultLibraryPath: bundled.LibPath(),
+		TypingsLocation:    projecttestutil.TestTypingsLocation,
+		PositionEncoding:   lsproto.PositionEncodingKindUTF8,
+		RunExternalCode:    true,
 	}, nil)
 	init.Spawner = contentmappertest.NewSpawner()
 	session := project.NewSession(init)
@@ -761,8 +761,8 @@ func TestContentMapperModuleFormatChangeRebuilds(t *testing.T) {
 
 	assert.NilError(t, utils.FS().WriteFile("/home/project/app.box", "// esm\nexport const value = 1;\n"))
 	session.DidChangeWatchedFiles(ctx, []*lsproto.FileEvent{{
-		Uri:	"file:///home/project/app.box",
-		Type:	lsproto.FileChangeTypeChanged,
+		Uri:  "file:///home/project/app.box",
+		Type: lsproto.FileChangeTypeChanged,
 	}})
 	languageService, err := session.GetLanguageService(ctx, mainURI)
 	assert.NilError(t, err)
@@ -776,8 +776,8 @@ func TestContentMapperModuleFormatChangeRebuilds(t *testing.T) {
 
 	assert.NilError(t, utils.FS().WriteFile("/home/project/tsconfig.json", strings.ReplaceAll(files["/home/project/tsconfig.json"].(string), ".cjs", ".mjs")))
 	session.DidChangeWatchedFiles(ctx, []*lsproto.FileEvent{{
-		Uri:	"file:///home/project/tsconfig.json",
-		Type:	lsproto.FileChangeTypeChanged,
+		Uri:  "file:///home/project/tsconfig.json",
+		Type: lsproto.FileChangeTypeChanged,
 	}})
 	languageService, err = session.GetLanguageService(ctx, mainURI)
 	assert.NilError(t, err)
@@ -795,17 +795,17 @@ func TestContentMapperModuleFormatDiagnosticsSurviveEdits(t *testing.T) {
 		t.Run(mapper, func(t *testing.T) {
 			t.Parallel()
 			files := map[string]any{
-				"/home/project/tsconfig.json":				`{ "compilerOptions": { "module": "nodenext", "moduleDetection": "force", "rewriteRelativeImportExtensions": true }, "contentMappers": [{ "package": "mapper", "extensions": [".box"], "outputExtensions": { ".box": ".mjs" } }] }`,
-				"/home/project/package.json":				`{"type":"commonjs"}`,
-				"/home/project/node_modules/mapper/package.json":	contentmappertest.PackageJSON(mapper),
-				"/home/project/app.box":				"export const value = 1;",
-				"/home/project/main.ts":				"export {};",
+				"/home/project/tsconfig.json":                    `{ "compilerOptions": { "module": "nodenext", "moduleDetection": "force", "rewriteRelativeImportExtensions": true }, "contentMappers": [{ "package": "mapper", "extensions": [".box"], "outputExtensions": { ".box": ".mjs" } }] }`,
+				"/home/project/package.json":                     `{"type":"commonjs"}`,
+				"/home/project/node_modules/mapper/package.json": contentmappertest.PackageJSON(mapper),
+				"/home/project/app.box":                          "export const value = 1;",
+				"/home/project/main.ts":                          "export {};",
 			}
 			init, utils := projecttestutil.GetSessionInitOptions(files, &project.SessionOptions{
-				CurrentDirectory:	"/home/project",
-				DefaultLibraryPath:	bundled.LibPath(),
-				PositionEncoding:	lsproto.PositionEncodingKindUTF8,
-				RunExternalCode:	true,
+				CurrentDirectory:   "/home/project",
+				DefaultLibraryPath: bundled.LibPath(),
+				PositionEncoding:   lsproto.PositionEncodingKindUTF8,
+				RunExternalCode:    true,
 			}, nil)
 			init.Spawner = contentmappertest.NewSpawner()
 			cache := project.NewContentMappedParseCache(project.RefCountCacheOptions{})
@@ -826,8 +826,8 @@ func TestContentMapperModuleFormatDiagnosticsSurviveEdits(t *testing.T) {
 				if i != 0 {
 					assert.NilError(t, utils.FS().WriteFile("/home/project/app.box", fmt.Sprintf("export const value = %d;", i+1)))
 					session.DidChangeWatchedFiles(ctx, []*lsproto.FileEvent{{
-						Uri:	"file:///home/project/app.box",
-						Type:	lsproto.FileChangeTypeChanged,
+						Uri:  "file:///home/project/app.box",
+						Type: lsproto.FileChangeTypeChanged,
 					}})
 				}
 				languageService, err := session.GetLanguageService(ctx, mainURI)
@@ -856,17 +856,17 @@ func TestContentMapperModuleFormatDiagnosticsSurviveEdits(t *testing.T) {
 func TestContentMapperLocaleChange(t *testing.T) {
 	t.Parallel()
 	files := map[string]any{
-		"/home/project/tsconfig.json":				`{ "contentMappers": [ { "package": "mapper", "extensions": [".box"] } ] }`,
-		"/home/project/node_modules/mapper/package.json":	contentmappertest.PackageJSON(contentmappertest.VerbatimMapper),
-		"/home/project/app.box":				"export const value = 1;\n",
-		"/home/project/main.ts":				`import { value } from "./app.box"; value;`,
+		"/home/project/tsconfig.json":                    `{ "contentMappers": [ { "package": "mapper", "extensions": [".box"] } ] }`,
+		"/home/project/node_modules/mapper/package.json": contentmappertest.PackageJSON(contentmappertest.VerbatimMapper),
+		"/home/project/app.box":                          "export const value = 1;\n",
+		"/home/project/main.ts":                          `import { value } from "./app.box"; value;`,
 	}
 	init, utils := projecttestutil.GetSessionInitOptions(files, &project.SessionOptions{
-		CurrentDirectory:	"/home/project",
-		DefaultLibraryPath:	bundled.LibPath(),
-		TypingsLocation:	projecttestutil.TestTypingsLocation,
-		PositionEncoding:	lsproto.PositionEncodingKindUTF8,
-		RunExternalCode:	true,
+		CurrentDirectory:   "/home/project",
+		DefaultLibraryPath: bundled.LibPath(),
+		TypingsLocation:    projecttestutil.TestTypingsLocation,
+		PositionEncoding:   lsproto.PositionEncodingKindUTF8,
+		RunExternalCode:    true,
 	}, nil)
 	spawner := &recordingContentMapperSpawner{inner: contentmappertest.NewSpawner()}
 	init.Spawner = spawner
@@ -910,18 +910,18 @@ func TestContentMapperLocaleChange(t *testing.T) {
 func TestDynamicContentMapperInProject(t *testing.T) {
 	t.Parallel()
 	files := map[string]any{
-		"/home/project/tsconfig.json":				`{ "contentMappers": [ { "package": "mapper", "extensions": [".box"], "options": { "mode": "project" } } ] }`,
-		"/home/project/node_modules/mapper/package.json":	contentmappertest.PackageJSON(contentmappertest.DynamicVerbatimMapper),
-		"/home/project/mapper.config.json":			`{ "version": 1 }`,
-		"/home/project/app.box":				"export const value = 1;\n",
-		"/home/project/main.ts":				`import { value } from "./app.box"; value;`,
+		"/home/project/tsconfig.json":                    `{ "contentMappers": [ { "package": "mapper", "extensions": [".box"], "options": { "mode": "project" } } ] }`,
+		"/home/project/node_modules/mapper/package.json": contentmappertest.PackageJSON(contentmappertest.DynamicVerbatimMapper),
+		"/home/project/mapper.config.json":               `{ "version": 1 }`,
+		"/home/project/app.box":                          "export const value = 1;\n",
+		"/home/project/main.ts":                          `import { value } from "./app.box"; value;`,
 	}
 	init, utils := projecttestutil.GetSessionInitOptions(files, &project.SessionOptions{
-		CurrentDirectory:	"/home/project",
-		DefaultLibraryPath:	bundled.LibPath(),
-		TypingsLocation:	projecttestutil.TestTypingsLocation,
-		PositionEncoding:	lsproto.PositionEncodingKindUTF8,
-		RunExternalCode:	true,
+		CurrentDirectory:   "/home/project",
+		DefaultLibraryPath: bundled.LibPath(),
+		TypingsLocation:    projecttestutil.TestTypingsLocation,
+		PositionEncoding:   lsproto.PositionEncodingKindUTF8,
+		RunExternalCode:    true,
 	}, nil)
 	init.Spawner = contentmappertest.NewSpawner()
 	session := project.NewSession(init)
@@ -937,8 +937,8 @@ func TestDynamicContentMapperInProject(t *testing.T) {
 	program := languageService.GetProgram()
 	assert.NilError(t, utils.FS().WriteFile("/home/project/mapper.config.json", `{ "version": 2 }`))
 	session.DidChangeWatchedFiles(context.Background(), []*lsproto.FileEvent{{
-		Uri:	"file:///home/project/mapper.config.json",
-		Type:	lsproto.FileChangeTypeChanged,
+		Uri:  "file:///home/project/mapper.config.json",
+		Type: lsproto.FileChangeTypeChanged,
 	}})
 	languageService, err = session.GetLanguageService(context.Background(), "file:///home/project/main.ts")
 	assert.NilError(t, err)
@@ -951,12 +951,12 @@ func TestDynamicContentMapperInProject(t *testing.T) {
 func TestDynamicContentMapperRefreshesForSavedOverlay(t *testing.T) {
 	t.Parallel()
 	for _, test := range []struct {
-		name		string
-		save		bool
-		watch		bool
-		editAfterSave	bool
-		openAfterWatch	bool
-		closeAfterSave	bool
+		name           string
+		save           bool
+		watch          bool
+		editAfterSave  bool
+		openAfterWatch bool
+		closeAfterSave bool
 	}{
 		{name: "save", save: true},
 		{name: "watch", watch: true},
@@ -968,18 +968,18 @@ func TestDynamicContentMapperRefreshesForSavedOverlay(t *testing.T) {
 		t.Run(test.name, func(t *testing.T) {
 			t.Parallel()
 			files := map[string]any{
-				"/home/project/tsconfig.json":				`{ "contentMappers": [{ "package": "mapper", "extensions": [".box"] }] }`,
-				"/home/project/node_modules/mapper/package.json":	contentmappertest.PackageJSON(contentmappertest.DynamicVerbatimMapper),
-				"/home/project/mapper.config.json":			`{ "version": 1 }`,
-				"/home/project/app.box":				"export const value = 1;\n",
-				"/home/project/main.ts":				`import { value } from "./app.box"; value;`,
+				"/home/project/tsconfig.json":                    `{ "contentMappers": [{ "package": "mapper", "extensions": [".box"] }] }`,
+				"/home/project/node_modules/mapper/package.json": contentmappertest.PackageJSON(contentmappertest.DynamicVerbatimMapper),
+				"/home/project/mapper.config.json":               `{ "version": 1 }`,
+				"/home/project/app.box":                          "export const value = 1;\n",
+				"/home/project/main.ts":                          `import { value } from "./app.box"; value;`,
 			}
 			init, utils := projecttestutil.GetSessionInitOptions(files, &project.SessionOptions{
-				CurrentDirectory:	"/home/project",
-				DefaultLibraryPath:	bundled.LibPath(),
-				TypingsLocation:	projecttestutil.TestTypingsLocation,
-				PositionEncoding:	lsproto.PositionEncodingKindUTF8,
-				RunExternalCode:	true,
+				CurrentDirectory:   "/home/project",
+				DefaultLibraryPath: bundled.LibPath(),
+				TypingsLocation:    projecttestutil.TestTypingsLocation,
+				PositionEncoding:   lsproto.PositionEncodingKindUTF8,
+				RunExternalCode:    true,
 			}, nil)
 			lifecycle := &contentmappertest.ProjectLifecycle{}
 			init.Spawner = contentmappertest.NewSpawnerWithProjectLifecycle(lifecycle)
@@ -1053,18 +1053,18 @@ func TestDynamicContentMapperRefreshesForWatchedOverlayAlias(t *testing.T) {
 	const configContent = `{ "version": 1 }`
 	const mainContent = `import { value } from "./app.box"; value;`
 	files := map[string]any{
-		projectDirectory:	vfstest.Symlink("/packages/pkg"),
-		"/home/project/node_modules/mapper/package.json":	contentmappertest.PackageJSON(contentmappertest.DynamicVerbatimMapper),
-		"/packages/pkg/tsconfig.json":				`{ "compilerOptions": { "resolveJsonModule": true }, "files": ["main.ts", "mapper.config.json"], "contentMappers": [{ "package": "mapper", "extensions": [".box"] }] }`,
-		"/packages/pkg/mapper.config.json":			configContent,
-		"/packages/pkg/app.box":				"export const value = 1;\n",
-		"/packages/pkg/main.ts":				mainContent,
+		projectDirectory: vfstest.Symlink("/packages/pkg"),
+		"/home/project/node_modules/mapper/package.json": contentmappertest.PackageJSON(contentmappertest.DynamicVerbatimMapper),
+		"/packages/pkg/tsconfig.json":                    `{ "compilerOptions": { "resolveJsonModule": true }, "files": ["main.ts", "mapper.config.json"], "contentMappers": [{ "package": "mapper", "extensions": [".box"] }] }`,
+		"/packages/pkg/mapper.config.json":               configContent,
+		"/packages/pkg/app.box":                          "export const value = 1;\n",
+		"/packages/pkg/main.ts":                          mainContent,
 	}
 	init, utils := projecttestutil.GetSessionInitOptions(files, &project.SessionOptions{
-		CurrentDirectory:	projectDirectory,
-		DefaultLibraryPath:	bundled.LibPath(),
-		PositionEncoding:	lsproto.PositionEncodingKindUTF8,
-		RunExternalCode:	true,
+		CurrentDirectory:   projectDirectory,
+		DefaultLibraryPath: bundled.LibPath(),
+		PositionEncoding:   lsproto.PositionEncodingKindUTF8,
+		RunExternalCode:    true,
 	}, nil)
 	lifecycle := &contentmappertest.ProjectLifecycle{}
 	init.Spawner = contentmappertest.NewSpawnerWithProjectLifecycle(lifecycle)
@@ -1094,8 +1094,8 @@ func TestDynamicContentMapperRefreshesForWatchedOverlayAlias(t *testing.T) {
 
 	assert.NilError(t, utils.FS().WriteFile("/packages/pkg/mapper.config.json", `{ "version": 2 }`))
 	session.DidChangeWatchedFiles(ctx, []*lsproto.FileEvent{{
-		Uri:	"file:///packages/pkg/mapper.config.json",
-		Type:	lsproto.FileChangeTypeChanged,
+		Uri:  "file:///packages/pkg/mapper.config.json",
+		Type: lsproto.FileChangeTypeChanged,
 	}})
 	session.WaitForBackgroundTasks()
 	_, err = session.GetLanguageService(ctx, mainURI)
@@ -1110,11 +1110,11 @@ func TestDynamicContentMapperRefreshesForWatchedOverlayAlias(t *testing.T) {
 func TestDynamicContentMapperRefreshesForMixedWatchBatches(t *testing.T) {
 	t.Parallel()
 	for _, test := range []struct {
-		name	string
-		events	func() []*lsproto.FileEvent
+		name   string
+		events func() []*lsproto.FileEvent
 	}{
 		{
-			name:	"excessive events",
+			name: "excessive events",
 			events: func() []*lsproto.FileEvent {
 				events := make([]*lsproto.FileEvent, 1001)
 				for i := range events {
@@ -1126,7 +1126,7 @@ func TestDynamicContentMapperRefreshesForMixedWatchBatches(t *testing.T) {
 			},
 		},
 		{
-			name:	"changed files make project fully dirty before mapper deletion",
+			name: "changed files make project fully dirty before mapper deletion",
 			events: func() []*lsproto.FileEvent {
 				return []*lsproto.FileEvent{
 					{Uri: "file:///home/project/main.ts", Type: lsproto.FileChangeTypeChanged},
@@ -1136,7 +1136,7 @@ func TestDynamicContentMapperRefreshesForMixedWatchBatches(t *testing.T) {
 			},
 		},
 		{
-			name:	"changed files make project fully dirty before mapper creation",
+			name: "changed files make project fully dirty before mapper creation",
 			events: func() []*lsproto.FileEvent {
 				return []*lsproto.FileEvent{
 					{Uri: "file:///home/project/main.ts", Type: lsproto.FileChangeTypeChanged},
@@ -1149,18 +1149,18 @@ func TestDynamicContentMapperRefreshesForMixedWatchBatches(t *testing.T) {
 		t.Run(test.name, func(t *testing.T) {
 			t.Parallel()
 			files := map[string]any{
-				"/home/project/tsconfig.json":				`{ "contentMappers": [{ "package": "mapper", "extensions": [".box"] }] }`,
-				"/home/project/node_modules/mapper/package.json":	contentmappertest.PackageJSON(contentmappertest.DynamicVerbatimMapper),
-				"/home/project/mapper.config.json":			`{ "version": 1 }`,
-				"/home/project/app.box":				"export const value = 1;\n",
-				"/home/project/main.ts":				`import { value } from "./app.box"; value;`,
+				"/home/project/tsconfig.json":                    `{ "contentMappers": [{ "package": "mapper", "extensions": [".box"] }] }`,
+				"/home/project/node_modules/mapper/package.json": contentmappertest.PackageJSON(contentmappertest.DynamicVerbatimMapper),
+				"/home/project/mapper.config.json":               `{ "version": 1 }`,
+				"/home/project/app.box":                          "export const value = 1;\n",
+				"/home/project/main.ts":                          `import { value } from "./app.box"; value;`,
 			}
 			init, _ := projecttestutil.GetSessionInitOptions(files, &project.SessionOptions{
-				CurrentDirectory:	"/home/project",
-				DefaultLibraryPath:	bundled.LibPath(),
-				TypingsLocation:	projecttestutil.TestTypingsLocation,
-				PositionEncoding:	lsproto.PositionEncodingKindUTF8,
-				RunExternalCode:	true,
+				CurrentDirectory:   "/home/project",
+				DefaultLibraryPath: bundled.LibPath(),
+				TypingsLocation:    projecttestutil.TestTypingsLocation,
+				PositionEncoding:   lsproto.PositionEncodingKindUTF8,
+				RunExternalCode:    true,
 			}, nil)
 			lifecycle := &contentmappertest.ProjectLifecycle{}
 			init.Spawner = contentmappertest.NewSpawnerWithProjectLifecycle(lifecycle)
@@ -1188,16 +1188,16 @@ func TestDynamicContentMapperRefreshesForMixedWatchBatches(t *testing.T) {
 func TestUnusedDynamicContentMapperIsNotOpened(t *testing.T) {
 	t.Parallel()
 	files := map[string]any{
-		"/home/project/tsconfig.json":				`{ "contentMappers": [{ "package": "mapper", "extensions": [".box"] }] }`,
-		"/home/project/node_modules/mapper/package.json":	contentmappertest.PackageJSON(contentmappertest.DynamicVerbatimMapper),
-		"/home/project/main.ts":				`export const value = 1;`,
+		"/home/project/tsconfig.json":                    `{ "contentMappers": [{ "package": "mapper", "extensions": [".box"] }] }`,
+		"/home/project/node_modules/mapper/package.json": contentmappertest.PackageJSON(contentmappertest.DynamicVerbatimMapper),
+		"/home/project/main.ts":                          `export const value = 1;`,
 	}
 	init, _ := projecttestutil.GetSessionInitOptions(files, &project.SessionOptions{
-		CurrentDirectory:	"/home/project",
-		DefaultLibraryPath:	bundled.LibPath(),
-		TypingsLocation:	projecttestutil.TestTypingsLocation,
-		PositionEncoding:	lsproto.PositionEncodingKindUTF8,
-		RunExternalCode:	true,
+		CurrentDirectory:   "/home/project",
+		DefaultLibraryPath: bundled.LibPath(),
+		TypingsLocation:    projecttestutil.TestTypingsLocation,
+		PositionEncoding:   lsproto.PositionEncodingKindUTF8,
+		RunExternalCode:    true,
 	}, nil)
 	lifecycle := &contentmappertest.ProjectLifecycle{}
 	init.Spawner = contentmappertest.NewSpawnerWithProjectLifecycle(lifecycle)
@@ -1218,7 +1218,7 @@ func TestContentMappersInParallelProjectReferences(t *testing.T) {
 			"files": ["src/index.d.ts"],
 			"references": [{ "path": "./a" }, { "path": "./b" }]
 		}`,
-		"/home/project/src/index.d.ts":	"export {};",
+		"/home/project/src/index.d.ts": "export {};",
 		"/home/project/a/tsconfig.json": `{
 			"compilerOptions": { "composite": true },
 			"files": ["../src/index.d.ts"],
@@ -1229,14 +1229,14 @@ func TestContentMappersInParallelProjectReferences(t *testing.T) {
 			"files": ["../src/index.d.ts"],
 			"contentMappers": [{ "package": "mapper", "extensions": [".svelte"] }]
 		}`,
-		"/home/project/node_modules/mapper/package.json":	contentmappertest.PackageJSON(contentmappertest.TransformingMapper),
+		"/home/project/node_modules/mapper/package.json": contentmappertest.PackageJSON(contentmappertest.TransformingMapper),
 	}
 	init, utils := projecttestutil.GetSessionInitOptions(files, &project.SessionOptions{
-		CurrentDirectory:	"/home/project",
-		DefaultLibraryPath:	bundled.LibPath(),
-		TypingsLocation:	projecttestutil.TestTypingsLocation,
-		PositionEncoding:	lsproto.PositionEncodingKindUTF8,
-		RunExternalCode:	true,
+		CurrentDirectory:   "/home/project",
+		DefaultLibraryPath: bundled.LibPath(),
+		TypingsLocation:    projecttestutil.TestTypingsLocation,
+		PositionEncoding:   lsproto.PositionEncodingKindUTF8,
+		RunExternalCode:    true,
 	}, nil)
 	init.Spawner = contentmappertest.NewSpawner()
 	session := project.NewSession(init)
@@ -1260,16 +1260,16 @@ func TestContentMapperOpenFileExcludedByConfigChange(t *testing.T) {
 			"include": ["src"],
 			"contentMappers": [ { "package": "mapper", "extensions": [".box"] } ]
 		}`,
-		"/home/project/node_modules/mapper/package.json":	contentmappertest.PackageJSON(contentmappertest.TransformingMapper),
-		"/home/project/src/app.box":				"export const version = #{target};\n",
-		"/home/project/src/main.ts":				"export const main = true;\n",
+		"/home/project/node_modules/mapper/package.json": contentmappertest.PackageJSON(contentmappertest.TransformingMapper),
+		"/home/project/src/app.box":                      "export const version = #{target};\n",
+		"/home/project/src/main.ts":                      "export const main = true;\n",
 	}
 	init, utils := projecttestutil.GetSessionInitOptions(files, &project.SessionOptions{
-		CurrentDirectory:	"/home/project",
-		DefaultLibraryPath:	bundled.LibPath(),
-		TypingsLocation:	projecttestutil.TestTypingsLocation,
-		PositionEncoding:	lsproto.PositionEncodingKindUTF8,
-		RunExternalCode:	true,
+		CurrentDirectory:   "/home/project",
+		DefaultLibraryPath: bundled.LibPath(),
+		TypingsLocation:    projecttestutil.TestTypingsLocation,
+		PositionEncoding:   lsproto.PositionEncodingKindUTF8,
+		RunExternalCode:    true,
 	}, nil)
 	init.Spawner = contentmappertest.NewSpawner()
 	session := project.NewSession(init)
@@ -1279,12 +1279,12 @@ func TestContentMapperOpenFileExcludedByConfigChange(t *testing.T) {
 	boxURI := lsproto.DocumentUri("file:///home/project/src/app.box")
 	session.SetContentMapperContributions(ctx, project.ContentMapperContributions{
 		Mappers: []*contentmapper.Mapper{{
-			Package:	"test.extension", Extensions: []string{".box"},
-			Name:	"mapper", Version: "1.0.0", Exec: []string{contentmappertest.TransformingMapper}, CompilerOptions: contentmappertest.DeclaredOptions,
-			PackageDirectory:	"/home/project",
-			ContributionID:		"test.extension[0]",
+			Package: "test.extension", Extensions: []string{".box"},
+			Name: "mapper", Version: "1.0.0", Exec: []string{contentmappertest.TransformingMapper}, CompilerOptions: contentmappertest.DeclaredOptions,
+			PackageDirectory: "/home/project",
+			ContributionID:   "test.extension[0]",
 		}},
-		Extensions:	[]string{".box"},
+		Extensions: []string{".box"},
 	}, nil)
 	session.DidOpenFile(ctx, boxURI, 1, files["/home/project/src/app.box"].(string), lsproto.LanguageKind("box"))
 	languageService, err := session.GetLanguageService(ctx, boxURI)
@@ -1297,8 +1297,8 @@ func TestContentMapperOpenFileExcludedByConfigChange(t *testing.T) {
 		"contentMappers": [ { "package": "mapper", "extensions": [".box"] } ]
 	}`))
 	session.DidChangeWatchedFiles(ctx, []*lsproto.FileEvent{{
-		Uri:	"file:///home/project/tsconfig.json",
-		Type:	lsproto.FileChangeTypeChanged,
+		Uri:  "file:///home/project/tsconfig.json",
+		Type: lsproto.FileChangeTypeChanged,
 	}})
 	session.WaitForBackgroundTasks()
 
@@ -1326,15 +1326,15 @@ func TestContentMapperRemovalWithOpenFile(t *testing.T) {
 			"compilerOptions": { "target": "es2020", "module": "esnext", "moduleResolution": "bundler" },
 			"contentMappers": [ { "package": "mapper", "extensions": [".box"] } ]
 		}`,
-		"/home/project/node_modules/mapper/package.json":	contentmappertest.PackageJSON(contentmappertest.TransformingMapper),
-		"/home/project/app.box":				"export const version = #{target};\n",
+		"/home/project/node_modules/mapper/package.json": contentmappertest.PackageJSON(contentmappertest.TransformingMapper),
+		"/home/project/app.box":                          "export const version = #{target};\n",
 	}
 	init, utils := projecttestutil.GetSessionInitOptions(files, &project.SessionOptions{
-		CurrentDirectory:	"/home/project",
-		DefaultLibraryPath:	bundled.LibPath(),
-		TypingsLocation:	projecttestutil.TestTypingsLocation,
-		PositionEncoding:	lsproto.PositionEncodingKindUTF8,
-		RunExternalCode:	true,
+		CurrentDirectory:   "/home/project",
+		DefaultLibraryPath: bundled.LibPath(),
+		TypingsLocation:    projecttestutil.TestTypingsLocation,
+		PositionEncoding:   lsproto.PositionEncodingKindUTF8,
+		RunExternalCode:    true,
 	}, nil)
 	spawner := &recordingContentMapperSpawner{inner: contentmappertest.NewSpawner()}
 	init.Spawner = spawner
@@ -1367,8 +1367,8 @@ func TestContentMapperRemovalWithOpenFile(t *testing.T) {
 		"compilerOptions": { "target": "es2020", "module": "esnext", "moduleResolution": "bundler" }
 	}`))
 	session.DidChangeWatchedFiles(ctx, []*lsproto.FileEvent{{
-		Uri:	"file:///home/project/tsconfig.json",
-		Type:	lsproto.FileChangeTypeChanged,
+		Uri:  "file:///home/project/tsconfig.json",
+		Type: lsproto.FileChangeTypeChanged,
 	}})
 
 	_, err = session.GetLanguageService(ctx, boxURI)
@@ -1398,19 +1398,19 @@ func TestContentMapperProcessSharedAcrossProjects(t *testing.T) {
 		}`, extension)
 	}
 	files := map[string]any{
-		"/home/a/tsconfig.json":			config(".box"),
-		"/home/a/node_modules/mapper/package.json":	contentmappertest.PackageJSON(contentmappertest.TransformingMapper),
-		"/home/a/app.box":				"export const a = 1;\n",
-		"/home/b/tsconfig.json":			config(".panel"),
-		"/home/b/node_modules/mapper/package.json":	contentmappertest.PackageJSON(contentmappertest.TransformingMapper),
-		"/home/b/app.panel":				"export const b = 1;\n",
+		"/home/a/tsconfig.json":                    config(".box"),
+		"/home/a/node_modules/mapper/package.json": contentmappertest.PackageJSON(contentmappertest.TransformingMapper),
+		"/home/a/app.box":                          "export const a = 1;\n",
+		"/home/b/tsconfig.json":                    config(".panel"),
+		"/home/b/node_modules/mapper/package.json": contentmappertest.PackageJSON(contentmappertest.TransformingMapper),
+		"/home/b/app.panel":                        "export const b = 1;\n",
 	}
 	init, utils := projecttestutil.GetSessionInitOptions(files, &project.SessionOptions{
-		CurrentDirectory:	"/home",
-		DefaultLibraryPath:	bundled.LibPath(),
-		TypingsLocation:	projecttestutil.TestTypingsLocation,
-		PositionEncoding:	lsproto.PositionEncodingKindUTF8,
-		RunExternalCode:	true,
+		CurrentDirectory:   "/home",
+		DefaultLibraryPath: bundled.LibPath(),
+		TypingsLocation:    projecttestutil.TestTypingsLocation,
+		PositionEncoding:   lsproto.PositionEncodingKindUTF8,
+		RunExternalCode:    true,
 	}, nil)
 	spawner := &recordingContentMapperSpawner{inner: contentmappertest.NewSpawner()}
 	init.Spawner = spawner
@@ -1448,16 +1448,16 @@ func TestContentMapperInferredProjectUsesExtensionContributions(t *testing.T) {
 			"compilerOptions": { "target": "es2020", "module": "esnext", "moduleResolution": "bundler" },
 			"contentMappers": [ { "package": "mapper", "extensions": [".box"] } ]
 		}`,
-		"/home/configured/node_modules/mapper/package.json":	contentmappertest.PackageJSON(contentmappertest.TransformingMapper),
-		"/home/configured/main.ts":				"export const main = true;\n",
-		"/home/loose/app.box":					"export const version = #{target};\n",
+		"/home/configured/node_modules/mapper/package.json": contentmappertest.PackageJSON(contentmappertest.TransformingMapper),
+		"/home/configured/main.ts":                          "export const main = true;\n",
+		"/home/loose/app.box":                               "export const version = #{target};\n",
 	}
 	init, _ := projecttestutil.GetSessionInitOptions(files, &project.SessionOptions{
-		CurrentDirectory:	"/home",
-		DefaultLibraryPath:	bundled.LibPath(),
-		TypingsLocation:	projecttestutil.TestTypingsLocation,
-		PositionEncoding:	lsproto.PositionEncodingKindUTF8,
-		RunExternalCode:	true,
+		CurrentDirectory:   "/home",
+		DefaultLibraryPath: bundled.LibPath(),
+		TypingsLocation:    projecttestutil.TestTypingsLocation,
+		PositionEncoding:   lsproto.PositionEncodingKindUTF8,
+		RunExternalCode:    true,
 	}, nil)
 	init.Spawner = contentmappertest.NewSpawner()
 	session := project.NewSession(init)
@@ -1475,12 +1475,12 @@ func TestContentMapperInferredProjectUsesExtensionContributions(t *testing.T) {
 	assert.ErrorContains(t, err, "no project found", "configured mapper must not leak into inferred projects")
 	session.SetContentMapperContributions(ctx, project.ContentMapperContributions{
 		Mappers: []*contentmapper.Mapper{{
-			Package:	"test.extension", Extensions: []string{".box"},
-			Name:	"mapper", Version: "1.0.0", Exec: []string{contentmappertest.TransformingMapper}, CompilerOptions: contentmappertest.DeclaredOptions,
-			PackageDirectory:	"/home",
-			ContributionID:		"test.extension[0]",
+			Package: "test.extension", Extensions: []string{".box"},
+			Name: "mapper", Version: "1.0.0", Exec: []string{contentmappertest.TransformingMapper}, CompilerOptions: contentmappertest.DeclaredOptions,
+			PackageDirectory: "/home",
+			ContributionID:   "test.extension[0]",
 		}},
-		Extensions:	[]string{".box"},
+		Extensions: []string{".box"},
 	}, []lsproto.DocumentUri{boxURI})
 	languageService, err := session.GetLanguageService(ctx, boxURI)
 	assert.NilError(t, err)
@@ -1505,18 +1505,18 @@ func TestContentMapperInferredProjectSurvivesTypingsInstall(t *testing.T) {
 			"compilerOptions": { "target": "es2020", "module": "esnext", "moduleResolution": "bundler" },
 			"contentMappers": [ { "package": "mapper", "extensions": [".box"] } ]
 		}`,
-		"/home/configured/node_modules/mapper/package.json":	contentmappertest.PackageJSON(contentmappertest.TransformingMapper),
-		"/home/configured/main.ts":				"export const main = true;\n",
-		"/home/loose/app.box":					"export const version = #{target};\n",
-		"/home/package.json":					`{"name":"loose","dependencies":{"jquery":"^3.1.0"}}`,
+		"/home/configured/node_modules/mapper/package.json": contentmappertest.PackageJSON(contentmappertest.TransformingMapper),
+		"/home/configured/main.ts":                          "export const main = true;\n",
+		"/home/loose/app.box":                               "export const version = #{target};\n",
+		"/home/package.json":                                `{"name":"loose","dependencies":{"jquery":"^3.1.0"}}`,
 	}
 	init, utils := projecttestutil.GetSessionInitOptions(files, &project.SessionOptions{
-		CurrentDirectory:	"/home",
-		DefaultLibraryPath:	bundled.LibPath(),
-		TypingsLocation:	projecttestutil.TestTypingsLocation,
-		PositionEncoding:	lsproto.PositionEncodingKindUTF8,
-		LoggingEnabled:		true,
-		RunExternalCode:	true,
+		CurrentDirectory:   "/home",
+		DefaultLibraryPath: bundled.LibPath(),
+		TypingsLocation:    projecttestutil.TestTypingsLocation,
+		PositionEncoding:   lsproto.PositionEncodingKindUTF8,
+		LoggingEnabled:     true,
+		RunExternalCode:    true,
 	}, &projecttestutil.TypingsInstallerOptions{
 		PackageToFile: map[string]string{
 			"jquery": `declare const $: { x: number }`,
@@ -1529,12 +1529,12 @@ func TestContentMapperInferredProjectSurvivesTypingsInstall(t *testing.T) {
 	ctx := context.Background()
 	session.SetContentMapperContributions(ctx, project.ContentMapperContributions{
 		Mappers: []*contentmapper.Mapper{{
-			Package:	"test.extension", Extensions: []string{".box"},
-			Name:	"mapper", Version: "1.0.0", Exec: []string{contentmappertest.TransformingMapper}, CompilerOptions: contentmappertest.DeclaredOptions,
-			PackageDirectory:	"/home",
-			ContributionID:		"test.extension[0]",
+			Package: "test.extension", Extensions: []string{".box"},
+			Name: "mapper", Version: "1.0.0", Exec: []string{contentmappertest.TransformingMapper}, CompilerOptions: contentmappertest.DeclaredOptions,
+			PackageDirectory: "/home",
+			ContributionID:   "test.extension[0]",
 		}},
-		Extensions:	[]string{".box"},
+		Extensions: []string{".box"},
 	}, nil)
 	configuredURI := lsproto.DocumentUri("file:///home/configured/main.ts")
 	session.DidOpenFile(ctx, configuredURI, 1, files["/home/configured/main.ts"].(string), lsproto.LanguageKindTypeScript)
@@ -1580,15 +1580,15 @@ func TestContentMapperCreatedFileAdoptedByConfiguredProject(t *testing.T) {
 			"compilerOptions": { "target": "es2020", "module": "esnext", "moduleResolution": "bundler" },
 			"contentMappers": [ { "package": "mapper", "extensions": [".box"] } ]
 		}`,
-		"/home/project/node_modules/mapper/package.json":	contentmappertest.PackageJSON(contentmappertest.TransformingMapper),
-		"/home/project/main.ts":				"export const main = true;\n",
+		"/home/project/node_modules/mapper/package.json": contentmappertest.PackageJSON(contentmappertest.TransformingMapper),
+		"/home/project/main.ts":                          "export const main = true;\n",
 	}
 	init, utils := projecttestutil.GetSessionInitOptions(files, &project.SessionOptions{
-		CurrentDirectory:	"/home/project",
-		DefaultLibraryPath:	bundled.LibPath(),
-		TypingsLocation:	projecttestutil.TestTypingsLocation,
-		PositionEncoding:	lsproto.PositionEncodingKindUTF8,
-		RunExternalCode:	true,
+		CurrentDirectory:   "/home/project",
+		DefaultLibraryPath: bundled.LibPath(),
+		TypingsLocation:    projecttestutil.TestTypingsLocation,
+		PositionEncoding:   lsproto.PositionEncodingKindUTF8,
+		RunExternalCode:    true,
 	}, nil)
 	init.Spawner = contentmappertest.NewSpawner()
 	session := project.NewSession(init)

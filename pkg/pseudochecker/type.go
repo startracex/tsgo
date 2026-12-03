@@ -19,7 +19,7 @@ import (
 type PseudoTypeKind int16
 
 const (
-	PseudoTypeKindDirect	PseudoTypeKind	= iota
+	PseudoTypeKindDirect PseudoTypeKind = iota
 	PseudoTypeKindInferred
 	PseudoTypeKindNoResult
 	PseudoTypeKindMaybeConstLocation
@@ -42,8 +42,8 @@ const (
 )
 
 type PseudoType struct {
-	Kind	PseudoTypeKind
-	data	pseudoTypeData
+	Kind PseudoTypeKind
+	data pseudoTypeData
 }
 
 func newPseudoType(kind PseudoTypeKind, data pseudoTypeData) *PseudoType {
@@ -61,35 +61,35 @@ type PseudoTypeDefault struct {
 	PseudoType
 }
 
-func (b *PseudoTypeDefault) AsPseudoType() *PseudoType	{ return &b.PseudoType }
+func (b *PseudoTypeDefault) AsPseudoType() *PseudoType { return &b.PseudoType }
 
 type PseudoTypeBase struct {
 	PseudoTypeDefault
 }
 
 var (
-	PseudoTypeUndefined	= newPseudoType(PseudoTypeKindUndefined, &PseudoTypeBase{})
-	PseudoTypeNull		= newPseudoType(PseudoTypeKindNull, &PseudoTypeBase{})
-	PseudoTypeAny		= newPseudoType(PseudoTypeKindAny, &PseudoTypeBase{})
-	PseudoTypeString	= newPseudoType(PseudoTypeKindString, &PseudoTypeBase{})
-	PseudoTypeNumber	= newPseudoType(PseudoTypeKindNumber, &PseudoTypeBase{})
-	PseudoTypeBigInt	= newPseudoType(PseudoTypeKindBigInt, &PseudoTypeBase{})
-	PseudoTypeBoolean	= newPseudoType(PseudoTypeKindBoolean, &PseudoTypeBase{})
-	PseudoTypeFalse		= newPseudoType(PseudoTypeKindFalse, &PseudoTypeBase{})
-	PseudoTypeTrue		= newPseudoType(PseudoTypeKindTrue, &PseudoTypeBase{})
+	PseudoTypeUndefined = newPseudoType(PseudoTypeKindUndefined, &PseudoTypeBase{})
+	PseudoTypeNull      = newPseudoType(PseudoTypeKindNull, &PseudoTypeBase{})
+	PseudoTypeAny       = newPseudoType(PseudoTypeKindAny, &PseudoTypeBase{})
+	PseudoTypeString    = newPseudoType(PseudoTypeKindString, &PseudoTypeBase{})
+	PseudoTypeNumber    = newPseudoType(PseudoTypeKindNumber, &PseudoTypeBase{})
+	PseudoTypeBigInt    = newPseudoType(PseudoTypeKindBigInt, &PseudoTypeBase{})
+	PseudoTypeBoolean   = newPseudoType(PseudoTypeKindBoolean, &PseudoTypeBase{})
+	PseudoTypeFalse     = newPseudoType(PseudoTypeKindFalse, &PseudoTypeBase{})
+	PseudoTypeTrue      = newPseudoType(PseudoTypeKindTrue, &PseudoTypeBase{})
 )
 
 // PseudoTypeDirect directly encodes the type referred to by a given TypeNode
 type PseudoTypeDirect struct {
 	PseudoTypeBase
-	TypeNode	*ast.Node
+	TypeNode *ast.Node
 }
 
 func NewPseudoTypeDirect(typeNode *ast.Node) *PseudoType {
 	return newPseudoType(PseudoTypeKindDirect, &PseudoTypeDirect{TypeNode: typeNode})
 }
 
-func (t *PseudoType) AsPseudoTypeDirect() *PseudoTypeDirect	{ return t.data.(*PseudoTypeDirect) }
+func (t *PseudoType) AsPseudoTypeDirect() *PseudoTypeDirect { return t.data.(*PseudoTypeDirect) }
 
 // PseudoTypeInferred directly encodes the type referred to by a given Expression
 // These represent cases where the expression was too complex for the pseudochecker.
@@ -98,9 +98,9 @@ func (t *PseudoType) AsPseudoTypeDirect() *PseudoTypeDirect	{ return t.data.(*Ps
 // ErrorNodes field, collected during pseudochecker construction.
 type PseudoTypeInferred struct {
 	PseudoTypeBase
-	Expression		*ast.Node
-	ErrorNodes		[]*ast.Node
-	IsSignatureReturn	bool
+	Expression        *ast.Node
+	ErrorNodes        []*ast.Node
+	IsSignatureReturn bool
 }
 
 func NewPseudoTypeInferred(expr *ast.Node, isSignatureReturn bool) *PseudoType {
@@ -111,21 +111,21 @@ func NewPseudoTypeInferredWithErrors(expr *ast.Node, isSignatureReturn bool, err
 	return newPseudoType(PseudoTypeKindInferred, &PseudoTypeInferred{Expression: expr, ErrorNodes: errorNodes, IsSignatureReturn: isSignatureReturn})
 }
 
-func (t *PseudoType) AsPseudoTypeInferred() *PseudoTypeInferred	{ return t.data.(*PseudoTypeInferred) }
+func (t *PseudoType) AsPseudoTypeInferred() *PseudoTypeInferred { return t.data.(*PseudoTypeInferred) }
 
 // PseudoTypeNoResult is analogous to PseudoTypeInferred in that it references a case
 // where the type was too complex for the pseudochecker. Rather than an expression, however,
 // it is referring to the return type of a signature or declaration.
 type PseudoTypeNoResult struct {
 	PseudoTypeBase
-	Declaration	*ast.Node
+	Declaration *ast.Node
 }
 
 func NewPseudoTypeNoResult(decl *ast.Node) *PseudoType {
 	return newPseudoType(PseudoTypeKindNoResult, &PseudoTypeNoResult{Declaration: decl})
 }
 
-func (t *PseudoType) AsPseudoTypeNoResult() *PseudoTypeNoResult	{ return t.data.(*PseudoTypeNoResult) }
+func (t *PseudoType) AsPseudoTypeNoResult() *PseudoTypeNoResult { return t.data.(*PseudoTypeNoResult) }
 
 // PseudoTypeMaybeConstLocation encodes the const/regular types of a location so the builder
 // can later select the appropriate pseudotype based on the location's context. This is used
@@ -139,9 +139,9 @@ func (t *PseudoType) AsPseudoTypeNoResult() *PseudoTypeNoResult	{ return t.data.
 // of the ID infernce model and how "standalone" it can(n't) truly be without substantial restrictions on expression inference.
 type PseudoTypeMaybeConstLocation struct {
 	PseudoTypeBase
-	Node		*ast.Node
-	ConstType	*PseudoType
-	RegularType	*PseudoType
+	Node        *ast.Node
+	ConstType   *PseudoType
+	RegularType *PseudoType
 }
 
 func NewPseudoTypeMaybeConstLocation(loc *ast.Node, ct *PseudoType, reg *PseudoType) *PseudoType {
@@ -155,7 +155,7 @@ func (t *PseudoType) AsPseudoTypeMaybeConstLocation() *PseudoTypeMaybeConstLocat
 // PseudoTypeUnion is a collection of psudotypes joined into a union
 type PseudoTypeUnion struct {
 	PseudoTypeBase
-	Types	[]*PseudoType
+	Types []*PseudoType
 }
 
 func NewPseudoTypeUnion(types []*PseudoType) *PseudoType {
@@ -167,10 +167,10 @@ func (t *PseudoType) AsPseudoTypeUnion() *PseudoTypeUnion {
 }
 
 type PseudoParameter struct {
-	Rest		bool
-	Name		*ast.Node
-	Optional	bool
-	Type		*PseudoType
+	Rest     bool
+	Name     *ast.Node
+	Optional bool
+	Type     *PseudoType
 }
 
 func NewPseudoParameter(isRest bool, name *ast.Node, isOptional bool, t *PseudoType) *PseudoParameter {
@@ -180,18 +180,18 @@ func NewPseudoParameter(isRest bool, name *ast.Node, isOptional bool, t *PseudoT
 // PseudoTypeSingleCallSignature represents an object type with a single call signature, like an arrow or function expression
 type PseudoTypeSingleCallSignature struct {
 	PseudoTypeBase
-	Signature	*ast.Node
-	Parameters	[]*PseudoParameter
-	TypeParameters	[]*ast.TypeParameterDeclaration
-	ReturnType	*PseudoType
+	Signature      *ast.Node
+	Parameters     []*PseudoParameter
+	TypeParameters []*ast.TypeParameterDeclaration
+	ReturnType     *PseudoType
 }
 
 func NewPseudoTypeSingleCallSignature(signature *ast.Node, parameters []*PseudoParameter, typeParameters []*ast.TypeParameterDeclaration, returnType *PseudoType) *PseudoType {
 	return newPseudoType(PseudoTypeKindSingleCallSignature, &PseudoTypeSingleCallSignature{
-		Signature:	signature,
-		Parameters:	parameters,
-		TypeParameters:	typeParameters,
-		ReturnType:	returnType,
+		Signature:      signature,
+		Parameters:     parameters,
+		TypeParameters: typeParameters,
+		ReturnType:     returnType,
 	})
 }
 
@@ -202,7 +202,7 @@ func (t *PseudoType) AsPseudoTypeSingleCallSignature() *PseudoTypeSingleCallSign
 // PseudoTypeTuple represents a tuple originaing from an `as const` array literal
 type PseudoTypeTuple struct {
 	PseudoTypeBase
-	Elements	[]*PseudoType
+	Elements []*PseudoType
 }
 
 func NewPseudoTypeTuple(elements []*PseudoType) *PseudoType {
@@ -216,13 +216,13 @@ func (t *PseudoType) AsPseudoTypeTuple() *PseudoTypeTuple {
 }
 
 type PseudoObjectElement struct {
-	Name		*ast.Node
-	Optional	bool
-	Kind		PseudoObjectElementKind
-	data		pseudoObjectElementData
+	Name     *ast.Node
+	Optional bool
+	Kind     PseudoObjectElementKind
+	data     pseudoObjectElementData
 }
 
-func (e *PseudoObjectElement) AsPseudoObjectElement() *PseudoObjectElement	{ return e }
+func (e *PseudoObjectElement) AsPseudoObjectElement() *PseudoObjectElement { return e }
 
 func (e *PseudoObjectElement) Signature() *ast.Node {
 	switch e.Kind {
@@ -240,7 +240,7 @@ func (e *PseudoObjectElement) Signature() *ast.Node {
 type PseudoObjectElementKind int8
 
 const (
-	PseudoObjectElementKindMethod	PseudoObjectElementKind	= iota
+	PseudoObjectElementKindMethod PseudoObjectElementKind = iota
 	PseudoObjectElementKindPropertyAssignment
 	PseudoObjectElementKindSetAccessor
 	PseudoObjectElementKindGetAccessor
@@ -261,18 +261,18 @@ func newPseudoObjectElement(kind PseudoObjectElementKind, name *ast.Node, option
 
 type PseudoObjectMethod struct {
 	PseudoObjectElement
-	Signature	*ast.Node
-	TypeParameters	[]*ast.TypeParameterDeclaration
-	Parameters	[]*PseudoParameter
-	ReturnType	*PseudoType
+	Signature      *ast.Node
+	TypeParameters []*ast.TypeParameterDeclaration
+	Parameters     []*PseudoParameter
+	ReturnType     *PseudoType
 }
 
 func NewPseudoObjectMethod(signature *ast.Node, name *ast.Node, optional bool, typeParameters []*ast.TypeParameterDeclaration, parameters []*PseudoParameter, returnType *PseudoType) *PseudoObjectElement {
 	return newPseudoObjectElement(PseudoObjectElementKindMethod, name, optional, &PseudoObjectMethod{
-		Signature:	signature,
-		TypeParameters:	typeParameters,
-		Parameters:	parameters,
-		ReturnType:	returnType,
+		Signature:      signature,
+		TypeParameters: typeParameters,
+		Parameters:     parameters,
+		ReturnType:     returnType,
 	})
 }
 
@@ -282,14 +282,14 @@ func (e *PseudoObjectElement) AsPseudoObjectMethod() *PseudoObjectMethod {
 
 type PseudoPropertyAssignment struct {
 	PseudoObjectElement
-	Readonly	bool
-	Type		*PseudoType
+	Readonly bool
+	Type     *PseudoType
 }
 
 func NewPseudoPropertyAssignment(readonly bool, name *ast.Node, optional bool, t *PseudoType) *PseudoObjectElement {
 	return newPseudoObjectElement(PseudoObjectElementKindPropertyAssignment, name, optional, &PseudoPropertyAssignment{
-		Readonly:	readonly,
-		Type:		t,
+		Readonly: readonly,
+		Type:     t,
 	})
 }
 
@@ -299,14 +299,14 @@ func (e *PseudoObjectElement) AsPseudoPropertyAssignment() *PseudoPropertyAssign
 
 type PseudoSetAccessor struct {
 	PseudoObjectElement
-	Signature	*ast.Node
-	Parameter	*PseudoParameter
+	Signature *ast.Node
+	Parameter *PseudoParameter
 }
 
 func NewPseudoSetAccessor(signature *ast.Node, name *ast.Node, optional bool, p *PseudoParameter) *PseudoObjectElement {
 	return newPseudoObjectElement(PseudoObjectElementKindSetAccessor, name, optional, &PseudoSetAccessor{
-		Signature:	signature,
-		Parameter:	p,
+		Signature: signature,
+		Parameter: p,
 	})
 }
 
@@ -316,14 +316,14 @@ func (e *PseudoObjectElement) AsPseudoSetAccessor() *PseudoSetAccessor {
 
 type PseudoGetAccessor struct {
 	PseudoObjectElement
-	Signature	*ast.Node
-	Type		*PseudoType
+	Signature *ast.Node
+	Type      *PseudoType
 }
 
 func NewPseudoGetAccessor(signature *ast.Node, name *ast.Node, optional bool, t *PseudoType) *PseudoObjectElement {
 	return newPseudoObjectElement(PseudoObjectElementKindGetAccessor, name, optional, &PseudoGetAccessor{
-		Signature:	signature,
-		Type:		t,
+		Signature: signature,
+		Type:      t,
 	})
 }
 
@@ -334,7 +334,7 @@ func (e *PseudoObjectElement) AsPseudoGetAccessor() *PseudoGetAccessor {
 // PseudoTypeObjectLiteral represents an object type originaing from an object literal
 type PseudoTypeObjectLiteral struct {
 	PseudoTypeBase
-	Elements	[]*PseudoObjectElement
+	Elements []*PseudoObjectElement
 }
 
 func NewPseudoTypeObjectLiteral(elements []*PseudoObjectElement) *PseudoType {
@@ -350,7 +350,7 @@ func (t *PseudoType) AsPseudoTypeObjectLiteral() *PseudoTypeObjectLiteral {
 // PseudoTypeLiteral represents a literal type
 type PseudoTypeLiteral struct {
 	PseudoTypeBase
-	Node	*ast.Node
+	Node *ast.Node
 }
 
 func NewPseudoTypeStringLiteral(node *ast.Node) *PseudoType {

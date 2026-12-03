@@ -12,9 +12,9 @@ import (
 func TestEscapeString(t *testing.T) {
 	t.Parallel()
 	data := []struct {
-		s		string
-		quoteChar	QuoteChar
-		expected	string
+		s         string
+		quoteChar QuoteChar
+		expected  string
 	}{
 		{s: "", quoteChar: QuoteCharDoubleQuote, expected: ``},
 		{s: "abc", quoteChar: QuoteCharDoubleQuote, expected: `abc`},
@@ -39,9 +39,9 @@ func TestEscapeString(t *testing.T) {
 func TestEscapeNonAsciiString(t *testing.T) {
 	t.Parallel()
 	data := []struct {
-		s		string
-		quoteChar	QuoteChar
-		expected	string
+		s         string
+		quoteChar QuoteChar
+		expected  string
 	}{
 		{s: "", quoteChar: QuoteCharDoubleQuote, expected: ``},
 		{s: "abc", quoteChar: QuoteCharDoubleQuote, expected: `abc`},
@@ -67,9 +67,9 @@ func TestEscapeNonAsciiString(t *testing.T) {
 func TestEscapeJsxAttributeString(t *testing.T) {
 	t.Parallel()
 	data := []struct {
-		s		string
-		quoteChar	QuoteChar
-		expected	string
+		s         string
+		quoteChar QuoteChar
+		expected  string
 	}{
 		{s: "", quoteChar: QuoteCharDoubleQuote, expected: ""},
 		{s: "abc", quoteChar: QuoteCharDoubleQuote, expected: "abc"},
@@ -94,9 +94,9 @@ func TestEscapeJsxAttributeString(t *testing.T) {
 func TestIsRecognizedTripleSlashComment(t *testing.T) {
 	t.Parallel()
 	data := []struct {
-		s		string
-		commentRange	ast.CommentRange
-		expected	bool
+		s            string
+		commentRange ast.CommentRange
+		expected     bool
 	}{
 		{s: "", commentRange: ast.CommentRange{Kind: ast.KindMultiLineCommentTrivia}, expected: false},
 		{s: "", commentRange: ast.CommentRange{Kind: ast.KindSingleLineCommentTrivia}, expected: false},

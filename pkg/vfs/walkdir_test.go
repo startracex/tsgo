@@ -16,10 +16,10 @@ func TestWalkDir(t *testing.T) {
 	t.Parallel()
 
 	base := vfstest.FromMap(map[string]string{
-		"/root/a.ts":		"",
-		"/root/dir/b.ts":	"",
-		"/root/link/hidden.ts":	"",
-		"/target/hidden.ts":	"",
+		"/root/a.ts":           "",
+		"/root/dir/b.ts":       "",
+		"/root/link/hidden.ts": "",
+		"/target/hidden.ts":    "",
 	}, tspath.CaseSensitive)
 
 	fileSystem := wrapvfs.Wrap(base, wrapvfs.Replacements{
@@ -66,8 +66,8 @@ func TestWalkDirDoesNotFollowRootSymlink(t *testing.T) {
 	t.Parallel()
 
 	base := vfstest.FromMap(map[string]string{
-		"/root/link/hidden.ts":	"",
-		"/target/hidden.ts":	"",
+		"/root/link/hidden.ts": "",
+		"/target/hidden.ts":    "",
 	}, tspath.CaseSensitive)
 
 	fileSystem := wrapvfs.Wrap(base, wrapvfs.Replacements{
@@ -131,8 +131,8 @@ func TestWalkDirSkipDir(t *testing.T) {
 	t.Parallel()
 
 	fileSystem := vfstest.FromMap(map[string]string{
-		"/root/a/hidden.ts":	"",
-		"/root/b.ts":		"",
+		"/root/a/hidden.ts": "",
+		"/root/b.ts":        "",
 	}, tspath.CaseSensitive)
 
 	var paths []string
@@ -152,8 +152,8 @@ func TestWalkDirSkipAll(t *testing.T) {
 	t.Parallel()
 
 	fileSystem := vfstest.FromMap(map[string]string{
-		"/root/a.ts":	"",
-		"/root/b.ts":	"",
+		"/root/a.ts": "",
+		"/root/b.ts": "",
 	}, tspath.CaseSensitive)
 
 	var paths []string

@@ -16,17 +16,17 @@ import (
 func TestEmit(t *testing.T) {
 	t.Parallel()
 	data := []struct {
-		title	string
-		input	string
-		output	string
-		jsx	bool
+		title  string
+		input  string
+		output string
+		jsx    bool
 	}{
 		{title: "StringLiteral#1", input: `;"test"`, output: ";\n\"test\";"},
 		{title: "StringLiteral#2", input: `;'test'`, output: ";\n'test';"},
 		{title: "NumericLiteral#1", input: `0`, output: `0;`},
 		{title: "NumericLiteral#2", input: `10_000`, output: `10000;`},
 		{title: "BigIntLiteral#1", input: `0n`, output: `0n;`},
-		{title: "BigIntLiteral#2", input: `10_000n`, output: `10000n;`},	// TODO: Preserve numeric literal separators after Strada migration
+		{title: "BigIntLiteral#2", input: `10_000n`, output: `10000n;`}, // TODO: Preserve numeric literal separators after Strada migration
 		{title: "BooleanLiteral#1", input: `true`, output: `true;`},
 		{title: "BooleanLiteral#2", input: `false`, output: `false;`},
 		{title: "NoSubstitutionTemplateLiteral", input: "``", output: "``;"},
@@ -601,9 +601,9 @@ func TestParenthesizeDecorator(t *testing.T) {
 					[]*ast.Node{
 						factory.NewDecorator(
 							factory.NewBinaryExpression(
-								nil,	/*modifiers*/
+								nil, /*modifiers*/
 								factory.NewIdentifier("a"),
-								nil,	/*typeNode*/
+								nil, /*typeNode*/
 								factory.NewToken(ast.KindPlusToken),
 								factory.NewIdentifier("b"),
 							),
@@ -629,26 +629,26 @@ func TestParenthesizeComputedPropertyName(t *testing.T) {
 	file := factory.NewSourceFile(ast.SourceFileParseOptions{FileName: "/file.ts", PathKey: "/file.ts"}, "", factory.NewNodeList(
 		[]*ast.Node{
 			factory.NewClassDeclaration(
-				nil,	/*modifiers*/
+				nil, /*modifiers*/
 				factory.NewIdentifier("C"),
-				nil,	/*typeParameters*/
-				nil,	/*heritageClauses*/
+				nil, /*typeParameters*/
+				nil, /*heritageClauses*/
 				factory.NewNodeList([]*ast.Node{
 					factory.NewPropertyDeclaration(
-						nil,	/*modifiers*/
+						nil, /*modifiers*/
 						factory.NewComputedPropertyName(
 							// will be parenthesized on emit:
 							factory.NewBinaryExpression(
-								nil,	/*modifiers*/
+								nil, /*modifiers*/
 								factory.NewIdentifier("a"),
-								nil,	/*typeNode*/
+								nil, /*typeNode*/
 								factory.NewToken(ast.KindCommaToken),
 								factory.NewIdentifier("b"),
 							),
 						),
-						nil,	/*postfixToken*/
-						nil,	/*typeNode*/
-						nil,	/*initializer*/
+						nil, /*postfixToken*/
+						nil, /*typeNode*/
+						nil, /*initializer*/
 					),
 				}),
 			),
@@ -671,15 +671,15 @@ func TestParenthesizeArrayLiteral(t *testing.T) {
 						[]*ast.Node{
 							// will be parenthesized on emit:
 							factory.NewBinaryExpression(
-								nil,	/*modifiers*/
+								nil, /*modifiers*/
 								factory.NewIdentifier("a"),
-								nil,	/*typeNode*/
+								nil, /*typeNode*/
 								factory.NewToken(ast.KindCommaToken),
 								factory.NewIdentifier("b"),
 							),
 						},
 					),
-					false,	/*multiLine*/
+					false, /*multiLine*/
 				),
 			),
 		},
@@ -699,13 +699,13 @@ func TestParenthesizePropertyAccess1(t *testing.T) {
 				factory.NewPropertyAccessExpression(
 					// will be parenthesized on emit:
 					factory.NewBinaryExpression(
-						nil,	/*modifiers*/
+						nil, /*modifiers*/
 						factory.NewIdentifier("a"),
-						nil,	/*typeNode*/
+						nil, /*typeNode*/
 						factory.NewToken(ast.KindCommaToken),
 						factory.NewIdentifier("b"),
 					),
-					nil,	/*questionDotToken*/
+					nil, /*questionDotToken*/
 					factory.NewIdentifier("c"),
 					ast.NodeFlagsNone,
 				),
@@ -732,7 +732,7 @@ func TestParenthesizePropertyAccess2(t *testing.T) {
 						factory.NewIdentifier("b"),
 						ast.NodeFlagsOptionalChain,
 					),
-					nil,	/*questionDotToken*/
+					nil, /*questionDotToken*/
 					factory.NewIdentifier("c"),
 					ast.NodeFlagsNone,
 				),
@@ -755,10 +755,10 @@ func TestParenthesizePropertyAccess3(t *testing.T) {
 					// will be parenthesized on emit:
 					factory.NewNewExpression(
 						factory.NewIdentifier("a"),
-						nil,	/*typeArguments*/
-						nil,	/*arguments*/
+						nil, /*typeArguments*/
+						nil, /*arguments*/
 					),
-					nil,	/*questionDotToken*/
+					nil, /*questionDotToken*/
 					factory.NewIdentifier("b"),
 					ast.NodeFlagsNone,
 				),
@@ -780,13 +780,13 @@ func TestParenthesizeElementAccess1(t *testing.T) {
 				factory.NewElementAccessExpression(
 					// will be parenthesized on emit:
 					factory.NewBinaryExpression(
-						nil,	/*modifiers*/
+						nil, /*modifiers*/
 						factory.NewIdentifier("a"),
-						nil,	/*typeNode*/
+						nil, /*typeNode*/
 						factory.NewToken(ast.KindCommaToken),
 						factory.NewIdentifier("b"),
 					),
-					nil,	/*questionDotToken*/
+					nil, /*questionDotToken*/
 					factory.NewIdentifier("c"),
 					ast.NodeFlagsNone,
 				),
@@ -813,7 +813,7 @@ func TestParenthesizeElementAccess2(t *testing.T) {
 						factory.NewIdentifier("b"),
 						ast.NodeFlagsOptionalChain,
 					),
-					nil,	/*questionDotToken*/
+					nil, /*questionDotToken*/
 					factory.NewIdentifier("c"),
 					ast.NodeFlagsNone,
 				),
@@ -836,10 +836,10 @@ func TestParenthesizeElementAccess3(t *testing.T) {
 					// will be parenthesized on emit:
 					factory.NewNewExpression(
 						factory.NewIdentifier("a"),
-						nil,	/*typeArguments*/
-						nil,	/*arguments*/
+						nil, /*typeArguments*/
+						nil, /*arguments*/
 					),
-					nil,	/*questionDotToken*/
+					nil, /*questionDotToken*/
 					factory.NewIdentifier("b"),
 					ast.NodeFlagsNone,
 				),
@@ -861,14 +861,14 @@ func TestParenthesizeCall1(t *testing.T) {
 				factory.NewCallExpression(
 					// will be parenthesized on emit:
 					factory.NewBinaryExpression(
-						nil,	/*modifiers*/
+						nil, /*modifiers*/
 						factory.NewIdentifier("a"),
-						nil,	/*typeNode*/
+						nil, /*typeNode*/
 						factory.NewToken(ast.KindCommaToken),
 						factory.NewIdentifier("b"),
 					),
-					nil,	/*questionDotToken*/
-					nil,	/*typeArguments*/
+					nil, /*questionDotToken*/
+					nil, /*typeArguments*/
 					factory.NewNodeList([]*ast.Node{}),
 					ast.NodeFlagsNone,
 				),
@@ -895,8 +895,8 @@ func TestParenthesizeCall2(t *testing.T) {
 						factory.NewIdentifier("b"),
 						ast.NodeFlagsOptionalChain,
 					),
-					nil,	/*questionDotToken*/
-					nil,	/*typeArguments*/
+					nil, /*questionDotToken*/
+					nil, /*typeArguments*/
 					factory.NewNodeList([]*ast.Node{}),
 					ast.NodeFlagsNone,
 				),
@@ -919,11 +919,11 @@ func TestParenthesizeCall3(t *testing.T) {
 					// will be parenthesized on emit:
 					factory.NewNewExpression(
 						factory.NewIdentifier("C"),
-						nil,	/*typeArguments*/
-						nil,	/*arguments*/
+						nil, /*typeArguments*/
+						nil, /*arguments*/
 					),
-					nil,	/*questionDotToken*/
-					nil,	/*typeArguments*/
+					nil, /*questionDotToken*/
+					nil, /*typeArguments*/
 					factory.NewNodeList([]*ast.Node{}),
 					ast.NodeFlagsNone,
 				),
@@ -944,13 +944,13 @@ func TestParenthesizeCall4(t *testing.T) {
 			factory.NewExpressionStatement(
 				factory.NewCallExpression(
 					factory.NewIdentifier("a"),
-					nil,	/*questionDotToken*/
-					nil,	/*typeArguments*/
+					nil, /*questionDotToken*/
+					nil, /*typeArguments*/
 					factory.NewNodeList([]*ast.Node{
 						factory.NewBinaryExpression(
-							nil,	/*modifiers*/
+							nil, /*modifiers*/
 							factory.NewIdentifier("b"),
-							nil,	/*typeNode*/
+							nil, /*typeNode*/
 							factory.NewToken(ast.KindCommaToken),
 							factory.NewIdentifier("c"),
 						),
@@ -975,13 +975,13 @@ func TestParenthesizeNew1(t *testing.T) {
 				factory.NewNewExpression(
 					// will be parenthesized on emit:
 					factory.NewBinaryExpression(
-						nil,	/*modifiers*/
+						nil, /*modifiers*/
 						factory.NewIdentifier("a"),
-						nil,	/*typeNode*/
+						nil, /*typeNode*/
 						factory.NewToken(ast.KindCommaToken),
 						factory.NewIdentifier("b"),
 					),
-					nil,	/*typeArguments*/
+					nil, /*typeArguments*/
 					factory.NewNodeList([]*ast.Node{}),
 				),
 			),
@@ -1003,13 +1003,13 @@ func TestParenthesizeNew2(t *testing.T) {
 					// will be parenthesized on emit:
 					factory.NewCallExpression(
 						factory.NewIdentifier("C"),
-						nil,	/*questionDotToken*/
-						nil,	/*typeArguments*/
+						nil, /*questionDotToken*/
+						nil, /*typeArguments*/
 						factory.NewNodeList([]*ast.Node{}),
 						ast.NodeFlagsNone,
 					),
-					nil,	/*typeArguments*/
-					nil,	/*arguments*/
+					nil, /*typeArguments*/
+					nil, /*arguments*/
 				),
 			),
 		},
@@ -1028,12 +1028,12 @@ func TestParenthesizeNew3(t *testing.T) {
 			factory.NewExpressionStatement(
 				factory.NewNewExpression(
 					factory.NewIdentifier("C"),
-					nil,	/*typeArguments*/
+					nil, /*typeArguments*/
 					factory.NewNodeList([]*ast.Node{
 						factory.NewBinaryExpression(
-							nil,	/*modifiers*/
+							nil, /*modifiers*/
 							factory.NewIdentifier("a"),
-							nil,	/*typeNode*/
+							nil, /*typeNode*/
 							factory.NewToken(ast.KindCommaToken),
 							factory.NewIdentifier("b"),
 						),
@@ -1057,14 +1057,14 @@ func TestParenthesizeTaggedTemplate1(t *testing.T) {
 				factory.NewTaggedTemplateExpression(
 					// will be parenthesized on emit:
 					factory.NewBinaryExpression(
-						nil,	/*modifiers*/
+						nil, /*modifiers*/
 						factory.NewIdentifier("a"),
-						nil,	/*typeNode*/
+						nil, /*typeNode*/
 						factory.NewToken(ast.KindCommaToken),
 						factory.NewIdentifier("b"),
 					),
-					nil,	/*questionDotToken*/
-					nil,	/*typeArguments*/
+					nil, /*questionDotToken*/
+					nil, /*typeArguments*/
 					factory.NewNoSubstitutionTemplateLiteral("", ast.TokenFlagsNone),
 					ast.NodeFlagsNone,
 				),
@@ -1091,8 +1091,8 @@ func TestParenthesizeTaggedTemplate2(t *testing.T) {
 						factory.NewIdentifier("b"),
 						ast.NodeFlagsOptionalChain,
 					),
-					nil,	/*questionDotToken*/
-					nil,	/*typeArguments*/
+					nil, /*questionDotToken*/
+					nil, /*typeArguments*/
 					factory.NewNoSubstitutionTemplateLiteral("", ast.TokenFlagsNone),
 					ast.NodeFlagsNone,
 				),
@@ -1114,13 +1114,13 @@ func TestParenthesizeTypeAssertion1(t *testing.T) {
 				factory.NewTypeAssertion(
 					factory.NewTypeReferenceNode(
 						factory.NewIdentifier("T"),
-						nil,	/*typeArguments*/
+						nil, /*typeArguments*/
 					),
 					// will be parenthesized on emit:
 					factory.NewBinaryExpression(
-						nil,	/*modifiers*/
+						nil, /*modifiers*/
 						factory.NewIdentifier("a"),
-						nil,	/*typeNode*/
+						nil, /*typeNode*/
 						factory.NewToken(ast.KindPlusToken),
 						factory.NewIdentifier("b"),
 					),
@@ -1141,16 +1141,16 @@ func TestParenthesizeArrowFunction1(t *testing.T) {
 		[]*ast.Node{
 			factory.NewExpressionStatement(
 				factory.NewArrowFunction(
-					nil,	/*modifiers*/
-					nil,	/*typeParameters*/
+					nil, /*modifiers*/
+					nil, /*typeParameters*/
 					factory.NewNodeList([]*ast.Node{}),
-					nil,	/*returnType*/
-					nil,	/*fullSignature*/
-					nil,	/*equalsGreaterThanToken*/
+					nil, /*returnType*/
+					nil, /*fullSignature*/
+					nil, /*equalsGreaterThanToken*/
 					// will be parenthesized on emit:
 					factory.NewObjectLiteralExpression(
 						factory.NewNodeList([]*ast.Node{}),
-						false,	/*multiLine*/
+						false, /*multiLine*/
 					),
 				),
 			),
@@ -1169,19 +1169,19 @@ func TestParenthesizeArrowFunction2(t *testing.T) {
 		[]*ast.Node{
 			factory.NewExpressionStatement(
 				factory.NewArrowFunction(
-					nil,	/*modifiers*/
-					nil,	/*typeParameters*/
+					nil, /*modifiers*/
+					nil, /*typeParameters*/
 					factory.NewNodeList([]*ast.Node{}),
-					nil,	/*returnType*/
-					nil,	/*fullSignature*/
+					nil, /*returnType*/
+					nil, /*fullSignature*/
 					factory.NewToken(ast.KindEqualsGreaterThanToken),
 					// will be parenthesized on emit:
 					factory.NewPropertyAccessExpression(
 						factory.NewObjectLiteralExpression(
 							factory.NewNodeList([]*ast.Node{}),
-							false,	/*multiLine*/
+							false, /*multiLine*/
 						),
-						nil,	/*questionDotToken*/
+						nil, /*questionDotToken*/
 						factory.NewIdentifier("a"),
 						ast.NodeFlagsNone,
 					),
@@ -1204,9 +1204,9 @@ func TestParenthesizeDelete(t *testing.T) {
 				factory.NewDeleteExpression(
 					// will be parenthesized on emit:
 					factory.NewBinaryExpression(
-						nil,	/*modifiers*/
+						nil, /*modifiers*/
 						factory.NewIdentifier("a"),
-						nil,	/*typeNode*/
+						nil, /*typeNode*/
 						factory.NewToken(ast.KindPlusToken),
 						factory.NewIdentifier("b"),
 					),
@@ -1229,9 +1229,9 @@ func TestParenthesizeVoid(t *testing.T) {
 				factory.NewVoidExpression(
 					// will be parenthesized on emit:
 					factory.NewBinaryExpression(
-						nil,	/*modifiers*/
+						nil, /*modifiers*/
 						factory.NewIdentifier("a"),
-						nil,	/*typeNode*/
+						nil, /*typeNode*/
 						factory.NewToken(ast.KindPlusToken),
 						factory.NewIdentifier("b"),
 					),
@@ -1254,9 +1254,9 @@ func TestParenthesizeTypeOf(t *testing.T) {
 				factory.NewTypeOfExpression(
 					// will be parenthesized on emit:
 					factory.NewBinaryExpression(
-						nil,	/*modifiers*/
+						nil, /*modifiers*/
 						factory.NewIdentifier("a"),
-						nil,	/*typeNode*/
+						nil, /*typeNode*/
 						factory.NewToken(ast.KindPlusToken),
 						factory.NewIdentifier("b"),
 					),
@@ -1279,9 +1279,9 @@ func TestParenthesizeAwait(t *testing.T) {
 				factory.NewAwaitExpression(
 					// will be parenthesized on emit:
 					factory.NewBinaryExpression(
-						nil,	/*modifiers*/
+						nil, /*modifiers*/
 						factory.NewIdentifier("a"),
-						nil,	/*typeNode*/
+						nil, /*typeNode*/
 						factory.NewToken(ast.KindPlusToken),
 						factory.NewIdentifier("b"),
 					),
@@ -1349,19 +1349,19 @@ func makeSide(label string, kind ast.Kind, factory *ast.NodeFactory) *ast.Node {
 		return factory.NewIdentifier(label)
 	case kind == ast.KindArrowFunction:
 		return factory.NewArrowFunction(
-			nil,	/*modifiers*/
-			nil,	/*typeParameters*/
+			nil, /*modifiers*/
+			nil, /*typeParameters*/
 			factory.NewNodeList([]*ast.Node{}),
-			nil,	/*returnType*/
-			nil,	/*fullSignature*/
+			nil, /*returnType*/
+			nil, /*fullSignature*/
 			factory.NewToken(ast.KindEqualsGreaterThanToken),
 			factory.NewBlock(factory.NewNodeList([]*ast.Node{}), false /*multiLine*/),
 		)
 	case isBinaryOperator(kind):
 		return factory.NewBinaryExpression(
-			nil,	/*modifiers*/
+			nil, /*modifiers*/
 			factory.NewIdentifier(label+"l"),
-			nil,	/*typeNode*/
+			nil, /*typeNode*/
 			factory.NewToken(kind),
 			factory.NewIdentifier(label+"r"),
 		)
@@ -1374,10 +1374,10 @@ func TestParenthesizeBinary(t *testing.T) {
 	t.Parallel()
 
 	data := []struct {
-		left		ast.Kind
-		operator	ast.Kind
-		right		ast.Kind
-		output		string
+		left     ast.Kind
+		operator ast.Kind
+		right    ast.Kind
+		output   string
 	}{
 		{operator: ast.KindCommaToken, output: "l, r"},
 		{operator: ast.KindCommaToken, left: ast.KindPlusToken, output: "ll + lr, r"},
@@ -1404,9 +1404,9 @@ func TestParenthesizeBinary(t *testing.T) {
 				[]*ast.Node{
 					factory.NewExpressionStatement(
 						factory.NewBinaryExpression(
-							nil,	/*modifiers*/
+							nil, /*modifiers*/
 							makeSide("l", rec.left, &factory),
-							nil,	/*typeNode*/
+							nil, /*typeNode*/
 							factory.NewToken(rec.operator),
 							makeSide("r", rec.right, &factory),
 						),
@@ -1430,9 +1430,9 @@ func TestParenthesizeConditional1(t *testing.T) {
 				factory.NewConditionalExpression(
 					// will be parenthesized on emit:
 					factory.NewBinaryExpression(
-						nil,	/*modifiers*/
+						nil, /*modifiers*/
 						factory.NewIdentifier("a"),
-						nil,	/*typeNode*/
+						nil, /*typeNode*/
 						factory.NewToken(ast.KindCommaToken),
 						factory.NewIdentifier("b"),
 					),
@@ -1459,9 +1459,9 @@ func TestParenthesizeConditional2(t *testing.T) {
 				factory.NewConditionalExpression(
 					// will be parenthesized on emit:
 					factory.NewBinaryExpression(
-						nil,	/*modifiers*/
+						nil, /*modifiers*/
 						factory.NewIdentifier("a"),
-						nil,	/*typeNode*/
+						nil, /*typeNode*/
 						factory.NewToken(ast.KindEqualsToken),
 						factory.NewIdentifier("b"),
 					),
@@ -1488,15 +1488,15 @@ func TestParenthesizeConditional3(t *testing.T) {
 				factory.NewConditionalExpression(
 					// will be parenthesized on emit:
 					factory.NewArrowFunction(
-						nil,	/*modifiers*/
-						nil,	/*typeParameters*/
+						nil, /*modifiers*/
+						nil, /*typeParameters*/
 						factory.NewNodeList([]*ast.Node{}),
-						nil,	/*returnType*/
-						nil,	/*fullSignature*/
+						nil, /*returnType*/
+						nil, /*fullSignature*/
 						factory.NewToken(ast.KindEqualsGreaterThanToken),
 						factory.NewBlock(
 							factory.NewNodeList([]*ast.Node{}),
-							false,	/*multiLine*/
+							false, /*multiLine*/
 						),
 					),
 					factory.NewToken(ast.KindQuestionToken),
@@ -1547,9 +1547,9 @@ func TestParenthesizeConditional5(t *testing.T) {
 					factory.NewToken(ast.KindQuestionToken),
 					// will be parenthesized on emit:
 					factory.NewBinaryExpression(
-						nil,	/*modifiers*/
+						nil, /*modifiers*/
 						factory.NewIdentifier("b"),
-						nil,	/*typeNode*/
+						nil, /*typeNode*/
 						factory.NewToken(ast.KindCommaToken),
 						factory.NewIdentifier("c"),
 					),
@@ -1578,9 +1578,9 @@ func TestParenthesizeConditional6(t *testing.T) {
 					factory.NewToken(ast.KindColonToken),
 					// will be parenthesized on emit:
 					factory.NewBinaryExpression(
-						nil,	/*modifiers*/
+						nil, /*modifiers*/
 						factory.NewIdentifier("c"),
-						nil,	/*typeNode*/
+						nil, /*typeNode*/
 						factory.NewToken(ast.KindCommaToken),
 						factory.NewIdentifier("d"),
 					),
@@ -1601,12 +1601,12 @@ func TestParenthesizeYield1(t *testing.T) {
 		[]*ast.Node{
 			factory.NewExpressionStatement(
 				factory.NewYieldExpression(
-					nil,	/*asteriskToken*/
+					nil, /*asteriskToken*/
 					// will be parenthesized on emit:
 					factory.NewBinaryExpression(
-						nil,	/*modifiers*/
+						nil, /*modifiers*/
 						factory.NewIdentifier("a"),
-						nil,	/*typeNode*/
+						nil, /*typeNode*/
 						factory.NewToken(ast.KindCommaToken),
 						factory.NewIdentifier("b"),
 					),
@@ -1636,16 +1636,16 @@ func TestParenthesizeSpreadElement1(t *testing.T) {
 							factory.NewSpreadElement(
 								// will be parenthesized on emit:
 								factory.NewBinaryExpression(
-									nil,	/*modifiers*/
+									nil, /*modifiers*/
 									factory.NewIdentifier("a"),
-									nil,	/*typeNode*/
+									nil, /*typeNode*/
 									factory.NewToken(ast.KindCommaToken),
 									factory.NewIdentifier("b"),
 								),
 							),
 						},
 					),
-					false,	/*multiLine*/
+					false, /*multiLine*/
 				),
 			),
 		},
@@ -1653,6 +1653,42 @@ func TestParenthesizeSpreadElement1(t *testing.T) {
 
 	parsetestutil.MarkSyntheticRecursive(file)
 	emittestutil.CheckEmit(t, nil, file.AsSourceFile(), "[...(a, b)];")
+}
+
+func TestEmitTrailingArrayHoles(t *testing.T) {
+	t.Parallel()
+
+	var factory ast.NodeFactory
+	file := factory.NewSourceFile(ast.SourceFileParseOptions{FileName: "/file.ts", PathKey: "/file.ts"}, "", factory.NewNodeList(
+		[]*ast.Node{
+			factory.NewExpressionStatement(
+				factory.NewArrayLiteralExpression(
+					factory.NewNodeList([]*ast.Node{
+						factory.NewNumericLiteral("1", ast.TokenFlagsNone),
+						factory.NewOmittedExpression(),
+					}),
+					false, /*multiLine*/
+				),
+			),
+			factory.NewVariableStatement(nil, factory.NewVariableDeclarationList(
+				factory.NewNodeList([]*ast.Node{
+					factory.NewVariableDeclaration(
+						factory.NewBindingPattern(ast.KindArrayBindingPattern, factory.NewNodeList([]*ast.Node{
+							factory.NewBindingElement(nil, nil, factory.NewIdentifier("a"), nil),
+							factory.NewBindingElement(nil, nil, nil, nil),
+						})),
+						nil, /*exclamationToken*/
+						nil, /*typeNode*/
+						factory.NewIdentifier("b"),
+					),
+				}),
+				ast.NodeFlagsConst,
+			)),
+		},
+	), factory.NewToken(ast.KindEndOfFile))
+
+	parsetestutil.MarkSyntheticRecursive(file)
+	emittestutil.CheckEmit(t, nil, file.AsSourceFile(), "[1, ,];\nconst [a, ,] = b;")
 }
 
 func TestParenthesizeSpreadElement2(t *testing.T) {
@@ -1664,16 +1700,16 @@ func TestParenthesizeSpreadElement2(t *testing.T) {
 			factory.NewExpressionStatement(
 				factory.NewCallExpression(
 					factory.NewIdentifier("a"),
-					nil,	/*questionDotToken*/
-					nil,	/*typeArguments*/
+					nil, /*questionDotToken*/
+					nil, /*typeArguments*/
 					factory.NewNodeList(
 						[]*ast.Node{
 							factory.NewSpreadElement(
 								// will be parenthesized on emit:
 								factory.NewBinaryExpression(
-									nil,	/*modifiers*/
+									nil, /*modifiers*/
 									factory.NewIdentifier("b"),
-									nil,	/*typeNode*/
+									nil, /*typeNode*/
 									factory.NewToken(ast.KindCommaToken),
 									factory.NewIdentifier("c"),
 								),
@@ -1699,15 +1735,15 @@ func TestParenthesizeSpreadElement3(t *testing.T) {
 			factory.NewExpressionStatement(
 				factory.NewNewExpression(
 					factory.NewIdentifier("a"),
-					nil,	/*typeArguments*/
+					nil, /*typeArguments*/
 					factory.NewNodeList(
 						[]*ast.Node{
 							factory.NewSpreadElement(
 								// will be parenthesized on emit:
 								factory.NewBinaryExpression(
-									nil,	/*modifiers*/
+									nil, /*modifiers*/
 									factory.NewIdentifier("b"),
-									nil,	/*typeNode*/
+									nil, /*typeNode*/
 									factory.NewToken(ast.KindCommaToken),
 									factory.NewIdentifier("c"),
 								),
@@ -1733,9 +1769,9 @@ func TestParenthesizeExpressionWithTypeArguments(t *testing.T) {
 				factory.NewExpressionWithTypeArguments(
 					// will be parenthesized on emit:
 					factory.NewBinaryExpression(
-						nil,	/*modifiers*/
+						nil, /*modifiers*/
 						factory.NewIdentifier("a"),
-						nil,	/*typeNode*/
+						nil, /*typeNode*/
 						factory.NewToken(ast.KindCommaToken),
 						factory.NewIdentifier("b"),
 					),
@@ -1766,9 +1802,9 @@ func TestParenthesizeAsExpression(t *testing.T) {
 				factory.NewAsExpression(
 					// will be parenthesized on emit:
 					factory.NewBinaryExpression(
-						nil,	/*modifiers*/
+						nil, /*modifiers*/
 						factory.NewIdentifier("a"),
-						nil,	/*typeNode*/
+						nil, /*typeNode*/
 						factory.NewToken(ast.KindCommaToken),
 						factory.NewIdentifier("b"),
 					),
@@ -1795,9 +1831,9 @@ func TestParenthesizeSatisfiesExpression(t *testing.T) {
 				factory.NewSatisfiesExpression(
 					// will be parenthesized on emit:
 					factory.NewBinaryExpression(
-						nil,	/*modifiers*/
+						nil, /*modifiers*/
 						factory.NewIdentifier("a"),
-						nil,	/*typeNode*/
+						nil, /*typeNode*/
 						factory.NewToken(ast.KindCommaToken),
 						factory.NewIdentifier("b"),
 					),
@@ -1824,9 +1860,9 @@ func TestParenthesizeNonNullExpression(t *testing.T) {
 				factory.NewNonNullExpression(
 					// will be parenthesized on emit:
 					factory.NewBinaryExpression(
-						nil,	/*modifiers*/
+						nil, /*modifiers*/
 						factory.NewIdentifier("a"),
-						nil,	/*typeNode*/
+						nil, /*typeNode*/
 						factory.NewToken(ast.KindCommaToken),
 						factory.NewIdentifier("b"),
 					),
@@ -1851,7 +1887,7 @@ func TestParenthesizeExpressionStatement1(t *testing.T) {
 					factory.NewNodeList(
 						[]*ast.Node{},
 					),
-					false,	/*multiLine*/
+					false, /*multiLine*/
 				),
 			),
 		},
@@ -1869,18 +1905,18 @@ func TestParenthesizeExpressionStatement2(t *testing.T) {
 		[]*ast.Node{
 			factory.NewExpressionStatement(
 				factory.NewFunctionExpression(
-					nil,	/*modifiers*/
-					nil,	/*asteriskToken*/
-					nil,	/*name*/
-					nil,	/*typeParameters*/
+					nil, /*modifiers*/
+					nil, /*asteriskToken*/
+					nil, /*name*/
+					nil, /*typeParameters*/
 					factory.NewNodeList(
 						[]*ast.Node{},
 					),
-					nil,	/*returnType*/
-					nil,	/*fullSignature*/
+					nil, /*returnType*/
+					nil, /*fullSignature*/
 					factory.NewBlock(
 						factory.NewNodeList([]*ast.Node{}),
-						false,	/*multiLine*/
+						false, /*multiLine*/
 					),
 				),
 			),
@@ -1899,10 +1935,10 @@ func TestParenthesizeExpressionStatement3(t *testing.T) {
 		[]*ast.Node{
 			factory.NewExpressionStatement(
 				factory.NewClassExpression(
-					nil,	/*modifiers*/
-					nil,	/*name*/
-					nil,	/*typeParameters*/
-					nil,	/*heritageClauses*/
+					nil, /*modifiers*/
+					nil, /*name*/
+					nil, /*typeParameters*/
+					nil, /*heritageClauses*/
 					factory.NewNodeList(
 						[]*ast.Node{},
 					),
@@ -1922,15 +1958,15 @@ func TestParenthesizeExpressionDefault1(t *testing.T) {
 	file := factory.NewSourceFile(ast.SourceFileParseOptions{FileName: "/file.ts", PathKey: "/file.ts"}, "", factory.NewNodeList(
 		[]*ast.Node{
 			factory.NewExportAssignment(
-				nil,	/*modifiers*/
-				false,	/*isExportEquals*/
-				nil,	/*typeNode*/
+				nil,   /*modifiers*/
+				false, /*isExportEquals*/
+				nil,   /*typeNode*/
 				// will be parenthesized on emit:
 				factory.NewClassExpression(
-					nil,	/*modifiers*/
-					nil,	/*name*/
-					nil,	/*typeParameters*/
-					nil,	/*heritageClauses*/
+					nil, /*modifiers*/
+					nil, /*name*/
+					nil, /*typeParameters*/
+					nil, /*heritageClauses*/
 					factory.NewNodeList(
 						[]*ast.Node{},
 					),
@@ -1950,25 +1986,25 @@ func TestParenthesizeExpressionDefault2(t *testing.T) {
 	file := factory.NewSourceFile(ast.SourceFileParseOptions{FileName: "/file.ts", PathKey: "/file.ts"}, "", factory.NewNodeList(
 		[]*ast.Node{
 			factory.NewExportAssignment(
-				nil,	/*modifiers*/
-				false,	/*isExportEquals*/
-				nil,	/*typeNode*/
+				nil,   /*modifiers*/
+				false, /*isExportEquals*/
+				nil,   /*typeNode*/
 				// will be parenthesized on emit:
 				factory.NewFunctionExpression(
-					nil,	/*modifiers*/
-					nil,	/*asteriskToken*/
-					nil,	/*name*/
-					nil,	/*typeParameters*/
+					nil, /*modifiers*/
+					nil, /*asteriskToken*/
+					nil, /*name*/
+					nil, /*typeParameters*/
 					factory.NewNodeList(
 						[]*ast.Node{},
 					),
-					nil,	/*returnType*/
-					nil,	/*fullSignature*/
+					nil, /*returnType*/
+					nil, /*fullSignature*/
 					factory.NewBlock(
 						factory.NewNodeList(
 							[]*ast.Node{},
 						),
-						false,	/*multiLine*/
+						false, /*multiLine*/
 					),
 				),
 			),
@@ -1986,14 +2022,14 @@ func TestParenthesizeExpressionDefault3(t *testing.T) {
 	file := factory.NewSourceFile(ast.SourceFileParseOptions{FileName: "/file.ts", PathKey: "/file.ts"}, "", factory.NewNodeList(
 		[]*ast.Node{
 			factory.NewExportAssignment(
-				nil,	/*modifiers*/
-				false,	/*isExportEquals*/
-				nil,	/*typeNode*/
+				nil,   /*modifiers*/
+				false, /*isExportEquals*/
+				nil,   /*typeNode*/
 				// will be parenthesized on emit:
 				factory.NewBinaryExpression(
-					nil,	/*modifiers*/
+					nil, /*modifiers*/
 					factory.NewIdentifier("a"),
-					nil,	/*typeNode*/
+					nil, /*typeNode*/
 					factory.NewToken(ast.KindCommaToken),
 					factory.NewIdentifier("b"),
 				),
@@ -2012,9 +2048,9 @@ func TestParenthesizeArrayType(t *testing.T) {
 	file := factory.NewSourceFile(ast.SourceFileParseOptions{FileName: "/file.ts", PathKey: "/file.ts"}, "", factory.NewNodeList(
 		[]*ast.Node{
 			factory.NewTypeAliasDeclaration(
-				nil,				/*modifiers*/
-				factory.NewIdentifier("_"),	/*name*/
-				nil,				/*typeParameters*/
+				nil,                        /*modifiers*/
+				factory.NewIdentifier("_"), /*name*/
+				nil,                        /*typeParameters*/
 				factory.NewArrayTypeNode(
 					// will be parenthesized on emit:
 					factory.NewUnionTypeNode(
@@ -2041,9 +2077,9 @@ func TestParenthesizeOptionalType(t *testing.T) {
 	file := factory.NewSourceFile(ast.SourceFileParseOptions{FileName: "/file.ts", PathKey: "/file.ts"}, "", factory.NewNodeList(
 		[]*ast.Node{
 			factory.NewTypeAliasDeclaration(
-				nil,				/*modifiers*/
-				factory.NewIdentifier("_"),	/*name*/
-				nil,				/*typeParameters*/
+				nil,                        /*modifiers*/
+				factory.NewIdentifier("_"), /*name*/
+				nil,                        /*typeParameters*/
 				factory.NewTupleTypeNode(
 					factory.NewNodeList(
 						[]*ast.Node{
@@ -2076,16 +2112,16 @@ func TestParenthesizeUnionType1(t *testing.T) {
 	file := factory.NewSourceFile(ast.SourceFileParseOptions{FileName: "/file.ts", PathKey: "/file.ts"}, "", factory.NewNodeList(
 		[]*ast.Node{
 			factory.NewTypeAliasDeclaration(
-				nil,				/*modifiers*/
-				factory.NewIdentifier("_"),	/*name*/
-				nil,				/*typeParameters*/
+				nil,                        /*modifiers*/
+				factory.NewIdentifier("_"), /*name*/
+				nil,                        /*typeParameters*/
 				factory.NewUnionTypeNode(
 					factory.NewNodeList(
 						[]*ast.Node{
 							factory.NewTypeReferenceNode(factory.NewIdentifier("a"), nil /*typeArguments*/),
 							// will be parenthesized on emit:
 							factory.NewFunctionTypeNode(
-								nil,	/*typeParameters*/
+								nil, /*typeParameters*/
 								factory.NewNodeList(
 									[]*ast.Node{},
 								),
@@ -2109,9 +2145,9 @@ func TestParenthesizeUnionType2(t *testing.T) {
 	file := factory.NewSourceFile(ast.SourceFileParseOptions{FileName: "/file.ts", PathKey: "/file.ts"}, "", factory.NewNodeList(
 		[]*ast.Node{
 			factory.NewTypeAliasDeclaration(
-				nil,				/*modifiers*/
-				factory.NewIdentifier("_"),	/*name*/
-				nil,				/*typeParameters*/
+				nil,                        /*modifiers*/
+				factory.NewIdentifier("_"), /*name*/
+				nil,                        /*typeParameters*/
 				factory.NewUnionTypeNode(
 					factory.NewNodeList(
 						[]*ast.Node{
@@ -2121,8 +2157,8 @@ func TestParenthesizeUnionType2(t *testing.T) {
 									nil,
 									factory.NewIdentifier("a"),
 									factory.NewTypeReferenceNode(factory.NewIdentifier("b"), nil /*typeArguments*/),
-									nil,	/*expression*/
-									nil,	/*defaultType*/
+									nil, /*expression*/
+									nil, /*defaultType*/
 								),
 							),
 							factory.NewTypeReferenceNode(factory.NewIdentifier("c"), nil /*typeArguments*/),
@@ -2144,9 +2180,9 @@ func TestParenthesizeIntersectionType(t *testing.T) {
 	file := factory.NewSourceFile(ast.SourceFileParseOptions{FileName: "/file.ts", PathKey: "/file.ts"}, "", factory.NewNodeList(
 		[]*ast.Node{
 			factory.NewTypeAliasDeclaration(
-				nil,				/*modifiers*/
-				factory.NewIdentifier("_"),	/*name*/
-				nil,				/*typeParameters*/
+				nil,                        /*modifiers*/
+				factory.NewIdentifier("_"), /*name*/
+				nil,                        /*typeParameters*/
 				factory.NewIntersectionTypeNode(
 					factory.NewNodeList(
 						[]*ast.Node{
@@ -2178,9 +2214,9 @@ func TestParenthesizeReadonlyTypeOperator1(t *testing.T) {
 	file := factory.NewSourceFile(ast.SourceFileParseOptions{FileName: "/file.ts", PathKey: "/file.ts"}, "", factory.NewNodeList(
 		[]*ast.Node{
 			factory.NewTypeAliasDeclaration(
-				nil,				/*modifiers*/
-				factory.NewIdentifier("_"),	/*name*/
-				nil,				/*typeParameters*/
+				nil,                        /*modifiers*/
+				factory.NewIdentifier("_"), /*name*/
+				nil,                        /*typeParameters*/
 				factory.NewTypeOperatorNode(
 					ast.KindReadonlyKeyword,
 					// will be parenthesized on emit:
@@ -2208,9 +2244,9 @@ func TestParenthesizeReadonlyTypeOperator2(t *testing.T) {
 	file := factory.NewSourceFile(ast.SourceFileParseOptions{FileName: "/file.ts", PathKey: "/file.ts"}, "", factory.NewNodeList(
 		[]*ast.Node{
 			factory.NewTypeAliasDeclaration(
-				nil,				/*modifiers*/
-				factory.NewIdentifier("_"),	/*name*/
-				nil,				/*typeParameters*/
+				nil,                        /*modifiers*/
+				factory.NewIdentifier("_"), /*name*/
+				nil,                        /*typeParameters*/
 				factory.NewTypeOperatorNode(
 					ast.KindReadonlyKeyword,
 					// will be parenthesized on emit:
@@ -2234,9 +2270,9 @@ func TestParenthesizeKeyofTypeOperator(t *testing.T) {
 	file := factory.NewSourceFile(ast.SourceFileParseOptions{FileName: "/file.ts", PathKey: "/file.ts"}, "", factory.NewNodeList(
 		[]*ast.Node{
 			factory.NewTypeAliasDeclaration(
-				nil,				/*modifiers*/
-				factory.NewIdentifier("_"),	/*name*/
-				nil,				/*typeParameters*/
+				nil,                        /*modifiers*/
+				factory.NewIdentifier("_"), /*name*/
+				nil,                        /*typeParameters*/
 				factory.NewTypeOperatorNode(
 					ast.KindKeyOfKeyword,
 					// will be parenthesized on emit:
@@ -2264,9 +2300,9 @@ func TestParenthesizeIndexedAccessType(t *testing.T) {
 	file := factory.NewSourceFile(ast.SourceFileParseOptions{FileName: "/file.ts", PathKey: "/file.ts"}, "", factory.NewNodeList(
 		[]*ast.Node{
 			factory.NewTypeAliasDeclaration(
-				nil,				/*modifiers*/
-				factory.NewIdentifier("_"),	/*name*/
-				nil,				/*typeParameters*/
+				nil,                        /*modifiers*/
+				factory.NewIdentifier("_"), /*name*/
+				nil,                        /*typeParameters*/
 				factory.NewIndexedAccessTypeNode(
 					// will be parenthesized on emit:
 					factory.NewUnionTypeNode(
@@ -2294,13 +2330,13 @@ func TestParenthesizeConditionalType1(t *testing.T) {
 	file := factory.NewSourceFile(ast.SourceFileParseOptions{FileName: "/file.ts", PathKey: "/file.ts"}, "", factory.NewNodeList(
 		[]*ast.Node{
 			factory.NewTypeAliasDeclaration(
-				nil,				/*modifiers*/
-				factory.NewIdentifier("_"),	/*name*/
-				nil,				/*typeParameters*/
+				nil,                        /*modifiers*/
+				factory.NewIdentifier("_"), /*name*/
+				nil,                        /*typeParameters*/
 				factory.NewConditionalTypeNode(
 					// will be parenthesized on emit:
 					factory.NewFunctionTypeNode(
-						nil,	/*typeParameters*/
+						nil, /*typeParameters*/
 						factory.NewNodeList(
 							[]*ast.Node{},
 						),
@@ -2325,9 +2361,9 @@ func TestParenthesizeConditionalType2(t *testing.T) {
 	file := factory.NewSourceFile(ast.SourceFileParseOptions{FileName: "/file.ts", PathKey: "/file.ts"}, "", factory.NewNodeList(
 		[]*ast.Node{
 			factory.NewTypeAliasDeclaration(
-				nil,				/*modifiers*/
-				factory.NewIdentifier("_"),	/*name*/
-				nil,				/*typeParameters*/
+				nil,                        /*modifiers*/
+				factory.NewIdentifier("_"), /*name*/
+				nil,                        /*typeParameters*/
 				factory.NewConditionalTypeNode(
 					factory.NewTypeReferenceNode(factory.NewIdentifier("a"), nil /*typeArguments*/),
 					// will be parenthesized on emit:
@@ -2355,13 +2391,13 @@ func TestParenthesizeConditionalType3(t *testing.T) {
 	file := factory.NewSourceFile(ast.SourceFileParseOptions{FileName: "/file.ts", PathKey: "/file.ts"}, "", factory.NewNodeList(
 		[]*ast.Node{
 			factory.NewTypeAliasDeclaration(
-				nil,				/*modifiers*/
-				factory.NewIdentifier("_"),	/*name*/
-				nil,				/*typeParameters*/
+				nil,                        /*modifiers*/
+				factory.NewIdentifier("_"), /*name*/
+				nil,                        /*typeParameters*/
 				factory.NewConditionalTypeNode(
 					factory.NewTypeReferenceNode(factory.NewIdentifier("a"), nil /*typeArguments*/),
 					factory.NewFunctionTypeNode(
-						nil,	/*typeParameters*/
+						nil, /*typeParameters*/
 						factory.NewNodeList(
 							[]*ast.Node{},
 						),
@@ -2371,8 +2407,8 @@ func TestParenthesizeConditionalType3(t *testing.T) {
 								nil,
 								factory.NewIdentifier("b"),
 								factory.NewTypeReferenceNode(factory.NewIdentifier("c"), nil /*typeArguments*/),
-								nil,	/*expression*/
-								nil,	/*defaultType*/
+								nil, /*expression*/
+								nil, /*defaultType*/
 							),
 						),
 					),
@@ -2393,13 +2429,13 @@ func TestParenthesizeConditionalType4(t *testing.T) {
 	var factory ast.NodeFactory
 	file := factory.NewSourceFile(ast.SourceFileParseOptions{FileName: "/file.ts", PathKey: "/file.ts"}, "", factory.NewNodeList([]*ast.Node{
 		factory.NewTypeAliasDeclaration(
-			nil,				/*modifiers*/
-			factory.NewIdentifier("_"),	/*name*/
-			nil,				/*typeParameters*/
+			nil,                        /*modifiers*/
+			factory.NewIdentifier("_"), /*name*/
+			nil,                        /*typeParameters*/
 			factory.NewConditionalTypeNode(
 				factory.NewTypeReferenceNode(factory.NewIdentifier("a"), nil /*typeArguments*/),
 				factory.NewFunctionTypeNode(
-					nil,	/*typeParameters*/
+					nil, /*typeParameters*/
 					factory.NewNodeList(
 						[]*ast.Node{},
 					),
@@ -2412,8 +2448,8 @@ func TestParenthesizeConditionalType4(t *testing.T) {
 										nil,
 										factory.NewIdentifier("b"),
 										factory.NewTypeReferenceNode(factory.NewIdentifier("c"), nil /*typeArguments*/),
-										nil,	/*expression*/
-										nil,	/*defaultType*/
+										nil, /*expression*/
+										nil, /*defaultType*/
 									),
 								),
 								factory.NewTypeReferenceNode(factory.NewIdentifier("d"), nil /*typeArguments*/),
@@ -2528,35 +2564,35 @@ func TestSyntheticLeadingCommentsIntroducingNewLine(t *testing.T) {
 	t.Parallel()
 
 	type testCase struct {
-		name	string
-		comment	printer.SynthesizedComment
-		operand	string
+		name    string
+		comment printer.SynthesizedComment
+		operand string
 	}
 	tests := []testCase{
 		{
-			name:		"inline",
-			comment:	printer.SynthesizedComment{Kind: ast.KindMultiLineCommentTrivia, Text: " comment "},
-			operand:	"/* comment */ x",
+			name:    "inline",
+			comment: printer.SynthesizedComment{Kind: ast.KindMultiLineCommentTrivia, Text: " comment "},
+			operand: "/* comment */ x",
 		},
 		{
-			name:		"leading newline",
-			comment:	printer.SynthesizedComment{Kind: ast.KindMultiLineCommentTrivia, Text: " comment ", HasLeadingNewLine: true},
-			operand:	"(\n/* comment */ x)",
+			name:    "leading newline",
+			comment: printer.SynthesizedComment{Kind: ast.KindMultiLineCommentTrivia, Text: " comment ", HasLeadingNewLine: true},
+			operand: "(\n/* comment */ x)",
 		},
 		{
-			name:		"trailing newline",
-			comment:	printer.SynthesizedComment{Kind: ast.KindMultiLineCommentTrivia, Text: " comment ", HasTrailingNewLine: true},
-			operand:	"(/* comment */\nx)",
+			name:    "trailing newline",
+			comment: printer.SynthesizedComment{Kind: ast.KindMultiLineCommentTrivia, Text: " comment ", HasTrailingNewLine: true},
+			operand: "(/* comment */\nx)",
 		},
 		{
-			name:		"single line",
-			comment:	printer.SynthesizedComment{Kind: ast.KindSingleLineCommentTrivia, Text: " comment"},
-			operand:	"(\n// comment\nx)",
+			name:    "single line",
+			comment: printer.SynthesizedComment{Kind: ast.KindSingleLineCommentTrivia, Text: " comment"},
+			operand: "(\n// comment\nx)",
 		},
 	}
 	for _, lineBreak := range []struct {
-		name	string
-		text	string
+		name string
+		text string
 	}{
 		{name: "LF", text: "\n"},
 		{name: "CR", text: "\r"},
@@ -2565,9 +2601,9 @@ func TestSyntheticLeadingCommentsIntroducingNewLine(t *testing.T) {
 		{name: "PS", text: "\u2029"},
 	} {
 		tests = append(tests, testCase{
-			name:		lineBreak.name,
-			comment:	printer.SynthesizedComment{Kind: ast.KindMultiLineCommentTrivia, Text: " first" + lineBreak.text + "second "},
-			operand:	"(/* first\nsecond */ x)",
+			name:    lineBreak.name,
+			comment: printer.SynthesizedComment{Kind: ast.KindMultiLineCommentTrivia, Text: " first" + lineBreak.text + "second "},
+			operand: "(/* first\nsecond */ x)",
 		})
 	}
 
@@ -2597,11 +2633,11 @@ func TestParenthesizeBinaryExpressionMixingNullishCoalescing(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		title	string
-		innerOp	ast.Kind
-		outerOp	ast.Kind
-		side	string
-		output	string
+		title   string
+		innerOp ast.Kind
+		outerOp ast.Kind
+		side    string
+		output  string
 	}{
 		// inner ?? on left side of || or &&
 		{title: "BarBarWithLeftQuestionQuestion", innerOp: ast.KindQuestionQuestionToken, outerOp: ast.KindBarBarToken, side: "left", output: "(a ?? b) || c;"},
@@ -2622,28 +2658,28 @@ func TestParenthesizeBinaryExpressionMixingNullishCoalescing(t *testing.T) {
 			t.Parallel()
 			var factory ast.NodeFactory
 			innerExpr := factory.NewBinaryExpression(
-				nil,	/*modifiers*/
+				nil, /*modifiers*/
 				factory.NewIdentifier("a"),
-				nil,	/*typeNode*/
+				nil, /*typeNode*/
 				factory.NewToken(tt.innerOp),
 				factory.NewIdentifier("b"),
 			)
 			var outerExpr *ast.Node
 			if tt.side == "left" {
 				outerExpr = factory.NewBinaryExpression(
-					nil,		/*modifiers*/
-					innerExpr,	/*left: (a innerOp b)*/
-					nil,		/*typeNode*/
+					nil,       /*modifiers*/
+					innerExpr, /*left: (a innerOp b)*/
+					nil,       /*typeNode*/
 					factory.NewToken(tt.outerOp),
 					factory.NewIdentifier("c"),
 				)
 			} else {
 				outerExpr = factory.NewBinaryExpression(
-					nil,	/*modifiers*/
+					nil, /*modifiers*/
 					factory.NewIdentifier("a"),
-					nil,	/*typeNode*/
+					nil, /*typeNode*/
 					factory.NewToken(tt.outerOp),
-					innerExpr,	/*right: (b innerOp c)*/
+					innerExpr, /*right: (b innerOp c)*/
 				)
 				// adjust identifiers for right side
 				innerExpr.AsBinaryExpression().Left = factory.NewIdentifier("b")
@@ -2666,10 +2702,10 @@ func TestOmitTrailingSemicolon(t *testing.T) {
 
 	factory := ast.NewNodeFactory(ast.NodeFactoryHooks{})
 	methodSignature := factory.NewMethodSignatureDeclaration(
-		nil,	/*modifiers*/
+		nil, /*modifiers*/
 		factory.NewIdentifier("m"),
-		nil,	/*postfixToken*/
-		nil,	/*typeParameters*/
+		nil, /*postfixToken*/
+		nil, /*typeParameters*/
 		factory.NewNodeList(nil),
 		factory.NewKeywordTypeNode(ast.KindVoidKeyword),
 	)

@@ -30,12 +30,12 @@ func TestTempVariable2(t *testing.T) {
 
 	ec := printer.NewEmitContext()
 	name1 := ec.Factory.NewTempVariableEx(printer.AutoGenerateOptions{
-		Prefix:	"A",
-		Suffix:	"B",
+		Prefix: "A",
+		Suffix: "B",
 	})
 	name2 := ec.Factory.NewTempVariableEx(printer.AutoGenerateOptions{
-		Prefix:	"A",
-		Suffix:	"B",
+		Prefix: "A",
+		Suffix: "B",
 	})
 
 	g := &printer.NameGenerator{Context: ec}
@@ -114,12 +114,12 @@ func TestLoopVariable2(t *testing.T) {
 
 	ec := printer.NewEmitContext()
 	name1 := ec.Factory.NewLoopVariableEx(printer.AutoGenerateOptions{
-		Prefix:	"A",
-		Suffix:	"B",
+		Prefix: "A",
+		Suffix: "B",
 	})
 	name2 := ec.Factory.NewLoopVariableEx(printer.AutoGenerateOptions{
-		Prefix:	"A",
-		Suffix:	"B",
+		Prefix: "A",
+		Suffix: "B",
 	})
 
 	g := &printer.NameGenerator{Context: ec}
@@ -202,7 +202,7 @@ func TestUniqueNameScoped(t *testing.T) {
 	assert.Equal(t, "foo_1", g.GenerateName(name1))
 
 	g.PushScope(false)
-	assert.Equal(t, "foo_2", g.GenerateName(name2))	// Matches Strada, but is incorrect
+	assert.Equal(t, "foo_2", g.GenerateName(name2)) // Matches Strada, but is incorrect
 	// assert.Equal(t, "foo_1", g.GenerateName(name2)) // TODO: Fix after Strada port is complete.
 	g.PopScope(false)
 }
@@ -246,7 +246,7 @@ func TestUniquePrivateNameScoped(t *testing.T) {
 	g := &printer.NameGenerator{Context: ec}
 	assert.Equal(t, "#foo_1", g.GenerateName(name1))
 
-	g.PushScope(false)	// private names are always reserved in nested scopes
+	g.PushScope(false) // private names are always reserved in nested scopes
 	assert.Equal(t, "#foo_2", g.GenerateName(name2))
 	g.PopScope(false)
 }
@@ -278,8 +278,8 @@ func TestGeneratedNameForIdentifier2(t *testing.T) {
 
 	n := file.Statements.Nodes[0].Name()
 	name1 := ec.Factory.NewGeneratedNameForNodeEx(n, printer.AutoGenerateOptions{
-		Prefix:	"a",
-		Suffix:	"b",
+		Prefix: "a",
+		Suffix: "b",
 	})
 
 	g := &printer.NameGenerator{Context: ec, GetTextOfNode: (*ast.Node).Text}
@@ -298,8 +298,8 @@ func TestGeneratedNameForIdentifier3(t *testing.T) {
 
 	n := file.Statements.Nodes[0].Name()
 	name1 := ec.Factory.NewGeneratedNameForNodeEx(n, printer.AutoGenerateOptions{
-		Prefix:	"a",
-		Suffix:	"b",
+		Prefix: "a",
+		Suffix: "b",
 	})
 	name2 := ec.Factory.NewGeneratedNameForNode(name1)
 
@@ -391,7 +391,7 @@ func TestGeneratedNameForNamespace4(t *testing.T) {
 	g.PopScope(false)
 
 	assert.Equal(t, "foo_1", text1)
-	assert.Equal(t, "foo_2", text2)	// Matches Strada, but is incorrect
+	assert.Equal(t, "foo_2", text2) // Matches Strada, but is incorrect
 	// assert.Equal(t, "foo_1", text2) // TODO: Fix after Strada port is complete.
 }
 
@@ -629,7 +629,7 @@ func TestGeneratedNameForOther(t *testing.T) {
 
 	n := ec.Factory.NewObjectLiteralExpression(
 		ec.Factory.NewNodeList([]*ast.Node{}),
-		false,	/*multiLine*/
+		false, /*multiLine*/
 	)
 	name1 := ec.Factory.NewGeneratedNameForNode(n)
 

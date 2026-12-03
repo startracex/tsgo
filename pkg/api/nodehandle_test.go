@@ -22,8 +22,8 @@ func TestNodeHandlesIdentifyExactSourceFiles(t *testing.T) {
 	defer session.Close()
 	response, err := session.handleCreateSnapshot(context.Background(), &CreateSnapshotParams{
 		CreatePrograms: []*CreateSnapshotProgramParams{{
-			RootFiles:		[]DocumentIdentifier{{FileName: "/index.ts"}},
-			CompilerOptions:	core.CompilerOptions{NoLib: core.TSTrue},
+			RootFiles:       []DocumentIdentifier{{FileName: "/index.ts"}},
+			CompilerOptions: core.CompilerOptions{NoLib: core.TSTrue},
 		}},
 	})
 	assert.NilError(t, err)

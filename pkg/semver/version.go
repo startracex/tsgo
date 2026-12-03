@@ -24,8 +24,8 @@ var versionRegexp = regexp.MustCompile(`(?i)^(0|[1-9]\d*)(?:\.(0|[1-9]\d*)(?:\.(
 // > alphanumerics and hyphen [0-9A-Za-z-]. Identifiers MUST NOT be empty. Numeric identifiers
 // > MUST NOT include leading zeroes.
 var (
-	prereleaseRegexp	= regexp.MustCompile(`(?i)^(?:0|[1-9]\d*|[a-z-][a-z0-9-]*)(?:\.(?:0|[1-9]\d*|[a-zA-Z-][a-zA-Z0-9-]*))*$`)
-	prereleasePartRegexp	= regexp.MustCompile(`(?i)^(?:0|[1-9]\d*|[a-z-][a-z0-9-]*)$`)
+	prereleaseRegexp     = regexp.MustCompile(`(?i)^(?:0|[1-9]\d*|[a-z-][a-z0-9-]*)(?:\.(?:0|[1-9]\d*|[a-zA-Z-][a-zA-Z0-9-]*))*$`)
+	prereleasePartRegexp = regexp.MustCompile(`(?i)^(?:0|[1-9]\d*|[a-z-][a-z0-9-]*)$`)
 )
 
 // https://semver.org/#spec-item-10
@@ -33,8 +33,8 @@ var (
 // > identifiers immediately following the patch or pre-release version. Identifiers MUST
 // > comprise only ASCII alphanumerics and hyphen [0-9A-Za-z-]. Identifiers MUST NOT be empty.
 var (
-	buildRegExp	= regexp.MustCompile(`(?i)^[a-z0-9-]+(?:\.[a-z0-9-]+)*$`)
-	buildPartRegExp	= regexp.MustCompile(`(?i)^[a-z0-9-]+$`)
+	buildRegExp     = regexp.MustCompile(`(?i)^[a-z0-9-]+(?:\.[a-z0-9-]+)*$`)
+	buildPartRegExp = regexp.MustCompile(`(?i)^[a-z0-9-]+$`)
 )
 
 // https://semver.org/#spec-item-9
@@ -42,11 +42,11 @@ var (
 var numericIdentifierRegExp = regexp.MustCompile(`^(?:0|[1-9]\d*)$`)
 
 type Version struct {
-	major		uint32
-	minor		uint32
-	patch		uint32
-	prerelease	[]string
-	build		[]string
+	major      uint32
+	minor      uint32
+	patch      uint32
+	prerelease []string
+	build      []string
 }
 
 var versionZero = Version{
@@ -61,23 +61,23 @@ func (v *Version) incrementMajor() Version {
 
 func (v *Version) incrementMinor() Version {
 	return Version{
-		major:	v.major,
-		minor:	v.minor + 1,
+		major: v.major,
+		minor: v.minor + 1,
 	}
 }
 
 func (v *Version) incrementPatch() Version {
 	return Version{
-		major:	v.major,
-		minor:	v.minor,
-		patch:	v.patch + 1,
+		major: v.major,
+		minor: v.minor,
+		patch: v.patch + 1,
 	}
 }
 
 const (
-	comparisonLessThan	= -1
-	comparisonEqualTo	= 0
-	comparisonGreaterThan	= 1
+	comparisonLessThan    = -1
+	comparisonEqualTo     = 0
+	comparisonGreaterThan = 1
 )
 
 func (a *Version) Compare(b *Version) int {

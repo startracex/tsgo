@@ -93,8 +93,8 @@ func TestCreateSourceFile(t *testing.T) {
 		}
 
 		first, err := session.handleCreateSourceFile(context.Background(), &CreateSourceFileParams{
-			FileName:	"/src/lease-1.ts",
-			SourceText:	"export {};",
+			FileName:   "/src/lease-1.ts",
+			SourceText: "export {};",
 		})
 		assert.NilError(t, err)
 		assert.Assert(t, first != nil)
@@ -102,8 +102,8 @@ func TestCreateSourceFile(t *testing.T) {
 		assert.Assert(t, firstLease != 0)
 
 		second, err := session.handleCreateSourceFile(context.Background(), &CreateSourceFileParams{
-			FileName:	"/src/lease-2.ts",
-			SourceText:	"export {};",
+			FileName:   "/src/lease-2.ts",
+			SourceText: "export {};",
 		})
 		assert.NilError(t, err)
 		assert.Assert(t, second != nil)
@@ -156,12 +156,12 @@ func TestCreateSourceFile(t *testing.T) {
 		t.Parallel()
 
 		descriptor := SourceFileDescriptor{
-			FileName:		"/src/missing.ts",
-			Path:			"/src/missing.ts",
-			ContentHash:		"00000000000000000000000000000000",
-			ParseOptionsKey:	"0",
-			ScriptKind:		core.ScriptKindTS,
-			NodeID:			"1",
+			FileName:        "/src/missing.ts",
+			Path:            "/src/missing.ts",
+			ContentHash:     "00000000000000000000000000000000",
+			ParseOptionsKey: "0",
+			ScriptKind:      core.ScriptKindTS,
+			NodeID:          "1",
 		}
 		_, err := session.handleRetainSourceFile(&RetainSourceFileParams{File: descriptor})
 		assert.ErrorContains(t, err, "source file is not available")
@@ -183,17 +183,24 @@ func TestCreateSourceFile(t *testing.T) {
 		descriptor := newSourceFileDescriptor(sourceFile)
 
 		present, err := session.handleGetSymbolOfDeclaration(&GetSymbolOfDeclarationParams{
-			File:	descriptor,
-			Index:	table.GetIndex(sourceFile.Statements.Nodes[0]),
+			File:  descriptor,
+			Index: table.GetIndex(sourceFile.Statements.Nodes[0]),
 		})
 		assert.NilError(t, err)
 		assert.Assert(t, present != nil)
 		assert.Equal(t, present.Name, "present")
 		assert.Equal(t, present.Reference.Kind, SymbolOwnerKindFile)
 
+		missing, err := session.handleGetSymbolOfDeclaration(&GetSymbolOfDeclarationParams{
+			File:  descriptor,
+			Index: table.GetIndex(sourceFile.Statements.Nodes[0].AsFunctionDeclaration().Body),
+		})
+		assert.NilError(t, err)
+		assert.Assert(t, missing == nil)
+
 		_, err = session.handleGetSymbolOfDeclaration(&GetSymbolOfDeclarationParams{
-			File:	descriptor,
-			Index:	0,
+			File:  descriptor,
+			Index: 0,
 		})
 		assert.ErrorContains(t, err, "out of range")
 	})

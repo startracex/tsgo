@@ -139,9 +139,9 @@ func getPreferredEnding(
 }
 
 type ModuleSpecifierPreferences struct {
-	relativePreference			RelativePreferenceKind
-	getAllowedEndingsInPreferredOrder	func(syntaxImpliedNodeFormat core.ResolutionMode) []ModuleSpecifierEnding
-	excludeRegexes				[]string
+	relativePreference                RelativePreferenceKind
+	getAllowedEndingsInPreferredOrder func(syntaxImpliedNodeFormat core.ResolutionMode) []ModuleSpecifierEnding
+	excludeRegexes                    []string
 }
 
 func GetAllowedEndingsInPreferredOrder(
@@ -249,8 +249,8 @@ func getModuleSpecifierPreferences(
 	}
 
 	return ModuleSpecifierPreferences{
-		excludeRegexes:				excludes,
-		relativePreference:			relativePreference,
-		getAllowedEndingsInPreferredOrder:	getAllowedEndingsInPreferredOrder,
+		excludeRegexes:                    excludes,
+		relativePreference:                relativePreference,
+		getAllowedEndingsInPreferredOrder: getAllowedEndingsInPreferredOrder,
 	}
 }

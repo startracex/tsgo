@@ -20,20 +20,20 @@ A./**/I`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"A",
-					Detail:	new("import A = require('./app')"),
+					Label:  "A",
+					Detail: new("import A = require('./app')"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"I",
-					Detail:	new("var I: number"),
+					Label:  "I",
+					Detail: new("var I: number"),
 				},
 			},
 		},

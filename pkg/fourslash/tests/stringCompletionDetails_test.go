@@ -16,23 +16,23 @@ func TestStringCompletionDetails(t *testing.T) {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
 			CommitCharacters: &DefaultCommitCharacters,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"aa",
-					Kind:	new(lsproto.CompletionItemKindConstant),
-					Detail:	new("aa"),
+					Label:  "aa",
+					Kind:   new(lsproto.CompletionItemKindConstant),
+					Detail: new("aa"),
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
 							Range: lsproto.Range{
-								Start:	lsproto.Position{Line: 0, Character: 24},
-								End:	lsproto.Position{Line: 0, Character: 24},
+								Start: lsproto.Position{Line: 0, Character: 24},
+								End:   lsproto.Position{Line: 0, Character: 24},
 							},
-							NewText:	"aa",
+							NewText: "aa",
 						},
 					},
 				},

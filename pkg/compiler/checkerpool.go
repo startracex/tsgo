@@ -26,14 +26,14 @@ type CheckerPool interface {
 }
 
 type checkerPool struct {
-	program	*Program
-	tracing	*tracing.Tracing
+	program *Program
+	tracing *tracing.Tracing
 
-	createCheckersOnce	sync.Once
-	checkers		[]*checker.Checker
-	locks			[]*sync.Mutex
-	fileAssociations	map[*ast.SourceFile]*checker.Checker
-	associations		[]int	// from ProgramFactories.AssignCheckers, if set
+	createCheckersOnce sync.Once
+	checkers           []*checker.Checker
+	locks              []*sync.Mutex
+	fileAssociations   map[*ast.SourceFile]*checker.Checker
+	associations       []int // from ProgramFactories.AssignCheckers, if set
 }
 
 var _ CheckerPool = (*checkerPool)(nil)
@@ -101,17 +101,17 @@ Rebenchmark the vscode, self-compiler, mui-docs, and xstate-main scenarios in th
 TypeScript-benchmarking repository at 2, 4, and 8 checkers before changing them.
 */
 const (
-	checkerAssociationTextWeightDivisor		= 100
-	checkerAssociationSourceFileWeightMultiplier	= 4
-	checkerAssociationBalancePenaltyMultiplier	= 16
-	checkerAssociationPrioritizedSourcePenalty	= 12
-	checkerAssociationStrongBalanceMinCheckerCount	= 4
+	checkerAssociationTextWeightDivisor            = 100
+	checkerAssociationSourceFileWeightMultiplier   = 4
+	checkerAssociationBalancePenaltyMultiplier     = 16
+	checkerAssociationPrioritizedSourcePenalty     = 12
+	checkerAssociationStrongBalanceMinCheckerCount = 4
 )
 
 type checkerAssociationPolicy struct {
-	prioritizeSourceFiles		bool
-	sourceFileWeightMultiplier	int
-	balancePenaltyMultiplier	int
+	prioritizeSourceFiles      bool
+	sourceFileWeightMultiplier int
+	balancePenaltyMultiplier   int
 }
 
 /*
@@ -134,20 +134,20 @@ with a small checker pool.
 func getCheckerAssociationPolicy(totalWeight int, declarationWeight int, checkerCount int) checkerAssociationPolicy {
 	if shouldPrioritizeSourceFiles(totalWeight, declarationWeight, checkerCount) {
 		return checkerAssociationPolicy{
-			prioritizeSourceFiles:		true,
-			sourceFileWeightMultiplier:	1,
-			balancePenaltyMultiplier:	checkerAssociationPrioritizedSourcePenalty,
+			prioritizeSourceFiles:      true,
+			sourceFileWeightMultiplier: 1,
+			balancePenaltyMultiplier:   checkerAssociationPrioritizedSourcePenalty,
 		}
 	}
 	if checkerCount >= checkerAssociationStrongBalanceMinCheckerCount {
 		return checkerAssociationPolicy{
-			sourceFileWeightMultiplier:	checkerAssociationSourceFileWeightMultiplier,
-			balancePenaltyMultiplier:	checkerAssociationBalancePenaltyMultiplier,
+			sourceFileWeightMultiplier: checkerAssociationSourceFileWeightMultiplier,
+			balancePenaltyMultiplier:   checkerAssociationBalancePenaltyMultiplier,
 		}
 	}
 	return checkerAssociationPolicy{
-		sourceFileWeightMultiplier:	1,
-		balancePenaltyMultiplier:	1,
+		sourceFileWeightMultiplier: 1,
+		balancePenaltyMultiplier:   1,
 	}
 }
 
@@ -332,11 +332,11 @@ func newCheckerPoolWithAssignment(program *Program, tr *tracing.Tracing, assign 
 	}
 
 	pool := &checkerPool{
-		program:	program,
-		checkers:	make([]*checker.Checker, checkerCount),
-		locks:		make([]*sync.Mutex, checkerCount),
-		tracing:	tr,
-		associations:	associations,
+		program:      program,
+		checkers:     make([]*checker.Checker, checkerCount),
+		locks:        make([]*sync.Mutex, checkerCount),
+		tracing:      tr,
+		associations: associations,
 	}
 
 	return pool
@@ -533,4 +533,4 @@ func (p *checkerPool) groupFilesByChecker(files []*ast.SourceFile) [][]int {
 	return groups
 }
 
-func noop()	{}
+func noop() {}

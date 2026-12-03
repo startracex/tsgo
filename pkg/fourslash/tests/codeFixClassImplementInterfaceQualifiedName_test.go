@@ -17,13 +17,13 @@ class C1 implements N.I {}`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Implement interface 'N.I'",
+		Description: "Implement interface 'N.I'",
 		NewFileContent: `namespace N {
     export interface I { y: I; }
 }
 class C1 implements N.I {
     y: N.I;
 }`,
-		Index:	0,
+		Index: 0,
 	})
 }

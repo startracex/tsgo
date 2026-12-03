@@ -26,11 +26,11 @@ export const exp = {
 	defer done()
 	f.GoToFile(t, "/code.ts")
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Add satisfies and an inline type assertion with 'Person'",
+		Description: "Add satisfies and an inline type assertion with 'Person'",
 		NewFileContent: `import { getPerson, Person } from "./person-code";
 export const exp = {
   person: getPerson() satisfies Person as Person
 };`,
-		Index:	1,
+		Index: 1,
 	})
 }

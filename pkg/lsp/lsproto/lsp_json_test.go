@@ -14,94 +14,94 @@ func TestUnmarshalRejectsNullForOptionalNonNullableFields(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		name	string
-		input	string
-		target	any
-		errText	string
+		name    string
+		input   string
+		target  any
+		errText string
 	}{
 		{
-			name:		"InlayHint kind null",
-			input:		`{"position": {"line": 0, "character": 0}, "label": "foo", "kind": null}`,
-			target:		new(InlayHint),
-			errText:	`null value is not allowed for field "kind"`,
+			name:    "InlayHint kind null",
+			input:   `{"position": {"line": 0, "character": 0}, "label": "foo", "kind": null}`,
+			target:  new(InlayHint),
+			errText: `null value is not allowed for field "kind"`,
 		},
 		{
-			name:		"InlayHint textEdits null",
-			input:		`{"position": {"line": 0, "character": 0}, "label": "foo", "textEdits": null}`,
-			target:		new(InlayHint),
-			errText:	`null value is not allowed for field "textEdits"`,
+			name:    "InlayHint textEdits null",
+			input:   `{"position": {"line": 0, "character": 0}, "label": "foo", "textEdits": null}`,
+			target:  new(InlayHint),
+			errText: `null value is not allowed for field "textEdits"`,
 		},
 		{
-			name:		"InlayHint paddingLeft null",
-			input:		`{"position": {"line": 0, "character": 0}, "label": "foo", "paddingLeft": null}`,
-			target:		new(InlayHint),
-			errText:	`null value is not allowed for field "paddingLeft"`,
+			name:    "InlayHint paddingLeft null",
+			input:   `{"position": {"line": 0, "character": 0}, "label": "foo", "paddingLeft": null}`,
+			target:  new(InlayHint),
+			errText: `null value is not allowed for field "paddingLeft"`,
 		},
 		{
-			name:		"FoldingRange kind null",
-			input:		`{"startLine": 0, "endLine": 10, "kind": null}`,
-			target:		new(FoldingRange),
-			errText:	`null value is not allowed for field "kind"`,
+			name:    "FoldingRange kind null",
+			input:   `{"startLine": 0, "endLine": 10, "kind": null}`,
+			target:  new(FoldingRange),
+			errText: `null value is not allowed for field "kind"`,
 		},
 		{
-			name:		"FoldingRange startCharacter null",
-			input:		`{"startLine": 0, "endLine": 10, "startCharacter": null}`,
-			target:		new(FoldingRange),
-			errText:	`null value is not allowed for field "startCharacter"`,
+			name:    "FoldingRange startCharacter null",
+			input:   `{"startLine": 0, "endLine": 10, "startCharacter": null}`,
+			target:  new(FoldingRange),
+			errText: `null value is not allowed for field "startCharacter"`,
 		},
 		{
-			name:		"CompletionItem insertTextFormat null",
-			input:		`{"label": "test", "insertTextFormat": null}`,
-			target:		new(CompletionItem),
-			errText:	`null value is not allowed for field "insertTextFormat"`,
+			name:    "CompletionItem insertTextFormat null",
+			input:   `{"label": "test", "insertTextFormat": null}`,
+			target:  new(CompletionItem),
+			errText: `null value is not allowed for field "insertTextFormat"`,
 		},
 		{
-			name:		"Hover range null",
-			input:		`{"contents": {"kind": "plaintext", "value": "hi"}, "range": null}`,
-			target:		new(Hover),
-			errText:	`null value is not allowed for field "range"`,
+			name:    "Hover range null",
+			input:   `{"contents": {"kind": "plaintext", "value": "hi"}, "range": null}`,
+			target:  new(Hover),
+			errText: `null value is not allowed for field "range"`,
 		},
 		{
-			name:		"WorkDoneProgressOptions workDoneProgress null",
-			input:		`{"workDoneProgress": null}`,
-			target:		new(WorkDoneProgressOptions),
-			errText:	`null value is not allowed for field "workDoneProgress"`,
+			name:    "WorkDoneProgressOptions workDoneProgress null",
+			input:   `{"workDoneProgress": null}`,
+			target:  new(WorkDoneProgressOptions),
+			errText: `null value is not allowed for field "workDoneProgress"`,
 		},
 		{
-			name:		"CallHierarchyIncomingCallsParams item null",
-			input:		`{"item": null}`,
-			target:		new(CallHierarchyIncomingCallsParams),
-			errText:	`null value is not allowed for field "item"`,
+			name:    "CallHierarchyIncomingCallsParams item null",
+			input:   `{"item": null}`,
+			target:  new(CallHierarchyIncomingCallsParams),
+			errText: `null value is not allowed for field "item"`,
 		},
 		{
-			name:		"CallHierarchyIncomingCall from null",
-			input:		`{"from": null, "fromRanges": []}`,
-			target:		new(CallHierarchyIncomingCall),
-			errText:	`null value is not allowed for field "from"`,
+			name:    "CallHierarchyIncomingCall from null",
+			input:   `{"from": null, "fromRanges": []}`,
+			target:  new(CallHierarchyIncomingCall),
+			errText: `null value is not allowed for field "from"`,
 		},
 		{
-			name:		"InitializeParams capabilities null",
-			input:		`{"processId": null, "rootUri": null, "capabilities": null}`,
-			target:		new(InitializeParams),
-			errText:	`null value is not allowed for field "capabilities"`,
+			name:    "InitializeParams capabilities null",
+			input:   `{"processId": null, "rootUri": null, "capabilities": null}`,
+			target:  new(InitializeParams),
+			errText: `null value is not allowed for field "capabilities"`,
 		},
 		{
-			name:		"InitializeResult capabilities null",
-			input:		`{"capabilities": null}`,
-			target:		new(InitializeResult),
-			errText:	`null value is not allowed for field "capabilities"`,
+			name:    "InitializeResult capabilities null",
+			input:   `{"capabilities": null}`,
+			target:  new(InitializeResult),
+			errText: `null value is not allowed for field "capabilities"`,
 		},
 		{
-			name:		"SemanticTokens data null (required slice)",
-			input:		`{"data": null}`,
-			target:		new(SemanticTokens),
-			errText:	`null value is not allowed for field "data"`,
+			name:    "SemanticTokens data null (required slice)",
+			input:   `{"data": null}`,
+			target:  new(SemanticTokens),
+			errText: `null value is not allowed for field "data"`,
 		},
 		{
-			name:		"TextDocumentEdit edits null (required slice)",
-			input:		`{"textDocument": {"uri": "file:///a.ts", "version": 1}, "edits": null}`,
-			target:		new(TextDocumentEdit),
-			errText:	`null value is not allowed for field "edits"`,
+			name:    "TextDocumentEdit edits null (required slice)",
+			input:   `{"textDocument": {"uri": "file:///a.ts", "version": 1}, "edits": null}`,
+			target:  new(TextDocumentEdit),
+			errText: `null value is not allowed for field "edits"`,
 		},
 	}
 
@@ -118,15 +118,20 @@ func TestUnmarshalURI(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		name		string
-		uri		string
-		expected	DocumentUri
-		wantErr		bool
+		name     string
+		uri      string
+		expected DocumentUri
+		wantErr  bool
 	}{
 		{name: "file", uri: "file:///test.ts", expected: "file:///test.ts"},
+		{name: "single slash file", uri: "file:/test.ts", expected: "file:///test.ts"},
+		{name: "escaped single slash file", uri: "file:/file%20name.ts", expected: "file:///file%20name.ts"},
 		{name: "untitled", uri: "untitled:Untitled-1", expected: "untitled:Untitled-1"},
 		{name: "empty file path", uri: "file://", expected: "file:///"},
 		{name: "relative file path", uri: "file:test.ts", expected: "file:///test.ts"},
+		{name: "escaped opaque file path", uri: "file:workspace/file%20name.ts", expected: "file:///workspace/file%20name.ts"},
+		{name: "escaped percent in opaque file path", uri: "file:workspace/file%2520name.ts", expected: "file:///workspace/file%2520name.ts"},
+		{name: "invalid opaque file escape", uri: "file:workspace/file%xx.ts", wantErr: true},
 		{name: "missing scheme", uri: "/test.ts", expected: "file:///test.ts"},
 		{name: "invalid escape", uri: "file:///test%xx.ts", wantErr: true},
 		{name: "path without authority", uri: "file:////server/share", wantErr: true},
@@ -178,34 +183,34 @@ func TestUnmarshalAcceptsNullForNullableFields(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		name	string
-		input	string
-		target	any
+		name   string
+		input  string
+		target any
 	}{
 		{
-			name:	"InitializeParams rootUri null",
-			input:	`{"processId": null, "rootUri": null, "capabilities": {}}`,
-			target:	new(InitializeParams),
+			name:   "InitializeParams rootUri null",
+			input:  `{"processId": null, "rootUri": null, "capabilities": {}}`,
+			target: new(InitializeParams),
 		},
 		{
-			name:	"InitializeParams workspaceFolders null",
-			input:	`{"processId": null, "rootUri": null, "capabilities": {}, "workspaceFolders": null}`,
-			target:	new(InitializeParams),
+			name:   "InitializeParams workspaceFolders null",
+			input:  `{"processId": null, "rootUri": null, "capabilities": {}, "workspaceFolders": null}`,
+			target: new(InitializeParams),
 		},
 		{
-			name:	"InitializeParams processId null",
-			input:	`{"processId": null, "rootUri": null, "capabilities": {}}`,
-			target:	new(InitializeParams),
+			name:   "InitializeParams processId null",
+			input:  `{"processId": null, "rootUri": null, "capabilities": {}}`,
+			target: new(InitializeParams),
 		},
 		{
-			name:	"InitializationOptions userPreferences null",
-			input:	`{"userPreferences": null}`,
-			target:	new(InitializationOptions),
+			name:   "InitializationOptions userPreferences null",
+			input:  `{"userPreferences": null}`,
+			target: new(InitializationOptions),
 		},
 		{
-			name:	"InitializeParams initializationOptions null",
-			input:	`{"processId": null, "rootUri": null, "capabilities": {}, "initializationOptions": null}`,
-			target:	new(InitializeParams),
+			name:   "InitializeParams initializationOptions null",
+			input:  `{"processId": null, "rootUri": null, "capabilities": {}, "initializationOptions": null}`,
+			target: new(InitializeParams),
 		},
 	}
 
@@ -222,15 +227,15 @@ func TestUnmarshalAcceptsOmittedOptionalFields(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		name	string
-		input	string
-		target	any
-		check	func(t *testing.T, target any)
+		name   string
+		input  string
+		target any
+		check  func(t *testing.T, target any)
 	}{
 		{
-			name:	"InlayHint with only required fields",
-			input:	`{"position": {"line": 1, "character": 5}, "label": "test"}`,
-			target:	new(InlayHint),
+			name:   "InlayHint with only required fields",
+			input:  `{"position": {"line": 1, "character": 5}, "label": "test"}`,
+			target: new(InlayHint),
 			check: func(t *testing.T, target any) {
 				t.Helper()
 				hint := target.(*InlayHint)
@@ -245,9 +250,9 @@ func TestUnmarshalAcceptsOmittedOptionalFields(t *testing.T) {
 			},
 		},
 		{
-			name:	"FoldingRange with only required fields",
-			input:	`{"startLine": 5, "endLine": 10}`,
-			target:	new(FoldingRange),
+			name:   "FoldingRange with only required fields",
+			input:  `{"startLine": 5, "endLine": 10}`,
+			target: new(FoldingRange),
 			check: func(t *testing.T, target any) {
 				t.Helper()
 				fr := target.(*FoldingRange)
@@ -275,34 +280,34 @@ func TestUnmarshalRejectsIncompleteObjects(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		name	string
-		input	string
-		target	any
-		errText	string
+		name    string
+		input   string
+		target  any
+		errText string
 	}{
 		{
-			name:		"InlayHint missing position",
-			input:		`{"label": "test"}`,
-			target:		new(InlayHint),
-			errText:	"missing required properties: position",
+			name:    "InlayHint missing position",
+			input:   `{"label": "test"}`,
+			target:  new(InlayHint),
+			errText: "missing required properties: position",
 		},
 		{
-			name:		"InlayHint missing label",
-			input:		`{"position": {"line": 0, "character": 0}}`,
-			target:		new(InlayHint),
-			errText:	"missing required properties: label",
+			name:    "InlayHint missing label",
+			input:   `{"position": {"line": 0, "character": 0}}`,
+			target:  new(InlayHint),
+			errText: "missing required properties: label",
 		},
 		{
-			name:		"Location missing uri",
-			input:		`{"range": {"start": {"line": 0, "character": 0}, "end": {"line": 0, "character": 0}}}`,
-			target:		new(Location),
-			errText:	"missing required properties: uri",
+			name:    "Location missing uri",
+			input:   `{"range": {"start": {"line": 0, "character": 0}, "end": {"line": 0, "character": 0}}}`,
+			target:  new(Location),
+			errText: "missing required properties: uri",
 		},
 		{
-			name:		"Location empty object",
-			input:		`{}`,
-			target:		new(Location),
-			errText:	"missing required properties: uri, range",
+			name:    "Location empty object",
+			input:   `{}`,
+			target:  new(Location),
+			errText: "missing required properties: uri, range",
 		},
 	}
 
@@ -319,51 +324,51 @@ func TestMarshalUnmarshalRoundTrip(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		name	string
-		value	any
+		name  string
+		value any
 	}{
 		{
-			name:	"InlayHint with kind",
+			name: "InlayHint with kind",
 			value: &InlayHint{
-				Position:	Position{Line: 1, Character: 5},
-				Label:		StringOrInlayHintLabelParts{String: new("param")},
-				Kind:		new(InlayHintKindParameter),
+				Position: Position{Line: 1, Character: 5},
+				Label:    StringOrInlayHintLabelParts{String: new("param")},
+				Kind:     new(InlayHintKindParameter),
 			},
 		},
 		{
-			name:	"InlayHint minimal",
+			name: "InlayHint minimal",
 			value: &InlayHint{
-				Position:	Position{Line: 0, Character: 0},
-				Label:		StringOrInlayHintLabelParts{String: new("x")},
+				Position: Position{Line: 0, Character: 0},
+				Label:    StringOrInlayHintLabelParts{String: new("x")},
 			},
 		},
 		{
-			name:	"FoldingRange with all fields",
+			name: "FoldingRange with all fields",
 			value: &FoldingRange{
-				StartLine:	1,
-				StartCharacter:	new(uint32(0)),
-				EndLine:	10,
-				EndCharacter:	new(uint32(5)),
-				Kind:		new(FoldingRangeKindRegion),
-				CollapsedText:	new("..."),
+				StartLine:      1,
+				StartCharacter: new(uint32(0)),
+				EndLine:        10,
+				EndCharacter:   new(uint32(5)),
+				Kind:           new(FoldingRangeKindRegion),
+				CollapsedText:  new("..."),
 			},
 		},
 		{
-			name:	"Location",
+			name: "Location",
 			value: &Location{
-				Uri:	"file:///test.ts",
+				Uri: "file:///test.ts",
 				Range: Range{
-					Start:	Position{Line: 1, Character: 2},
-					End:	Position{Line: 3, Character: 4},
+					Start: Position{Line: 1, Character: 2},
+					End:   Position{Line: 3, Character: 4},
 				},
 			},
 		},
 		{
-			name:	"InitializeParams with null processId",
+			name: "InitializeParams with null processId",
 			value: &InitializeParams{
-				ProcessId:	IntegerOrNull{},
-				RootUri:	DocumentUriOrNull{DocumentUri: new(DocumentUri("file:///workspace"))},
-				Capabilities:	&ClientCapabilities{},
+				ProcessId:    IntegerOrNull{},
+				RootUri:      DocumentUriOrNull{DocumentUri: new(DocumentUri("file:///workspace"))},
+				Capabilities: &ClientCapabilities{},
 			},
 		},
 	}
@@ -529,34 +534,34 @@ func TestUnmarshalRejectsWrongTypes(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		name	string
-		input	string
-		target	any
+		name   string
+		input  string
+		target any
 	}{
 		{
-			name:	"Location receives array",
-			input:	`[]`,
-			target:	new(Location),
+			name:   "Location receives array",
+			input:  `[]`,
+			target: new(Location),
 		},
 		{
-			name:	"Location receives string",
-			input:	`"not an object"`,
-			target:	new(Location),
+			name:   "Location receives string",
+			input:  `"not an object"`,
+			target: new(Location),
 		},
 		{
-			name:	"Location receives number",
-			input:	`42`,
-			target:	new(Location),
+			name:   "Location receives number",
+			input:  `42`,
+			target: new(Location),
 		},
 		{
-			name:	"Location receives null",
-			input:	`null`,
-			target:	new(Location),
+			name:   "Location receives null",
+			input:  `null`,
+			target: new(Location),
 		},
 		{
-			name:	"FoldingRange receives boolean",
-			input:	`true`,
-			target:	new(FoldingRange),
+			name:   "FoldingRange receives boolean",
+			input:  `true`,
+			target: new(FoldingRange),
 		},
 	}
 
@@ -656,8 +661,8 @@ func TestUnmarshalBooleanUnionTypes(t *testing.T) {
 }
 
 type optionalDiscriminatorArm struct {
-	Kind	*StringLiteralBegin	`json:"kind,omitzero"`
-	Title	string			`json:"title" lsp:"required"`
+	Kind  *StringLiteralBegin `json:"kind,omitzero"`
+	Title string              `json:"title" lsp:"required"`
 }
 
 func TestUnmarshalDiscriminatorUnion(t *testing.T) {
@@ -944,8 +949,8 @@ func TestMarshalOmitsZeroOptionalFields(t *testing.T) {
 	t.Run("InlayHint omits nil fields", func(t *testing.T) {
 		t.Parallel()
 		hint := InlayHint{
-			Position:	Position{Line: 0, Character: 0},
-			Label:		StringOrInlayHintLabelParts{String: new("x")},
+			Position: Position{Line: 0, Character: 0},
+			Label:    StringOrInlayHintLabelParts{String: new("x")},
 		}
 		data, err := json.Marshal(&hint)
 		assert.NilError(t, err)
@@ -1037,16 +1042,16 @@ func TestRoundTrip(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		name	string
-		value	any
+		name  string
+		value any
 	}{
 		{"Range", &Range{
-			Start:	Position{Line: 1, Character: 2},
-			End:	Position{Line: 3, Character: 4},
+			Start: Position{Line: 1, Character: 2},
+			End:   Position{Line: 3, Character: 4},
 		}},
 		{"TextEdit", &TextEdit{
-			Range:		Range{Start: Position{Line: 1, Character: 2}, End: Position{Line: 3, Character: 4}},
-			NewText:	"hello",
+			Range:   Range{Start: Position{Line: 1, Character: 2}, End: Position{Line: 3, Character: 4}},
+			NewText: "hello",
 		}},
 		{"MarkupContent", &MarkupContent{Kind: MarkupKindMarkdown, Value: "**x**"}},
 		{"DidChangeConfigurationParams object", &DidChangeConfigurationParams{
@@ -1054,10 +1059,10 @@ func TestRoundTrip(t *testing.T) {
 		}},
 		{"DidChangeConfigurationParams null", &DidChangeConfigurationParams{Settings: nil}},
 		{"CompletionItem", &CompletionItem{
-			Label:			"pageXOffset",
-			Kind:			new(CompletionItemKindField),
-			SortText:		new("15"),
-			InsertTextFormat:	new(InsertTextFormatPlainText),
+			Label:            "pageXOffset",
+			Kind:             new(CompletionItemKindField),
+			SortText:         new("15"),
+			InsertTextFormat: new(InsertTextFormatPlainText),
 		}},
 		// StringOrTuple union (string arm and tuple arm).
 		{"ParameterInformation string label", &ParameterInformation{
@@ -1087,9 +1092,9 @@ func TestRoundTrip(t *testing.T) {
 func TestStrictnessMissingRequired(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
-		name	string
-		input	string
-		target	any
+		name   string
+		input  string
+		target any
 	}{
 		{"TextEdit missing newText", `{"range":{"start":{"line":0,"character":0},"end":{"line":0,"character":1}}}`, new(TextEdit)},
 		{"Range missing end", `{"start":{"line":0,"character":0}}`, new(Range)},
@@ -1122,9 +1127,9 @@ func TestUnmarshalParamsRequiresParams(t *testing.T) {
 	// NoParams: only truly-absent/empty params are accepted; null and any
 	// present value are rejected.
 	noParamsTests := []struct {
-		name	string
-		params	any
-		wantErr	bool
+		name    string
+		params  any
+		wantErr bool
 	}{
 		{"absent", nil, false},
 		{"empty", json.Value(``), false},
@@ -1146,9 +1151,9 @@ func TestUnmarshalParamsRequiresParams(t *testing.T) {
 	// Required-params method: only an object or array is accepted; absent,
 	// empty, null, and other scalars are rejected.
 	typedTests := []struct {
-		name	string
-		params	any
-		wantErr	bool
+		name    string
+		params  any
+		wantErr bool
 	}{
 		{"absent", nil, true},
 		{"empty", json.Value(``), true},
@@ -1172,9 +1177,9 @@ func TestUnmarshalParamsRequiresParams(t *testing.T) {
 }
 
 type bufferedWorkDoneProgressUnion struct {
-	begin	*WorkDoneProgressBegin
-	report	*WorkDoneProgressReport
-	end	*WorkDoneProgressEnd
+	begin  *WorkDoneProgressBegin
+	report *WorkDoneProgressReport
+	end    *WorkDoneProgressEnd
 }
 
 func (o *bufferedWorkDoneProgressUnion) UnmarshalJSONFrom(dec *json.Decoder) error {
@@ -1199,8 +1204,8 @@ func (o *bufferedWorkDoneProgressUnion) UnmarshalJSONFrom(dec *json.Decoder) err
 
 func BenchmarkUnmarshalDiscriminatedUnion(b *testing.B) {
 	inputs := map[string][]byte{
-		"discriminator-first":	[]byte(`{"kind":"begin","title":"Indexing","cancellable":true,"message":"Scanning files","percentage":25}`),
-		"discriminator-last":	[]byte(`{"title":"Indexing","cancellable":true,"message":"Scanning files","percentage":25,"kind":"begin"}`),
+		"discriminator-first": []byte(`{"kind":"begin","title":"Indexing","cancellable":true,"message":"Scanning files","percentage":25}`),
+		"discriminator-last":  []byte(`{"title":"Indexing","cancellable":true,"message":"Scanning files","percentage":25,"kind":"begin"}`),
 	}
 	for order, input := range inputs {
 		b.Run(order, func(b *testing.B) {

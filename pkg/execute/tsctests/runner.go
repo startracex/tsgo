@@ -16,10 +16,10 @@ import (
 )
 
 type tscEdit struct {
-	caption		string
-	commandLineArgs	[]string
-	edit		func(*TestSys)
-	expectedDiff	string
+	caption         string
+	commandLineArgs []string
+	edit            func(*TestSys)
+	expectedDiff    string
 }
 
 var noChange = &tscEdit{
@@ -31,15 +31,15 @@ var noChangeOnlyEdit = []*tscEdit{
 }
 
 type tscInput struct {
-	subScenario		string
-	commandLineArgs		[]string
-	files			FileMap
-	cwd			string
-	edits			[]*tscEdit
-	env			map[string]string
-	outputIsTTY		*bool
-	ignoreCase		bool
-	windowsStyleRoot	string
+	subScenario      string
+	commandLineArgs  []string
+	files            FileMap
+	cwd              string
+	edits            []*tscEdit
+	env              map[string]string
+	outputIsTTY      *bool
+	ignoreCase       bool
+	windowsStyleRoot string
 }
 
 func (test *tscInput) executeCommand(ctx context.Context, sys *TestSys, baselineBuilder *strings.Builder, commandLineArgs []string) tsc.CommandLineResult {

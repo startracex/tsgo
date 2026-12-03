@@ -101,8 +101,8 @@ func positionBelongsToNode(candidate *ast.Node, position int, file *ast.SourceFi
 }
 
 type PossibleTypeArgumentInfo struct {
-	called		*ast.IdentifierNode
-	nTypeArguments	int
+	called         *ast.IdentifierNode
+	nTypeArguments int
 }
 
 // Get info for an expression like `f <` that may be the start of type arguments.
@@ -138,8 +138,8 @@ func getPossibleTypeArgumentsInfo(tokenIn *ast.Node, sourceFile *ast.SourceFile)
 					return nil
 				}
 				return &PossibleTypeArgumentInfo{
-					called:		token,
-					nTypeArguments:	nTypeArguments,
+					called:         token,
+					nTypeArguments: nTypeArguments,
 				}
 			}
 			remainingLessThanTokens--
@@ -1052,9 +1052,9 @@ func skipConstraint(t *checker.Type, typeChecker *checker.Checker) *checker.Type
 }
 
 type caseClauseTrackerState struct {
-	existingStrings	collections.Set[string]
-	existingNumbers	collections.Set[jsnum.Number]
-	existingBigInts	collections.Set[jsnum.PseudoBigInt]
+	existingStrings collections.Set[string]
+	existingNumbers collections.Set[jsnum.Number]
+	existingBigInts collections.Set[jsnum.PseudoBigInt]
 }
 
 // string | jsnum.Number
@@ -1094,9 +1094,9 @@ func (c *caseClauseTrackerState) hasValue(value trackerHasValue) bool {
 
 func newCaseClauseTracker(typeChecker *checker.Checker, clauses []*ast.CaseOrDefaultClause) caseClauseTracker {
 	c := &caseClauseTrackerState{
-		existingStrings:	collections.Set[string]{},
-		existingNumbers:	collections.Set[jsnum.Number]{},
-		existingBigInts:	collections.Set[jsnum.PseudoBigInt]{},
+		existingStrings: collections.Set[string]{},
+		existingNumbers: collections.Set[jsnum.Number]{},
+		existingBigInts: collections.Set[jsnum.PseudoBigInt]{},
 	}
 	for _, clause := range clauses {
 		if !ast.IsDefaultClause(clause) {
@@ -1186,7 +1186,7 @@ func findPrecedingMatchingToken(token *ast.Node, matchingTokenKind ast.Kind, sou
 	precedingText := sourceFile.Text()[:token.Pos()]
 	bestGuessIndex := strings.LastIndex(precedingText, matchingTokenText)
 	if bestGuessIndex == -1 {
-		return nil	// if the token text doesn't appear in the file, there can't be a match - super fast bail
+		return nil // if the token text doesn't appear in the file, there can't be a match - super fast bail
 	}
 	// we can only use the textual result directly if we didn't have to count any close tokens within the range
 	if strings.LastIndex(precedingText, closeTokenText) < bestGuessIndex {
@@ -1372,10 +1372,10 @@ func getReferenceAtPosition(sourceFile *ast.SourceFile, position int, program *c
 			fileName = sourceFile.FileName().Directory().ResolveFile(node.Text())
 		}
 		return &refInfo{
-			file:		program.GetSourceFile(fileName),
-			fileName:	fileName,
-			reference:	nil,
-			unverified:	verifiedFileName != "",
+			file:       program.GetSourceFile(fileName),
+			fileName:   fileName,
+			reference:  nil,
+			unverified: verifiedFileName != "",
 		}
 	}
 

@@ -14,8 +14,8 @@ import (
 )
 
 type autoImportBuilderFS struct {
-	snapshotFSBuilder	*snapshotFSBuilder
-	untrackedFiles		collections.SyncMap[tspath.PathKey, FileHandle]
+	snapshotFSBuilder *snapshotFSBuilder
+	untrackedFiles    collections.SyncMap[tspath.PathKey, FileHandle]
 }
 
 var _ FileSource = (*autoImportBuilderFS)(nil)
@@ -59,12 +59,12 @@ func (a *autoImportBuilderFS) FileExists(fileName tspath.RootedFilePath, path ts
 }
 
 type autoImportRegistryCloneHost struct {
-	projectCollection	*ProjectCollection
-	parseCache		*ParseCache
-	fs			*sourceFS
+	projectCollection *ProjectCollection
+	parseCache        *ParseCache
+	fs                *sourceFS
 
-	filesMu	sync.Mutex
-	files	[]ParseCacheKey
+	filesMu sync.Mutex
+	files   []ParseCacheKey
 }
 
 var _ autoimport.RegistryCloneHost = (*autoImportRegistryCloneHost)(nil)
@@ -75,9 +75,9 @@ func newAutoImportRegistryCloneHost(
 	snapshotFSBuilder *snapshotFSBuilder,
 ) *autoImportRegistryCloneHost {
 	return &autoImportRegistryCloneHost{
-		projectCollection:	projectCollection,
-		parseCache:		parseCache,
-		fs:			newSourceFS(false, &autoImportBuilderFS{snapshotFSBuilder: snapshotFSBuilder}),
+		projectCollection: projectCollection,
+		parseCache:        parseCache,
+		fs:                newSourceFS(false, &autoImportBuilderFS{snapshotFSBuilder: snapshotFSBuilder}),
 	}
 }
 
@@ -103,26 +103,26 @@ func (a *autoImportRegistryCloneHost) GetPackageJson(fileName tspath.RootedFileP
 	cachePackageDirectory := packagejson.NewPackageDirectory(packageDirectory, a.fs.CaseSensitivity())
 	if fh == nil {
 		return &packagejson.InfoCacheEntry{
-			DirectoryExists:	a.fs.DirectoryExists(packageDirectory),
-			PackageDirectory:	cachePackageDirectory,
+			DirectoryExists:  a.fs.DirectoryExists(packageDirectory),
+			PackageDirectory: cachePackageDirectory,
 		}
 	}
 	fields, err := packagejson.Parse([]byte(fh.Content()))
 	if err != nil {
 		return &packagejson.InfoCacheEntry{
-			DirectoryExists:	true,
-			PackageDirectory:	cachePackageDirectory,
+			DirectoryExists:  true,
+			PackageDirectory: cachePackageDirectory,
 			Contents: &packagejson.PackageJson{
 				Parseable: false,
 			},
 		}
 	}
 	return &packagejson.InfoCacheEntry{
-		DirectoryExists:	true,
-		PackageDirectory:	cachePackageDirectory,
+		DirectoryExists:  true,
+		PackageDirectory: cachePackageDirectory,
 		Contents: &packagejson.PackageJson{
-			Fields:		fields,
-			Parseable:	true,
+			Fields:    fields,
+			Parseable: true,
 		},
 	}
 }
@@ -147,8 +147,8 @@ func (a *autoImportRegistryCloneHost) GetSourceFile(fileName tspath.RootedFilePa
 		return nil
 	}
 	opts := ast.SourceFileParseOptions{
-		FileName:	fh.FileName(),
-		PathKey:	path,
+		FileName: fh.FileName(),
+		PathKey:  path,
 	}
 	key := NewParseCacheKey(opts, fh.Hash(), fh.Kind())
 	result := a.parseCache.Acquire(key, fh)

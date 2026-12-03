@@ -7,7 +7,7 @@ import (
 type key int
 
 const (
-	requestIDKey	key	= iota
+	requestIDKey key = iota
 	checkerLifetimeKey
 )
 
@@ -25,7 +25,7 @@ func GetRequestID(ctx context.Context) string {
 type CheckerLifetime int
 
 const (
-	CheckerLifetimeTemporary	CheckerLifetime	= iota
+	CheckerLifetimeTemporary CheckerLifetime = iota
 	CheckerLifetimeDiagnostics
 	CheckerLifetimeAPI
 )

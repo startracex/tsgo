@@ -30,7 +30,7 @@ var matcher = language.NewMatcher([]language.Tag{
 })
 
 var localeFuncs = []func() map[Key]string{
-	nil,	// English (default)
+	nil, // English (default)
 	zhCN,
 	zhTW,
 	csCZ,

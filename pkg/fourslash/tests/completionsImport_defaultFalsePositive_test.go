@@ -29,33 +29,33 @@ conca/**/`
 	f.Configure(t, prefs)
 	f.GoToFile(t, "/a.ts")
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"concat",
+					Label: "concat",
 					Data: &lsproto.CompletionItemData{
 						AutoImport: &lsproto.AutoImportFix{
 							ModuleSpecifier: "bar/concat",
 						},
 					},
-					Detail:			new("const concat: 0"),
-					Kind:			new(lsproto.CompletionItemKindVariable),
-					AdditionalTextEdits:	fourslash.AnyTextEdits,
-					SortText:		new(string(ls.SortTextAutoImportSuggestions)),
+					Detail:              new("const concat: 0"),
+					Kind:                new(lsproto.CompletionItemKindVariable),
+					AdditionalTextEdits: fourslash.AnyTextEdits,
+					SortText:            new(string(ls.SortTextAutoImportSuggestions)),
 				},
 			},
 		},
 	})
 	f.VerifyApplyCodeActionFromCompletion(t, new(""), &fourslash.ApplyCodeActionFromCompletionOptions{
-		Name:			"concat",
-		Source:			"bar/concat",
-		Description:		"Add import from \"bar/concat\"",
-		UserPreferences:	&prefs,
+		Name:            "concat",
+		Source:          "bar/concat",
+		Description:     "Add import from \"bar/concat\"",
+		UserPreferences: &prefs,
 		NewFileContent: new(`import { concat } from "bar/concat";
 
 export {};

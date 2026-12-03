@@ -4,11 +4,11 @@ import "github.com/startracex/tsgo/pkg/tspath"
 
 type ProjectReference struct {
 	// Path is a normalized path on disk.
-	Path	tspath.RootedPath	`json:"path"`
+	Path tspath.RootedPath `json:"path"`
 	// OriginalPath is the path as it was originally written.
-	OriginalPath	string	`json:"originalPath,omitempty"`
+	OriginalPath string `json:"originalPath,omitempty"`
 	// Circular indicates that this reference is intended to form a circularity.
-	Circular	bool	`json:"circular,omitempty"`
+	Circular bool `json:"circular,omitempty"`
 }
 
 func ResolveProjectReferencePath(ref *ProjectReference) tspath.RootedFilePath {

@@ -87,8 +87,8 @@ func getWildcardDirectories[T vfsmatch.PathPatternInput](include []T, exclude []
 
 // wildcardDirectoryMatch represents the result of a wildcard directory match
 type wildcardDirectoryMatch struct {
-	Path		tspath.RootedDirectoryPath
-	Recursive	bool
+	Path      tspath.RootedDirectoryPath
+	Recursive bool
 }
 
 func getWildcardDirectoryFromSpec(spec string) *wildcardDirectoryMatch {
@@ -109,8 +109,8 @@ func getWildcardDirectoryFromSpec(spec string) *wildcardDirectoryMatch {
 			recursive := firstWildcard < lastDirectorySeparatorIndex
 
 			return &wildcardDirectoryMatch{
-				Path:		path,
-				Recursive:	recursive,
+				Path:      path,
+				Recursive: recursive,
 			}
 		}
 	}
@@ -119,8 +119,8 @@ func getWildcardDirectoryFromSpec(spec string) *wildcardDirectoryMatch {
 		if vfsmatch.IsImplicitGlob(lastSegment) {
 			path := tspath.RootedDirectoryPathFromAbsolute(tspath.RemoveTrailingDirectorySeparator(spec))
 			return &wildcardDirectoryMatch{
-				Path:		path,
-				Recursive:	true,
+				Path:      path,
+				Recursive: true,
 			}
 		}
 	}

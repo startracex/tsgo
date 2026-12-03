@@ -9,7 +9,7 @@ func TestTscContentMapperInclusion(t *testing.T) {
 	t.Parallel()
 	for _, rewrite := range []bool{false, true} {
 		input := &tscInput{
-			subScenario:	"manifest extensions with a narrowing include and declaration fallback",
+			subScenario: "manifest extensions with a narrowing include and declaration fallback",
 			files: FileMap{
 				"/home/src/workspaces/project/tsconfig.json": `{
 				"compilerOptions": { "outDir": "./dist", "declaration": true, "module": "preserve", "allowArbitraryExtensions": true },
@@ -27,17 +27,17 @@ func TestTscContentMapperInclusion(t *testing.T) {
 				export { declarationOnly } from "./declarationOnly.toml";
 				export const load = (path: string) => import(path);
 				`,
-				"/home/src/workspaces/project/blob.toml":			`export const value = 1;`,
-				"/home/src/workspaces/project/other.toml":			`not TypeScript`,
-				"/home/src/workspaces/project/other.d.toml.ts":			`export declare const other: "declaration";`,
-				"/home/src/workspaces/project/declarationOnly.d.toml.ts":	`export declare const declarationOnly: "declaration";`,
-				"/home/src/workspaces/project/ambient.toml":			`not TypeScript`,
+				"/home/src/workspaces/project/blob.toml":                 `export const value = 1;`,
+				"/home/src/workspaces/project/other.toml":                `not TypeScript`,
+				"/home/src/workspaces/project/other.d.toml.ts":           `export declare const other: "declaration";`,
+				"/home/src/workspaces/project/declarationOnly.d.toml.ts": `export declare const declarationOnly: "declaration";`,
+				"/home/src/workspaces/project/ambient.toml":              `not TypeScript`,
 				"/home/src/workspaces/project/ambient.d.ts": `interface Promise<T> {}
 declare var Promise: { new <T>(): Promise<T> };
 declare module "*.toml" { export const ambient: string; }`,
-				"/home/src/workspaces/project/node_modules/pkg/blob.toml":	`export const packaged = true;`,
+				"/home/src/workspaces/project/node_modules/pkg/blob.toml": `export const packaged = true;`,
 			},
-			commandLineArgs:	[]string{"--runExternalCode", "--listFiles"},
+			commandLineArgs: []string{"--runExternalCode", "--listFiles"},
 		}
 		if rewrite {
 			input.subScenario = "filtered files rewrite but unclaimed imports keep their extension"

@@ -20,23 +20,23 @@ func createPrinterWithRemoveComments(emitContext *printer.EmitContext) *printer.
 
 func createPrinterWithRemoveCommentsOmitTrailingSemicolon(emitContext *printer.EmitContext) *printer.Printer {
 	return printer.NewPrinter(printer.PrinterOptions{
-		RemoveComments:		true,
-		OmitTrailingSemicolon:	true,
+		RemoveComments:        true,
+		OmitTrailingSemicolon: true,
 	}, printer.PrintHandlers{}, emitContext)
 }
 
 func createPrinterWithRemoveCommentsOmitTrailingSemicolonNeverAsciiEscape(emitContext *printer.EmitContext) *printer.Printer {
 	return printer.NewPrinter(printer.PrinterOptions{
-		RemoveComments:		true,
-		OmitTrailingSemicolon:	true,
-		NeverAsciiEscape:	true,
+		RemoveComments:        true,
+		OmitTrailingSemicolon: true,
+		NeverAsciiEscape:      true,
 	}, printer.PrintHandlers{}, emitContext)
 }
 
 func createPrinterWithRemoveCommentsNeverAsciiEscape(emitContext *printer.EmitContext) *printer.Printer {
 	return printer.NewPrinter(printer.PrinterOptions{
-		RemoveComments:		true,
-		NeverAsciiEscape:	true,
+		RemoveComments:   true,
+		NeverAsciiEscape: true,
 	}, printer.PrintHandlers{}, emitContext)
 }
 
@@ -103,7 +103,7 @@ func (c *Checker) typeToStringEx(t *Type, enclosingDeclaration *ast.Node, flags 
 
 	maxLength := defaultMaximumTruncationLength * 2
 	if vc != nil && vc.MaxTruncationLength > 0 {
-		maxLength = vc.MaxTruncationLength * 10	// hard cutoff matching Strada's absoluteMaximumLength
+		maxLength = vc.MaxTruncationLength * 10 // hard cutoff matching Strada's absoluteMaximumLength
 	}
 	if noTruncation {
 		maxLength = noTruncationMaximumTruncationLength * 2
@@ -171,8 +171,8 @@ func (c *Checker) symbolToStringEx(symbol *ast.Symbol, enclosingDeclaration *ast
 	} else {
 		builder = nodeBuilder.SymbolToEntityName
 	}
-	entity := builder(symbol, meaning, enclosingDeclaration, nodeFlags, internalNodeFlags, nil)	// TODO: GH#18217
-	printer_.Write(entity /*sourceFile*/, sourceFile, writer, nil)					// TODO: GH#18217
+	entity := builder(symbol, meaning, enclosingDeclaration, nodeFlags, internalNodeFlags, nil) // TODO: GH#18217
+	printer_.Write(entity /*sourceFile*/, sourceFile, writer, nil)                              // TODO: GH#18217
 	return writer.String()
 }
 
@@ -240,7 +240,7 @@ func (c *Checker) typePredicateToStringEx(typePredicate *TypePredicate, enclosin
 	nodeBuilder, release := c.getNodeBuilder()
 	defer release()
 	combinedFlags := toNodeBuilderFlags(flags) | nodebuilder.FlagsIgnoreErrors | nodebuilder.FlagsWriteTypeParametersInQualifiedName
-	predicate := nodeBuilder.TypePredicateToTypePredicateNode(typePredicate, enclosingDeclaration, combinedFlags, nodebuilder.InternalFlagsNone, nil)	// TODO: GH#18217
+	predicate := nodeBuilder.TypePredicateToTypePredicateNode(typePredicate, enclosingDeclaration, combinedFlags, nodebuilder.InternalFlagsNone, nil) // TODO: GH#18217
 	printer_ := createPrinterWithRemoveComments(nodeBuilder.EmitContext())
 	var sourceFile *ast.SourceFile
 	if enclosingDeclaration != nil {

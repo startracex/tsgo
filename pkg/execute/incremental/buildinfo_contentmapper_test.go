@@ -27,20 +27,20 @@ func TestStaticContentMapperTransformIdentity(t *testing.T) {
 	assert.Equal(t, (&contentmapper.Mapper{Package: "anon"}).Identity(), "")
 
 	jsxMapper := &contentmapper.Mapper{
-		Package:	"jsx",
-		Name:		"jsx", Version: "1.0.0", CompilerOptions: []string{"jsx"},
+		Package: "jsx",
+		Name:    "jsx", Version: "1.0.0", CompilerOptions: []string{"jsx"},
 	}
 	jsxPreserveIdentity := jsxMapper.TransformIdentity(&core.CompilerOptions{Jsx: core.JsxEmitPreserve})
 	jsxReactIdentity := jsxMapper.TransformIdentity(&core.CompilerOptions{Jsx: core.JsxEmitReact})
 	assert.Assert(t, jsxPreserveIdentity != jsxReactIdentity)
 
 	optionsA := &contentmapper.Mapper{
-		Package:	"vue", Options: []byte(`{"mode":"a"}`),
-		Name:	"vue", Version: "1.0.0",
+		Package: "vue", Options: []byte(`{"mode":"a"}`),
+		Name: "vue", Version: "1.0.0",
 	}
 	optionsB := &contentmapper.Mapper{
-		Package:	"vue", Options: []byte(`{"mode":"b"}`),
-		Name:	"vue", Version: "1.0.0",
+		Package: "vue", Options: []byte(`{"mode":"b"}`),
+		Name: "vue", Version: "1.0.0",
 	}
 	assert.Assert(t, optionsA.TransformIdentity(&core.CompilerOptions{}) != optionsB.TransformIdentity(&core.CompilerOptions{}))
 }
@@ -72,8 +72,8 @@ func TestContentMapperOutputExtensionsAffectIdentity(t *testing.T) {
 func TestContentMapperIncludeAffectsIdentity(t *testing.T) {
 	t.Parallel()
 	mapper := &contentmapper.Mapper{
-		Name:	"mapper", Version: "1.0.0", Extensions: []string{".toml"},
-		OutputExtensions:	map[string]string{".toml": ".js"},
+		Name: "mapper", Version: "1.0.0", Extensions: []string{".toml"},
+		OutputExtensions: map[string]string{".toml": ".js"},
 	}
 	options := &core.CompilerOptions{}
 	unfiltered := mapper.TransformIdentity(options)
@@ -101,14 +101,14 @@ func (r fakeBuildInfoReader) ReadBuildInfo(*tsoptions.ParsedCommandLine) *increm
 }
 
 type fakeContentMapperProject struct {
-	identities	[]string
-	err		error
+	identities []string
+	err        error
 }
 
-func (p fakeContentMapperProject) Refresh() error					{ return nil }
-func (p fakeContentMapperProject) Identities() ([]string, error)			{ return p.identities, p.err }
-func (p fakeContentMapperProject) Identity(*contentmapper.Mapper) (string, error)	{ return "", nil }
-func (p fakeContentMapperProject) WatchedFiles() ([]tspath.RootedFilePath, error)	{ return nil, nil }
+func (p fakeContentMapperProject) Refresh() error                                 { return nil }
+func (p fakeContentMapperProject) Identities() ([]string, error)                  { return p.identities, p.err }
+func (p fakeContentMapperProject) Identity(*contentmapper.Mapper) (string, error) { return "", nil }
+func (p fakeContentMapperProject) WatchedFiles() ([]tspath.RootedFilePath, error) { return nil, nil }
 
 func (p fakeContentMapperProject) Diagnostics() []contentmapper.OptionDiagnostic {
 	return nil
@@ -118,13 +118,13 @@ func (p fakeContentMapperProject) Transform(*contentmapper.Mapper, contentmapper
 	return contentmapper.Result{}, nil
 }
 
-func (p fakeContentMapperProject) Close() error	{ return nil }
+func (p fakeContentMapperProject) Close() error { return nil }
 
 func TestDynamicContentMapperIdentities(t *testing.T) {
 	t.Parallel()
 	config := configWithMappers(&contentmapper.Mapper{
-		Package:	"dynamic",
-		Name:		"dynamic", Version: "1.0.0", DynamicConfig: true,
+		Package: "dynamic",
+		Name:    "dynamic", Version: "1.0.0", DynamicConfig: true,
 	})
 	project := fakeContentMapperProject{identities: []string{"dynamic@1.0.0:opaque"}}
 	identities, err := incremental.ContentMapperIdentities(project)
@@ -132,9 +132,9 @@ func TestDynamicContentMapperIdentities(t *testing.T) {
 	assert.DeepEqual(t, identities, project.identities)
 
 	buildInfo := &incremental.BuildInfo{
-		Version:			core.Version(),
-		FileNames:			[]incremental.BuildInfoPath{"/src/a.ts"},
-		ContentMapperIdentities:	[]string{"dynamic@1.0.0:old"},
+		Version:                 core.Version(),
+		FileNames:               []incremental.BuildInfoPath{"/src/a.ts"},
+		ContentMapperIdentities: []string{"dynamic@1.0.0:old"},
 	}
 	host := compiler.NewCompilerHost(vfstest.FromMap[any](nil, tspath.CaseSensitive), "", nil, nil, project)
 	program := incremental.ReadBuildInfoProgram(config, fakeBuildInfoReader{buildInfo}, host)
@@ -155,9 +155,9 @@ func TestReadBuildInfoProgramContentMapperIdentityMismatch(t *testing.T) {
 	// An otherwise-valid, incremental build info whose recorded mapper identity differs from the current
 	// project cannot be reused: the old program is discarded (nil) so the project is rebuilt.
 	buildInfo := &incremental.BuildInfo{
-		Version:			core.Version(),
-		FileNames:			[]incremental.BuildInfoPath{"/src/a.ts"},
-		ContentMapperIdentities:	[]string{"vue@1.0.0"},
+		Version:                 core.Version(),
+		FileNames:               []incremental.BuildInfoPath{"/src/a.ts"},
+		ContentMapperIdentities: []string{"vue@1.0.0"},
 	}
 	config := configWithMappers(&contentmapper.Mapper{Package: "vue", Extensions: []string{".vue"}, Name: "vue", Version: "2.0.0"})
 	project := fakeContentMapperProject{identities: []string{"vue@2.0.0:current"}}

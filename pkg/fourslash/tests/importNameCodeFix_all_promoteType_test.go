@@ -30,14 +30,14 @@ type Y = F;`
 	defer done()
 	f.GoToFile(t, "/b.ts")
 	f.VerifyCodeFixAll(t, fourslash.VerifyCodeFixAllOptions{
-		FixID:	"fixMissingImport",
+		FixID: "fixMissingImport",
 		NewFileContent: `import { B, F, type A, type C, type D, type E, type G } from './a';
 type Z = B | A;
 new F;`,
 	})
 	f.GoToFile(t, "/c.ts")
 	f.VerifyCodeFixAll(t, fourslash.VerifyCodeFixAllOptions{
-		FixID:	"fixMissingImport",
+		FixID: "fixMissingImport",
 		NewFileContent: `import type { A, B, C, D, E, F, G } from './a';
 type Z = B | A;
 type Y = F;`,

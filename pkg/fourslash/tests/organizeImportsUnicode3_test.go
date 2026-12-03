@@ -32,9 +32,9 @@ console.log(A, À, B);`
 console.log(A, À, B);`,
 		lsproto.CodeActionKindSourceOrganizeImportsTs,
 		&lsutil.UserPreferences{
-			OrganizeImportsIgnoreCase:	core.TSFalse,
-			OrganizeImportsCollation:	lsutil.OrganizeImportsCollationUnicode,
-			OrganizeImportsAccentCollation:	core.TSFalse,
+			OrganizeImportsIgnoreCase:      core.TSFalse,
+			OrganizeImportsCollation:       lsutil.OrganizeImportsCollationUnicode,
+			OrganizeImportsAccentCollation: core.TSFalse,
 		},
 	)
 	f.VerifyOrganizeImports(t,
@@ -47,9 +47,9 @@ console.log(A, À, B);`,
 console.log(A, À, B);`,
 		lsproto.CodeActionKindSourceOrganizeImportsTs,
 		&lsutil.UserPreferences{
-			OrganizeImportsIgnoreCase:	core.TSFalse,
-			OrganizeImportsCollation:	lsutil.OrganizeImportsCollationUnicode,
-			OrganizeImportsAccentCollation:	core.TSTrue,
+			OrganizeImportsIgnoreCase:      core.TSFalse,
+			OrganizeImportsCollation:       lsutil.OrganizeImportsCollationUnicode,
+			OrganizeImportsAccentCollation: core.TSTrue,
 		},
 	)
 }

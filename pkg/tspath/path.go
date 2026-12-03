@@ -15,8 +15,8 @@ import (
 // When we make system calls (eg: LanguageServiceHost.getDirectory()),
 // we expect the host to correctly handle paths in our specified format.
 const (
-	DirectorySeparator	= '/'
-	urlSchemeSeparator	= "://"
+	DirectorySeparator = '/'
+	urlSchemeSeparator = "://"
 )
 
 //// Path Tests
@@ -175,26 +175,26 @@ func GetEncodedRootLength(path string) int {
 	// POSIX or UNC
 	if ch0 == '/' || ch0 == '\\' {
 		if ln == 1 || path[1] != ch0 {
-			return 1	// POSIX: "/" (or non-normalized "\")
+			return 1 // POSIX: "/" (or non-normalized "\")
 		}
 
 		offset := 2
 		p1 := strings.IndexByte(path[offset:], ch0)
 		if p1 < 0 {
-			return ln	// UNC: "//server" or "\\server"
+			return ln // UNC: "//server" or "\\server"
 		}
 
-		return p1 + offset + 1	// UNC: "//server/" or "\\server\"
+		return p1 + offset + 1 // UNC: "//server/" or "\\server\"
 	}
 
 	// DOS
 	if IsVolumeCharacter(ch0) && ln > 1 && path[1] == ':' {
 		if ln == 2 {
-			return 2	// DOS: "c:" (but not "c:d")
+			return 2 // DOS: "c:" (but not "c:d")
 		}
 		ch2 := path[2]
 		if ch2 == '/' || ch2 == '\\' {
-			return 3	// DOS: "c:/" or "c:\"
+			return 3 // DOS: "c:/" or "c:\"
 		}
 	}
 
@@ -210,7 +210,7 @@ func GetEncodedRootLength(path string) int {
 				return ^ln
 			}
 		}
-		return 2	// Untitled: "^/"
+		return 2 // Untitled: "^/"
 	}
 
 	// URL
@@ -218,7 +218,7 @@ func GetEncodedRootLength(path string) int {
 	if schemeEnd != -1 {
 		authorityStart := schemeEnd + len(urlSchemeSeparator)
 		authorityLength := strings.Index(path[authorityStart:], "/")
-		if authorityLength != -1 {	// URL: "file:///", "file://server/", "file://server/path"
+		if authorityLength != -1 { // URL: "file:///", "file://server/", "file://server/path"
 			authorityEnd := authorityStart + authorityLength
 
 			// For local "file" URLs, include the leading DOS volume (if present).
@@ -243,9 +243,9 @@ func GetEncodedRootLength(path string) int {
 					}
 				}
 			}
-			return ^(authorityEnd + 1)	// URL: "file://server/", "http://server/"
+			return ^(authorityEnd + 1) // URL: "file://server/", "http://server/"
 		}
-		return ^ln	// URL: "file://server", "http://server"
+		return ^ln // URL: "file://server", "http://server"
 	}
 
 	// relative
@@ -584,8 +584,8 @@ func hasRelativePathSegment(p string) bool {
 	// Now look for any `//` or `/./` or `/../`
 
 	prevSlash := false
-	segLen := 0	// length of current segment since last slash
-	dotCount := 0	// consecutive dots at start of the current segment; -1 => not only dots
+	segLen := 0   // length of current segment since last slash
+	dotCount := 0 // consecutive dots at start of the current segment; -1 => not only dots
 
 	for i := range n {
 		c := p[i]
@@ -686,7 +686,7 @@ func ToFileNameLowerCase(fileName string) string {
 		for i := range fileNameLen {
 			c := fileName[i]
 			if 'A' <= c && c <= 'Z' {
-				c += 'a' - 'A'	// +32
+				c += 'a' - 'A' // +32
 			}
 			b[i] = c
 		}
@@ -1003,7 +1003,7 @@ func IsExternalModuleNameRelative(moduleName string) bool {
 type CaseSensitivity uint8
 
 const (
-	CaseInsensitive	CaseSensitivity	= iota
+	CaseInsensitive CaseSensitivity = iota
 	CaseSensitive
 )
 
@@ -1251,13 +1251,13 @@ func getCommonParentsWorker(componentGroups [][]string, minComponents int, caseS
 	for lastCommonIndex := range maxDepth {
 		candidate := componentGroups[0][lastCommonIndex]
 		for j, comps := range componentGroups[1:] {
-			if !equality(candidate, comps[lastCommonIndex]) {	// divergence
+			if !equality(candidate, comps[lastCommonIndex]) { // divergence
 				if lastCommonIndex < minComponents {
 					// Not enough components, we need to fan out
 					orderedGroups := make([]string, 0, len(componentGroups)-j)
 					newGroups := make(map[string]struct {
-						head	[]string
-						tails	[][]string
+						head  []string
+						tails [][]string
 					})
 					for _, g := range componentGroups {
 						key := caseSensitivity.Canonicalize(g[lastCommonIndex])
@@ -1265,11 +1265,11 @@ func getCommonParentsWorker(componentGroups [][]string, minComponents int, caseS
 							orderedGroups = append(orderedGroups, key)
 						}
 						newGroups[key] = struct {
-							head	[]string
-							tails	[][]string
+							head  []string
+							tails [][]string
 						}{
-							head:	g[:lastCommonIndex+1],
-							tails:	append(newGroups[key].tails, g[lastCommonIndex+1:]),
+							head:  g[:lastCommonIndex+1],
+							tails: append(newGroups[key].tails, g[lastCommonIndex+1:]),
 						}
 					}
 					slices.Sort(orderedGroups)

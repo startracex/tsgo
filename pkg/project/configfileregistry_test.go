@@ -33,8 +33,8 @@ func TestContentMapperSelectorPatternIntersection(t *testing.T) {
 func TestContentMapperSelectorIncludes(t *testing.T) {
 	t.Parallel()
 	for _, test := range []struct {
-		name, directory, include, base	string
-		extended, withoutSourceFile	bool
+		name, directory, include, base string
+		extended, withoutSourceFile    bool
 	}{
 		{name: "configDir", directory: "/project", include: "${configDir}/local", base: "/project/local"},
 		{name: "inherited", directory: "/project", include: "src", extended: true, base: "/shared/src"},
@@ -50,8 +50,8 @@ func TestContentMapperSelectorIncludes(t *testing.T) {
 			t.Parallel()
 			configText := `{"contentMappers": [{"package": "mapper", "include": ["` + test.include + `"]}]}`
 			files := map[string]string{
-				test.directory + "/tsconfig.json":	configText,
-				test.directory + "/index.ts":		"",
+				test.directory + "/tsconfig.json": configText,
+				test.directory + "/index.ts":      "",
 				test.directory + "/node_modules/mapper/package.json": `{
 					"name": "mapper", "typescript": {"contentMapper": {"exec": ["run"], "extensions": [".toml"]}}
 				}`,
@@ -74,7 +74,7 @@ func TestContentMapperSelectorIncludes(t *testing.T) {
 			}
 			got := collectConfiguredContentMappers([]*tsoptions.ParsedCommandLine{config})
 			assert.DeepEqual(t, got.selectors, []ContentMapperSelector{{
-				Base:	tspath.RootedDirectoryPathFromAbsolute(test.base), Pattern: "**/*.toml", Extension: ".toml",
+				Base: tspath.RootedDirectoryPathFromAbsolute(test.base), Pattern: "**/*.toml", Extension: ".toml",
 			}})
 		})
 	}

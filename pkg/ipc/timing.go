@@ -8,8 +8,8 @@ import (
 // Method names for the generic connection-level timing feature, handled by the connection itself rather
 // than the handler when timing collection is enabled.
 const (
-	MethodGetServerTiming	= "getServerTiming"
-	MethodResetServerTiming	= "resetServerTiming"
+	MethodGetServerTiming   = "getServerTiming"
+	MethodResetServerTiming = "resetServerTiming"
 )
 
 // serverRecentRequestCapacity is the number of most-recent requests retained in
@@ -19,32 +19,32 @@ const serverRecentRequestCapacity = 5
 // serverRequestTiming is a single server-side request's processing-time sample.
 type serverRequestTiming struct {
 	// Method is the API method that was handled.
-	Method	string	`json:"method"`
+	Method string `json:"method"`
 	// ProcessingTimeMs is the wall-clock time the server spent handling the
 	// request, in milliseconds.
-	ProcessingTimeMs	float64	`json:"processingTimeMs"`
+	ProcessingTimeMs float64 `json:"processingTimeMs"`
 	// Timestamp is the Unix time in milliseconds when the request completed.
-	Timestamp	int64	`json:"timestamp"`
+	Timestamp int64 `json:"timestamp"`
 }
 
 // serverTimingTotals holds running totals accumulated across every handled request.
 type serverTimingTotals struct {
 	// RequestCount is the total number of requests measured.
-	RequestCount	uint64	`json:"requestCount"`
+	RequestCount uint64 `json:"requestCount"`
 	// TotalProcessingTimeMs is the sum of server processing time, in milliseconds.
-	TotalProcessingTimeMs	float64	`json:"totalProcessingTimeMs"`
+	TotalProcessingTimeMs float64 `json:"totalProcessingTimeMs"`
 }
 
 // serverTimingInfo is a point-in-time snapshot of collected server timing,
 // returned to clients in response to a getServerTiming request.
 type serverTimingInfo struct {
 	// Enabled reports whether server-side timing collection is active.
-	Enabled	bool	`json:"enabled"`
+	Enabled bool `json:"enabled"`
 	// Totals are the running totals across every handled request.
-	Totals	serverTimingTotals	`json:"totals"`
+	Totals serverTimingTotals `json:"totals"`
 	// RecentRequests are the most recent requests, oldest to newest, up to
 	// serverRecentRequestCapacity.
-	RecentRequests	[]serverRequestTiming	`json:"recentRequests"`
+	RecentRequests []serverRequestTiming `json:"recentRequests"`
 }
 
 // timingCollector accumulates per-request server processing times into running
@@ -52,12 +52,12 @@ type serverTimingInfo struct {
 // for concurrent use so the async connection can record from multiple request
 // goroutines.
 type timingCollector struct {
-	mu	sync.Mutex
-	totals	serverTimingTotals
+	mu     sync.Mutex
+	totals serverTimingTotals
 	// ring holds up to serverRecentRequestCapacity entries; once full, head
 	// marks the oldest entry.
-	ring	[]serverRequestTiming
-	head	int
+	ring []serverRequestTiming
+	head int
 }
 
 func newTimingCollector() *timingCollector {
@@ -75,9 +75,9 @@ func (c *timingCollector) record(method string, d time.Duration) {
 	c.totals.TotalProcessingTimeMs += processingMs
 
 	entry := serverRequestTiming{
-		Method:			method,
-		ProcessingTimeMs:	processingMs,
-		Timestamp:		time.Now().UnixMilli(),
+		Method:           method,
+		ProcessingTimeMs: processingMs,
+		Timestamp:        time.Now().UnixMilli(),
 	}
 	if len(c.ring) < serverRecentRequestCapacity {
 		c.ring = append(c.ring, entry)
@@ -98,9 +98,9 @@ func (c *timingCollector) snapshot() serverTimingInfo {
 		recent = append(recent, c.ring[(c.head+i)%len(c.ring)])
 	}
 	return serverTimingInfo{
-		Enabled:	true,
-		Totals:		c.totals,
-		RecentRequests:	recent,
+		Enabled:        true,
+		Totals:         c.totals,
+		RecentRequests: recent,
 	}
 }
 
@@ -127,8 +127,8 @@ func serverTimingSnapshot(c *timingCollector) serverTimingInfo {
 // not enabled.
 func disabledServerTimingInfo() serverTimingInfo {
 	return serverTimingInfo{
-		Enabled:	false,
-		RecentRequests:	[]serverRequestTiming{},
+		Enabled:        false,
+		RecentRequests: []serverRequestTiming{},
 	}
 }
 

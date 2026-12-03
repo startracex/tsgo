@@ -14,32 +14,32 @@ import (
 //
 // NOTE: EmitContext is not guaranteed to be thread-safe.
 type EmitContext struct {
-	Factory		*NodeFactory	// Required. The NodeFactory to use to create new nodes
-	autoGenerate	map[*ast.MemberName]*AutoGenerateInfo
-	textSource	map[*ast.StringLiteralNode]*ast.Node
-	original	map[*ast.Node]*ast.Node
-	emitNodes	core.LinkStore[*ast.Node, emitNode]
-	display		map[*ast.Node]*ast.NodeList
-	assignedName	map[*ast.Node]*ast.Expression
-	classThis	map[*ast.Node]*ast.IdentifierNode
-	varScopeStack	core.Stack[*varScope]
-	letScopeStack	core.Stack[*varScope]
-	emitHelpers	collections.OrderedSet[*EmitHelper]
+	Factory       *NodeFactory // Required. The NodeFactory to use to create new nodes
+	autoGenerate  map[*ast.MemberName]*AutoGenerateInfo
+	textSource    map[*ast.StringLiteralNode]*ast.Node
+	original      map[*ast.Node]*ast.Node
+	emitNodes     core.LinkStore[*ast.Node, emitNode]
+	display       map[*ast.Node]*ast.NodeList
+	assignedName  map[*ast.Node]*ast.Expression
+	classThis     map[*ast.Node]*ast.IdentifierNode
+	varScopeStack core.Stack[*varScope]
+	letScopeStack core.Stack[*varScope]
+	emitHelpers   collections.OrderedSet[*EmitHelper]
 }
 
 type environmentFlags int
 
 const (
-	environmentFlagsNone				environmentFlags	= 0
-	environmentFlagsInParameters			environmentFlags	= 1 << 0	// currently visiting a parameter list
-	environmentFlagsVariablesHoistedInParameters	environmentFlags	= 1 << 1	// a temp variable was hoisted while visiting a parameter list
+	environmentFlagsNone                         environmentFlags = 0
+	environmentFlagsInParameters                 environmentFlags = 1 << 0 // currently visiting a parameter list
+	environmentFlagsVariablesHoistedInParameters environmentFlags = 1 << 1 // a temp variable was hoisted while visiting a parameter list
 )
 
 type varScope struct {
-	variables			[]*ast.VariableDeclarationNode
-	functions			[]*ast.FunctionDeclarationNode
-	flags				environmentFlags
-	initializationStatements	[]*ast.Node
+	variables                []*ast.VariableDeclarationNode
+	functions                []*ast.FunctionDeclarationNode
+	flags                    environmentFlags
+	initializationStatements []*ast.Node
 }
 
 func NewEmitContext() *EmitContext {
@@ -69,11 +69,11 @@ func (c *EmitContext) onClone(updated *ast.Node, original *ast.Node) {
 // Creates a new NodeVisitor attached to this EmitContext
 func (c *EmitContext) NewNodeVisitor(visit func(node *ast.Node) *ast.Node) *ast.NodeVisitor {
 	return ast.NewNodeVisitor(visit, c.Factory.AsNodeFactory(), ast.NodeVisitorHooks{
-		VisitParameters:		c.VisitParameters,
-		VisitFunctionBody:		c.VisitFunctionBody,
-		VisitIterationBody:		c.VisitIterationBody,
-		VisitTopLevelStatements:	c.VisitVariableEnvironment,
-		VisitEmbeddedStatement:		c.VisitEmbeddedStatement,
+		VisitParameters:         c.VisitParameters,
+		VisitFunctionBody:       c.VisitFunctionBody,
+		VisitIterationBody:      c.VisitIterationBody,
+		VisitTopLevelStatements: c.VisitVariableEnvironment,
+		VisitEmbeddedStatement:  c.VisitEmbeddedStatement,
 	})
 }
 
@@ -399,9 +399,9 @@ func (c *EmitContext) getNodeForGeneratedNameWorker(node *ast.Node, autoGenerate
 }
 
 type AutoGenerateOptions struct {
-	Flags	GeneratedIdentifierFlags
-	Prefix	string
-	Suffix	string
+	Flags  GeneratedIdentifierFlags
+	Prefix string
+	Suffix string
 }
 
 var nextAutoGenerateId atomic.Uint32
@@ -409,11 +409,11 @@ var nextAutoGenerateId atomic.Uint32
 type AutoGenerateId uint32
 
 type AutoGenerateInfo struct {
-	Flags	GeneratedIdentifierFlags	// Specifies whether to auto-generate the text for an identifier.
-	Id	AutoGenerateId			// Ensures unique generated identifiers get unique names, but clones get the same name.
-	Prefix	string				// Optional prefix to apply to the start of the generated name
-	Suffix	string				// Optional suffix to apply to the end of the generated name
-	Node	*ast.Node			// For a GeneratedIdentifierFlagsNode, the node from which to generate an identifier
+	Flags  GeneratedIdentifierFlags // Specifies whether to auto-generate the text for an identifier.
+	Id     AutoGenerateId           // Ensures unique generated identifiers get unique names, but clones get the same name.
+	Prefix string                   // Optional prefix to apply to the start of the generated name
+	Suffix string                   // Optional suffix to apply to the end of the generated name
+	Node   *ast.Node                // For a GeneratedIdentifierFlagsNode, the node from which to generate an identifier
 }
 
 //
@@ -504,7 +504,7 @@ func (c *EmitContext) IsFileLevelUniqueName(sourceFile *ast.SourceFile, name str
 type emitNodeFlags uint32
 
 const (
-	hasCommentRange	emitNodeFlags	= 1 << iota
+	hasCommentRange emitNodeFlags = 1 << iota
 	hasSourceMapRange
 )
 
@@ -515,30 +515,30 @@ const (
 )
 
 type SnippetElement struct {
-	Kind	SnippetKind
-	Order	int
+	Kind  SnippetKind
+	Order int
 }
 
 type SynthesizedComment struct {
-	Kind			ast.Kind
-	Loc			core.TextRange
-	HasLeadingNewLine	bool
-	HasTrailingNewLine	bool
-	Text			string
+	Kind               ast.Kind
+	Loc                core.TextRange
+	HasLeadingNewLine  bool
+	HasTrailingNewLine bool
+	Text               string
 }
 
 type emitNode struct {
-	flags				emitNodeFlags
-	emitFlags			EmitFlags
-	commentRange			core.TextRange
-	sourceMapRange			core.TextRange
-	tokenSourceMapRanges		map[ast.Kind]core.TextRange
-	helpers				[]*EmitHelper
-	externalHelpersModuleName	*ast.IdentifierNode
-	leadingComments			[]SynthesizedComment
-	trailingComments		[]SynthesizedComment
-	typeNode			*ast.TypeNode
-	snippetElement			*SnippetElement
+	flags                     emitNodeFlags
+	emitFlags                 EmitFlags
+	commentRange              core.TextRange
+	sourceMapRange            core.TextRange
+	tokenSourceMapRanges      map[ast.Kind]core.TextRange
+	helpers                   []*EmitHelper
+	externalHelpersModuleName *ast.IdentifierNode
+	leadingComments           []SynthesizedComment
+	trailingComments          []SynthesizedComment
+	typeNode                  *ast.TypeNode
+	snippetElement            *SnippetElement
 }
 
 // NOTE: This method is not guaranteed to be thread-safe

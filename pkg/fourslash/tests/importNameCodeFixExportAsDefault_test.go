@@ -18,12 +18,12 @@ export { foo as default }
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyApplyCodeActionFromCompletion(t, new(""), &fourslash.ApplyCodeActionFromCompletionOptions{
-		Name:		"foo",
-		Source:		"./foo",
-		Description:	"Add import from \"./foo\"",
+		Name:        "foo",
+		Source:      "./foo",
+		Description: "Add import from \"./foo\"",
 		NewFileContent: new(`import foo from "./foo";
 
 foo`),
-		UserPreferences:	nil,	/*preferences*/
+		UserPreferences: nil, /*preferences*/
 	})
 }

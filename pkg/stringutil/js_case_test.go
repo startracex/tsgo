@@ -6,9 +6,9 @@ func TestJSCasing(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		name	string
-		got	string
-		want	string
+		name string
+		got  string
+		want string
 	}{
 		{name: "ascii lowercase", got: ToLowerJS("HELLO"), want: "hello"},
 		{name: "ascii uppercase", got: ToUpperJS("hello"), want: "HELLO"},

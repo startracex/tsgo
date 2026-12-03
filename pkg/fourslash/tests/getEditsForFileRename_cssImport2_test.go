@@ -26,7 +26,7 @@ import styles from "./app.css";`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyWillRenameFilesEdits(t, "/app.d.css.ts", "/app2.d.css.ts", map[string]string{
-		"/a.ts":	`import styles from "./app2.css";`,
+		"/a.ts": `import styles from "./app2.css";`,
 		"/app2.css": `.cookie-banner {
   display: none;
 }`,

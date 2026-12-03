@@ -66,9 +66,9 @@ func (l *LanguageService) OrganizeImports(
 	}
 
 	comparer := organizeImportsComparerSettings{
-		moduleSpecifierComparer:	moduleSpecifierComparer,
-		namedImportComparer:		namedImportComparer,
-		typeOrder:			typeOrder,
+		moduleSpecifierComparer: moduleSpecifierComparer,
+		namedImportComparer:     namedImportComparer,
+		typeOrder:               typeOrder,
 	}
 
 	for _, importGroupDecl := range topLevelImportGroupDecls {
@@ -119,9 +119,9 @@ func (l *LanguageService) OrganizeImports(
 }
 
 type organizeImportsComparerSettings struct {
-	moduleSpecifierComparer	func(a, b string) int
-	namedImportComparer	func(a, b string) int
-	typeOrder		lsutil.OrganizeImportsTypeOrder
+	moduleSpecifierComparer func(a, b string) int
+	namedImportComparer     func(a, b string) int
+	typeOrder               lsutil.OrganizeImportsTypeOrder
 }
 
 func organizeImportsWorker(
@@ -193,7 +193,7 @@ func organizeImportsWorker(
 			sourceFile,
 			oldImportDecls[0].AsNode(),
 			oldImportDecls[len(oldImportDecls)-1].AsNode(),
-			change.LeadingTriviaOptionExclude,	// Preserve header comment
+			change.LeadingTriviaOptionExclude, // Preserve header comment
 			change.TrailingTriviaOptionInclude,
 		)
 	} else {
@@ -202,9 +202,9 @@ func organizeImportsWorker(
 		}
 
 		options := change.NodeOptions{
-			LeadingTriviaOption:	change.LeadingTriviaOptionExclude,	// Preserve header comment
-			TrailingTriviaOption:	change.TrailingTriviaOptionInclude,
-			Suffix:			"\n",
+			LeadingTriviaOption:  change.LeadingTriviaOptionExclude, // Preserve header comment
+			TrailingTriviaOption: change.TrailingTriviaOptionInclude,
+			Suffix:               "\n",
 		}
 
 		newNodes := core.Map(newImportDecls, func(s *ast.Statement) *ast.Node { return s.AsNode() })
@@ -303,7 +303,7 @@ func removeUnusedImports(oldImports []*ast.Statement, sourceFile *ast.SourceFile
 					newImportDecl := factory.UpdateImportDeclaration(
 						importDeclNode,
 						importDeclNode.Modifiers(),
-						nil,	// no import clause
+						nil, // no import clause
 						importDeclNode.ModuleSpecifier,
 						importDeclNode.Attributes,
 					)
@@ -389,7 +389,7 @@ func getImportAttributesKey(attributes *ast.ImportAttributesNode) string {
 // groupByNewlineContiguous groups declarations by blank lines between them.
 func groupByNewlineContiguous(sourceFile *ast.SourceFile, decls []*ast.Statement) [][]*ast.Statement {
 	s := scanner.NewScanner()
-	s.SetSkipTrivia(false)	// Must not skip trivia to detect newlines
+	s.SetSkipTrivia(false) // Must not skip trivia to detect newlines
 	var groups [][]*ast.Statement
 	var currentGroup []*ast.Statement
 
@@ -649,16 +649,16 @@ func coalesceImportsWorker(
 }
 
 type categorizedImports struct {
-	importWithoutClause	*ast.Statement
-	sourcePhaseImports	[]*ast.Statement
-	typeOnlyImports		importGroup
-	regularImports		importGroup
+	importWithoutClause *ast.Statement
+	sourcePhaseImports  []*ast.Statement
+	typeOnlyImports     importGroup
+	regularImports      importGroup
 }
 
 type importGroup struct {
-	defaultImports		[]*ast.Statement
-	namespaceImports	[]*ast.Statement
-	namedImports		[]*ast.Statement
+	defaultImports   []*ast.Statement
+	namespaceImports []*ast.Statement
+	namedImports     []*ast.Statement
 }
 
 func (g importGroup) isEmpty() bool {
@@ -706,10 +706,10 @@ func getCategorizedImports(importDecls []*ast.Statement) categorizedImports {
 	}
 
 	return categorizedImports{
-		importWithoutClause:	importWithoutClause,
-		sourcePhaseImports:	sourcePhaseImports,
-		typeOnlyImports:	typeOnlyImports,
-		regularImports:		regularImports,
+		importWithoutClause: importWithoutClause,
+		sourcePhaseImports:  sourcePhaseImports,
+		typeOnlyImports:     typeOnlyImports,
+		regularImports:      regularImports,
 	}
 }
 
@@ -836,9 +836,9 @@ func organizeExportsWorker(
 			}
 
 			options := change.NodeOptions{
-				LeadingTriviaOption:	change.LeadingTriviaOptionExclude,
-				TrailingTriviaOption:	change.TrailingTriviaOptionInclude,
-				Suffix:			"\n",
+				LeadingTriviaOption:  change.LeadingTriviaOptionExclude,
+				TrailingTriviaOption: change.TrailingTriviaOptionInclude,
+				Suffix:               "\n",
 			}
 
 			newNodes := core.Map(newExportDecls, func(s *ast.Statement) *ast.Node { return s.AsNode() })
@@ -950,9 +950,9 @@ func coalesceExportsWorker(
 }
 
 type categorizedExports struct {
-	exportWithoutClause	*ast.Statement
-	namedExports		[]*ast.Statement
-	typeOnlyExports		[]*ast.Statement
+	exportWithoutClause *ast.Statement
+	namedExports        []*ast.Statement
+	typeOnlyExports     []*ast.Statement
 }
 
 func getCategorizedExports(exportGroup []*ast.Statement) categorizedExports {
@@ -973,8 +973,8 @@ func getCategorizedExports(exportGroup []*ast.Statement) categorizedExports {
 	}
 
 	return categorizedExports{
-		exportWithoutClause:	exportWithoutClause,
-		namedExports:		namedExports,
-		typeOnlyExports:	typeOnlyExports,
+		exportWithoutClause: exportWithoutClause,
+		namedExports:        namedExports,
+		typeOnlyExports:     typeOnlyExports,
 	}
 }

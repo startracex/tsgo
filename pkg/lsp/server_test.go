@@ -17,16 +17,16 @@ import (
 
 type shutdownTestReader struct{}
 
-func (shutdownTestReader) Read() (*lsproto.Message, error)	{ return nil, io.EOF }
+func (shutdownTestReader) Read() (*lsproto.Message, error) { return nil, io.EOF }
 
 type shutdownTestWriter struct{}
 
-func (shutdownTestWriter) Write(*lsproto.Message) error	{ return nil }
+func (shutdownTestWriter) Write(*lsproto.Message) error { return nil }
 
 type cancelingTestWriter struct {
-	writer		Writer
-	cancel		context.CancelFunc
-	messages	[]*lsproto.Message
+	writer   Writer
+	cancel   context.CancelFunc
+	messages []*lsproto.Message
 }
 
 func (w *cancelingTestWriter) Write(msg *lsproto.Message) error {
@@ -57,8 +57,8 @@ func TestGetContentMapperWorkspaceRoots(t *testing.T) {
 			{Uri: "file:///home/second", Name: "second"},
 		}
 		roots := getInitialWorkspaceRoots(&lsproto.InitializeParams{
-			RootUri:		lsproto.DocumentUriOrNull{DocumentUri: new(lsproto.DocumentUri("file:///fallback"))},
-			WorkspaceFolders:	&lsproto.WorkspaceFoldersOrNull{WorkspaceFolders: &folders},
+			RootUri:          lsproto.DocumentUriOrNull{DocumentUri: new(lsproto.DocumentUri("file:///fallback"))},
+			WorkspaceFolders: &lsproto.WorkspaceFoldersOrNull{WorkspaceFolders: &folders},
 		})
 		assert.DeepEqual(t, roots, []tspath.RootedDirectoryPath{"/home/first", "/home/second"})
 	})
@@ -82,17 +82,17 @@ func TestServerShutdownNoDeadlock(t *testing.T) {
 	}
 
 	fs := bundled.WrapFS(vfstest.FromMap(map[string]string{
-		"/test/tsconfig.json":	"{}",
-		"/test/index.ts":	"const x = 1;",
+		"/test/tsconfig.json": "{}",
+		"/test/index.ts":      "const x = 1;",
 	}, tspath.CaseInsensitive))
 
 	server := NewServer(&ServerOptions{
-		In:			shutdownTestReader{},
-		Out:			shutdownTestWriter{},
-		Err:			io.Discard,
-		Cwd:			"/test",
-		FS:			fs,
-		DefaultLibraryPath:	bundled.LibPath(),
+		In:                 shutdownTestReader{},
+		Out:                shutdownTestWriter{},
+		Err:                io.Discard,
+		Cwd:                "/test",
+		FS:                 fs,
+		DefaultLibraryPath: bundled.LibPath(),
 	})
 
 	ctx, cancel := context.WithCancel(context.Background())
@@ -108,16 +108,16 @@ func TestServerShutdownNoDeadlock(t *testing.T) {
 	// Create session with the server's lifecycle context
 	server.initStarted.Store(true)
 	server.session = project.NewSession(&project.SessionInit{
-		BackgroundCtx:	ctx,
+		BackgroundCtx: ctx,
 		Options: &project.SessionOptions{
-			CurrentDirectory:	"/test",
-			DefaultLibraryPath:	bundled.LibPath(),
-			PositionEncoding:	lsproto.PositionEncodingKindUTF8,
-			WatchEnabled:		false,
-			LoggingEnabled:		true,
+			CurrentDirectory:   "/test",
+			DefaultLibraryPath: bundled.LibPath(),
+			PositionEncoding:   lsproto.PositionEncodingKindUTF8,
+			WatchEnabled:       false,
+			LoggingEnabled:     true,
 		},
-		FS:	fs,
-		Logger:	server.logger,
+		FS:     fs,
+		Logger: server.logger,
 	})
 
 	// Open a file to establish a project
@@ -146,16 +146,16 @@ func TestServerOutgoingQueueDoesNotBlockWithoutWriter(t *testing.T) {
 	t.Parallel()
 
 	server := NewServer(&ServerOptions{
-		In:	shutdownTestReader{},
-		Out:	shutdownTestWriter{},
-		Err:	io.Discard,
-		Cwd:	"/test",
+		In:  shutdownTestReader{},
+		Out: shutdownTestWriter{},
+		Err: io.Discard,
+		Cwd: "/test",
 	})
 	server.backgroundCtx = t.Context()
 
 	msg := lsproto.WindowLogMessageInfo.NewNotificationMessage(&lsproto.LogMessageParams{
-		Type:		lsproto.MessageTypeInfo,
-		Message:	"queued",
+		Type:    lsproto.MessageTypeInfo,
+		Message: "queued",
 	}).Message()
 
 	done := make(chan error, 1)
@@ -186,14 +186,14 @@ func TestWriteLoopRecoversFromUnserializableResponse(t *testing.T) {
 
 	ctx, cancel := context.WithCancel(t.Context())
 	writer := &cancelingTestWriter{
-		writer:	ToWriter(io.Discard),
-		cancel:	cancel,
+		writer: ToWriter(io.Discard),
+		cancel: cancel,
 	}
 	server := NewServer(&ServerOptions{
-		In:	shutdownTestReader{},
-		Out:	writer,
-		Err:	io.Discard,
-		Cwd:	"/test",
+		In:  shutdownTestReader{},
+		Out: writer,
+		Err: io.Discard,
+		Cwd: "/test",
 	})
 
 	defer cancel()

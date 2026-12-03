@@ -46,36 +46,36 @@ export class MoveInsideNextQuote extends MoveQuoteMatch {/*1*/
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "1", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:			"execActionWithCount",
-					InsertText:		new("public execActionWithCount(position: Position): Promise<void> {\n}"),
-					FilterText:		new("execActionWithCount"),
-					AdditionalTextEdits:	fourslash.AnyTextEdits,
+					Label:               "execActionWithCount",
+					InsertText:          new("public execActionWithCount(position: Position): Promise<void> {\n}"),
+					FilterText:          new("execActionWithCount"),
+					AdditionalTextEdits: fourslash.AnyTextEdits,
 					Data: &lsproto.CompletionItemData{
 						Source: "ClassMemberSnippet/",
 					},
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
+		UserPreferences: &lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
 	})
 	f.VerifyApplyCodeActionFromCompletion(t, new("1"), &fourslash.ApplyCodeActionFromCompletionOptions{
-		Name:		"execActionWithCount",
-		Source:		"ClassMemberSnippet/",
-		Description:	"Includes imports of types referenced by 'execActionWithCount'",
+		Name:        "execActionWithCount",
+		Source:      "ClassMemberSnippet/",
+		Description: "Includes imports of types referenced by 'execActionWithCount'",
 		NewFileContent: new(`import { Position } from "vscode";
 import { MoveQuoteMatch } from "./motion";
 
 export class MoveInsideNextQuote extends MoveQuoteMatch {
   keys = ["i", "n", "q"];
 }`),
-		UserPreferences:	&lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
+		UserPreferences: &lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
 	})
 }

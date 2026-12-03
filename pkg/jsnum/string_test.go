@@ -15,8 +15,8 @@ import (
 )
 
 type stringTest struct {
-	number	Number
-	str	string
+	number Number
+	str    string
 }
 
 var stringTests = slices.Concat([]stringTest{
@@ -128,9 +128,9 @@ var fromStringTests = []stringTest{
 	{0, "\uFEFF"},
 	{0, "\u00A0"},
 	{10000000000000000000, "010000000000000000000"},
-	{NaN(), "0x1.fffffffffffffp1023"},	// Make sure Go's extended float syntax doesn't work.
+	{NaN(), "0x1.fffffffffffffp1023"}, // Make sure Go's extended float syntax doesn't work.
 	{NaN(), "0X_1FFFP-16"},
-	{NaN(), "1_000"},	// NumberToString doesn't handle underscores.
+	{NaN(), "1_000"}, // NumberToString doesn't handle underscores.
 	{0, "0x0"},
 	{0, "0X0"},
 	{NaN(), "0xOOPS"},
@@ -293,15 +293,15 @@ func getStringResultsFromJS(t testing.TB, tests []stringTest) []stringTest {
 	tmpdir := t.TempDir()
 
 	type data struct {
-		Bits	[2]uint32	`json:"bits"`
-		Str	string		`json:"str"`
+		Bits [2]uint32 `json:"bits"`
+		Str  string    `json:"str"`
 	}
 
 	inputData := make([]data, len(tests))
 	for i, test := range tests {
 		inputData[i] = data{
-			Bits:	numberToUint32Array(test.number),
-			Str:	test.str,
+			Bits: numberToUint32Array(test.number),
+			Str:  test.str,
 		}
 	}
 
@@ -347,8 +347,8 @@ func getStringResultsFromJS(t testing.TB, tests []stringTest) []stringTest {
 	output := make([]stringTest, len(tests))
 	for i, outputDatum := range outputData {
 		output[i] = stringTest{
-			number:	uint32ArrayToNumber(outputDatum.Bits),
-			str:	outputDatum.Str,
+			number: uint32ArrayToNumber(outputDatum.Bits),
+			str:    outputDatum.Str,
 		}
 	}
 

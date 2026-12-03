@@ -40,8 +40,8 @@ console.log(A, a, B, b, c, C, d, D);`
 console.log(A, a, B, b, c, C, d, D);`,
 		lsproto.CodeActionKindSourceOrganizeImportsTs,
 		&lsutil.UserPreferences{
-			OrganizeImportsIgnoreCase:	core.TSUnknown,
-			OrganizeImportsTypeOrder:	lsutil.OrganizeImportsTypeOrderInline,
+			OrganizeImportsIgnoreCase: core.TSUnknown,
+			OrganizeImportsTypeOrder:  lsutil.OrganizeImportsTypeOrderInline,
 		},
 	)
 	f.VerifyOrganizeImports(t,
@@ -58,8 +58,8 @@ console.log(A, a, B, b, c, C, d, D);`,
 console.log(A, a, B, b, c, C, d, D);`,
 		lsproto.CodeActionKindSourceOrganizeImportsTs,
 		&lsutil.UserPreferences{
-			OrganizeImportsIgnoreCase:	core.TSUnknown,
-			OrganizeImportsTypeOrder:	lsutil.OrganizeImportsTypeOrderInline,
+			OrganizeImportsIgnoreCase: core.TSUnknown,
+			OrganizeImportsTypeOrder:  lsutil.OrganizeImportsTypeOrderInline,
 		},
 	)
 }

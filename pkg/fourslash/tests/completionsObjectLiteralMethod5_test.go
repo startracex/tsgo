@@ -25,37 +25,37 @@ const foo: Foo = {
 }`
 	f, done := fourslash.NewFourslash(t, fourslash.GetDefaultCapabilitiesWithOptions(&fourslash.ClientCapabilitiesOptions{
 		CompletionItem: &lsproto.ClientCompletionItemOptions{
-			SnippetSupport:		new(true),
-			LabelDetailsSupport:	new(true),
+			SnippetSupport:      new(true),
+			LabelDetailsSupport: new(true),
 		},
 	}), content)
 	defer done()
 	f.VerifyCompletions(t, "m", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"method",
-					SortText:	new(string(ls.ObjectLiteralPropertySortText(ls.SortTextLocationPriority, "method"))),
+					Label:    "method",
+					SortText: new(string(ls.ObjectLiteralPropertySortText(ls.SortTextLocationPriority, "method"))),
 				},
 				&lsproto.CompletionItem{
-					Label:		"method",
-					InsertText:	new("method(x) {\n    $0\n},"),
-					SortText:	new(string(ls.SortBelow(ls.ObjectLiteralPropertySortText(ls.SortTextLocationPriority, "method")))),
+					Label:      "method",
+					InsertText: new("method(x) {\n    $0\n},"),
+					SortText:   new(string(ls.SortBelow(ls.ObjectLiteralPropertySortText(ls.SortTextLocationPriority, "method")))),
 					Data: &lsproto.CompletionItemData{
 						Source: "ObjectLiteralMethodSnippet/",
 					},
-					InsertTextFormat:	new(lsproto.InsertTextFormatSnippet),
+					InsertTextFormat: new(lsproto.InsertTextFormatSnippet),
 					LabelDetails: &lsproto.CompletionItemLabelDetails{
 						Detail: new("(x)"),
 					},
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{IncludeCompletionsWithObjectLiteralMethodSnippets: core.TSTrue},
+		UserPreferences: &lsutil.UserPreferences{IncludeCompletionsWithObjectLiteralMethodSnippets: core.TSTrue},
 	})
 }

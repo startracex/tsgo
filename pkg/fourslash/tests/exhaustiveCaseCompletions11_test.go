@@ -25,18 +25,18 @@ switch (u) {
 	}), content)
 	defer done()
 	f.VerifyCompletions(t, "1", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:			"case \"$1\": ...",
-					InsertText:		new("case \"\\$1\":$1\ncase \"2\":$2"),
-					InsertTextFormat:	new(lsproto.InsertTextFormatSnippet),
-					SortText:		new(string(ls.SortTextGlobalsOrKeywords)),
+					Label:            "case \"$1\": ...",
+					InsertText:       new("case \"\\$1\":$1\ncase \"2\":$2"),
+					InsertTextFormat: new(lsproto.InsertTextFormatSnippet),
+					SortText:         new(string(ls.SortTextGlobalsOrKeywords)),
 				},
 			},
 		},

@@ -25,36 +25,36 @@ partialFoo({ /*1*/ });`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "1", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"a_a?",
-					InsertText:	new("a_a"),
-					FilterText:	new("a_a"),
-					SortText:	new(string(ls.SortTextOptionalMember)),
+					Label:      "a_a?",
+					InsertText: new("a_a"),
+					FilterText: new("a_a"),
+					SortText:   new(string(ls.SortTextOptionalMember)),
 				},
 				&lsproto.CompletionItem{
-					Label:		"a_b?",
-					InsertText:	new("a_b"),
-					FilterText:	new("a_b"),
-					SortText:	new(string(ls.SortTextOptionalMember)),
+					Label:      "a_b?",
+					InsertText: new("a_b"),
+					FilterText: new("a_b"),
+					SortText:   new(string(ls.SortTextOptionalMember)),
 				},
 				&lsproto.CompletionItem{
-					Label:		"a_c?",
-					InsertText:	new("a_c"),
-					FilterText:	new("a_c"),
-					SortText:	new(string(ls.SortTextOptionalMember)),
+					Label:      "a_c?",
+					InsertText: new("a_c"),
+					FilterText: new("a_c"),
+					SortText:   new(string(ls.SortTextOptionalMember)),
 				},
 				&lsproto.CompletionItem{
-					Label:		"b_a?",
-					InsertText:	new("b_a"),
-					FilterText:	new("b_a"),
-					SortText:	new(string(ls.SortTextOptionalMember)),
+					Label:      "b_a?",
+					InsertText: new("b_a"),
+					FilterText: new("b_a"),
+					SortText:   new(string(ls.SortTextOptionalMember)),
 				},
 			},
 		},

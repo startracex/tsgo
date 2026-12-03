@@ -23,22 +23,22 @@ import (
 // RenameInfo represents the result of a rename validation check.
 // It is used by the `textDocument/prepareRename` LSP handler.
 type RenameInfo struct {
-	CanRename		bool
-	LocalizedErrorMessage	string
-	DisplayName		string
-	TriggerSpan		lsproto.Range
-	FileToRename		tspath.RootedPath
-	NewFileName		tspath.RootedPath
+	CanRename             bool
+	LocalizedErrorMessage string
+	DisplayName           string
+	TriggerSpan           lsproto.Range
+	FileToRename          tspath.RootedPath
+	NewFileName           tspath.RootedPath
 }
 
 type mappedRenameEdit struct {
-	uri	lsproto.DocumentUri
-	edit	*lsproto.TextEdit
+	uri  lsproto.DocumentUri
+	edit *lsproto.TextEdit
 }
 
 type renameEditKey struct {
-	uri		lsproto.DocumentUri
-	textRange	lsproto.Range
+	uri       lsproto.DocumentUri
+	textRange lsproto.Range
 }
 
 func deduplicateRenameEdits(mappedEdits []mappedRenameEdit) (map[lsproto.DocumentUri][]*lsproto.TextEdit, bool) {
@@ -69,10 +69,10 @@ func (l *LanguageService) ProvideRename(ctx context.Context, params *lsproto.Ren
 		orchestrator,
 		(*LanguageService).symbolAndEntriesToRename,
 		combineRenameResponse,
-		true,	/*isRename*/
-		false,	/*implementations*/
+		true,  /*isRename*/
+		false, /*implementations*/
 		symbolEntryTransformOptions{},
-		nil,	/*defaultProjectData*/
+		nil, /*defaultProjectData*/
 	)
 }
 
@@ -130,8 +130,8 @@ func (l *LanguageService) symbolAndEntriesToRename(ctx context.Context, params *
 			continue
 		}
 		textEdit := &lsproto.TextEdit{
-			Range:		rng,
-			NewText:	l.getTextForRename(data.OriginalNode, entry, params.NewName, ch, quotePreference, useAliasesForRename),
+			Range:   rng,
+			NewText: l.getTextForRename(data.OriginalNode, entry, params.NewName, ch, quotePreference, useAliasesForRename),
 		}
 		mappedEdits = append(mappedEdits, mappedRenameEdit{uri: uri, edit: textEdit})
 	}
@@ -335,11 +335,11 @@ func (l *LanguageService) getRenameInfoForModule(ctx context.Context, newName st
 		return RenameInfo{}, false
 	}
 	return RenameInfo{
-		CanRename:	true,
-		DisplayName:	specifier.Text()[indexAfterLastSlash:],
-		TriggerSpan:	triggerSpan,
-		FileToRename:	displayName,
-		NewFileName:	newFileName,
+		CanRename:    true,
+		DisplayName:  specifier.Text()[indexAfterLastSlash:],
+		TriggerSpan:  triggerSpan,
+		FileToRename: displayName,
+		NewFileName:  newFileName,
 	}, true
 }
 
@@ -438,8 +438,8 @@ func getQuoteFromPreference(quotePreference lsutil.QuotePreference) string {
 
 func getRenameInfoError(ctx context.Context, message *diagnostics.Message) RenameInfo {
 	return RenameInfo{
-		CanRename:		false,
-		LocalizedErrorMessage:	message.Localize(locale.FromContext(ctx)),
+		CanRename:             false,
+		LocalizedErrorMessage: message.Localize(locale.FromContext(ctx)),
 	}
 }
 
@@ -456,8 +456,8 @@ func getRenameInfoSuccess(node *ast.Node, sourceFile *ast.SourceFile, displayNam
 		return RenameInfo{CanRename: false}
 	}
 	return RenameInfo{
-		CanRename:	true,
-		DisplayName:	displayName,
-		TriggerSpan:	triggerSpan,
+		CanRename:   true,
+		DisplayName: displayName,
+		TriggerSpan: triggerSpan,
 	}
 }

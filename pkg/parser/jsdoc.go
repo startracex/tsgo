@@ -39,7 +39,7 @@ func parseJSDocForNode(sourceFile *ast.SourceFile, node *ast.Node) []*ast.Node {
 type jsdocState int32
 
 const (
-	jsdocStateBeginningOfLine	jsdocState	= iota
+	jsdocStateBeginningOfLine jsdocState = iota
 	jsdocStateSawAsterisk
 	jsdocStateSavingComments
 	jsdocStateSavingBackticks
@@ -48,7 +48,7 @@ const (
 type propertyLikeParse int32
 
 const (
-	propertyLikeParseProperty	propertyLikeParse	= 1 << iota
+	propertyLikeParseProperty propertyLikeParse = 1 << iota
 	propertyLikeParseParameter
 	propertyLikeParseCallbackParameter
 )
@@ -350,7 +350,7 @@ loop:
 		}
 	}
 
-	p.jsdocCommentsSpace = comments[:0]	// Reuse this slice for further parses
+	p.jsdocCommentsSpace = comments[:0] // Reuse this slice for further parses
 	if commentsPos == -1 {
 		commentsPos = p.scanner.TokenFullStart()
 	}
@@ -546,7 +546,7 @@ func (p *Parser) parseTrailingTagComments(pos int, end int, margin int, indentTe
 func (p *Parser) parseTagComments(indent int, initialMargin *string) *ast.NodeList {
 	commentsPos := p.nodePos()
 	comments := p.jsdocTagCommentsSpace
-	p.jsdocTagCommentsSpace = nil	// !!! can parseTagComments call itself?
+	p.jsdocTagCommentsSpace = nil // !!! can parseTagComments call itself?
 	parts := p.jsdocTagCommentsPartsSpace
 	p.jsdocTagCommentsPartsSpace = nil
 	linkEnd := -1
@@ -725,7 +725,7 @@ func (p *Parser) parseJSDocLink(start int) *ast.Node {
 	var text []string
 	for p.token != ast.KindCloseBraceToken && p.token != ast.KindNewLineTrivia && p.token != ast.KindEndOfFile {
 		text = append(text, p.scanner.TokenText())
-		p.nextTokenJSDoc()	// Couldn't this be nextTokenCommentJSDoc?
+		p.nextTokenJSDoc() // Couldn't this be nextTokenCommentJSDoc?
 	}
 	var create *ast.Node
 	switch linkType {
@@ -850,7 +850,7 @@ func (p *Parser) parseParameterOrPropertyTag(start int, tagName *ast.IdentifierN
 		typeExpression = nestedTypeLiteral
 		isNameFirst = true
 	}
-	var result *ast.Node	/* JSDocPropertyTag | JSDocParameterTag */
+	var result *ast.Node /* JSDocPropertyTag | JSDocParameterTag */
 	kind := core.IfElse(target == propertyLikeParseProperty, ast.KindJSDocPropertyTag, ast.KindJSDocParameterTag)
 	result = p.factory.NewJSDocParameterOrPropertyTag(kind, tagName, name, isBracketed, typeExpression, isNameFirst, comment)
 	return p.finishNode(result, start)
@@ -993,10 +993,10 @@ func (p *Parser) parseJSDocTypeNameWithNamespace(nested bool) *ast.Node {
 	if p.parseOptionalJsdoc(ast.KindDotToken) {
 		body := p.parseJSDocTypeNameWithNamespace(true /*nested*/)
 		jsDocNamespaceNode := p.factory.NewModuleDeclaration(
-			nil,				/*modifiers*/
-			ast.KindNamespaceKeyword,	/*keyword*/
+			nil,                      /*modifiers*/
+			ast.KindNamespaceKeyword, /*keyword*/
 			typeNameOrNamespaceName,
-			nil,	/*attributes*/
+			nil, /*attributes*/
 			body,
 		)
 		if nested {
@@ -1089,7 +1089,7 @@ func (p *Parser) parseTypedefTag(start int, tagName *ast.IdentifierNode, indent 
 
 	typedefTag := p.finishNodeWithEnd(p.factory.NewJSDocTypedefTag(tagName, typeExpression, fullName, comment), start, end)
 	if typeExpression != nil {
-		typeExpression.Parent = typedefTag	// forcibly overwrite parent potentially set by inner type expression parse
+		typeExpression.Parent = typedefTag // forcibly overwrite parent potentially set by inner type expression parse
 	}
 	return typedefTag
 }
@@ -1275,7 +1275,7 @@ func (p *Parser) parseTemplateTagTypeParameter() *ast.Node {
 
 func (p *Parser) parseTemplateTagTypeParameters() *ast.TypeParameterList {
 	typeParameters := ast.TypeParameterList{}
-	for ok := true; ok; ok = p.parseOptionalJsdoc(ast.KindCommaToken) {	// do-while loop
+	for ok := true; ok; ok = p.parseOptionalJsdoc(ast.KindCommaToken) { // do-while loop
 		p.skipWhitespace()
 		node := p.parseTemplateTagTypeParameter()
 		if node != nil {

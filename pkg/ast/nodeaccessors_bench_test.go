@@ -12,10 +12,10 @@ import (
 )
 
 var (
-	accessorName		*ast.Node
-	accessorModifiers	*ast.ModifierList
-	accessorDeclaration	*ast.DeclarationBase
-	accessorLocals		*ast.LocalsContainerBase
+	accessorName        *ast.Node
+	accessorModifiers   *ast.ModifierList
+	accessorDeclaration *ast.DeclarationBase
+	accessorLocals      *ast.LocalsContainerBase
 )
 
 func BenchmarkNodeAccessors(b *testing.B) {
@@ -25,8 +25,8 @@ func BenchmarkNodeAccessors(b *testing.B) {
 			fileName := tspath.ToRootedFilePath(f.Path(), "/")
 			path := osvfs.FS().CaseSensitivity().PathKey(tspath.RootedPath(fileName))
 			sourceFile := parser.ParseSourceFile(ast.SourceFileParseOptions{
-				FileName:	fileName,
-				PathKey:	path,
+				FileName: fileName,
+				PathKey:  path,
 			}, f.ReadFile(b), core.GetScriptKindFromFileName(fileName))
 			benchmarkNodeAccessors(b, sourceFile.AsNode())
 		})

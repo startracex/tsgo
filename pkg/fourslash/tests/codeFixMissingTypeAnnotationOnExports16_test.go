@@ -23,7 +23,7 @@ export const { x: a , y: { [foo3()]: {dd: e} } } = foo();`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Extract binding expressions to variable",
+		Description: "Extract binding expressions to variable",
 		NewFileContent: `function foo() {
     return { x: 1, y: {42: {dd: "45"}, b: 2} };
 }
@@ -34,6 +34,6 @@ const dest = foo();
 export const a: number = dest.x;
 const _a = foo3();
 export const e: string = (dest.y)[_a].dd;`,
-		Index:	0,
+		Index: 0,
 	})
 }

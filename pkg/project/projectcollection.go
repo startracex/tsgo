@@ -13,33 +13,33 @@ import (
 )
 
 type ProjectCollection struct {
-	caseSensitivity		tspath.CaseSensitivity
-	configFileRegistry	*ConfigFileRegistry
+	caseSensitivity    tspath.CaseSensitivity
+	configFileRegistry *ConfigFileRegistry
 	// fileDefaultProjects is a map of file paths to the ID of the default project
 	// for that file. This map
 	// contains quick lookups for only the associations discovered during the latest
 	// snapshot update.
-	fileDefaultProjects	map[tspath.PathKey]ID
+	fileDefaultProjects map[tspath.PathKey]ID
 	// configuredProjects is the set of loaded projects associated with a tsconfig
 	// file, keyed by the config file path.
-	configuredProjects	map[ConfiguredProjectID]*Project
+	configuredProjects map[ConfiguredProjectID]*Project
 	// syntheticProjects contains synthetic projects created explicitly through the API.
-	syntheticProjects	map[SyntheticProjectID]*Project
+	syntheticProjects map[SyntheticProjectID]*Project
 	// openFiles is the set of open file paths associated with the snapshot that owns
 	// this project collection.
-	openFiles	collections.Set[tspath.PathKey]
+	openFiles collections.Set[tspath.PathKey]
 	// inferredProject is a fallback project that is used when no configured
 	// project can be found for an open file.
-	inferredProject	*Project
+	inferredProject *Project
 	// apiState tracks the projects and files that API clients have explicitly
 	// opened so they are kept loaded across snapshots.
-	apiState	APIState
+	apiState APIState
 
-	openConfiguredProjectsOnce	sync.Once
-	openConfiguredProjects		*collections.Set[ConfiguredProjectID]
+	openConfiguredProjectsOnce sync.Once
+	openConfiguredProjects     *collections.Set[ConfiguredProjectID]
 
-	projectsByHandleOnce	sync.Once
-	projectsByHandle	map[Handle]*Project
+	projectsByHandleOnce sync.Once
+	projectsByHandle     map[Handle]*Project
 }
 
 // APIState tracks the projects and files that API clients have explicitly opened.
@@ -49,17 +49,17 @@ type APIState struct {
 	// openProjects is the ref-counted set of projects to keep open for API
 	// clients, keyed by config file path. The value is the number of outstanding
 	// API opens.
-	openProjects	map[tspath.PathKey]int
+	openProjects map[tspath.PathKey]int
 	// openFiles is the ref-counted set of files to keep open for API clients,
 	// keyed by file path. Files with no configured project are loaded into the
 	// inferred project.
-	openFiles	map[tspath.PathKey]apiOpenedFile
+	openFiles map[tspath.PathKey]apiOpenedFile
 }
 
 func (s APIState) clone() APIState {
 	return APIState{
-		openProjects:	maps.Clone(s.openProjects),
-		openFiles:	maps.Clone(s.openFiles),
+		openProjects: maps.Clone(s.openProjects),
+		openFiles:    maps.Clone(s.openFiles),
 	}
 }
 
@@ -69,11 +69,11 @@ func (s APIState) equals(other APIState) bool {
 
 // apiOpenedFile tracks a file kept open by API clients along with its ref count.
 type apiOpenedFile struct {
-	fileName	tspath.RootedFilePath
-	refCount	int
+	fileName tspath.RootedFilePath
+	refCount int
 }
 
-func (c *ProjectCollection) ConfigFileRegistry() *ConfigFileRegistry	{ return c.configFileRegistry }
+func (c *ProjectCollection) ConfigFileRegistry() *ConfigFileRegistry { return c.configFileRegistry }
 
 func (c *ProjectCollection) ConfiguredProject(path tspath.PathKey) *Project {
 	return c.configuredProjects[ConfiguredProjectIDFromPathKey(path)]
@@ -243,10 +243,10 @@ func (c *ProjectCollection) GetDefaultProject(path tspath.PathKey) *Project {
 	}
 
 	var (
-		containingProjects				[]*Project
-		firstConfiguredProject				*Project
-		firstNonSourceOfProjectReferenceRedirect	*Project
-		multipleDirectInclusions			bool
+		containingProjects                       []*Project
+		firstConfiguredProject                   *Project
+		firstNonSourceOfProjectReferenceRedirect *Project
+		multipleDirectInclusions                 bool
 	)
 	for _, p := range c.ConfiguredProjects() {
 		if p.containsFile(path) {
@@ -353,14 +353,14 @@ func (c *ProjectCollection) findDefaultConfiguredProjectWorker(path tspath.PathK
 // clone creates a shallow copy of the project collection.
 func (c *ProjectCollection) clone() *ProjectCollection {
 	return &ProjectCollection{
-		caseSensitivity:	c.caseSensitivity,
-		configFileRegistry:	c.configFileRegistry,
-		configuredProjects:	c.configuredProjects,
-		syntheticProjects:	c.syntheticProjects,
-		openFiles:		c.openFiles,
-		inferredProject:	c.inferredProject,
-		fileDefaultProjects:	c.fileDefaultProjects,
-		apiState:		c.apiState,
+		caseSensitivity:     c.caseSensitivity,
+		configFileRegistry:  c.configFileRegistry,
+		configuredProjects:  c.configuredProjects,
+		syntheticProjects:   c.syntheticProjects,
+		openFiles:           c.openFiles,
+		inferredProject:     c.inferredProject,
+		fileDefaultProjects: c.fileDefaultProjects,
+		apiState:            c.apiState,
 	}
 }
 
@@ -376,10 +376,10 @@ func findDefaultConfiguredProjectFromProgramInclusion(
 	getProject func(tspath.PathKey) *Project,
 ) (result tspath.PathKey, multipleCandidates bool) {
 	var (
-		containingProjects				[]tspath.PathKey
-		firstConfiguredProject				tspath.PathKey
-		firstNonSourceOfProjectReferenceRedirect	tspath.PathKey
-		multipleDirectInclusions			bool
+		containingProjects                       []tspath.PathKey
+		firstConfiguredProject                   tspath.PathKey
+		firstNonSourceOfProjectReferenceRedirect tspath.PathKey
+		multipleDirectInclusions                 bool
 	)
 
 	for _, projectPath := range projectPaths {

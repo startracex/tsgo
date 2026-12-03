@@ -63,12 +63,12 @@ import source l from "lib";
 import source m from "lib";
 `
 	for _, test := range []struct {
-		name		string
-		content		string
-		expected	string
+		name     string
+		content  string
+		expected string
 	}{
 		{
-			name:	"case insensitive bindings",
+			name: "case insensitive bindings",
 			content: `import { b, D } from "B";
 import "a";
 import source C from "lib";
@@ -79,7 +79,7 @@ import source a from "lib";
 import source C from "lib";`,
 		},
 		{
-			name:	"case sensitive bindings",
+			name: "case sensitive bindings",
 			content: `import { D, b } from "a";
 import "B";
 import source a from "lib";
@@ -90,14 +90,14 @@ import source C from "lib";
 import source a from "lib";`,
 		},
 		{
-			name:	"no named imports",
+			name: "no named imports",
 			content: `import source a from "lib";
 import source B from "lib";`,
 			expected: `import source B from "lib";
 import source a from "lib";`,
 		},
 		{
-			name:	"mixed import kinds",
+			name: "mixed import kinds",
 			content: `import { n } from "lib";
 ` + imports + `import * as o from "lib";
 import type { T } from "lib";`,

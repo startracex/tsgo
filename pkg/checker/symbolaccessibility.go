@@ -21,7 +21,7 @@ func (c *Checker) IsValueSymbolAccessible(symbol *ast.Symbol, enclosingDeclarati
 }
 
 func (c *Checker) IsSymbolAccessibleByFlags(symbol *ast.Symbol, enclosingDeclaration *ast.Node, flags ast.SymbolFlags) bool {
-	access := c.isSymbolAccessibleWorker(symbol, enclosingDeclaration, flags /*shouldComputeAliasesToMakeVisible*/, false /*allowModules*/, false)	// TODO: Strada bug? Why is this allowModules: false?
+	access := c.isSymbolAccessibleWorker(symbol, enclosingDeclaration, flags /*shouldComputeAliasesToMakeVisible*/, false /*allowModules*/, false) // TODO: Strada bug? Why is this allowModules: false?
 	return access.Accessibility == printer.SymbolAccessibilityAccessible
 }
 
@@ -95,9 +95,9 @@ func (c *Checker) IsAnySymbolAccessible(symbols []*ast.Symbol, enclosingDeclarat
 			moduleName = c.symbolToStringEx(hadAccessibleChain, enclosingDeclaration, ast.SymbolFlagsNamespace, SymbolFormatFlagsAllowAnyNodeKind)
 		}
 		return &printer.SymbolAccessibilityResult{
-			Accessibility:		printer.SymbolAccessibilityNotAccessible,
-			ErrorSymbolName:	c.symbolToStringEx(initialSymbol, enclosingDeclaration, meaning, SymbolFormatFlagsAllowAnyNodeKind),
-			ErrorModuleName:	moduleName,
+			Accessibility:   printer.SymbolAccessibilityNotAccessible,
+			ErrorSymbolName: c.symbolToStringEx(initialSymbol, enclosingDeclaration, meaning, SymbolFormatFlagsAllowAnyNodeKind),
+			ErrorModuleName: moduleName,
 		}
 	}
 	return nil
@@ -214,9 +214,9 @@ func (c *Checker) getAlternativeContainingModules(symbol *ast.Symbol, enclosingD
 }
 
 type externalModuleContainerIndex struct {
-	complete		bool
-	containersByTarget	map[*ast.Symbol][]*ast.Symbol
-	moduleOrder		map[*ast.Symbol]int
+	complete           bool
+	containersByTarget map[*ast.Symbol][]*ast.Symbol
+	moduleOrder        map[*ast.Symbol]int
 }
 
 func (index *externalModuleContainerIndex) add(target *ast.Symbol, container *ast.Symbol) {
@@ -252,8 +252,8 @@ func (c *Checker) getExternalModuleContainers(symbol *ast.Symbol) []*ast.Symbol 
 
 func (c *Checker) buildExternalModuleContainerIndex() {
 	index := &externalModuleContainerIndex{
-		containersByTarget:	make(map[*ast.Symbol][]*ast.Symbol),
-		moduleOrder:		make(map[*ast.Symbol]int, len(c.program.SourceFiles())),
+		containersByTarget: make(map[*ast.Symbol][]*ast.Symbol),
+		moduleOrder:        make(map[*ast.Symbol]int, len(c.program.SourceFiles())),
 	}
 	c.externalModuleContainers = index
 	for _, file := range c.program.SourceFiles() {
@@ -426,7 +426,7 @@ func (c *Checker) getAliasForSymbolInContainer(container *ast.Symbol, symbol *as
 		}
 	}
 	if len(candidates) > 0 {
-		c.sortSymbols(candidates)	// _must_ sort exports for stable results - symbol table is randomly iterated
+		c.sortSymbols(candidates) // _must_ sort exports for stable results - symbol table is randomly iterated
 		return candidates[0]
 	}
 	return nil
@@ -451,11 +451,11 @@ func (c *Checker) GetAccessibleSymbolChain(
 }
 
 type accessibleSymbolChainContext struct {
-	symbol			*ast.Symbol
-	enclosingDeclaration	*ast.Node
-	meaning			ast.SymbolFlags
-	useOnlyExternalAliasing	bool
-	visitedSymbolTablesMap	map[ast.SymbolId]map[symbolTableID]struct{}
+	symbol                  *ast.Symbol
+	enclosingDeclaration    *ast.Node
+	meaning                 ast.SymbolFlags
+	useOnlyExternalAliasing bool
+	visitedSymbolTablesMap  map[ast.SymbolId]map[symbolTableID]struct{}
 }
 
 // symbolTableID uniquely identifies a symbol table by encoding its source.
@@ -466,14 +466,14 @@ type symbolTableID uint64
 const stKindShift = 61
 
 const (
-	stKindLocals	symbolTableID	= iota << stKindShift
+	stKindLocals symbolTableID = iota << stKindShift
 	stKindExports
 	stKindMembers
 	stKindGlobals
-	stKindResolvedExports	// resolved/derived exports from getExportsOfSymbol, distinct from raw sym.Exports
+	stKindResolvedExports // resolved/derived exports from getExportsOfSymbol, distinct from raw sym.Exports
 
 	// stKindMask extracts the kind bits from a symbolTableID.
-	stKindMask	symbolTableID	= ^symbolTableID(1<<stKindShift - 1)
+	stKindMask symbolTableID = ^symbolTableID(1<<stKindShift - 1)
 )
 
 func symbolTableIDFromLocals(node *ast.Node) symbolTableID {
@@ -928,18 +928,18 @@ func (c *Checker) isSymbolAccessibleWorker(symbol *ast.Symbol, enclosingDeclarat
 			if symbolExternalModule != enclosingExternalModule {
 				// name from different external module that is not visible
 				return printer.SymbolAccessibilityResult{
-					Accessibility:		printer.SymbolAccessibilityCannotBeNamed,
-					ErrorSymbolName:	c.symbolToStringEx(symbol, enclosingDeclaration, meaning, SymbolFormatFlagsAllowAnyNodeKind),
-					ErrorModuleName:	c.symbolToString(symbolExternalModule),
-					ErrorNode:		core.IfElse(ast.IsInJSFile(enclosingDeclaration), enclosingDeclaration, nil),
+					Accessibility:   printer.SymbolAccessibilityCannotBeNamed,
+					ErrorSymbolName: c.symbolToStringEx(symbol, enclosingDeclaration, meaning, SymbolFormatFlagsAllowAnyNodeKind),
+					ErrorModuleName: c.symbolToString(symbolExternalModule),
+					ErrorNode:       core.IfElse(ast.IsInJSFile(enclosingDeclaration), enclosingDeclaration, nil),
 				}
 			}
 		}
 
 		// Just a local name that is not accessible
 		return printer.SymbolAccessibilityResult{
-			Accessibility:		printer.SymbolAccessibilityNotAccessible,
-			ErrorSymbolName:	c.symbolToStringEx(symbol, enclosingDeclaration, meaning, SymbolFormatFlagsAllowAnyNodeKind),
+			Accessibility:   printer.SymbolAccessibilityNotAccessible,
+			ErrorSymbolName: c.symbolToStringEx(symbol, enclosingDeclaration, meaning, SymbolFormatFlagsAllowAnyNodeKind),
 		}
 	}
 

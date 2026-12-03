@@ -21,13 +21,13 @@ export class C {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Add annotation of type 'number'",
+		Description: "Add annotation of type 'number'",
 		NewFileContent: `const a = 42;
 const b = 42;
 export class C {
   //making sure comments are not changed
   property: number =a+b; // comment should stay here
 }`,
-		Index:	0,
+		Index: 0,
 	})
 }

@@ -35,29 +35,29 @@ export function [|fromB|]() {}
 
 	f.VerifyWorkspaceSymbol(t, []*fourslash.VerifyWorkspaceSymbolCase{
 		{
-			Pattern:	"from",
-			Preferences:	&allOpenProjects,
+			Pattern:     "from",
+			Preferences: &allOpenProjects,
 			Exact: new([]*lsproto.SymbolInformation{
 				{
-					Name:		"fromA",
-					Kind:		lsproto.SymbolKindFunction,
-					Location:	f.Ranges()[0].LSLocation(),
+					Name:     "fromA",
+					Kind:     lsproto.SymbolKindFunction,
+					Location: f.Ranges()[0].LSLocation(),
 				},
 				{
-					Name:		"fromB",
-					Kind:		lsproto.SymbolKindFunction,
-					Location:	f.Ranges()[1].LSLocation(),
+					Name:     "fromB",
+					Kind:     lsproto.SymbolKindFunction,
+					Location: f.Ranges()[1].LSLocation(),
 				},
 			}),
 		},
 		{
-			Pattern:	"from",
-			Preferences:	&currentProject,
+			Pattern:     "from",
+			Preferences: &currentProject,
 			Exact: new([]*lsproto.SymbolInformation{
 				{
-					Name:		"fromA",
-					Kind:		lsproto.SymbolKindFunction,
-					Location:	f.Ranges()[0].LSLocation(),
+					Name:     "fromA",
+					Kind:     lsproto.SymbolKindFunction,
+					Location: f.Ranges()[0].LSLocation(),
 				},
 			}),
 		},

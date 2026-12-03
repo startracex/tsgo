@@ -9,27 +9,27 @@ import (
 )
 
 type InferenceKey struct {
-	source		TypeId
-	target		TypeId
-	priority	InferencePriority
-	contravariant	bool
-	bivariant	bool
+	source        TypeId
+	target        TypeId
+	priority      InferencePriority
+	contravariant bool
+	bivariant     bool
 }
 
 type InferenceState struct {
-	inferences		[]*InferenceInfo
-	originalSource		*Type
-	originalTarget		*Type
-	priority		InferencePriority
-	inferencePriority	InferencePriority
-	contravariant		bool
-	bivariant		bool
-	expandingFlags		ExpandingFlags
-	propagationType		*Type
-	visited			clearableMap[InferencePriority]
-	sourceStack		[]*Type
-	targetStack		[]*Type
-	next			*InferenceState
+	inferences        []*InferenceInfo
+	originalSource    *Type
+	originalTarget    *Type
+	priority          InferencePriority
+	inferencePriority InferencePriority
+	contravariant     bool
+	bivariant         bool
+	expandingFlags    ExpandingFlags
+	propagationType   *Type
+	visited           clearableMap[InferencePriority]
+	sourceStack       []*Type
+	targetStack       []*Type
+	next              *InferenceState
 }
 
 func (c *Checker) getInferenceState() *InferenceState {
@@ -44,11 +44,11 @@ func (c *Checker) getInferenceState() *InferenceState {
 func (c *Checker) putInferenceState(n *InferenceState) {
 	n.visited.clear()
 	*n = InferenceState{
-		inferences:	n.inferences[:0],
-		visited:	n.visited,
-		sourceStack:	n.sourceStack[:0],
-		targetStack:	n.targetStack[:0],
-		next:		c.freeinferenceState,
+		inferences:  n.inferences[:0],
+		visited:     n.visited,
+		sourceStack: n.sourceStack[:0],
+		targetStack: n.targetStack[:0],
+		next:        c.freeinferenceState,
 	}
 	c.freeinferenceState = n
 }
@@ -345,8 +345,8 @@ func (c *Checker) inferFromContravariantTypesIfStrictFunctionTypes(n *InferenceS
 // between the same pair of types.
 func (c *Checker) invokeOnce(n *InferenceState, source *Type, target *Type, action func(c *Checker, n *InferenceState, source *Type, target *Type)) {
 	key := CacheHashKey{
-		Lo:	uint64(source.id)<<32 | uint64(target.id),
-		Hi:	uint64(uint32(n.priority))<<2 | uint64(core.IfElse(n.contravariant, 2, 0)) | uint64(core.IfElse(n.bivariant, 1, 0)),
+		Lo: uint64(source.id)<<32 | uint64(target.id),
+		Hi: uint64(uint32(n.priority))<<2 | uint64(core.IfElse(n.contravariant, 2, 0)) | uint64(core.IfElse(n.bivariant, 1, 0)),
 	}
 	if status, ok := n.visited.get(key); ok {
 		n.inferencePriority = min(n.inferencePriority, status)
@@ -422,7 +422,7 @@ func compareTypesAndDepth(t1, t2 *Type) int {
 	d1 := getTypeDepth(t1, 3)
 	d2 := getTypeDepth(t2, 3)
 	if d1 != d2 {
-		return d2 - d1	// Largest depth sorts first
+		return d2 - d1 // Largest depth sorts first
 	}
 	return CompareTypes(t1, t2)
 }
@@ -564,10 +564,11 @@ func (c *Checker) inferToMultipleTypesWithPriority(n *InferenceState, source *Ty
 
 func (c *Checker) inferToConditionalType(n *InferenceState, source *Type, target *Type) {
 	if source.flags&TypeFlagsConditional != 0 {
-		c.inferFromTypes(n, getNonDistributedTypeParameter(source.AsConditionalType().checkType), target.AsConditionalType().checkType)
-		c.inferFromTypes(n, getNonDistributedTypeParameter(source.AsConditionalType().extendsType), target.AsConditionalType().extendsType)
-		c.inferFromTypes(n, getNonDistributedTypeParameter(c.getTrueTypeFromConditionalType(source)), c.getTrueTypeFromConditionalType(target))
-		c.inferFromTypes(n, getNonDistributedTypeParameter(c.getFalseTypeFromConditionalType(source)), c.getFalseTypeFromConditionalType(target))
+		source := c.getNonDistributedConditionalType(source)
+		c.inferFromTypes(n, source.AsConditionalType().checkType, target.AsConditionalType().checkType)
+		c.inferFromTypes(n, source.AsConditionalType().extendsType, target.AsConditionalType().extendsType)
+		c.inferFromTypes(n, c.getTrueTypeFromConditionalType(source), c.getTrueTypeFromConditionalType(target))
+		c.inferFromTypes(n, c.getFalseTypeFromConditionalType(source), c.getFalseTypeFromConditionalType(target))
 	} else {
 		targetTypes := []*Type{c.getTrueTypeFromConditionalType(target), c.getFalseTypeFromConditionalType(target)}
 		c.inferToMultipleTypesWithPriority(n, source, targetTypes, target.flags, core.IfElse(n.contravariant, InferencePriorityContravariantConditional, 0))
@@ -1288,10 +1289,10 @@ func (c *Checker) cloneInferredPartOfContext(n *InferenceContext) *InferenceCont
 
 func (c *Checker) newInferenceContextWorker(inferences []*InferenceInfo, signature *Signature, flags InferenceFlags, compareTypes TypeComparer) *InferenceContext {
 	n := &InferenceContext{
-		inferences:	inferences,
-		signature:	signature,
-		flags:		flags,
-		compareTypes:	compareTypes,
+		inferences:   inferences,
+		signature:    signature,
+		flags:        flags,
+		compareTypes: compareTypes,
 	}
 	n.mapper = c.initInferenceTypeMapper(&n.mapperStorage[0], n, true /*fixing*/)
 	n.nonFixingMapper = c.initInferenceTypeMapper(&n.mapperStorage[1], n, false /*fixing*/)
@@ -1646,14 +1647,14 @@ func newInferenceInfo(typeParameter *Type) *InferenceInfo {
 
 func cloneInferenceInfo(info *InferenceInfo) *InferenceInfo {
 	return &InferenceInfo{
-		typeParameter:		info.typeParameter,
-		candidates:		slices.Clone(info.candidates),
-		contraCandidates:	slices.Clone(info.contraCandidates),
-		inferredType:		info.inferredType,
-		priority:		info.priority,
-		topLevel:		info.topLevel,
-		isFixed:		info.isFixed,
-		impliedArity:		info.impliedArity,
+		typeParameter:    info.typeParameter,
+		candidates:       slices.Clone(info.candidates),
+		contraCandidates: slices.Clone(info.contraCandidates),
+		inferredType:     info.inferredType,
+		priority:         info.priority,
+		topLevel:         info.topLevel,
+		isFixed:          info.isFixed,
+		impliedArity:     info.impliedArity,
 	}
 }
 

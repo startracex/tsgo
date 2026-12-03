@@ -20,13 +20,13 @@ func TestRebaseDoesNotMutateInputs(t *testing.T) {
 				sourceHost := vfstest.FromMap(map[string]string{"/host.ts": "old host"}, tspath.CaseSensitive)
 				targetHost := vfstest.FromMap(map[string]string{"/host.ts": "new host"}, tspath.CaseSensitive)
 				sourceParams := &RequestFileSystem{
-					Kind:	sourceKind,
+					Kind: sourceKind,
 					Files: map[string]string{
-						"/dir/source.ts":	"source",
-						"/dir/shared.ts":	"source shared",
+						"/dir/source.ts": "source",
+						"/dir/shared.ts": "source shared",
 					},
-					Symlinks:	map[string]RequestSymlink{"/alias.ts": {Target: "/dir/shared.ts"}},
-					RemovedPaths:	[]string{"/dir/removed"},
+					Symlinks:     map[string]RequestSymlink{"/alias.ts": {Target: "/dir/shared.ts"}},
+					RemovedPaths: []string{"/dir/removed"},
 				}
 				source, err := newRequestFileSystem(sourceParams, sourceHost, "/")
 				assert.NilError(t, err)
@@ -36,11 +36,11 @@ func TestRebaseDoesNotMutateInputs(t *testing.T) {
 				var expectedTarget vfs.FS = targetHost
 				if targetKind != "host" {
 					targetParams := &RequestFileSystem{
-						Kind:	targetKind,
+						Kind: targetKind,
 						Files: map[string]string{
-							"/dir/target.ts":		"target",
-							"/dir/shared.ts":		"target shared",
-							"/dir/removed/nested.ts":	"removed",
+							"/dir/target.ts":         "target",
+							"/dir/shared.ts":         "target shared",
+							"/dir/removed/nested.ts": "removed",
 						},
 						Directories: map[string]RequestDirectoryEntries{
 							"/dir": {Files: []string{"target.ts", "shared.ts"}, Directories: []string{"removed"}},

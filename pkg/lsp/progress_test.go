@@ -13,16 +13,16 @@ import (
 )
 
 type progressCall struct {
-	method	string	// "create", "begin", "report", "end"
-	token	string
-	title	string	// begin only
-	msg	string	// begin/report only
+	method string // "create", "begin", "report", "end"
+	token  string
+	title  string // begin only
+	msg    string // begin/report only
 }
 
 type fakeProgressReporter struct {
-	mu	sync.Mutex
-	calls	[]progressCall
-	ctx	context.Context
+	mu    sync.Mutex
+	calls []progressCall
+	ctx   context.Context
 }
 
 func (f *fakeProgressReporter) done() <-chan struct{} {

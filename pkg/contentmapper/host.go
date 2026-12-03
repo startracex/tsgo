@@ -15,7 +15,7 @@ import (
 type TransformErrorKind uint8
 
 const (
-	TransformErrorKindUnknown	TransformErrorKind	= iota
+	TransformErrorKindUnknown TransformErrorKind = iota
 	TransformErrorKindInitialize
 	TransformErrorKindProject
 	TransformErrorKindRequest
@@ -25,8 +25,8 @@ const (
 
 // TransformError reports a failure while preparing, requesting, or decoding a transform.
 type TransformError struct {
-	Kind	TransformErrorKind
-	err	error
+	Kind TransformErrorKind
+	err  error
 }
 
 // NewTransformError creates a transform error for the given stage and underlying error.
@@ -38,13 +38,13 @@ func (e *TransformError) Error() string {
 	return fmt.Sprintf("content mapper transform failed: %v", e.err)
 }
 
-func (e *TransformError) Unwrap() error	{ return e.err }
+func (e *TransformError) Unwrap() error { return e.err }
 
 // DiagnosticDirectiveErrorKind identifies why a diagnostic directive was rejected.
 type DiagnosticDirectiveErrorKind uint8
 
 const (
-	DiagnosticDirectiveErrorKindInvalidRange	DiagnosticDirectiveErrorKind	= iota
+	DiagnosticDirectiveErrorKindInvalidRange DiagnosticDirectiveErrorKind = iota
 	DiagnosticDirectiveErrorKindInvalidPolicy
 	DiagnosticDirectiveErrorKindExpectMissingUnusedDiagnostic
 	DiagnosticDirectiveErrorKindInvalidUnusedDiagnosticIndex
@@ -53,10 +53,10 @@ const (
 
 // DiagnosticDirectiveError reports an invalid diagnostic directive in a transform response.
 type DiagnosticDirectiveError struct {
-	Kind			DiagnosticDirectiveErrorKind
-	Index			int
-	SupplementalIndex	int
-	Policy			DiagnosticDirectivePolicy
+	Kind              DiagnosticDirectiveErrorKind
+	Index             int
+	SupplementalIndex int
+	Policy            DiagnosticDirectivePolicy
 }
 
 func (e *DiagnosticDirectiveError) Error() string {
@@ -76,7 +76,7 @@ func (e *InvalidVirtualExtensionError) Error() string {
 type ProjectErrorKind uint8
 
 const (
-	ProjectErrorKindMalformedResponse	ProjectErrorKind	= iota
+	ProjectErrorKindMalformedResponse ProjectErrorKind = iota
 	ProjectErrorKindMissingConfigIdentity
 	ProjectErrorKindNonAbsoluteWatchedFile
 	ProjectErrorKindUnexpectedConfigIdentity
@@ -109,7 +109,7 @@ func (e *ProjectError) Error() string {
 type InitializeErrorKind uint8
 
 const (
-	InitializeErrorKindProcessStart	InitializeErrorKind	= iota
+	InitializeErrorKindProcessStart InitializeErrorKind = iota
 	InitializeErrorKindProcessExit
 	InitializeErrorKindNoResponse
 	InitializeErrorKindInvalidResponse
@@ -121,14 +121,14 @@ const (
 
 // InitializeError reports an invalid or unsupported mapper initialize response.
 type InitializeError struct {
-	Kind			InitializeErrorKind
-	MapperName		string
-	Command			string
-	Detail			string
-	ExitCode		int
-	TimeoutSeconds		int
-	PositionEncoding	PositionEncoding
-	DiagnosticSource	string
+	Kind             InitializeErrorKind
+	MapperName       string
+	Command          string
+	Detail           string
+	ExitCode         int
+	TimeoutSeconds   int
+	PositionEncoding PositionEncoding
+	DiagnosticSource string
 }
 
 // SupplementalFileCollisionError reports a compiler-assigned supplemental filename that already exists.
@@ -166,97 +166,97 @@ func (e *InitializeError) Error() string {
 // Result is the outcome of transforming a content-mapped source file into virtual TypeScript.
 type Result struct {
 	// Text is the virtual TypeScript source text that is parsed into the program.
-	Text	string
+	Text string
 	// VirtualExtension determines how Text is parsed. Its module format must match the declaration
 	// output determined by OutputExtensions and the declaration's package.json scope.
-	VirtualExtension	string
+	VirtualExtension string
 	// Diagnostics are syntax errors in the original content.
-	Diagnostics	[]*ast.Diagnostic
+	Diagnostics []*ast.Diagnostic
 	// Mappings maps positions in Text back to the original content, so that diagnostics the compiler
 	// produces against the virtual text can be reported at their original locations. A successful
 	// transform must return a non-nil map; an empty map describes fully synthesized output.
-	Mappings	*spanmap.SpanMap
+	Mappings *spanmap.SpanMap
 	// DiagnosticDirectives control TypeScript diagnostics produced in virtual ranges.
-	DiagnosticDirectives	[]ast.MappedDiagnosticDirective
+	DiagnosticDirectives []ast.MappedDiagnosticDirective
 	// Supplemental contains additional unnamed outputs associated with the canonical result.
-	Supplemental	[]MappedResult
+	Supplemental []MappedResult
 }
 
 // MappedResult is one virtual source file and its mapping to the original input.
 type MappedResult struct {
-	Text			string
-	VirtualExtension	string
-	Mappings		*spanmap.SpanMap
-	DiagnosticDirectives	[]ast.MappedDiagnosticDirective
+	Text                 string
+	VirtualExtension     string
+	Mappings             *spanmap.SpanMap
+	DiagnosticDirectives []ast.MappedDiagnosticDirective
 }
 
 // Request carries the inputs for transforming one content-mapped source file.
 type Request struct {
 	// FileName is the content-mapped source file being transformed.
-	FileName	tspath.RootedFilePath
+	FileName tspath.RootedFilePath
 	// Content is the content-mapped source file's text.
-	Content	string
+	Content string
 }
 
 // ProjectSpec describes the project configuration visible to its content mappers.
 type ProjectSpec struct {
 	// ConfigFileName is the absolute project configuration file name, or empty for a project without one.
-	ConfigFileName	tspath.RootedFilePath
+	ConfigFileName tspath.RootedFilePath
 	// Mappers are the resolved content mapper entries configured for the project.
-	Mappers	[]*Mapper
+	Mappers []*Mapper
 	// CompilerOptions are the project's effective compiler options.
-	CompilerOptions	*core.CompilerOptions
+	CompilerOptions *core.CompilerOptions
 }
 
 type OptionPathSegment struct {
-	Property	string
-	Index		int
-	IsIndex		bool
+	Property string
+	Index    int
+	IsIndex  bool
 }
 
 type OptionDiagnostic struct {
-	Mapper		*Mapper
-	Path		[]OptionPathSegment
-	Source		string
-	Code		int32
-	MessageText	string
+	Mapper      *Mapper
+	Path        []OptionPathSegment
+	Source      string
+	Code        int32
+	MessageText string
 }
 
 // OperationTiming is the cumulative wall time and invocation count for one mapper operation.
 type OperationTiming struct {
-	Count		uint64
-	Duration	time.Duration
+	Count    uint64
+	Duration time.Duration
 }
 
 // MapperTimings is cumulative process and protocol activity for one resolved mapper identity.
 type MapperTimings struct {
-	Spawn		OperationTiming
-	Initialize	OperationTiming
-	OpenProject	OperationTiming
-	CloseProject	OperationTiming
-	Transform	OperationTiming
+	Spawn        OperationTiming
+	Initialize   OperationTiming
+	OpenProject  OperationTiming
+	CloseProject OperationTiming
+	Transform    OperationTiming
 }
 
 // Timings is a cumulative snapshot of content mapper process and protocol activity.
 type Timings struct {
-	Mappers		map[string]MapperTimings
-	RequestWait	time.Duration
+	Mappers     map[string]MapperTimings
+	RequestWait time.Duration
 }
 
 // Since returns the non-negative operation delta since previous.
 func (t Timings) Since(previous Timings) Timings {
 	result := Timings{
-		Mappers:	make(map[string]MapperTimings, len(t.Mappers)),
-		RequestWait:	max(t.RequestWait-previous.RequestWait, 0),
+		Mappers:     make(map[string]MapperTimings, len(t.Mappers)),
+		RequestWait: max(t.RequestWait-previous.RequestWait, 0),
 	}
 	for identity, current := range t.Mappers {
 		before := previous.Mappers[identity]
 		result.Mappers[identity] = MapperTimings{
-			Spawn:		operationTimingSince(current.Spawn, before.Spawn),
-			Initialize:	operationTimingSince(current.Initialize, before.Initialize),
-			OpenProject:	operationTimingSince(current.OpenProject, before.OpenProject),
-			CloseProject:	operationTimingSince(current.CloseProject, before.CloseProject),
-			Transform:	operationTimingSince(current.Transform, before.Transform),
+			Spawn:        operationTimingSince(current.Spawn, before.Spawn),
+			Initialize:   operationTimingSince(current.Initialize, before.Initialize),
+			OpenProject:  operationTimingSince(current.OpenProject, before.OpenProject),
+			CloseProject: operationTimingSince(current.CloseProject, before.CloseProject),
+			Transform:    operationTimingSince(current.Transform, before.Transform),
 		}
 	}
 	return result
@@ -264,8 +264,8 @@ func (t Timings) Since(previous Timings) Timings {
 
 func operationTimingSince(current OperationTiming, previous OperationTiming) OperationTiming {
 	return OperationTiming{
-		Count:		current.Count - min(current.Count, previous.Count),
-		Duration:	max(current.Duration-previous.Duration, 0),
+		Count:    current.Count - min(current.Count, previous.Count),
+		Duration: max(current.Duration-previous.Duration, 0),
 	}
 }
 

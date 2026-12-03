@@ -30,21 +30,21 @@ new Blah`
 	defer done()
 	f.GoToFile(t, "addToExisting.js")
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Update import from \"./blah\"",
+		Description: "Update import from \"./blah\"",
 		NewFileContent: `const { Named2 } = require('./blah')
 import Blah, { Named1 } from './blah'
 
 new Blah`,
-		Index:	0,
+		Index: 0,
 	})
 	f.GoToFile(t, "newImport.js")
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Add import from \"./blah\"",
+		Description: "Add import from \"./blah\"",
 		NewFileContent: `import fs from 'fs';
 import Blah from './blah';
 const path = require('path');
 
 new Blah`,
-		Index:	0,
+		Index: 0,
 	})
 }

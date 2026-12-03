@@ -19,15 +19,15 @@ const preamble = "const __VERSION = \"1.0.0\";\n"
 var DeclaredOptions = []string{"target", "jsx"}
 
 const (
-	diagnosticSource		= "box"
-	unclosedInterpolationCode	= 1000
+	diagnosticSource          = "box"
+	unclosedInterpolationCode = 1000
 )
 
 // Handler implements the transforming content mapper protocol.
 type Handler struct {
 	noNotifications
-	mu		sync.Mutex
-	compilerOptions	map[string]*collections.OrderedMap[string, json.Value]
+	mu              sync.Mutex
+	compilerOptions map[string]*collections.OrderedMap[string, json.Value]
 }
 
 var _ ipc.Handler = (*Handler)(nil)
@@ -72,8 +72,8 @@ func (h *Handler) HandleRequest(ctx context.Context, method string, params json.
 			return nil, err
 		}
 		return contentmapper.TransformResult{
-			Text:	text, Extension: mappedExtension(p.Content), Mappings: mappings, DiagnosticDirectives: diagnosticDirectives,
-			Diagnostics:	diagnostics,
+			Text: text, Extension: mappedExtension(p.Content), Mappings: mappings, DiagnosticDirectives: diagnosticDirectives,
+			Diagnostics: diagnostics,
 		}, nil
 	default:
 		return nil, fmt.Errorf("contentmappertest: unexpected method %q", method)
@@ -102,12 +102,12 @@ func transform(content string, options *collections.OrderedMap[string, json.Valu
 		virtualStart := core.TextPos(virtual.Len())
 		virtual.WriteString(content[from:to])
 		segments = append(segments, spanmap.Segment{
-			VirtualStart:	virtualStart,
-			VirtualEnd:	core.TextPos(virtual.Len()),
-			OriginalStart:	core.TextPos(from),
-			OriginalEnd:	core.TextPos(to),
-			Kind:		spanmap.KindVerbatim,
-			Features:	spanmap.FeatureAll,
+			VirtualStart:  virtualStart,
+			VirtualEnd:    core.TextPos(virtual.Len()),
+			OriginalStart: core.TextPos(from),
+			OriginalEnd:   core.TextPos(to),
+			Kind:          spanmap.KindVerbatim,
+			Features:      spanmap.FeatureAll,
 		})
 	}
 
@@ -115,12 +115,12 @@ func transform(content string, options *collections.OrderedMap[string, json.Valu
 		virtualStart := core.TextPos(virtual.Len())
 		virtual.WriteString(value)
 		segments = append(segments, spanmap.Segment{
-			VirtualStart:	virtualStart,
-			VirtualEnd:	core.TextPos(virtual.Len()),
-			OriginalStart:	core.TextPos(from),
-			OriginalEnd:	core.TextPos(to),
-			Kind:		spanmap.KindAtom,
-			Features:	spanmap.FeatureAll,
+			VirtualStart:  virtualStart,
+			VirtualEnd:    core.TextPos(virtual.Len()),
+			OriginalStart: core.TextPos(from),
+			OriginalEnd:   core.TextPos(to),
+			Kind:          spanmap.KindAtom,
+			Features:      spanmap.FeatureAll,
 		})
 	}
 
@@ -142,10 +142,10 @@ func transform(content string, options *collections.OrderedMap[string, json.Valu
 			writeVerbatim(pos, tokenStart)
 			writeAtom("undefined", tokenStart, lineEnd)
 			diagnostics = append(diagnostics, contentmapper.Diagnostic{
-				MessageText:	"Unclosed interpolation.",
-				Start:		tokenStart,
-				Length:		lineEnd - tokenStart,
-				Code:		unclosedInterpolationCode,
+				MessageText: "Unclosed interpolation.",
+				Start:       tokenStart,
+				Length:      lineEnd - tokenStart,
+				Code:        unclosedInterpolationCode,
 			})
 			pos = lineEnd
 			continue
@@ -219,8 +219,8 @@ func diagnosticDirectives(content string, mappings *spanmap.SpanMap) *contentmap
 			hasPolicy = true
 			unusedDiagnosticIndex = len(unusedDiagnostics)
 			unusedDiagnostics = append(unusedDiagnostics, contentmapper.UnusedExpectDirectiveDiagnostic{
-				Code:		2578,
-				MessageText:	strings.TrimSpace(strings.TrimPrefix(trimmed, expectPrefix+":")),
+				Code:        2578,
+				MessageText: strings.TrimSpace(strings.TrimPrefix(trimmed, expectPrefix+":")),
 			})
 		}
 		if hasPolicy && lineEnd < len(content) {
@@ -232,11 +232,11 @@ func diagnosticDirectives(content string, mappings *spanmap.SpanMap) *contentmap
 			virtualSpans := mappings.OriginalToVirtualSpans(core.NewTextRange(affectedStart, affectedStart+affectedLength), spanmap.FeatureAll)
 			if len(virtualSpans) == 1 {
 				directive := contentmapper.MappedDiagnosticDirective{
-					OriginalStart:	lineStart,
-					OriginalLength:	lineEnd - lineStart,
-					VirtualStart:	virtualSpans[0].Span.Pos(),
-					VirtualEnd:	virtualSpans[0].Span.End(),
-					Policy:		policy,
+					OriginalStart:  lineStart,
+					OriginalLength: lineEnd - lineStart,
+					VirtualStart:   virtualSpans[0].Span.Pos(),
+					VirtualEnd:     virtualSpans[0].Span.End(),
+					Policy:         policy,
 				}
 				if unusedDiagnosticIndex >= 0 {
 					directive.UnusedExpectDirectiveIndex = &unusedDiagnosticIndex

@@ -86,15 +86,15 @@ func (d *ASTDiagnostic) Source() string {
 	return d.Diagnostic.Source()
 }
 
-func (d *ASTDiagnostic) Pos() int	{ return d.resolve().loc.Pos() }
-func (d *ASTDiagnostic) End() int	{ return d.resolve().loc.End() }
-func (d *ASTDiagnostic) Len() int	{ return d.resolve().loc.Len() }
+func (d *ASTDiagnostic) Pos() int { return d.resolve().loc.Pos() }
+func (d *ASTDiagnostic) End() int { return d.resolve().loc.End() }
+func (d *ASTDiagnostic) Len() int { return d.resolve().loc.Len() }
 
 // resolvedLocation describes how a diagnostic on a content-mapped file should be reported.
 type resolvedLocation struct {
-	loc		core.TextRange
-	useOriginal	bool	// render against the file's original, untransformed text
-	synthesized	bool	// the range is in virtual code with no corresponding original location
+	loc         core.TextRange
+	useOriginal bool // render against the file's original, untransformed text
+	synthesized bool // the range is in virtual code with no corresponding original location
 }
 
 // resolve determines where and against which text a diagnostic should be reported. A content mapper's
@@ -123,32 +123,32 @@ func (d *ASTDiagnostic) resolve() resolvedLocation {
 // originalTextFile presents a source file's original (untransformed) text as a FileLike, so that
 // diagnostics whose ranges point into that text render at the correct locations.
 type originalTextFile struct {
-	fileName	tspath.RootedFilePath
-	text		string
-	lineMap		[]core.TextPos
+	fileName tspath.RootedFilePath
+	text     string
+	lineMap  []core.TextPos
 }
 
 func newOriginalTextFile(file *ast.SourceFile, fileName tspath.RootedFilePath) *originalTextFile {
 	text := file.OriginalText()
 	return &originalTextFile{
-		fileName:	fileName,
-		text:		text,
-		lineMap:	[]core.TextPos(core.ComputeECMALineStarts(text)),
+		fileName: fileName,
+		text:     text,
+		lineMap:  []core.TextPos(core.ComputeECMALineStarts(text)),
 	}
 }
 
-func (f *originalTextFile) FileName() tspath.RootedFilePath	{ return f.fileName }
-func (f *originalTextFile) Text() string			{ return f.text }
-func (f *originalTextFile) ECMALineMap() []core.TextPos		{ return f.lineMap }
+func (f *originalTextFile) FileName() tspath.RootedFilePath { return f.fileName }
+func (f *originalTextFile) Text() string                    { return f.text }
+func (f *originalTextFile) ECMALineMap() []core.TextPos     { return f.lineMap }
 
 type renamedFile struct {
-	file		*ast.SourceFile
-	fileName	tspath.RootedFilePath
+	file     *ast.SourceFile
+	fileName tspath.RootedFilePath
 }
 
-func (f *renamedFile) FileName() tspath.RootedFilePath	{ return f.fileName }
-func (f *renamedFile) Text() string			{ return f.file.Text() }
-func (f *renamedFile) ECMALineMap() []core.TextPos	{ return f.file.ECMALineMap() }
+func (f *renamedFile) FileName() tspath.RootedFilePath { return f.fileName }
+func (f *renamedFile) Text() string                    { return f.file.Text() }
+func (f *renamedFile) ECMALineMap() []core.TextPos     { return f.file.ECMALineMap() }
 
 func (d *ASTDiagnostic) MessageChain() []Diagnostic {
 	chain := d.Diagnostic.MessageChain()
@@ -201,25 +201,25 @@ func CompareASTDiagnostics(a, b *ASTDiagnostic) int {
 }
 
 type FormattingOptions struct {
-	Locale	locale.Locale
+	Locale locale.Locale
 	tspath.CaseSensitivity
-	CurrentDirectory	tspath.RootedDirectoryPath
-	NewLine			string
+	CurrentDirectory tspath.RootedDirectoryPath
+	NewLine          string
 }
 
 const (
-	foregroundColorEscapeGrey	= "\u001b[90m"
-	foregroundColorEscapeRed	= "\u001b[91m"
-	foregroundColorEscapeYellow	= "\u001b[93m"
-	foregroundColorEscapeBlue	= "\u001b[94m"
-	foregroundColorEscapeCyan	= "\u001b[96m"
+	foregroundColorEscapeGrey   = "\u001b[90m"
+	foregroundColorEscapeRed    = "\u001b[91m"
+	foregroundColorEscapeYellow = "\u001b[93m"
+	foregroundColorEscapeBlue   = "\u001b[94m"
+	foregroundColorEscapeCyan   = "\u001b[96m"
 )
 
 const (
-	gutterStyleSequence	= "\u001b[7m"
-	gutterSeparator		= " "
-	resetEscapeSequence	= "\u001b[0m"
-	ellipsis		= "..."
+	gutterStyleSequence = "\u001b[7m"
+	gutterSeparator     = " "
+	resetEscapeSequence = "\u001b[0m"
+	ellipsis            = "..."
 )
 
 func FormatDiagnosticsWithColorAndContext(output io.Writer, diags []Diagnostic, formatOpts *FormattingOptions) {
@@ -273,7 +273,7 @@ func writeCodeSnippet(writer io.Writer, sourceFile FileLike, start int, length i
 	firstLine, firstLineChar := scanner.GetECMALineAndUTF16CharacterOfPosition(sourceFile, start)
 	lastLine, lastLineChar := scanner.GetECMALineAndUTF16CharacterOfPosition(sourceFile, start+length)
 	if length == 0 {
-		lastLineChar++	// When length is zero, squiggle the character right after the start position.
+		lastLineChar++ // When length is zero, squiggle the character right after the start position.
 	}
 
 	lastLineOfFile := scanner.GetECMALineOfPosition(sourceFile, len(sourceFile.Text()))
@@ -307,8 +307,8 @@ func writeCodeSnippet(writer io.Writer, sourceFile FileLike, start int, length i
 			lineEnd = len(sourceFile.Text())
 		}
 
-		lineContent := strings.TrimRightFunc(sourceFile.Text()[lineStart:lineEnd], unicode.IsSpace)	// trim from end
-		lineContent = strings.ReplaceAll(lineContent, "\t", " ")					// convert tabs to single spaces
+		lineContent := strings.TrimRightFunc(sourceFile.Text()[lineStart:lineEnd], unicode.IsSpace) // trim from end
+		lineContent = strings.ReplaceAll(lineContent, "\t", " ")                                    // convert tabs to single spaces
 
 		// Output the gutter and the actual contents of the line.
 		fmt.Fprint(writer, indent)
@@ -433,10 +433,10 @@ func WriteLocation(output io.Writer, file FileLike, pos int, formatOpts *Formatt
 // Some of these lived in watch.ts, but they're not specific to the watch API.
 
 type ErrorSummary struct {
-	TotalErrorCount	int
-	GlobalErrors	[]Diagnostic
-	ErrorsByFile	map[FileLike][]Diagnostic
-	SortedFiles	[]FileLike
+	TotalErrorCount int
+	GlobalErrors    []Diagnostic
+	ErrorsByFile    map[FileLike][]Diagnostic
+	SortedFiles     []FileLike
 }
 
 func WriteErrorSummaryText(output io.Writer, allDiagnostics []Diagnostic, formatOpts *FormattingOptions) {
@@ -514,10 +514,10 @@ func getErrorSummary(diags []Diagnostic) *ErrorSummary {
 	})
 
 	return &ErrorSummary{
-		TotalErrorCount:	totalErrorCount,
-		GlobalErrors:		globalErrors,
-		ErrorsByFile:		errorsByFile,
-		SortedFiles:		sortedFiles,
+		TotalErrorCount: totalErrorCount,
+		GlobalErrors:    globalErrors,
+		ErrorsByFile:    errorsByFile,
+		SortedFiles:     sortedFiles,
 	}
 }
 
@@ -608,7 +608,7 @@ func TryClearScreen(output io.Writer, diag Diagnostic, options *core.CompilerOpt
 		!options.ExtendedDiagnostics.IsTrue() &&
 		!options.Diagnostics.IsTrue() &&
 		slices.Contains(ScreenStartingCodes, diag.Code()) {
-		fmt.Fprint(output, "\x1B[2J\x1B[3J\x1B[H")	// Clear screen and move cursor to home position
+		fmt.Fprint(output, "\x1B[2J\x1B[3J\x1B[H") // Clear screen and move cursor to home position
 		return true
 	}
 	return false

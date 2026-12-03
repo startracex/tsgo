@@ -14,15 +14,15 @@ type Fixture interface {
 }
 
 type fromFile struct {
-	name		string
-	path		string
-	contents	func() (string, error)
+	name     string
+	path     string
+	contents func() (string, error)
 }
 
 func FromFile(name string, path string) Fixture {
 	return &fromFile{
-		name:	name,
-		path:	path,
+		name: name,
+		path: path,
 		// Cache the file contents and errors.
 		contents: sync.OnceValues(func() (string, error) {
 			b, err := os.ReadFile(path)
@@ -31,8 +31,8 @@ func FromFile(name string, path string) Fixture {
 	}
 }
 
-func (f *fromFile) Name() string	{ return f.name }
-func (f *fromFile) Path() string	{ return f.path }
+func (f *fromFile) Name() string { return f.name }
+func (f *fromFile) Path() string { return f.path }
 
 func (f *fromFile) SkipIfNotExist(tb testing.TB) {
 	tb.Helper()
@@ -53,22 +53,22 @@ func (f *fromFile) ReadFile(tb testing.TB) string {
 }
 
 type fromString struct {
-	name		string
-	path		string
-	contents	string
+	name     string
+	path     string
+	contents string
 }
 
 func FromString(name string, path string, contents string) Fixture {
 	return &fromString{
-		name:		name,
-		path:		path,
-		contents:	contents,
+		name:     name,
+		path:     path,
+		contents: contents,
 	}
 }
 
-func (f *fromString) Name() string	{ return f.name }
-func (f *fromString) Path() string	{ return f.path }
+func (f *fromString) Name() string { return f.name }
+func (f *fromString) Path() string { return f.path }
 
-func (f *fromString) SkipIfNotExist(tb testing.TB)	{}
+func (f *fromString) SkipIfNotExist(tb testing.TB) {}
 
-func (f *fromString) ReadFile(tb testing.TB) string	{ return f.contents }
+func (f *fromString) ReadFile(tb testing.TB) string { return f.contents }

@@ -59,9 +59,9 @@ func TestTypeCasts(t *testing.T) {
 		AsUnionOrIntersectionType() *UnionOrIntersectionType
 	}
 	tests := []struct {
-		kind	typeKind
-		data	bases
-		cast	func(*Type) any
+		kind typeKind
+		data bases
+		cast func(*Type) any
 	}{
 		{typeKindIntrinsic, &IntrinsicType{}, func(t *Type) any { return t.AsIntrinsicType() }},
 		{typeKindLiteral, &LiteralType{}, func(t *Type) any { return t.AsLiteralType() }},
@@ -142,7 +142,7 @@ func TestKeyBuilder(t *testing.T) {
 	}
 }
 
-func TestTypeListKeyAllocations(t *testing.T) {	//nolint:paralleltest
+func TestTypeListKeyAllocations(t *testing.T) { //nolint:paralleltest
 	if race.Enabled {
 		t.Skip("race instrumentation changes hashing allocations")
 	}
@@ -177,11 +177,11 @@ func BenchmarkTypeListKey(b *testing.B) {
 
 func newCompositeTestChecker() (*Checker, []*Type) {
 	c := &Checker{
-		strictNullChecks:	true,
-		unionTypes:		make(map[CacheHashKey]*Type),
-		unionOfUnionTypes:	make(map[UnionOfUnionKey]*Type),
-		intersectionTypes:	make(map[CacheHashKey]*Type),
-		subtypeReductionCache:	make(map[CacheHashKey][]*Type),
+		strictNullChecks:      true,
+		unionTypes:            make(map[CacheHashKey]*Type),
+		unionOfUnionTypes:     make(map[UnionOfUnionKey]*Type),
+		intersectionTypes:     make(map[CacheHashKey]*Type),
+		subtypeReductionCache: make(map[CacheHashKey][]*Type),
 	}
 	c.compareSymbols = c.compareSymbolsWorker
 	c.neverType = c.newIntrinsicType(TypeFlagsNever, "never")
@@ -215,7 +215,7 @@ func TestCompositeTypeOwnsConstituents(t *testing.T) {
 	assert.Assert(t, slices.Equal(reduced, expected))
 }
 
-func TestCompositeTypeCacheHitAllocations(t *testing.T) {	//nolint:paralleltest
+func TestCompositeTypeCacheHitAllocations(t *testing.T) { //nolint:paralleltest
 	if race.Enabled {
 		t.Skip("race instrumentation changes hashing allocations")
 	}
@@ -286,7 +286,7 @@ func TestTemporaryTypeSetReuse(t *testing.T) {
 	assert.Equal(t, c.getIntersectionType([]*Type{left, right}), primitives[1])
 }
 
-func TestIntersectionReductionAllocations(t *testing.T) {	//nolint:paralleltest
+func TestIntersectionReductionAllocations(t *testing.T) { //nolint:paralleltest
 	if race.Enabled {
 		t.Skip("race instrumentation changes hashing allocations")
 	}
@@ -403,9 +403,9 @@ func TestTypeMapperDispatch(t *testing.T) {
 	array := newArrayTypeMapper([]*Type{source, other}, []*Type{target, source})
 	merged := newMergedTypeMapper(simple, array)
 	for _, test := range []struct {
-		mapper	*TypeMapper
-		kind	TypeMapperKind
-		result	*Type
+		mapper *TypeMapper
+		kind   TypeMapperKind
+		result *Type
 	}{
 		{simple, TypeMapperKindSimple, target},
 		{array, TypeMapperKindArray, target},
@@ -457,7 +457,7 @@ func TestCompactTypeMapperLayout(t *testing.T) {
 	runtime.KeepAlive(c)
 }
 
-func TestInferenceContextMappers(t *testing.T) {	//nolint:paralleltest
+func TestInferenceContextMappers(t *testing.T) { //nolint:paralleltest
 	c, types := newCompositeTestChecker()
 	c.errorType = types[0]
 	info := newInferenceInfo(types[0])

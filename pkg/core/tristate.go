@@ -7,7 +7,7 @@ package core
 type Tristate byte
 
 const (
-	TSUnknown	Tristate	= iota
+	TSUnknown Tristate = iota
 	TSFalse
 	TSTrue
 )

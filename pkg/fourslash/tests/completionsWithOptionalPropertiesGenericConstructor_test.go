@@ -27,24 +27,24 @@ new Clazz({ /*1*/ })`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "1", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"someFunction?",
-					InsertText:	new("someFunction"),
-					FilterText:	new("someFunction"),
-					SortText:	new(string(ls.SortTextOptionalMember)),
+					Label:      "someFunction?",
+					InsertText: new("someFunction"),
+					FilterText: new("someFunction"),
+					SortText:   new(string(ls.SortTextOptionalMember)),
 				},
 				&lsproto.CompletionItem{
-					Label:		"anotherFunction?",
-					InsertText:	new("anotherFunction"),
-					FilterText:	new("anotherFunction"),
-					SortText:	new(string(ls.SortTextOptionalMember)),
+					Label:      "anotherFunction?",
+					InsertText: new("anotherFunction"),
+					FilterText: new("anotherFunction"),
+					SortText:   new(string(ls.SortTextOptionalMember)),
 				},
 			},
 		},

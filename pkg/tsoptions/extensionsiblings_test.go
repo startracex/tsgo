@@ -37,10 +37,10 @@ func TestExtensionSiblingKey(t *testing.T) {
 
 	insensitive := func(f tspath.RootedFilePath) tspath.PathKey { return tspath.CaseInsensitive.PathKey(f.AsPath()) }
 	for name, derived := range map[string]bool{
-		"/p/A.ts":				true,
-		"/p/A.TS":				false,	// canonical key's extension differs from the file's
-		"/p/noext":				false,
-		"^/~ts-uri~/custom/authority/a.ts":	false,
+		"/p/A.ts":                          true,
+		"/p/A.TS":                          false, // canonical key's extension differs from the file's
+		"/p/noext":                         false,
+		"^/~ts-uri~/custom/authority/a.ts": false,
 	} {
 		file := tspath.RootedFilePathFromNormalized(name)
 		siblings := newExtensionSiblings(file, insensitive(file), insensitive)
@@ -59,12 +59,12 @@ func TestGetFileNamesExtensionPriority(t *testing.T) {
 	t.Run("examples", func(t *testing.T) {
 		t.Parallel()
 		cases := []struct {
-			files		[]string
-			include		[]string
-			literals	[]string
-			allowJs		bool
-			insens		bool
-			expected	[]string
+			files    []string
+			include  []string
+			literals []string
+			allowJs  bool
+			insens   bool
+			expected []string
 		}{
 			{files: []string{"a.ts", "a.d.ts"}, include: []string{"**/*"}, expected: []string{"/p/a.ts"}},
 			{files: []string{"a.ts", "a.tsx"}, include: []string{"**/*"}, expected: []string{"/p/a.ts"}},

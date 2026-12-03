@@ -57,9 +57,9 @@ new /*1*/A();
 func TestDeclarationMapTestCasesForMaps(t *testing.T) {
 	t.Parallel()
 	type testCase struct {
-		name		string
-		goToMarker	string
-		opMarker	string
+		name       string
+		goToMarker string
+		opMarker   string
 	}
 	tests := []testCase{
 		{"FindAllRefs", "userFnA", "userFnA"},
@@ -274,11 +274,11 @@ export declare function f(): void;
 func TestDeclarationMapsRename(t *testing.T) {
 	t.Parallel()
 	type testCase struct {
-		name					string
-		dontBuild				bool
-		mainWithNoRef				bool
-		disableSourceOfProjectReferenceRedirect	bool
-		tsconfigNotSolution			bool
+		name                                    string
+		dontBuild                               bool
+		mainWithNoRef                           bool
+		disableSourceOfProjectReferenceRedirect bool
+		tsconfigNotSolution                     bool
 	}
 	for _, tc := range []testCase{
 		{name: "ProjectReferences", dontBuild: true},

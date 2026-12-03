@@ -31,9 +31,9 @@ Abcde/**/`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyApplyCodeActionFromCompletion(t, new(""), &fourslash.ApplyCodeActionFromCompletionOptions{
-		Name:		"Abcde",
-		Source:		"./test",
-		Description:	"Add import from \"./test\"",
+		Name:        "Abcde",
+		Source:      "./test",
+		Description: "Add import from \"./test\"",
 		NewFileContent: new(`import { Abcde } from "./test";
 
 export {};
@@ -42,6 +42,6 @@ declare module "./test" {
 }
 
 Abcde`),
-		UserPreferences:	nil,	/*preferences*/
+		UserPreferences: nil, /*preferences*/
 	})
 }

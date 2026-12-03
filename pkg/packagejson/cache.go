@@ -15,15 +15,15 @@ var typeScriptVersion = semver.MustParse(core.Version())
 
 type PackageJson struct {
 	Fields
-	Parseable	bool
-	versionPaths	VersionPaths
-	versionTraces	[]diagnosticAndArgs
-	once		sync.Once
+	Parseable     bool
+	versionPaths  VersionPaths
+	versionTraces []diagnosticAndArgs
+	once          sync.Once
 }
 
 type diagnosticAndArgs struct {
-	message	*diagnostics.Message
-	args	[]any
+	message *diagnostics.Message
+	args    []any
 }
 
 func (p *PackageJson) GetVersionPaths(trace func(m *diagnostics.Message, args ...any)) VersionPaths {
@@ -66,8 +66,8 @@ func (p *PackageJson) GetVersionPaths(trace func(m *diagnostics.Message, args ..
 					return
 				}
 				p.versionPaths = VersionPaths{
-					Version:	key,
-					pathsJSON:	value.AsObject(),
+					Version:   key,
+					pathsJSON: value.AsObject(),
 				}
 				return
 			}
@@ -87,9 +87,9 @@ func (p *PackageJson) GetVersionPaths(trace func(m *diagnostics.Message, args ..
 }
 
 type VersionPaths struct {
-	Version		string
-	pathsJSON	*collections.OrderedMap[string, JSONValue]
-	paths		*collections.OrderedMap[string, []string]
+	Version   string
+	pathsJSON *collections.OrderedMap[string, JSONValue]
+	paths     *collections.OrderedMap[string, []string]
 }
 
 func (v *VersionPaths) Exists() bool {
@@ -122,14 +122,14 @@ func (v *VersionPaths) GetPaths() *collections.OrderedMap[string, []string] {
 }
 
 type PackageDirectory struct {
-	name	tspath.RootedDirectoryPath
-	key	tspath.PathKey
+	name tspath.RootedDirectoryPath
+	key  tspath.PathKey
 }
 
 func NewPackageDirectory(directory tspath.RootedDirectoryPath, caseSensitivity tspath.CaseSensitivity) PackageDirectory {
 	return PackageDirectory{
-		name:	directory,
-		key:	caseSensitivity.PathKey(directory.AsPath()),
+		name: directory,
+		key:  caseSensitivity.PathKey(directory.AsPath()),
 	}
 }
 
@@ -181,9 +181,9 @@ func ForEachAncestorDirectoryStoppingAtGlobalCache[T any](
 }
 
 type InfoCacheEntry struct {
-	PackageDirectory	PackageDirectory
-	DirectoryExists		bool
-	Contents		*PackageJson
+	PackageDirectory PackageDirectory
+	DirectoryExists  bool
+	Contents         *PackageJson
 }
 
 func (p *InfoCacheEntry) Exists() bool {
@@ -211,9 +211,9 @@ func (p *InfoCacheEntry) WithPackageDirectory(packageDirectory PackageDirectory)
 		return p
 	}
 	return &InfoCacheEntry{
-		PackageDirectory:	packageDirectory,
-		DirectoryExists:	p.DirectoryExists,
-		Contents:		p.Contents,
+		PackageDirectory: packageDirectory,
+		DirectoryExists:  p.DirectoryExists,
+		Contents:         p.Contents,
 	}
 }
 
@@ -222,9 +222,9 @@ func (p *InfoCacheEntry) WithPackageDirectory(packageDirectory PackageDirectory)
 // entries in a concurrent overlay. Clone flattens both into a new base map,
 // which is much cheaper than copying a sync.Map entry by entry.
 type InfoCache struct {
-	base		map[tspath.PathKey]*InfoCacheEntry
-	added		collections.SyncMap[tspath.PathKey, *InfoCacheEntry]
-	caseSensitivity	tspath.CaseSensitivity
+	base            map[tspath.PathKey]*InfoCacheEntry
+	added           collections.SyncMap[tspath.PathKey, *InfoCacheEntry]
+	caseSensitivity tspath.CaseSensitivity
 }
 
 func NewInfoCache(caseSensitivity tspath.CaseSensitivity) *InfoCache {
@@ -243,8 +243,8 @@ func (p *InfoCache) Clone() *InfoCache {
 		return true
 	})
 	return &InfoCache{
-		base:			base,
-		caseSensitivity:	p.caseSensitivity,
+		base:            base,
+		caseSensitivity: p.caseSensitivity,
 	}
 }
 

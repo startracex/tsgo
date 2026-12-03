@@ -18,28 +18,28 @@ import (
 type preserveOptionalFlags int
 
 const (
-	preserveOptionalFlagsMethod	preserveOptionalFlags	= 1 << iota
+	preserveOptionalFlagsMethod preserveOptionalFlags = 1 << iota
 	preserveOptionalFlagsProperty
-	preserveOptionalFlagsAll	= preserveOptionalFlagsMethod | preserveOptionalFlagsProperty
+	preserveOptionalFlagsAll = preserveOptionalFlagsMethod | preserveOptionalFlagsProperty
 )
 
 type missingMemberFixer struct {
-	changeTracker	*change.Tracker
-	typeChecker	*checker.Checker
-	program		*compiler.Program
-	preferences	lsutil.UserPreferences
-	importAdder	autoimport.ImportAdder
-	locale		locale.Locale
+	changeTracker *change.Tracker
+	typeChecker   *checker.Checker
+	program       *compiler.Program
+	preferences   lsutil.UserPreferences
+	importAdder   autoimport.ImportAdder
+	locale        locale.Locale
 }
 
 func newMissingMemberFixer(changeTracker *change.Tracker, program *compiler.Program, typeChecker *checker.Checker, preferences lsutil.UserPreferences, importAdder autoimport.ImportAdder, locale locale.Locale) *missingMemberFixer {
 	return &missingMemberFixer{
-		changeTracker:	changeTracker,
-		typeChecker:	typeChecker,
-		program:	program,
-		preferences:	preferences,
-		importAdder:	importAdder,
-		locale:		locale,
+		changeTracker: changeTracker,
+		typeChecker:   typeChecker,
+		program:       program,
+		preferences:   preferences,
+		importAdder:   importAdder,
+		locale:        locale,
 	}
 }
 
@@ -343,7 +343,7 @@ func (f *missingMemberFixer) createSignatureDeclarationFromSignatures(signatures
 		parameters.Nodes = append(parameters.Nodes, f.changeTracker.NodeFactory.NewParameterDeclaration(
 			nil /*modifiers*/, f.changeTracker.NodeFactory.NewToken(ast.KindDotDotDotToken),
 			f.changeTracker.NodeFactory.NewIdentifier(restParameterName), questionToken,
-			f.changeTracker.NodeFactory.NewArrayTypeNode(f.changeTracker.NodeFactory.NewKeywordTypeNode(ast.KindUnknownKeyword)), nil,	/*initializer*/
+			f.changeTracker.NodeFactory.NewArrayTypeNode(f.changeTracker.NodeFactory.NewKeywordTypeNode(ast.KindUnknownKeyword)), nil, /*initializer*/
 		))
 	}
 

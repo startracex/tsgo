@@ -50,13 +50,13 @@ func newContentMapperLogger(sys System) contentmapper.Logger {
 type ExitStatus int
 
 const (
-	ExitStatusSuccess				ExitStatus	= 0
-	ExitStatusDiagnosticsPresent_OutputsSkipped	ExitStatus	= 1
-	ExitStatusDiagnosticsPresent_OutputsGenerated	ExitStatus	= 2
-	ExitStatusInvalidProject_OutputsSkipped		ExitStatus	= 3
-	ExitStatusProjectReferenceCycle_OutputsSkipped	ExitStatus	= 4
-	ExitStatusNotImplemented			ExitStatus	= 5
-	ExitStatusCancelled				ExitStatus	= 6
+	ExitStatusSuccess                              ExitStatus = 0
+	ExitStatusDiagnosticsPresent_OutputsSkipped    ExitStatus = 1
+	ExitStatusDiagnosticsPresent_OutputsGenerated  ExitStatus = 2
+	ExitStatusInvalidProject_OutputsSkipped        ExitStatus = 3
+	ExitStatusProjectReferenceCycle_OutputsSkipped ExitStatus = 4
+	ExitStatusNotImplemented                       ExitStatus = 5
+	ExitStatusCancelled                            ExitStatus = 6
 )
 
 type Watcher interface {
@@ -64,8 +64,8 @@ type Watcher interface {
 }
 
 type CommandLineResult struct {
-	Status	ExitStatus
-	Watcher	Watcher
+	Status  ExitStatus
+	Watcher Watcher
 }
 
 type CommandLineTesting interface {
@@ -98,19 +98,19 @@ func NewContentMapperHost(ctx context.Context, sys System, options *core.Compile
 }
 
 type CompileTimes struct {
-	ConfigTime		time.Duration
-	ParseTime		time.Duration
-	ContentMapperTimes	contentmapper.Timings
-	bindTime		time.Duration
-	checkTime		time.Duration
-	totalTime		time.Duration
-	emitTime		time.Duration
-	BuildInfoReadTime	time.Duration
-	ChangesComputeTime	time.Duration
+	ConfigTime         time.Duration
+	ParseTime          time.Duration
+	ContentMapperTimes contentmapper.Timings
+	bindTime           time.Duration
+	checkTime          time.Duration
+	totalTime          time.Duration
+	emitTime           time.Duration
+	BuildInfoReadTime  time.Duration
+	ChangesComputeTime time.Duration
 }
 type CompileAndEmitResult struct {
-	Diagnostics	[]*ast.Diagnostic
-	EmitResult	*compiler.EmitResult
-	Status		ExitStatus
-	times		*CompileTimes
+	Diagnostics []*ast.Diagnostic
+	EmitResult  *compiler.EmitResult
+	Status      ExitStatus
+	times       *CompileTimes
 }

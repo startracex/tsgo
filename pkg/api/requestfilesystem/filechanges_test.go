@@ -13,29 +13,29 @@ import (
 func TestRebaseFileChangesMatchLayerUpdate(t *testing.T) {
 	t.Parallel()
 	base, err := newRequestFileSystem(&RequestFileSystem{
-		Kind:	KindFull,
+		Kind: KindFull,
 		Files: map[string]string{
-			"/removed/nested/file.ts":	"removed",
-			"/replaced.ts":			"old",
-			"/dir/old.ts":			"old listing",
-			"/target/old.ts":		"old target",
+			"/removed/nested/file.ts": "removed",
+			"/replaced.ts":            "old",
+			"/dir/old.ts":             "old listing",
+			"/target/old.ts":          "old target",
 		},
 		Symlinks: map[string]RequestSymlink{
-			"/alias":	{Target: "/removed"},
-			"/link":	{Target: "/target/old.ts"},
+			"/alias": {Target: "/removed"},
+			"/link":  {Target: "/target/old.ts"},
 		},
 	}, vfstest.FromMap(map[string]string{}, tspath.CaseSensitive), "/")
 	assert.NilError(t, err)
 	for name, params := range map[string]*RequestFileSystem{
 		"files and tombstones": {
-			Kind:		KindLayer,
-			Files:		map[string]string{"/replaced.ts": "new", "/created.ts": "created"},
-			RemovedPaths:	[]string{"/removed", "/missing", "/replaced.ts"},
+			Kind:         KindLayer,
+			Files:        map[string]string{"/replaced.ts": "new", "/created.ts": "created"},
+			RemovedPaths: []string{"/removed", "/missing", "/replaced.ts"},
 		},
 		"listings and symlinks": {
-			Kind:		KindLayer,
-			Directories:	map[string]RequestDirectoryEntries{"/dir": {}},
-			Symlinks:	map[string]RequestSymlink{"/link": {Target: "/elsewhere"}, "/new": {Target: "/host", Host: true}},
+			Kind:        KindLayer,
+			Directories: map[string]RequestDirectoryEntries{"/dir": {}},
+			Symlinks:    map[string]RequestSymlink{"/link": {Target: "/elsewhere"}, "/new": {Target: "/host", Host: true}},
 		},
 	} {
 		t.Run(name, func(t *testing.T) {
@@ -55,8 +55,8 @@ func TestRebaseFileChangesPreserveTombstoneCasing(t *testing.T) {
 	t.Parallel()
 	host := vfstest.FromMap(map[string]string{"C:/Repo/Removed/index.ts": "old"}, tspath.CaseInsensitive)
 	source, err := newRequestFileSystem(&RequestFileSystem{
-		Kind:		KindLayer,
-		RemovedPaths:	[]string{"C:/Repo/Removed"},
+		Kind:         KindLayer,
+		RemovedPaths: []string{"C:/Repo/Removed"},
 	}, host, "C:/Repo")
 	assert.NilError(t, err)
 	var summary project.FileChangeSummary
@@ -72,13 +72,13 @@ func TestRebaseFileChangesUnderMatchingTombstones(t *testing.T) {
 			t.Parallel()
 			host := vfstest.FromMap(map[string]string{}, tspath.CaseSensitive)
 			base, err := newRequestFileSystem(&RequestFileSystem{
-				Kind:	KindLayer,
+				Kind: KindLayer,
 				Files: map[string]string{
-					"/removed/keep.ts":		"keep",
-					"/removed/extra/file.ts":	"extra",
+					"/removed/keep.ts":       "keep",
+					"/removed/extra/file.ts": "extra",
 				},
-				RemovedPaths:	[]string{"/removed"},
-				Symlinks:	map[string]RequestSymlink{"/alias": {Target: "/removed"}},
+				RemovedPaths: []string{"/removed"},
+				Symlinks:     map[string]RequestSymlink{"/alias": {Target: "/removed"}},
 			}, host, "/")
 			assert.NilError(t, err)
 			files := map[string]string{}
@@ -89,7 +89,7 @@ func TestRebaseFileChangesUnderMatchingTombstones(t *testing.T) {
 				files["/removed/extra/file.ts"] = "extra"
 			}
 			source, err := newRequestFileSystem(&RequestFileSystem{
-				Kind:	KindLayer, Files: files, RemovedPaths: []string{"/removed"},
+				Kind: KindLayer, Files: files, RemovedPaths: []string{"/removed"},
 			}, host, "/")
 			assert.NilError(t, err)
 			var summary project.FileChangeSummary
@@ -113,10 +113,10 @@ func TestFileChangesIncludeDirectoryTombstones(t *testing.T) {
 	t.Parallel()
 
 	base, err := newRequestFileSystem(&RequestFileSystem{
-		Kind:	KindFull,
+		Kind: KindFull,
 		Files: map[string]string{
-			"/removed/nested/file.ts":	"removed",
-			"/replaced.ts":			"old",
+			"/removed/nested/file.ts": "removed",
+			"/replaced.ts":            "old",
 		},
 		Symlinks: map[string]RequestSymlink{
 			"/alias": {Target: "/removed"},
@@ -126,9 +126,9 @@ func TestFileChangesIncludeDirectoryTombstones(t *testing.T) {
 
 	var summary project.FileChangeSummary
 	_, err = NewForUpdate(&RequestFileSystem{
-		Kind:		KindLayer,
-		Files:		map[string]string{"/replaced.ts": "new"},
-		RemovedPaths:	[]string{"removed", "/missing", "/replaced.ts"},
+		Kind:         KindLayer,
+		Files:        map[string]string{"/replaced.ts": "new"},
+		RemovedPaths: []string{"removed", "/missing", "/replaced.ts"},
 	}, base, "/", &summary)
 	assert.NilError(t, err)
 	assert.Assert(t, !summary.InvalidateAll)
@@ -144,19 +144,19 @@ func TestFileChangesIncludeListingsAndSymlinks(t *testing.T) {
 	t.Parallel()
 
 	base := vfstest.FromMap(map[string]string{
-		"/dir/old.ts":	"old listing",
-		"/link/old.ts":	"old target",
+		"/dir/old.ts":  "old listing",
+		"/link/old.ts": "old target",
 	}, tspath.CaseSensitive)
 
 	var summary project.FileChangeSummary
 	_, err := NewForUpdate(&RequestFileSystem{
-		Kind:	KindLayer,
+		Kind: KindLayer,
 		Directories: map[string]RequestDirectoryEntries{
 			"/dir": {},
 		},
 		Symlinks: map[string]RequestSymlink{
-			"/link":	{Target: "/target"},
-			"/new":		{Target: "/host", Host: true},
+			"/link": {Target: "/target"},
+			"/new":  {Target: "/host", Host: true},
 		},
 	}, base, "/", &summary)
 	assert.NilError(t, err)
@@ -174,8 +174,8 @@ func TestFileChangesIncludeRecursiveSymlinkAliases(t *testing.T) {
 	t.Parallel()
 
 	base, err := newRequestFileSystem(&RequestFileSystem{
-		Kind:	KindFull,
-		Files:	map[string]string{"/dir/file.ts": "old"},
+		Kind:  KindFull,
+		Files: map[string]string{"/dir/file.ts": "old"},
 		Symlinks: map[string]RequestSymlink{
 			"/dir/link": {Target: "/dir"},
 		},
@@ -184,8 +184,8 @@ func TestFileChangesIncludeRecursiveSymlinkAliases(t *testing.T) {
 
 	var summary project.FileChangeSummary
 	_, err = NewForUpdate(&RequestFileSystem{
-		Kind:	KindLayer,
-		Files:	map[string]string{"/dir/file.ts": "new"},
+		Kind:  KindLayer,
+		Files: map[string]string{"/dir/file.ts": "new"},
 	}, base, "/", &summary)
 	assert.NilError(t, err)
 	assert.Equal(t, summary.Changed.Len(), 2)
@@ -198,8 +198,8 @@ func TestFileChangesIncludeRootSymlinkAliases(t *testing.T) {
 	t.Parallel()
 
 	base, err := newRequestFileSystem(&RequestFileSystem{
-		Kind:	KindFull,
-		Files:	map[string]string{"/file.ts": "old"},
+		Kind:  KindFull,
+		Files: map[string]string{"/file.ts": "old"},
 		Symlinks: map[string]RequestSymlink{
 			"/link": {Target: "/"},
 		},
@@ -211,8 +211,8 @@ func TestFileChangesIncludeRootSymlinkAliases(t *testing.T) {
 
 	var summary project.FileChangeSummary
 	_, err = NewForUpdate(&RequestFileSystem{
-		Kind:	KindLayer,
-		Files:	map[string]string{"/file.ts": "new"},
+		Kind:  KindLayer,
+		Files: map[string]string{"/file.ts": "new"},
 	}, base, "/", &summary)
 	assert.NilError(t, err)
 	assert.Equal(t, summary.Changed.Len(), 2)

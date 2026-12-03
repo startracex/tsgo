@@ -32,19 +32,19 @@ const value = help/**/;
 
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
 		UserPreferences: &lsutil.UserPreferences{
-			IncludeCompletionsForModuleExports:	core.TSTrue,
-			IncludeCompletionsForImportStatements:	core.TSTrue,
+			IncludeCompletionsForModuleExports:    core.TSTrue,
+			IncludeCompletionsForImportStatements: core.TSTrue,
 		},
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
-		Items:	&fourslash.CompletionsExpectedItems{Includes: []fourslash.CompletionsExpectedItem{"helper"}},
+		Items: &fourslash.CompletionsExpectedItems{Includes: []fourslash.CompletionsExpectedItem{"helper"}},
 	})
 	f.VerifyApplyCodeActionFromCompletion(t, new(""), &fourslash.ApplyCodeActionFromCompletionOptions{
-		Name:		"helper",
-		Source:		"./dep",
-		Description:	"Add import from \"./dep\"",
+		Name:        "helper",
+		Source:      "./dep",
+		Description: "Add import from \"./dep\"",
 		NewFileContent: new(`import { helper } from "./dep";
 
 const value = help;
@@ -181,8 +181,8 @@ outer();
 	defer done()
 
 	f.VerifyBaselineCodeLens(t, &lsutil.UserPreferences{
-		ReferencesCodeLensEnabled:		core.TSTrue,
-		ReferencesCodeLensShowOnAllFunctions:	core.TSTrue,
+		ReferencesCodeLensEnabled:            core.TSTrue,
+		ReferencesCodeLensShowOnAllFunctions: core.TSTrue,
 	})
 }
 
@@ -205,8 +205,8 @@ outer();
 	defer done()
 
 	f.VerifyBaselineCodeLens(t, &lsutil.UserPreferences{
-		ReferencesCodeLensEnabled:		core.TSTrue,
-		ReferencesCodeLensShowOnAllFunctions:	core.TSTrue,
+		ReferencesCodeLensEnabled:            core.TSTrue,
+		ReferencesCodeLensShowOnAllFunctions: core.TSTrue,
 	})
 }
 
@@ -229,8 +229,8 @@ outer();
 	defer done()
 
 	f.VerifyBaselineCodeLens(t, &lsutil.UserPreferences{
-		ReferencesCodeLensEnabled:		core.TSTrue,
-		ReferencesCodeLensShowOnAllFunctions:	core.TSTrue,
+		ReferencesCodeLensEnabled:            core.TSTrue,
+		ReferencesCodeLensShowOnAllFunctions: core.TSTrue,
 	})
 }
 

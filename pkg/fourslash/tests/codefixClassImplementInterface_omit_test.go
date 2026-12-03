@@ -23,7 +23,7 @@ class TwoStore implements Two {[| |]}`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Implement interface 'Two'",
+		Description: "Implement interface 'Two'",
 		NewFileContent: `interface One {
     a: number;
     b: string;
@@ -37,6 +37,6 @@ class TwoStore implements Two {
     c: boolean;
     b: string;
 }`,
-		Index:	0,
+		Index: 0,
 	})
 }

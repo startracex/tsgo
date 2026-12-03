@@ -97,8 +97,8 @@ func iterateDir(st *walkState, fd int, dirname string, recursive bool, fn func(p
 }
 
 type unixDirent struct {
-	name	string
-	typ	uint8
+	name string
+	typ  uint8
 }
 
 // readDirEntries reads every entry on fd via getdents/getdirentries,

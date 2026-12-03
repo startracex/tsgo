@@ -3,10 +3,10 @@ package format
 import "github.com/startracex/tsgo/pkg/ast"
 
 type ruleImpl struct {
-	debugName	string
-	context		[]contextPredicate
-	action		ruleAction
-	flags		ruleFlags
+	debugName string
+	context   []contextPredicate
+	action    ruleAction
+	flags     ruleFlags
 }
 
 func (r ruleImpl) Action() ruleAction {
@@ -26,14 +26,14 @@ func (r ruleImpl) String() string {
 }
 
 type tokenRange struct {
-	tokens		[]ast.Kind
-	isSpecific	bool
+	tokens     []ast.Kind
+	isSpecific bool
 }
 
 type ruleSpec struct {
-	leftTokenRange	tokenRange
-	rightTokenRange	tokenRange
-	rule		*ruleImpl
+	leftTokenRange  tokenRange
+	rightTokenRange tokenRange
+	rule            *ruleImpl
 }
 
 /**
@@ -56,15 +56,15 @@ func rule(debugName string, left any, right any, context []contextPredicate, act
 	leftRange := toTokenRange(left)
 	rightRange := toTokenRange(right)
 	rule := &ruleImpl{
-		debugName:	debugName,
-		context:	context,
-		action:		action,
-		flags:		flag,
+		debugName: debugName,
+		context:   context,
+		action:    action,
+		flags:     flag,
 	}
 	return ruleSpec{
-		leftTokenRange:		leftRange,
-		rightTokenRange:	rightRange,
-		rule:			rule,
+		leftTokenRange:  leftRange,
+		rightTokenRange: rightRange,
+		rule:            rule,
 	}
 }
 
@@ -87,23 +87,23 @@ var anyContext = []contextPredicate{}
 type ruleAction int
 
 const (
-	ruleActionNone				ruleAction	= 0
-	ruleActionStopProcessingSpaceActions	ruleAction	= 1 << 0
-	ruleActionStopProcessingTokenActions	ruleAction	= 1 << 1
-	ruleActionInsertSpace			ruleAction	= 1 << 2
-	ruleActionInsertNewLine			ruleAction	= 1 << 3
-	ruleActionDeleteSpace			ruleAction	= 1 << 4
-	ruleActionDeleteToken			ruleAction	= 1 << 5
-	ruleActionInsertTrailingSemicolon	ruleAction	= 1 << 6
+	ruleActionNone                       ruleAction = 0
+	ruleActionStopProcessingSpaceActions ruleAction = 1 << 0
+	ruleActionStopProcessingTokenActions ruleAction = 1 << 1
+	ruleActionInsertSpace                ruleAction = 1 << 2
+	ruleActionInsertNewLine              ruleAction = 1 << 3
+	ruleActionDeleteSpace                ruleAction = 1 << 4
+	ruleActionDeleteToken                ruleAction = 1 << 5
+	ruleActionInsertTrailingSemicolon    ruleAction = 1 << 6
 
-	ruleActionStopAction		ruleAction	= ruleActionStopProcessingSpaceActions | ruleActionStopProcessingTokenActions
-	ruleActionModifySpaceAction	ruleAction	= ruleActionInsertSpace | ruleActionInsertNewLine | ruleActionDeleteSpace
-	ruleActionModifyTokenAction	ruleAction	= ruleActionDeleteToken | ruleActionInsertTrailingSemicolon
+	ruleActionStopAction        ruleAction = ruleActionStopProcessingSpaceActions | ruleActionStopProcessingTokenActions
+	ruleActionModifySpaceAction ruleAction = ruleActionInsertSpace | ruleActionInsertNewLine | ruleActionDeleteSpace
+	ruleActionModifyTokenAction ruleAction = ruleActionDeleteToken | ruleActionInsertTrailingSemicolon
 )
 
 type ruleFlags int
 
 const (
-	ruleFlagsNone	ruleFlags	= iota
+	ruleFlagsNone ruleFlags = iota
 	ruleFlagsCanDeleteNewLines
 )

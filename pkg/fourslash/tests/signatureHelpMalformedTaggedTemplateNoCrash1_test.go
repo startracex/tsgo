@@ -19,7 +19,7 @@ func TestSignatureHelpMalformedTaggedTemplateNoCrash1(t *testing.T) {
 
 	f.GoToMarker(t, "m1")
 	f.VerifyNoSignatureHelpWithContext(t, &lsproto.SignatureHelpContext{
-		TriggerKind:	lsproto.SignatureHelpTriggerKindInvoked,
-		IsRetrigger:	false,
+		TriggerKind: lsproto.SignatureHelpTriggerKindInvoked,
+		IsRetrigger: false,
 	})
 }

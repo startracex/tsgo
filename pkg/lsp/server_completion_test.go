@@ -26,15 +26,15 @@ func initCompletionClient(t *testing.T, files map[string]string, prefs *lsutil.U
 		switch req.Method {
 		case lsproto.MethodWorkspaceConfiguration:
 			return &lsproto.ResponseMessage{
-				ID:		req.ID,
-				JSONRPC:	req.JSONRPC,
-				Result:		[]any{prefs},
+				ID:      req.ID,
+				JSONRPC: req.JSONRPC,
+				Result:  []any{prefs},
 			}
 		case lsproto.MethodClientRegisterCapability, lsproto.MethodClientUnregisterCapability:
 			return &lsproto.ResponseMessage{
-				ID:		req.ID,
-				JSONRPC:	req.JSONRPC,
-				Result:		lsproto.Null{},
+				ID:      req.ID,
+				JSONRPC: req.JSONRPC,
+				Result:  lsproto.Null{},
 			}
 		default:
 			return nil
@@ -42,10 +42,10 @@ func initCompletionClient(t *testing.T, files map[string]string, prefs *lsutil.U
 	}
 
 	client, closeClient := lsptestutil.NewLSPClient(t, lsp.ServerOptions{
-		Err:			io.Discard,
-		Cwd:			"/home/projects",
-		FS:			fs,
-		DefaultLibraryPath:	bundled.LibPath(),
+		Err:                io.Discard,
+		Cwd:                "/home/projects",
+		FS:                 fs,
+		DefaultLibraryPath: bundled.LibPath(),
 	}, onServerRequest)
 	t.Cleanup(func() { _ = closeClient() })
 
@@ -92,13 +92,13 @@ func TestCompletionAfterFileClose(t *testing.T) {
 	}
 
 	prefs := &lsutil.UserPreferences{
-		IncludeCompletionsForModuleExports:	core.TSTrue,
-		IncludeCompletionsForImportStatements:	core.TSTrue,
+		IncludeCompletionsForModuleExports:    core.TSTrue,
+		IncludeCompletionsForImportStatements: core.TSTrue,
 	}
 	client := initCompletionClient(t, map[string]string{
-		"/home/projects/tsconfig.json":	`{"compilerOptions": {"module": "esnext", "target": "esnext"}}`,
-		"/home/projects/a.ts":		"export const someVar = 10;",
-		"/home/projects/b.ts":		"s",
+		"/home/projects/tsconfig.json": `{"compilerOptions": {"module": "esnext", "target": "esnext"}}`,
+		"/home/projects/a.ts":          "export const someVar = 10;",
+		"/home/projects/b.ts":          "s",
 	}, prefs)
 
 	aURI := lsconv.FileNameToDocumentURI("/home/projects/a.ts")
@@ -115,9 +115,9 @@ func TestCompletionAfterFileClose(t *testing.T) {
 	})
 
 	msg, resp, ok := client.SendRequest(t, lsproto.TextDocumentCompletionInfo, &lsproto.CompletionParams{
-		TextDocument:	lsproto.TextDocumentIdentifier{Uri: bURI},
-		Position:	lsproto.Position{Line: 0, Character: 1},
-		Context:	&lsproto.CompletionContext{},
+		TextDocument: lsproto.TextDocumentIdentifier{Uri: bURI},
+		Position:     lsproto.Position{Line: 0, Character: 1},
+		Context:      &lsproto.CompletionContext{},
 	})
 	assert.Assert(t, ok, "expected a response")
 	assert.Assert(t, msg.AsResponse().Error == nil)
@@ -137,13 +137,13 @@ func TestCompletionWithConcurrentFileClose(t *testing.T) {
 	}
 
 	prefs := &lsutil.UserPreferences{
-		IncludeCompletionsForModuleExports:	core.TSTrue,
-		IncludeCompletionsForImportStatements:	core.TSTrue,
+		IncludeCompletionsForModuleExports:    core.TSTrue,
+		IncludeCompletionsForImportStatements: core.TSTrue,
 	}
 	client := initCompletionClient(t, map[string]string{
-		"/home/projects/tsconfig.json":	`{"compilerOptions": {"module": "esnext", "target": "esnext"}}`,
-		"/home/projects/a.ts":		"export const someVar = 10;",
-		"/home/projects/b.ts":		"s",
+		"/home/projects/tsconfig.json": `{"compilerOptions": {"module": "esnext", "target": "esnext"}}`,
+		"/home/projects/a.ts":          "export const someVar = 10;",
+		"/home/projects/b.ts":          "s",
 	}, prefs)
 
 	aURI := lsconv.FileNameToDocumentURI("/home/projects/a.ts")
@@ -156,9 +156,9 @@ func TestCompletionWithConcurrentFileClose(t *testing.T) {
 	})
 
 	waitForCompletion := client.SendRequestAsync(t, lsproto.TextDocumentCompletionInfo, &lsproto.CompletionParams{
-		TextDocument:	lsproto.TextDocumentIdentifier{Uri: bURI},
-		Position:	lsproto.Position{Line: 0, Character: 1},
-		Context:	&lsproto.CompletionContext{},
+		TextDocument: lsproto.TextDocumentIdentifier{Uri: bURI},
+		Position:     lsproto.Position{Line: 0, Character: 1},
+		Context:      &lsproto.CompletionContext{},
 	})
 
 	client.SendNotification(t, lsproto.TextDocumentDidCloseInfo, &lsproto.DidCloseTextDocumentParams{
@@ -183,15 +183,15 @@ func TestCompletionForUnopenedFile(t *testing.T) {
 
 	prefs := &lsutil.UserPreferences{}
 	client := initCompletionClient(t, map[string]string{
-		"/home/projects/tsconfig.json":	`{"compilerOptions": {"module": "esnext", "target": "esnext"}}`,
-		"/home/projects/c.ts":		"let xyz = 1;\nxy",
+		"/home/projects/tsconfig.json": `{"compilerOptions": {"module": "esnext", "target": "esnext"}}`,
+		"/home/projects/c.ts":          "let xyz = 1;\nxy",
 	}, prefs)
 
 	cURI := lsconv.FileNameToDocumentURI("/home/projects/c.ts")
 	msg, resp, ok := client.SendRequest(t, lsproto.TextDocumentCompletionInfo, &lsproto.CompletionParams{
-		TextDocument:	lsproto.TextDocumentIdentifier{Uri: cURI},
-		Position:	lsproto.Position{Line: 1, Character: 2},
-		Context:	&lsproto.CompletionContext{},
+		TextDocument: lsproto.TextDocumentIdentifier{Uri: cURI},
+		Position:     lsproto.Position{Line: 1, Character: 2},
+		Context:      &lsproto.CompletionContext{},
 	})
 	assert.Assert(t, ok, "expected a response")
 	assert.Assert(t, msg.AsResponse().Error == nil)
@@ -206,20 +206,20 @@ func TestAutoImportCompletionForUnopenedFile(t *testing.T) {
 	}
 
 	prefs := &lsutil.UserPreferences{
-		IncludeCompletionsForModuleExports:	core.TSTrue,
-		IncludeCompletionsForImportStatements:	core.TSTrue,
+		IncludeCompletionsForModuleExports:    core.TSTrue,
+		IncludeCompletionsForImportStatements: core.TSTrue,
 	}
 	client := initCompletionClient(t, map[string]string{
-		"/home/projects/tsconfig.json":	`{"compilerOptions": {"module": "esnext", "target": "esnext"}}`,
-		"/home/projects/a.ts":		"export const someVar = 10;",
-		"/home/projects/c.ts":		"s",
+		"/home/projects/tsconfig.json": `{"compilerOptions": {"module": "esnext", "target": "esnext"}}`,
+		"/home/projects/a.ts":          "export const someVar = 10;",
+		"/home/projects/c.ts":          "s",
 	}, prefs)
 
 	cURI := lsconv.FileNameToDocumentURI("/home/projects/c.ts")
 	msg, resp, ok := client.SendRequest(t, lsproto.TextDocumentCompletionInfo, &lsproto.CompletionParams{
-		TextDocument:	lsproto.TextDocumentIdentifier{Uri: cURI},
-		Position:	lsproto.Position{Line: 0, Character: 1},
-		Context:	&lsproto.CompletionContext{},
+		TextDocument: lsproto.TextDocumentIdentifier{Uri: cURI},
+		Position:     lsproto.Position{Line: 0, Character: 1},
+		Context:      &lsproto.CompletionContext{},
 	})
 	assert.Assert(t, ok, "expected a response")
 	assert.Assert(t, msg.AsResponse().Error == nil)
@@ -241,13 +241,13 @@ func TestCompletionSnapshotFreezing(t *testing.T) {
 	}
 
 	prefs := &lsutil.UserPreferences{
-		IncludeCompletionsForModuleExports:	core.TSTrue,
-		IncludeCompletionsForImportStatements:	core.TSTrue,
+		IncludeCompletionsForModuleExports:    core.TSTrue,
+		IncludeCompletionsForImportStatements: core.TSTrue,
 	}
 	client := initCompletionClient(t, map[string]string{
-		"/home/projects/tsconfig.json":	`{"compilerOptions": {"module": "esnext", "target": "esnext"}}`,
-		"/home/projects/a.ts":		"export const someVar = 10;",
-		"/home/projects/b.ts":		"someV",
+		"/home/projects/tsconfig.json": `{"compilerOptions": {"module": "esnext", "target": "esnext"}}`,
+		"/home/projects/a.ts":          "export const someVar = 10;",
+		"/home/projects/b.ts":          "someV",
 	}, prefs)
 
 	aURI := lsconv.FileNameToDocumentURI("/home/projects/a.ts")
@@ -260,13 +260,13 @@ func TestCompletionSnapshotFreezing(t *testing.T) {
 	})
 
 	waitForCompletion := client.SendRequestAsync(t, lsproto.TextDocumentCompletionInfo, &lsproto.CompletionParams{
-		TextDocument:	lsproto.TextDocumentIdentifier{Uri: bURI},
-		Position:	lsproto.Position{Line: 0, Character: 5},
-		Context:	&lsproto.CompletionContext{},
+		TextDocument: lsproto.TextDocumentIdentifier{Uri: bURI},
+		Position:     lsproto.Position{Line: 0, Character: 5},
+		Context:      &lsproto.CompletionContext{},
 	})
 
 	client.SendNotification(t, lsproto.TextDocumentDidChangeInfo, &lsproto.DidChangeTextDocumentParams{
-		TextDocument:	lsproto.VersionedTextDocumentIdentifier{Uri: bURI, Version: 2},
+		TextDocument: lsproto.VersionedTextDocumentIdentifier{Uri: bURI, Version: 2},
 		ContentChanges: []lsproto.TextDocumentContentChangePartialOrWholeDocument{
 			{WholeDocument: &lsproto.TextDocumentContentChangeWholeDocument{Text: "notMatching"}},
 		},

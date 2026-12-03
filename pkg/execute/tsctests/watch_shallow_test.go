@@ -18,10 +18,10 @@ func TestWatchWildcardFiltersFiles(t *testing.T) {
 		t.Run(fmt.Sprintf("allowJs=%v", allowJS), func(t *testing.T) {
 			t.Parallel()
 			sys := newTestSys(&tscInput{
-				cwd:	"/app",
+				cwd: "/app",
 				files: FileMap{
-					"/app/tsconfig.json":	fmt.Sprintf(`{"compilerOptions":{"allowJs":%v,"declaration":true,"sourceMap":true,"outDir":"out","noLib":true},"include":["**/*"]}`, allowJS),
-					"/app/index.ts":	`export const x = 1;`,
+					"/app/tsconfig.json": fmt.Sprintf(`{"compilerOptions":{"allowJs":%v,"declaration":true,"sourceMap":true,"outDir":"out","noLib":true},"include":["**/*"]}`, allowJS),
+					"/app/index.ts":      `export const x = 1;`,
 				},
 			}, false)
 			result := execute.CommandLine(t.Context(), sys, []string{"--watch"}, sys)
@@ -74,10 +74,10 @@ func TestWatchWildcardFiltersFiles(t *testing.T) {
 func TestWatchWildcardDirectoryEvents(t *testing.T) {
 	t.Parallel()
 	sys := newTestSys(&tscInput{
-		cwd:	"/app",
+		cwd: "/app",
 		files: FileMap{
-			"/app/tsconfig.json":	`{"compilerOptions":{"outDir":"out","noLib":true,"listFiles":true},"include":["**/*"]}`,
-			"/app/index.ts":	`export const x = 1;`,
+			"/app/tsconfig.json": `{"compilerOptions":{"outDir":"out","noLib":true,"listFiles":true},"include":["**/*"]}`,
+			"/app/index.ts":      `export const x = 1;`,
 		},
 	}, false)
 	result := execute.CommandLine(t.Context(), sys, []string{"--watch"}, sys)
@@ -104,10 +104,10 @@ func TestWatchWildcardDirectoryEvents(t *testing.T) {
 func TestWatchWildcardFiltersSameDirectoryOutputs(t *testing.T) {
 	t.Parallel()
 	sys := newTestSys(&tscInput{
-		cwd:	"/app",
+		cwd: "/app",
 		files: FileMap{
-			"/app/tsconfig.json":	`{"compilerOptions":{"allowJs":true,"declaration":true},"include":["**/*"]}`,
-			"/app/index.ts":	`export const value = 1;`,
+			"/app/tsconfig.json": `{"compilerOptions":{"allowJs":true,"declaration":true},"include":["**/*"]}`,
+			"/app/index.ts":      `export const value = 1;`,
 		},
 	}, false)
 	result := execute.CommandLine(t.Context(), sys, []string{"--watch"}, sys)
@@ -135,14 +135,14 @@ func TestWatchWildcardFiltersSameDirectoryOutputs(t *testing.T) {
 func TestWatchWildcardUnwrittenDeclarationIsInput(t *testing.T) {
 	t.Parallel()
 	sys := newTestSys(&tscInput{
-		cwd:	"/app",
+		cwd: "/app",
 		files: FileMap{
 			"/app/tsconfig.json": `{
 				"compilerOptions":{"declaration":true,"declarationDir":"types","rootDir":"src","noEmitOnError":true,"listFiles":true},
 				"include":["src","types"],"exclude":[]
 			}`,
-			"/app/src/a.ts":	`export const value: number = "error";`,
-			"/app/types/keep.txt":	"",
+			"/app/src/a.ts":       `export const value: number = "error";`,
+			"/app/types/keep.txt": "",
 		},
 	}, false)
 	result := execute.CommandLine(t.Context(), sys, []string{"--watch"}, sys)
@@ -162,10 +162,10 @@ func TestWatchWildcardUnwrittenDeclarationIsInput(t *testing.T) {
 func TestWatchWildcardTracksFirstFastPathOutputs(t *testing.T) {
 	t.Parallel()
 	sys := newTestSys(&tscInput{
-		cwd:	"/app",
+		cwd: "/app",
 		files: FileMap{
-			"/app/tsconfig.json":	`{"compilerOptions":{"allowJs":true,"declaration":true,"noEmitOnError":true},"include":["**/*"]}`,
-			"/app/index.ts":	`export const value: number = "error";`,
+			"/app/tsconfig.json": `{"compilerOptions":{"allowJs":true,"declaration":true,"noEmitOnError":true},"include":["**/*"]}`,
+			"/app/index.ts":      `export const value: number = "error";`,
 		},
 	}, false)
 	result := execute.CommandLine(t.Context(), sys, []string{"--watch"}, sys)
@@ -193,11 +193,11 @@ func TestWatchWildcardTracksFirstFastPathOutputs(t *testing.T) {
 func TestWatchWildcardRetiresRemovedSourceOutputs(t *testing.T) {
 	t.Parallel()
 	sys := newTestSys(&tscInput{
-		cwd:	"/app",
+		cwd: "/app",
 		files: FileMap{
-			"/app/tsconfig.json":	`{"compilerOptions":{"composite":true,"emitDeclarationOnly":true,"listFiles":true},"include":["**/*"]}`,
-			"/app/a.ts":		"export const a = 1;",
-			"/app/b.ts":		"export const b = 2;",
+			"/app/tsconfig.json": `{"compilerOptions":{"composite":true,"emitDeclarationOnly":true,"listFiles":true},"include":["**/*"]}`,
+			"/app/a.ts":          "export const a = 1;",
+			"/app/b.ts":          "export const b = 2;",
 		},
 	}, false)
 	result := execute.CommandLine(t.Context(), sys, []string{"--watch"}, sys)
@@ -235,8 +235,8 @@ func TestWatchWildcardRetiresRemovedSourceOutputs(t *testing.T) {
 func TestWatchWildcardRetiresReconfiguredOutputs(t *testing.T) {
 	t.Parallel()
 	for _, test := range []struct {
-		name	string
-		options	string
+		name    string
+		options string
 	}{
 		{name: "moved declaration directory", options: `"declarationDir":"next"`},
 		{name: "disabled emission", options: `"declarationDir":"types","noEmit":true`},
@@ -247,10 +247,10 @@ func TestWatchWildcardRetiresReconfiguredOutputs(t *testing.T) {
 				return `{"compilerOptions":{"declaration":true,"emitDeclarationOnly":true,"rootDir":"src","listFiles":true,` + options + `},"include":["src","types"],"exclude":[]}`
 			}
 			sys := newTestSys(&tscInput{
-				cwd:	"/app",
+				cwd: "/app",
 				files: FileMap{
-					"/app/tsconfig.json":	config(`"declarationDir":"types"`),
-					"/app/src/a.ts":	"export const a = 1;",
+					"/app/tsconfig.json": config(`"declarationDir":"types"`),
+					"/app/src/a.ts":      "export const a = 1;",
 				},
 			}, false)
 			result := execute.CommandLine(t.Context(), sys, []string{"--watch"}, sys)
@@ -276,11 +276,11 @@ func TestWatchWildcardRetiresReconfiguredOutputs(t *testing.T) {
 func TestWatchReplacedDirectoryMixedUpdate(t *testing.T) {
 	t.Parallel()
 	sys := newTestSys(&tscInput{
-		cwd:	"/app",
+		cwd: "/app",
 		files: FileMap{
-			"/app/tsconfig.json":	`{"compilerOptions":{"outDir":"out"},"include":["**/*"]}`,
-			"/app/main.ts":		`import { value } from "./lib/value"; export const main = value;`,
-			"/app/lib/value.ts":	"export const value = 1;",
+			"/app/tsconfig.json": `{"compilerOptions":{"outDir":"out"},"include":["**/*"]}`,
+			"/app/main.ts":       `import { value } from "./lib/value"; export const main = value;`,
+			"/app/lib/value.ts":  "export const value = 1;",
 		},
 	}, false)
 	result := execute.CommandLine(t.Context(), sys, []string{"--watch"}, sys)
@@ -306,8 +306,8 @@ func TestWatchDirectoryReplacedByFile(t *testing.T) {
 	t.Parallel()
 	for _, directory := range []string{"lib", "lib.ts"} {
 		for _, roots := range []struct {
-			name	string
-			config	string
+			name   string
+			config string
 		}{
 			{name: "wildcard", config: `"include":["**/*"]`},
 			{name: "explicit", config: `"files":["main.ts"]`},
@@ -318,12 +318,12 @@ func TestWatchDirectoryReplacedByFile(t *testing.T) {
 					source := "/app/" + directory + "/nested/value.ts"
 					main := fmt.Sprintf(`import { value } from "./%s/nested/value"; export const main = value;`, directory)
 					sys := newTestSys(&tscInput{
-						cwd:	"/app",
+						cwd: "/app",
 						files: FileMap{
-							"/app/tsconfig.json":	`{"compilerOptions":{"outDir":"out","listFiles":true},` + roots.config + `}`,
-							"/app/main.ts":		main,
-							source:			"export const value = 1;",
-							"/app/" + directory + "/nested/package.json":	`{"type":"commonjs"}`,
+							"/app/tsconfig.json": `{"compilerOptions":{"outDir":"out","listFiles":true},` + roots.config + `}`,
+							"/app/main.ts":       main,
+							source:               "export const value = 1;",
+							"/app/" + directory + "/nested/package.json": `{"type":"commonjs"}`,
 						},
 					}, false)
 					result := execute.CommandLine(t.Context(), sys, []string{"--watch"}, sys)
@@ -364,13 +364,13 @@ func TestWatchExcludedBuildDirectoryEvents(t *testing.T) {
 		t.Run(exclude, func(t *testing.T) {
 			t.Parallel()
 			sys := newTestSys(&tscInput{
-				cwd:	"/app",
+				cwd: "/app",
 				files: FileMap{
 					"/app/tsconfig.json": fmt.Sprintf(`{
 				"compilerOptions":{"incremental":true,"outDir":"out","tsBuildInfoFile":"./build/tsconfig.tsbuildinfo"},
 				"include":["**/*"],"exclude":[%q,"out"]
 			}`, exclude),
-					"/app/main.ts":	"export const main = 1;",
+					"/app/main.ts": "export const main = 1;",
 				},
 			}, false)
 			result := execute.CommandLine(t.Context(), sys, []string{"--watch"}, sys)
@@ -397,14 +397,14 @@ func TestWatchExcludedBuildDirectoryEvents(t *testing.T) {
 func TestWatchExcludedDirectoryKeepsImportedDependencies(t *testing.T) {
 	t.Parallel()
 	sys := newTestSys(&tscInput{
-		cwd:	"/app",
+		cwd: "/app",
 		files: FileMap{
 			"/app/tsconfig.json": `{
 				"compilerOptions":{"incremental":true,"outDir":"out","tsBuildInfoFile":"./build/tsconfig.tsbuildinfo"},
 				"include":["**/*"],"exclude":["build","out"]
 			}`,
-			"/app/main.ts":			`export { value } from "./build/dependency";`,
-			"/app/build/dependency.ts":	"export const value = 1;",
+			"/app/main.ts":             `export { value } from "./build/dependency";`,
+			"/app/build/dependency.ts": "export const value = 1;",
 		},
 	}, false)
 	result := execute.CommandLine(t.Context(), sys, []string{"--watch"}, sys)
@@ -421,10 +421,10 @@ func TestWatchExcludedDirectoryKeepsImportedDependencies(t *testing.T) {
 func TestWatchRestoredDeclarationOutputEvents(t *testing.T) {
 	t.Parallel()
 	sys := newTestSys(&tscInput{
-		cwd:	"/app",
+		cwd: "/app",
 		files: FileMap{
-			"/app/tsconfig.json":	`{"compilerOptions":{"composite":true,"emitDeclarationOnly":true}}`,
-			"/app/main.ts":		"export const main = 1;",
+			"/app/tsconfig.json": `{"compilerOptions":{"composite":true,"emitDeclarationOnly":true}}`,
+			"/app/main.ts":       "export const main = 1;",
 		},
 	}, false)
 	prebuild := execute.CommandLine(t.Context(), sys, nil, sys)
@@ -446,14 +446,14 @@ func TestWatchRestoredDeclarationOutputEvents(t *testing.T) {
 func TestWatchRestoredUnwrittenDeclarationIsInput(t *testing.T) {
 	t.Parallel()
 	sys := newTestSys(&tscInput{
-		cwd:	"/app",
+		cwd: "/app",
 		files: FileMap{
 			"/app/tsconfig.json": `{
 				"compilerOptions":{"composite":true,"noEmitOnError":true,"rootDir":"src","declarationDir":"types","listFiles":true},
 				"include":["src","types"],"exclude":[]
 			}`,
-			"/app/src/a.ts":	`export const value: number = "error";`,
-			"/app/types/keep.txt":	"",
+			"/app/src/a.ts":       `export const value: number = "error";`,
+			"/app/types/keep.txt": "",
 		},
 	}, false)
 	prebuild := execute.CommandLine(t.Context(), sys, nil, sys)
@@ -476,12 +476,12 @@ func TestWatchRestoredUnwrittenDeclarationIsInput(t *testing.T) {
 // sibling directory which is not part of "include", plus a bare import whose failed lookups walk up to /node_modules.
 func shallowProjectFiles(compilerOptions string) FileMap {
 	return FileMap{
-		"/app/tsconfig.json":	`{"compilerOptions":{` + compilerOptions + `"rootDir":"..","outDir":"out","noLib":true},"include":["*.ts"]}`,
+		"/app/tsconfig.json": `{"compilerOptions":{` + compilerOptions + `"rootDir":"..","outDir":"out","noLib":true},"include":["*.ts"]}`,
 		"/app/index.ts": `import { s } from "../shared/s";
 // @ts-ignore
 import "missing-package";
 export const x = s;`,
-		"/shared/s.ts":	`export const s = 1;`,
+		"/shared/s.ts": `export const s = 1;`,
 	}
 }
 
@@ -545,9 +545,9 @@ func TestBuildWatchShallowProjectWithImportedFile(t *testing.T) {
 // shallowRootFileProjectFiles is a project in /app whose "files" list a root file in the sibling directory /shared.
 func shallowRootFileProjectFiles(compilerOptions string) FileMap {
 	return FileMap{
-		"/app/tsconfig.json":	`{"compilerOptions":{` + compilerOptions + `"rootDir":"..","outDir":"out","noLib":true},"files":["index.ts","../shared/root.ts"]}`,
-		"/app/index.ts":	`export const x = 1;`,
-		"/shared/root.ts":	`export const r = 1;`,
+		"/app/tsconfig.json": `{"compilerOptions":{` + compilerOptions + `"rootDir":"..","outDir":"out","noLib":true},"files":["index.ts","../shared/root.ts"]}`,
+		"/app/index.ts":      `export const x = 1;`,
+		"/shared/root.ts":    `export const r = 1;`,
 	}
 }
 

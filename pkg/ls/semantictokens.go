@@ -62,7 +62,7 @@ var tokenModifiers = []lsproto.SemanticTokenModifier{
 type tokenType int
 
 const (
-	tokenTypeNamespace	tokenType	= iota
+	tokenTypeNamespace tokenType = iota
 	tokenTypeClass
 	tokenTypeEnum
 	tokenTypeInterface
@@ -76,7 +76,7 @@ const (
 	tokenTypeDecorator
 	tokenTypeEvent
 	tokenTypeFunction
-	tokenTypeMethod	// Previously called "member" in TypeScript
+	tokenTypeMethod // Previously called "member" in TypeScript
 	tokenTypeMacro
 	tokenTypeLabel
 	tokenTypeComment
@@ -90,7 +90,7 @@ const (
 type tokenModifier int
 
 const (
-	tokenModifierDeclaration	tokenModifier	= 1 << iota
+	tokenModifierDeclaration tokenModifier = 1 << iota
 	tokenModifierDefinition
 	tokenModifierReadonly
 	tokenModifierStatic
@@ -120,8 +120,8 @@ func SemanticTokensLegend(clientCapabilities lsproto.ResolvedSemanticTokensClien
 		}
 	}
 	return &lsproto.SemanticTokensLegend{
-		TokenTypes:	types,
-		TokenModifiers:	modifiers,
+		TokenTypes:     types,
+		TokenModifiers: modifiers,
 	}
 }
 
@@ -213,10 +213,10 @@ func semanticTokenLSPRange(token semanticToken, converters *lsconv.Converters) (
 }
 
 type semanticToken struct {
-	node		*ast.Node
-	file		*ast.SourceFile
-	tokenType	tokenType
-	tokenModifier	tokenModifier
+	node          *ast.Node
+	file          *ast.SourceFile
+	tokenType     tokenType
+	tokenModifier tokenModifier
 }
 
 func (l *LanguageService) collectSemanticTokens(ctx context.Context, c *checker.Checker, file *ast.SourceFile, program *compiler.Program) []semanticToken {
@@ -316,9 +316,9 @@ func (l *LanguageService) collectSemanticTokensInRange(ctx context.Context, c *c
 					}
 
 					tokens = append(tokens, semanticToken{
-						node:		node,
-						tokenType:	tokenType,
-						tokenModifier:	tokenModifier,
+						node:          node,
+						tokenType:     tokenType,
+						tokenModifier: tokenModifier,
 					})
 				}
 			}

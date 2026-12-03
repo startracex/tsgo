@@ -20,10 +20,10 @@ export const AB = Math.random()? A: B;`
 	defer done()
 	f.VerifyCodeFixAvailable(t, []string{"Add annotation of type '\"A\" | \"B\"'", "Add annotation of type 'typeof A | typeof B'", "Add annotation of type 'string'", "Add satisfies and an inline type assertion with '\"A\" | \"B\"'", "Add satisfies and an inline type assertion with 'typeof A | typeof B'", "Add satisfies and an inline type assertion with 'string'"})
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Add satisfies and an inline type assertion with 'typeof A | typeof B'",
+		Description: "Add satisfies and an inline type assertion with 'typeof A | typeof B'",
 		NewFileContent: `const A = "A"
 const B = "B"
 export const AB = (Math.random() ? A : B) satisfies typeof A | typeof B as typeof A | typeof B;`,
-		Index:	4,
+		Index: 4,
 	})
 }

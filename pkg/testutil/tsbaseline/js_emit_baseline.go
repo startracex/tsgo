@@ -58,8 +58,8 @@ func DoJSEmitBaseline(
 		if len(result.Diagnostics) == 0 && strings.HasSuffix(file.UnitName, tspath.ExtensionJson) {
 			fileName := tspath.ToRootedFilePath(file.UnitName, result.CurrentDirectory())
 			fileParseResult := parser.ParseSourceFile(ast.SourceFileParseOptions{
-				FileName:	fileName,
-				PathKey:	tspath.CaseSensitive.PathKey(tspath.RootedPath(fileName)),
+				FileName: fileName,
+				PathKey:  tspath.CaseSensitive.PathKey(tspath.RootedPath(fileName)),
 			}, file.Content, core.ScriptKindJSON)
 			if len(fileParseResult.Diagnostics()) > 0 {
 				jsCode.WriteString(GetErrorBaseline(t, []*harnessutil.TestFile{file}, diagnosticwriter.WrapASTDiagnostics(fileParseResult.Diagnostics()), diagnosticwriter.CompareASTDiagnostics, false /*pretty*/))
@@ -82,7 +82,7 @@ func DoJSEmitBaseline(
 		result,
 		harnessSettings,
 		options,
-		"",	/*currentDirectory*/
+		"", /*currentDirectory*/
 	)
 	declFileCompilationResult := compileDeclarationFiles(t, declFileContext, result.Symlinks)
 
@@ -94,7 +94,7 @@ func DoJSEmitBaseline(
 			slices.Concat(tsConfigFiles, declFileCompilationResult.declInputFiles, declFileCompilationResult.declOtherFiles),
 			diagnosticwriter.WrapASTDiagnostics(declFileCompilationResult.declResult.Diagnostics),
 			diagnosticwriter.CompareASTDiagnostics,
-			false,	/*pretty*/
+			false, /*pretty*/
 		))
 	}
 
@@ -158,12 +158,12 @@ func fileOutput(file *harnessutil.TestFile, settings *harnessutil.HarnessOptions
 }
 
 type declarationCompilationContext struct {
-	declInputFiles		[]*harnessutil.TestFile
-	declOtherFiles		[]*harnessutil.TestFile
-	harnessSettings		*harnessutil.HarnessOptions
-	options			*core.CompilerOptions
-	currentDirectory	tspath.RootedDirectoryPath
-	config			*tsoptions.ParsedCommandLine
+	declInputFiles   []*harnessutil.TestFile
+	declOtherFiles   []*harnessutil.TestFile
+	harnessSettings  *harnessutil.HarnessOptions
+	options          *core.CompilerOptions
+	currentDirectory tspath.RootedDirectoryPath
+	config           *tsoptions.ParsedCommandLine
 }
 
 func prepareDeclarationCompilationContext(
@@ -230,8 +230,8 @@ func prepareDeclarationCompilationContext(
 			declFile := findResultCodeFile(file.UnitName)
 			if declFile != nil && findUnit(declFile.UnitName, declInputFiles) == nil && findUnit(declFile.UnitName, declOtherFiles) == nil {
 				dtsFiles = append(dtsFiles, &harnessutil.TestFile{
-					UnitName:	declFile.UnitName,
-					Content:	strings.TrimPrefix(declFile.Content, "\uFEFF"),
+					UnitName: declFile.UnitName,
+					Content:  strings.TrimPrefix(declFile.Content, "\uFEFF"),
 				})
 			}
 		}
@@ -251,21 +251,21 @@ func prepareDeclarationCompilationContext(
 			declOtherFiles = addDtsFile(file, declOtherFiles)
 		}
 		return &declarationCompilationContext{
-			declInputFiles:		declInputFiles,
-			declOtherFiles:		declOtherFiles,
-			harnessSettings:	harnessSettings,
-			options:		options,
-			currentDirectory:	declarationCurrentDirectory,
-			config:			result.Program.Program().CommandLine(),
+			declInputFiles:   declInputFiles,
+			declOtherFiles:   declOtherFiles,
+			harnessSettings:  harnessSettings,
+			options:          options,
+			currentDirectory: declarationCurrentDirectory,
+			config:           result.Program.Program().CommandLine(),
 		}
 	}
 	return nil
 }
 
 type declarationCompilationResult struct {
-	declInputFiles	[]*harnessutil.TestFile
-	declOtherFiles	[]*harnessutil.TestFile
-	declResult	*harnessutil.CompilationResult
+	declInputFiles []*harnessutil.TestFile
+	declOtherFiles []*harnessutil.TestFile
+	declResult     *harnessutil.CompilationResult
 }
 
 func compileDeclarationFiles(t *testing.T, context *declarationCompilationContext, symlinks map[string]string) *declarationCompilationResult {
@@ -278,7 +278,7 @@ func compileDeclarationFiles(t *testing.T, context *declarationCompilationContex
 			ParsedConfig: &tsoptions.ParsedOptions{
 				ContentMappers: context.config.ContentMappers(),
 			},
-			ConfigFile:	context.config.ConfigFile,
+			ConfigFile: context.config.ConfigFile,
 		}
 	}
 	declFileCompilationResult := harnessutil.CompileFilesEx(t,

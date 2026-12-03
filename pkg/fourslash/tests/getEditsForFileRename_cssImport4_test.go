@@ -29,7 +29,7 @@ import styles from ".//*rename*/app.css";`
 	f, done := fourslash.NewFourslash(t, capabilities, content)
 	defer done()
 	f.VerifyRename(t, "rename", "app2.css", map[string]string{
-		"/a.ts":	`import styles from "./app2.css";`,
+		"/a.ts": `import styles from "./app2.css";`,
 		"/app2.d.css.ts": `declare const css: {
   cookieBanner: string;
 };

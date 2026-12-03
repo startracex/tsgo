@@ -20,9 +20,9 @@ func TestCustomConfigFileName(t *testing.T) {
 	}
 
 	files := map[string]any{
-		"/src/tsconfig.json":		`{"compilerOptions": {"strict": false}}`,
-		"/src/tsconfig.all.json":	`{"compilerOptions": {"strict": true}}`,
-		"/src/index.ts":		`export const x = 1;`,
+		"/src/tsconfig.json":     `{"compilerOptions": {"strict": false}}`,
+		"/src/tsconfig.all.json": `{"compilerOptions": {"strict": true}}`,
+		"/src/index.ts":          `export const x = 1;`,
 	}
 	uri := lsproto.DocumentUri("file:///src/index.ts")
 
@@ -199,8 +199,8 @@ func TestCustomConfigFileName(t *testing.T) {
 		// add a custom config that covers the file and verify it moves out of the
 		// inferred project (not just getting a new default, but actually cleaned up).
 		filesNoConfig := map[string]any{
-			"/src/tsconfig.all.json":	`{"compilerOptions": {"strict": true}, "include": ["./**/*"]}`,
-			"/src/index.ts":		`export const x = 1;`,
+			"/src/tsconfig.all.json": `{"compilerOptions": {"strict": true}, "include": ["./**/*"]}`,
+			"/src/index.ts":          `export const x = 1;`,
 		}
 		uriLocal := lsproto.DocumentUri("file:///src/index.ts")
 		session, _ := projecttestutil.Setup(filesNoConfig)

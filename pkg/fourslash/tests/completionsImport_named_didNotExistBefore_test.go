@@ -24,30 +24,30 @@ t/**/`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: CompletionGlobalsPlus(
 				[]fourslash.CompletionsExpectedItem{
 					&lsproto.CompletionItem{
-						Label:	"Test2",
-						Detail:	new("(alias) function Test2(): void\nimport Test2"),
-						Kind:	new(lsproto.CompletionItemKindVariable),
+						Label:  "Test2",
+						Detail: new("(alias) function Test2(): void\nimport Test2"),
+						Kind:   new(lsproto.CompletionItemKindVariable),
 					},
 					&lsproto.CompletionItem{
-						Label:	"Test1",
+						Label: "Test1",
 						Data: &lsproto.CompletionItemData{
 							AutoImport: &lsproto.AutoImportFix{
 								ModuleSpecifier: "./a",
 							},
 						},
-						Detail:			new("function Test1(): void"),
-						Kind:			new(lsproto.CompletionItemKindFunction),
-						AdditionalTextEdits:	fourslash.AnyTextEdits,
-						SortText:		new(string(ls.SortTextAutoImportSuggestions)),
+						Detail:              new("function Test1(): void"),
+						Kind:                new(lsproto.CompletionItemKindFunction),
+						AdditionalTextEdits: fourslash.AnyTextEdits,
+						SortText:            new(string(ls.SortTextAutoImportSuggestions)),
 						LabelDetails: &lsproto.CompletionItemLabelDetails{
 							Description: new("./a"),
 						},
@@ -56,9 +56,9 @@ t/**/`
 			),
 		},
 	}).AndApplyCodeAction(t, &fourslash.CompletionsExpectedCodeAction{
-		Name:		"Test1",
-		Source:		"./a",
-		Description:	"Update import from \"./a\"",
+		Name:        "Test1",
+		Source:      "./a",
+		Description: "Update import from \"./a\"",
 		NewFileContent: `import { Test1, Test2 } from "./a";
 t`,
 	})

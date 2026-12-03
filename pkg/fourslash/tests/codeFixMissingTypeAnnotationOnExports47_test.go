@@ -45,8 +45,8 @@ export const x = <div aria-label="label text" />;`
 	defer done()
 	f.GoToFile(t, "/a.tsx")
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Add annotation of type 'JSX.Element'",
-		NewFileContent:	`export const x: JSX.Element = <div aria-label="label text" />;`,
-		Index:		0,
+		Description:    "Add annotation of type 'JSX.Element'",
+		NewFileContent: `export const x: JSX.Element = <div aria-label="label text" />;`,
+		Index:          0,
 	})
 }

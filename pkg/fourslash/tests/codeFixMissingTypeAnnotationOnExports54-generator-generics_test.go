@@ -19,10 +19,10 @@ export function foo(x: Generator<number>) {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Add return type 'Generator<number>'",
+		Description: "Add return type 'Generator<number>'",
 		NewFileContent: `export function foo(x: Generator<number>): Generator<number> {
     return x;
 }`,
-		Index:	0,
+		Index: 0,
 	})
 }

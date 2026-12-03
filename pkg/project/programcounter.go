@@ -7,8 +7,8 @@ import (
 )
 
 type programCounter struct {
-	mu	sync.Mutex
-	refs	map[*compiler.Program]int32
+	mu   sync.Mutex
+	refs map[*compiler.Program]int32
 }
 
 // Ref increments the reference count for a program. If the program is not

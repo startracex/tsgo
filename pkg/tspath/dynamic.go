@@ -7,10 +7,10 @@ import (
 )
 
 const (
-	DynamicURIFileNamePrefix		= "^/~ts-uri~/"
-	dynamicURIPathSegmentEscapePrefix	= "~ts-uri-escape~"
-	dynamicURIModuleSpecifierEscapePrefix	= "~ts-uri-spec~"
-	dynamicURINoPathEscapePrefix		= "~ts-uri-no-path~"
+	DynamicURIFileNamePrefix              = "^/~ts-uri~/"
+	dynamicURIPathSegmentEscapePrefix     = "~ts-uri-escape~"
+	dynamicURIModuleSpecifierEscapePrefix = "~ts-uri-spec~"
+	dynamicURINoPathEscapePrefix          = "~ts-uri-no-path~"
 )
 
 func IsEncodedDynamicFileName(path string) bool {

@@ -80,7 +80,7 @@ func fuzzLanguageService(program *compiler.Program) *fuzzLSService {
 
 type fuzzLSService struct {
 	*ls.LanguageService
-	converters	*lsconv.Converters
+	converters *lsconv.Converters
 }
 
 // fuzzLSResult makes the language service request of kind at node, or for
@@ -101,8 +101,8 @@ func fuzzLSResult(ctx context.Context, lang *fuzzLSService, file *ast.SourceFile
 	switch kind {
 	case fuzzQueryHover:
 		result, err = lang.ProvideHover(ctx, &lsproto.HoverParams{
-			TextDocument:	lsproto.TextDocumentIdentifier{Uri: uri},
-			Position:	position(scanner.GetTokenPosOfNode(node, file, false)),
+			TextDocument: lsproto.TextDocumentIdentifier{Uri: uri},
+			Position:     position(scanner.GetTokenPosOfNode(node, file, false)),
 		})
 	case fuzzQueryDefinition:
 		result, err = lang.ProvideDefinition(ctx, uri, position(scanner.GetTokenPosOfNode(node, file, false)))
@@ -125,8 +125,8 @@ func fuzzLSResult(ctx context.Context, lang *fuzzLSService, file *ast.SourceFile
 			locations, err = lang.ProvideTypeDefinition(ctx, uri, position(scanner.GetTokenPosOfNode(node, file, false)))
 		} else {
 			locations, err = lang.ProvideImplementations(ctx, &lsproto.ImplementationParams{
-				TextDocument:	lsproto.TextDocumentIdentifier{Uri: uri},
-				Position:	position(scanner.GetTokenPosOfNode(node, file, false)),
+				TextDocument: lsproto.TextDocumentIdentifier{Uri: uri},
+				Position:     position(scanner.GetTokenPosOfNode(node, file, false)),
 			}, nil /*orchestrator*/)
 		}
 		if locations.Locations != nil {
@@ -139,9 +139,9 @@ func fuzzLSResult(ctx context.Context, lang *fuzzLSService, file *ast.SourceFile
 	case fuzzQueryReferences:
 		var references lsproto.ReferencesResponse
 		references, err = lang.ProvideReferences(ctx, &lsproto.ReferenceParams{
-			TextDocument:	lsproto.TextDocumentIdentifier{Uri: uri},
-			Position:	position(scanner.GetTokenPosOfNode(node, file, false)),
-			Context:	&lsproto.ReferenceContext{IncludeDeclaration: true},
+			TextDocument: lsproto.TextDocumentIdentifier{Uri: uri},
+			Position:     position(scanner.GetTokenPosOfNode(node, file, false)),
+			Context:      &lsproto.ReferenceContext{IncludeDeclaration: true},
 		}, nil /*orchestrator*/)
 		if references.Locations != nil {
 			fuzzSortByJSON(*references.Locations)
@@ -156,8 +156,8 @@ func fuzzLSResult(ctx context.Context, lang *fuzzLSService, file *ast.SourceFile
 		result = highlights
 	case fuzzQueryInlayHints:
 		result, err = lang.ProvideInlayHint(ctx, &lsproto.InlayHintParams{
-			TextDocument:	lsproto.TextDocumentIdentifier{Uri: uri},
-			Range:		lsproto.Range{Start: position(0), End: position(len(file.Text()))},
+			TextDocument: lsproto.TextDocumentIdentifier{Uri: uri},
+			Range:        lsproto.Range{Start: position(0), End: position(len(file.Text()))},
 		})
 	}
 	if err != nil {
@@ -192,12 +192,12 @@ func fuzzSortText(item *lsproto.CompletionItem) string {
 
 type fuzzProjectID struct{}
 
-func (fuzzProjectID) String() string	{ return "fuzz" }
+func (fuzzProjectID) String() string { return "fuzz" }
 
 // fuzzLSHost is the language service host of a program alone.
 type fuzzLSHost struct {
-	program		*compiler.Program
-	converters	*lsconv.Converters
+	program    *compiler.Program
+	converters *lsconv.Converters
 }
 
 func (h *fuzzLSHost) CaseSensitivity() tspath.CaseSensitivity {
@@ -217,12 +217,12 @@ func (h *fuzzLSHost) GetPreferences(activeFile string) lsutil.UserPreferences {
 	preferences.IncludeCompletionsForModuleExports = core.TSFalse
 	preferences.IncludeCompletionsForImportStatements = core.TSFalse
 	preferences.InlayHintsPreferences = lsutil.InlayHintsPreferences{
-		IncludeInlayEnumMemberValueHints:		core.TSTrue,
-		IncludeInlayFunctionLikeReturnTypeHints:	core.TSTrue,
-		IncludeInlayFunctionParameterTypeHints:		core.TSTrue,
-		IncludeInlayParameterNameHints:			lsutil.IncludeInlayParameterNameHintsAll,
-		IncludeInlayPropertyDeclarationTypeHints:	core.TSTrue,
-		IncludeInlayVariableTypeHints:			core.TSTrue,
+		IncludeInlayEnumMemberValueHints:         core.TSTrue,
+		IncludeInlayFunctionLikeReturnTypeHints:  core.TSTrue,
+		IncludeInlayFunctionParameterTypeHints:   core.TSTrue,
+		IncludeInlayParameterNameHints:           lsutil.IncludeInlayParameterNameHintsAll,
+		IncludeInlayPropertyDeclarationTypeHints: core.TSTrue,
+		IncludeInlayVariableTypeHints:            core.TSTrue,
 	}
 	return preferences
 }

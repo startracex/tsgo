@@ -52,10 +52,10 @@ var e = a.map(x => x./*13*/`
 	f.VerifyQuickInfoAt(t, "11", "var dd: any[]", "")
 	f.VerifyQuickInfoAt(t, "12", "(parameter) x: any", "")
 	f.VerifyCompletions(t, "13", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{

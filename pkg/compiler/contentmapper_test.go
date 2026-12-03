@@ -26,14 +26,14 @@ type fakeContentMapperHost struct {
 	transform func(fileName string, content string) (contentmapper.Result, error)
 }
 
-func (r fakeContentMapperHost) Refresh() error					{ return nil }
-func (r fakeContentMapperHost) Identities() ([]string, error)			{ return nil, nil }
-func (r fakeContentMapperHost) Identity(*contentmapper.Mapper) (string, error)	{ return "test", nil }
-func (r fakeContentMapperHost) WatchedFiles() ([]tspath.RootedFilePath, error)	{ return nil, nil }
+func (r fakeContentMapperHost) Refresh() error                                 { return nil }
+func (r fakeContentMapperHost) Identities() ([]string, error)                  { return nil, nil }
+func (r fakeContentMapperHost) Identity(*contentmapper.Mapper) (string, error) { return "test", nil }
+func (r fakeContentMapperHost) WatchedFiles() ([]tspath.RootedFilePath, error) { return nil, nil }
 func (r fakeContentMapperHost) Diagnostics() []contentmapper.OptionDiagnostic {
 	return nil
 }
-func (r fakeContentMapperHost) Close() error	{ return nil }
+func (r fakeContentMapperHost) Close() error { return nil }
 
 func (r fakeContentMapperHost) Transform(mapper *contentmapper.Mapper, request contentmapper.Request) (contentmapper.Result, error) {
 	return r.transform(request.FileName.AsString(), request.Content)
@@ -41,9 +41,9 @@ func (r fakeContentMapperHost) Transform(mapper *contentmapper.Mapper, request c
 
 func newContentMapperProgram(t *testing.T, contentMapperProject contentmapper.Project, files map[string]string, rootFiles []string) *compiler.Program {
 	return newContentMapperProgramWithOptions(t, contentMapperProject, files, rootFiles, &core.CompilerOptions{
-		SkipLibCheck:		core.TSTrue,
-		Module:			core.ModuleKindESNext,
-		ModuleResolution:	core.ModuleResolutionKindBundler,
+		SkipLibCheck:     core.TSTrue,
+		Module:           core.ModuleKindESNext,
+		ModuleResolution: core.ModuleResolutionKindBundler,
 	})
 }
 
@@ -66,10 +66,10 @@ func newContentMapperProgramWithOutputExtensions(t *testing.T, contentMapperProj
 	config := tsoptions.NewParsedCommandLine(options, testFileNames(rootFiles...), nil, "/", fs.CaseSensitivity())
 	config.ParsedConfig.ContentMappers = []*contentmapper.Mapper{{Package: "vue", Extensions: []string{".vue"}, OutputExtensions: outputExtensions, Name: "vue-mapper", Version: "1.0.0"}}
 	program, err := compiler.NewProgram(t.Context(), compiler.ProgramOptions{
-		Config:	config,
-		Host:	compiler.NewCompilerHost(fs, bundled.LibPath(), nil, nil, contentMapperProject),
+		Config: config,
+		Host:   compiler.NewCompilerHost(fs, bundled.LibPath(), nil, nil, contentMapperProject),
 		// Load files on the calling goroutine for deterministic diagnostics ordering.
-		SingleThreaded:	core.TSTrue,
+		SingleThreaded: core.TSTrue,
 	})
 	assert.NilError(t, err)
 	return program
@@ -78,17 +78,20 @@ func newContentMapperProgramWithOutputExtensions(t *testing.T, contentMapperProj
 func TestContentMapperSymlinkedPackage(t *testing.T) {
 	t.Parallel()
 	for _, test := range []struct {
-		name			string
-		include			[]string
-		wantFiltered		bool
-		preserveSymlinks	bool
+		name             string
+		include          []string
+		wantFiltered     bool
+		preserveSymlinks bool
+		noFallback       bool
 	}{
 		{name: "logical include", include: []string{"node_modules/@scope/lib"}},
 		{name: "unchanged association"},
 		{name: "realpath mapper", include: []string{"packages/lib"}, wantFiltered: true},
+		{name: "sole realpath mapper", include: []string{"packages/lib"}, wantFiltered: true, noFallback: true},
 		{name: "logical then real include", include: []string{"node_modules/@scope/lib", "packages/lib"}, wantFiltered: true},
 		{name: "real then logical include", include: []string{"packages/lib", "node_modules/@scope/lib"}, wantFiltered: true},
 		{name: "preserved logical include", include: []string{"node_modules/@scope/lib"}, wantFiltered: true, preserveSymlinks: true},
+		{name: "sole preserved logical include", include: []string{"node_modules/@scope/lib"}, wantFiltered: true, preserveSymlinks: true, noFallback: true},
 		{name: "preserved real include", include: []string{"packages/lib"}, preserveSymlinks: true},
 	} {
 		t.Run(test.name, func(t *testing.T) {
@@ -101,17 +104,19 @@ func TestContentMapperSymlinkedPackage(t *testing.T) {
 				directImport = "./node_modules/@scope/lib/data.vue"
 			}
 			fs := vfstest.FromMap(map[string]any{
-				"/project/main.ts":			`import { value } from "@scope/lib/data.vue"; import { value as direct } from "` + directImport + `"; export { value, direct };`,
-				"/project/node_modules/@scope/lib":	vfstest.Symlink("/project/packages/lib"),
-				"/project/packages/lib/package.json":	`{"name": "@scope/lib", "version": "1.0.0"}`,
-				"/project/packages/lib/data.vue":	"<template />",
+				"/project/main.ts":                   `import { value } from "@scope/lib/data.vue"; import { value as direct } from "` + directImport + `"; export { value, direct };`,
+				"/project/node_modules/@scope/lib":   vfstest.Symlink("/project/packages/lib"),
+				"/project/packages/lib/package.json": `{"name": "@scope/lib", "version": "1.0.0"}`,
+				"/project/packages/lib/data.vue":     "<template />",
 			}, tspath.CaseSensitive)
 			config := tsoptions.NewParsedCommandLine(&core.CompilerOptions{
-				NoLib:	core.TSTrue, Module: core.ModuleKindPreserve, ModuleResolution: core.ModuleResolutionKindBundler,
-				PreserveSymlinks:	core.BoolToTristate(test.preserveSymlinks),
+				NoLib: core.TSTrue, Module: core.ModuleKindPreserve, ModuleResolution: core.ModuleResolutionKindBundler,
+				PreserveSymlinks: core.BoolToTristate(test.preserveSymlinks),
 			}, []tspath.RootedFilePath{"/project/main.ts", dataPath}, nil, "/project", fs.CaseSensitivity())
 			fallback := &contentmapper.Mapper{Package: "fallback", Extensions: []string{".vue"}, Name: "fallback"}
-			config.ParsedConfig.ContentMappers = []*contentmapper.Mapper{fallback}
+			if !test.noFallback {
+				config.ParsedConfig.ContentMappers = []*contentmapper.Mapper{fallback}
+			}
 			expectedMapper := fallback
 			if test.include != nil {
 				filtered := &contentmapper.Mapper{Package: "filtered", Extensions: []string{".vue"}, Include: test.include, Name: "filtered"}
@@ -121,13 +126,13 @@ func TestContentMapperSymlinkedPackage(t *testing.T) {
 				}
 			}
 			program, err := compiler.NewProgram(t.Context(), compiler.ProgramOptions{
-				Config:	config,
+				Config: config,
 				Host: compiler.NewCompilerHost(fs, "/", nil, nil, fakeContentMapperHost{
 					transform: func(fileName, content string) (contentmapper.Result, error) {
 						return contentmapper.Result{Text: "export const value = 1;", VirtualExtension: ".ts", Mappings: spanmap.New(nil)}, nil
 					},
 				}),
-				SingleThreaded:	core.TSTrue,
+				SingleThreaded: core.TSTrue,
 			})
 			assert.NilError(t, err)
 			assert.Equal(t, len(program.SourceFiles()), 2)
@@ -140,6 +145,38 @@ func TestContentMapperSymlinkedPackage(t *testing.T) {
 			assert.Equal(t, len(program.GetSemanticDiagnostics(context.Background(), program.GetSourceFile("/project/main.ts"))), 0)
 		})
 	}
+}
+
+func TestContentMapperSymlinkedPackageDeclarationFallback(t *testing.T) {
+	t.Parallel()
+	// The include matches only the symlink path, but the package import loads the realpath,
+	// so resolution must fall back to the declaration file.
+	fs := vfstest.FromMap(map[string]any{
+		"/project/main.ts":                    `import { value } from "@scope/lib/data.vue"; export const n: number = value;`,
+		"/project/node_modules/@scope/lib":    vfstest.Symlink("/project/packages/lib"),
+		"/project/packages/lib/package.json":  `{"name": "@scope/lib", "version": "1.0.0"}`,
+		"/project/packages/lib/data.vue":      "<template />",
+		"/project/packages/lib/data.d.vue.ts": "export declare const value: number;",
+	}, tspath.CaseSensitive)
+	config := tsoptions.NewParsedCommandLine(&core.CompilerOptions{
+		NoLib: core.TSTrue, Module: core.ModuleKindPreserve, ModuleResolution: core.ModuleResolutionKindBundler,
+		AllowArbitraryExtensions: core.TSTrue,
+	}, []tspath.RootedFilePath{"/project/main.ts"}, nil, "/project", fs.CaseSensitivity())
+	config.ParsedConfig.ContentMappers = []*contentmapper.Mapper{{Package: "filtered", Extensions: []string{".vue"}, Include: []string{"node_modules/@scope/lib"}, Name: "filtered"}}
+	program, err := compiler.NewProgram(t.Context(), compiler.ProgramOptions{
+		Config: config,
+		Host: compiler.NewCompilerHost(fs, "/", nil, nil, fakeContentMapperHost{
+			transform: func(fileName, content string) (contentmapper.Result, error) {
+				return contentmapper.Result{}, errors.New("unexpected transform of " + fileName)
+			},
+		}),
+		SingleThreaded: core.TSTrue,
+	})
+	assert.NilError(t, err)
+	assert.Assert(t, program.GetSourceFile("/project/packages/lib/data.d.vue.ts") != nil)
+	assert.Assert(t, program.GetSourceFile("/project/packages/lib/data.vue") == nil)
+	assert.Equal(t, len(program.GetProgramDiagnostics()), 0)
+	assert.Equal(t, len(program.GetSemanticDiagnostics(context.Background(), program.GetSourceFile("/project/main.ts"))), 0)
 }
 
 func TestContentMapperRelativeSymlinkedDirectory(t *testing.T) {
@@ -157,9 +194,9 @@ func TestContentMapperRelativeSymlinkedDirectory(t *testing.T) {
 				"/project/node_modules/mapper/package.json": `{
 					"name": "mapper", "typescript": {"contentMapper": {"exec": ["run"]}}
 				}`,
-				"/project/src/main.ts":		`import { value } from "./linked/data.vue"; export { value };`,
-				"/project/src/linked":		vfstest.Symlink("/project/shared"),
-				"/project/shared/data.vue":	"<template />",
+				"/project/src/main.ts":     `import { value } from "./linked/data.vue"; export { value };`,
+				"/project/src/linked":      vfstest.Symlink("/project/shared"),
+				"/project/shared/data.vue": "<template />",
 			}, tspath.CaseSensitive)
 			config, errors := tsoptions.GetParsedCommandLineOfConfigFile(
 				"/project/tsconfig.json", &core.CompilerOptions{RunExternalCode: core.TSTrue}, nil, tsoptions.NewDefaultParseConfigHost(fs), nil,
@@ -168,13 +205,13 @@ func TestContentMapperRelativeSymlinkedDirectory(t *testing.T) {
 			assert.Equal(t, len(config.Errors), 0)
 			assert.Assert(t, slices.Contains(config.FileNames(), "/project/src/linked/data.vue"))
 			program, err := compiler.NewProgram(t.Context(), compiler.ProgramOptions{
-				Config:	config,
+				Config: config,
 				Host: compiler.NewCompilerHost(fs, "/", nil, nil, fakeContentMapperHost{
 					transform: func(fileName, content string) (contentmapper.Result, error) {
 						return contentmapper.Result{Text: "export const value = 1;", VirtualExtension: ".ts", Mappings: spanmap.New(nil)}, nil
 					},
 				}),
-				SingleThreaded:	core.TSTrue,
+				SingleThreaded: core.TSTrue,
 			})
 			assert.NilError(t, err)
 			assert.Equal(t, len(program.SourceFiles()), 2)
@@ -192,12 +229,12 @@ func TestContentMapperRelativeSymlinkedDirectory(t *testing.T) {
 func TestContentMapperDynamicRewriteValidation(t *testing.T) {
 	t.Parallel()
 	for _, test := range []struct {
-		name		string
-		include		[]string
-		output		string
-		disabled	bool
-		rewrite		bool
-		wantErrors	int
+		name       string
+		include    []string
+		output     string
+		disabled   bool
+		rewrite    bool
+		wantErrors int
 	}{
 		{"filtered", []string{"**/*.toml"}, ".js", false, true, 2},
 		{"empty include", []string{}, ".js", false, true, 2},
@@ -210,27 +247,27 @@ func TestContentMapperDynamicRewriteValidation(t *testing.T) {
 		t.Run(test.name, func(t *testing.T) {
 			t.Parallel()
 			fs := vfstest.FromMap(map[string]string{
-				"/project/main.ts":		`declare const path: string; export const load = import(path);`,
-				"/project/require.js":		`/** @param {string} path */ export function load(path) { return require(path); }`,
-				"/project/globals.d.ts":	`interface Promise<T> {} declare const Promise: any; declare function require(path: string): unknown;`,
+				"/project/main.ts":      `declare const path: string; export const load = import(path);`,
+				"/project/require.js":   `/** @param {string} path */ export function load(path) { return require(path); }`,
+				"/project/globals.d.ts": `interface Promise<T> {} declare const Promise: any; declare function require(path: string): unknown;`,
 			}, tspath.CaseSensitive)
 			config := tsoptions.NewParsedCommandLine(&core.CompilerOptions{
-				NoLib:	core.TSTrue, AllowJs: core.TSTrue, CheckJs: core.TSTrue,
-				Module:	core.ModuleKindPreserve, Target: core.ScriptTargetESNext, OutDir: "/dist",
-				RewriteRelativeImportExtensions:	core.BoolToTristate(test.rewrite),
-				DisableDynamicImportExtensionRewriting:	core.BoolToTristate(test.disabled),
+				NoLib: core.TSTrue, AllowJs: core.TSTrue, CheckJs: core.TSTrue,
+				Module: core.ModuleKindPreserve, Target: core.ScriptTargetESNext, OutDir: "/dist",
+				RewriteRelativeImportExtensions:        core.BoolToTristate(test.rewrite),
+				DisableDynamicImportExtensionRewriting: core.BoolToTristate(test.disabled),
 			}, []tspath.RootedFilePath{"/project/main.ts", "/project/require.js", "/project/globals.d.ts"}, nil, "/project", fs.CaseSensitivity())
 			mapper := &contentmapper.Mapper{
-				Package:	"mapper", Name: "mapper", Extensions: []string{".toml"}, Include: test.include,
+				Package: "mapper", Name: "mapper", Extensions: []string{".toml"}, Include: test.include,
 			}
 			if test.output != "" {
 				mapper.OutputExtensions = map[string]string{".toml": test.output}
 			}
 			config.ParsedConfig.ContentMappers = []*contentmapper.Mapper{mapper}
 			program, err := compiler.NewProgram(t.Context(), compiler.ProgramOptions{
-				Config:		config,
-				Host:		compiler.NewCompilerHost(fs, "/", nil, nil, nil),
-				SingleThreaded:	core.TSTrue,
+				Config:         config,
+				Host:           compiler.NewCompilerHost(fs, "/", nil, nil, nil),
+				SingleThreaded: core.TSTrue,
 			})
 			assert.NilError(t, err)
 			var diags []*ast.Diagnostic
@@ -258,33 +295,33 @@ func TestContentMapperRuntimeRewrites(t *testing.T) {
 							export const load = (path: string) => import(path);
 							export const loadClaimed = () => import("./claimed.toml");
 						`,
-					"/project/claimed.toml":	"export const value = 1;",
-					"/project/unclaimed.toml":	"export const other = 2;",
-					"/project/unclaimed.d.toml.ts":	"export declare const other: 2;",
+					"/project/claimed.toml":        "export const value = 1;",
+					"/project/unclaimed.toml":      "export const other = 2;",
+					"/project/unclaimed.d.toml.ts": "export declare const other: 2;",
 				}, tspath.CaseSensitive)
 				config := tsoptions.NewParsedCommandLine(&core.CompilerOptions{
-					NoLib:	core.TSTrue, Declaration: core.TSTrue, RewriteRelativeImportExtensions: core.TSTrue,
-					Module:	moduleKind, ModuleResolution: core.ModuleResolutionKindBundler, OutDir: "/dist",
-					AllowArbitraryExtensions:	core.TSTrue,
+					NoLib: core.TSTrue, Declaration: core.TSTrue, RewriteRelativeImportExtensions: core.TSTrue,
+					Module: moduleKind, ModuleResolution: core.ModuleResolutionKindBundler, OutDir: "/dist",
+					AllowArbitraryExtensions: core.TSTrue,
 				}, []tspath.RootedFilePath{"/project/main.ts"}, nil, "/project", fs.CaseSensitivity())
 				config.ParsedConfig.ContentMappers = []*contentmapper.Mapper{{
-					Package:	"filtered", Name: "filtered", Extensions: []string{".toml"},
-					Include:	[]string{"claimed.toml"}, OutputExtensions: map[string]string{".toml": ".js"},
+					Package: "filtered", Name: "filtered", Extensions: []string{".toml"},
+					Include: []string{"claimed.toml"}, OutputExtensions: map[string]string{".toml": ".js"},
 				}}
 				if fallback {
 					config.ParsedConfig.ContentMappers = append(config.ParsedConfig.ContentMappers, &contentmapper.Mapper{
-						Package:	"fallback", Name: "fallback", Extensions: []string{".toml"},
-						OutputExtensions:	map[string]string{".toml": ".js"},
+						Package: "fallback", Name: "fallback", Extensions: []string{".toml"},
+						OutputExtensions: map[string]string{".toml": ".js"},
 					})
 				}
 				program, err := compiler.NewProgram(t.Context(), compiler.ProgramOptions{
-					Config:	config,
+					Config: config,
 					Host: compiler.NewCompilerHost(fs, "/", nil, nil, fakeContentMapperHost{
 						transform: func(fileName, content string) (contentmapper.Result, error) {
 							return contentmapper.Result{Text: content, VirtualExtension: ".ts", Mappings: spanmap.New(nil)}, nil
 						},
 					}),
-					SingleThreaded:	core.TSTrue,
+					SingleThreaded: core.TSTrue,
 				})
 				assert.NilError(t, err)
 				program.Emit(context.Background(), compiler.EmitOptions{})
@@ -306,17 +343,17 @@ func TestContentMapperRuntimeRewrites(t *testing.T) {
 func TestContentMapperOverlappingExtensionDeclarationRoundTrip(t *testing.T) {
 	t.Parallel()
 	fs := vfstest.FromMap(map[string]string{
-		"/project/special/widget.part.toml":	"export const special = 1;",
-		"/project/other/widget.part.toml":	"export const other = 2;",
+		"/project/special/widget.part.toml": "export const special = 1;",
+		"/project/other/widget.part.toml":   "export const other = 2;",
 	}, tspath.CaseSensitive)
 	mappers := []*contentmapper.Mapper{
 		{Package: "compound", Name: "compound", Extensions: []string{".part.toml"}, Include: []string{"special"}},
 		{Package: "fallback", Name: "fallback", Extensions: []string{".toml"}},
 	}
 	config := tsoptions.NewParsedCommandLine(&core.CompilerOptions{
-		NoLib:	core.TSTrue, Declaration: core.TSTrue, EmitDeclarationOnly: core.TSTrue,
-		Module:	core.ModuleKindPreserve, ModuleResolution: core.ModuleResolutionKindBundler,
-		RootDir:	"/project", OutDir: "/dist",
+		NoLib: core.TSTrue, Declaration: core.TSTrue, EmitDeclarationOnly: core.TSTrue,
+		Module: core.ModuleKindPreserve, ModuleResolution: core.ModuleResolutionKindBundler,
+		RootDir: "/project", OutDir: "/dist",
 	}, []tspath.RootedFilePath{"/project/special/widget.part.toml", "/project/other/widget.part.toml"}, nil, "/project", fs.CaseSensitivity())
 	config.ParsedConfig.ContentMappers = mappers
 	host := compiler.NewCompilerHost(fs, "/", nil, nil, fakeContentMapperHost{
@@ -336,8 +373,8 @@ func TestContentMapperOverlappingExtensionDeclarationRoundTrip(t *testing.T) {
 		export const values = { special, other };
 	`))
 	consumerConfig := tsoptions.NewParsedCommandLine(&core.CompilerOptions{
-		NoLib:	core.TSTrue, AllowArbitraryExtensions: core.TSTrue,
-		Module:	core.ModuleKindPreserve, ModuleResolution: core.ModuleResolutionKindBundler,
+		NoLib: core.TSTrue, AllowArbitraryExtensions: core.TSTrue,
+		Module: core.ModuleKindPreserve, ModuleResolution: core.ModuleResolutionKindBundler,
 	}, []tspath.RootedFilePath{"/dist/main.ts"}, nil, "/dist", fs.CaseSensitivity())
 	consumerConfig.ParsedConfig.ContentMappers = mappers
 	consumer, err := compiler.NewProgram(t.Context(), compiler.ProgramOptions{Config: consumerConfig, Host: host, SingleThreaded: core.TSTrue})
@@ -354,56 +391,57 @@ func TestContentMapperOverlappingExtensionDeclarationRoundTrip(t *testing.T) {
 func TestContentMapperExcludedResolution(t *testing.T) {
 	t.Parallel()
 	for _, test := range []struct {
-		name, target	string
-		include		[]string
-		rootDirs	[]tspath.RootedDirectoryPath
-		suffixes	[]string
+		name, target string
+		include      []string
+		rootDirs     []tspath.RootedDirectoryPath
+		suffixes     []string
+		mapped       bool
 	}{
-		{"excluded file blocks declaration fallback", "/project/src/blob.vue", []string{"elsewhere"}, nil, nil},
-		{"empty include", "/project/src/blob.vue", []string{}, nil, nil},
-		{"excluded suffix blocks included file", "/project/src/blob.native.vue", []string{"**/blob.vue"}, nil, []string{".native", ""}},
-		{"excluded root blocks included root", "/project/src/blob.vue", []string{"generated"}, []tspath.RootedDirectoryPath{"/project/src", "/project/generated"}, nil},
+		{"excluded file allows declaration fallback", "/project/src/blob.d.vue.ts", []string{"elsewhere"}, nil, nil, false},
+		{"empty include", "/project/src/blob.d.vue.ts", []string{}, nil, nil, false},
+		{"excluded suffix allows included file", "/project/src/blob.vue", []string{"**/blob.vue"}, nil, []string{".native", ""}, true},
+		{"excluded root allows included root", "/project/generated/blob.vue", []string{"generated"}, []tspath.RootedDirectoryPath{"/project/src", "/project/generated"}, nil, true},
 	} {
 		t.Run(test.name, func(t *testing.T) {
 			t.Parallel()
 			files := map[string]string{
-				"/project/src/main.ts":		`import "./blob.vue";`,
-				"/project/src/blob.vue":	"<template />",
-				"/project/src/blob.d.vue.ts":	"export {};",
-				"/project/generated/blob.vue":	"<template />",
-				test.target:			"<template />",
+				"/project/src/main.ts":         `import "./blob.vue";`,
+				"/project/src/blob.vue":        "<template />",
+				"/project/src/blob.native.vue": "<template />",
+				"/project/src/blob.d.vue.ts":   "export {};",
+				"/project/generated/blob.vue":  "<template />",
 			}
 			if test.rootDirs != nil {
 				delete(files, "/project/src/blob.d.vue.ts")
 			}
 			fs := vfstest.FromMap(files, tspath.CaseSensitive)
 			config := tsoptions.NewParsedCommandLine(&core.CompilerOptions{
-				NoLib:	core.TSTrue, Module: core.ModuleKindPreserve, ModuleResolution: core.ModuleResolutionKindBundler,
-				RootDirs:	test.rootDirs, ModuleSuffixes: test.suffixes, OutDir: "/dist",
+				NoLib: core.TSTrue, Module: core.ModuleKindPreserve, ModuleResolution: core.ModuleResolutionKindBundler,
+				RootDirs: test.rootDirs, ModuleSuffixes: test.suffixes, OutDir: "/dist", AllowArbitraryExtensions: core.TSTrue,
 			}, []tspath.RootedFilePath{"/project/src/main.ts"}, nil, "/project", fs.CaseSensitivity())
 			config.ParsedConfig.ContentMappers = []*contentmapper.Mapper{{
-				Package:	"mapper", Extensions: []string{".vue"}, Include: test.include,
+				Package: "mapper", Extensions: []string{".vue"}, Include: test.include,
 			}}
 			program, err := compiler.NewProgram(t.Context(), compiler.ProgramOptions{
-				Config:	config,
+				Config: config,
 				Host: compiler.NewCompilerHost(fs, "/", nil, nil, fakeContentMapperHost{
 					transform: func(fileName, content string) (contentmapper.Result, error) {
-						t.Errorf("unexpected transform of %s", fileName)
-						return contentmapper.Result{}, errors.New("unexpected transform")
+						assert.Assert(t, test.mapped)
+						assert.Equal(t, fileName, test.target)
+						return contentmapper.Result{Text: "export {};", VirtualExtension: ".ts", Mappings: spanmap.New(nil)}, nil
 					},
 				}),
-				SingleThreaded:	core.TSTrue,
+				SingleThreaded: core.TSTrue,
 			})
 			assert.NilError(t, err)
 			main := program.GetSourceFile("/project/src/main.ts")
 			resolved := program.GetResolvedModuleFromModuleSpecifier(main, main.Imports()[0])
 			assert.Assert(t, resolved != nil)
 			assert.Equal(t, resolved.ResolvedFileName, tspath.RootedFilePathFromAbsolute(test.target))
-			assert.Assert(t, resolved.ResolvedUsingExtraExtensions)
+			assert.Equal(t, resolved.ResolvedUsingExtraExtensions, test.mapped)
 			diags := program.GetIncludeProcessorDiagnostics(main)
-			assert.Equal(t, len(diags), 1)
-			assert.Equal(t, diags[0].Code(), diagnostics.File_0_has_a_registered_content_mapper_extension_but_does_not_match_any_content_mapper_s_include.Code())
-			assert.Assert(t, program.GetSourceFile(resolved.ResolvedFileName) == nil)
+			assert.Equal(t, len(diags), 0)
+			assert.Assert(t, program.GetSourceFile(resolved.ResolvedFileName) != nil)
 			assert.Equal(t, len(program.GetSyntacticDiagnostics(t.Context(), nil)), 0)
 			program.Emit(t.Context(), compiler.EmitOptions{})
 			assert.Assert(t, !fs.FileExists("/dist/blob.js"))
@@ -414,11 +452,11 @@ func TestContentMapperExcludedResolution(t *testing.T) {
 func TestContentMapperLiteralRewriteValidation(t *testing.T) {
 	t.Parallel()
 	for _, test := range []struct {
-		name, target, output	string
-		include			[]string
-		rootDirs		[]tspath.RootedDirectoryPath
-		moduleSuffixes		[]string
-		conflict, rewrite	bool
+		name, target, output string
+		include              []string
+		rootDirs             []tspath.RootedDirectoryPath
+		moduleSuffixes       []string
+		conflict, rewrite    bool
 	}{
 		{"rootDirs/conflict", "/project/generated/blob.toml", ".js", []string{"generated"}, []tspath.RootedDirectoryPath{"/project/src", "/project/generated"}, nil, true, false},
 		{"both/conflict", "/project/generated/blob.native.toml", ".js", []string{"generated"}, []tspath.RootedDirectoryPath{"/project/src", "/project/generated"}, []string{".native", ""}, true, false},
@@ -446,25 +484,25 @@ func TestContentMapperLiteralRewriteValidation(t *testing.T) {
 						export type BoxType = import("./blob.toml").Box;
 						export type DirectType = TypeOnly;
 					`,
-						test.target:	"export const value = 1; export class Box {} export interface TypeOnly {} export function make() { return new Box(); }",
+						test.target: "export const value = 1; export class Box {} export interface TypeOnly {} export function make() { return new Box(); }",
 					}, tspath.CaseSensitive)
 					config := tsoptions.NewParsedCommandLine(&core.CompilerOptions{
-						NoLib:	core.TSTrue, Declaration: declaration, RewriteRelativeImportExtensions: core.TSTrue,
-						Module:	moduleKind, ModuleResolution: core.ModuleResolutionKindBundler, OutDir: "/dist", RootDir: "/project",
-						RootDirs:	test.rootDirs, ModuleSuffixes: test.moduleSuffixes,
+						NoLib: core.TSTrue, Declaration: declaration, RewriteRelativeImportExtensions: core.TSTrue,
+						Module: moduleKind, ModuleResolution: core.ModuleResolutionKindBundler, OutDir: "/dist", RootDir: "/project",
+						RootDirs: test.rootDirs, ModuleSuffixes: test.moduleSuffixes,
 					}, []tspath.RootedFilePath{"/project/src/main.ts"}, nil, "/project", fs.CaseSensitivity())
 					config.ParsedConfig.ContentMappers = []*contentmapper.Mapper{{
-						Package:	"mapper", Name: "mapper", Extensions: []string{".toml"}, Include: test.include,
-						OutputExtensions:	map[string]string{".toml": test.output},
+						Package: "mapper", Name: "mapper", Extensions: []string{".toml"}, Include: test.include,
+						OutputExtensions: map[string]string{".toml": test.output},
 					}}
 					program, err := compiler.NewProgram(t.Context(), compiler.ProgramOptions{
-						Config:	config,
+						Config: config,
 						Host: compiler.NewCompilerHost(fs, "/", nil, nil, fakeContentMapperHost{
 							transform: func(fileName, content string) (contentmapper.Result, error) {
 								return contentmapper.Result{Text: content, VirtualExtension: ".ts", Mappings: spanmap.New(nil)}, nil
 							},
 						}),
-						SingleThreaded:	core.TSTrue,
+						SingleThreaded: core.TSTrue,
 					})
 					assert.NilError(t, err)
 					diags := program.GetSemanticDiagnostics(t.Context(), program.GetSourceFile("/project/src/main.ts"))
@@ -518,9 +556,9 @@ func TestContentMapperVirtualExtensionSetsImpliedNodeFormat(t *testing.T) {
 		map[string]string{"/src/Component.vue": "<template />"},
 		[]string{"/src/Component.vue"},
 		&core.CompilerOptions{
-			SkipLibCheck:		core.TSTrue,
-			Module:			core.ModuleKindNodeNext,
-			ModuleResolution:	core.ModuleResolutionKindNodeNext,
+			SkipLibCheck:     core.TSTrue,
+			Module:           core.ModuleKindNodeNext,
+			ModuleResolution: core.ModuleResolutionKindNodeNext,
 		},
 		map[string]string{".vue": ".mjs"},
 	)
@@ -533,31 +571,31 @@ func TestContentMapperVirtualExtensionSetsImpliedNodeFormat(t *testing.T) {
 func TestContentMapperVirtualExtensionDeterminesModuleFormat(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
-		name			string
-		virtualExtension	string
-		text			string
-		module			core.ModuleKind
-		moduleResolution	core.ModuleResolutionKind
-		expectedFormat		core.ModuleKind
-		expectedDiagnostic	int32
+		name               string
+		virtualExtension   string
+		text               string
+		module             core.ModuleKind
+		moduleResolution   core.ModuleResolutionKind
+		expectedFormat     core.ModuleKind
+		expectedDiagnostic int32
 	}{
 		{
-			name:			"cts",
-			virtualExtension:	".cts",
-			text:			`import type { Foo } from "./dep"; declare const styles: { foo: string }; export = styles;`,
-			module:			core.ModuleKindESNext,
-			moduleResolution:	core.ModuleResolutionKindNode10,
-			expectedFormat:		core.ModuleKindCommonJS,
-			expectedDiagnostic:	diagnostics.Export_assignment_cannot_be_used_when_targeting_ECMAScript_modules_Consider_using_export_default_or_another_module_format_instead.Code(),
+			name:               "cts",
+			virtualExtension:   ".cts",
+			text:               `import type { Foo } from "./dep"; declare const styles: { foo: string }; export = styles;`,
+			module:             core.ModuleKindESNext,
+			moduleResolution:   core.ModuleResolutionKindNode10,
+			expectedFormat:     core.ModuleKindCommonJS,
+			expectedDiagnostic: diagnostics.Export_assignment_cannot_be_used_when_targeting_ECMAScript_modules_Consider_using_export_default_or_another_module_format_instead.Code(),
 		},
 		{
-			name:			"mts",
-			virtualExtension:	".mts",
-			text:			`import type { Foo } from "./dep"; export const value = 1;`,
-			module:			core.ModuleKindCommonJS,
-			moduleResolution:	core.ModuleResolutionKindNode10,
-			expectedFormat:		core.ModuleKindESNext,
-			expectedDiagnostic:	diagnostics.A_top_level_export_modifier_cannot_be_used_on_value_declarations_in_a_CommonJS_module_when_verbatimModuleSyntax_is_enabled.Code(),
+			name:               "mts",
+			virtualExtension:   ".mts",
+			text:               `import type { Foo } from "./dep"; export const value = 1;`,
+			module:             core.ModuleKindCommonJS,
+			moduleResolution:   core.ModuleResolutionKindNode10,
+			expectedFormat:     core.ModuleKindESNext,
+			expectedDiagnostic: diagnostics.A_top_level_export_modifier_cannot_be_used_on_value_declarations_in_a_CommonJS_module_when_verbatimModuleSyntax_is_enabled.Code(),
 		},
 	}
 
@@ -571,17 +609,17 @@ func TestContentMapperVirtualExtensionDeterminesModuleFormat(t *testing.T) {
 					return contentmapper.Result{Text: content, VirtualExtension: tt.virtualExtension, Mappings: spanmap.New(nil)}, nil
 				}},
 				map[string]string{
-					"/src/Component.vue":	tt.text,
-					physicalFileName:	tt.text,
-					"/src/dep.ts":		"export type Foo = {};",
+					"/src/Component.vue": tt.text,
+					physicalFileName:     tt.text,
+					"/src/dep.ts":        "export type Foo = {};",
 				},
 				[]string{"/src/Component.vue", physicalFileName},
 				&core.CompilerOptions{
-					SkipLibCheck:			core.TSTrue,
-					Module:				tt.module,
-					ModuleResolution:		tt.moduleResolution,
-					ResolvePackageJsonExports:	core.TSTrue,
-					VerbatimModuleSyntax:		core.TSTrue,
+					SkipLibCheck:              core.TSTrue,
+					Module:                    tt.module,
+					ModuleResolution:          tt.moduleResolution,
+					ResolvePackageJsonExports: core.TSTrue,
+					VerbatimModuleSyntax:      core.TSTrue,
 				},
 				map[string]string{".vue": tt.virtualExtension},
 			)
@@ -616,9 +654,9 @@ func TestContentMapperVirtualExtensionDeterminesModuleFormat(t *testing.T) {
 func TestContentMapperDeclarationModuleFormat(t *testing.T) {
 	t.Parallel()
 	for _, test := range []struct {
-		outputExtension		string
-		declarationName		string
-		differentPackageScope	bool
+		outputExtension       string
+		declarationName       string
+		differentPackageScope bool
 	}{
 		{".cjs", "Component.d.cts", false},
 		{".cts", "Component.d.cts", false},
@@ -652,16 +690,16 @@ func TestContentMapperDeclarationModuleFormat(t *testing.T) {
 							return contentmapper.Result{Text: "export const value = 1;", VirtualExtension: virtualExtension, Mappings: spanmap.New(nil)}, nil
 						},
 					}, map[string]string{
-						"/src/package.json":	`{"type":"` + packageType + `"}`,
-						"/dist/package.json":	`{"type":"` + outputPackageType + `"}`,
-						"/src/Component.vue":	"<template />",
+						"/src/package.json":  `{"type":"` + packageType + `"}`,
+						"/dist/package.json": `{"type":"` + outputPackageType + `"}`,
+						"/src/Component.vue": "<template />",
 					}, []string{"/src/Component.vue"}, &core.CompilerOptions{
-						SkipLibCheck:				core.TSTrue,
-						Module:					core.ModuleKindNodeNext,
-						ModuleResolution:			core.ModuleResolutionKindNodeNext,
-						Declaration:				core.TSTrue,
-						OutDir:					"/dist",
-						RewriteRelativeImportExtensions:	core.TSTrue,
+						SkipLibCheck:                    core.TSTrue,
+						Module:                          core.ModuleKindNodeNext,
+						ModuleResolution:                core.ModuleResolutionKindNodeNext,
+						Declaration:                     core.TSTrue,
+						OutDir:                          "/dist",
+						RewriteRelativeImportExtensions: core.TSTrue,
 					}, outputExtensions)
 					file := program.GetSourceFile("/src/Component.vue")
 					assert.Assert(t, file != nil)
@@ -696,14 +734,14 @@ func TestContentMapperDeclarationModuleFormatSkipsJSON(t *testing.T) {
 					return contentmapper.Result{Text: `{"value":1}`, VirtualExtension: ".json", Mappings: spanmap.New(nil)}, nil
 				},
 			}, map[string]string{
-				"/src/package.json":	`{"type":"` + packageType + `"}`,
-				"/src/Component.vue":	"<template />",
+				"/src/package.json":  `{"type":"` + packageType + `"}`,
+				"/src/Component.vue": "<template />",
 			}, []string{"/src/Component.vue"}, &core.CompilerOptions{
-				Module:			core.ModuleKindNodeNext,
-				ModuleResolution:	core.ModuleResolutionKindNodeNext,
-				ResolveJsonModule:	core.TSTrue,
-				Declaration:		core.TSTrue,
-				OutDir:			"/dist",
+				Module:            core.ModuleKindNodeNext,
+				ModuleResolution:  core.ModuleResolutionKindNodeNext,
+				ResolveJsonModule: core.TSTrue,
+				Declaration:       core.TSTrue,
+				OutDir:            "/dist",
 			})
 			file := program.GetSourceFile("/src/Component.vue")
 			assert.Assert(t, file != nil)
@@ -726,13 +764,13 @@ func TestContentMapperDeclarationModuleFormatWithoutNodeResolution(t *testing.T)
 						return contentmapper.Result{Text: "export const value = 1;", VirtualExtension: virtualExtension, Mappings: spanmap.New(nil)}, nil
 					},
 				}, map[string]string{
-					"/src/package.json":	`{"type":"module"}`,
-					"/dist/package.json":	`{"type":"module"}`,
-					"/src/Component.vue":	"<template />",
+					"/src/package.json":  `{"type":"module"}`,
+					"/dist/package.json": `{"type":"module"}`,
+					"/src/Component.vue": "<template />",
 				}, []string{"/src/Component.vue"}, &core.CompilerOptions{
-					Module:			core.ModuleKindESNext,
-					ModuleResolution:	moduleResolution,
-					OutDir:			"/dist",
+					Module:           core.ModuleKindESNext,
+					ModuleResolution: moduleResolution,
+					OutDir:           "/dist",
 				})
 				file := program.GetSourceFile("/src/Component.vue")
 				assert.Assert(t, file != nil)
@@ -763,8 +801,8 @@ func TestContentMapperMissingSourceFile(t *testing.T) {
 	config := tsoptions.NewParsedCommandLine(&core.CompilerOptions{NoLib: core.TSTrue}, testFileNames("/src/Component.vue"), nil, "/", fs.CaseSensitivity())
 	config.ParsedConfig.ContentMappers = []*contentmapper.Mapper{{Package: "vue", Extensions: []string{".vue"}, Name: "vue-mapper", Version: "1.0.0"}}
 	program, err := compiler.NewProgram(t.Context(), compiler.ProgramOptions{
-		Config:	config,
-		Host:	missingContentMappedCompilerHost{CompilerHost: compiler.NewCompilerHost(fs, "/", nil, nil, nil)},
+		Config: config,
+		Host:   missingContentMappedCompilerHost{CompilerHost: compiler.NewCompilerHost(fs, "/", nil, nil, nil)},
 	})
 	assert.NilError(t, err)
 	assert.Assert(t, program.GetSourceFile("/src/Component.vue") == nil)
@@ -781,16 +819,16 @@ func TestContentMapperDeclarationModuleFormatUsesEmitRoot(t *testing.T) {
 						return contentmapper.Result{Text: "export const value = 1;", VirtualExtension: virtualExtension, Mappings: spanmap.New(nil)}, nil
 					},
 				}, map[string]string{
-					"/src/main.ts":			`import "../shared/Component.vue";`,
-					"/shared/Component.vue":	"<template />",
-					"/shared/package.json":		`{"type":"commonjs"}`,
-					"/dist/shared/package.json":	`{"type":"` + outputPackageType + `"}`,
+					"/src/main.ts":              `import "../shared/Component.vue";`,
+					"/shared/Component.vue":     "<template />",
+					"/shared/package.json":      `{"type":"commonjs"}`,
+					"/dist/shared/package.json": `{"type":"` + outputPackageType + `"}`,
 				}, []string{"/src/main.ts"}, &core.CompilerOptions{
-					SkipLibCheck:		core.TSTrue,
-					Module:			core.ModuleKindNodeNext,
-					ModuleResolution:	core.ModuleResolutionKindNodeNext,
-					Declaration:		core.TSTrue,
-					OutDir:			"/dist",
+					SkipLibCheck:     core.TSTrue,
+					Module:           core.ModuleKindNodeNext,
+					ModuleResolution: core.ModuleResolutionKindNodeNext,
+					Declaration:      core.TSTrue,
+					OutDir:           "/dist",
 				})
 				file := program.GetSourceFile("/shared/Component.vue")
 				assert.Assert(t, file != nil)
@@ -820,29 +858,29 @@ func TestContentMapperDirectivesPreserveIncrementalGlobals(t *testing.T) {
 				transform: func(fileName string, content string) (contentmapper.Result, error) {
 					// The virtual source is unchanged; the directive covers the entire file, including offset zero.
 					return contentmapper.Result{
-						Text:			content,
-						VirtualExtension:	".ts",
+						Text:             content,
+						VirtualExtension: ".ts",
 						Mappings: spanmap.New([]spanmap.Segment{{
-							OriginalEnd:	core.TextPos(len(content)),
-							VirtualEnd:	core.TextPos(len(content)),
-							Kind:		spanmap.KindVerbatim,
-							Features:	spanmap.FeatureAll,
+							OriginalEnd: core.TextPos(len(content)),
+							VirtualEnd:  core.TextPos(len(content)),
+							Kind:        spanmap.KindVerbatim,
+							Features:    spanmap.FeatureAll,
 						}}),
 						DiagnosticDirectives: []ast.MappedDiagnosticDirective{{
-							VirtualRange:		core.NewTextRange(0, len(content)),
-							OriginalRange:		core.NewTextRange(0, len(content)),
-							Policy:			policy,
-							Source:			"vue",
-							UnusedCode:		2578,
-							UnusedMessageText:	"Unused mapped expect directive.",
+							VirtualRange:      core.NewTextRange(0, len(content)),
+							OriginalRange:     core.NewTextRange(0, len(content)),
+							Policy:            policy,
+							Source:            "vue",
+							UnusedCode:        2578,
+							UnusedMessageText: "Unused mapped expect directive.",
 						}},
 					}, nil
 				},
 			}, map[string]string{"/src/Component.vue": text}, []string{"/src/Component.vue"}, &core.CompilerOptions{
-				Lib:			[]string{"lib.es5.d.ts"},
-				SkipLibCheck:		core.TSTrue,
-				Module:			core.ModuleKindESNext,
-				ModuleResolution:	core.ModuleResolutionKindBundler,
+				Lib:              []string{"lib.es5.d.ts"},
+				SkipLibCheck:     core.TSTrue,
+				Module:           core.ModuleKindESNext,
+				ModuleResolution: core.ModuleResolutionKindBundler,
 			})
 			assert.Equal(t, len(program.GetGlobalDiagnostics(t.Context())), 0)
 			file := program.GetSourceFile("/src/Component.vue")
@@ -870,22 +908,22 @@ func TestCompositeProjectContentMapperSupplementalRoots(t *testing.T) {
 	t.Parallel()
 	contentMapperHost := fakeContentMapperHost{transform: func(fileName string, content string) (contentmapper.Result, error) {
 		return contentmapper.Result{
-			Text:			"export {};",
-			VirtualExtension:	".ts",
-			Mappings:		spanmap.New(nil),
+			Text:             "export {};",
+			VirtualExtension: ".ts",
+			Mappings:         spanmap.New(nil),
 			Supplemental: []contentmapper.MappedResult{{
-				Text:			"export {};",
-				VirtualExtension:	".mts",
-				Mappings:		spanmap.New(nil),
+				Text:             "export {};",
+				VirtualExtension: ".mts",
+				Mappings:         spanmap.New(nil),
 			}},
 		}, nil
 	}}
 	options := func() *core.CompilerOptions {
 		return &core.CompilerOptions{
-			Composite:		core.TSTrue,
-			SkipLibCheck:		core.TSTrue,
-			Module:			core.ModuleKindESNext,
-			ModuleResolution:	core.ModuleResolutionKindBundler,
+			Composite:        core.TSTrue,
+			SkipLibCheck:     core.TSTrue,
+			Module:           core.ModuleKindESNext,
+			ModuleResolution: core.ModuleResolutionKindBundler,
 		}
 	}
 
@@ -912,8 +950,8 @@ func TestCompositeProjectContentMapperSupplementalRoots(t *testing.T) {
 			t,
 			contentMapperHost,
 			map[string]string{
-				"/src/index.ts":	`import "./Component.vue";`,
-				"/src/Component.vue":	"<template />",
+				"/src/index.ts":      `import "./Component.vue";`,
+				"/src/Component.vue": "<template />",
 			},
 			[]string{"/src/index.ts"},
 			options(),
@@ -948,8 +986,8 @@ func TestContentMapperInvalidMappings(t *testing.T) {
 		{VirtualStart: 5, VirtualEnd: core.TextPos(len(transformed)), OriginalStart: 0, OriginalEnd: 0, Kind: spanmap.KindAtom},
 	})
 	files := map[string]string{
-		"/src/app.ts":		`import "./Component.vue";`,
-		"/src/Component.vue":	original,
+		"/src/app.ts":        `import "./Component.vue";`,
+		"/src/Component.vue": original,
 	}
 	contentMapperHost := fakeContentMapperHost{
 		transform: func(fileName string, content string) (contentmapper.Result, error) {
@@ -1018,24 +1056,24 @@ func TestContentMapperSourceFileState(t *testing.T) {
 func TestContentMapperProjectErrorDiagnostics(t *testing.T) {
 	t.Parallel()
 	for _, test := range []struct {
-		kind	contentmapper.ProjectErrorKind
-		code	int32
-		message	string
+		kind    contentmapper.ProjectErrorKind
+		code    int32
+		message string
 	}{
 		{
-			kind:		contentmapper.ProjectErrorKindMissingConfigIdentity,
-			code:		diagnostics.The_content_mapper_did_not_return_configIdentity_which_is_required_when_the_content_mapper_has_dynamicConfig_Colon_true_in_its_package_json.Code(),
-			message:	`The content mapper did not return 'configIdentity', which is required when the content mapper has '"dynamicConfig": true' in its package.json.`,
+			kind:    contentmapper.ProjectErrorKindMissingConfigIdentity,
+			code:    diagnostics.The_content_mapper_did_not_return_configIdentity_which_is_required_when_the_content_mapper_has_dynamicConfig_Colon_true_in_its_package_json.Code(),
+			message: `The content mapper did not return 'configIdentity', which is required when the content mapper has '"dynamicConfig": true' in its package.json.`,
 		},
 		{
-			kind:		contentmapper.ProjectErrorKindUnexpectedConfigIdentity,
-			code:		diagnostics.The_content_mapper_returned_configIdentity_which_is_only_allowed_when_it_declares_dynamicConfig_Colon_true_in_its_package_json.Code(),
-			message:	`The content mapper returned 'configIdentity', which is only allowed when it declares '"dynamicConfig": true' in its package.json.`,
+			kind:    contentmapper.ProjectErrorKindUnexpectedConfigIdentity,
+			code:    diagnostics.The_content_mapper_returned_configIdentity_which_is_only_allowed_when_it_declares_dynamicConfig_Colon_true_in_its_package_json.Code(),
+			message: `The content mapper returned 'configIdentity', which is only allowed when it declares '"dynamicConfig": true' in its package.json.`,
 		},
 		{
-			kind:		contentmapper.ProjectErrorKindUnexpectedWatchedFiles,
-			code:		diagnostics.The_content_mapper_returned_watchedFiles_which_is_only_allowed_when_it_declares_dynamicConfig_Colon_true_in_its_package_json.Code(),
-			message:	`The content mapper returned 'watchedFiles', which is only allowed when it declares '"dynamicConfig": true' in its package.json.`,
+			kind:    contentmapper.ProjectErrorKindUnexpectedWatchedFiles,
+			code:    diagnostics.The_content_mapper_returned_watchedFiles_which_is_only_allowed_when_it_declares_dynamicConfig_Colon_true_in_its_package_json.Code(),
+			message: `The content mapper returned 'watchedFiles', which is only allowed when it declares '"dynamicConfig": true' in its package.json.`,
 		},
 	} {
 		t.Run(test.message, func(t *testing.T) {

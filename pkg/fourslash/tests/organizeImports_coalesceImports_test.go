@@ -320,8 +320,8 @@ z; y; x; c; b; a;`
 z; y; x; c; b; a;`,
 		lsproto.CodeActionKindSourceSortImportsTs,
 		&lsutil.UserPreferences{
-			OrganizeImportsSort:		lsutil.OrganizeImportsSortOrdinalIgnoreCase,
-			OrganizeImportsTypeOrder:	lsutil.OrganizeImportsTypeOrderInline,
+			OrganizeImportsSort:      lsutil.OrganizeImportsSortOrdinalIgnoreCase,
+			OrganizeImportsTypeOrder: lsutil.OrganizeImportsTypeOrderInline,
 		},
 	)
 }

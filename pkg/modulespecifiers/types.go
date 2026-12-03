@@ -25,7 +25,7 @@ type CheckerShape interface {
 type ResultKind uint8
 
 const (
-	ResultKindNone	ResultKind	= iota
+	ResultKindNone ResultKind = iota
 	ResultKindNodeModules
 	ResultKindPaths
 	ResultKindRedirect
@@ -34,15 +34,15 @@ const (
 )
 
 type ModuleSpecifiersResult struct {
-	Specifiers		[]tspath.ModuleSpecifier
-	Kind			ResultKind
-	AmbientModuleSymbol	*ast.Symbol	// used to construct an import attributes node, if one is needed
+	Specifiers          []tspath.ModuleSpecifier
+	Kind                ResultKind
+	AmbientModuleSymbol *ast.Symbol // used to construct an import attributes node, if one is needed
 }
 
 type ModulePath struct {
-	FileName	tspath.RootedFilePath
-	IsInNodeModules	bool
-	IsRedirect	bool
+	FileName        tspath.RootedFilePath
+	IsInNodeModules bool
+	IsRedirect      bool
 }
 
 type ModuleSpecifierGenerationHost interface {
@@ -72,27 +72,27 @@ type ModuleSpecifierGenerationHost interface {
 type ImportModuleSpecifierPreference string
 
 const (
-	ImportModuleSpecifierPreferenceNone		ImportModuleSpecifierPreference	= ""	// !!!
-	ImportModuleSpecifierPreferenceShortest		ImportModuleSpecifierPreference	= "shortest"
-	ImportModuleSpecifierPreferenceProjectRelative	ImportModuleSpecifierPreference	= "project-relative"
-	ImportModuleSpecifierPreferenceRelative		ImportModuleSpecifierPreference	= "relative"
-	ImportModuleSpecifierPreferenceNonRelative	ImportModuleSpecifierPreference	= "non-relative"
+	ImportModuleSpecifierPreferenceNone            ImportModuleSpecifierPreference = "" // !!!
+	ImportModuleSpecifierPreferenceShortest        ImportModuleSpecifierPreference = "shortest"
+	ImportModuleSpecifierPreferenceProjectRelative ImportModuleSpecifierPreference = "project-relative"
+	ImportModuleSpecifierPreferenceRelative        ImportModuleSpecifierPreference = "relative"
+	ImportModuleSpecifierPreferenceNonRelative     ImportModuleSpecifierPreference = "non-relative"
 )
 
 type ImportModuleSpecifierEndingPreference string
 
 const (
-	ImportModuleSpecifierEndingPreferenceNone	ImportModuleSpecifierEndingPreference	= ""	// !!!
-	ImportModuleSpecifierEndingPreferenceAuto	ImportModuleSpecifierEndingPreference	= "auto"
-	ImportModuleSpecifierEndingPreferenceMinimal	ImportModuleSpecifierEndingPreference	= "minimal"
-	ImportModuleSpecifierEndingPreferenceIndex	ImportModuleSpecifierEndingPreference	= "index"
-	ImportModuleSpecifierEndingPreferenceJs		ImportModuleSpecifierEndingPreference	= "js"
+	ImportModuleSpecifierEndingPreferenceNone    ImportModuleSpecifierEndingPreference = "" // !!!
+	ImportModuleSpecifierEndingPreferenceAuto    ImportModuleSpecifierEndingPreference = "auto"
+	ImportModuleSpecifierEndingPreferenceMinimal ImportModuleSpecifierEndingPreference = "minimal"
+	ImportModuleSpecifierEndingPreferenceIndex   ImportModuleSpecifierEndingPreference = "index"
+	ImportModuleSpecifierEndingPreferenceJs      ImportModuleSpecifierEndingPreference = "js"
 )
 
 type UserPreferences struct {
-	ImportModuleSpecifierPreference		ImportModuleSpecifierPreference
-	ImportModuleSpecifierEnding		ImportModuleSpecifierEndingPreference
-	AutoImportSpecifierExcludeRegexes	[]string
+	ImportModuleSpecifierPreference   ImportModuleSpecifierPreference
+	ImportModuleSpecifierEnding       ImportModuleSpecifierEndingPreference
+	AutoImportSpecifierExcludeRegexes []string
 }
 
 type ModuleSpecifierOptions struct {
@@ -102,7 +102,7 @@ type ModuleSpecifierOptions struct {
 type RelativePreferenceKind uint8
 
 const (
-	RelativePreferenceRelative	RelativePreferenceKind	= iota
+	RelativePreferenceRelative RelativePreferenceKind = iota
 	RelativePreferenceNonRelative
 	RelativePreferenceShortest
 	RelativePreferenceExternalNonRelative
@@ -111,7 +111,7 @@ const (
 type ModuleSpecifierEnding uint8
 
 const (
-	ModuleSpecifierEndingMinimal	ModuleSpecifierEnding	= iota
+	ModuleSpecifierEndingMinimal ModuleSpecifierEnding = iota
 	ModuleSpecifierEndingIndex
 	ModuleSpecifierEndingJsExtension
 	ModuleSpecifierEndingTsExtension
@@ -120,7 +120,7 @@ const (
 type MatchingMode uint8
 
 const (
-	MatchingModeExact	MatchingMode	= iota
+	MatchingModeExact MatchingMode = iota
 	MatchingModeDirectory
 	MatchingModePattern
 )

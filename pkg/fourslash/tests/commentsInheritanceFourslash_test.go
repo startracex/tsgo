@@ -235,78 +235,78 @@ class c6 extends c5 {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, []string{"1", "11"}, &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"i1_p1",
-					Detail:	new("(property) i1.i1_p1: number"),
+					Label:  "i1_p1",
+					Detail: new("(property) i1.i1_p1: number"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"i1_p1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "i1_p1",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"i1_f1",
-					Detail:	new("(method) i1.i1_f1(): void"),
+					Label:  "i1_f1",
+					Detail: new("(method) i1.i1_f1(): void"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"i1_f1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "i1_f1",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"i1_l1",
-					Detail:	new("(property) i1.i1_l1: () => void"),
+					Label:  "i1_l1",
+					Detail: new("(property) i1.i1_l1: () => void"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"i1_l1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "i1_l1",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"i1_nc_p1",
-					Detail:	new("(property) i1.i1_nc_p1: number"),
+					Label:  "i1_nc_p1",
+					Detail: new("(property) i1.i1_nc_p1: number"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"i1_nc_f1",
-					Detail:	new("(method) i1.i1_nc_f1(): void"),
+					Label:  "i1_nc_f1",
+					Detail: new("(method) i1.i1_nc_f1(): void"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"i1_nc_l1",
-					Detail:	new("(property) i1.i1_nc_l1: () => void"),
+					Label:  "i1_nc_l1",
+					Detail: new("(property) i1.i1_nc_l1: () => void"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"p1",
-					Detail:	new("(property) i1.p1: number"),
+					Label:  "p1",
+					Detail: new("(property) i1.p1: number"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"f1",
-					Detail:	new("(method) i1.f1(): void"),
+					Label:  "f1",
+					Detail: new("(method) i1.f1(): void"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"l1",
-					Detail:	new("(property) i1.l1: () => void"),
+					Label:  "l1",
+					Detail: new("(property) i1.l1: () => void"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"nc_p1",
-					Detail:	new("(property) i1.nc_p1: number"),
+					Label:  "nc_p1",
+					Detail: new("(property) i1.nc_p1: number"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"nc_f1",
-					Detail:	new("(method) i1.nc_f1(): void"),
+					Label:  "nc_f1",
+					Detail: new("(method) i1.nc_f1(): void"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"nc_l1",
-					Detail:	new("(property) i1.nc_l1: () => void"),
+					Label:  "nc_l1",
+					Detail: new("(property) i1.nc_l1: () => void"),
 				},
 			},
 		},
@@ -337,112 +337,112 @@ class c6 extends c5 {
 	f.VerifyQuickInfoAt(t, "l4q", "(property) i1.l1: () => void", "")
 	f.VerifyQuickInfoAt(t, "l5q", "(property) i1.nc_l1: () => void", "")
 	f.VerifyCompletions(t, "6", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"i1_p1",
-					Detail:	new("(property) c1.i1_p1: number"),
+					Label:  "i1_p1",
+					Detail: new("(property) c1.i1_p1: number"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"i1_p1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "i1_p1",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"i1_f1",
-					Detail:	new("(method) c1.i1_f1(): void"),
+					Label:  "i1_f1",
+					Detail: new("(method) c1.i1_f1(): void"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"i1_f1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "i1_f1",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"i1_l1",
-					Detail:	new("(property) c1.i1_l1: () => void"),
+					Label:  "i1_l1",
+					Detail: new("(property) c1.i1_l1: () => void"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"i1_l1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "i1_l1",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"i1_nc_p1",
-					Detail:	new("(property) c1.i1_nc_p1: number"),
+					Label:  "i1_nc_p1",
+					Detail: new("(property) c1.i1_nc_p1: number"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"i1_nc_f1",
-					Detail:	new("(method) c1.i1_nc_f1(): void"),
+					Label:  "i1_nc_f1",
+					Detail: new("(method) c1.i1_nc_f1(): void"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"i1_nc_l1",
-					Detail:	new("(property) c1.i1_nc_l1: () => void"),
+					Label:  "i1_nc_l1",
+					Detail: new("(property) c1.i1_nc_l1: () => void"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"p1",
-					Detail:	new("(property) c1.p1: number"),
+					Label:  "p1",
+					Detail: new("(property) c1.p1: number"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"c1_p1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "c1_p1",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"f1",
-					Detail:	new("(method) c1.f1(): void"),
+					Label:  "f1",
+					Detail: new("(method) c1.f1(): void"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"c1_f1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "c1_f1",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"l1",
-					Detail:	new("(property) c1.l1: () => void"),
+					Label:  "l1",
+					Detail: new("(property) c1.l1: () => void"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"c1_l1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "c1_l1",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"nc_p1",
-					Detail:	new("(property) c1.nc_p1: number"),
+					Label:  "nc_p1",
+					Detail: new("(property) c1.nc_p1: number"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"c1_nc_p1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "c1_nc_p1",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"nc_f1",
-					Detail:	new("(method) c1.nc_f1(): void"),
+					Label:  "nc_f1",
+					Detail: new("(method) c1.nc_f1(): void"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"c1_nc_f1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "c1_nc_f1",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"nc_l1",
-					Detail:	new("(property) c1.nc_l1: () => void"),
+					Label:  "nc_l1",
+					Detail: new("(property) c1.nc_l1: () => void"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"c1_nc_l1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "c1_nc_l1",
 						},
 					},
 				},
@@ -475,78 +475,78 @@ class c6 extends c5 {
 	f.VerifyQuickInfoAt(t, "l9q", "(property) c1.l1: () => void", "c1_l1")
 	f.VerifyQuickInfoAt(t, "l10q", "(property) c1.nc_l1: () => void", "c1_nc_l1")
 	f.VerifyCompletions(t, "11", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"i1_p1",
-					Detail:	new("(property) i1.i1_p1: number"),
+					Label:  "i1_p1",
+					Detail: new("(property) i1.i1_p1: number"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"i1_p1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "i1_p1",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"i1_f1",
-					Detail:	new("(method) i1.i1_f1(): void"),
+					Label:  "i1_f1",
+					Detail: new("(method) i1.i1_f1(): void"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"i1_f1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "i1_f1",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"i1_l1",
-					Detail:	new("(property) i1.i1_l1: () => void"),
+					Label:  "i1_l1",
+					Detail: new("(property) i1.i1_l1: () => void"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"i1_l1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "i1_l1",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"i1_nc_p1",
-					Detail:	new("(property) i1.i1_nc_p1: number"),
+					Label:  "i1_nc_p1",
+					Detail: new("(property) i1.i1_nc_p1: number"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"i1_nc_f1",
-					Detail:	new("(method) i1.i1_nc_f1(): void"),
+					Label:  "i1_nc_f1",
+					Detail: new("(method) i1.i1_nc_f1(): void"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"i1_nc_l1",
-					Detail:	new("(property) i1.i1_nc_l1: () => void"),
+					Label:  "i1_nc_l1",
+					Detail: new("(property) i1.i1_nc_l1: () => void"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"p1",
-					Detail:	new("(property) i1.p1: number"),
+					Label:  "p1",
+					Detail: new("(property) i1.p1: number"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"f1",
-					Detail:	new("(method) i1.f1(): void"),
+					Label:  "f1",
+					Detail: new("(method) i1.f1(): void"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"l1",
-					Detail:	new("(property) i1.l1: () => void"),
+					Label:  "l1",
+					Detail: new("(property) i1.l1: () => void"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"nc_p1",
-					Detail:	new("(property) i1.nc_p1: number"),
+					Label:  "nc_p1",
+					Detail: new("(property) i1.nc_p1: number"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"nc_f1",
-					Detail:	new("(method) i1.nc_f1(): void"),
+					Label:  "nc_f1",
+					Detail: new("(method) i1.nc_f1(): void"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"nc_l1",
-					Detail:	new("(property) i1.nc_l1: () => void"),
+					Label:  "nc_l1",
+					Detail: new("(property) i1.nc_l1: () => void"),
 				},
 			},
 		},
@@ -576,24 +576,24 @@ class c6 extends c5 {
 	f.VerifyQuickInfoAt(t, "l14q", "(property) i1.l1: () => void", "")
 	f.VerifyQuickInfoAt(t, "l15q", "(property) i1.nc_l1: () => void", "")
 	f.VerifyCompletions(t, "16", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"i1_i",
-					Detail:	new("var i1_i: i1"),
+					Label:  "i1_i",
+					Detail: new("var i1_i: i1"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"c1",
-					Detail:	new("class c1"),
+					Label:  "c1",
+					Detail: new("class c1"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"c1_i",
-					Detail:	new("var c1_i: c1"),
+					Label:  "c1_i",
+					Detail: new("var c1_i: c1"),
 				},
 			},
 			Excludes: []string{
@@ -602,20 +602,20 @@ class c6 extends c5 {
 		},
 	})
 	f.VerifyCompletions(t, "16i", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"i1",
-					Detail:	new("interface i1"),
+					Label:  "i1",
+					Detail: new("interface i1"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"i1 is interface with properties",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "i1 is interface with properties",
 						},
 					},
 				},
@@ -634,96 +634,96 @@ class c6 extends c5 {
 	f.VerifyQuickInfoAt(t, "17q", "constructor c2(a: number): c2", "c2 constructor")
 	f.VerifyQuickInfoAt(t, "18q", "constructor c3(): c3", "")
 	f.VerifyCompletions(t, []string{"19", "29"}, &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"c2_p1",
-					Detail:	new("(property) c2.c2_p1: number"),
+					Label:  "c2_p1",
+					Detail: new("(property) c2.c2_p1: number"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"c2 c2_p1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "c2 c2_p1",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"c2_f1",
-					Detail:	new("(method) c2.c2_f1(): void"),
+					Label:  "c2_f1",
+					Detail: new("(method) c2.c2_f1(): void"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"c2 c2_f1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "c2 c2_f1",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"c2_prop",
-					Detail:	new("(property) c2.c2_prop: number"),
+					Label:  "c2_prop",
+					Detail: new("(property) c2.c2_prop: number"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"c2 c2_prop",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "c2 c2_prop",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"c2_nc_p1",
-					Detail:	new("(property) c2.c2_nc_p1: number"),
+					Label:  "c2_nc_p1",
+					Detail: new("(property) c2.c2_nc_p1: number"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"c2_nc_f1",
-					Detail:	new("(method) c2.c2_nc_f1(): void"),
+					Label:  "c2_nc_f1",
+					Detail: new("(method) c2.c2_nc_f1(): void"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"c2_nc_prop",
-					Detail:	new("(property) c2.c2_nc_prop: number"),
+					Label:  "c2_nc_prop",
+					Detail: new("(property) c2.c2_nc_prop: number"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"p1",
-					Detail:	new("(property) c2.p1: number"),
+					Label:  "p1",
+					Detail: new("(property) c2.p1: number"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"c2 p1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "c2 p1",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"f1",
-					Detail:	new("(method) c2.f1(): void"),
+					Label:  "f1",
+					Detail: new("(method) c2.f1(): void"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"c2 f1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "c2 f1",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"prop",
-					Detail:	new("(property) c2.prop: number"),
+					Label:  "prop",
+					Detail: new("(property) c2.prop: number"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"c2 prop",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "c2 prop",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"nc_p1",
-					Detail:	new("(property) c2.nc_p1: number"),
+					Label:  "nc_p1",
+					Detail: new("(property) c2.nc_p1: number"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"nc_f1",
-					Detail:	new("(method) c2.nc_f1(): void"),
+					Label:  "nc_f1",
+					Detail: new("(method) c2.nc_f1(): void"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"nc_prop",
-					Detail:	new("(property) c2.nc_prop: number"),
+					Label:  "nc_prop",
+					Detail: new("(property) c2.nc_prop: number"),
 				},
 			},
 		},
@@ -741,96 +741,96 @@ class c6 extends c5 {
 	f.VerifyQuickInfoAt(t, "22q", "(method) c2.f1(): void", "c2 f1")
 	f.VerifyQuickInfoAt(t, "23q", "(method) c2.nc_f1(): void", "")
 	f.VerifyCompletions(t, "24", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"c2_p1",
-					Detail:	new("(property) c2.c2_p1: number"),
+					Label:  "c2_p1",
+					Detail: new("(property) c2.c2_p1: number"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"c2 c2_p1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "c2 c2_p1",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"c2_f1",
-					Detail:	new("(method) c2.c2_f1(): void"),
+					Label:  "c2_f1",
+					Detail: new("(method) c2.c2_f1(): void"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"c2 c2_f1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "c2 c2_f1",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"c2_prop",
-					Detail:	new("(property) c2.c2_prop: number"),
+					Label:  "c2_prop",
+					Detail: new("(property) c2.c2_prop: number"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"c2 c2_prop",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "c2 c2_prop",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"c2_nc_p1",
-					Detail:	new("(property) c2.c2_nc_p1: number"),
+					Label:  "c2_nc_p1",
+					Detail: new("(property) c2.c2_nc_p1: number"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"c2_nc_f1",
-					Detail:	new("(method) c2.c2_nc_f1(): void"),
+					Label:  "c2_nc_f1",
+					Detail: new("(method) c2.c2_nc_f1(): void"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"c2_nc_prop",
-					Detail:	new("(property) c2.c2_nc_prop: number"),
+					Label:  "c2_nc_prop",
+					Detail: new("(property) c2.c2_nc_prop: number"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"p1",
-					Detail:	new("(property) c3.p1: number"),
+					Label:  "p1",
+					Detail: new("(property) c3.p1: number"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"c3 p1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "c3 p1",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"f1",
-					Detail:	new("(method) c3.f1(): void"),
+					Label:  "f1",
+					Detail: new("(method) c3.f1(): void"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"c3 f1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "c3 f1",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"prop",
-					Detail:	new("(property) c3.prop: number"),
+					Label:  "prop",
+					Detail: new("(property) c3.prop: number"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"c3 prop",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "c3 prop",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"nc_p1",
-					Detail:	new("(property) c3.nc_p1: number"),
+					Label:  "nc_p1",
+					Detail: new("(property) c3.nc_p1: number"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"nc_f1",
-					Detail:	new("(method) c3.nc_f1(): void"),
+					Label:  "nc_f1",
+					Detail: new("(method) c3.nc_f1(): void"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"nc_prop",
-					Detail:	new("(property) c3.nc_prop: number"),
+					Label:  "nc_prop",
+					Detail: new("(property) c3.nc_prop: number"),
 				},
 			},
 		},
@@ -864,131 +864,131 @@ class c6 extends c5 {
 	f.VerifyQuickInfoAt(t, "34iq", "var c4_i: c4", "")
 	f.VerifyQuickInfoAt(t, "34q", "constructor c4(a: number): c4", "c2 constructor")
 	f.VerifyCompletions(t, "35", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"c2",
-					Detail:	new("class c2"),
+					Label:  "c2",
+					Detail: new("class c2"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"c2_i",
-					Detail:	new("var c2_i: c2"),
+					Label:  "c2_i",
+					Detail: new("var c2_i: c2"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"c3",
-					Detail:	new("class c3"),
+					Label:  "c3",
+					Detail: new("class c3"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"c3_i",
-					Detail:	new("var c3_i: c3"),
+					Label:  "c3_i",
+					Detail: new("var c3_i: c3"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"c4",
-					Detail:	new("class c4"),
+					Label:  "c4",
+					Detail: new("class c4"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"c4_i",
-					Detail:	new("var c4_i: c4"),
+					Label:  "c4_i",
+					Detail: new("var c4_i: c4"),
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, []string{"36", "46"}, &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"i2_p1",
-					Detail:	new("(property) i2.i2_p1: number"),
+					Label:  "i2_p1",
+					Detail: new("(property) i2.i2_p1: number"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"i2_p1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "i2_p1",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"i2_f1",
-					Detail:	new("(method) i2.i2_f1(): void"),
+					Label:  "i2_f1",
+					Detail: new("(method) i2.i2_f1(): void"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"i2_f1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "i2_f1",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"i2_l1",
-					Detail:	new("(property) i2.i2_l1: () => void"),
+					Label:  "i2_l1",
+					Detail: new("(property) i2.i2_l1: () => void"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"i2_l1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "i2_l1",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"i2_nc_p1",
-					Detail:	new("(property) i2.i2_nc_p1: number"),
+					Label:  "i2_nc_p1",
+					Detail: new("(property) i2.i2_nc_p1: number"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"i2_nc_f1",
-					Detail:	new("(method) i2.i2_nc_f1(): void"),
+					Label:  "i2_nc_f1",
+					Detail: new("(method) i2.i2_nc_f1(): void"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"i2_nc_l1",
-					Detail:	new("(property) i2.i2_nc_l1: () => void"),
+					Label:  "i2_nc_l1",
+					Detail: new("(property) i2.i2_nc_l1: () => void"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"p1",
-					Detail:	new("(property) i2.p1: number"),
+					Label:  "p1",
+					Detail: new("(property) i2.p1: number"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"i2 p1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "i2 p1",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"f1",
-					Detail:	new("(method) i2.f1(): void"),
+					Label:  "f1",
+					Detail: new("(method) i2.f1(): void"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"i2 f1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "i2 f1",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"l1",
-					Detail:	new("(property) i2.l1: () => void"),
+					Label:  "l1",
+					Detail: new("(property) i2.l1: () => void"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"i2 l1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "i2 l1",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"nc_p1",
-					Detail:	new("(property) i2.nc_p1: number"),
+					Label:  "nc_p1",
+					Detail: new("(property) i2.nc_p1: number"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"nc_f1",
-					Detail:	new("(method) i2.nc_f1(): void"),
+					Label:  "nc_f1",
+					Detail: new("(method) i2.nc_f1(): void"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"nc_l1",
-					Detail:	new("(property) i2.nc_l1: () => void"),
+					Label:  "nc_l1",
+					Detail: new("(property) i2.nc_l1: () => void"),
 				},
 			},
 		},
@@ -1020,96 +1020,96 @@ class c6 extends c5 {
 	f.VerifyQuickInfoAt(t, "l39q", "(property) i2.l1: () => void", "i2 l1")
 	f.VerifyQuickInfoAt(t, "l40q", "(property) i2.nc_l1: () => void", "")
 	f.VerifyCompletions(t, "41", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"i2_p1",
-					Detail:	new("(property) i2.i2_p1: number"),
+					Label:  "i2_p1",
+					Detail: new("(property) i2.i2_p1: number"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"i2_p1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "i2_p1",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"i2_f1",
-					Detail:	new("(method) i2.i2_f1(): void"),
+					Label:  "i2_f1",
+					Detail: new("(method) i2.i2_f1(): void"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"i2_f1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "i2_f1",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"i2_l1",
-					Detail:	new("(property) i2.i2_l1: () => void"),
+					Label:  "i2_l1",
+					Detail: new("(property) i2.i2_l1: () => void"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"i2_l1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "i2_l1",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"i2_nc_p1",
-					Detail:	new("(property) i2.i2_nc_p1: number"),
+					Label:  "i2_nc_p1",
+					Detail: new("(property) i2.i2_nc_p1: number"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"i2_nc_f1",
-					Detail:	new("(method) i2.i2_nc_f1(): void"),
+					Label:  "i2_nc_f1",
+					Detail: new("(method) i2.i2_nc_f1(): void"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"i2_nc_l1",
-					Detail:	new("(property) i2.i2_nc_l1: () => void"),
+					Label:  "i2_nc_l1",
+					Detail: new("(property) i2.i2_nc_l1: () => void"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"p1",
-					Detail:	new("(property) i3.p1: number"),
+					Label:  "p1",
+					Detail: new("(property) i3.p1: number"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"i3 p1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "i3 p1",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"f1",
-					Detail:	new("(method) i3.f1(): void"),
+					Label:  "f1",
+					Detail: new("(method) i3.f1(): void"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"i3 f1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "i3 f1",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"l1",
-					Detail:	new("(property) i3.l1: () => void"),
+					Label:  "l1",
+					Detail: new("(property) i3.l1: () => void"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"i3 l1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "i3 l1",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"nc_p1",
-					Detail:	new("(property) i3.nc_p1: number"),
+					Label:  "nc_p1",
+					Detail: new("(property) i3.nc_p1: number"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"nc_f1",
-					Detail:	new("(method) i3.nc_f1(): void"),
+					Label:  "nc_f1",
+					Detail: new("(method) i3.nc_f1(): void"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"nc_l1",
-					Detail:	new("(property) i3.nc_l1: () => void"),
+					Label:  "nc_l1",
+					Detail: new("(property) i3.nc_l1: () => void"),
 				},
 			},
 		},
@@ -1139,96 +1139,96 @@ class c6 extends c5 {
 	f.VerifyQuickInfoAt(t, "l44q", "(property) i3.l1: () => void", "i3 l1")
 	f.VerifyQuickInfoAt(t, "l45q", "(property) i3.nc_l1: () => void", "")
 	f.VerifyCompletions(t, "46", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"i2_p1",
-					Detail:	new("(property) i2.i2_p1: number"),
+					Label:  "i2_p1",
+					Detail: new("(property) i2.i2_p1: number"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"i2_p1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "i2_p1",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"i2_f1",
-					Detail:	new("(method) i2.i2_f1(): void"),
+					Label:  "i2_f1",
+					Detail: new("(method) i2.i2_f1(): void"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"i2_f1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "i2_f1",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"i2_l1",
-					Detail:	new("(property) i2.i2_l1: () => void"),
+					Label:  "i2_l1",
+					Detail: new("(property) i2.i2_l1: () => void"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"i2_l1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "i2_l1",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"i2_nc_p1",
-					Detail:	new("(property) i2.i2_nc_p1: number"),
+					Label:  "i2_nc_p1",
+					Detail: new("(property) i2.i2_nc_p1: number"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"i2_nc_f1",
-					Detail:	new("(method) i2.i2_nc_f1(): void"),
+					Label:  "i2_nc_f1",
+					Detail: new("(method) i2.i2_nc_f1(): void"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"i2_nc_l1",
-					Detail:	new("(property) i2.i2_nc_l1: () => void"),
+					Label:  "i2_nc_l1",
+					Detail: new("(property) i2.i2_nc_l1: () => void"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"p1",
-					Detail:	new("(property) i2.p1: number"),
+					Label:  "p1",
+					Detail: new("(property) i2.p1: number"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"i2 p1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "i2 p1",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"f1",
-					Detail:	new("(method) i2.f1(): void"),
+					Label:  "f1",
+					Detail: new("(method) i2.f1(): void"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"i2 f1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "i2 f1",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"l1",
-					Detail:	new("(property) i2.l1: () => void"),
+					Label:  "l1",
+					Detail: new("(property) i2.l1: () => void"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"i2 l1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "i2 l1",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"nc_p1",
-					Detail:	new("(property) i2.nc_p1: number"),
+					Label:  "nc_p1",
+					Detail: new("(property) i2.nc_p1: number"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"nc_f1",
-					Detail:	new("(method) i2.nc_f1(): void"),
+					Label:  "nc_f1",
+					Detail: new("(method) i2.nc_f1(): void"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"nc_l1",
-					Detail:	new("(property) i2.nc_l1: () => void"),
+					Label:  "nc_l1",
+					Detail: new("(property) i2.nc_l1: () => void"),
 				},
 			},
 		},
@@ -1256,20 +1256,20 @@ class c6 extends c5 {
 	f.VerifyQuickInfoAt(t, "l49q", "(property) i2.l1: () => void", "i2 l1")
 	f.VerifyQuickInfoAt(t, "l40q", "(property) i2.nc_l1: () => void", "")
 	f.VerifyCompletions(t, "51", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"i2_i",
-					Detail:	new("var i2_i: i2"),
+					Label:  "i2_i",
+					Detail: new("var i2_i: i2"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"i3_i",
-					Detail:	new("var i3_i: i3"),
+					Label:  "i3_i",
+					Detail: new("var i3_i: i3"),
 				},
 			},
 			Excludes: []string{
@@ -1279,20 +1279,20 @@ class c6 extends c5 {
 		},
 	})
 	f.VerifyCompletions(t, "51i", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"i2",
-					Detail:	new("interface i2"),
+					Label:  "i2",
+					Detail: new("interface i2"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"i3",
-					Detail:	new("interface i3"),
+					Label:  "i3",
+					Detail: new("interface i3"),
 				},
 			},
 		},

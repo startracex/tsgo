@@ -111,12 +111,12 @@ func parseNumber(value any) *int {
 }
 
 type projectReferenceParseResult struct {
-	reference	core.ProjectReference
-	path		string
-	hasPath		bool
-	pathValid	bool
-	hasCircular	bool
-	circularValid	bool
+	reference     core.ProjectReference
+	path          string
+	hasPath       bool
+	pathValid     bool
+	hasCircular   bool
+	circularValid bool
 }
 
 func parseProjectReference(json any) *projectReferenceParseResult {
@@ -270,7 +270,7 @@ type optionParser interface {
 
 type compilerOptionsParser struct {
 	*core.CompilerOptions
-	unresolvedPaths	unresolvedCompilerOptionPaths
+	unresolvedPaths unresolvedCompilerOptionPaths
 }
 
 func (o *compilerOptionsParser) ParseOption(key string, value any) {
@@ -399,8 +399,8 @@ func mergeParsedCompilerOptions(targetOptions, sourceOptions *parsedCompilerOpti
 	}
 	if targetOptions == nil {
 		targetOptions = &parsedCompilerOptions{
-			CompilerOptions:	&core.CompilerOptions{},
-			unresolvedPaths:	make(unresolvedCompilerOptionPaths),
+			CompilerOptions: &core.CompilerOptions{},
+			unresolvedPaths: make(unresolvedCompilerOptionPaths),
 		}
 	}
 	mergeCompilerOptions(targetOptions.CompilerOptions, sourceOptions.CompilerOptions, rawSource)

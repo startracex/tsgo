@@ -18,39 +18,39 @@ const (
 	// Ancestor facts
 	//
 
-	forAwaitHierarchyFactsHasLexicalThis	forAwaitHierarchyFacts	= 1 << iota
+	forAwaitHierarchyFactsHasLexicalThis forAwaitHierarchyFacts = 1 << iota
 	forAwaitHierarchyFactsIterationContainer
 
 	//
 	// Ancestor masks
 	//
 
-	forAwaitHierarchyFactsAncestorFactsMask	= 1<<iota - 1
+	forAwaitHierarchyFactsAncestorFactsMask = 1<<iota - 1
 
-	forAwaitHierarchyFactsSourceFileExcludes		= forAwaitHierarchyFactsIterationContainer
-	forAwaitHierarchyFactsStrictModeSourceFileIncludes	= forAwaitHierarchyFactsNone
+	forAwaitHierarchyFactsSourceFileExcludes           = forAwaitHierarchyFactsIterationContainer
+	forAwaitHierarchyFactsStrictModeSourceFileIncludes = forAwaitHierarchyFactsNone
 
-	forAwaitHierarchyFactsClassOrFunctionIncludes	= forAwaitHierarchyFactsHasLexicalThis
-	forAwaitHierarchyFactsClassOrFunctionExcludes	= forAwaitHierarchyFactsIterationContainer
+	forAwaitHierarchyFactsClassOrFunctionIncludes = forAwaitHierarchyFactsHasLexicalThis
+	forAwaitHierarchyFactsClassOrFunctionExcludes = forAwaitHierarchyFactsIterationContainer
 
-	forAwaitHierarchyFactsArrowFunctionIncludes	= forAwaitHierarchyFactsNone
-	forAwaitHierarchyFactsArrowFunctionExcludes	= forAwaitHierarchyFactsClassOrFunctionExcludes
+	forAwaitHierarchyFactsArrowFunctionIncludes = forAwaitHierarchyFactsNone
+	forAwaitHierarchyFactsArrowFunctionExcludes = forAwaitHierarchyFactsClassOrFunctionExcludes
 
-	forAwaitHierarchyFactsIterationStatementIncludes	= forAwaitHierarchyFactsIterationContainer
-	forAwaitHierarchyFactsIterationStatementExcludes	= forAwaitHierarchyFactsNone
+	forAwaitHierarchyFactsIterationStatementIncludes = forAwaitHierarchyFactsIterationContainer
+	forAwaitHierarchyFactsIterationStatementExcludes = forAwaitHierarchyFactsNone
 )
 
 type forawaitTransformer struct {
 	transformers.Transformer
 	superAccessState
-	compilerOptions	*core.CompilerOptions
+	compilerOptions *core.CompilerOptions
 
-	enclosingFunctionFlags		ast.FunctionFlags
-	forAwaitHierarchyFacts		forAwaitHierarchyFacts
-	exportedVariableStatement	bool
+	enclosingFunctionFlags    ast.FunctionFlags
+	forAwaitHierarchyFacts    forAwaitHierarchyFacts
+	exportedVariableStatement bool
 
-	fallbackNodeVisitor	*ast.NodeVisitor
-	noAsyncModifierVisitor	*ast.NodeVisitor
+	fallbackNodeVisitor    *ast.NodeVisitor
+	noAsyncModifierVisitor *ast.NodeVisitor
 }
 
 func newforawaitTransformer(opts *transformers.TransformOptions) *transformers.Transformer {
@@ -219,7 +219,7 @@ func (tx *forawaitTransformer) visit(node *ast.Node) *ast.Node {
 func (tx *forawaitTransformer) visitAwaitExpression(node *ast.AwaitExpression) *ast.Node {
 	if tx.enclosingFunctionFlags&ast.FunctionFlagsAsync != 0 && tx.enclosingFunctionFlags&ast.FunctionFlagsGenerator != 0 {
 		result := tx.Factory().NewYieldExpression(
-			nil,	/*asteriskToken*/
+			nil, /*asteriskToken*/
 			tx.Factory().NewAwaitHelper(tx.Visitor().VisitNode(node.Expression)),
 		)
 		result.Loc = node.Loc
@@ -249,7 +249,7 @@ func (tx *forawaitTransformer) visitYieldExpression(node *ast.YieldExpression) *
 			awaitedYield := tx.Factory().NewAwaitHelper(innerYield)
 
 			result := tx.Factory().NewYieldExpression(
-				nil,	/*asteriskToken*/
+				nil, /*asteriskToken*/
 				awaitedYield,
 			)
 			result.Loc = node.Loc
@@ -265,7 +265,7 @@ func (tx *forawaitTransformer) visitYieldExpression(node *ast.YieldExpression) *
 		}
 
 		result := tx.Factory().NewYieldExpression(
-			nil,	/*asteriskToken*/
+			nil, /*asteriskToken*/
 			tx.createDownlevelAwait(innerExpression),
 		)
 		result.Loc = node.Loc
@@ -376,7 +376,7 @@ func (tx *forawaitTransformer) convertForOfStatementHead(node *ast.ForInOrOfStat
 func (tx *forawaitTransformer) createDownlevelAwait(expression *ast.Node) *ast.Node {
 	if tx.enclosingFunctionFlags&ast.FunctionFlagsGenerator != 0 {
 		return tx.Factory().NewYieldExpression(
-			nil,	/*asteriskToken*/
+			nil, /*asteriskToken*/
 			tx.Factory().NewAwaitHelper(expression),
 		)
 	}
@@ -535,10 +535,10 @@ func (tx *forawaitTransformer) visitConstructorDeclaration(node *ast.Node) *ast.
 	updated := tx.Factory().UpdateConstructorDeclaration(
 		decl,
 		decl.Modifiers(),
-		nil,	/*typeParameters*/
+		nil, /*typeParameters*/
 		tx.EmitContext().VisitParameters(decl.Parameters, tx.Visitor()),
-		nil,	/*returnType*/
-		nil,	/*fullSignature*/
+		nil, /*returnType*/
+		nil, /*fullSignature*/
 		tx.EmitContext().VisitFunctionBody(node.Body(), tx.Visitor()),
 	)
 	tx.enclosingFunctionFlags = savedEnclosingFunctionFlags
@@ -553,10 +553,10 @@ func (tx *forawaitTransformer) visitGetAccessorDeclaration(node *ast.Node) *ast.
 		decl,
 		decl.Modifiers(),
 		tx.Visitor().VisitNode(decl.Name()),
-		nil,	/*typeParameters*/
+		nil, /*typeParameters*/
 		tx.EmitContext().VisitParameters(decl.Parameters, tx.Visitor()),
-		nil,	/*returnType*/
-		nil,	/*fullSignature*/
+		nil, /*returnType*/
+		nil, /*fullSignature*/
 		tx.EmitContext().VisitFunctionBody(node.Body(), tx.Visitor()),
 	)
 	tx.enclosingFunctionFlags = savedEnclosingFunctionFlags
@@ -571,10 +571,10 @@ func (tx *forawaitTransformer) visitSetAccessorDeclaration(node *ast.Node) *ast.
 		decl,
 		decl.Modifiers(),
 		tx.Visitor().VisitNode(decl.Name()),
-		nil,	/*typeParameters*/
+		nil, /*typeParameters*/
 		tx.EmitContext().VisitParameters(decl.Parameters, tx.Visitor()),
-		nil,	/*returnType*/
-		nil,	/*fullSignature*/
+		nil, /*returnType*/
+		nil, /*fullSignature*/
 		tx.EmitContext().VisitFunctionBody(node.Body(), tx.Visitor()),
 	)
 	tx.enclosingFunctionFlags = savedEnclosingFunctionFlags
@@ -615,11 +615,11 @@ func (tx *forawaitTransformer) visitMethodDeclaration(node *ast.Node) *ast.Node 
 		modifiers,
 		asteriskToken,
 		tx.Visitor().VisitNode(decl.Name()),
-		nil,	/*postfixToken*/
-		nil,	/*typeParameters*/
+		nil, /*postfixToken*/
+		nil, /*typeParameters*/
 		parameters,
-		nil,	/*returnType*/
-		nil,	/*fullSignature*/
+		nil, /*returnType*/
+		nil, /*fullSignature*/
 		body,
 	)
 	tx.enclosingFunctionFlags = savedEnclosingFunctionFlags
@@ -660,10 +660,10 @@ func (tx *forawaitTransformer) visitFunctionDeclaration(node *ast.Node) *ast.Nod
 		modifiers,
 		asteriskToken,
 		decl.Name(),
-		nil,	/*typeParameters*/
+		nil, /*typeParameters*/
 		parameters,
-		nil,	/*returnType*/
-		nil,	/*fullSignature*/
+		nil, /*returnType*/
+		nil, /*fullSignature*/
 		body,
 	)
 	tx.enclosingFunctionFlags = savedEnclosingFunctionFlags
@@ -677,10 +677,10 @@ func (tx *forawaitTransformer) visitArrowFunction(node *ast.Node) *ast.Node {
 	updated := tx.Factory().UpdateArrowFunction(
 		decl,
 		decl.Modifiers(),
-		nil,	/*typeParameters*/
+		nil, /*typeParameters*/
 		tx.EmitContext().VisitParameters(decl.Parameters, tx.Visitor()),
-		nil,	/*returnType*/
-		nil,	/*fullSignature*/
+		nil, /*returnType*/
+		nil, /*fullSignature*/
 		decl.EqualsGreaterThanToken,
 		tx.EmitContext().VisitFunctionBody(node.Body(), tx.Visitor()),
 	)
@@ -722,10 +722,10 @@ func (tx *forawaitTransformer) visitFunctionExpression(node *ast.Node) *ast.Node
 		modifiers,
 		asteriskToken,
 		decl.Name(),
-		nil,	/*typeParameters*/
+		nil, /*typeParameters*/
 		parameters,
-		nil,	/*returnType*/
-		nil,	/*fullSignature*/
+		nil, /*returnType*/
+		nil, /*fullSignature*/
 		body,
 	)
 	tx.enclosingFunctionFlags = savedEnclosingFunctionFlags
@@ -806,13 +806,13 @@ func (tx *forawaitTransformer) transformAsyncGeneratorFunctionBody(node *ast.Nod
 	}
 
 	generatorFunc := f.NewFunctionExpression(
-		nil,	/*modifiers*/
+		nil, /*modifiers*/
 		f.NewToken(ast.KindAsteriskToken),
 		name,
-		nil,	/*typeParameters*/
+		nil, /*typeParameters*/
 		innerParams,
-		nil,	/*returnType*/
-		nil,	/*fullSignature*/
+		nil, /*returnType*/
+		nil, /*fullSignature*/
 		asyncBody,
 	)
 

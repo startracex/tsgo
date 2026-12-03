@@ -30,17 +30,17 @@ bar(a, a == '' ? /*3*/ : /*4*/);`
 
 	// Test marker 1 - should have Foo preselected in simple call
 	f.VerifyCompletions(t, "1", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"Foo",
-					Kind:		new(lsproto.CompletionItemKindEnum),
-					Preselect:	new(true),
+					Label:     "Foo",
+					Kind:      new(lsproto.CompletionItemKindEnum),
+					Preselect: new(true),
 				},
 			},
 		},
@@ -48,17 +48,17 @@ bar(a, a == '' ? /*3*/ : /*4*/);`
 
 	// Test marker 2 - should have Foo preselected after ? in incomplete ternary
 	f.VerifyCompletions(t, "2", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"Foo",
-					Kind:		new(lsproto.CompletionItemKindEnum),
-					Preselect:	new(true),
+					Label:     "Foo",
+					Kind:      new(lsproto.CompletionItemKindEnum),
+					Preselect: new(true),
 				},
 			},
 		},
@@ -66,17 +66,17 @@ bar(a, a == '' ? /*3*/ : /*4*/);`
 
 	// Test marker 3 - should have Foo preselected after ? in ternary with colon
 	f.VerifyCompletions(t, "3", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"Foo",
-					Kind:		new(lsproto.CompletionItemKindEnum),
-					Preselect:	new(true),
+					Label:     "Foo",
+					Kind:      new(lsproto.CompletionItemKindEnum),
+					Preselect: new(true),
 				},
 			},
 		},
@@ -84,17 +84,17 @@ bar(a, a == '' ? /*3*/ : /*4*/);`
 
 	// Test marker 4 - should have Foo preselected after : in ternary
 	f.VerifyCompletions(t, "4", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"Foo",
-					Kind:		new(lsproto.CompletionItemKindEnum),
-					Preselect:	new(true),
+					Label:     "Foo",
+					Kind:      new(lsproto.CompletionItemKindEnum),
+					Preselect: new(true),
 				},
 			},
 		},

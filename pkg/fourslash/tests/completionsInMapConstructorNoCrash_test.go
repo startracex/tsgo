@@ -26,10 +26,10 @@ func TestCompletionsInMapConstructorNoCrash(t *testing.T) {
 	// Just verify that completions don't crash - accept any completion list
 	f1.VerifyCompletions(t, "a", &fourslash.CompletionsExpectedList{
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
-		Items:	&fourslash.CompletionsExpectedItems{},
+		Items: &fourslash.CompletionsExpectedItems{},
 	})
 
 	// Test completion at position /*b*/ - after the array literal
@@ -41,9 +41,9 @@ func TestCompletionsInMapConstructorNoCrash(t *testing.T) {
 	// Just verify that completions don't crash - accept any completion list
 	f2.VerifyCompletions(t, "b", &fourslash.CompletionsExpectedList{
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
-		Items:	&fourslash.CompletionsExpectedItems{},
+		Items: &fourslash.CompletionsExpectedItems{},
 	})
 }

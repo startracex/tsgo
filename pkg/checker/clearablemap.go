@@ -7,16 +7,16 @@ import "math/bits"
 // proportional to its capacity to clear, which stays large once it has grown. Here each entry
 // records the generation it was written in, and clearing starts a new one.
 type clearableMap[V any] struct {
-	entries		[]clearableMapEntry[V]
-	generation	uint32
-	count		int
-	shift		uint8
+	entries    []clearableMapEntry[V]
+	generation uint32
+	count      int
+	shift      uint8
 }
 
 type clearableMapEntry[V any] struct {
-	key		CacheHashKey
-	value		V
-	generation	uint32
+	key        CacheHashKey
+	value      V
+	generation uint32
 }
 
 func (m *clearableMap[V]) slot(key CacheHashKey) int {

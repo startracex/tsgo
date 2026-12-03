@@ -26,15 +26,15 @@ type rawCompilerSettings map[string]string
 
 // All the necessary information to turn a multi file test into useful units for later compilation
 type testUnit struct {
-	content	string
-	name	string
+	content string
+	name    string
 }
 
 type testCaseContent struct {
-	testUnitData		[]*testUnit
-	tsConfig		*tsoptions.ParsedCommandLine
-	tsConfigFileUnitData	*testUnit
-	symlinks		map[string]string
+	testUnitData         []*testUnit
+	tsConfig             *tsoptions.ParsedCommandLine
+	tsConfigFileUnitData *testUnit
+	symlinks             map[string]string
 }
 
 // Regex for parsing options in the format "@Alpha: Value of any sort"
@@ -85,8 +85,8 @@ func makeUnitsFromTest(code string, fileName string) testCaseContent {
 			configFileName := tspath.ToRootedFilePath(data.name, currentDirectory)
 			path := configFS.CaseSensitivity().PathKey(tspath.RootedPath(configFileName))
 			configJson := parser.ParseSourceFile(ast.SourceFileParseOptions{
-				FileName:	configFileName,
-				PathKey:	path,
+				FileName: configFileName,
+				PathKey:  path,
 			}, data.content, core.ScriptKindJSON)
 			tsConfigSourceFile := &tsoptions.TsConfigSourceFile{
 				SourceFile: configJson,
@@ -97,9 +97,9 @@ func makeUnitsFromTest(code string, fileName string) testCaseContent {
 				tsoptions.NewDefaultParseConfigHost(configFS),
 				configDir,
 				existingOptions,
-				nil,	/*existingOptionsRaw*/
-				nil,	/*resolutionStack*/
-				nil,	/*extendedConfigCache*/
+				nil, /*existingOptionsRaw*/
+				nil, /*resolutionStack*/
+				nil, /*extendedConfigCache*/
 			)
 			tsConfigFileUnitData = data
 
@@ -110,10 +110,10 @@ func makeUnitsFromTest(code string, fileName string) testCaseContent {
 	}
 
 	return testCaseContent{
-		testUnitData:		testUnits,
-		tsConfig:		tsConfig,
-		tsConfigFileUnitData:	tsConfigFileUnitData,
-		symlinks:		symlinks,
+		testUnitData:         testUnits,
+		tsConfig:             tsConfig,
+		tsConfigFileUnitData: tsConfigFileUnitData,
+		symlinks:             symlinks,
 	}
 }
 

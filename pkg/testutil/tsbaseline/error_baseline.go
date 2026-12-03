@@ -28,8 +28,8 @@ var formatOpts = &diagnosticwriter.FormattingOptions{
 }
 
 var (
-	diagnosticsLocationPrefix	= regexp.MustCompile(`(?im)^(lib.*\.d\.ts)\(\d+,\d+\)`)
-	diagnosticsLocationPattern	= regexp.MustCompile(`(?i)(lib.*\.d\.ts):\d+:\d+`)
+	diagnosticsLocationPrefix  = regexp.MustCompile(`(?im)^(lib.*\.d\.ts)\(\d+,\d+\)`)
+	diagnosticsLocationPattern = regexp.MustCompile(`(?i)(lib.*\.d\.ts):\d+:\d+`)
 )
 
 func DoErrorBaseline(t *testing.T, baselinePath string, inputFiles []*harnessutil.TestFile, errors []*ast.Diagnostic, pretty bool, opts baseline.Options) {

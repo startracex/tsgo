@@ -30,17 +30,17 @@ export class Text extends React.Component {};
 	defer done()
 	f.GoToFile(t, "/a.tsx")
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Add import from \"react-native\"",
+		Description: "Add import from \"react-native\"",
 		NewFileContent: `import { Text } from "react-native";
 
 <Text></Text>;`,
-		Index:	0,
+		Index: 0,
 	})
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Import 'React' from \"react\"",
+		Description: "Import 'React' from \"react\"",
 		NewFileContent: `import React from "react";
 
 <Text></Text>;`,
-		Index:	1,
+		Index: 1,
 	})
 }

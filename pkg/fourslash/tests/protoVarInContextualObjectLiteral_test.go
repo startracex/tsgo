@@ -53,259 +53,259 @@ var o6: {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "1", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Unsorted: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"__proto__",
-					Detail:	new("(property) __proto__: number"),
+					Label:  "__proto__",
+					Detail: new("(property) __proto__: number"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"p",
-					Detail:	new("(property) p: number"),
+					Label:  "p",
+					Detail: new("(property) p: number"),
 				},
 			},
 		},
 	})
 	f.Insert(t, "__proto__: 10,")
 	f.VerifyCompletions(t, nil, &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"p",
-					Detail:	new("(property) p: number"),
+					Label:  "p",
+					Detail: new("(property) p: number"),
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, "2", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Unsorted: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"__proto__",
-					Detail:	new("(property) __proto__: number"),
+					Label:  "__proto__",
+					Detail: new("(property) __proto__: number"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"p",
-					Detail:	new("(property) p: number"),
+					Label:  "p",
+					Detail: new("(property) p: number"),
 				},
 			},
 		},
 	})
 	f.Insert(t, "\"__proto__\": 10,")
 	f.VerifyCompletions(t, nil, &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"p",
-					Detail:	new("(property) p: number"),
+					Label:  "p",
+					Detail: new("(property) p: number"),
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, "3", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Unsorted: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"__proto__",
-					Detail:	new("(property) \"__proto__\": number"),
+					Label:  "__proto__",
+					Detail: new("(property) \"__proto__\": number"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"p",
-					Detail:	new("(property) p: number"),
+					Label:  "p",
+					Detail: new("(property) p: number"),
 				},
 			},
 		},
 	})
 	f.Insert(t, "__proto__: 10,")
 	f.VerifyCompletions(t, nil, &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"p",
-					Detail:	new("(property) p: number"),
+					Label:  "p",
+					Detail: new("(property) p: number"),
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, "4", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Unsorted: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"__proto__",
-					Detail:	new("(property) \"__proto__\": number"),
+					Label:  "__proto__",
+					Detail: new("(property) \"__proto__\": number"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"p",
-					Detail:	new("(property) p: number"),
+					Label:  "p",
+					Detail: new("(property) p: number"),
 				},
 			},
 		},
 	})
 	f.Insert(t, "\"__proto__\": 10,")
 	f.VerifyCompletions(t, nil, &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"p",
-					Detail:	new("(property) p: number"),
+					Label:  "p",
+					Detail: new("(property) p: number"),
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, "5", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Unsorted: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"__proto__",
-					Detail:	new("(property) __proto__: number"),
+					Label:  "__proto__",
+					Detail: new("(property) __proto__: number"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"___proto__",
-					Detail:	new("(property) ___proto__: string"),
+					Label:  "___proto__",
+					Detail: new("(property) ___proto__: string"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"p",
-					Detail:	new("(property) p: number"),
+					Label:  "p",
+					Detail: new("(property) p: number"),
 				},
 			},
 		},
 	})
 	f.Insert(t, "__proto__: 10,")
 	f.VerifyCompletions(t, nil, &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Unsorted: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"___proto__",
-					Detail:	new("(property) ___proto__: string"),
+					Label:  "___proto__",
+					Detail: new("(property) ___proto__: string"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"p",
-					Detail:	new("(property) p: number"),
+					Label:  "p",
+					Detail: new("(property) p: number"),
 				},
 			},
 		},
 	})
 	f.Insert(t, "\"___proto__\": \"10\",")
 	f.VerifyCompletions(t, nil, &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"p",
-					Detail:	new("(property) p: number"),
+					Label:  "p",
+					Detail: new("(property) p: number"),
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, "6", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Unsorted: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"__proto__",
-					Detail:	new("(property) __proto__: number"),
+					Label:  "__proto__",
+					Detail: new("(property) __proto__: number"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"___proto__",
-					Detail:	new("(property) ___proto__: string"),
+					Label:  "___proto__",
+					Detail: new("(property) ___proto__: string"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"p",
-					Detail:	new("(property) p: number"),
+					Label:  "p",
+					Detail: new("(property) p: number"),
 				},
 			},
 		},
 	})
 	f.Insert(t, "___proto__: \"10\",")
 	f.VerifyCompletions(t, nil, &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Unsorted: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"__proto__",
-					Detail:	new("(property) __proto__: number"),
+					Label:  "__proto__",
+					Detail: new("(property) __proto__: number"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"p",
-					Detail:	new("(property) p: number"),
+					Label:  "p",
+					Detail: new("(property) p: number"),
 				},
 			},
 		},
 	})
 	f.Insert(t, "\"__proto__\": 10,")
 	f.VerifyCompletions(t, nil, &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"p",
-					Detail:	new("(property) p: number"),
+					Label:  "p",
+					Detail: new("(property) p: number"),
 				},
 			},
 		},

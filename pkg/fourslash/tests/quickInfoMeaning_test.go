@@ -41,23 +41,23 @@ const i: bar/*bar_type*/ = { x: 1, y: 2 };`
 	f.VerifyNoErrors(t)
 	f.VerifyWorkspaceSymbol(t, []*fourslash.VerifyWorkspaceSymbolCase{
 		{
-			Pattern:	"foo",
-			Preferences:	nil,
+			Pattern:     "foo",
+			Preferences: nil,
 			Exact: new([]*lsproto.SymbolInformation{
 				{
-					Name:		"foo",
-					Kind:		lsproto.SymbolKindVariable,
-					Location:	f.Ranges()[0].LSLocation(),
+					Name:     "foo",
+					Kind:     lsproto.SymbolKindVariable,
+					Location: f.Ranges()[0].LSLocation(),
 				},
 				{
-					Name:		"foo",
-					Kind:		lsproto.SymbolKindVariable,
-					Location:	f.Ranges()[2].LSLocation(),
+					Name:     "foo",
+					Kind:     lsproto.SymbolKindVariable,
+					Location: f.Ranges()[2].LSLocation(),
 				},
 				{
-					Name:		"foo_module",
-					Kind:		lsproto.SymbolKindNamespace,
-					Location:	f.Ranges()[1].LSLocation(),
+					Name:     "foo_module",
+					Kind:     lsproto.SymbolKindNamespace,
+					Location: f.Ranges()[1].LSLocation(),
 				},
 			}),
 		},
@@ -68,23 +68,23 @@ const i: bar/*bar_type*/ = { x: 1, y: 2 };`
 	f.VerifyQuickInfoIs(t, "(alias) interface foo\nimport foo = require(\"foo_module\")", "")
 	f.VerifyWorkspaceSymbol(t, []*fourslash.VerifyWorkspaceSymbolCase{
 		{
-			Pattern:	"bar",
-			Preferences:	nil,
+			Pattern:     "bar",
+			Preferences: nil,
 			Exact: new([]*lsproto.SymbolInformation{
 				{
-					Name:		"bar",
-					Kind:		lsproto.SymbolKindInterface,
-					Location:	f.Ranges()[3].LSLocation(),
+					Name:     "bar",
+					Kind:     lsproto.SymbolKindInterface,
+					Location: f.Ranges()[3].LSLocation(),
 				},
 				{
-					Name:		"bar",
-					Kind:		lsproto.SymbolKindVariable,
-					Location:	f.Ranges()[5].LSLocation(),
+					Name:     "bar",
+					Kind:     lsproto.SymbolKindVariable,
+					Location: f.Ranges()[5].LSLocation(),
 				},
 				{
-					Name:		"bar_module",
-					Kind:		lsproto.SymbolKindNamespace,
-					Location:	f.Ranges()[4].LSLocation(),
+					Name:     "bar_module",
+					Kind:     lsproto.SymbolKindNamespace,
+					Location: f.Ranges()[4].LSLocation(),
 				},
 			}),
 		},

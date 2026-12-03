@@ -44,52 +44,52 @@ export class MyComponent extends Component {
 	defer done()
 	f.GoToMarker(t, "")
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:			"render",
-					TextEdit:		InsertReplaceTextEdit("render(): Element {\n    $0\n}", f.Ranges()[0].LSRange),
-					FilterText:		new("render"),
-					SortText:		new(string(ls.SortTextLocationPriority)),
-					InsertTextFormat:	new(lsproto.InsertTextFormatSnippet),
-					AdditionalTextEdits:	fourslash.AnyTextEdits,
+					Label:               "render",
+					TextEdit:            InsertReplaceTextEdit("render(): Element {\n    $0\n}", f.Ranges()[0].LSRange),
+					FilterText:          new("render"),
+					SortText:            new(string(ls.SortTextLocationPriority)),
+					InsertTextFormat:    new(lsproto.InsertTextFormatSnippet),
+					AdditionalTextEdits: fourslash.AnyTextEdits,
 					Data: &lsproto.CompletionItemData{
 						Source: "ClassMemberSnippet/",
 					},
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
+		UserPreferences: &lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
 	})
 	f.GoToFile(t, "/home/src/workspaces/project/utils.ts")
 	f.GoToMarker(t, "")
 	f.Backspace(t, 1)
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:			"render",
-					TextEdit:		InsertReplaceTextEdit("render(): Element {\n    $0\n}", f.Ranges()[0].LSRange),
-					FilterText:		new("render"),
-					SortText:		new(string(ls.SortTextLocationPriority)),
-					InsertTextFormat:	new(lsproto.InsertTextFormatSnippet),
-					AdditionalTextEdits:	fourslash.AnyTextEdits,
+					Label:               "render",
+					TextEdit:            InsertReplaceTextEdit("render(): Element {\n    $0\n}", f.Ranges()[0].LSRange),
+					FilterText:          new("render"),
+					SortText:            new(string(ls.SortTextLocationPriority)),
+					InsertTextFormat:    new(lsproto.InsertTextFormatSnippet),
+					AdditionalTextEdits: fourslash.AnyTextEdits,
 					Data: &lsproto.CompletionItemData{
 						Source: "ClassMemberSnippet/",
 					},
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
+		UserPreferences: &lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
 	})
 }

@@ -13,32 +13,32 @@ import (
 )
 
 type externalModuleInfo struct {
-	externalImports			[]*ast.Declaration						// ImportDeclaration | ImportEqualsDeclaration | ExportDeclaration. imports and reexports of other external modules
-	exportSpecifiers		collections.MultiMap[string, *ast.ExportSpecifier]		// Maps local names to their associated export specifiers (excludes reexports)
-	exportedBindings		collections.MultiMap[*ast.Declaration, *ast.ModuleExportName]	// Maps local declarations to their associated export aliases
-	exportedNames			[]*ast.ModuleExportName						// all exported names in the module, both local and re-exported, excluding the names of locally exported function declarations
-	exportedFunctions		collections.OrderedSet[*ast.FunctionDeclarationNode]		// all of the top-level exported function declarations
-	exportEquals			*ast.ExportAssignment						// an export=/module.exports= declaration if one was present
-	hasExportStarsToExportValues	bool								// whether this module contains export*
+	externalImports              []*ast.Declaration                                            // ImportDeclaration | ImportEqualsDeclaration | ExportDeclaration. imports and reexports of other external modules
+	exportSpecifiers             collections.MultiMap[string, *ast.ExportSpecifier]            // Maps local names to their associated export specifiers (excludes reexports)
+	exportedBindings             collections.MultiMap[*ast.Declaration, *ast.ModuleExportName] // Maps local declarations to their associated export aliases
+	exportedNames                []*ast.ModuleExportName                                       // all exported names in the module, both local and re-exported, excluding the names of locally exported function declarations
+	exportedFunctions            collections.OrderedSet[*ast.FunctionDeclarationNode]          // all of the top-level exported function declarations
+	exportEquals                 *ast.ExportAssignment                                         // an export=/module.exports= declaration if one was present
+	hasExportStarsToExportValues bool                                                          // whether this module contains export*
 }
 
 type externalModuleInfoCollector struct {
-	sourceFile		*ast.SourceFile
-	compilerOptions		*core.CompilerOptions
-	emitContext		*printer.EmitContext
-	resolver		binder.ReferenceResolver
-	uniqueExports		collections.Set[string]
-	hasExportDefault	bool
-	output			*externalModuleInfo
+	sourceFile       *ast.SourceFile
+	compilerOptions  *core.CompilerOptions
+	emitContext      *printer.EmitContext
+	resolver         binder.ReferenceResolver
+	uniqueExports    collections.Set[string]
+	hasExportDefault bool
+	output           *externalModuleInfo
 }
 
 func collectExternalModuleInfo(sourceFile *ast.SourceFile, compilerOptions *core.CompilerOptions, emitContext *printer.EmitContext, resolver binder.ReferenceResolver) *externalModuleInfo {
 	c := externalModuleInfoCollector{
-		sourceFile:		sourceFile,
-		compilerOptions:	compilerOptions,
-		emitContext:		emitContext,
-		resolver:		resolver,
-		output:			&externalModuleInfo{},
+		sourceFile:      sourceFile,
+		compilerOptions: compilerOptions,
+		emitContext:     emitContext,
+		resolver:        resolver,
+		output:          &externalModuleInfo{},
 	}
 	return c.collect()
 }
@@ -268,8 +268,8 @@ func createExternalHelpersImportDeclarationIfNeeded(emitContext *printer.EmitCon
 			externalHelpersModuleName := getOrCreateExternalHelpersModuleNameIfNeeded(emitContext, sourceFile, compilerOptions, helpers, hasExportStarsToExportValues, hasImportStar || hasImportDefault, fileModuleKind)
 			if externalHelpersModuleName != nil {
 				externalHelpersImportDeclaration := emitContext.Factory.NewImportEqualsDeclaration(
-					nil,	/*modifiers*/
-					false,	/*isTypeOnly*/
+					nil,   /*modifiers*/
+					false, /*isTypeOnly*/
 					externalHelpersModuleName,
 					emitContext.Factory.NewExternalModuleReference(emitContext.Factory.NewStringLiteral(externalHelpersModuleNameText, ast.TokenFlagsNone)),
 				)
@@ -303,10 +303,10 @@ func createExternalHelpersImportDeclarationIfNeeded(emitContext *printer.EmitCon
 				emitContext.AddEmitFlags(parseNode, printer.EFExternalHelpers)
 
 				externalHelpersImportDeclaration := emitContext.Factory.NewImportDeclaration(
-					nil,	/*modifiers*/
+					nil, /*modifiers*/
 					emitContext.Factory.NewImportClause(ast.KindUnknown /*phaseModifier*/, nil /*name*/, namedBindings),
 					emitContext.Factory.NewStringLiteral(externalHelpersModuleNameText, ast.TokenFlagsNone),
-					nil,	/*attributes*/
+					nil, /*attributes*/
 				)
 
 				emitContext.AddEmitFlags(externalHelpersImportDeclaration, printer.EFCustomPrologue)
