@@ -24,8 +24,8 @@ func (l *LanguageService) toLSProtoTextEdits(file *ast.SourceFile, changes []cor
 			return nil
 		}
 		result = append(result, &lsproto.TextEdit{
-			NewText:	c.NewText,
-			Range:		lspRange,
+			NewText: c.NewText,
+			Range:   lspRange,
 		})
 	}
 	return result
@@ -71,9 +71,9 @@ func (l *LanguageService) getFormattingEditsForMappedRange(ctx context.Context, 
 				continue
 			}
 			candidates = append(candidates, mappedFormattingRange{
-				projection:	projection,
-				segment:	segment,
-				originalRange:	core.NewTextRange(originalStart, originalEnd),
+				projection:    projection,
+				segment:       segment,
+				originalRange: core.NewTextRange(originalStart, originalEnd),
 			})
 		}
 	}
@@ -105,9 +105,9 @@ func (l *LanguageService) getFormattingEditsForMappedRange(ctx context.Context, 
 }
 
 type mappedFormattingRange struct {
-	projection	*ast.SourceFile
-	segment		spanmap.Segment
-	originalRange	core.TextRange
+	projection    *ast.SourceFile
+	segment       spanmap.Segment
+	originalRange core.TextRange
 }
 
 // nonOverlappingFormattingRanges chooses at most one formatting projection for each original-text position.

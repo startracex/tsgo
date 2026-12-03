@@ -30,17 +30,17 @@ type ImportAdder interface {
 
 // addToExistingState tracks modifications to an existing import clause or binding pattern
 type addToExistingState struct {
-	importClauseOrBindingPattern	*ast.ImportClauseOrBindingPattern
-	defaultImport			*newImportBinding
-	namedImports			map[string]*newImportBinding
+	importClauseOrBindingPattern *ast.ImportClauseOrBindingPattern
+	defaultImport                *newImportBinding
+	namedImports                 map[string]*newImportBinding
 }
 
 // importsCollection tracks new imports to be created for a given module specifier
 type importsCollection struct {
-	defaultImport		*newImportBinding
-	namedImports		map[string]*newImportBinding
-	namespaceLikeImport	*newImportBinding
-	useRequire		bool
+	defaultImport       *newImportBinding
+	namedImports        map[string]*newImportBinding
+	namespaceLikeImport *newImportBinding
+	useRequire          bool
 }
 
 func newImportsKey(moduleSpecifier string, topLevelTypeOnly bool) string {
@@ -52,18 +52,18 @@ func newImportsKey(moduleSpecifier string, topLevelTypeOnly bool) string {
 
 type importAdder struct {
 	// Context
-	ctx		context.Context
-	checker		*checker.Checker
-	view		*View
-	formatOptions	lsutil.FormatCodeSettings
-	converters	*lsconv.Converters
-	preferences	lsutil.UserPreferences
+	ctx           context.Context
+	checker       *checker.Checker
+	view          *View
+	formatOptions lsutil.FormatCodeSettings
+	converters    *lsconv.Converters
+	preferences   lsutil.UserPreferences
 
 	// State
-	addToNamespace	[]*Fix								// Namespace fixes don't conflict, so just build a list
-	importType	[]*Fix								// JSDoc type import fixes
-	addToExisting	map[*ast.ImportClauseOrBindingPattern]*addToExistingState	// importClauseOrBindingPattern -> default or named bindings
-	newImports	map[string]*importsCollection					// module specifier + type only -> imports
+	addToNamespace []*Fix                                                    // Namespace fixes don't conflict, so just build a list
+	importType     []*Fix                                                    // JSDoc type import fixes
+	addToExisting  map[*ast.ImportClauseOrBindingPattern]*addToExistingState // importClauseOrBindingPattern -> default or named bindings
+	newImports     map[string]*importsCollection                             // module specifier + type only -> imports
 	// !!! removeExisting, verbatimImports?
 }
 
@@ -78,16 +78,16 @@ func NewImportAdder(
 	preferences lsutil.UserPreferences,
 ) ImportAdder {
 	return &importAdder{
-		ctx:		ctx,
-		checker:	checker,
-		view:		view,
-		formatOptions:	formatOptions,
-		converters:	converters,
-		preferences:	preferences,
-		addToNamespace:	nil,
-		importType:	nil,
-		addToExisting:	make(map[*ast.Node]*addToExistingState),
-		newImports:	make(map[string]*importsCollection),
+		ctx:            ctx,
+		checker:        checker,
+		view:           view,
+		formatOptions:  formatOptions,
+		converters:     converters,
+		preferences:    preferences,
+		addToNamespace: nil,
+		importType:     nil,
+		addToExisting:  make(map[*ast.Node]*addToExistingState),
+		newImports:     make(map[string]*importsCollection),
 	}
 }
 
@@ -138,7 +138,7 @@ func (adder *importAdder) Edits() []*lsproto.TextEdit {
 
 	var newDeclarations []*ast.AnyImportOrRequireStatement
 	for key, newImport := range adder.newImports {
-		moduleSpecifier := key[2:]	// From `${0 | 1}|${moduleSpecifier}` format
+		moduleSpecifier := key[2:] // From `${0 | 1}|${moduleSpecifier}` format
 		var declarations []*ast.AnyImportOrRequireStatement
 		if newImport.useRequire {
 			declarations = getNewRequires(
@@ -200,8 +200,8 @@ func (adder *importAdder) AddImportFix(fix *Fix) {
 		entry := adder.addToExisting[existingFix.importClauseOrBindingPattern]
 		if entry == nil {
 			entry = &addToExistingState{
-				importClauseOrBindingPattern:	existingFix.importClauseOrBindingPattern,
-				namedImports:			make(map[string]*newImportBinding),
+				importClauseOrBindingPattern: existingFix.importClauseOrBindingPattern,
+				namedImports:                 make(map[string]*newImportBinding),
 			}
 			adder.addToExisting[existingFix.importClauseOrBindingPattern] = entry
 		}
@@ -213,10 +213,10 @@ func (adder *importAdder) AddImportFix(fix *Fix) {
 				prevTypeOnly = prevImport.addAsTypeOnly
 			}
 			entry.namedImports[symbolName] = &newImportBinding{
-				kind:		lsproto.ImportKindNamed,
-				name:		symbolName,
-				addAsTypeOnly:	reduceAddAsTypeOnlyValues(prevTypeOnly, fix.AddAsTypeOnly),
-				propertyName:	existingFix.namedImport.propertyName,
+				kind:          lsproto.ImportKindNamed,
+				name:          symbolName,
+				addAsTypeOnly: reduceAddAsTypeOnlyValues(prevTypeOnly, fix.AddAsTypeOnly),
+				propertyName:  existingFix.namedImport.propertyName,
 			}
 		} else {
 			// Default import
@@ -229,9 +229,9 @@ func (adder *importAdder) AddImportFix(fix *Fix) {
 				prevTypeOnly = entry.defaultImport.addAsTypeOnly
 			}
 			entry.defaultImport = &newImportBinding{
-				kind:		lsproto.ImportKindDefault,
-				name:		symbolName,
-				addAsTypeOnly:	reduceAddAsTypeOnlyValues(prevTypeOnly, fix.AddAsTypeOnly),
+				kind:          lsproto.ImportKindDefault,
+				name:          symbolName,
+				addAsTypeOnly: reduceAddAsTypeOnlyValues(prevTypeOnly, fix.AddAsTypeOnly),
 			}
 		}
 
@@ -253,9 +253,9 @@ func (adder *importAdder) AddImportFix(fix *Fix) {
 				prevTypeOnly = entry.defaultImport.addAsTypeOnly
 			}
 			entry.defaultImport = &newImportBinding{
-				kind:		lsproto.ImportKindDefault,
-				name:		symbolName,
-				addAsTypeOnly:	reduceAddAsTypeOnlyValues(prevTypeOnly, fix.AddAsTypeOnly),
+				kind:          lsproto.ImportKindDefault,
+				name:          symbolName,
+				addAsTypeOnly: reduceAddAsTypeOnlyValues(prevTypeOnly, fix.AddAsTypeOnly),
 			}
 
 		case lsproto.ImportKindNamed:
@@ -268,9 +268,9 @@ func (adder *importAdder) AddImportFix(fix *Fix) {
 				prevTypeOnly = prevImport.addAsTypeOnly
 			}
 			entry.namedImports[symbolName] = &newImportBinding{
-				kind:		lsproto.ImportKindNamed,
-				name:		symbolName,
-				addAsTypeOnly:	reduceAddAsTypeOnlyValues(prevTypeOnly, fix.AddAsTypeOnly),
+				kind:          lsproto.ImportKindNamed,
+				name:          symbolName,
+				addAsTypeOnly: reduceAddAsTypeOnlyValues(prevTypeOnly, fix.AddAsTypeOnly),
 				// !!! propertyName
 			}
 
@@ -285,9 +285,9 @@ func (adder *importAdder) AddImportFix(fix *Fix) {
 					prevTypeOnly = prevImport.addAsTypeOnly
 				}
 				entry.namedImports[symbolName] = &newImportBinding{
-					kind:		lsproto.ImportKindCommonJS,
-					name:		symbolName,
-					addAsTypeOnly:	reduceAddAsTypeOnlyValues(prevTypeOnly, fix.AddAsTypeOnly),
+					kind:          lsproto.ImportKindCommonJS,
+					name:          symbolName,
+					addAsTypeOnly: reduceAddAsTypeOnlyValues(prevTypeOnly, fix.AddAsTypeOnly),
 					// !!! propertyName
 				}
 			} else {
@@ -296,9 +296,9 @@ func (adder *importAdder) AddImportFix(fix *Fix) {
 					"Namespacelike import should be missing or match symbolName",
 				)
 				entry.namespaceLikeImport = &newImportBinding{
-					kind:		lsproto.ImportKindCommonJS,
-					name:		symbolName,
-					addAsTypeOnly:	fix.AddAsTypeOnly,
+					kind:          lsproto.ImportKindCommonJS,
+					name:          symbolName,
+					addAsTypeOnly: fix.AddAsTypeOnly,
 				}
 			}
 
@@ -308,9 +308,9 @@ func (adder *importAdder) AddImportFix(fix *Fix) {
 				"Namespacelike import should be missing or match symbolName",
 			)
 			entry.namespaceLikeImport = &newImportBinding{
-				kind:		lsproto.ImportKindNamespace,
-				name:		symbolName,
-				addAsTypeOnly:	fix.AddAsTypeOnly,
+				kind:          lsproto.ImportKindNamespace,
+				name:          symbolName,
+				addAsTypeOnly: fix.AddAsTypeOnly,
 			}
 		}
 
@@ -383,7 +383,7 @@ func TypeToAutoImportableTypeNode(
 	c *checker.Checker,
 	importAdder ImportAdder,
 	t *checker.Type,
-	contextNode *ast.Node,	// !!! flags
+	contextNode *ast.Node, // !!! flags
 ) *ast.TypeNode {
 	idToSymbol := make(map[*ast.IdentifierNode]*ast.Symbol)
 	typeNode := c.TypeToTypeNode(t, contextNode, nodebuilder.FlagsNone, idToSymbol)

@@ -27,14 +27,14 @@ const a = require("./[|a|]");
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	prefsTrue := lsutil.UserPreferences{
-		IncludeCompletionsForModuleExports:	core.TSTrue,
-		IncludeCompletionsForImportStatements:	core.TSTrue,
-		AllowRenameOfImportPath:		core.TSTrue,
+		IncludeCompletionsForModuleExports:    core.TSTrue,
+		IncludeCompletionsForImportStatements: core.TSTrue,
+		AllowRenameOfImportPath:               core.TSTrue,
 	}
 	prefsFalse := lsutil.UserPreferences{
-		IncludeCompletionsForModuleExports:	core.TSTrue,
-		IncludeCompletionsForImportStatements:	core.TSTrue,
-		AllowRenameOfImportPath:		core.TSFalse,
+		IncludeCompletionsForModuleExports:    core.TSTrue,
+		IncludeCompletionsForImportStatements: core.TSTrue,
+		AllowRenameOfImportPath:               core.TSFalse,
 	}
 	markers := []string{"a", "dir", "index"}
 	f.Configure(t, prefsTrue)

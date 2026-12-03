@@ -17,7 +17,7 @@ import (
 	"gotest.tools/v3/assert"
 )
 
-func stringSlice(values ...string) *[]string	{ return &values }
+func stringSlice(values ...string) *[]string { return &values }
 
 func TestSetContentMapperContributionsBeforeDidOpen(t *testing.T) {
 	t.Parallel()
@@ -35,8 +35,8 @@ export const title = "Profile";
 			"compilerOptions": { "target": "es2020", "module": "esnext", "moduleResolution": "bundler", "strict": true },
 			"contentMappers": [ { "package": "mapper", "extensions": [".vue"], "include": ["*.vue"] } ]
 		}`,
-		"/home/project/node_modules/mapper/package.json":	contentmappertest.PackageJSON(contentmappertest.ComponentMapper),
-		"/home/project/ProfileCard.vue":			component,
+		"/home/project/node_modules/mapper/package.json": contentmappertest.PackageJSON(contentmappertest.ComponentMapper),
+		"/home/project/ProfileCard.vue":                  component,
 	}
 
 	var mu sync.Mutex
@@ -69,49 +69,49 @@ export const title = "Profile";
 
 	fs := bundled.WrapFS(vfstest.FromMap(files, tspath.CaseInsensitive))
 	client, closeClient := lsptestutil.NewLSPClient(t, lsp.ServerOptions{
-		Err:			io.Discard,
-		Cwd:			"/home/project",
-		FS:			fs,
-		DefaultLibraryPath:	bundled.LibPath(),
-		Spawn:			contentmappertest.NewSpawner().Spawn,
+		Err:                io.Discard,
+		Cwd:                "/home/project",
+		FS:                 fs,
+		DefaultLibraryPath: bundled.LibPath(),
+		Spawn:              contentmappertest.NewSpawner().Spawn,
 	}, onServerRequest)
 	t.Cleanup(func() { _ = closeClient() })
 
 	caps := &lsproto.ClientCapabilities{
 		Workspace: &lsproto.WorkspaceClientCapabilities{
 			FileOperations: &lsproto.FileOperationClientCapabilities{
-				DynamicRegistration:	new(true),
-				WillRename:		new(true),
+				DynamicRegistration: new(true),
+				WillRename:          new(true),
 			},
 		},
 		TextDocument: &lsproto.TextDocumentClientCapabilities{
-			Filters:		&lsproto.TextDocumentFilterClientCapabilities{RelativePatternSupport: new(true)},
-			Synchronization:	&lsproto.TextDocumentSyncClientCapabilities{DynamicRegistration: new(true)},
-			DocumentSymbol:		&lsproto.DocumentSymbolClientCapabilities{DynamicRegistration: new(true)},
-			FoldingRange:		&lsproto.FoldingRangeClientCapabilities{DynamicRegistration: new(true)},
-			SelectionRange:		&lsproto.SelectionRangeClientCapabilities{DynamicRegistration: new(true)},
-			InlayHint:		&lsproto.InlayHintClientCapabilities{DynamicRegistration: new(true)},
-			CodeLens:		&lsproto.CodeLensClientCapabilities{DynamicRegistration: new(true)},
-			CodeAction:		&lsproto.CodeActionClientCapabilities{DynamicRegistration: new(true)},
-			Formatting:		&lsproto.DocumentFormattingClientCapabilities{DynamicRegistration: new(true)},
-			RangeFormatting:	&lsproto.DocumentRangeFormattingClientCapabilities{DynamicRegistration: new(true)},
+			Filters:         &lsproto.TextDocumentFilterClientCapabilities{RelativePatternSupport: new(true)},
+			Synchronization: &lsproto.TextDocumentSyncClientCapabilities{DynamicRegistration: new(true)},
+			DocumentSymbol:  &lsproto.DocumentSymbolClientCapabilities{DynamicRegistration: new(true)},
+			FoldingRange:    &lsproto.FoldingRangeClientCapabilities{DynamicRegistration: new(true)},
+			SelectionRange:  &lsproto.SelectionRangeClientCapabilities{DynamicRegistration: new(true)},
+			InlayHint:       &lsproto.InlayHintClientCapabilities{DynamicRegistration: new(true)},
+			CodeLens:        &lsproto.CodeLensClientCapabilities{DynamicRegistration: new(true)},
+			CodeAction:      &lsproto.CodeActionClientCapabilities{DynamicRegistration: new(true)},
+			Formatting:      &lsproto.DocumentFormattingClientCapabilities{DynamicRegistration: new(true)},
+			RangeFormatting: &lsproto.DocumentRangeFormattingClientCapabilities{DynamicRegistration: new(true)},
 			OnTypeFormatting: &lsproto.DocumentOnTypeFormattingClientCapabilities{
 				DynamicRegistration: new(true),
 			},
-			LinkedEditingRange:	&lsproto.LinkedEditingRangeClientCapabilities{DynamicRegistration: new(true)},
-			CallHierarchy:		&lsproto.CallHierarchyClientCapabilities{DynamicRegistration: new(true)},
+			LinkedEditingRange: &lsproto.LinkedEditingRangeClientCapabilities{DynamicRegistration: new(true)},
+			CallHierarchy:      &lsproto.CallHierarchyClientCapabilities{DynamicRegistration: new(true)},
 			SemanticTokens: &lsproto.SemanticTokensClientCapabilities{
-				DynamicRegistration:	new(true),
-				Requests:		&lsproto.ClientSemanticTokensRequestOptions{},
-				TokenTypes:		[]string{},
-				TokenModifiers:		[]string{},
-				Formats:		[]lsproto.TokenFormat{lsproto.TokenFormatRelative},
+				DynamicRegistration: new(true),
+				Requests:            &lsproto.ClientSemanticTokensRequestOptions{},
+				TokenTypes:          []string{},
+				TokenModifiers:      []string{},
+				Formats:             []lsproto.TokenFormat{lsproto.TokenFormatRelative},
 			},
 		},
 	}
 	initMsg, _, ok := client.SendRequest(t, lsproto.InitializeInfo, &lsproto.InitializeParams{
-		Capabilities:	caps,
-		RootUri:	lsproto.DocumentUriOrNull{DocumentUri: new(lsproto.DocumentUri("file:///home/project"))},
+		Capabilities: caps,
+		RootUri:      lsproto.DocumentUriOrNull{DocumentUri: new(lsproto.DocumentUri("file:///home/project"))},
 		InitializationOptions: &lsproto.InitializationOptionsOrNull{InitializationOptions: &lsproto.InitializationOptions{
 			RunExternalCode: new(true),
 		}},
@@ -122,10 +122,10 @@ export const title = "Profile";
 
 	uri := lsproto.DocumentUri("file:///home/project/ProfileCard.vue")
 	msg, _, ok := client.SendRequest(t, lsproto.CustomSetContentMapperContributionsInfo, &lsproto.SetContentMapperContributionsParams{
-		OpenDocuments:	[]lsproto.TextDocumentIdentifier{{Uri: uri}},
+		OpenDocuments: []lsproto.TextDocumentIdentifier{{Uri: uri}},
 		Contributions: []*lsproto.ContentMapperContribution{{
-			ContributorId:	"test",
-			Extensions:	stringSlice(".vue", ".svelte"),
+			ContributorId: "test",
+			Extensions:    stringSlice(".vue", ".svelte"),
 		}},
 	})
 	assert.Assert(t, ok && msg.AsResponse().Error == nil)
@@ -135,22 +135,22 @@ export const title = "Profile";
 	mu.Unlock()
 	assert.Assert(t, len(registered) > 0, "expected dynamic registrations")
 	expectedMapperRegistrations := map[string]bool{
-		"content-mapper-did-open":		false,
-		"content-mapper-did-change":		false,
-		"content-mapper-did-close":		false,
-		"content-mapper-semantic-tokens":	false,
-		"content-mapper-document-symbol":	false,
-		"content-mapper-folding-range":		false,
-		"content-mapper-selection-range":	false,
-		"content-mapper-inlay-hint":		false,
-		"content-mapper-code-lens":		false,
-		"content-mapper-code-action":		false,
-		"content-mapper-formatting":		false,
-		"content-mapper-range-formatting":	false,
-		"content-mapper-on-type-formatting":	false,
-		"content-mapper-linked-editing":	false,
-		"content-mapper-call-hierarchy":	false,
-		"content-mapper-will-rename-files":	false,
+		"content-mapper-did-open":           false,
+		"content-mapper-did-change":         false,
+		"content-mapper-did-close":          false,
+		"content-mapper-semantic-tokens":    false,
+		"content-mapper-document-symbol":    false,
+		"content-mapper-folding-range":      false,
+		"content-mapper-selection-range":    false,
+		"content-mapper-inlay-hint":         false,
+		"content-mapper-code-lens":          false,
+		"content-mapper-code-action":        false,
+		"content-mapper-formatting":         false,
+		"content-mapper-range-formatting":   false,
+		"content-mapper-on-type-formatting": false,
+		"content-mapper-linked-editing":     false,
+		"content-mapper-call-hierarchy":     false,
+		"content-mapper-will-rename-files":  false,
 	}
 	for _, registration := range registered {
 		if _, expected := expectedMapperRegistrations[registration.Id]; !expected {
@@ -195,8 +195,8 @@ export const title = "Profile";
 		TextDocument: &lsproto.TextDocumentItem{Uri: uri, LanguageId: "vue", Version: 1, Text: component},
 	})
 	hoverMsg, hover, ok := client.SendRequest(t, lsproto.TextDocumentHoverInfo, &lsproto.HoverParams{
-		TextDocument:	lsproto.TextDocumentIdentifier{Uri: uri},
-		Position:	lsproto.Position{Line: 3, Character: 15},
+		TextDocument: lsproto.TextDocumentIdentifier{Uri: uri},
+		Position:     lsproto.Position{Line: 3, Character: 15},
 	})
 	assert.Assert(t, ok && hoverMsg.AsResponse().Error == nil)
 	assert.Assert(t, hover.Hover != nil, "expected hover after first foreign didOpen")
@@ -208,8 +208,8 @@ export const title = "Profile";
 		Changes: []*lsproto.FileEvent{{Uri: "file:///home/project/tsconfig.json", Type: lsproto.FileChangeTypeChanged}},
 	})
 	hoverMsg, hover, _ = client.SendRequest(t, lsproto.TextDocumentHoverInfo, &lsproto.HoverParams{
-		TextDocument:	lsproto.TextDocumentIdentifier{Uri: uri},
-		Position:	lsproto.Position{Line: 3, Character: 15},
+		TextDocument: lsproto.TextDocumentIdentifier{Uri: uri},
+		Position:     lsproto.Position{Line: 3, Character: 15},
 	})
 	assert.Assert(t, hoverMsg != nil && hoverMsg.AsResponse().Error == nil, "request before didClose should return a null result")
 	assert.Assert(t, hover.Hover == nil)
@@ -220,22 +220,22 @@ export const title = "Profile";
 	assert.Assert(t, diagnostics.FullDocumentDiagnosticReport != nil)
 	assert.Equal(t, len(diagnostics.FullDocumentDiagnosticReport.Items), 0)
 	completionMsg, completion, ok := client.SendRequest(t, lsproto.TextDocumentCompletionInfo, &lsproto.CompletionParams{
-		TextDocument:	lsproto.TextDocumentIdentifier{Uri: uri},
-		Position:	lsproto.Position{Line: 3, Character: 15},
+		TextDocument: lsproto.TextDocumentIdentifier{Uri: uri},
+		Position:     lsproto.Position{Line: 3, Character: 15},
 	})
 	assert.Assert(t, ok && completionMsg.AsResponse().Error == nil)
 	assert.Assert(t, completion.Items == nil && completion.List == nil)
 	referencesMsg, references, ok := client.SendRequest(t, lsproto.TextDocumentReferencesInfo, &lsproto.ReferenceParams{
-		TextDocument:	lsproto.TextDocumentIdentifier{Uri: uri},
-		Position:	lsproto.Position{Line: 3, Character: 15},
-		Context:	&lsproto.ReferenceContext{IncludeDeclaration: true},
+		TextDocument: lsproto.TextDocumentIdentifier{Uri: uri},
+		Position:     lsproto.Position{Line: 3, Character: 15},
+		Context:      &lsproto.ReferenceContext{IncludeDeclaration: true},
 	})
 	assert.Assert(t, ok && referencesMsg.AsResponse().Error == nil)
 	assert.Assert(t, references.Locations == nil)
 	renameMsg, rename, ok := client.SendRequest(t, lsproto.TextDocumentRenameInfo, &lsproto.RenameParams{
-		TextDocument:	lsproto.TextDocumentIdentifier{Uri: uri},
-		Position:	lsproto.Position{Line: 3, Character: 15},
-		NewName:	"renamed",
+		TextDocument: lsproto.TextDocumentIdentifier{Uri: uri},
+		Position:     lsproto.Position{Line: 3, Character: 15},
+		NewName:      "renamed",
 	})
 	assert.Assert(t, ok && renameMsg.AsResponse().Error == nil)
 	assert.Assert(t, rename.WorkspaceEdit == nil)
@@ -244,11 +244,11 @@ export const title = "Profile";
 	range_ := lsproto.Range{Start: position, End: position}
 	options := &lsproto.FormattingOptions{TabSize: 4, InsertSpaces: true}
 	item := &lsproto.CallHierarchyItem{
-		Name:	"stale", Kind: lsproto.SymbolKindFunction, Uri: uri, Range: range_, SelectionRange: range_,
+		Name: "stale", Kind: lsproto.SymbolKindFunction, Uri: uri, Range: range_, SelectionRange: range_,
 	}
 	for _, request := range []struct {
-		method	lsproto.Method
-		params	any
+		method lsproto.Method
+		params any
 	}{
 		{lsproto.MethodTextDocumentSignatureHelp, &lsproto.SignatureHelpParams{TextDocument: textDocument, Position: position}},
 		{lsproto.MethodTextDocumentDefinition, &lsproto.DefinitionParams{TextDocument: textDocument, Position: position}},
@@ -256,7 +256,7 @@ export const title = "Profile";
 		{lsproto.MethodTextDocumentImplementation, &lsproto.ImplementationParams{TextDocument: textDocument, Position: position}},
 		{lsproto.MethodTextDocumentDocumentHighlight, &lsproto.DocumentHighlightParams{TextDocument: textDocument, Position: position}},
 		{lsproto.MethodTextDocumentCodeAction, &lsproto.CodeActionParams{
-			TextDocument:	textDocument, Range: range_, Context: &lsproto.CodeActionContext{Diagnostics: []*lsproto.Diagnostic{}},
+			TextDocument: textDocument, Range: range_, Context: &lsproto.CodeActionContext{Diagnostics: []*lsproto.Diagnostic{}},
 		}},
 		{lsproto.MethodTextDocumentSemanticTokensFull, &lsproto.SemanticTokensParams{TextDocument: textDocument}},
 		{lsproto.MethodTextDocumentSemanticTokensRange, &lsproto.SemanticTokensRangeParams{TextDocument: textDocument, Range: range_}},
@@ -284,14 +284,14 @@ export const title = "Profile";
 		assert.Assert(t, result == nil, "%s: expected null fallback, got %v", request.method, result)
 	}
 	staleCompletionItem := &lsproto.CompletionItem{
-		Label:	"stale", Data: &lsproto.CompletionItemData{FileName: "/home/project/ProfileCard.vue", Position: 0, Name: "stale"},
+		Label: "stale", Data: &lsproto.CompletionItemData{FileName: "/home/project/ProfileCard.vue", Position: 0, Name: "stale"},
 	}
 	completionResolveMsg, completionItem, resolveOK := client.SendRequest(t, lsproto.CompletionItemResolveInfo, staleCompletionItem)
 	assert.Assert(t, completionResolveMsg != nil && completionResolveMsg.AsResponse().Error == nil)
 	assert.Assert(t, resolveOK)
 	assert.DeepEqual(t, completionItem, staleCompletionItem)
 	codeLensMsg, _, _ := client.SendRequest(t, lsproto.CodeLensResolveInfo, &lsproto.CodeLens{
-		Range:	range_, Data: &lsproto.CodeLensData{Uri: uri, Kind: "references", Position: 0},
+		Range: range_, Data: &lsproto.CodeLensData{Uri: uri, Kind: "references", Position: 0},
 	})
 	assert.Assert(t, codeLensMsg != nil && codeLensMsg.AsResponse().Error != nil)
 	assert.Equal(t, codeLensMsg.AsResponse().Error.Code, int32(lsproto.ErrorCodeContentModified))

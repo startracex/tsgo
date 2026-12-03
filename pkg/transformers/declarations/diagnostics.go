@@ -10,9 +10,9 @@ import (
 type GetSymbolAccessibilityDiagnostic = func(symbolAccessibilityResult printer.SymbolAccessibilityResult) *SymbolAccessibilityDiagnostic
 
 type SymbolAccessibilityDiagnostic struct {
-	errorNode		*ast.Node
-	diagnosticMessage	*diagnostics.Message
-	typeName		*ast.Node
+	errorNode         *ast.Node
+	diagnosticMessage *diagnostics.Message
+	typeName          *ast.Node
 }
 
 func wrapSimpleDiagnosticSelector(node *ast.Node, selector func(node *ast.Node, symbolAccessibilityResult printer.SymbolAccessibilityResult) *diagnostics.Message) GetSymbolAccessibilityDiagnostic {
@@ -22,9 +22,9 @@ func wrapSimpleDiagnosticSelector(node *ast.Node, selector func(node *ast.Node, 
 			return nil
 		}
 		return &SymbolAccessibilityDiagnostic{
-			errorNode:		node,
-			diagnosticMessage:	diagnosticMessage,
-			typeName:		ast.GetNameOfDeclaration(node),
+			errorNode:         node,
+			diagnosticMessage: diagnosticMessage,
+			typeName:          ast.GetNameOfDeclaration(node),
 		}
 	}
 }
@@ -37,9 +37,9 @@ func wrapNamedDiagnosticSelector(node *ast.Node, selector func(node *ast.Node, s
 		}
 		name := ast.GetNameOfDeclaration(node)
 		return &SymbolAccessibilityDiagnostic{
-			errorNode:		name,
-			diagnosticMessage:	diagnosticMessage,
-			typeName:		name,
+			errorNode:         name,
+			diagnosticMessage: diagnosticMessage,
+			typeName:          name,
 		}
 	}
 }
@@ -55,8 +55,8 @@ func wrapFallbackErrorDiagnosticSelector(node *ast.Node, selector func(node *ast
 			errorNode = node
 		}
 		return &SymbolAccessibilityDiagnostic{
-			errorNode:		errorNode,
-			diagnosticMessage:	diagnosticMessage,
+			errorNode:         errorNode,
+			diagnosticMessage: diagnosticMessage,
 		}
 	}
 }
@@ -150,7 +150,10 @@ func createGetSymbolAccessibilityDiagnosticForNode(node *ast.Node) GetSymbolAcce
 		return wrapSimpleDiagnosticSelector(node, getParameterDeclarationTypeVisibilityDiagnosticMessage)
 	} else if ast.IsTypeParameterDeclaration(node) {
 		return wrapSimpleDiagnosticSelector(node, getTypeParameterConstraintVisibilityDiagnosticMessage)
-	} else if ast.IsExpressionWithTypeArguments(node) {
+	} else if ast.IsExpressionWithTypeArguments(node) ||
+		(ast.IsTypeReferenceNode(node) &&
+			ast.IsHeritageClause(node.Parent) &&
+			!ast.IsClassExpression(node.Parent.Parent)) {
 		// unique node selection behavior, inline closure
 		return func(symbolAccessibilityResult printer.SymbolAccessibilityResult) *SymbolAccessibilityDiagnostic {
 			var diagnosticMessage *diagnostics.Message
@@ -158,7 +161,11 @@ func createGetSymbolAccessibilityDiagnosticForNode(node *ast.Node) GetSymbolAcce
 			if ast.IsClassDeclaration(node.Parent.Parent) {
 				// Class or Interface implemented/extended is inaccessible
 				if ast.IsHeritageClause(node.Parent) && node.Parent.AsHeritageClause().Token == ast.KindImplementsKeyword {
-					diagnosticMessage = diagnostics.Implements_clause_of_exported_class_0_has_or_is_using_private_name_1
+					if node.Parent.Parent.Name() != nil {
+						diagnosticMessage = diagnostics.Implements_clause_of_exported_class_0_has_or_is_using_private_name_1
+					} else {
+						diagnosticMessage = diagnostics.Default_export_of_the_module_has_or_is_using_private_name_0
+					}
 				} else {
 					if node.Parent.Parent.Name() != nil {
 						diagnosticMessage = diagnostics.X_extends_clause_of_exported_class_0_has_or_is_using_private_name_1
@@ -172,9 +179,9 @@ func createGetSymbolAccessibilityDiagnosticForNode(node *ast.Node) GetSymbolAcce
 			}
 
 			return &SymbolAccessibilityDiagnostic{
-				diagnosticMessage:	diagnosticMessage,
-				errorNode:		node,
-				typeName:		ast.GetNameOfDeclaration(node.Parent.Parent),
+				diagnosticMessage: diagnosticMessage,
+				errorNode:         node,
+				typeName:          ast.GetNameOfDeclaration(node.Parent.Parent),
 			}
 		}
 	} else if ast.IsImportEqualsDeclaration(node) {
@@ -192,9 +199,9 @@ func createGetSymbolAccessibilityDiagnosticForNode(node *ast.Node) GetSymbolAcce
 			errorNode := node.Type()
 			typeName := node.Name()
 			return &SymbolAccessibilityDiagnostic{
-				errorNode:		errorNode,
-				diagnosticMessage:	diagnosticMessage,
-				typeName:		typeName,
+				errorNode:         errorNode,
+				diagnosticMessage: diagnosticMessage,
+				typeName:          typeName,
 			}
 		}
 	} else if ast.IsCallExpression(node) {
@@ -210,9 +217,9 @@ func createGetSymbolAccessibilityDiagnosticForNode(node *ast.Node) GetSymbolAcce
 			errorNode := node.Arguments()[1]
 			typeName := node.Arguments()[1]
 			return &SymbolAccessibilityDiagnostic{
-				errorNode:		errorNode,
-				diagnosticMessage:	diagnosticMessage,
-				typeName:		typeName,
+				errorNode:         errorNode,
+				diagnosticMessage: diagnosticMessage,
+				typeName:          typeName,
 			}
 		}
 	} else {
@@ -257,7 +264,7 @@ func getVariableDeclarationTypeVisibilityDiagnosticMessage(node *ast.Node, symbo
 			)
 		}
 	}
-	return nil	// TODO: Audit behavior - should this panic? potentially silent error state in strada
+	return nil // TODO: Audit behavior - should this panic? potentially silent error state in strada
 }
 
 func getAccessorDeclarationTypeVisibilityDiagnosticMessage(node *ast.Node, symbolAccessibilityResult printer.SymbolAccessibilityResult) *diagnostics.Message {
@@ -685,7 +692,7 @@ func createGetIsolatedDeclarationErrors(resolver printer.EmitResolver) func(node
 		if ast.IsSetAccessorDeclaration(node.Parent) {
 			return createAccessorTypeError(node.Parent)
 		}
-		addUndefined := resolver.RequiresAddingImplicitUndefinedUnsafe(node, nil, nil)	// skip checker lock - node builder will already have one
+		addUndefined := resolver.RequiresAddingImplicitUndefinedUnsafe(node, nil, nil) // skip checker lock - node builder will already have one
 		if !addUndefined && node.Initializer() != nil {
 			return createExpressionError(node.Initializer())
 		}
@@ -739,9 +746,9 @@ func createGetIsolatedDeclarationErrors(resolver printer.EmitResolver) func(node
 // for the declaration currently being emitted. Diagnostics are rarely reported, so for the common
 // node-based contexts the selector closure is only created once a diagnostic is actually needed.
 type symbolAccessibilityDiagnosticContext struct {
-	node		*ast.Node
-	forNodeName	bool
-	custom		GetSymbolAccessibilityDiagnostic
+	node        *ast.Node
+	forNodeName bool
+	custom      GetSymbolAccessibilityDiagnostic
 }
 
 func diagnosticContextForNode(node *ast.Node) symbolAccessibilityDiagnosticContext {

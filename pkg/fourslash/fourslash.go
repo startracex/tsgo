@@ -44,39 +44,39 @@ import (
 )
 
 type FourslashTest struct {
-	client	*lsptestutil.LSPClient
-	vfs	vfs.FS
+	client *lsptestutil.LSPClient
+	vfs    vfs.FS
 
-	testData	*TestData	// !!! consolidate test files from test data and script info
-	baselines	map[baselineCommand]*strings.Builder
-	rangesByText	*collections.MultiMap[string, *RangeMarker]
-	openFiles	map[tspath.RootedFilePath]struct{}
-	stateBaseline	*stateBaseline
+	testData      *TestData // !!! consolidate test files from test data and script info
+	baselines     map[baselineCommand]*strings.Builder
+	rangesByText  *collections.MultiMap[string, *RangeMarker]
+	openFiles     map[tspath.RootedFilePath]struct{}
+	stateBaseline *stateBaseline
 
-	scriptInfos	map[tspath.RootedFilePath]*scriptInfo
-	converters	*testConverters
+	scriptInfos map[tspath.RootedFilePath]*scriptInfo
+	converters  *testConverters
 
-	stateEnableFormatting	bool
-	reportFormatOnTypeCrash	bool
-	userPreferences		lsutil.UserPreferences
-	currentCaretPosition	lsproto.Position
-	lastKnownMarkerName	*string
-	activeFilename		tspath.RootedFilePath
-	selectionEnd		*lsproto.Position
+	stateEnableFormatting   bool
+	reportFormatOnTypeCrash bool
+	userPreferences         lsutil.UserPreferences
+	currentCaretPosition    lsproto.Position
+	lastKnownMarkerName     *string
+	activeFilename          tspath.RootedFilePath
+	selectionEnd            *lsproto.Position
 
-	capabilities	*lsproto.ClientCapabilities
-	isStradaServer	bool	// Whether this is a fourslash server test in Strada. !!! Remove once we don't need to diff baselines.
+	capabilities   *lsproto.ClientCapabilities
+	isStradaServer bool // Whether this is a fourslash server test in Strada. !!! Remove once we don't need to diff baselines.
 
 	// Semantic token configuration
-	semanticTokenTypes	[]string
-	semanticTokenModifiers	[]string
+	semanticTokenTypes     []string
+	semanticTokenModifiers []string
 }
 
 type scriptInfo struct {
-	fileName	tspath.RootedFilePath
-	content		string
-	lineMap		*lsconv.LSPLineMap
-	version		int32
+	fileName tspath.RootedFilePath
+	content  string
+	lineMap  *lsconv.LSPLineMap
+	version  int32
 }
 
 type testConverters struct {
@@ -99,9 +99,9 @@ func (c *testConverters) LineAndCharacterToPosition(script lsconv.Script, positi
 }
 
 type textEditSpan struct {
-	start	int
-	end	int
-	length	int
+	start  int
+	end    int
+	length int
 }
 
 func newScriptInfo(fileName string, content string) *scriptInfo {
@@ -110,10 +110,10 @@ func newScriptInfo(fileName string, content string) *scriptInfo {
 
 func newScriptInfoFromFileName(fileName tspath.RootedFilePath, content string) *scriptInfo {
 	return &scriptInfo{
-		fileName:	fileName,
-		content:	content,
-		lineMap:	lsconv.ComputeLSPLineStarts(content),
-		version:	1,
+		fileName: fileName,
+		content:  content,
+		lineMap:  lsconv.ComputeLSPLineStarts(content),
+		version:  1,
 	}
 }
 
@@ -127,15 +127,15 @@ func (s *scriptInfo) Text() string {
 	return s.content
 }
 
-func (s *scriptInfo) OriginalText() string	{ return s.content }
+func (s *scriptInfo) OriginalText() string { return s.content }
 
-func (s *scriptInfo) SpanMap() *spanmap.SpanMap	{ return nil }
+func (s *scriptInfo) SpanMap() *spanmap.SpanMap { return nil }
 
 func (s *scriptInfo) FileName() tspath.RootedFilePath {
 	return s.fileName
 }
 
-func (s *scriptInfo) OriginalFileName() tspath.RootedFilePath	{ return s.fileName }
+func (s *scriptInfo) OriginalFileName() tspath.RootedFilePath { return s.fileName }
 
 func (s *scriptInfo) GetLineContent(line int) string {
 	numLines := len(s.lineMap.LineStarts)
@@ -167,13 +167,13 @@ func NewFourslash(t *testing.T, capabilities *lsproto.ClientCapabilities, conten
 }
 
 type FourslashOptions struct {
-	Capabilities		*lsproto.ClientCapabilities
-	InitializeParams	*lsproto.InitializeParams
-	ContentMapperSpawner	contentmapper.Spawner
-	RunExternalCode		bool
+	Capabilities         *lsproto.ClientCapabilities
+	InitializeParams     *lsproto.InitializeParams
+	ContentMapperSpawner contentmapper.Spawner
+	RunExternalCode      bool
 	// Makes every textDocument/diagnostic request also emit the program and compare
 	// the diagnostics before and after emit, e.g. to catch ones added by the emit resolver.
-	TrackFlakyDiagnostics	*lsproto.DiagnosticFlakeLogLevel
+	TrackFlakyDiagnostics *lsproto.DiagnosticFlakeLogLevel
 }
 
 func NewFourslashWithOptions(t *testing.T, content string, options *FourslashOptions) (*FourslashTest, func()) {
@@ -211,9 +211,9 @@ func newFourslash(t *testing.T, content string, options *FourslashOptions, testP
 
 	// !!! use default compiler options for inferred project as base
 	compilerOptions := &core.CompilerOptions{
-		SkipDefaultLibCheck:	core.TSTrue,
-		Target:			core.ScriptTargetLatestStandard,
-		Jsx:			core.JsxEmitPreserve,
+		SkipDefaultLibCheck: core.TSTrue,
+		Target:              core.ScriptTargetLatestStandard,
+		Jsx:                 core.JsxEmitPreserve,
 	}
 	harnessOptions := harnessutil.HarnessOptions{CaseSensitivity: tspath.CaseSensitive, CurrentDirectory: rootDir}
 	harnessutil.SetOptionsFromTestConfig(t, testData.GlobalOptions, compilerOptions, &harnessOptions, rootDir, true /*allowUnknownOptions*/)
@@ -229,13 +229,13 @@ func newFourslash(t *testing.T, content string, options *FourslashOptions, testP
 	fs := bundled.WrapFS(fsFromMap)
 
 	serverOpts := lsp.ServerOptions{
-		Err:	io.Discard,
+		Err: io.Discard,
 
-		Cwd:			rootDir,
-		FS:			fs,
-		DefaultLibraryPath:	bundled.LibPath(),
+		Cwd:                rootDir,
+		FS:                 fs,
+		DefaultLibraryPath: bundled.LibPath(),
 
-		ParseCache:	parseCache,
+		ParseCache: parseCache,
 	}
 	if options.ContentMapperSpawner != nil {
 		serverOpts.Spawn = options.ContentMapperSpawner.Spawn
@@ -250,17 +250,17 @@ func newFourslash(t *testing.T, content string, options *FourslashOptions, testP
 	}))
 
 	f := &FourslashTest{
-		testData:			&testData,
-		stateEnableFormatting:		true,
-		reportFormatOnTypeCrash:	true,
-		userPreferences:		lsutil.NewDefaultUserPreferences(),
-		vfs:				fs,
-		scriptInfos:			scriptInfos,
-		converters:			converters,
-		baselines:			make(map[baselineCommand]*strings.Builder),
-		openFiles:			make(map[tspath.RootedFilePath]struct{}),
-		semanticTokenTypes:		defaultSemanticTokenTypes(),
-		semanticTokenModifiers:		defaultSemanticTokenModifiers(),
+		testData:                &testData,
+		stateEnableFormatting:   true,
+		reportFormatOnTypeCrash: true,
+		userPreferences:         lsutil.NewDefaultUserPreferences(),
+		vfs:                     fs,
+		scriptInfos:             scriptInfos,
+		converters:              converters,
+		baselines:               make(map[baselineCommand]*strings.Builder),
+		openFiles:               make(map[tspath.RootedFilePath]struct{}),
+		semanticTokenTypes:      defaultSemanticTokenTypes(),
+		semanticTokenModifiers:  defaultSemanticTokenModifiers(),
 	}
 	client, closeClient := lsptestutil.NewLSPClient(t, serverOpts, f.handleServerRequest)
 	f.client = client
@@ -302,9 +302,9 @@ func (f *FourslashTest) handleServerRequest(_ context.Context, req *lsproto.Requ
 		params, err := req.UnmarshalParams[*lsproto.ConfigurationParams]()
 		if err != nil || params == nil || params.Items == nil {
 			return &lsproto.ResponseMessage{
-				ID:		req.ID,
-				JSONRPC:	req.JSONRPC,
-				Result:		[]any{f.userPreferences},
+				ID:      req.ID,
+				JSONRPC: req.JSONRPC,
+				Result:  []any{f.userPreferences},
 			}
 		}
 		results := make([]any, len(params.Items))
@@ -314,35 +314,35 @@ func (f *FourslashTest) handleServerRequest(_ context.Context, req *lsproto.Requ
 			}
 		}
 		return &lsproto.ResponseMessage{
-			ID:		req.ID,
-			JSONRPC:	req.JSONRPC,
-			Result:		results,
+			ID:      req.ID,
+			JSONRPC: req.JSONRPC,
+			Result:  results,
 		}
 
 	case lsproto.MethodClientRegisterCapability:
 		// Accept all capability registrations
 		return &lsproto.ResponseMessage{
-			ID:		req.ID,
-			JSONRPC:	req.JSONRPC,
-			Result:		lsproto.Null{},
+			ID:      req.ID,
+			JSONRPC: req.JSONRPC,
+			Result:  lsproto.Null{},
 		}
 
 	case lsproto.MethodClientUnregisterCapability:
 		// Accept all capability unregistrations
 		return &lsproto.ResponseMessage{
-			ID:		req.ID,
-			JSONRPC:	req.JSONRPC,
-			Result:		lsproto.Null{},
+			ID:      req.ID,
+			JSONRPC: req.JSONRPC,
+			Result:  lsproto.Null{},
 		}
 
 	default:
 		// Unknown server request
 		return &lsproto.ResponseMessage{
-			ID:		req.ID,
-			JSONRPC:	req.JSONRPC,
+			ID:      req.ID,
+			JSONRPC: req.JSONRPC,
 			Error: &jsonrpc.ResponseError{
-				Code:		int32(lsproto.ErrorCodeMethodNotFound),
-				Message:	fmt.Sprintf("Unknown method: %s", req.Method),
+				Code:    int32(lsproto.ErrorCodeMethodNotFound),
+				Message: fmt.Sprintf("Unknown method: %s", req.Method),
 			},
 		}
 	}
@@ -375,14 +375,14 @@ const showCodeLensLocationsCommandName = "typescript.showCodeLensLocations"
 
 func (f *FourslashTest) initialize(t *testing.T, options *FourslashOptions) {
 	initializationOptions := &lsproto.InitializationOptions{
-		CodeLensShowLocationsCommandName:	new(showCodeLensLocationsCommandName),
-		TrackFlakyDiagnostics:			options.TrackFlakyDiagnostics,
+		CodeLensShowLocationsCommandName: new(showCodeLensLocationsCommandName),
+		TrackFlakyDiagnostics:            options.TrackFlakyDiagnostics,
 	}
 	if options.RunExternalCode {
 		initializationOptions.RunExternalCode = new(true)
 	}
 	params := &lsproto.InitializeParams{
-		Locale:	new("en-US"),
+		Locale: new("en-US"),
 		InitializationOptions: &lsproto.InitializationOptionsOrNull{
 			InitializationOptions: initializationOptions,
 		},
@@ -457,51 +457,51 @@ func defaultSemanticTokenModifiers() []string {
 
 // If modifying the defaults, update GetDefaultCapabilities too.
 var (
-	ptrTrue				= new(true)
-	ptrFalse			= new(false)
-	defaultCompletionCapabilities	= &lsproto.CompletionClientCapabilities{
+	ptrTrue                       = new(true)
+	ptrFalse                      = new(false)
+	defaultCompletionCapabilities = &lsproto.CompletionClientCapabilities{
 		CompletionItem: &lsproto.ClientCompletionItemOptions{
-			SnippetSupport:			ptrFalse,
-			CommitCharactersSupport:	ptrTrue,
-			PreselectSupport:		ptrTrue,
-			LabelDetailsSupport:		ptrFalse,
-			InsertReplaceSupport:		ptrTrue,
-			DocumentationFormat:		&[]lsproto.MarkupKind{lsproto.MarkupKindMarkdown, lsproto.MarkupKindPlainText},
+			SnippetSupport:          ptrFalse,
+			CommitCharactersSupport: ptrTrue,
+			PreselectSupport:        ptrTrue,
+			LabelDetailsSupport:     ptrFalse,
+			InsertReplaceSupport:    ptrTrue,
+			DocumentationFormat:     &[]lsproto.MarkupKind{lsproto.MarkupKindMarkdown, lsproto.MarkupKindPlainText},
 		},
 		CompletionList: &lsproto.CompletionListCapabilities{
 			ItemDefaults: &[]string{"commitCharacters", "editRange"},
 		},
 	}
-	defaultDefinitionCapabilities	= &lsproto.DefinitionClientCapabilities{
+	defaultDefinitionCapabilities = &lsproto.DefinitionClientCapabilities{
 		LinkSupport: ptrTrue,
 	}
-	defaultTypeDefinitionCapabilities	= &lsproto.TypeDefinitionClientCapabilities{
+	defaultTypeDefinitionCapabilities = &lsproto.TypeDefinitionClientCapabilities{
 		LinkSupport: ptrTrue,
 	}
-	defaultImplementationCapabilities	= &lsproto.ImplementationClientCapabilities{
+	defaultImplementationCapabilities = &lsproto.ImplementationClientCapabilities{
 		LinkSupport: ptrTrue,
 	}
-	defaultHoverCapabilities	= &lsproto.HoverClientCapabilities{
+	defaultHoverCapabilities = &lsproto.HoverClientCapabilities{
 		ContentFormat: &[]lsproto.MarkupKind{lsproto.MarkupKindMarkdown, lsproto.MarkupKindPlainText},
 	}
-	defaultExperimentalCapabilities	= &lsproto.ExperimentalClientCapabilities{
+	defaultExperimentalCapabilities = &lsproto.ExperimentalClientCapabilities{
 		HoverVerbosityLevel: ptrTrue,
 	}
-	defaultSignatureHelpCapabilities	= &lsproto.SignatureHelpClientCapabilities{
+	defaultSignatureHelpCapabilities = &lsproto.SignatureHelpClientCapabilities{
 		SignatureInformation: &lsproto.ClientSignatureInformationOptions{
-			DocumentationFormat:	&[]lsproto.MarkupKind{lsproto.MarkupKindMarkdown, lsproto.MarkupKindPlainText},
+			DocumentationFormat: &[]lsproto.MarkupKind{lsproto.MarkupKindMarkdown, lsproto.MarkupKindPlainText},
 			ParameterInformation: &lsproto.ClientSignatureParameterInformationOptions{
 				LabelOffsetSupport: ptrTrue,
 			},
-			ActiveParameterSupport:	ptrTrue,
+			ActiveParameterSupport: ptrTrue,
 		},
-		ContextSupport:	ptrTrue,
+		ContextSupport: ptrTrue,
 	}
-	defaultDocumentSymbolCapabilities	= &lsproto.DocumentSymbolClientCapabilities{
+	defaultDocumentSymbolCapabilities = &lsproto.DocumentSymbolClientCapabilities{
 		HierarchicalDocumentSymbolSupport: ptrTrue,
 	}
-	defaultFoldingRangeCapabilities	= &lsproto.FoldingRangeClientCapabilities{
-		RangeLimit:	new(uint32(5000)),
+	defaultFoldingRangeCapabilities = &lsproto.FoldingRangeClientCapabilities{
+		RangeLimit: new(uint32(5000)),
 		// LineFoldingOnly: ptrTrue,
 		FoldingRangeKind: &lsproto.ClientFoldingRangeKindOptions{
 			ValueSet: &[]lsproto.FoldingRangeKind{
@@ -511,11 +511,11 @@ var (
 			},
 		},
 		FoldingRange: &lsproto.ClientFoldingRangeOptions{
-			CollapsedText: ptrTrue,	// Unused by our testing, but set to exercise the code.
+			CollapsedText: ptrTrue, // Unused by our testing, but set to exercise the code.
 		},
 	}
-	defaultDiagnosticCapabilities	= &lsproto.DiagnosticClientCapabilities{
-		RelatedInformation:	ptrTrue,
+	defaultDiagnosticCapabilities = &lsproto.DiagnosticClientCapabilities{
+		RelatedInformation: ptrTrue,
 		TagSupport: &lsproto.ClientDiagnosticsTagOptions{
 			ValueSet: []lsproto.DiagnosticTag{
 				lsproto.DiagnosticTagUnnecessary,
@@ -523,8 +523,8 @@ var (
 			},
 		},
 	}
-	defaultPublishDiagnosticCapabilities	= &lsproto.PublishDiagnosticsClientCapabilities{
-		RelatedInformation:	ptrTrue,
+	defaultPublishDiagnosticCapabilities = &lsproto.PublishDiagnosticsClientCapabilities{
+		RelatedInformation: ptrTrue,
 		TagSupport: &lsproto.ClientDiagnosticsTagOptions{
 			ValueSet: []lsproto.DiagnosticTag{
 				lsproto.DiagnosticTagUnnecessary,
@@ -532,8 +532,8 @@ var (
 			},
 		},
 	}
-	defaultWorkspaceEditCapabilities	= &lsproto.WorkspaceEditClientCapabilities{
-		DocumentChanges:	ptrTrue,
+	defaultWorkspaceEditCapabilities = &lsproto.WorkspaceEditClientCapabilities{
+		DocumentChanges: ptrTrue,
 		ResourceOperations: &[]lsproto.ResourceOperationKind{
 			lsproto.ResourceOperationKindRename,
 		},
@@ -551,19 +551,19 @@ func GetDefaultCapabilities() *lsproto.ClientCapabilities {
 		TextDocument: &lsproto.TextDocumentClientCapabilities{
 			Completion: &lsproto.CompletionClientCapabilities{
 				CompletionItem: &lsproto.ClientCompletionItemOptions{
-					SnippetSupport:			ptrFalse,
-					CommitCharactersSupport:	ptrTrue,
-					PreselectSupport:		ptrTrue,
-					LabelDetailsSupport:		ptrFalse,
-					InsertReplaceSupport:		ptrTrue,
-					DocumentationFormat:		&[]lsproto.MarkupKind{lsproto.MarkupKindMarkdown, lsproto.MarkupKindPlainText},
+					SnippetSupport:          ptrFalse,
+					CommitCharactersSupport: ptrTrue,
+					PreselectSupport:        ptrTrue,
+					LabelDetailsSupport:     ptrFalse,
+					InsertReplaceSupport:    ptrTrue,
+					DocumentationFormat:     &[]lsproto.MarkupKind{lsproto.MarkupKindMarkdown, lsproto.MarkupKindPlainText},
 				},
 				CompletionList: &lsproto.CompletionListCapabilities{
 					ItemDefaults: &[]string{"commitCharacters", "editRange"},
 				},
 			},
 			Diagnostic: &lsproto.DiagnosticClientCapabilities{
-				RelatedInformation:	ptrTrue,
+				RelatedInformation: ptrTrue,
 				TagSupport: &lsproto.ClientDiagnosticsTagOptions{
 					ValueSet: []lsproto.DiagnosticTag{
 						lsproto.DiagnosticTagUnnecessary,
@@ -572,7 +572,7 @@ func GetDefaultCapabilities() *lsproto.ClientCapabilities {
 				},
 			},
 			PublishDiagnostics: &lsproto.PublishDiagnosticsClientCapabilities{
-				RelatedInformation:	ptrTrue,
+				RelatedInformation: ptrTrue,
 				TagSupport: &lsproto.ClientDiagnosticsTagOptions{
 					ValueSet: []lsproto.DiagnosticTag{
 						lsproto.DiagnosticTagUnnecessary,
@@ -594,19 +594,19 @@ func GetDefaultCapabilities() *lsproto.ClientCapabilities {
 			},
 			SignatureHelp: &lsproto.SignatureHelpClientCapabilities{
 				SignatureInformation: &lsproto.ClientSignatureInformationOptions{
-					DocumentationFormat:	&[]lsproto.MarkupKind{lsproto.MarkupKindMarkdown, lsproto.MarkupKindPlainText},
+					DocumentationFormat: &[]lsproto.MarkupKind{lsproto.MarkupKindMarkdown, lsproto.MarkupKindPlainText},
 					ParameterInformation: &lsproto.ClientSignatureParameterInformationOptions{
 						LabelOffsetSupport: ptrTrue,
 					},
-					ActiveParameterSupport:	ptrTrue,
+					ActiveParameterSupport: ptrTrue,
 				},
-				ContextSupport:	ptrTrue,
+				ContextSupport: ptrTrue,
 			},
 			DocumentSymbol: &lsproto.DocumentSymbolClientCapabilities{
 				HierarchicalDocumentSymbolSupport: ptrTrue,
 			},
 			FoldingRange: &lsproto.FoldingRangeClientCapabilities{
-				RangeLimit:	new(uint32(5000)),
+				RangeLimit: new(uint32(5000)),
 				FoldingRangeKind: &lsproto.ClientFoldingRangeKindOptions{
 					ValueSet: &[]lsproto.FoldingRangeKind{
 						lsproto.FoldingRangeKindComment,
@@ -620,12 +620,12 @@ func GetDefaultCapabilities() *lsproto.ClientCapabilities {
 			},
 		},
 		Workspace: &lsproto.WorkspaceClientCapabilities{
-			Configuration:	ptrTrue,
+			Configuration: ptrTrue,
 			FileOperations: &lsproto.FileOperationClientCapabilities{
 				WillRename: ptrTrue,
 			},
 			WorkspaceEdit: &lsproto.WorkspaceEditClientCapabilities{
-				DocumentChanges:	ptrTrue,
+				DocumentChanges: ptrTrue,
 				ResourceOperations: &[]lsproto.ResourceOperationKind{
 					lsproto.ResourceOperationKindRename,
 				},
@@ -710,9 +710,9 @@ func getCapabilitiesWithDefaults(capabilities *lsproto.ClientCapabilities) *lspr
 					Boolean: ptrTrue,
 				},
 			},
-			TokenTypes:	defaultSemanticTokenTypes(),
-			TokenModifiers:	defaultSemanticTokenModifiers(),
-			Formats:	[]lsproto.TokenFormat{lsproto.TokenFormatRelative},
+			TokenTypes:     defaultSemanticTokenTypes(),
+			TokenModifiers: defaultSemanticTokenModifiers(),
+			Formats:        []lsproto.TokenFormat{lsproto.TokenFormatRelative},
 		}
 	}
 	if capabilitiesWithDefaults.Workspace == nil {
@@ -1018,9 +1018,9 @@ func (f *FourslashTest) openFile(t *testing.T, filename tspath.RootedFilePath) {
 	f.activeFilename = filename
 	f.sendNotification(t, lsproto.TextDocumentDidOpenInfo, &lsproto.DidOpenTextDocumentParams{
 		TextDocument: &lsproto.TextDocumentItem{
-			Uri:		lsconv.FileNameToDocumentURI(filename),
-			LanguageId:	getLanguageKind(filename.AsString()),
-			Text:		script.content,
+			Uri:        lsconv.FileNameToDocumentURI(filename),
+			LanguageId: getLanguageKind(filename.AsString()),
+			Text:       script.content,
 		},
 	})
 	f.baselineProjectsAfterNotification(t, filename)
@@ -1035,7 +1035,7 @@ func (f *FourslashTest) FormatDocument(t *testing.T, filename string) {
 		TextDocument: lsproto.TextDocumentIdentifier{
 			Uri: lsconv.FileNameToDocumentURI(fileName),
 		},
-		Options:	f.userPreferences.FormatCodeSettings.ToLSFormatOptions(),
+		Options: f.userPreferences.FormatCodeSettings.ToLSFormatOptions(),
 	})
 	if result.TextEdits == nil {
 		return
@@ -1062,10 +1062,10 @@ func (f *FourslashTest) FormatSelection(t *testing.T, startMarkerName string, en
 			Uri: lsconv.FileNameToDocumentURI(filename),
 		},
 		Range: lsproto.Range{
-			Start:	startMarker.LSPosition,
-			End:	endMarker.LSPosition,
+			Start: startMarker.LSPosition,
+			End:   endMarker.LSPosition,
 		},
-		Options:	f.userPreferences.FormatCodeSettings.ToLSFormatOptions(),
+		Options: f.userPreferences.FormatCodeSettings.ToLSFormatOptions(),
 	})
 	if result.TextEdits == nil {
 		return
@@ -1121,14 +1121,14 @@ func getLanguageKind(filename string) lsproto.LanguageKind {
 	if tspath.FileExtensionIs(filename, tspath.ExtensionJson) {
 		return lsproto.LanguageKindJSON
 	}
-	return lsproto.LanguageKindTypeScript	// !!! should we error in this case?
+	return lsproto.LanguageKindTypeScript // !!! should we error in this case?
 }
 
 type CompletionsExpectedList struct {
-	IsIncomplete	bool
-	ItemDefaults	*CompletionsExpectedItemDefaults
-	Items		*CompletionsExpectedItems
-	UserPreferences	*lsutil.UserPreferences
+	IsIncomplete    bool
+	ItemDefaults    *CompletionsExpectedItemDefaults
+	Items           *CompletionsExpectedItems
+	UserPreferences *lsutil.UserPreferences
 }
 
 type Ignored = struct{}
@@ -1137,35 +1137,35 @@ type Ignored = struct{}
 type ExpectedCompletionEditRange = any
 
 type EditRange struct {
-	Insert	*RangeMarker
-	Replace	*RangeMarker
+	Insert  *RangeMarker
+	Replace *RangeMarker
 }
 
 type CompletionsExpectedItemDefaults struct {
-	CommitCharacters	*[]string
-	EditRange		ExpectedCompletionEditRange
+	CommitCharacters *[]string
+	EditRange        ExpectedCompletionEditRange
 }
 
 // *lsproto.CompletionItem | string
 type CompletionsExpectedItem = any
 
 type CompletionsExpectedItems struct {
-	Includes	[]CompletionsExpectedItem
-	Excludes	[]string
-	Exact		[]CompletionsExpectedItem
-	Unsorted	[]CompletionsExpectedItem
+	Includes []CompletionsExpectedItem
+	Excludes []string
+	Exact    []CompletionsExpectedItem
+	Unsorted []CompletionsExpectedItem
 }
 
 type CompletionsExpectedCodeAction struct {
-	Name		string
-	Source		string
-	Description	string
-	NewFileContent	string
+	Name           string
+	Source         string
+	Description    string
+	NewFileContent string
 }
 
 type VerifyCompletionsResult struct {
-	AndApplyCodeAction	func(t *testing.T, expectedAction *CompletionsExpectedCodeAction)
-	AndHasNoCodeAction	func(t *testing.T, unexpectedAction *CompletionsExpectedCodeAction)
+	AndApplyCodeAction func(t *testing.T, expectedAction *CompletionsExpectedCodeAction)
+	AndHasNoCodeAction func(t *testing.T, unexpectedAction *CompletionsExpectedCodeAction)
 }
 
 // string | *Marker | []string | []*Marker
@@ -1291,7 +1291,7 @@ func (f *FourslashTest) VerifyJSDocCompletion(t *testing.T, markerInput MarkerIn
 		t.Fatalf("%sExpected JSDoc completion to have insert/replace edit, got %#v.", f.getCurrentPositionPrefix(), item.TextEdit)
 	}
 	assert.Equal(t, item.TextEdit.InsertReplaceEdit.NewText, expectedText, f.getCurrentPositionPrefix())
-	_ = expectedOffset	// The completion path uses snippet placeholders for caret placement.
+	_ = expectedOffset // The completion path uses snippet placeholders for caret placement.
 }
 
 func (f *FourslashTest) VerifyNoJSDocCompletion(t *testing.T, markerInput MarkerInput) {
@@ -1342,8 +1342,8 @@ func (f *FourslashTest) getCompletions(t *testing.T, userPreferences *lsutil.Use
 		TextDocument: lsproto.TextDocumentIdentifier{
 			Uri: lsconv.FileNameToDocumentURI(f.activeFilename),
 		},
-		Position:	f.currentCaretPosition,
-		Context:	&lsproto.CompletionContext{},
+		Position: f.currentCaretPosition,
+		Context:  &lsproto.CompletionContext{},
 	}
 	if userPreferences != nil {
 		preferences := *userPreferences
@@ -1411,8 +1411,8 @@ func verifyCompletionsItemDefaults(t *testing.T, actual *lsproto.CompletionItemD
 			actual.EditRange,
 			&lsproto.RangeOrEditRangeWithInsertReplace{
 				EditRangeWithInsertReplace: &lsproto.EditRangeWithInsertReplace{
-					Insert:		expectedInsert,
-					Replace:	expectedReplace,
+					Insert:  expectedInsert,
+					Replace: expectedReplace,
 				},
 			},
 			prefix+"EditRange mismatch:",
@@ -1588,9 +1588,9 @@ func ignorePaths(paths ...string) cmp.Option {
 }
 
 var (
-	completionIgnoreOpts	= ignorePaths(".Kind", ".SortText", ".FilterText", ".Data", ".AdditionalTextEdits")
-	autoImportIgnoreOpts	= ignorePaths(".Kind", ".SortText", ".FilterText", ".Data", ".LabelDetails", ".Detail", ".AdditionalTextEdits")
-	diagnosticsIgnoreOpts	= ignorePaths(".Severity", ".Source", ".RelatedInformation")
+	completionIgnoreOpts  = ignorePaths(".Kind", ".SortText", ".FilterText", ".Data", ".AdditionalTextEdits")
+	autoImportIgnoreOpts  = ignorePaths(".Kind", ".SortText", ".FilterText", ".Data", ".LabelDetails", ".Detail", ".AdditionalTextEdits")
+	diagnosticsIgnoreOpts = ignorePaths(".Severity", ".Source", ".RelatedInformation")
 )
 
 func (f *FourslashTest) verifyCompletionItem(t *testing.T, prefix string, actual *lsproto.CompletionItem, expected *lsproto.CompletionItem) string {
@@ -1685,18 +1685,18 @@ func assertDeepEqual(t *testing.T, actual any, expected any, prefix string, opts
 
 // VerifyCodeFixOptions are the options for VerifyCodeFix.
 type VerifyCodeFixOptions struct {
-	Description	string
-	NewFileContent	string
-	NewRangeContent	string
-	Index		int
-	ApplyChanges	bool
-	UserPreferences	*lsutil.UserPreferences
+	Description     string
+	NewFileContent  string
+	NewRangeContent string
+	Index           int
+	ApplyChanges    bool
+	UserPreferences *lsutil.UserPreferences
 }
 
 // VerifyCodeFixAllOptions are the options for VerifyCodeFixAll.
 type VerifyCodeFixAllOptions struct {
-	FixID		string
-	NewFileContent	string
+	FixID          string
+	NewFileContent string
 }
 
 // VerifyCodeFix verifies that applying a code fix produces the expected file content.
@@ -1991,12 +1991,12 @@ func (f *FourslashTest) VerifySourceFixAll(t *testing.T, expectedContent string)
 			Uri: lsconv.FileNameToDocumentURI(f.activeFilename),
 		},
 		Range: lsproto.Range{
-			Start:	f.currentCaretPosition,
-			End:	f.currentCaretPosition,
+			Start: f.currentCaretPosition,
+			End:   f.currentCaretPosition,
 		},
 		Context: &lsproto.CodeActionContext{
-			Diagnostics:	[]*lsproto.Diagnostic{},
-			Only:		&only,
+			Diagnostics: []*lsproto.Diagnostic{},
+			Only:        &only,
 		},
 	}
 	result := f.sendRequest(t, lsproto.TextDocumentCodeActionInfo, params)
@@ -2075,8 +2075,8 @@ func (f *FourslashTest) getAllQuickFixActions(t *testing.T, errorCode ...int) []
 			Uri: lsconv.FileNameToDocumentURI(f.activeFilename),
 		},
 		Range: lsproto.Range{
-			Start:	diagnostic.Range.Start,
-			End:	diagnostic.Range.End,
+			Start: diagnostic.Range.Start,
+			End:   diagnostic.Range.End,
 		},
 		Context: &lsproto.CodeActionContext{
 			Diagnostics: diagnostics,
@@ -2101,9 +2101,9 @@ func (f *FourslashTest) updateTextRangeForTextEdits(textRange core.TextRange, ed
 	spans := make([]textEditSpan, 0, len(edits))
 	for _, edit := range edits {
 		spans = append(spans, textEditSpan{
-			start:	int(f.converters.LineAndCharacterToPosition(script, edit.Range.Start)),
-			end:	int(f.converters.LineAndCharacterToPosition(script, edit.Range.End)),
-			length:	len(edit.NewText),
+			start:  int(f.converters.LineAndCharacterToPosition(script, edit.Range.Start)),
+			end:    int(f.converters.LineAndCharacterToPosition(script, edit.Range.End)),
+			length: len(edit.NewText),
 		})
 	}
 	slices.SortFunc(spans, func(a, b textEditSpan) int {
@@ -2179,8 +2179,8 @@ func (f *FourslashTest) verifyOrganizeImports(
 			Uri: lsconv.FileNameToDocumentURI(f.activeFilename),
 		},
 		Range: lsproto.Range{
-			Start:	lsproto.Position{Line: 0, Character: 0},
-			End:	f.converters.PositionToLineAndCharacter(f.getScriptInfo(f.activeFilename), core.TextPos(len(f.getScriptInfo(f.activeFilename).content))),
+			Start: lsproto.Position{Line: 0, Character: 0},
+			End:   f.converters.PositionToLineAndCharacter(f.getScriptInfo(f.activeFilename), core.TextPos(len(f.getScriptInfo(f.activeFilename).content))),
 		},
 		Context: &lsproto.CodeActionContext{
 			Only: &[]lsproto.CodeActionKind{requestedKind},
@@ -2222,13 +2222,13 @@ func (f *FourslashTest) verifyOrganizeImports(
 }
 
 type ApplyCodeActionFromCompletionOptions struct {
-	Name		string
-	Source		string
-	AutoImportFix	*lsproto.AutoImportFix
-	Description	string
-	NewFileContent	*string
-	NewRangeContent	*string
-	UserPreferences	*lsutil.UserPreferences
+	Name            string
+	Source          string
+	AutoImportFix   *lsproto.AutoImportFix
+	Description     string
+	NewFileContent  *string
+	NewRangeContent *string
+	UserPreferences *lsutil.UserPreferences
 }
 
 func (f *FourslashTest) findCompletionForCodeAction(t *testing.T, items []*lsproto.CompletionItem, description string) *lsproto.CompletionItem {
@@ -2263,7 +2263,7 @@ func (f *FourslashTest) VerifyApplyCodeActionFromCompletion(t *testing.T, marker
 
 	reset := f.ConfigureWithReset(t, *userPreferences)
 	defer reset()
-	completionsList := f.getCompletions(t, nil /*userPreferences*/)	// Already configured, so we do not need to pass it in again
+	completionsList := f.getCompletions(t, nil /*userPreferences*/) // Already configured, so we do not need to pass it in again
 	items := core.Filter(completionsList.Items, func(item *lsproto.CompletionItem) bool {
 		if item.Label != options.Name || item.Data == nil {
 			return false
@@ -2342,8 +2342,8 @@ func (f *FourslashTest) VerifyImportFixAtPosition(t *testing.T, expectedTexts []
 			Uri: lsconv.FileNameToDocumentURI(f.activeFilename),
 		},
 		Range: lsproto.Range{
-			End:	currentCaretPosition,
-			Start:	currentCaretPosition,
+			End:   currentCaretPosition,
+			Start: currentCaretPosition,
 		},
 		Context: &lsproto.CodeActionContext{
 			Diagnostics: diagnostics,
@@ -2455,8 +2455,8 @@ func (f *FourslashTest) VerifyImportFixModuleSpecifiers(
 			Uri: lsconv.FileNameToDocumentURI(f.activeFilename),
 		},
 		Range: lsproto.Range{
-			Start:	f.currentCaretPosition,
-			End:	f.currentCaretPosition,
+			Start: f.currentCaretPosition,
+			End:   f.currentCaretPosition,
 		},
 		Context: &lsproto.CodeActionContext{
 			Diagnostics: diagnostics,
@@ -2503,13 +2503,13 @@ func (f *FourslashTest) VerifyImportFixModuleSpecifiers(
 func extractModuleSpecifier(text string) string {
 	// Try to match: from "..." or from '...'
 	if idx := strings.Index(text, "from \""); idx != -1 {
-		start := idx + 6	// len("from \"")
+		start := idx + 6 // len("from \"")
 		if end := strings.Index(text[start:], "\""); end != -1 {
 			return text[start : start+end]
 		}
 	}
 	if idx := strings.Index(text, "from '"); idx != -1 {
-		start := idx + 6	// len("from '")
+		start := idx + 6 // len("from '")
 		if end := strings.Index(text[start:], "'"); end != -1 {
 			return text[start : start+end]
 		}
@@ -2517,13 +2517,13 @@ func extractModuleSpecifier(text string) string {
 
 	// Try to match: require("...") or require('...')
 	if idx := strings.Index(text, "require(\""); idx != -1 {
-		start := idx + 9	// len("require(\"")
+		start := idx + 9 // len("require(\"")
 		if end := strings.Index(text[start:], "\""); end != -1 {
 			return text[start : start+end]
 		}
 	}
 	if idx := strings.Index(text, "require('"); idx != -1 {
-		start := idx + 9	// len("require('")
+		start := idx + 9 // len("require('")
 		if end := strings.Index(text[start:], "'"); end != -1 {
 			return text[start : start+end]
 		}
@@ -2546,15 +2546,15 @@ func (f *FourslashTest) VerifyBaselineFindAllReferences(
 			TextDocument: lsproto.TextDocumentIdentifier{
 				Uri: lsconv.FileNameToDocumentURI(f.activeFilename),
 			},
-			Position:	f.currentCaretPosition,
+			Position: f.currentCaretPosition,
 			Context: &lsproto.ReferenceContext{
 				IncludeDeclaration: true,
 			},
 		}
 		result := f.sendRequest(t, lsproto.TextDocumentReferencesInfo, params)
 		f.addResultToBaseline(t, findAllReferencesCmd, f.getBaselineForLocationsWithFileContents(*result.Locations, baselineFourslashLocationsOptions{
-			marker:		markerOrRange,
-			markerName:	"/*FIND ALL REFS*/",
+			marker:     markerOrRange,
+			markerName: "/*FIND ALL REFS*/",
 		}))
 
 	}
@@ -2573,7 +2573,7 @@ func (f *FourslashTest) VerifyBaselineVSFindAllReferences(
 			TextDocument: lsproto.TextDocumentIdentifier{
 				Uri: lsconv.FileNameToDocumentURI(f.activeFilename),
 			},
-			Position:	f.currentCaretPosition,
+			Position: f.currentCaretPosition,
 			Context: &lsproto.ReferenceContext{
 				IncludeDeclaration: true,
 			},
@@ -2628,8 +2628,8 @@ func (f *FourslashTest) VerifyBaselineVSFindAllReferences(
 			}
 		}
 		fileContents := f.getBaselineForLocationsWithFileContents(locations, baselineFourslashLocationsOptions{
-			marker:		markerOrRange,
-			markerName:	"/*FIND ALL REFS*/",
+			marker:     markerOrRange,
+			markerName: "/*FIND ALL REFS*/",
 		})
 
 		if jsonStr, err := core.StringifyJson(result, "", "  "); err == nil {
@@ -2686,11 +2686,11 @@ func (f *FourslashTest) VerifyBaselineCodeLens(t *testing.T, preferences *lsutil
 			codeLensRange := ranges[0].Span
 			f.addResultToBaseline(t, codeLensesCmd, f.getBaselineForLocationsWithFileContents(locations, baselineFourslashLocationsOptions{
 				marker: &RangeMarker{
-					fileName:	f.getScriptInfo(openFile).fileName,
-					LSRange:	resolvedCodeLens.Range,
-					Range:		codeLensRange,
+					fileName: f.getScriptInfo(openFile).fileName,
+					LSRange:  resolvedCodeLens.Range,
+					Range:    codeLensRange,
 				},
-				markerName:	"/*CODELENS: " + resolvedCodeLens.Command.Title + "*/",
+				markerName: "/*CODELENS: " + resolvedCodeLens.Command.Title + "*/",
 			}))
 		}
 	}
@@ -2712,13 +2712,13 @@ func (f *FourslashTest) VerifyBaselineGoToDefinition(
 	f.verifyBaselineDefinitions(
 		t,
 		goToDefinitionCmd,
-		"/*GOTO DEF*/",	/*definitionMarker*/
+		"/*GOTO DEF*/", /*definitionMarker*/
 		func(t *testing.T, f *FourslashTest, fileName tspath.RootedFilePath, position lsproto.Position) lsproto.LocationOrLocationsOrDefinitionLinksOrNull {
 			params := &lsproto.DefinitionParams{
 				TextDocument: lsproto.TextDocumentIdentifier{
 					Uri: lsconv.FileNameToDocumentURI(f.activeFilename),
 				},
-				Position:	f.currentCaretPosition,
+				Position: f.currentCaretPosition,
 			}
 
 			return f.sendRequest(t, lsproto.TextDocumentDefinitionInfo, params)
@@ -2762,24 +2762,24 @@ func (f *FourslashTest) verifyBaselineDefinitions(
 					contextSpan = &link.TargetRange
 				}
 				return documentSpan{
-					uri:		link.TargetUri,
-					textSpan:	link.TargetSelectionRange,
-					contextSpan:	contextSpan,
+					uri:         link.TargetUri,
+					textSpan:    link.TargetSelectionRange,
+					contextSpan: contextSpan,
 				}
 			})
 			if originRange != nil && includeOriginalSelectionRange {
 				additionalSpan = &documentSpan{
-					uri:		lsconv.FileNameToDocumentURI(f.activeFilename),
-					textSpan:	*originRange,
+					uri:      lsconv.FileNameToDocumentURI(f.activeFilename),
+					textSpan: *originRange,
 				}
 			}
 		}
 
 		f.addResultToBaseline(t, definitionCommand, f.getBaselineForSpansWithFileContents(resultAsSpans, baselineFourslashLocationsOptions{
-			marker:			markerOrRange,
-			markerName:		definitionMarker,
-			additionalSpan:		additionalSpan,
-			preserveResultOrder:	definitionCommand == goToSourceDefinitionCmd,
+			marker:              markerOrRange,
+			markerName:          definitionMarker,
+			additionalSpan:      additionalSpan,
+			preserveResultOrder: definitionCommand == goToSourceDefinitionCmd,
 		}))
 	}
 }
@@ -2791,18 +2791,18 @@ func (f *FourslashTest) VerifyBaselineGoToTypeDefinition(
 	f.verifyBaselineDefinitions(
 		t,
 		goToTypeDefinitionCmd,
-		"/*GOTO TYPE*/",	/*definitionMarker*/
+		"/*GOTO TYPE*/", /*definitionMarker*/
 		func(t *testing.T, f *FourslashTest, fileName tspath.RootedFilePath, position lsproto.Position) lsproto.LocationOrLocationsOrDefinitionLinksOrNull {
 			params := &lsproto.TypeDefinitionParams{
 				TextDocument: lsproto.TextDocumentIdentifier{
 					Uri: lsconv.FileNameToDocumentURI(f.activeFilename),
 				},
-				Position:	f.currentCaretPosition,
+				Position: f.currentCaretPosition,
 			}
 
 			return f.sendRequest(t, lsproto.TextDocumentTypeDefinitionInfo, params)
 		},
-		false,	/*includeOriginalSelectionRange*/
+		false, /*includeOriginalSelectionRange*/
 		markers...,
 	)
 }
@@ -2814,13 +2814,13 @@ func (f *FourslashTest) VerifyBaselineGoToSourceDefinition(
 	f.verifyBaselineDefinitions(
 		t,
 		goToSourceDefinitionCmd,
-		"/*GOTO SOURCE DEF*/",	/*definitionMarker*/
+		"/*GOTO SOURCE DEF*/", /*definitionMarker*/
 		func(t *testing.T, f *FourslashTest, fileName tspath.RootedFilePath, position lsproto.Position) lsproto.LocationOrLocationsOrDefinitionLinksOrNull {
 			params := &lsproto.TextDocumentPositionParams{
 				TextDocument: lsproto.TextDocumentIdentifier{
 					Uri: lsconv.FileNameToDocumentURI(f.activeFilename),
 				},
-				Position:	f.currentCaretPosition,
+				Position: f.currentCaretPosition,
 			}
 
 			result := f.sendRequest(t, lsproto.CustomTextDocumentSourceDefinitionInfo, params)
@@ -2829,7 +2829,7 @@ func (f *FourslashTest) VerifyBaselineGoToSourceDefinition(
 			}
 			return *result
 		},
-		false,	/*includeOriginalSelectionRange*/
+		false, /*includeOriginalSelectionRange*/
 		markers...,
 	)
 }
@@ -2910,8 +2910,8 @@ func (f *FourslashTest) VerifyOutliningSpans(t *testing.T, foldingRangeKind ...l
 
 // FoldingRangeLineExpected represents expected start and end lines for a folding range.
 type FoldingRangeLineExpected struct {
-	StartLine	uint32
-	EndLine		uint32
+	StartLine uint32
+	EndLine   uint32
 }
 
 // VerifyFoldingRangeLines verifies folding ranges by comparing only start and end lines.
@@ -2951,7 +2951,7 @@ func (f *FourslashTest) VerifyBaselineHover(t *testing.T) {
 			TextDocument: lsproto.TextDocumentIdentifier{
 				Uri: lsconv.FileNameToDocumentURI(marker.fileName),
 			},
-			Position:	marker.LSPosition,
+			Position: marker.LSPosition,
 		}
 
 		result := f.sendRequest(t, lsproto.TextDocumentHoverInfo, params)
@@ -3011,7 +3011,7 @@ func (f *FourslashTest) VerifyBaselineVSHover(t *testing.T) {
 			TextDocument: lsproto.TextDocumentIdentifier{
 				Uri: lsconv.FileNameToDocumentURI(marker.fileName),
 			},
-			Position:	marker.LSPosition,
+			Position: marker.LSPosition,
 		}
 
 		result := f.sendRequest(t, lsproto.TextDocumentHoverInfo, params)
@@ -3075,8 +3075,8 @@ func appendLinesForMarkedStringWithLanguage(result []string, ms *lsproto.MarkedS
 }
 
 type hoverWithVerbosity struct {
-	Hover		*lsproto.Hover	`json:"hover"`
-	VerbosityLevel	int		`json:"verbosityLevel"`
+	Hover          *lsproto.Hover `json:"hover"`
+	VerbosityLevel int            `json:"verbosityLevel"`
 }
 
 // hoverContentString extracts the text content from a hover response for comparison.
@@ -3112,13 +3112,13 @@ func (f *FourslashTest) VerifyBaselineHoverWithVerbosity(t *testing.T, verbosity
 				TextDocument: lsproto.TextDocumentIdentifier{
 					Uri: lsconv.FileNameToDocumentURI(marker.fileName),
 				},
-				Position:	marker.LSPosition,
-				VerbosityLevel:	verbLevel,
+				Position:       marker.LSPosition,
+				VerbosityLevel: verbLevel,
 			}
 			result := f.sendRequest(t, lsproto.TextDocumentHoverInfo, params)
 			item := &hoverWithVerbosity{
-				Hover:		result.Hover,
-				VerbosityLevel:	level,
+				Hover:          result.Hover,
+				VerbosityLevel: level,
 			}
 			// If the previous level said it can't expand further, verify the hover
 			// content is identical, meaning the flag was accurate.
@@ -3192,7 +3192,7 @@ func (f *FourslashTest) VerifyBaselineSignatureHelp(t *testing.T) {
 			TextDocument: lsproto.TextDocumentIdentifier{
 				Uri: lsconv.FileNameToDocumentURI(marker.FileName()),
 			},
-			Position:	marker.LSPosition,
+			Position: marker.LSPosition,
 		}
 
 		result := f.sendRequest(t, lsproto.TextDocumentSignatureHelpInfo, params)
@@ -3320,7 +3320,7 @@ func (f *FourslashTest) VerifyBaselineSelectionRanges(t *testing.T) {
 			TextDocument: lsproto.TextDocumentIdentifier{
 				Uri: lsconv.FileNameToDocumentURI(marker.FileName()),
 			},
-			Positions:	[]lsproto.Position{marker.LSPosition},
+			Positions: []lsproto.Position{marker.LSPosition},
 		}
 
 		selectionRangeResult := f.sendRequest(t, lsproto.TextDocumentSelectionRangeInfo, params)
@@ -3349,7 +3349,7 @@ func (f *FourslashTest) VerifyBaselineSelectionRanges(t *testing.T) {
 					if ch == ' ' {
 						masked[i] = '•'
 					} else if ch == '\n' || ch == '\r' {
-						masked[i] = ch	// Keep line breaks as-is, will add arrow later
+						masked[i] = ch // Keep line breaks as-is, will add arrow later
 					} else {
 						masked[i] = ch
 					}
@@ -3438,7 +3438,7 @@ func (f *FourslashTest) VerifyBaselineCallHierarchy(t *testing.T) {
 		TextDocument: lsproto.TextDocumentIdentifier{
 			Uri: lsconv.FileNameToDocumentURI(fileName),
 		},
-		Position:	position,
+		Position: position,
 	}
 
 	prepareResult := f.sendRequest(t, lsproto.TextDocumentPrepareCallHierarchyInfo, params)
@@ -3462,15 +3462,15 @@ func (f *FourslashTest) VerifyBaselineCallHierarchy(t *testing.T) {
 type callHierarchyItemDirection int
 
 const (
-	callHierarchyItemDirectionRoot	callHierarchyItemDirection	= iota
+	callHierarchyItemDirectionRoot callHierarchyItemDirection = iota
 	callHierarchyItemDirectionIncoming
 	callHierarchyItemDirectionOutgoing
 )
 
 type callHierarchyItemKey struct {
-	uri		lsproto.DocumentUri
-	range_		lsproto.Range
-	direction	callHierarchyItemDirection
+	uri       lsproto.DocumentUri
+	range_    lsproto.Range
+	direction callHierarchyItemDirection
 }
 
 func symbolKindToLowercase(kind lsproto.SymbolKind) string {
@@ -3488,22 +3488,22 @@ func formatCallHierarchyItem(
 	prefix string,
 ) {
 	key := callHierarchyItemKey{
-		uri:		callHierarchyItem.Uri,
-		range_:		callHierarchyItem.Range,
-		direction:	direction,
+		uri:       callHierarchyItem.Uri,
+		range_:    callHierarchyItem.Range,
+		direction: direction,
 	}
 	alreadySeen := seen[key]
 	seen[key] = true
 
 	type incomingCallResult struct {
-		skip	bool
-		seen	bool
-		values	[]*lsproto.CallHierarchyIncomingCall
+		skip   bool
+		seen   bool
+		values []*lsproto.CallHierarchyIncomingCall
 	}
 	type outgoingCallResult struct {
-		skip	bool
-		seen	bool
-		values	[]*lsproto.CallHierarchyOutgoingCall
+		skip   bool
+		seen   bool
+		values []*lsproto.CallHierarchyOutgoingCall
 	}
 
 	var incomingCalls incomingCallResult
@@ -3702,7 +3702,7 @@ func formatCallHierarchyItemSpan(
 			} else {
 				// Calculate selection length (at least 1)
 				selLength := selEnd - selStart
-				selLength = max(selLength, 1)	// Trim to actual content on the line
+				selLength = max(selLength, 1) // Trim to actual content on the line
 				if lineNum < int(endLc.Line) {
 					// For lines before the last, trim to line content length
 					if selEnd > len(lineContent) {
@@ -3807,8 +3807,8 @@ func (f *FourslashTest) verifyBaselineDocumentHighlights(
 				TextDocument: lsproto.TextDocumentIdentifier{
 					Uri: lsconv.FileNameToDocumentURI(f.activeFilename),
 				},
-				Position:	f.currentCaretPosition,
-				FilesToSearch:	searchURIs,
+				Position:      f.currentCaretPosition,
+				FilesToSearch: searchURIs,
 			}
 			result := f.sendRequest(t, lsproto.CustomTextDocumentMultiDocumentHighlightInfo, params)
 			multiHighlights := result.MultiDocumentHighlights
@@ -3819,8 +3819,8 @@ func (f *FourslashTest) verifyBaselineDocumentHighlights(
 			for _, mh := range *multiHighlights {
 				for _, h := range mh.Highlights {
 					spans = append(spans, lsproto.Location{
-						Uri:	mh.Uri,
-						Range:	h.Range,
+						Uri:   mh.Uri,
+						Range: h.Range,
 					})
 				}
 			}
@@ -3838,7 +3838,7 @@ func (f *FourslashTest) verifyBaselineDocumentHighlights(
 				TextDocument: lsproto.TextDocumentIdentifier{
 					Uri: lsconv.FileNameToDocumentURI(f.activeFilename),
 				},
-				Position:	f.currentCaretPosition,
+				Position: f.currentCaretPosition,
 			}
 			result := f.sendRequest(t, lsproto.TextDocumentDocumentHighlightInfo, params)
 			highlights := result.DocumentHighlights
@@ -3848,16 +3848,16 @@ func (f *FourslashTest) verifyBaselineDocumentHighlights(
 
 			for _, h := range *highlights {
 				spans = append(spans, lsproto.Location{
-					Uri:	lsconv.FileNameToDocumentURI(f.activeFilename),
-					Range:	h.Range,
+					Uri:   lsconv.FileNameToDocumentURI(f.activeFilename),
+					Range: h.Range,
 				})
 			}
 		}
 
 		// Add result to baseline
 		f.addResultToBaseline(t, documentHighlightsCmd, header+f.getBaselineForLocationsWithFileContents(spans, baselineFourslashLocationsOptions{
-			marker:		markerOrRange,
-			markerName:	"/*HIGHLIGHTS*/",
+			marker:     markerOrRange,
+			markerName: "/*HIGHLIGHTS*/",
 		}))
 	}
 }
@@ -3954,10 +3954,10 @@ func (f *FourslashTest) Paste(t *testing.T, text string) {
 				Uri: lsconv.FileNameToDocumentURI(f.activeFilename),
 			},
 			Range: lsproto.Range{
-				Start:	f.currentCaretPosition,
-				End:	f.converters.PositionToLineAndCharacter(script, core.TextPos(start+len(text))),
+				Start: f.currentCaretPosition,
+				End:   f.converters.PositionToLineAndCharacter(script, core.TextPos(start+len(text))),
 			},
-			Options:	f.userPreferences.FormatCodeSettings.ToLSFormatOptions(),
+			Options: f.userPreferences.FormatCodeSettings.ToLSFormatOptions(),
 		}, false)
 		if result.TextEdits != nil {
 			f.applyTextEdits(t, *result.TextEdits)
@@ -4081,9 +4081,9 @@ func (f *FourslashTest) typeText(t *testing.T, text string) {
 				TextDocument: lsproto.TextDocumentIdentifier{
 					Uri: lsconv.FileNameToDocumentURI(f.activeFilename),
 				},
-				Position:	f.currentCaretPosition,
-				Ch:		string(r),
-				Options:	f.userPreferences.FormatCodeSettings.ToLSFormatOptions(),
+				Position: f.currentCaretPosition,
+				Ch:       string(r),
+				Options:  f.userPreferences.FormatCodeSettings.ToLSFormatOptions(),
 			}, false)
 			if result.TextEdits != nil {
 				offset += f.applyTextEdits(t, *result.TextEdits)
@@ -4162,13 +4162,13 @@ func (f *FourslashTest) editScript(t *testing.T, fileName tspath.RootedFilePath,
 	}
 	f.sendNotification(t, lsproto.TextDocumentDidChangeInfo, &lsproto.DidChangeTextDocumentParams{
 		TextDocument: lsproto.VersionedTextDocumentIdentifier{
-			Uri:		lsconv.FileNameToDocumentURI(fileName),
-			Version:	script.version,
+			Uri:     lsconv.FileNameToDocumentURI(fileName),
+			Version: script.version,
 		},
 		ContentChanges: []lsproto.TextDocumentContentChangePartialOrWholeDocument{{
 			Partial: &lsproto.TextDocumentContentChangePartial{
-				Range:	changeRange,
-				Text:	change.NewText,
+				Range: changeRange,
+				Text:  change.NewText,
 			},
 		}},
 	})
@@ -4206,7 +4206,7 @@ func (f *FourslashTest) getQuickInfoAtCurrentPosition(t *testing.T) *lsproto.Hov
 		TextDocument: lsproto.TextDocumentIdentifier{
 			Uri: lsconv.FileNameToDocumentURI(f.activeFilename),
 		},
-		Position:	f.currentCaretPosition,
+		Position: f.currentCaretPosition,
 	}
 	result := f.sendRequest(t, lsproto.TextDocumentHoverInfo, params)
 	return result.Hover
@@ -4271,8 +4271,8 @@ func (f *FourslashTest) VerifyJsxClosingTag(t *testing.T, markersToNewText map[s
 			VSTextDocument: lsproto.TextDocumentIdentifier{
 				Uri: lsconv.FileNameToDocumentURI(f.activeFilename),
 			},
-			VSPosition:	f.currentCaretPosition,
-			VSCh:		">",
+			VSPosition: f.currentCaretPosition,
+			VSCh:       ">",
 		}
 
 		requestResult := f.sendRequest(t, lsproto.TextDocumentVSOnAutoInsertInfo, params)
@@ -4306,8 +4306,8 @@ func (f *FourslashTest) VerifyBaselineClosingTags(t *testing.T) {
 			VSTextDocument: lsproto.TextDocumentIdentifier{
 				Uri: lsconv.FileNameToDocumentURI(marker.FileName()),
 			},
-			VSPosition:	marker.LSPosition,
-			VSCh:		">",
+			VSPosition: marker.LSPosition,
+			VSCh:       ">",
 		}
 
 		result := f.sendRequest(t, lsproto.TextDocumentVSOnAutoInsertInfo, params)
@@ -4340,25 +4340,25 @@ func (f *FourslashTest) VerifyBaselineClosingTags(t *testing.T) {
 // All fields are optional - only specified fields will be verified.
 type VerifySignatureHelpOptions struct {
 	// Text is the full signature text (e.g., "fn(x: string, y: number): void")
-	Text	string
+	Text string
 	// DocComment is the documentation comment for the signature
-	DocComment	string
+	DocComment string
 	// ParameterCount is the expected number of parameters
-	ParameterCount	int
+	ParameterCount int
 	// ParameterName is the expected name of the active parameter
-	ParameterName	string
+	ParameterName string
 	// ParameterSpan is the expected label of the active parameter (e.g., "x: string")
-	ParameterSpan	string
+	ParameterSpan string
 	// ParameterDocComment is the documentation for the active parameter
-	ParameterDocComment	string
+	ParameterDocComment string
 	// OverloadsCount is the expected number of overloads (signatures)
-	OverloadsCount	int
+	OverloadsCount int
 	// OverrideSelectedItemIndex overrides which signature to check (default: ActiveSignature)
-	OverrideSelectedItemIndex	int
+	OverrideSelectedItemIndex int
 	// IsVariadic indicates if the signature has a rest parameter
-	IsVariadic	bool
+	IsVariadic bool
 	// IsVariadicSet is true when IsVariadic was explicitly set (to distinguish from default false)
-	IsVariadicSet	bool
+	IsVariadicSet bool
 }
 
 // VerifySignatureHelp verifies signature help at the current position matches the expected options.
@@ -4369,7 +4369,7 @@ func (f *FourslashTest) VerifySignatureHelp(t *testing.T, expected VerifySignatu
 		TextDocument: lsproto.TextDocumentIdentifier{
 			Uri: lsconv.FileNameToDocumentURI(f.activeFilename),
 		},
-		Position:	f.currentCaretPosition,
+		Position: f.currentCaretPosition,
 	}
 	result := f.sendRequest(t, lsproto.TextDocumentSignatureHelpInfo, params)
 	help := result.SignatureHelp
@@ -4529,7 +4529,7 @@ func (f *FourslashTest) VerifyNoSignatureHelp(t *testing.T) {
 		TextDocument: lsproto.TextDocumentIdentifier{
 			Uri: lsconv.FileNameToDocumentURI(f.activeFilename),
 		},
-		Position:	f.currentCaretPosition,
+		Position: f.currentCaretPosition,
 	}
 	result := f.sendRequest(t, lsproto.TextDocumentSignatureHelpInfo, params)
 	if result.SignatureHelp != nil && len(result.SignatureHelp.Signatures) > 0 {
@@ -4545,8 +4545,8 @@ func (f *FourslashTest) VerifyNoSignatureHelpWithContext(t *testing.T, context *
 		TextDocument: lsproto.TextDocumentIdentifier{
 			Uri: lsconv.FileNameToDocumentURI(f.activeFilename),
 		},
-		Position:	f.currentCaretPosition,
-		Context:	context,
+		Position: f.currentCaretPosition,
+		Context:  context,
 	}
 	result := f.sendRequest(t, lsproto.TextDocumentSignatureHelpInfo, params)
 	if result.SignatureHelp != nil && len(result.SignatureHelp.Signatures) > 0 {
@@ -4571,8 +4571,8 @@ func (f *FourslashTest) VerifySignatureHelpPresent(t *testing.T, context *lsprot
 		TextDocument: lsproto.TextDocumentIdentifier{
 			Uri: lsconv.FileNameToDocumentURI(f.activeFilename),
 		},
-		Position:	f.currentCaretPosition,
-		Context:	context,
+		Position: f.currentCaretPosition,
+		Context:  context,
 	}
 	result := f.sendRequest(t, lsproto.TextDocumentSignatureHelpInfo, params)
 	if result.SignatureHelp == nil || len(result.SignatureHelp.Signatures) == 0 {
@@ -4599,9 +4599,9 @@ func (f *FourslashTest) VerifyNoSignatureHelpForMarkers(t *testing.T, markers ..
 }
 
 type SignatureHelpCase struct {
-	Context		*lsproto.SignatureHelpContext
-	MarkerInput	MarkerInput
-	Expected	*lsproto.SignatureHelp
+	Context     *lsproto.SignatureHelpContext
+	MarkerInput MarkerInput
+	Expected    *lsproto.SignatureHelp
 }
 
 // VerifySignatureHelpWithCases verifies signature help using detailed SignatureHelpCase structs.
@@ -4643,8 +4643,8 @@ func (f *FourslashTest) verifySignatureHelp(
 		TextDocument: lsproto.TextDocumentIdentifier{
 			Uri: lsconv.FileNameToDocumentURI(f.activeFilename),
 		},
-		Position:	f.currentCaretPosition,
-		Context:	context,
+		Position: f.currentCaretPosition,
+		Context:  context,
 	}
 	result := f.sendRequest(t, lsproto.TextDocumentSignatureHelpInfo, params)
 	f.verifySignatureHelpResult(t, result.SignatureHelp, expected, prefix)
@@ -4669,14 +4669,14 @@ func (f *FourslashTest) getCurrentPositionPrefix() string {
 func (f *FourslashTest) BaselineAutoImportsCompletions(t *testing.T, markerNames []string) {
 	t.Helper()
 	reset := f.ConfigureWithReset(t, lsutil.UserPreferences{
-		IncludeCompletionsForModuleExports:	core.TSTrue,
-		IncludeCompletionsForImportStatements:	core.TSTrue,
-		ImportModuleSpecifierPreference:	f.userPreferences.ImportModuleSpecifierPreference,
-		ImportModuleSpecifierEnding:		f.userPreferences.ImportModuleSpecifierEnding,
-		AutoImportSpecifierExcludeRegexes:	f.userPreferences.AutoImportSpecifierExcludeRegexes,
-		AutoImportFileExcludePatterns:		f.userPreferences.AutoImportFileExcludePatterns,
-		PreferTypeOnlyAutoImports:		f.userPreferences.PreferTypeOnlyAutoImports,
-		AutoImportEntrypointDirectorySearch:	f.userPreferences.AutoImportEntrypointDirectorySearch,
+		IncludeCompletionsForModuleExports:    core.TSTrue,
+		IncludeCompletionsForImportStatements: core.TSTrue,
+		ImportModuleSpecifierPreference:       f.userPreferences.ImportModuleSpecifierPreference,
+		ImportModuleSpecifierEnding:           f.userPreferences.ImportModuleSpecifierEnding,
+		AutoImportSpecifierExcludeRegexes:     f.userPreferences.AutoImportSpecifierExcludeRegexes,
+		AutoImportFileExcludePatterns:         f.userPreferences.AutoImportFileExcludePatterns,
+		PreferTypeOnlyAutoImports:             f.userPreferences.PreferTypeOnlyAutoImports,
+		AutoImportEntrypointDirectorySearch:   f.userPreferences.AutoImportEntrypointDirectorySearch,
 	})
 	defer reset()
 
@@ -4686,8 +4686,8 @@ func (f *FourslashTest) BaselineAutoImportsCompletions(t *testing.T, markerNames
 			TextDocument: lsproto.TextDocumentIdentifier{
 				Uri: lsconv.FileNameToDocumentURI(f.activeFilename),
 			},
-			Position:	f.currentCaretPosition,
-			Context:	&lsproto.CompletionContext{},
+			Position: f.currentCaretPosition,
+			Context:  &lsproto.CompletionContext{},
 		}
 		result := f.sendRequest(t, lsproto.TextDocumentCompletionInfo, params)
 
@@ -4805,8 +4805,8 @@ func (f *FourslashTest) verifyBaselineRename(
 			TextDocument: lsproto.TextDocumentIdentifier{
 				Uri: lsconv.FileNameToDocumentURI(f.activeFilename),
 			},
-			Position:	f.currentCaretPosition,
-			NewName:	"?",
+			Position: f.currentCaretPosition,
+			NewName:  "?",
 		}
 
 		result := f.sendRequest(t, lsproto.TextDocumentRenameInfo, params)
@@ -4838,9 +4838,9 @@ func (f *FourslashTest) verifyBaselineRename(
 		baselineFileContent := f.getBaselineForGroupedSpansWithFileContents(
 			&fileToSpan,
 			baselineFourslashLocationsOptions{
-				marker:		markerOrRange,
-				markerName:	"/*RENAME*/",
-				endMarker:	"RENAME|]",
+				marker:     markerOrRange,
+				markerName: "/*RENAME*/",
+				endMarker:  "RENAME|]",
 				startMarkerPrefix: func(span documentSpan) *string {
 					text := spanToText[span]
 					prefixAndSuffix := strings.Split(text, "?")
@@ -4879,7 +4879,7 @@ func (f *FourslashTest) VerifyRenameSucceeded(t *testing.T, preferences *lsutil.
 		TextDocument: lsproto.TextDocumentIdentifier{
 			Uri: lsconv.FileNameToDocumentURI(f.activeFilename),
 		},
-		Position:	f.currentCaretPosition,
+		Position: f.currentCaretPosition,
 	}
 
 	prefix := f.getCurrentPositionPrefix()
@@ -4893,8 +4893,8 @@ func (f *FourslashTest) VerifyRenameSucceeded(t *testing.T, preferences *lsutil.
 		TextDocument: lsproto.TextDocumentIdentifier{
 			Uri: lsconv.FileNameToDocumentURI(f.activeFilename),
 		},
-		Position:	f.currentCaretPosition,
-		NewName:	"RENAME_SUCCEEDED_TEST",
+		Position: f.currentCaretPosition,
+		NewName:  "RENAME_SUCCEEDED_TEST",
 	})
 	edit := renameResult.WorkspaceEdit
 	if edit == nil ||
@@ -4913,7 +4913,7 @@ func (f *FourslashTest) VerifyRenameRange(t *testing.T, expectedRange lsproto.Ra
 		TextDocument: lsproto.TextDocumentIdentifier{
 			Uri: lsconv.FileNameToDocumentURI(f.activeFilename),
 		},
-		Position:	f.currentCaretPosition,
+		Position: f.currentCaretPosition,
 	}
 
 	result := f.sendRequest(t, lsproto.TextDocumentPrepareRenameInfo, params)
@@ -4930,8 +4930,8 @@ func (f *FourslashTest) RenameAtCaret(t *testing.T, newName string) lsproto.Rena
 		TextDocument: lsproto.TextDocumentIdentifier{
 			Uri: lsconv.FileNameToDocumentURI(f.activeFilename),
 		},
-		Position:	f.currentCaretPosition,
-		NewName:	newName,
+		Position: f.currentCaretPosition,
+		NewName:  newName,
 	})
 
 	if result.WorkspaceEdit == nil {
@@ -4944,8 +4944,8 @@ func (f *FourslashTest) RenameAtCaret(t *testing.T, newName string) lsproto.Rena
 			script := f.getOrLoadScriptInfo(fileName)
 			changes := core.Map(edits, func(edit *lsproto.TextEdit) core.TextChange {
 				return core.TextChange{
-					TextRange:	f.fromLSPRange(script, edit.Range),
-					NewText:	edit.NewText,
+					TextRange: f.fromLSPRange(script, edit.Range),
+					NewText:   edit.NewText,
 				}
 			})
 			f.editScriptAndUpdateMarkersWorker(t, fileName, changes)
@@ -4961,8 +4961,8 @@ func (f *FourslashTest) RenameAtCaret(t *testing.T, newName string) lsproto.Rena
 				changes := core.Map(docChange.TextDocumentEdit.Edits, func(edit lsproto.TextEditOrAnnotatedTextEditOrSnippetTextEdit) core.TextChange {
 					textEdit := edit.TextEdit
 					return core.TextChange{
-						TextRange:	f.fromLSPRange(script, textEdit.Range),
-						NewText:	textEdit.NewText,
+						TextRange: f.fromLSPRange(script, textEdit.Range),
+						NewText:   textEdit.NewText,
 					}
 				})
 				f.editScriptAndUpdateMarkersWorker(t, fileName, changes)
@@ -4976,8 +4976,8 @@ func (f *FourslashTest) RenameAtCaret(t *testing.T, newName string) lsproto.Rena
 		var fileRenames []*lsproto.FileRename
 		for _, renameFile := range renameFiles {
 			fileRenames = append(fileRenames, &lsproto.FileRename{
-				OldUri:	renameFile.OldUri,
-				NewUri:	renameFile.NewUri,
+				OldUri: renameFile.OldUri,
+				NewUri: renameFile.NewUri,
 			})
 		}
 		if f.capabilities != nil &&
@@ -5023,8 +5023,8 @@ func (f *FourslashTest) willRenameFilesWorker(t *testing.T, files ...*lsproto.Fi
 			script := f.getOrLoadScriptInfo(fileName)
 			changes := core.Map(edits, func(edit *lsproto.TextEdit) core.TextChange {
 				return core.TextChange{
-					TextRange:	f.fromLSPRange(script, edit.Range),
-					NewText:	edit.NewText,
+					TextRange: f.fromLSPRange(script, edit.Range),
+					NewText:   edit.NewText,
 				}
 			})
 			f.editScriptAndUpdateMarkersWorker(t, fileName, changes)
@@ -5040,8 +5040,8 @@ func (f *FourslashTest) willRenameFilesWorker(t *testing.T, files ...*lsproto.Fi
 				changes := core.Map(docChange.TextDocumentEdit.Edits, func(edit lsproto.TextEditOrAnnotatedTextEditOrSnippetTextEdit) core.TextChange {
 					textEdit := edit.TextEdit
 					return core.TextChange{
-						TextRange:	f.fromLSPRange(script, textEdit.Range),
-						NewText:	textEdit.NewText,
+						TextRange: f.fromLSPRange(script, textEdit.Range),
+						NewText:   textEdit.NewText,
 					}
 				})
 				f.editScriptAndUpdateMarkersWorker(t, fileName, changes)
@@ -5054,8 +5054,8 @@ func (f *FourslashTest) willRenameFilesWorker(t *testing.T, files ...*lsproto.Fi
 	var fileRenames []*lsproto.FileRename
 	for _, renameFile := range renameFiles {
 		fileRenames = append(fileRenames, &lsproto.FileRename{
-			OldUri:	renameFile.OldUri,
-			NewUri:	renameFile.NewUri,
+			OldUri: renameFile.OldUri,
+			NewUri: renameFile.NewUri,
 		})
 	}
 	f.willRenameFilesWorker(t, fileRenames...)
@@ -5087,8 +5087,8 @@ func (f *FourslashTest) VerifyWillRenameFilesEdits(t *testing.T, oldPath string,
 	}
 
 	f.willRenameFilesWorker(t, &lsproto.FileRename{
-		OldUri:	lsconv.FileNameToDocumentURI(tspath.ToRootedFilePath(oldPath, rootDir)),
-		NewUri:	lsconv.FileNameToDocumentURI(tspath.ToRootedFilePath(newPath, rootDir)),
+		OldUri: lsconv.FileNameToDocumentURI(tspath.ToRootedFilePath(oldPath, rootDir)),
+		NewUri: lsconv.FileNameToDocumentURI(tspath.ToRootedFilePath(newPath, rootDir)),
 	})
 
 	for fileName, expectedContent := range expectedFileContents {
@@ -5125,7 +5125,7 @@ func (f *FourslashTest) renameFileOrDirectory(t *testing.T, oldPath tspath.Roote
 	// !!! TODO: handle overwrites if we need to.
 	// For each file: close if open, update script infos, write to VFS at new path, and collect file-watch events.
 	fileEvents := make([]*lsproto.FileEvent, 0, len(oldFileNames)*2)
-	reopenAtNewPath := map[tspath.RootedFilePath]string{}	// newFileName -> content, for files that were open
+	reopenAtNewPath := map[tspath.RootedFilePath]string{} // newFileName -> content, for files that were open
 	for oldFileName := range oldFileNames {
 		renamedFileName := newFileName
 		if oldDirectory != "" {
@@ -5179,9 +5179,9 @@ func (f *FourslashTest) renameFileOrDirectory(t *testing.T, oldPath tspath.Roote
 	for newFileName, content := range reopenAtNewPath {
 		f.sendNotification(t, lsproto.TextDocumentDidOpenInfo, &lsproto.DidOpenTextDocumentParams{
 			TextDocument: &lsproto.TextDocumentItem{
-				Uri:		lsconv.FileNameToDocumentURI(newFileName),
-				LanguageId:	getLanguageKind(newFileName.AsString()),
-				Text:		content,
+				Uri:        lsconv.FileNameToDocumentURI(newFileName),
+				LanguageId: getLanguageKind(newFileName.AsString()),
+				Text:       content,
 			},
 		})
 		f.openFiles[newFileName] = struct{}{}
@@ -5205,7 +5205,7 @@ func (f *FourslashTest) VerifyRenameFailed(t *testing.T, preferences *lsutil.Use
 		TextDocument: lsproto.TextDocumentIdentifier{
 			Uri: lsconv.FileNameToDocumentURI(f.activeFilename),
 		},
-		Position:	f.currentCaretPosition,
+		Position: f.currentCaretPosition,
 	}
 
 	prefix := f.getCurrentPositionPrefix()
@@ -5226,8 +5226,8 @@ func (f *FourslashTest) VerifyRenameFailed(t *testing.T, preferences *lsutil.Use
 		TextDocument: lsproto.TextDocumentIdentifier{
 			Uri: lsconv.FileNameToDocumentURI(f.activeFilename),
 		},
-		Position:	f.currentCaretPosition,
-		NewName:	"RENAME_FAILED_TEST",
+		Position: f.currentCaretPosition,
+		NewName:  "RENAME_FAILED_TEST",
 	})
 	if renameMsg != nil && renameMsg.AsResponse().Error != nil {
 		return
@@ -5295,8 +5295,8 @@ func (f *FourslashTest) VerifyBaselineInlayHints(
 	}
 
 	params := &lsproto.InlayHintParams{
-		TextDocument:	lsproto.TextDocumentIdentifier{Uri: lsconv.FileNameToDocumentURI(fileName)},
-		Range:		lspRange,
+		TextDocument: lsproto.TextDocumentIdentifier{Uri: lsconv.FileNameToDocumentURI(fileName)},
+		Range:        lspRange,
 	}
 
 	preferences := testPreferences
@@ -5359,7 +5359,7 @@ func (f *FourslashTest) VerifyBaselineLinkedEditing(t *testing.T) {
 				TextDocument: lsproto.TextDocumentIdentifier{
 					Uri: lsconv.FileNameToDocumentURI(file.FileName()),
 				},
-				Position:	f.converters.PositionToLineAndCharacter(f.getScriptInfo(file.FileName()), core.TextPos(i)),
+				Position: f.converters.PositionToLineAndCharacter(f.getScriptInfo(file.FileName()), core.TextPos(i)),
 			}
 			result := f.sendRequest(t, lsproto.TextDocumentLinkedEditingRangeInfo, params)
 			if result.LinkedEditingRanges != nil && len(result.LinkedEditingRanges.Ranges) > 0 && !found[result.LinkedEditingRanges.Ranges[0]] {
@@ -5381,20 +5381,20 @@ func (f *FourslashTest) VerifyBaselineLinkedEditing(t *testing.T) {
 		foundEditInfoBuilder := &strings.Builder{}
 		for _, edit := range results {
 			baselineDetails = append(baselineDetails, baselineDetail{
-				pos:		edit.Ranges[0].Start,
-				positionMarker:	fmt.Sprintf("[|/*%d*/", offset),
+				pos:            edit.Ranges[0].Start,
+				positionMarker: fmt.Sprintf("[|/*%d*/", offset),
 			})
 			baselineDetails = append(baselineDetails, baselineDetail{
-				pos:		edit.Ranges[0].End,
-				positionMarker:	"|]",
+				pos:            edit.Ranges[0].End,
+				positionMarker: "|]",
 			})
 			baselineDetails = append(baselineDetails, baselineDetail{
-				pos:		edit.Ranges[1].Start,
-				positionMarker:	fmt.Sprintf("[|/*%d*/", offset),
+				pos:            edit.Ranges[1].Start,
+				positionMarker: fmt.Sprintf("[|/*%d*/", offset),
 			})
 			baselineDetails = append(baselineDetails, baselineDetail{
-				pos:		edit.Ranges[1].End,
-				positionMarker:	"|]",
+				pos:            edit.Ranges[1].End,
+				positionMarker: "|]",
 			})
 
 			fmt.Fprintf(foundEditInfoBuilder, "\n\n=== %d ===\n%s", offset, core.Must(core.StringifyJson(edit, "", "  ")))
@@ -5428,7 +5428,7 @@ func (f *FourslashTest) VerifyLinkedEditing(t *testing.T, markerNamesToExpected 
 			TextDocument: lsproto.TextDocumentIdentifier{
 				Uri: lsconv.FileNameToDocumentURI(f.activeFilename),
 			},
-			Position:	f.currentCaretPosition,
+			Position: f.currentCaretPosition,
 		}
 		result := f.sendRequest(t, lsproto.TextDocumentLinkedEditingRangeInfo, params)
 		actualRanges := result.LinkedEditingRanges
@@ -5527,20 +5527,20 @@ func (f *FourslashTest) VerifyBaselineNonSuggestionDiagnostics(t *testing.T) {
 }
 
 type fourslashDiagnostic struct {
-	file			*fourslashDiagnosticFile
-	loc			core.TextRange
-	code			int32
-	category		diagnostics.Category
-	message			string
-	relatedDiagnostics	[]*fourslashDiagnostic
-	reportsUnnecessary	bool
-	reportsDeprecated	bool
+	file               *fourslashDiagnosticFile
+	loc                core.TextRange
+	code               int32
+	category           diagnostics.Category
+	message            string
+	relatedDiagnostics []*fourslashDiagnostic
+	reportsUnnecessary bool
+	reportsDeprecated  bool
 }
 
 type fourslashDiagnosticFile struct {
-	file		*harnessutil.TestFile
-	fileName	tspath.RootedFilePath
-	ecmaLineMap	[]core.TextPos
+	file        *harnessutil.TestFile
+	fileName    tspath.RootedFilePath
+	ecmaLineMap []core.TextPos
 }
 
 var _ diagnosticwriter.FileLike = (*fourslashDiagnosticFile)(nil)
@@ -5557,9 +5557,9 @@ func (f *fourslashDiagnosticFile) Text() string {
 	return f.file.Content
 }
 
-func (f *fourslashDiagnosticFile) OriginalText() string	{ return f.file.Content }
+func (f *fourslashDiagnosticFile) OriginalText() string { return f.file.Content }
 
-func (f *fourslashDiagnosticFile) SpanMap() *spanmap.SpanMap	{ return nil }
+func (f *fourslashDiagnosticFile) SpanMap() *spanmap.SpanMap { return nil }
 
 func (f *fourslashDiagnosticFile) ECMALineMap() []core.TextPos {
 	if f.ecmaLineMap == nil {
@@ -5639,13 +5639,13 @@ func (f *FourslashTest) toDiagnostic(scriptInfo *scriptInfo, lspDiagnostic *lspr
 			}
 			relatedDiagnostic := &fourslashDiagnostic{
 				file: &fourslashDiagnosticFile{
-					file:		&harnessutil.TestFile{UnitName: relatedScriptInfo.fileName.AsString(), Content: relatedScriptInfo.content},
-					fileName:	relatedScriptInfo.fileName,
+					file:     &harnessutil.TestFile{UnitName: relatedScriptInfo.fileName.AsString(), Content: relatedScriptInfo.content},
+					fileName: relatedScriptInfo.fileName,
 				},
-				loc:		f.fromLSPRange(relatedScriptInfo, info.Location.Range),
-				code:		code,
-				category:	category,
-				message:	info.Message,
+				loc:      f.fromLSPRange(relatedScriptInfo, info.Location.Range),
+				code:     code,
+				category: category,
+				message:  info.Message,
 			}
 			relatedDiagnostics = append(relatedDiagnostics, relatedDiagnostic)
 		}
@@ -5654,16 +5654,16 @@ func (f *FourslashTest) toDiagnostic(scriptInfo *scriptInfo, lspDiagnostic *lspr
 	diagnostic := &fourslashDiagnostic{
 		file: &fourslashDiagnosticFile{
 			file: &harnessutil.TestFile{
-				UnitName:	scriptInfo.fileName.AsString(),
-				Content:	scriptInfo.content,
+				UnitName: scriptInfo.fileName.AsString(),
+				Content:  scriptInfo.content,
 			},
-			fileName:	scriptInfo.fileName,
+			fileName: scriptInfo.fileName,
 		},
-		loc:			f.fromLSPRange(scriptInfo, lspDiagnostic.Range),
-		code:			code,
-		category:		category,
-		message:		lspDiagnostic.Message.AsString(),
-		relatedDiagnostics:	relatedDiagnostics,
+		loc:                f.fromLSPRange(scriptInfo, lspDiagnostic.Range),
+		code:               code,
+		category:           category,
+		message:            lspDiagnostic.Message.AsString(),
+		relatedDiagnostics: relatedDiagnostics,
 	}
 	return diagnostic
 }
@@ -5715,35 +5715,35 @@ func isLibFile(fileName string) bool {
 }
 
 var (
-	AnyTextEdits	= new([]*lsproto.TextEdit)
-	NoTextEdits	= new([]*lsproto.TextEdit)
+	AnyTextEdits = new([]*lsproto.TextEdit)
+	NoTextEdits  = new([]*lsproto.TextEdit)
 )
 
 func (f *FourslashTest) VerifyBaselineGoToImplementation(t *testing.T, markerNames ...string) {
 	f.verifyBaselineDefinitions(
 		t,
 		goToImplementationCmd,
-		"/*GOTO IMPL*/",	/*definitionMarker*/
+		"/*GOTO IMPL*/", /*definitionMarker*/
 		func(t *testing.T, f *FourslashTest, fileName tspath.RootedFilePath, position lsproto.Position) lsproto.LocationOrLocationsOrDefinitionLinksOrNull {
 			params := &lsproto.ImplementationParams{
 				TextDocument: lsproto.TextDocumentIdentifier{
 					Uri: lsconv.FileNameToDocumentURI(f.activeFilename),
 				},
-				Position:	f.currentCaretPosition,
+				Position: f.currentCaretPosition,
 			}
 
 			return f.sendRequest(t, lsproto.TextDocumentImplementationInfo, params)
 		},
-		false,	/*includeOriginalSelectionRange*/
+		false, /*includeOriginalSelectionRange*/
 		markerNames...,
 	)
 }
 
 type VerifyWorkspaceSymbolCase struct {
-	Pattern		string
-	Includes	*[]*lsproto.SymbolInformation
-	Exact		*[]*lsproto.SymbolInformation
-	Preferences	*lsutil.UserPreferences
+	Pattern     string
+	Includes    *[]*lsproto.SymbolInformation
+	Exact       *[]*lsproto.SymbolInformation
+	Preferences *lsutil.UserPreferences
 }
 
 // `verify.navigateTo` in Strada.
@@ -5756,7 +5756,7 @@ func (f *FourslashTest) VerifyWorkspaceSymbol(t *testing.T, cases []*VerifyWorks
 		}
 		f.Configure(t, *preferences)
 		result := f.sendRequest(t, lsproto.WorkspaceSymbolInfo, &lsproto.WorkspaceSymbolParams{
-			Query:	testCase.Pattern,
+			Query: testCase.Pattern,
 			TextDocument: &lsproto.TextDocumentIdentifier{
 				Uri: lsconv.FileNameToDocumentURI(f.activeFilename),
 			},
@@ -5800,8 +5800,8 @@ func verifyIncludesSymbols(
 	prefix string,
 ) {
 	type key struct {
-		name	string
-		loc	lsproto.Location
+		name string
+		loc  lsproto.Location
 	}
 	nameAndLocToActualSymbol := make(map[key]*lsproto.SymbolInformation, len(actual))
 	for _, sym := range actual {
@@ -5886,9 +5886,9 @@ func collectDocumentSymbolSpans(
 // documentSpanKey is a value-comparable variant of documentSpan used to deduplicate
 // document symbols regardless of pointer identity.
 type documentSpanKey struct {
-	uri		lsproto.DocumentUri
-	textSpan	lsproto.Range
-	contextSpan	lsproto.Range
+	uri         lsproto.DocumentUri
+	textSpan    lsproto.Range
+	contextSpan lsproto.Range
 }
 
 // VerifyNumberOfErrorsInCurrentFile verifies that the current file has the expected number of errors.
@@ -5965,7 +5965,7 @@ func (f *FourslashTest) VerifyErrorExistsBetweenMarkers(t *testing.T, startMarke
 			diagStart := int(f.converters.LineAndCharacterToPosition(f.getScriptInfo(startMarker.FileName()), diag.Range.Start))
 			diagEnd := int(f.converters.LineAndCharacterToPosition(f.getScriptInfo(startMarker.FileName()), diag.Range.End))
 			if diagStart >= startPos && diagEnd <= endPos {
-				return	// Found an error in the range
+				return // Found an error in the range
 			}
 		}
 	}
@@ -5996,7 +5996,7 @@ func (f *FourslashTest) VerifyErrorExistsAfterMarker(t *testing.T, markerName st
 		if !isSuggestionDiagnostic(diag) {
 			diagStart := int(f.converters.LineAndCharacterToPosition(f.getScriptInfo(fileName), diag.Range.Start))
 			if diagStart >= markerPos {
-				return	// Found an error after the marker
+				return // Found an error after the marker
 			}
 		}
 	}
@@ -6027,7 +6027,7 @@ func (f *FourslashTest) VerifyErrorExistsBeforeMarker(t *testing.T, markerName s
 		if !isSuggestionDiagnostic(diag) {
 			diagEnd := int(f.converters.LineAndCharacterToPosition(f.getScriptInfo(fileName), diag.Range.End))
 			if diagEnd <= markerPos {
-				return	// Found an error before the marker
+				return // Found an error before the marker
 			}
 		}
 	}

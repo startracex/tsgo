@@ -49,132 +49,132 @@ writeFile/*test2*/`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "noPrefix", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: CompletionGlobalsPlus(
 				[]fourslash.CompletionsExpectedItem{
 					&lsproto.CompletionItem{
-						Label:	"writeFile",
+						Label: "writeFile",
 						Data: &lsproto.CompletionItemData{
 							AutoImport: &lsproto.AutoImportFix{
 								ModuleSpecifier: "fs",
 							},
 						},
-						AdditionalTextEdits:	fourslash.AnyTextEdits,
-						SortText:		new(string(ls.SortTextAutoImportSuggestions)),
+						AdditionalTextEdits: fourslash.AnyTextEdits,
+						SortText:            new(string(ls.SortTextAutoImportSuggestions)),
 					},
 					&lsproto.CompletionItem{
-						Label:	"writeFile",
+						Label: "writeFile",
 						Data: &lsproto.CompletionItemData{
 							AutoImport: &lsproto.AutoImportFix{
 								ModuleSpecifier: "fs/promises",
 							},
 						},
-						AdditionalTextEdits:	fourslash.AnyTextEdits,
-						SortText:		new(string(ls.SortTextAutoImportSuggestions)),
+						AdditionalTextEdits: fourslash.AnyTextEdits,
+						SortText:            new(string(ls.SortTextAutoImportSuggestions)),
 					},
 				}, false,
 			),
 		},
 	})
 	f.VerifyCompletions(t, "prefix", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: CompletionGlobalsPlus(
 				[]fourslash.CompletionsExpectedItem{
 					&lsproto.CompletionItem{
-						Label:	"writeFile",
+						Label: "writeFile",
 						Data: &lsproto.CompletionItemData{
 							AutoImport: &lsproto.AutoImportFix{
 								ModuleSpecifier: "node:fs",
 							},
 						},
-						AdditionalTextEdits:	fourslash.AnyTextEdits,
-						SortText:		new(string(ls.SortTextAutoImportSuggestions)),
+						AdditionalTextEdits: fourslash.AnyTextEdits,
+						SortText:            new(string(ls.SortTextAutoImportSuggestions)),
 					},
 					&lsproto.CompletionItem{
-						Label:	"writeFile",
+						Label: "writeFile",
 						Data: &lsproto.CompletionItemData{
 							AutoImport: &lsproto.AutoImportFix{
 								ModuleSpecifier: "node:fs/promises",
 							},
 						},
-						AdditionalTextEdits:	fourslash.AnyTextEdits,
-						SortText:		new(string(ls.SortTextAutoImportSuggestions)),
+						AdditionalTextEdits: fourslash.AnyTextEdits,
+						SortText:            new(string(ls.SortTextAutoImportSuggestions)),
 					},
 				}, false,
 			),
 		},
 	})
 	f.VerifyCompletions(t, "mixed1", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: CompletionGlobalsPlus(
 				[]fourslash.CompletionsExpectedItem{
 					&lsproto.CompletionItem{
-						Label:	"writeFile",
+						Label: "writeFile",
 						Data: &lsproto.CompletionItemData{
 							AutoImport: &lsproto.AutoImportFix{
 								ModuleSpecifier: "node:fs",
 							},
 						},
-						AdditionalTextEdits:	fourslash.AnyTextEdits,
-						SortText:		new(string(ls.SortTextAutoImportSuggestions)),
+						AdditionalTextEdits: fourslash.AnyTextEdits,
+						SortText:            new(string(ls.SortTextAutoImportSuggestions)),
 					},
 					&lsproto.CompletionItem{
-						Label:	"writeFile",
+						Label: "writeFile",
 						Data: &lsproto.CompletionItemData{
 							AutoImport: &lsproto.AutoImportFix{
 								ModuleSpecifier: "node:fs/promises",
 							},
 						},
-						AdditionalTextEdits:	fourslash.AnyTextEdits,
-						SortText:		new(string(ls.SortTextAutoImportSuggestions)),
+						AdditionalTextEdits: fourslash.AnyTextEdits,
+						SortText:            new(string(ls.SortTextAutoImportSuggestions)),
 					},
 				}, false,
 			),
 		},
 	})
 	f.VerifyCompletions(t, "mixed2", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: CompletionGlobalsPlus(
 				[]fourslash.CompletionsExpectedItem{
 					&lsproto.CompletionItem{
-						Label:	"writeFile",
+						Label: "writeFile",
 						Data: &lsproto.CompletionItemData{
 							AutoImport: &lsproto.AutoImportFix{
 								ModuleSpecifier: "node:fs",
 							},
 						},
-						AdditionalTextEdits:	fourslash.AnyTextEdits,
-						SortText:		new(string(ls.SortTextAutoImportSuggestions)),
+						AdditionalTextEdits: fourslash.AnyTextEdits,
+						SortText:            new(string(ls.SortTextAutoImportSuggestions)),
 					},
 					&lsproto.CompletionItem{
-						Label:	"writeFile",
+						Label: "writeFile",
 						Data: &lsproto.CompletionItemData{
 							AutoImport: &lsproto.AutoImportFix{
 								ModuleSpecifier: "node:fs/promises",
 							},
 						},
-						AdditionalTextEdits:	fourslash.AnyTextEdits,
-						SortText:		new(string(ls.SortTextAutoImportSuggestions)),
+						AdditionalTextEdits: fourslash.AnyTextEdits,
+						SortText:            new(string(ls.SortTextAutoImportSuggestions)),
 					},
 				}, false,
 			),
@@ -183,66 +183,66 @@ writeFile/*test2*/`
 	f.VerifyImportFixModuleSpecifiers(t, "test1", []string{"fs", "fs/promises"}, nil /*preferences*/)
 	f.VerifyImportFixModuleSpecifiers(t, "test2", []string{"node:fs", "node:fs/promises"}, nil /*preferences*/)
 	f.VerifyCompletions(t, "test1", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: CompletionGlobalsPlus(
 				[]fourslash.CompletionsExpectedItem{
 					&lsproto.CompletionItem{
-						Label:	"writeFile",
+						Label: "writeFile",
 						Data: &lsproto.CompletionItemData{
 							AutoImport: &lsproto.AutoImportFix{
 								ModuleSpecifier: "fs",
 							},
 						},
-						AdditionalTextEdits:	fourslash.AnyTextEdits,
-						SortText:		new(string(ls.SortTextAutoImportSuggestions)),
+						AdditionalTextEdits: fourslash.AnyTextEdits,
+						SortText:            new(string(ls.SortTextAutoImportSuggestions)),
 					},
 					&lsproto.CompletionItem{
-						Label:	"writeFile",
+						Label: "writeFile",
 						Data: &lsproto.CompletionItemData{
 							AutoImport: &lsproto.AutoImportFix{
 								ModuleSpecifier: "fs/promises",
 							},
 						},
-						AdditionalTextEdits:	fourslash.AnyTextEdits,
-						SortText:		new(string(ls.SortTextAutoImportSuggestions)),
+						AdditionalTextEdits: fourslash.AnyTextEdits,
+						SortText:            new(string(ls.SortTextAutoImportSuggestions)),
 					},
 				}, false,
 			),
 		},
 	})
 	f.VerifyCompletions(t, "test2", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: CompletionGlobalsPlus(
 				[]fourslash.CompletionsExpectedItem{
 					&lsproto.CompletionItem{
-						Label:	"writeFile",
+						Label: "writeFile",
 						Data: &lsproto.CompletionItemData{
 							AutoImport: &lsproto.AutoImportFix{
 								ModuleSpecifier: "node:fs",
 							},
 						},
-						AdditionalTextEdits:	fourslash.AnyTextEdits,
-						SortText:		new(string(ls.SortTextAutoImportSuggestions)),
+						AdditionalTextEdits: fourslash.AnyTextEdits,
+						SortText:            new(string(ls.SortTextAutoImportSuggestions)),
 					},
 					&lsproto.CompletionItem{
-						Label:	"writeFile",
+						Label: "writeFile",
 						Data: &lsproto.CompletionItemData{
 							AutoImport: &lsproto.AutoImportFix{
 								ModuleSpecifier: "node:fs/promises",
 							},
 						},
-						AdditionalTextEdits:	fourslash.AnyTextEdits,
-						SortText:		new(string(ls.SortTextAutoImportSuggestions)),
+						AdditionalTextEdits: fourslash.AnyTextEdits,
+						SortText:            new(string(ls.SortTextAutoImportSuggestions)),
 					},
 				}, false,
 			),

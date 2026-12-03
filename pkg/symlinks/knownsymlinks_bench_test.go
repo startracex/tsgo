@@ -38,8 +38,8 @@ func BenchmarkSetDirectory(b *testing.B) {
 	cache := NewKnownSymlinks(tspath.CaseSensitive)
 	symlinkPath := tspath.CaseSensitive.PathKey(tspath.RootedPath("/project/symlink"))
 	realDir := &KnownDirectoryLink{
-		Real:		tspath.RootedDirectoryPath("/real/path"),
-		RealPath:	tspath.CaseSensitive.PathKey(tspath.RootedPath("/real/path")),
+		Real:     tspath.RootedDirectoryPath("/real/path"),
+		RealPath: tspath.CaseSensitive.PathKey(tspath.RootedPath("/real/path")),
 	}
 
 	for b.Loop() {

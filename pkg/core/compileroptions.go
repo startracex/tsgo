@@ -15,8 +15,8 @@ import (
 type noCopy struct{}
 
 // Lock is a no-op used by -copylocks checker from `go vet`.
-func (*noCopy) Lock()	{}
-func (*noCopy) Unlock()	{}
+func (*noCopy) Lock()   {}
+func (*noCopy) Unlock() {}
 
 var EmptyCompilerOptions = &CompilerOptions{}
 
@@ -222,12 +222,12 @@ func (moduleKind ModuleKind) SupportsSourcePhaseImports() bool {
 	return moduleKind == ModuleKindESNext || moduleKind == ModuleKindNodeNext || moduleKind == ModuleKindPreserve
 }
 
-type ResolutionMode = ModuleKind	// ModuleKindNone | ModuleKindCommonJS | ModuleKindESNext
+type ResolutionMode = ModuleKind // ModuleKindNone | ModuleKindCommonJS | ModuleKindESNext
 
 const (
-	ResolutionModeNone	= ModuleKindNone
-	ResolutionModeCommonJS	= ModuleKindCommonJS
-	ResolutionModeESM	= ModuleKindESNext
+	ResolutionModeNone     = ModuleKindNone
+	ResolutionModeCommonJS = ModuleKindCommonJS
+	ResolutionModeESM      = ModuleKindESNext
 )
 
 func GetNewLineKind(s string) NewLineKind {

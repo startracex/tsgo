@@ -15,7 +15,7 @@ import (
 type MessageType uint8
 
 const (
-	MessageTypeUnknown	MessageType	= iota
+	MessageTypeUnknown MessageType = iota
 	MessageTypeRequest
 	MessageTypeCallResponse
 	MessageTypeCallError
@@ -30,11 +30,11 @@ func (m MessageType) IsValid() bool {
 
 // MessagePack format constants
 const (
-	msgpackFixedArray3	byte	= 0x93
-	msgpackBin8		byte	= 0xC4
-	msgpackBin16		byte	= 0xC5
-	msgpackBin32		byte	= 0xC6
-	msgpackU8		byte	= 0xCC
+	msgpackFixedArray3 byte = 0x93
+	msgpackBin8        byte = 0xC4
+	msgpackBin16       byte = 0xC5
+	msgpackBin32       byte = 0xC6
+	msgpackU8          byte = 0xCC
 )
 
 // TupleTransport carries [MessageType, method, payload] tuples between the
@@ -61,15 +61,15 @@ func NewTupleProtocol(t TupleTransport) *TupleProtocol {
 // MessagePack arrays on rw.
 func NewMessagePackProtocol(rw io.ReadWriter) *TupleProtocol {
 	return NewTupleProtocol(&messagePackTransport{
-		r:	bufio.NewReader(rw),
-		w:	bufio.NewWriter(rw),
+		r: bufio.NewReader(rw),
+		w: bufio.NewWriter(rw),
 	})
 }
 
 // messagePackTransport frames tuples as fixed three-element MessagePack arrays.
 type messagePackTransport struct {
-	r	*bufio.Reader
-	w	*bufio.Writer
+	r *bufio.Reader
+	w *bufio.Writer
 }
 
 // ReadMessage implements Protocol.
@@ -102,8 +102,8 @@ func (p *TupleProtocol) ReadMessage() (*ipc.Message, error) {
 		id := jsonrpc.NewIDString(method)
 		msg.ID = id
 		msg.Error = &jsonrpc.ResponseError{
-			Code:		jsonrpc.CodeInternalError,
-			Message:	string(payload),
+			Code:    jsonrpc.CodeInternalError,
+			Message: string(payload),
 		}
 	default:
 		return nil, fmt.Errorf("unexpected message type: %d", msgType)

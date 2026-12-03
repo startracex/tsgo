@@ -23,7 +23,7 @@ class C1 implements I1 {}`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Implement interface 'I1'",
+		Description: "Implement interface 'I1'",
 		NewFileContent: `interface I1 {
     x: number,
     y: number
@@ -47,6 +47,6 @@ class C1 implements I1 {
         throw new Error("Method not implemented.");
     }
 }`,
-		Index:	0,
+		Index: 0,
 	})
 }

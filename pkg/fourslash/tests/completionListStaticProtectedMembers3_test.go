@@ -38,25 +38,25 @@ C3./*2*/;`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, []string{"1", "2"}, &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: CompletionFunctionMembersPlus(
 				[]fourslash.CompletionsExpectedItem{
 					&lsproto.CompletionItem{
-						Label:		"publicMethod",
-						SortText:	new(string(ls.SortTextLocalDeclarationPriority)),
+						Label:    "publicMethod",
+						SortText: new(string(ls.SortTextLocalDeclarationPriority)),
 					},
 					&lsproto.CompletionItem{
-						Label:		"publicProperty",
-						SortText:	new(string(ls.SortTextLocalDeclarationPriority)),
+						Label:    "publicProperty",
+						SortText: new(string(ls.SortTextLocalDeclarationPriority)),
 					},
 					&lsproto.CompletionItem{
-						Label:		"prototype",
-						SortText:	new(string(ls.SortTextLocationPriority)),
+						Label:    "prototype",
+						SortText: new(string(ls.SortTextLocationPriority)),
 					},
 				},
 			),

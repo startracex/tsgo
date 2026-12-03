@@ -9,9 +9,9 @@ import (
 
 type ImportElisionTransformer struct {
 	transformers.Transformer
-	compilerOptions		*core.CompilerOptions
-	currentSourceFile	*ast.SourceFile
-	emitResolver		printer.EmitResolver
+	compilerOptions   *core.CompilerOptions
+	currentSourceFile *ast.SourceFile
+	emitResolver      printer.EmitResolver
 }
 
 func NewImportElisionTransformer(opt *transformers.TransformOptions) *transformers.Transformer {

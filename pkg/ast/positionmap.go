@@ -19,7 +19,7 @@ import (
 type PositionMap struct {
 	// asciiOnly is true if the text contains only ASCII characters,
 	// meaning UTF-8 byte offsets and UTF-16 code unit offsets are identical.
-	asciiOnly	bool
+	asciiOnly bool
 	// For each multi-byte character, we store:
 	//   - the UTF-8 byte offset of the character
 	//   - the cumulative delta (utf8Offset - utf16Offset) at that character
@@ -28,12 +28,12 @@ type PositionMap struct {
 	// entries[i].utf8Pos is the byte offset of the i-th multi-byte character.
 	// entries[i].delta is the total (utf8 - utf16) difference accumulated
 	// through and including the i-th multi-byte character.
-	entries	[]positionMapEntry
+	entries []positionMapEntry
 }
 
 type positionMapEntry struct {
-	utf8Pos	int	// UTF-8 byte offset AFTER this multi-byte character
-	delta	int	// cumulative (utf8 - utf16) offset difference after this character
+	utf8Pos int // UTF-8 byte offset AFTER this multi-byte character
+	delta   int // cumulative (utf8 - utf16) offset difference after this character
 }
 
 // ComputePositionMap builds a PositionMap for the given text.

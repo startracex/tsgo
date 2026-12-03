@@ -23,7 +23,7 @@ func GetIndentationForNode(n *ast.Node, ignoreActualIndentationRange *core.TextR
 // This is the Go port of SmartIndenter.getIndentation from TypeScript.
 func GetIndentation(position int, sourceFile *ast.SourceFile, options lsutil.FormatCodeSettings, assumeNewLineBeforeCloseBrace bool) int {
 	if position > len(sourceFile.Text()) {
-		return options.BaseIndentSize	// past EOF
+		return options.BaseIndentSize // past EOF
 	}
 
 	// no indentation when the indent style is set to none,
@@ -209,9 +209,9 @@ func getActualIndentationForListItemBeforeComma(commaToken *ast.Node, sourceFile
 type nextTokenKind int
 
 const (
-	nextTokenKindUnknown	nextTokenKind	= 0
-	nextTokenKindOpenBrace	nextTokenKind	= 1
-	nextTokenKindCloseBrace	nextTokenKind	= 2
+	nextTokenKindUnknown    nextTokenKind = 0
+	nextTokenKindOpenBrace  nextTokenKind = 1
+	nextTokenKindCloseBrace nextTokenKind = 2
 )
 
 func nextTokenIsCurlyBraceOnSameLineAsCursor(precedingToken *ast.Node, current *ast.Node, lineAtPosition int, sourceFile *ast.SourceFile) nextTokenKind {
@@ -573,7 +573,7 @@ func getListByRange(start int, end int, node *ast.Node, sourceFile *ast.SourceFi
 	case ast.KindObjectBindingPattern, ast.KindArrayBindingPattern, ast.KindNamedImports, ast.KindNamedExports:
 		return getList(node.ElementList(), r, node, sourceFile)
 	}
-	return nil	// TODO: should this be a panic? It isn't in strada.
+	return nil // TODO: should this be a panic? It isn't in strada.
 }
 
 func getList(list *ast.NodeList, r core.TextRange, node *ast.Node, sourceFile *ast.SourceFile) *ast.NodeList {
@@ -808,7 +808,7 @@ func argumentStartsOnSameLineAsPreviousArgument(parent *ast.Node, child *ast.Nod
 			return false
 		}
 		if currentIndex == 0 {
-			return false	// Can't look at previous node if first
+			return false // Can't look at previous node if first
 		}
 
 		previousNode := parent.Arguments()[currentIndex-1]

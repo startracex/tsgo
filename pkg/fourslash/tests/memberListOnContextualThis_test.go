@@ -21,16 +21,16 @@ ctx(function () { return th/*1*/is./*2*/a });`
 	defer done()
 	f.VerifyQuickInfoAt(t, "1", "this: A", "")
 	f.VerifyCompletions(t, "2", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"a",
-					Detail:	new("(property) A.a: string"),
+					Label:  "a",
+					Detail: new("(property) A.a: string"),
 				},
 			},
 		},

@@ -20,10 +20,10 @@ class A {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Add annotation of type 'unique symbol'",
+		Description: "Add annotation of type 'unique symbol'",
 		NewFileContent: `class A {
     static readonly p1: unique symbol = Symbol();
 }`,
-		Index:	0,
+		Index: 0,
 	})
 }

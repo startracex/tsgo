@@ -31,8 +31,8 @@ console.log(Grou/**/);`
 
 	result := f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
@@ -41,7 +41,7 @@ console.log(Grou/**/);`
 		},
 	})
 	result.AndHasNoCodeAction(t, &fourslash.CompletionsExpectedCodeAction{
-		Name:	"Group",
-		Source:	"./namespace.js",
+		Name:   "Group",
+		Source: "./namespace.js",
 	})
 }

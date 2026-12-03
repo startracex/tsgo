@@ -20,10 +20,10 @@ fo/**/`
 	defer done()
 	f.GoToMarker(t, "")
 	f.VerifyApplyCodeActionFromCompletion(t, new(""), &fourslash.ApplyCodeActionFromCompletionOptions{
-		Name:			"foo",
-		Source:			"./a",
-		Description:		"Add import from \"./a\"",
-		UserPreferences:	&lsutil.UserPreferences{QuotePreference: lsutil.QuotePreference("single")},
+		Name:            "foo",
+		Source:          "./a",
+		Description:     "Add import from \"./a\"",
+		UserPreferences: &lsutil.UserPreferences{QuotePreference: lsutil.QuotePreference("single")},
 		NewFileContent: new(`import { foo } from './a';
 
 fo`),

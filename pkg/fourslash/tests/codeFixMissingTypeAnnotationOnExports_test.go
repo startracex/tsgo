@@ -17,9 +17,9 @@ export const g = foo();`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Add annotation of type 'number'",
+		Description: "Add annotation of type 'number'",
 		NewFileContent: `function foo() { return 42; }
 export const g: number = foo();`,
-		Index:	0,
+		Index: 0,
 	})
 }

@@ -33,8 +33,8 @@ func cloneNodeBuilderContext(context *NodeBuilderContext) func() {
 }
 
 type localsRecord struct {
-	name		string
-	oldSymbol	*ast.Symbol
+	name      string
+	oldSymbol *ast.Symbol
 }
 
 func (b *NodeBuilderImpl) addSymbolTypeToContext(symbol *ast.Symbol, t *Type) func() {
@@ -201,7 +201,7 @@ func (b *NodeBuilderImpl) enterNewScope(declaration *ast.Node, expandedParams []
 								return
 							}
 							symbol := b.ch.getSymbolOfDeclaration(e.AsNode())
-							if symbol != nil {	// omitted expressions are now parsed as nameless binding patterns and also have no symbol
+							if symbol != nil { // omitted expressions are now parsed as nameless binding patterns and also have no symbol
 								add(symbol.Name(), symbol)
 							}
 						}

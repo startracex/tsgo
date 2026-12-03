@@ -12,31 +12,31 @@ func TestOrganizeImports_exportLeadingComment_notDuplicated(t *testing.T) {
 	t.Parallel()
 
 	cases := []struct {
-		name	string
-		content	string
+		name    string
+		content string
 	}{
 		{
-			name:	"singleComment",
+			name: "singleComment",
 			content: `// a
 export { a } from "a";
 console.log(a);`,
 		},
 		{
-			name:	"multipleComments",
+			name: "multipleComments",
 			content: `// a
 // a
 export { a } from "a";
 console.log(a);`,
 		},
 		{
-			name:	"secondExport",
+			name: "secondExport",
 			content: `export { a } from "a";
 // b
 export { b } from "b";
 console.log(a, b);`,
 		},
 		{
-			name:	"secondExportWithBlankLine",
+			name: "secondExportWithBlankLine",
 			content: `export { a } from "a";
 
 // b
@@ -44,7 +44,7 @@ export { b } from "b";
 console.log(a, b);`,
 		},
 		{
-			name:	"commentWithBlankLine",
+			name: "commentWithBlankLine",
 			content: `// a
 
 export { a } from "a";

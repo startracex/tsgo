@@ -7,18 +7,18 @@ import (
 )
 
 type stringTable struct {
-	fileText	string
-	otherStrings	*strings.Builder
+	fileText     string
+	otherStrings *strings.Builder
 	// offsets are pos/end pairs
-	offsets	[]uint32
+	offsets []uint32
 }
 
 func newStringTable(fileText string, stringCount int) *stringTable {
 	builder := &strings.Builder{}
 	return &stringTable{
-		fileText:	fileText,
-		otherStrings:	builder,
-		offsets:	make([]uint32, 0, stringCount*2),
+		fileText:     fileText,
+		otherStrings: builder,
+		offsets:      make([]uint32, 0, stringCount*2),
 	}
 }
 

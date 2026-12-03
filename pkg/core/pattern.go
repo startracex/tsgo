@@ -3,8 +3,8 @@ package core
 import "strings"
 
 type Pattern struct {
-	Text		string
-	StarIndex	int	// -1 for exact match
+	Text      string
+	StarIndex int // -1 for exact match
 }
 
 func TryParsePattern(pattern string) Pattern {

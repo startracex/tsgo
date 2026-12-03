@@ -39,17 +39,17 @@ export const [|myValueB|]: string = "hello";
 	// Verify we can find symbols from both projects with a single pattern
 	f.VerifyWorkspaceSymbol(t, []*fourslash.VerifyWorkspaceSymbolCase{
 		{
-			Pattern:	"myValue",
+			Pattern: "myValue",
 			Includes: new([]*lsproto.SymbolInformation{
 				{
-					Name:		"myValueA",
-					Kind:		lsproto.SymbolKindVariable,
-					Location:	f.Ranges()[0].LSLocation(),
+					Name:     "myValueA",
+					Kind:     lsproto.SymbolKindVariable,
+					Location: f.Ranges()[0].LSLocation(),
 				},
 				{
-					Name:		"myValueB",
-					Kind:		lsproto.SymbolKindVariable,
-					Location:	f.Ranges()[1].LSLocation(),
+					Name:     "myValueB",
+					Kind:     lsproto.SymbolKindVariable,
+					Location: f.Ranges()[1].LSLocation(),
 				},
 			}),
 		},

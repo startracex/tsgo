@@ -13,16 +13,16 @@ import (
 
 func getFormatOptsOfSys(sys System, locale locale.Locale) *diagnosticwriter.FormattingOptions {
 	return &diagnosticwriter.FormattingOptions{
-		NewLine:		"\n",
-		CurrentDirectory:	sys.GetCurrentDirectory(),
-		CaseSensitivity:	sys.FS().CaseSensitivity(),
-		Locale:			locale,
+		NewLine:          "\n",
+		CurrentDirectory: sys.GetCurrentDirectory(),
+		CaseSensitivity:  sys.FS().CaseSensitivity(),
+		Locale:           locale,
 	}
 }
 
 type DiagnosticReporter = func(*ast.Diagnostic)
 
-func QuietDiagnosticReporter(diagnostic *ast.Diagnostic)	{}
+func QuietDiagnosticReporter(diagnostic *ast.Diagnostic) {}
 
 func CreateDiagnosticReporter(sys System, w io.Writer, locale locale.Locale, options *core.CompilerOptions) DiagnosticReporter {
 	if options.Quiet.IsTrue() {
@@ -66,12 +66,12 @@ func shouldBePretty(sys System, options *core.CompilerOptions) bool {
 }
 
 type colors struct {
-	showColors	bool
+	showColors bool
 
-	isWindows		bool
-	isWindowsTerminal	bool
-	isVSCode		bool
-	supportsRicherColors	bool
+	isWindows            bool
+	isWindowsTerminal    bool
+	isVSCode             bool
+	supportsRicherColors bool
 }
 
 func createColors(sys System) *colors {
@@ -87,11 +87,11 @@ func createColors(sys System) *colors {
 	term, _ := sys.GetEnvironmentVariable("TERM")
 
 	return &colors{
-		showColors:		true,
-		isWindows:		isWindows,
-		isWindowsTerminal:	wtSession != "",
-		isVSCode:		termProgram == "vscode",
-		supportsRicherColors:	colorTerm == "truecolor" || term == "xterm-256color",
+		showColors:           true,
+		isWindows:            isWindows,
+		isWindowsTerminal:    wtSession != "",
+		isVSCode:             termProgram == "vscode",
+		supportsRicherColors: colorTerm == "truecolor" || term == "xterm-256color",
 	}
 }
 
@@ -135,7 +135,7 @@ func (c *colors) brightWhite(str string) string {
 
 type DiagnosticsReporter = func(diagnostics []*ast.Diagnostic)
 
-func QuietDiagnosticsReporter(diagnostics []*ast.Diagnostic)	{}
+func QuietDiagnosticsReporter(diagnostics []*ast.Diagnostic) {}
 
 func CreateReportErrorSummary(sys System, locale locale.Locale, options *core.CompilerOptions) DiagnosticsReporter {
 	if shouldBePretty(sys, options) {

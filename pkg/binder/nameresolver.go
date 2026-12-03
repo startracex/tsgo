@@ -7,19 +7,19 @@ import (
 )
 
 type NameResolver struct {
-	CompilerOptions				*core.CompilerOptions
-	GetSymbolOfDeclaration			func(node *ast.Node) *ast.Symbol
-	Error					func(location *ast.Node, message *diagnostics.Message, args ...any) *ast.Diagnostic
-	Globals					ast.SymbolTable
-	ArgumentsSymbol				*ast.Symbol
-	RequireSymbol				*ast.Symbol
-	Lookup					func(symbols ast.SymbolTable, name string, meaning ast.SymbolFlags) *ast.Symbol
-	SymbolReferenced			func(symbol *ast.Symbol, meaning ast.SymbolFlags)
-	SetRequiresScopeChangeCache		func(node *ast.Node, value core.Tristate)
-	GetRequiresScopeChangeCache		func(node *ast.Node) core.Tristate
-	OnPropertyWithInvalidInitializer	func(location *ast.Node, name string, declaration *ast.Node, result *ast.Symbol) bool
-	OnFailedToResolveSymbol			func(location *ast.Node, name string, meaning ast.SymbolFlags, nameNotFoundMessage *diagnostics.Message)
-	OnSuccessfullyResolvedSymbol		func(location *ast.Node, result *ast.Symbol, meaning ast.SymbolFlags, lastLocation *ast.Node, associatedDeclarationForContainingInitializerOrBindingName *ast.Node, withinDeferredContext bool)
+	CompilerOptions                  *core.CompilerOptions
+	GetSymbolOfDeclaration           func(node *ast.Node) *ast.Symbol
+	Error                            func(location *ast.Node, message *diagnostics.Message, args ...any) *ast.Diagnostic
+	Globals                          ast.SymbolTable
+	ArgumentsSymbol                  *ast.Symbol
+	RequireSymbol                    *ast.Symbol
+	Lookup                           func(symbols ast.SymbolTable, name string, meaning ast.SymbolFlags) *ast.Symbol
+	SymbolReferenced                 func(symbol *ast.Symbol, meaning ast.SymbolFlags)
+	SetRequiresScopeChangeCache      func(node *ast.Node, value core.Tristate)
+	GetRequiresScopeChangeCache      func(node *ast.Node) core.Tristate
+	OnPropertyWithInvalidInitializer func(location *ast.Node, name string, declaration *ast.Node, result *ast.Symbol) bool
+	OnFailedToResolveSymbol          func(location *ast.Node, name string, meaning ast.SymbolFlags, nameNotFoundMessage *diagnostics.Message)
+	OnSuccessfullyResolvedSymbol     func(location *ast.Node, result *ast.Symbol, meaning ast.SymbolFlags, lastLocation *ast.Node, associatedDeclarationForContainingInitializerOrBindingName *ast.Node, withinDeferredContext bool)
 }
 
 func (r *NameResolver) Resolve(location *ast.Node, name string, meaning ast.SymbolFlags, nameNotFoundMessage *diagnostics.Message, isUse bool, excludeGlobals bool) *ast.Symbol {
@@ -30,7 +30,7 @@ func (r *NameResolver) Resolve(location *ast.Node, name string, meaning ast.Symb
 	var associatedDeclarationForContainingInitializerOrBindingName *ast.Node
 	var withinDeferredContext bool
 	var grandparent *ast.Node
-	originalLocation := location	// needed for did-you-mean error reporting, which gathers candidates starting from the original location
+	originalLocation := location // needed for did-you-mean error reporting, which gathers candidates starting from the original location
 	nameIsConst := name == "const"
 loop:
 	for location != nil {
@@ -501,7 +501,7 @@ func isSelfReferenceLocation(node *ast.Node, lastLocation *ast.Node) bool {
 	case ast.KindParameter:
 		return lastLocation != nil && lastLocation == node.Name()
 	case ast.KindFunctionDeclaration, ast.KindClassDeclaration, ast.KindInterfaceDeclaration, ast.KindEnumDeclaration,
-		ast.KindTypeAliasDeclaration, ast.KindJSTypeAliasDeclaration, ast.KindModuleDeclaration:	// For `namespace N { N; }`
+		ast.KindTypeAliasDeclaration, ast.KindJSTypeAliasDeclaration, ast.KindModuleDeclaration: // For `namespace N { N; }`
 		return true
 	}
 	return false

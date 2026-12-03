@@ -20,8 +20,8 @@ import (
 )
 
 const (
-	symbolFormatFlags	= checker.SymbolFormatFlagsWriteTypeParametersOrArguments | checker.SymbolFormatFlagsUseOnlyExternalAliasing | checker.SymbolFormatFlagsAllowAnyNodeKind | checker.SymbolFormatFlagsUseAliasDefinedOutsideCurrentScope
-	typeFormatFlags		= checker.TypeFormatFlagsUseAliasDefinedOutsideCurrentScope | checker.TypeFormatFlagsUseInstantiationExpressions
+	symbolFormatFlags = checker.SymbolFormatFlagsWriteTypeParametersOrArguments | checker.SymbolFormatFlagsUseOnlyExternalAliasing | checker.SymbolFormatFlagsAllowAnyNodeKind | checker.SymbolFormatFlagsUseAliasDefinedOutsideCurrentScope
+	typeFormatFlags   = checker.TypeFormatFlagsUseAliasDefinedOutsideCurrentScope | checker.TypeFormatFlagsUseInstantiationExpressions
 )
 
 func (l *LanguageService) ProvideHover(ctx context.Context, params *lsproto.HoverParams) (lsproto.HoverResponse, error) {
@@ -59,8 +59,8 @@ func (l *LanguageService) ProvideHover(ctx context.Context, params *lsproto.Hove
 			maxTruncLen = 500
 		}
 		vc := &checker.VerbosityContext{
-			Level:			verbosityLevel,
-			MaxTruncationLength:	maxTruncLen,
+			Level:               verbosityLevel,
+			MaxTruncationLength: maxTruncLen,
 		}
 
 		vsCapability := caps.VSSupportsVisualStudioExtensions
@@ -83,8 +83,8 @@ func (l *LanguageService) ProvideHover(ctx context.Context, params *lsproto.Hove
 		hover := &lsproto.Hover{
 			Contents: lsproto.MarkupContentOrStringOrMarkedStringWithLanguageOrMarkedStrings{
 				MarkupContent: &lsproto.MarkupContent{
-					Kind:	contentFormat,
-					Value:	content,
+					Kind:  contentFormat,
+					Value: content,
 				},
 			},
 		}
@@ -164,8 +164,8 @@ func (l *LanguageService) ProvideHover(ctx context.Context, params *lsproto.Hove
 		combined.VSRawContent = rawContents[0].ContainerElement
 	default:
 		combined.VSRawContent = &lsproto.VSContainerElement{
-			Style:		lsproto.VSContainerElementStyleStacked,
-			Elements:	rawContents,
+			Style:    lsproto.VSContainerElementStyleStacked,
+			Elements: rawContents,
 		}
 	}
 	return lsproto.HoverOrNull{Hover: combined}, nil
@@ -417,8 +417,8 @@ func shouldGetType(node *ast.Node) bool {
 
 // symbolDisplayInfo holds the result of getSymbolDisplayPartsDocumentationAndSymbolKind.
 type symbolDisplayInfo struct {
-	displayParts	*displayPartsWriter
-	declaration	*ast.Node
+	displayParts *displayPartsWriter
+	declaration  *ast.Node
 }
 
 // getQuickInfoAndDeclarationAtLocation builds classified display parts using displayPartsWriter when vsCapability is true.
@@ -643,8 +643,8 @@ func getQuickInfoAndDeclarationAtLocation(c *checker.Checker, symbol *ast.Symbol
 		}
 		if canExpandSymbol(symbol) {
 			expandVC := &checker.VerbosityContext{
-				Level:			vc.Level - 1,
-				MaxTruncationLength:	vc.MaxTruncationLength,
+				Level:               vc.Level - 1,
+				MaxTruncationLength: vc.MaxTruncationLength,
 			}
 			expanded := c.ExpandSymbolForHover(symbol, meaning, expandVC)
 			if expanded != "" {
@@ -764,8 +764,8 @@ func getQuickInfoAndDeclarationAtLocation(c *checker.Checker, symbol *ast.Symbol
 				if vc != nil && t.Symbol() != nil && t.Symbol().Flags()&ast.SymbolFlagsTypeParameter != 0 && c.GetConstraintOfTypeParameter(t) != nil {
 					if vc.Level > 0 {
 						expandVC := &checker.VerbosityContext{
-							Level:			vc.Level - 1,
-							MaxTruncationLength:	vc.MaxTruncationLength,
+							Level:               vc.Level - 1,
+							MaxTruncationLength: vc.MaxTruncationLength,
 						}
 						dpw.Write(typeParameterToString(c, t, container, expandVC))
 						vc.CanIncreaseVerbosity = vc.CanIncreaseVerbosity || expandVC.CanIncreaseVerbosity

@@ -24,20 +24,20 @@ point./*2*/x = 30;`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "2", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"b",
-					Detail:	new("(property) b: number"),
+					Label:  "b",
+					Detail: new("(property) b: number"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"x",
-					Detail:	new("(property) x: number"),
+					Label:  "x",
+					Detail: new("(property) x: number"),
 				},
 			},
 		},

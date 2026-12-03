@@ -26,9 +26,9 @@ func TestQuickInfoVerbosityJSDocNamespacedTypedef(t *testing.T) {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyBaselineHoverWithVerbosity(t, map[string][]int{
-		"ns":	{0, 1},
-		"t":	{0, 1},
-		"u":	{0, 1},
-		"v":	{0, 1},
+		"ns": {0, 1},
+		"t":  {0, 1},
+		"u":  {0, 1},
+		"v":  {0, 1},
 	})
 }

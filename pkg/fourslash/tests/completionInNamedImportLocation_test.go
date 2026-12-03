@@ -30,122 +30,122 @@ import { x, y, await as await_, interface as interface_, unique, /*6*/ } from ".
 	defer done()
 	f.GoToFile(t, "a.ts")
 	f.VerifyCompletions(t, "1", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"await",
-					InsertText:	new("await as await_"),
+					Label:      "await",
+					InsertText: new("await as await_"),
 				},
 				&lsproto.CompletionItem{
-					Label:		"interface",
-					InsertText:	new("interface as interface_"),
+					Label:      "interface",
+					InsertText: new("interface as interface_"),
 				},
 				&lsproto.CompletionItem{
 					Label: "unique",
 				},
 				&lsproto.CompletionItem{
-					Label:	"x",
-					Detail:	new("var x: number"),
+					Label:  "x",
+					Detail: new("var x: number"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"y",
-					Detail:	new("var y: number"),
+					Label:  "y",
+					Detail: new("var y: number"),
 				},
 				&lsproto.CompletionItem{
-					Label:		"type",
-					SortText:	new(string(ls.SortTextGlobalsOrKeywords)),
+					Label:    "type",
+					SortText: new(string(ls.SortTextGlobalsOrKeywords)),
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, "2", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"await",
-					InsertText:	new("await as await_"),
+					Label:      "await",
+					InsertText: new("await as await_"),
 				},
 				&lsproto.CompletionItem{
-					Label:		"interface",
-					InsertText:	new("interface as interface_"),
+					Label:      "interface",
+					InsertText: new("interface as interface_"),
 				},
 				&lsproto.CompletionItem{
 					Label: "unique",
 				},
 				&lsproto.CompletionItem{
-					Label:	"y",
-					Detail:	new("var y: number"),
+					Label:  "y",
+					Detail: new("var y: number"),
 				},
 				&lsproto.CompletionItem{
-					Label:		"type",
-					SortText:	new(string(ls.SortTextGlobalsOrKeywords)),
+					Label:    "type",
+					SortText: new(string(ls.SortTextGlobalsOrKeywords)),
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, "3", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"await",
-					InsertText:	new("await as await_"),
+					Label:      "await",
+					InsertText: new("await as await_"),
 				},
 				&lsproto.CompletionItem{
-					Label:		"interface",
-					InsertText:	new("interface as interface_"),
+					Label:      "interface",
+					InsertText: new("interface as interface_"),
 				},
 				&lsproto.CompletionItem{
 					Label: "unique",
 				},
 				&lsproto.CompletionItem{
-					Label:		"type",
-					SortText:	new(string(ls.SortTextGlobalsOrKeywords)),
+					Label:    "type",
+					SortText: new(string(ls.SortTextGlobalsOrKeywords)),
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, "4", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"interface",
-					InsertText:	new("interface as interface_"),
+					Label:      "interface",
+					InsertText: new("interface as interface_"),
 				},
 				&lsproto.CompletionItem{
 					Label: "unique",
 				},
 				&lsproto.CompletionItem{
-					Label:		"type",
-					SortText:	new(string(ls.SortTextGlobalsOrKeywords)),
+					Label:    "type",
+					SortText: new(string(ls.SortTextGlobalsOrKeywords)),
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, "5", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
@@ -153,17 +153,17 @@ import { x, y, await as await_, interface as interface_, unique, /*6*/ } from ".
 					Label: "unique",
 				},
 				&lsproto.CompletionItem{
-					Label:		"type",
-					SortText:	new(string(ls.SortTextGlobalsOrKeywords)),
+					Label:    "type",
+					SortText: new(string(ls.SortTextGlobalsOrKeywords)),
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, "6", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{},

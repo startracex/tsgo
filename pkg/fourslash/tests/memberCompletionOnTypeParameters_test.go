@@ -28,29 +28,29 @@ function foo<S, T extends IFoo, U extends Object, V extends IFoo>() {
 	defer done()
 	f.VerifyCompletions(t, "S", nil)
 	f.VerifyCompletions(t, []string{"T", "V"}, &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"x",
-					Detail:	new("(property) IFoo.x: number"),
+					Label:  "x",
+					Detail: new("(property) IFoo.x: number"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"y",
-					Detail:	new("(property) IFoo.y: string"),
+					Label:  "y",
+					Detail: new("(property) IFoo.y: string"),
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, "U", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Unsorted: []fourslash.CompletionsExpectedItem{

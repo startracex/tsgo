@@ -17,8 +17,8 @@ export const func = /*a*/x/*b*/ => 0;`
 	defer done()
 	f.GoToMarker(t, "a")
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	`Add annotation of type 'any'`,
-		NewFileContent:	`export const func = (x: any) => 0;`,
-		ApplyChanges:	true,
+		Description:    `Add annotation of type 'any'`,
+		NewFileContent: `export const func = (x: any) => 0;`,
+		ApplyChanges:   true,
 	})
 }

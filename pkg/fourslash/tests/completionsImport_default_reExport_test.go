@@ -30,34 +30,34 @@ export default foo.b;`
 	defer done()
 	f.GoToMarker(t, "")
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: CompletionGlobalsInJSPlus(
 				[]fourslash.CompletionsExpectedItem{
 					"foo",
 					&lsproto.CompletionItem{
-						Label:	"a",
+						Label: "a",
 						Data: &lsproto.CompletionItemData{
 							AutoImport: &lsproto.AutoImportFix{
 								ModuleSpecifier: "./file1",
 							},
 						},
-						AdditionalTextEdits:	fourslash.AnyTextEdits,
-						SortText:		new(string(ls.SortTextAutoImportSuggestions)),
+						AdditionalTextEdits: fourslash.AnyTextEdits,
+						SortText:            new(string(ls.SortTextAutoImportSuggestions)),
 					},
 					&lsproto.CompletionItem{
-						Label:	"b",
+						Label: "b",
 						Data: &lsproto.CompletionItemData{
 							AutoImport: &lsproto.AutoImportFix{
 								ModuleSpecifier: "./file1",
 							},
 						},
-						AdditionalTextEdits:	fourslash.AnyTextEdits,
-						SortText:		new(string(ls.SortTextAutoImportSuggestions)),
+						AdditionalTextEdits: fourslash.AnyTextEdits,
+						SortText:            new(string(ls.SortTextAutoImportSuggestions)),
 					},
 				}, false,
 			),

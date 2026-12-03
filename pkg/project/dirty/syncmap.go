@@ -44,14 +44,14 @@ func (e *lockedEntry[K, V]) Locked(fn func(Value[V])) {
 }
 
 type SyncMapEntry[K comparable, V Cloneable[V]] struct {
-	m	*SyncMap[K, V]
-	mu	sync.Mutex
+	m  *SyncMap[K, V]
+	mu sync.Mutex
 	mapEntry[K, V]
 	// proxyFor is set when this entry loses a race to become the dirty entry
 	// for a value. Since two goroutines hold a reference to two entries that
 	// may try to mutate the same underlying value, all mutations are routed
 	// through the one that actually exists in the dirty map.
-	proxyFor	*SyncMapEntry[K, V]
+	proxyFor *SyncMapEntry[K, V]
 }
 
 func (e *SyncMapEntry[K, V]) Value() V {
@@ -190,14 +190,14 @@ func (e *SyncMapEntry[K, V]) DeleteIf(cond func(V) bool) {
 }
 
 type SyncMap[K comparable, V Cloneable[V]] struct {
-	base	map[K]V
-	dirty	collections.SyncMap[K, *SyncMapEntry[K, V]]
+	base  map[K]V
+	dirty collections.SyncMap[K, *SyncMapEntry[K, V]]
 }
 
 func NewSyncMap[K comparable, V Cloneable[V]](base map[K]V) *SyncMap[K, V] {
 	return &SyncMap[K, V]{
-		base:	base,
-		dirty:	collections.SyncMap[K, *SyncMapEntry[K, V]]{},
+		base:  base,
+		dirty: collections.SyncMap[K, *SyncMapEntry[K, V]]{},
 	}
 }
 
@@ -212,12 +212,12 @@ func (m *SyncMap[K, V]) Load(key K) (*SyncMapEntry[K, V], bool) {
 	}
 	if val, ok := m.base[key]; ok {
 		return &SyncMapEntry[K, V]{
-			m:		m,
-			key:		key,
-			original:	val,
-			value:		val,
-			dirty:		false,
-			delete:		false,
+			m:        m,
+			key:      key,
+			original: val,
+			value:    val,
+			dirty:    false,
+			delete:   false,
 		}, true
 	}
 	return nil, false
@@ -246,19 +246,19 @@ func (m *SyncMap[K, V]) LoadOrStore(key K, value V) (*SyncMapEntry[K, V], bool) 
 			return dirty, true
 		}
 		return &SyncMapEntry[K, V]{
-			m:		m,
-			key:		key,
-			original:	baseValue,
-			value:		baseValue,
-			dirty:		false,
-			delete:		false,
+			m:        m,
+			key:      key,
+			original: baseValue,
+			value:    baseValue,
+			dirty:    false,
+			delete:   false,
 		}, true
 	}
 	entry, loaded := m.dirty.LoadOrStore(key, &SyncMapEntry[K, V]{
-		m:	m,
-		key:	key,
-		value:	value,
-		dirty:	true,
+		m:     m,
+		key:   key,
+		value: value,
+		dirty: true,
 	})
 	if loaded {
 		entry.mu.Lock()
@@ -272,10 +272,10 @@ func (m *SyncMap[K, V]) LoadOrStore(key K, value V) (*SyncMapEntry[K, V], bool) 
 
 func (m *SyncMap[K, V]) Delete(key K) {
 	entry, loaded := m.dirty.LoadOrStore(key, &SyncMapEntry[K, V]{
-		m:		m,
-		key:		key,
-		original:	m.base[key],
-		delete:		true,
+		m:        m,
+		key:      key,
+		original: m.base[key],
+		delete:   true,
 	})
 	if loaded {
 		entry.Delete()
@@ -296,14 +296,14 @@ func (m *SyncMap[K, V]) Range(fn func(*SyncMapEntry[K, V]) bool) {
 	})
 	for key, value := range m.base {
 		if _, ok := seenInDirty[key]; ok {
-			continue	// already processed in dirty entries
+			continue // already processed in dirty entries
 		}
 		if !fn(&SyncMapEntry[K, V]{
-			m:		m,
-			key:		key,
-			original:	value,
-			value:		value,
-			dirty:		false,
+			m:        m,
+			key:      key,
+			original: value,
+			value:    value,
+			dirty:    false,
 		}) {
 			break
 		}
@@ -311,9 +311,9 @@ func (m *SyncMap[K, V]) Range(fn func(*SyncMapEntry[K, V]) bool) {
 }
 
 type FinalizationHooks[K comparable, V any] struct {
-	OnDelete	func(key K, value V)
-	OnChange	func(key K, oldValue V, newValue V)
-	OnAdd		func(key K, value V)
+	OnDelete func(key K, value V)
+	OnChange func(key K, oldValue V, newValue V)
+	OnAdd    func(key K, value V)
 }
 
 func (m *SyncMap[K, V]) finalize(hooks FinalizationHooks[K, V]) (map[K]V, bool) {

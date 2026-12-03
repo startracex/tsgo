@@ -25,18 +25,18 @@ class C extends B {
 
 	f.VerifyCompletions(t, "a", &fourslash.CompletionsExpectedList{
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"value",
-					InsertText:	new("value"),
+					Label:      "value",
+					InsertText: new("value"),
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
+		UserPreferences: &lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
 	})
 }
 
@@ -52,7 +52,7 @@ class C implements B {[| |]}`
 	defer done()
 
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Implement interface 'B'",
+		Description: "Implement interface 'B'",
 		NewFileContent: `class B {
     method() {}
 }
@@ -61,6 +61,6 @@ class C implements B {
         throw new Error("Method not implemented.");
     }
 }`,
-		Index:	0,
+		Index: 0,
 	})
 }

@@ -19,11 +19,11 @@ export const fn = () => ({ u } as const);`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Add return type '{ readonly u: typeof u; }'",
+		Description: "Add return type '{ readonly u: typeof u; }'",
 		NewFileContent: `const u: unique symbol = Symbol();
 export const fn = (): {
     readonly u: typeof u;
 } => ({ u } as const);`,
-		Index:	0,
+		Index: 0,
 	})
 }

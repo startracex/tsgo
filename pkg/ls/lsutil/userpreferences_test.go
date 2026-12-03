@@ -13,28 +13,29 @@ import (
 func TestUserPreferencesParsingEdgeCases(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
-		name		string
-		config		map[string]any
-		expected	func(*UserPreferences)
+		name     string
+		config   map[string]any
+		expected func(*UserPreferences)
 	}{
 		{
-			name:	"null raw values leave preferences unchanged",
+			name: "null raw values leave preferences unchanged",
 			config: map[string]any{
-				"quotePreference":	nil, "maximumHoverLength": nil, "includeCompletionsForModuleExports": nil,
+				"quotePreference": nil, "maximumHoverLength": nil, "includeCompletionsForModuleExports": nil,
 			},
-			expected:	func(*UserPreferences) {},
+			expected: func(*UserPreferences) {},
 		},
 		{
-			name:		"invalid boolean becomes unknown",
-			config:		map[string]any{"includeCompletionsForModuleExports": "invalid"},
-			expected:	func(p *UserPreferences) { p.IncludeCompletionsForModuleExports = core.TSUnknown },
+			name:     "invalid boolean becomes unknown",
+			config:   map[string]any{"includeCompletionsForModuleExports": "invalid"},
+			expected: func(p *UserPreferences) { p.IncludeCompletionsForModuleExports = core.TSUnknown },
 		},
 		{
-			name:	"case-insensitive enums",
+			name: "case-insensitive enums",
 			config: map[string]any{
-				"quotePreference":	"SINGLE", "jsxAttributeCompletionStyle": "BRACES",
-				"organizeImportsCaseFirst":	"LOWER", "includeInlayParameterNameHints": "ALL",
-				"organizeImportsTypeOrder":	"FIRST", "workspaceSymbolsScope": "CURRENTPROJECT",
+				"quotePreference": "SINGLE", "jsxAttributeCompletionStyle": "BRACES",
+				"organizeImportsCaseFirst": "LOWER", "includeInlayParameterNameHints": "ALL",
+				"organizeImportsTypeOrder": "FIRST", "workspaceSymbolsScope": "CURRENTPROJECT",
+				"indentStyle": "BLOCK",
 			},
 			expected: func(p *UserPreferences) {
 				p.QuotePreference = QuotePreferenceSingle
@@ -43,42 +44,42 @@ func TestUserPreferencesParsingEdgeCases(t *testing.T) {
 				p.InlayHintsPreferences.IncludeInlayParameterNameHints = IncludeInlayParameterNameHintsAll
 				p.OrganizeImportsTypeOrder = OrganizeImportsTypeOrderFirst
 				p.WorkspaceSymbolsScope = WorkspaceSymbolsScopeCurrentProject
+				p.IndentStyle = IndentStyleBlock
 			},
 		},
 		{
-			name:	"present null primary path prevents fallback",
+			name: "present null primary path prevents fallback",
 			config: map[string]any{
 				"suggest": map[string]any{"jsdoc": map[string]any{"enabled": nil}, "completeJSDocs": false},
 			},
-			expected:	func(*UserPreferences) {},
+			expected: func(*UserPreferences) {},
 		},
 		{
-			name:	"null case sensitivity becomes unknown",
+			name: "null case sensitivity becomes unknown",
 			config: map[string]any{
 				"preferences": map[string]any{"organizeImports": map[string]any{"caseSensitivity": nil}},
 			},
-			expected:	func(p *UserPreferences) { p.OrganizeImportsIgnoreCase = core.TSUnknown },
+			expected: func(p *UserPreferences) { p.OrganizeImportsIgnoreCase = core.TSUnknown },
 		},
 		{
-			name:	"numeric conversion and array filtering",
+			name: "numeric conversion and array filtering",
 			config: map[string]any{
-				"maximumHoverLength":	float64(9.8), "indentStyle": float64(1.7),
-				"autoImportFileExcludePatterns":	[]any{"first", false, 3, "second"},
+				"maximumHoverLength":            float64(9.8),
+				"autoImportFileExcludePatterns": []any{"first", false, 3, "second"},
 			},
 			expected: func(p *UserPreferences) {
 				p.MaximumHoverLength = 9
-				p.IndentStyle = IndentStyleBlock
 				p.AutoImportFileExcludePatterns = []string{"first", "second"}
 			},
 		},
 		{
-			name:		"empty array is not nil",
-			config:		map[string]any{"autoImportFileExcludePatterns": []any{}},
-			expected:	func(p *UserPreferences) { p.AutoImportFileExcludePatterns = []string{} },
+			name:     "empty array is not nil",
+			config:   map[string]any{"autoImportFileExcludePatterns": []any{}},
+			expected: func(p *UserPreferences) { p.AutoImportFileExcludePatterns = []string{} },
 		},
 		{
-			name:	"invalid module specifier preference uses its default",
-			config:	map[string]any{"importModuleSpecifierPreference": true},
+			name:   "invalid module specifier preference uses its default",
+			config: map[string]any{"importModuleSpecifierPreference": true},
 			expected: func(p *UserPreferences) {
 				p.ImportModuleSpecifierPreference = modulespecifiers.ImportModuleSpecifierPreferenceShortest
 			},
@@ -138,6 +139,8 @@ func getValidStringValue(t reflect.Type) string {
 		return string(IncludeInlayParameterNameHintsAll)
 	case "lsutil.SemicolonPreference":
 		return string(SemicolonPreferenceInsert)
+	case "lsutil.IndentStyle":
+		return string(IndentStyleBlock)
 	case "modulespecifiers.ImportModuleSpecifierPreference":
 		return string(modulespecifiers.ImportModuleSpecifierPreferenceRelative)
 	case "modulespecifiers.ImportModuleSpecifierEndingPreference":
@@ -212,8 +215,8 @@ func TestUserPreferencesSerialize(t *testing.T) {
 	t.Run("inlay hint inversion on serialize", func(t *testing.T) {
 		t.Parallel()
 		prefs := &UserPreferences{
-			IncludeInlayParameterNameHints:				IncludeInlayParameterNameHintsAll,
-			IncludeInlayParameterNameHintsWhenArgumentMatchesName:	core.TSTrue,
+			IncludeInlayParameterNameHints:                        IncludeInlayParameterNameHintsAll,
+			IncludeInlayParameterNameHintsWhenArgumentMatchesName: core.TSTrue,
 		}
 		jsonBytes, err := json.Marshal(prefs)
 		assert.NilError(t, err)
@@ -225,15 +228,15 @@ func TestUserPreferencesSerialize(t *testing.T) {
 		inlayHints := actual["inlayHints"].(map[string]any)
 		parameterNames := inlayHints["parameterNames"].(map[string]any)
 		assert.Equal(t, "all", parameterNames["enabled"])
-		assert.Equal(t, false, parameterNames["suppressWhenArgumentMatchesName"])	// inverted
+		assert.Equal(t, false, parameterNames["suppressWhenArgumentMatchesName"]) // inverted
 	})
 
 	t.Run("mixed config and unstable fields", func(t *testing.T) {
 		t.Parallel()
 		prefs := &UserPreferences{
-			QuotePreference:	QuotePreferenceSingle,
-			DisableSuggestions:	core.TSTrue,
-			DisplayPartsForJSDoc:	core.TSTrue,
+			QuotePreference:      QuotePreferenceSingle,
+			DisableSuggestions:   core.TSTrue,
+			DisplayPartsForJSDoc: core.TSTrue,
 		}
 		jsonBytes, err := json.Marshal(prefs)
 		assert.NilError(t, err)
@@ -255,12 +258,12 @@ func TestUserPreferencesParseUnstable(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		name		string
-		json		string
-		expected	UserPreferences
+		name     string
+		json     string
+		expected UserPreferences
 	}{
 		{
-			name:	"unstable fields with correct casing",
+			name: "unstable fields with correct casing",
 			json: `{
 				"unstable": {
 					"disableSuggestions": true,
@@ -269,13 +272,13 @@ func TestUserPreferencesParseUnstable(t *testing.T) {
 				}
 			}`,
 			expected: UserPreferences{
-				DisableSuggestions:		core.TSTrue,
-				MaximumHoverLength:		100,
-				AllowRenameOfImportPath:	core.TSTrue,
+				DisableSuggestions:      core.TSTrue,
+				MaximumHoverLength:      100,
+				AllowRenameOfImportPath: core.TSTrue,
 			},
 		},
 		{
-			name:	"nested preferences path",
+			name: "nested preferences path",
 			json: `{
 				"preferences": {
 					"quoteStyle": "single",
@@ -283,12 +286,12 @@ func TestUserPreferencesParseUnstable(t *testing.T) {
 				}
 			}`,
 			expected: UserPreferences{
-				QuotePreference:			QuotePreferenceSingle,
-				ProvidePrefixAndSuffixTextForRename:	core.TSTrue,
+				QuotePreference:                     QuotePreferenceSingle,
+				ProvidePrefixAndSuffixTextForRename: core.TSTrue,
 			},
 		},
 		{
-			name:	"suggest section",
+			name: "suggest section",
 			json: `{
 				"suggest": {
 					"autoImports": false,
@@ -296,12 +299,12 @@ func TestUserPreferencesParseUnstable(t *testing.T) {
 				}
 			}`,
 			expected: UserPreferences{
-				IncludeCompletionsForModuleExports:	core.TSFalse,
-				IncludeCompletionsForImportStatements:	core.TSTrue,
+				IncludeCompletionsForModuleExports:    core.TSFalse,
+				IncludeCompletionsForImportStatements: core.TSTrue,
 			},
 		},
 		{
-			name:	"inlayHints with invert",
+			name: "inlayHints with invert",
 			json: `{
 				"inlayHints": {
 					"parameterNames": {
@@ -312,13 +315,13 @@ func TestUserPreferencesParseUnstable(t *testing.T) {
 			}`,
 			expected: UserPreferences{
 				InlayHintsPreferences: InlayHintsPreferences{
-					IncludeInlayParameterNameHints:				IncludeInlayParameterNameHintsAll,
-					IncludeInlayParameterNameHintsWhenArgumentMatchesName:	core.TSFalse,	// inverted
+					IncludeInlayParameterNameHints:                        IncludeInlayParameterNameHintsAll,
+					IncludeInlayParameterNameHintsWhenArgumentMatchesName: core.TSFalse, // inverted
 				},
 			},
 		},
 		{
-			name:	"mixed config",
+			name: "mixed config",
 			json: `{
 				"unstable": {
 					"displayPartsForJSDoc": true
@@ -332,14 +335,14 @@ func TestUserPreferencesParseUnstable(t *testing.T) {
 				}
 			}`,
 			expected: UserPreferences{
-				DisplayPartsForJSDoc:			core.TSTrue,
-				ImportModuleSpecifierPreference:	modulespecifiers.ImportModuleSpecifierPreferenceRelative,
-				ExcludeLibrarySymbolsInNavTo:		core.TSTrue,
-				WorkspaceSymbolsScope:			WorkspaceSymbolsScopeCurrentProject,
+				DisplayPartsForJSDoc:            core.TSTrue,
+				ImportModuleSpecifierPreference: modulespecifiers.ImportModuleSpecifierPreferenceRelative,
+				ExcludeLibrarySymbolsInNavTo:    core.TSTrue,
+				WorkspaceSymbolsScope:           WorkspaceSymbolsScopeCurrentProject,
 			},
 		},
 		{
-			name:	"stable config overrides unstable",
+			name: "stable config overrides unstable",
 			json: `{
 				"unstable": {
 					"quotePreference": "double"
@@ -349,11 +352,11 @@ func TestUserPreferencesParseUnstable(t *testing.T) {
 				}
 			}`,
 			expected: UserPreferences{
-				QuotePreference: QuotePreferenceSingle,	// stable wins
+				QuotePreference: QuotePreferenceSingle, // stable wins
 			},
 		},
 		{
-			name:	"unstable sets value when no stable config",
+			name: "unstable sets value when no stable config",
 			json: `{
 				"unstable": {
 					"includeAutomaticOptionalChainCompletions": false
@@ -364,7 +367,7 @@ func TestUserPreferencesParseUnstable(t *testing.T) {
 			},
 		},
 		{
-			name:	"any field can be passed via unstable by its raw name",
+			name: "any field can be passed via unstable by its raw name",
 			json: `{
 				"unstable": {
 					"quotePreference": "double",
@@ -373,13 +376,13 @@ func TestUserPreferencesParseUnstable(t *testing.T) {
 				}
 			}`,
 			expected: UserPreferences{
-				QuotePreference:			QuotePreferenceDouble,
-				IncludeCompletionsForModuleExports:	core.TSTrue,
-				ExcludeLibrarySymbolsInNavTo:		core.TSTrue,
+				QuotePreference:                    QuotePreferenceDouble,
+				IncludeCompletionsForModuleExports: core.TSTrue,
+				ExcludeLibrarySymbolsInNavTo:       core.TSTrue,
 			},
 		},
 		{
-			name:	"TypeScript raw names work in unstable section",
+			name: "TypeScript raw names work in unstable section",
 			json: `{
 				"unstable": {
 					"includeCompletionsForModuleExports": true,
@@ -390,17 +393,17 @@ func TestUserPreferencesParseUnstable(t *testing.T) {
 				}
 			}`,
 			expected: UserPreferences{
-				IncludeCompletionsForModuleExports:	core.TSTrue,
-				QuotePreference:			QuotePreferenceSingle,
-				ProvidePrefixAndSuffixTextForRename:	core.TSTrue,
-				OrganizeImportsLocale:			"en",
+				IncludeCompletionsForModuleExports:  core.TSTrue,
+				QuotePreference:                     QuotePreferenceSingle,
+				ProvidePrefixAndSuffixTextForRename: core.TSTrue,
+				OrganizeImportsLocale:               "en",
 				InlayHintsPreferences: InlayHintsPreferences{
 					IncludeInlayParameterNameHints: IncludeInlayParameterNameHintsAll,
 				},
 			},
 		},
 		{
-			name:	"old raw organize imports unicode preferences load as raw state",
+			name: "old raw organize imports unicode preferences load as raw state",
 			json: `{
 				"unstable": {
 					"organizeImportsCollation": "unicode",
@@ -410,25 +413,25 @@ func TestUserPreferencesParseUnstable(t *testing.T) {
 				}
 			}`,
 			expected: UserPreferences{
-				OrganizeImportsCollation:		OrganizeImportsCollationUnicode,
-				OrganizeImportsCaseFirst:		OrganizeImportsCaseFirstUpper,
-				OrganizeImportsIgnoreCase:		core.TSFalse,
-				OrganizeImportsNumericCollation:	core.TSTrue,
+				OrganizeImportsCollation:        OrganizeImportsCollationUnicode,
+				OrganizeImportsCaseFirst:        OrganizeImportsCaseFirstUpper,
+				OrganizeImportsIgnoreCase:       core.TSFalse,
+				OrganizeImportsNumericCollation: core.TSTrue,
 			},
 		},
 		{
-			name:	"old top-level raw organize imports unicode preferences load as raw state",
+			name: "old top-level raw organize imports unicode preferences load as raw state",
 			json: `{
 				"organizeImportsCollation": "unicode",
 				"organizeImportsIgnoreCase": true
 			}`,
 			expected: UserPreferences{
-				OrganizeImportsCollation:	OrganizeImportsCollationUnicode,
-				OrganizeImportsIgnoreCase:	core.TSTrue,
+				OrganizeImportsCollation:  OrganizeImportsCollationUnicode,
+				OrganizeImportsIgnoreCase: core.TSTrue,
 			},
 		},
 		{
-			name:	"new top-level raw organize imports sort is accepted",
+			name: "new top-level raw organize imports sort is accepted",
 			json: `{
 				"organizeImportsSort": "natural"
 			}`,
@@ -437,7 +440,7 @@ func TestUserPreferencesParseUnstable(t *testing.T) {
 			},
 		},
 		{
-			name:	"old raw organize imports ignore case loads as raw state",
+			name: "old raw organize imports ignore case loads as raw state",
 			json: `{
 				"unstable": {
 					"organizeImportsIgnoreCase": true
@@ -448,7 +451,7 @@ func TestUserPreferencesParseUnstable(t *testing.T) {
 			},
 		},
 		{
-			name:	"new raw organize imports sort loads alongside old raw preferences",
+			name: "new raw organize imports sort loads alongside old raw preferences",
 			json: `{
 				"unstable": {
 					"organizeImportsSort": "ordinal",
@@ -457,13 +460,13 @@ func TestUserPreferencesParseUnstable(t *testing.T) {
 				}
 			}`,
 			expected: UserPreferences{
-				OrganizeImportsSort:		OrganizeImportsSortOrdinal,
-				OrganizeImportsCollation:	OrganizeImportsCollationUnicode,
-				OrganizeImportsIgnoreCase:	core.TSTrue,
+				OrganizeImportsSort:       OrganizeImportsSortOrdinal,
+				OrganizeImportsCollation:  OrganizeImportsCollationUnicode,
+				OrganizeImportsIgnoreCase: core.TSTrue,
 			},
 		},
 		{
-			name:	"old nested organize imports unicode preferences load as raw state",
+			name: "old nested organize imports unicode preferences load as raw state",
 			json: `{
 				"preferences": {
 					"organizeImports": {
@@ -475,14 +478,14 @@ func TestUserPreferencesParseUnstable(t *testing.T) {
 				}
 			}`,
 			expected: UserPreferences{
-				OrganizeImportsCollation:		OrganizeImportsCollationUnicode,
-				OrganizeImportsIgnoreCase:		core.TSFalse,
-				OrganizeImportsNumericCollation:	core.TSTrue,
-				OrganizeImportsCaseFirst:		OrganizeImportsCaseFirstUpper,
+				OrganizeImportsCollation:        OrganizeImportsCollationUnicode,
+				OrganizeImportsIgnoreCase:       core.TSFalse,
+				OrganizeImportsNumericCollation: core.TSTrue,
+				OrganizeImportsCaseFirst:        OrganizeImportsCaseFirstUpper,
 			},
 		},
 		{
-			name:	"new nested organize imports sort loads alongside old nested preferences",
+			name: "new nested organize imports sort loads alongside old nested preferences",
 			json: `{
 				"preferences": {
 					"organizeImports": {
@@ -493,9 +496,9 @@ func TestUserPreferencesParseUnstable(t *testing.T) {
 				}
 			}`,
 			expected: UserPreferences{
-				OrganizeImportsSort:		OrganizeImportsSortOrdinalIgnoreCase,
-				OrganizeImportsCollation:	OrganizeImportsCollationUnicode,
-				OrganizeImportsIgnoreCase:	core.TSFalse,
+				OrganizeImportsSort:       OrganizeImportsSortOrdinalIgnoreCase,
+				OrganizeImportsCollation:  OrganizeImportsCollationUnicode,
+				OrganizeImportsIgnoreCase: core.TSFalse,
 			},
 		},
 	}
@@ -568,8 +571,8 @@ func TestUserPreferencesParseServerFeaturePreferences(t *testing.T) {
 		t.Parallel()
 		prefs := ParseUserPreferences(map[string]any{
 			"js/ts": map[string]any{
-				"validate":	map[string]any{"enabled": false},
-				"format":	map[string]any{"enabled": false},
+				"validate": map[string]any{"enabled": false},
+				"format":   map[string]any{"enabled": false},
 				"autoClosingTags": map[string]any{
 					"enabled": false,
 				},
@@ -584,9 +587,9 @@ func TestUserPreferencesParseServerFeaturePreferences(t *testing.T) {
 		t.Parallel()
 		prefs := ParseUserPreferences(map[string]any{
 			"typescript": map[string]any{
-				"validate":		map[string]any{"enable": false},
-				"format":		map[string]any{"enable": false},
-				"autoClosingTags":	false,
+				"validate":        map[string]any{"enable": false},
+				"format":          map[string]any{"enable": false},
+				"autoClosingTags": false,
 			},
 		})
 		assert.Equal(t, prefs.ValidateEnabled, core.TSFalse)
@@ -598,13 +601,13 @@ func TestUserPreferencesParseServerFeaturePreferences(t *testing.T) {
 		t.Parallel()
 		prefs := ParseUserPreferences(map[string]any{
 			"typescript": map[string]any{
-				"validate":		map[string]any{"enable": false},
-				"format":		map[string]any{"enable": false},
-				"autoClosingTags":	false,
+				"validate":        map[string]any{"enable": false},
+				"format":          map[string]any{"enable": false},
+				"autoClosingTags": false,
 			},
 			"js/ts": map[string]any{
-				"validate":	map[string]any{"enabled": true},
-				"format":	map[string]any{"enabled": true},
+				"validate": map[string]any{"enabled": true},
+				"format":   map[string]any{"enabled": true},
 				"autoClosingTags": map[string]any{
 					"enabled": true,
 				},
@@ -621,8 +624,8 @@ func TestParseUserPreferencesEditorFormatting(t *testing.T) {
 
 	prefs := ParseUserPreferences(map[string]any{
 		"editor": map[string]any{
-			"tabSize":	2,
-			"insertSpaces":	false,
+			"tabSize":      2,
+			"insertSpaces": false,
 		},
 	})
 

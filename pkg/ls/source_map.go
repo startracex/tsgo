@@ -40,8 +40,8 @@ func (l *LanguageService) getMappedLocation(fileName tspath.RootedFilePath, file
 	if startPos == nil {
 		lspRange, fidelity := l.createLspRangeFromRange(fileRange, l.getScript(fileName))
 		return lsproto.Location{
-			Uri:	lsconv.FileNameToDocumentURI(fileName),
-			Range:	lspRange,
+			Uri:   lsconv.FileNameToDocumentURI(fileName),
+			Range: lspRange,
 		}, fidelity
 	}
 	endPos := l.tryGetSourcePosition(fileName, core.TextPos(fileRange.End()))
@@ -50,35 +50,35 @@ func (l *LanguageService) getMappedLocation(fileName tspath.RootedFilePath, file
 		// multi-source source map from --outFile compilation), or maps to a position before
 		// start (non-monotonic source map mappings), approximate the end position.
 		endPos = &sourcemap.DocumentPosition{
-			FileName:	startPos.FileName,
-			Pos:		startPos.Pos + fileRange.Len(),
+			FileName: startPos.FileName,
+			Pos:      startPos.Pos + fileRange.Len(),
 		}
 	}
 	newRange := core.NewTextRange(startPos.Pos, endPos.Pos)
 	lspRange, fidelity := l.createLspRangeFromRange(newRange, l.getScript(startPos.FileName))
 	return lsproto.Location{
-		Uri:	lsconv.FileNameToDocumentURI(startPos.FileName),
-		Range:	lspRange,
+		Uri:   lsconv.FileNameToDocumentURI(startPos.FileName),
+		Range: lspRange,
 	}, fidelity
 }
 
 type script struct {
-	fileName	tspath.RootedFilePath
-	text		string
+	fileName tspath.RootedFilePath
+	text     string
 }
 
 func (s *script) FileName() tspath.RootedFilePath {
 	return s.fileName
 }
 
-func (s *script) OriginalFileName() tspath.RootedFilePath	{ return s.fileName }
+func (s *script) OriginalFileName() tspath.RootedFilePath { return s.fileName }
 
 func (s *script) Text() string {
 	return s.text
 }
 
-func (s *script) OriginalText() string		{ return s.text }
-func (s *script) SpanMap() *spanmap.SpanMap	{ return nil }
+func (s *script) OriginalText() string      { return s.text }
+func (s *script) SpanMap() *spanmap.SpanMap { return nil }
 
 var _ lsconv.Script = (*script)(nil)
 
@@ -96,7 +96,7 @@ func (l *LanguageService) tryGetSourcePosition(
 ) *sourcemap.DocumentPosition {
 	newPos := l.tryGetSourcePositionWorker(fileName, position)
 	if newPos != nil {
-		if _, ok := l.ReadFile(newPos.FileName); !ok {	// File doesn't exist
+		if _, ok := l.ReadFile(newPos.FileName); !ok { // File doesn't exist
 			return nil
 		}
 	}
@@ -128,7 +128,7 @@ func (l *LanguageService) tryGetGeneratedPosition(
 ) *sourcemap.DocumentPosition {
 	newPos := l.tryGetGeneratedPositionWorker(fileName, position)
 	if newPos != nil {
-		if _, ok := l.ReadFile(newPos.FileName); !ok {	// File doesn't exist
+		if _, ok := l.ReadFile(newPos.FileName); !ok { // File doesn't exist
 			return nil
 		}
 	}

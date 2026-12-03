@@ -31,8 +31,8 @@ func (duplicateProjectionHandler) HandleRequest(ctx context.Context, method stri
 			return nil, err
 		}
 		return contentmapper.TransformResult{
-			MappedOutput:	canonical,
-			Supplemental:	[]contentmapper.SupplementalOutput{{MappedOutput: supplemental}},
+			MappedOutput: canonical,
+			Supplemental: []contentmapper.SupplementalOutput{{MappedOutput: supplemental}},
 		}, nil
 	default:
 		return nil, fmt.Errorf("contentmappertest: unexpected method %q", method)

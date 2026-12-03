@@ -15,11 +15,11 @@ type OutputPathsHost interface {
 }
 
 type OutputPaths struct {
-	jsFilePath		tspath.RootedFilePath
-	sourceMapFilePath	tspath.RootedFilePath
-	declarationFilePath	tspath.RootedFilePath
-	declarationMapPath	tspath.RootedFilePath
-	externalOutputFilePath	tspath.RootedFilePath
+	jsFilePath             tspath.RootedFilePath
+	sourceMapFilePath      tspath.RootedFilePath
+	declarationFilePath    tspath.RootedFilePath
+	declarationMapPath     tspath.RootedFilePath
+	externalOutputFilePath tspath.RootedFilePath
 }
 
 // DeclarationFilePath implements declarations.OutputPaths.
@@ -45,9 +45,9 @@ func (o *OutputPaths) ExternalOutputFilePath() tspath.RootedFilePath {
 }
 
 type ForceEmitPaths struct {
-	Dts		bool
-	Js		bool
-	DeclarationMap	bool
+	Dts            bool
+	Js             bool
+	DeclarationMap bool
 }
 
 func GetOutputPathsFor(sourceFile *ast.SourceFile, options *core.CompilerOptions, host OutputPathsHost, force ForceEmitPaths) *OutputPaths {

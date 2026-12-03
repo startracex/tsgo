@@ -15,8 +15,8 @@ import (
 
 type testFs struct {
 	vfs.FS
-	defaultLibs	*collections.SyncSet[tspath.RootedPath]
-	writtenFiles	collections.SyncSet[tspath.RootedFilePath]
+	defaultLibs  *collections.SyncSet[tspath.RootedPath]
+	writtenFiles collections.SyncSet[tspath.RootedFilePath]
 }
 
 func (f *testFs) removeIgnoreLibPath(path tspath.RootedPath) {

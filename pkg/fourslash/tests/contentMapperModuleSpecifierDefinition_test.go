@@ -52,12 +52,12 @@ export { plain as reexportedPlain } from "/*verbatimReexport*/./plain.foo";
 export { title, aliasedTitle, plain };
 `
 	f, done := fourslash.NewFourslashWithOptions(t, content, &fourslash.FourslashOptions{
-		ContentMapperSpawner:	contentmappertest.NewSpawner(),
-		RunExternalCode:	true,
+		ContentMapperSpawner: contentmappertest.NewSpawner(),
+		RunExternalCode:      true,
 	})
 	defer done()
 
-	f.VerifyBaselineGoToDefinition(t, false,	/*includeOriginalSelectionRange*/
+	f.VerifyBaselineGoToDefinition(t, false, /*includeOriginalSelectionRange*/
 		"relativeImport",
 		"aliasImport",
 		"verbatimAliasImport",

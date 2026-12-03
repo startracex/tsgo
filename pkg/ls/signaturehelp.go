@@ -22,8 +22,8 @@ import (
 // re-trigger signature help. They are advertised both in the static server capabilities and in the dynamic
 // content-mapper registration, so they live here to keep those two declarations in sync.
 var (
-	SignatureHelpTriggerCharacters		= []string{"(", ",", "<"}
-	SignatureHelpRetriggerCharacters	= []string{")"}
+	SignatureHelpTriggerCharacters   = []string{"(", ",", "<"}
+	SignatureHelpRetriggerCharacters = []string{")"}
 )
 
 type callInvocation struct {
@@ -35,15 +35,15 @@ type typeArgsInvocation struct {
 }
 
 type contextualInvocation struct {
-	signature	*checker.Signature
-	node		*ast.Node	// Just for enclosingDeclaration for printing types
-	symbol		*ast.Symbol
+	signature *checker.Signature
+	node      *ast.Node // Just for enclosingDeclaration for printing types
+	symbol    *ast.Symbol
 }
 
 type invocation struct {
-	callInvocation		*callInvocation
-	typeArgsInvocation	*typeArgsInvocation
-	contextualInvocation	*contextualInvocation
+	callInvocation       *callInvocation
+	typeArgsInvocation   *typeArgsInvocation
+	contextualInvocation *contextualInvocation
 }
 
 func (l *LanguageService) ProvideSignatureHelp(
@@ -92,10 +92,10 @@ func (l *LanguageService) GetSignatureHelpItems(
 	type signatureHelpTriggerReasonKind int32
 
 	const (
-		signatureHelpTriggerReasonKindNone		signatureHelpTriggerReasonKind	= 0	// was undefined
-		signatureHelpTriggerReasonKindInvoked		signatureHelpTriggerReasonKind	= iota	// was "invoked"
-		signatureHelpTriggerReasonKindCharacterTyped						// was "characterTyped"
-		signatureHelpTriggerReasonKindRetriggered						// was "retrigger"
+		signatureHelpTriggerReasonKindNone           signatureHelpTriggerReasonKind = 0    // was undefined
+		signatureHelpTriggerReasonKindInvoked        signatureHelpTriggerReasonKind = iota // was "invoked"
+		signatureHelpTriggerReasonKindCharacterTyped                                       // was "characterTyped"
+		signatureHelpTriggerReasonKindRetriggered                                          // was "retrigger"
 	)
 
 	// Emulate VS Code's toTsTriggerReason.
@@ -185,9 +185,9 @@ func createTypeHelpItems(ctx context.Context, symbol *ast.Symbol, argumentInfo *
 	}
 
 	sigInfo := &lsproto.SignatureInformation{
-		Label:		item.Label,
-		Documentation:	nil,
-		Parameters:	&parameters,
+		Label:         item.Label,
+		Documentation: nil,
+		Parameters:    &parameters,
 	}
 
 	// If client supports per-signature activeParameter, set it on SignatureInformation
@@ -196,8 +196,8 @@ func createTypeHelpItems(ctx context.Context, symbol *ast.Symbol, argumentInfo *
 	}
 
 	help := &lsproto.SignatureHelp{
-		Signatures:		[]*lsproto.SignatureInformation{sigInfo},
-		ActiveSignature:	new(uint32(0)),
+		Signatures:      []*lsproto.SignatureInformation{sigInfo},
+		ActiveSignature: new(uint32(0)),
 	}
 
 	// If client doesn't support per-signature activeParameter, set it on the top-level SignatureHelp
@@ -233,10 +233,10 @@ func getTypeHelpItem(symbol *ast.Symbol, typeParameter []*checker.Type, enclosin
 	}
 
 	return signatureInformation{
-		Label:		displayParts.String(),
-		Documentation:	nil,
-		Parameters:	parameters,
-		IsVariadic:	false,
+		Label:         displayParts.String(),
+		Documentation: nil,
+		Parameters:    parameters,
+		IsVariadic:    false,
 	}
 }
 
@@ -376,15 +376,15 @@ func (l *LanguageService) createSignatureHelpItems(ctx context.Context, candidat
 		if item.Documentation != nil {
 			documentation = &lsproto.StringOrMarkupContent{
 				MarkupContent: &lsproto.MarkupContent{
-					Kind:	docFormat,
-					Value:	*item.Documentation,
+					Kind:  docFormat,
+					Value: *item.Documentation,
 				},
 			}
 		}
 		sigInfo := &lsproto.SignatureInformation{
-			Label:		item.Label,
-			Documentation:	documentation,
-			Parameters:	&parameters,
+			Label:         item.Label,
+			Documentation: documentation,
+			Parameters:    &parameters,
 		}
 
 		// Set VS-specific colorized label if we have classified runs
@@ -403,8 +403,8 @@ func (l *LanguageService) createSignatureHelpItems(ctx context.Context, candidat
 	}
 
 	help := &lsproto.SignatureHelp{
-		Signatures:		signatureInformation,
-		ActiveSignature:	new(uint32(selectedItemIndex)),
+		Signatures:      signatureInformation,
+		ActiveSignature: new(uint32(selectedItemIndex)),
 	}
 
 	// If client doesn't support per-signature activeParameter, set it on the top-level SignatureHelp
@@ -434,7 +434,7 @@ func (l *LanguageService) computeActiveParameter(sig signatureInformation, argum
 		if -1 < firstRest && firstRest < paramCount-1 {
 			// Middle rest parameter - we can't accurately highlight, so indicate "no active parameter"
 			if supportsNull {
-				return &lsproto.UintegerOrNull{}	// null means "no parameter is active"
+				return &lsproto.UintegerOrNull{} // null means "no parameter is active"
 			}
 			// Client doesn't support null, use out-of-range index (defaults to 0 per LSP spec)
 			return &lsproto.UintegerOrNull{Uinteger: new(uint32(paramCount))}
@@ -478,11 +478,11 @@ func (l *LanguageService) getSignatureHelpItem(candidate *checker.Signature, isT
 		labelDpw.WriteFrom(suffixDpw)
 
 		result[i] = signatureInformation{
-			Label:		labelDpw.String(),
-			Documentation:	documentation,
-			Parameters:	info.parameters,
-			IsVariadic:	info.isVariadic,
-			ColorizedRuns:	labelDpw.GetRuns(),
+			Label:         labelDpw.String(),
+			Documentation: documentation,
+			Parameters:    info.parameters,
+			IsVariadic:    info.isVariadic,
+			ColorizedRuns: labelDpw.GetRuns(),
 		}
 	}
 	return result
@@ -581,9 +581,9 @@ func (l *LanguageService) itemInfoForTypeParameters(candidateSignature *checker.
 		paramDpw.WritePunctuation(closeParen)
 
 		result[i] = &signatureHelpItemInfo{
-			isVariadic:	false,
-			parameters:	signatureHelpTypeParameters,
-			writer:		paramDpw,
+			isVariadic: false,
+			parameters: signatureHelpTypeParameters,
+			writer:     paramDpw,
 		}
 	}
 	return result
@@ -660,9 +660,9 @@ func (l *LanguageService) itemInfoForParameters(candidateSignature *checker.Sign
 		paramDpw.WritePunctuation(closeParen)
 
 		result[i] = &signatureHelpItemInfo{
-			isVariadic:	isVariadic(parameterList),
-			parameters:	parameters,
-			writer:		paramDpw,
+			isVariadic: isVariadic(parameterList),
+			parameters: parameters,
+			writer:     paramDpw,
 		}
 	}
 	return result
@@ -680,19 +680,19 @@ func (l *LanguageService) createSignatureHelpParameterFromLabel(parameter *ast.S
 		if doc != "" {
 			documentation = &lsproto.StringOrMarkupContent{
 				MarkupContent: &lsproto.MarkupContent{
-					Kind:	docFormat,
-					Value:	doc,
+					Kind:  docFormat,
+					Value: doc,
 				},
 			}
 		}
 	}
 	return signatureHelpParameter{
 		parameterInfo: &lsproto.ParameterInformation{
-			Label:		lsproto.StringOrTuple{String: &label},
-			Documentation:	documentation,
+			Label:         lsproto.StringOrTuple{String: &label},
+			Documentation: documentation,
 		},
-		isRest:		isRest,
-		isOptional:	isOptional,
+		isRest:     isRest,
+		isOptional: isOptional,
 	}
 }
 
@@ -709,8 +709,8 @@ func createSignatureHelpParameterForTypeParameter(t *checker.Type, sourceFile *a
 		parameterInfo: &lsproto.ParameterInformation{
 			Label: lsproto.StringOrTuple{String: &display},
 		},
-		isRest:		false,
-		isOptional:	false,
+		isRest:     false,
+		isOptional: false,
 	}
 }
 
@@ -720,28 +720,28 @@ func createSignatureHelpParameterForTypeParameter(t *checker.Type, sourceFile *a
 type signatureInformation struct {
 	// The Label of this signature. Will be shown in
 	// the UI.
-	Label	string
+	Label string
 	// The human-readable doc-comment of this signature. Will be shown
 	// in the UI but can be omitted.
-	Documentation	*string
+	Documentation *string
 	// The Parameters of this signature.
-	Parameters	[]signatureHelpParameter
+	Parameters []signatureHelpParameter
 	// Needed only here, not in lsp
-	IsVariadic	bool
+	IsVariadic bool
 	// Classified text runs for VS colorized label
-	ColorizedRuns	[]*lsproto.VSClassifiedTextRun
+	ColorizedRuns []*lsproto.VSClassifiedTextRun
 }
 
 type signatureHelpItemInfo struct {
-	isVariadic	bool
-	parameters	[]signatureHelpParameter
-	writer		*displayPartsWriter
+	isVariadic bool
+	parameters []signatureHelpParameter
+	writer     *displayPartsWriter
 }
 
 type signatureHelpParameter struct {
-	parameterInfo	*lsproto.ParameterInformation
-	isRest		bool
-	isOptional	bool
+	parameterInfo *lsproto.ParameterInformation
+	isRest        bool
+	isOptional    bool
 }
 
 func getEnclosingDeclarationFromInvocation(invocation *invocation) *ast.Node {
@@ -762,13 +762,13 @@ func getExpressionFromInvocation(argumentInfo *argumentListInfo) *ast.Node {
 }
 
 type candidateInfo struct {
-	candidates		[]*checker.Signature
-	resolvedSignature	*checker.Signature
+	candidates        []*checker.Signature
+	resolvedSignature *checker.Signature
 }
 
 type CandidateOrTypeInfo struct {
-	candidateInfo	*candidateInfo
-	typeInfo	*ast.Symbol
+	candidateInfo *candidateInfo
+	typeInfo      *ast.Symbol
 }
 
 func getCandidateOrTypeInfo(info *argumentListInfo, c *checker.Checker, sourceFile *ast.SourceFile, startingToken *ast.Node, onlyUseSyntacticOwners bool) *CandidateOrTypeInfo {
@@ -784,8 +784,8 @@ func getCandidateOrTypeInfo(info *argumentListInfo, c *checker.Checker, sourceFi
 
 		return &CandidateOrTypeInfo{
 			candidateInfo: &candidateInfo{
-				candidates:		candidates,
-				resolvedSignature:	resolvedSignature,
+				candidates:        candidates,
+				resolvedSignature: resolvedSignature,
 			},
 		}
 	}
@@ -804,8 +804,8 @@ func getCandidateOrTypeInfo(info *argumentListInfo, c *checker.Checker, sourceFi
 		if len(candidates) != 0 {
 			return &CandidateOrTypeInfo{
 				candidateInfo: &candidateInfo{
-					candidates:		candidates,
-					resolvedSignature:	candidates[0],
+					candidates:        candidates,
+					resolvedSignature: candidates[0],
 				},
 			}
 		}
@@ -823,8 +823,8 @@ func getCandidateOrTypeInfo(info *argumentListInfo, c *checker.Checker, sourceFi
 	if info.invocation.contextualInvocation != nil {
 		return &CandidateOrTypeInfo{
 			candidateInfo: &candidateInfo{
-				candidates:		[]*checker.Signature{info.invocation.contextualInvocation.signature},
-				resolvedSignature:	info.invocation.contextualInvocation.signature,
+				candidates:        []*checker.Signature{info.invocation.contextualInvocation.signature},
+				resolvedSignature: info.invocation.contextualInvocation.signature,
 			},
 		}
 	}
@@ -917,12 +917,12 @@ func getImmediatelyContainingArgumentOrContextualParameterInfo(node *ast.Node, p
 }
 
 type argumentListInfo struct {
-	isTypeParameterList	bool
-	invocation		*invocation
-	argumentsSpan		core.TextRange
-	argumentIndex		int
+	isTypeParameterList bool
+	invocation          *invocation
+	argumentsSpan       core.TextRange
+	argumentIndex       int
 	/** argumentCount is the *apparent* number of arguments. */
-	argumentCount	int
+	argumentCount int
 }
 
 // Returns relevant information for the argument list and the current argument if we are
@@ -960,11 +960,11 @@ func getImmediatelyContainingArgumentInfo(node *ast.Node, position int, sourceFi
 			}
 		}
 		return &argumentListInfo{
-			isTypeParameterList:	isTypeParameterList,
-			invocation:		&invocation{callInvocation: &callInvocation{node: parent}},
-			argumentsSpan:		argumentsSpan,
-			argumentIndex:		argumentIndex,
-			argumentCount:		argumentCount,
+			isTypeParameterList: isTypeParameterList,
+			invocation:          &invocation{callInvocation: &callInvocation{node: parent}},
+			argumentsSpan:       argumentsSpan,
+			argumentIndex:       argumentIndex,
+			argumentCount:       argumentCount,
 		}
 	} else if isNoSubstitutionTemplateLiteral(node) && isTaggedTemplateExpression(parent) {
 		// Check if we're actually inside the template;
@@ -1004,11 +1004,11 @@ func getImmediatelyContainingArgumentInfo(node *ast.Node, position int, sourceFi
 		attributeSpanStart := parent.Attributes().Loc.Pos()
 		attributeSpanEnd := scanner.SkipTrivia(sourceFile.Text(), parent.Attributes().End())
 		return &argumentListInfo{
-			isTypeParameterList:	false,
-			invocation:		&invocation{callInvocation: &callInvocation{node: parent}},
-			argumentsSpan:		core.NewTextRange(attributeSpanStart, attributeSpanEnd-attributeSpanStart),
-			argumentIndex:		0,
-			argumentCount:		1,
+			isTypeParameterList: false,
+			invocation:          &invocation{callInvocation: &callInvocation{node: parent}},
+			argumentsSpan:       core.NewTextRange(attributeSpanStart, attributeSpanEnd-attributeSpanStart),
+			argumentIndex:       0,
+			argumentCount:       1,
 		}
 	} else {
 		typeArgInfo := getPossibleTypeArgumentsInfo(node, sourceFile)
@@ -1018,13 +1018,13 @@ func getImmediatelyContainingArgumentInfo(node *ast.Node, position int, sourceFi
 			invoc := &typeArgsInvocation{called: called.AsIdentifier()}
 			argumentRange := core.NewTextRange(called.Loc.Pos(), node.End())
 			return &argumentListInfo{
-				isTypeParameterList:	true,
+				isTypeParameterList: true,
 				invocation: &invocation{
 					typeArgsInvocation: invoc,
 				},
-				argumentsSpan:	argumentRange,
-				argumentIndex:	nTypeArguments,
-				argumentCount:	nTypeArguments + 1,
+				argumentsSpan: argumentRange,
+				argumentIndex: nTypeArguments,
+				argumentCount: nTypeArguments + 1,
 			}
 		}
 	}
@@ -1072,10 +1072,10 @@ func getAdjustedNode(node *ast.Node) *ast.Node {
 }
 
 type contextualSignatureLocationInfo struct {
-	contextualType	*checker.Type
-	argumentIndex	int
-	argumentCount	int
-	argumentsSpan	core.TextRange
+	contextualType *checker.Type
+	argumentIndex  int
+	argumentCount  int
+	argumentsSpan  core.TextRange
 }
 
 func getSpreadElementCount(node *ast.SpreadElement, c *checker.Checker) int {
@@ -1149,10 +1149,10 @@ func getArgumentIndexOrCount(arguments []*ast.Node, node *ast.Node, c *checker.C
 }
 
 type argumentOrParameterListInfo struct {
-	list		*ast.NodeList
-	argumentIndex	int
-	argumentCount	int
-	argumentsSpan	core.TextRange
+	list          *ast.NodeList
+	argumentIndex int
+	argumentCount int
+	argumentsSpan core.TextRange
 }
 
 func getArgumentOrParameterListInfo(node *ast.Node, sourceFile *ast.SourceFile, c *checker.Checker) *argumentOrParameterListInfo {
@@ -1165,10 +1165,10 @@ func getArgumentOrParameterListInfo(node *ast.Node, sourceFile *ast.SourceFile, 
 	argumentCount := getArgumentCount(node, list, sourceFile, c)
 	argumentsSpan := getApplicableSpanForArguments(list, node, sourceFile)
 	return &argumentOrParameterListInfo{
-		list:		list,
-		argumentIndex:	argumentIndex,
-		argumentCount:	argumentCount,
-		argumentsSpan:	argumentsSpan,
+		list:          list,
+		argumentIndex: argumentIndex,
+		argumentCount: argumentCount,
+		argumentsSpan: argumentsSpan,
 	}
 }
 
@@ -1212,8 +1212,8 @@ func ensureMinimumSpanSize(start, end int) int {
 }
 
 type argumentOrParameterListAndIndex struct {
-	list		*ast.NodeList
-	argumentIndex	int
+	list          *ast.NodeList
+	argumentIndex int
 }
 
 func getArgumentOrParameterListAndIndex(node *ast.Node, sourceFile *ast.SourceFile, c *checker.Checker) *argumentOrParameterListAndIndex {
@@ -1222,8 +1222,8 @@ func getArgumentOrParameterListAndIndex(node *ast.Node, sourceFile *ast.SourceFi
 		// If the user has just opened a list, consider this item 0.
 		list := getChildListThatStartsWithOpenerToken(node.Parent, node)
 		return &argumentOrParameterListAndIndex{
-			list:		list,
-			argumentIndex:	0,
+			list:          list,
+			argumentIndex: 0,
 		}
 	} else {
 		// findListItemInfo can return undefined if we are not in parent's argument list
@@ -1237,9 +1237,9 @@ func getArgumentOrParameterListAndIndex(node *ast.Node, sourceFile *ast.SourceFi
 			return nil
 		}
 		return &argumentOrParameterListAndIndex{
-			list:	list,
+			list: list,
 			// Find the index of the argument that contains the node.
-			argumentIndex:	getArgumentIndex(node, list, sourceFile, c),
+			argumentIndex: getArgumentIndex(node, list, sourceFile, c),
 		}
 	}
 }
@@ -1289,16 +1289,16 @@ func tryGetParameterInfo(startingToken *ast.Node, sourceFile *ast.SourceFile, c 
 	signature := signatures[len(signatures)-1]
 
 	contextualInvocation := &contextualInvocation{
-		signature:	signature,
-		node:		startingToken,
-		symbol:		chooseBetterSymbol(symbol),
+		signature: signature,
+		node:      startingToken,
+		symbol:    chooseBetterSymbol(symbol),
 	}
 	return &argumentListInfo{
-		isTypeParameterList:	false,
-		invocation:		&invocation{contextualInvocation: contextualInvocation},
-		argumentsSpan:		info.argumentsSpan,
-		argumentIndex:		info.argumentIndex,
-		argumentCount:		info.argumentCount,
+		isTypeParameterList: false,
+		invocation:          &invocation{contextualInvocation: contextualInvocation},
+		argumentsSpan:       info.argumentsSpan,
+		argumentIndex:       info.argumentIndex,
+		argumentCount:       info.argumentCount,
 	}
 }
 
@@ -1333,10 +1333,10 @@ func getContextualSignatureLocationInfo(node *ast.Node, sourceFile *ast.SourceFi
 		}
 		if contextualType != nil {
 			return &contextualSignatureLocationInfo{
-				contextualType:	contextualType,
-				argumentIndex:	argumentIndex,
-				argumentCount:	argumentCount,
-				argumentsSpan:	argumentsSpan,
+				contextualType: contextualType,
+				argumentIndex:  argumentIndex,
+				argumentCount:  argumentCount,
+				argumentsSpan:  argumentsSpan,
 			}
 		}
 		return nil
@@ -1349,10 +1349,10 @@ func getContextualSignatureLocationInfo(node *ast.Node, sourceFile *ast.SourceFi
 			argumentCount := countBinaryExpressionParameters(highestBinary)
 			if contextualType != nil {
 				return &contextualSignatureLocationInfo{
-					contextualType:	contextualType,
-					argumentIndex:	argumentIndex,
-					argumentCount:	argumentCount,
-					argumentsSpan:	core.NewTextRange(parent.Pos(), parent.End()),
+					contextualType: contextualType,
+					argumentIndex:  argumentIndex,
+					argumentCount:  argumentCount,
+					argumentsSpan:  core.NewTextRange(parent.Pos(), parent.End()),
 				}
 			}
 			return nil
@@ -1409,11 +1409,11 @@ func getArgumentListInfoForTemplate(tagExpression *ast.TaggedTemplateExpression,
 		debug.Assert(argumentIndex < argumentCount)
 	}
 	return &argumentListInfo{
-		isTypeParameterList:	false,
-		invocation:		&invocation{callInvocation: &callInvocation{node: tagExpression.AsNode()}},
-		argumentIndex:		argumentIndex,
-		argumentCount:		argumentCount,
-		argumentsSpan:		getApplicableRangeForTaggedTemplate(tagExpression, sourceFile),
+		isTypeParameterList: false,
+		invocation:          &invocation{callInvocation: &callInvocation{node: tagExpression.AsNode()}},
+		argumentIndex:       argumentIndex,
+		argumentCount:       argumentCount,
+		argumentsSpan:       getApplicableRangeForTaggedTemplate(tagExpression, sourceFile),
 	}
 }
 

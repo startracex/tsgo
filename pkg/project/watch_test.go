@@ -55,8 +55,8 @@ func TestResolutionLookupWatcherOmitsMacOSHomeDirectories(t *testing.T) {
 		assert.DeepEqual(t, result.patternsInsideWorkspace, []string{usersDirectory + "/andrew/project/**/*"})
 		assert.DeepEqual(t, result.directoriesOutsideWorkspace, []tspath.RootedDirectoryPath{tspath.ToRootedDirectoryPath(usersDirectory+"/andrew/other", "")})
 		assert.DeepEqual(t, result.ignored, map[tspath.RootedDirectoryPath]struct{}{
-			tspath.ToRootedDirectoryPath(usersDirectory, ""):		{},
-			tspath.ToRootedDirectoryPath(usersDirectory+"/andrew", ""):	{},
+			tspath.ToRootedDirectoryPath(usersDirectory, ""):           {},
+			tspath.ToRootedDirectoryPath(usersDirectory+"/andrew", ""): {},
 		})
 		watcher := newRecursiveDirectoryWatcher(result.directoriesOutsideWorkspace[0], lsproto.WatchKindCreate, true)
 		assert.Equal(t, string(*watcher.GlobPattern.RelativePattern.BaseUri.URI), "file://"+usersDirectory+"/andrew/other")
@@ -81,8 +81,8 @@ func TestWatchedFilesOmitsNetworkPaths(t *testing.T) {
 		"/??/UNC/server/share/d.ts",
 	}
 	for _, test := range []struct {
-		workspace	tspath.RootedDirectoryPath
-		expected	[]string
+		workspace tspath.RootedDirectoryPath
+		expected  []string
 	}{
 		{"/workspace", []string{"/workspace/a.ts", "file:///external/**/*"}},
 		{"//server/share", []string{"file:///external/**/*", "file:///workspace/**/*"}},
@@ -165,8 +165,8 @@ func TestResolutionLookupWatcherAggregatesUsingHostCaseSensitivity(t *testing.T)
 	t.Parallel()
 
 	for _, test := range []struct {
-		name		string
-		caseSensitivity	tspath.CaseSensitivity
+		name            string
+		caseSensitivity tspath.CaseSensitivity
 	}{
 		{"case sensitive", tspath.CaseSensitive},
 		{"case insensitive", tspath.CaseInsensitive},

@@ -9,10 +9,10 @@ import (
 func TestCompilerTestFileFilter(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
-		name		string
-		pattern		string
-		filename	string
-		included	bool
+		name     string
+		pattern  string
+		filename string
+		included bool
 	}{
 		{"unfiltered", "", "other.ts", true},
 		{"parentOnly", "TestLocal", "other.ts", true},

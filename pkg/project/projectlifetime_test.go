@@ -29,9 +29,9 @@ func TestProjectLifetime(t *testing.T) {
 				},
 				"include": ["src"]
 			}`,
-			"/home/projects/TS/p1/src/index.ts":	`import { x } from "./x";`,
-			"/home/projects/TS/p1/src/x.ts":	`export const x = 1;`,
-			"/home/projects/TS/p1/config.ts":	`let x = 1, y = 2;`,
+			"/home/projects/TS/p1/src/index.ts": `import { x } from "./x";`,
+			"/home/projects/TS/p1/src/x.ts":     `export const x = 1;`,
+			"/home/projects/TS/p1/config.ts":    `let x = 1, y = 2;`,
 			"/home/projects/TS/p2/tsconfig.json": `{
 				"compilerOptions": {
 					"noLib": true,
@@ -40,9 +40,9 @@ func TestProjectLifetime(t *testing.T) {
 				},
 				"include": ["src"]
 			}`,
-			"/home/projects/TS/p2/src/index.ts":	`import { x } from "./x";`,
-			"/home/projects/TS/p2/src/x.ts":	`export const x = 1;`,
-			"/home/projects/TS/p2/config.ts":	`let x = 1, y = 2;`,
+			"/home/projects/TS/p2/src/index.ts": `import { x } from "./x";`,
+			"/home/projects/TS/p2/src/x.ts":     `export const x = 1;`,
+			"/home/projects/TS/p2/config.ts":    `let x = 1, y = 2;`,
 			"/home/projects/TS/p3/tsconfig.json": `{
 				"compilerOptions": {
 					"noLib": true,
@@ -51,9 +51,9 @@ func TestProjectLifetime(t *testing.T) {
 				},
 				"include": ["src"]
 			}`,
-			"/home/projects/TS/p3/src/index.ts":	`import { x } from "./x";`,
-			"/home/projects/TS/p3/src/x.ts":	`export const x = 1;`,
-			"/home/projects/TS/p3/config.ts":	`let x = 1, y = 2;`,
+			"/home/projects/TS/p3/src/index.ts": `import { x } from "./x";`,
+			"/home/projects/TS/p3/src/x.ts":     `export const x = 1;`,
+			"/home/projects/TS/p3/config.ts":    `let x = 1, y = 2;`,
 		}
 		session, utils := projecttestutil.Setup(files)
 		snapshot := session.Snapshot()
@@ -109,15 +109,15 @@ func TestProjectLifetime(t *testing.T) {
 	t.Run("unrooted inferred projects", func(t *testing.T) {
 		t.Parallel()
 		files := map[string]any{
-			"/home/projects/TS/p1/src/index.ts":	`import { x } from "./x";`,
-			"/home/projects/TS/p1/src/x.ts":	`export const x = 1;`,
-			"/home/projects/TS/p1/config.ts":	`let x = 1, y = 2;`,
-			"/home/projects/TS/p2/src/index.ts":	`import { x } from "./x";`,
-			"/home/projects/TS/p2/src/x.ts":	`export const x = 1;`,
-			"/home/projects/TS/p2/config.ts":	`let x = 1, y = 2;`,
-			"/home/projects/TS/p3/src/index.ts":	`import { x } from "./x";`,
-			"/home/projects/TS/p3/src/x.ts":	`export const x = 1;`,
-			"/home/projects/TS/p3/config.ts":	`let x = 1, y = 2;`,
+			"/home/projects/TS/p1/src/index.ts": `import { x } from "./x";`,
+			"/home/projects/TS/p1/src/x.ts":     `export const x = 1;`,
+			"/home/projects/TS/p1/config.ts":    `let x = 1, y = 2;`,
+			"/home/projects/TS/p2/src/index.ts": `import { x } from "./x";`,
+			"/home/projects/TS/p2/src/x.ts":     `export const x = 1;`,
+			"/home/projects/TS/p2/config.ts":    `let x = 1, y = 2;`,
+			"/home/projects/TS/p3/src/index.ts": `import { x } from "./x";`,
+			"/home/projects/TS/p3/src/x.ts":     `export const x = 1;`,
+			"/home/projects/TS/p3/config.ts":    `let x = 1, y = 2;`,
 		}
 		session, _ := projecttestutil.Setup(files)
 		snapshot := session.Snapshot()
@@ -158,7 +158,7 @@ func TestProjectLifetime(t *testing.T) {
 	t.Run("file moves from inferred to configured project", func(t *testing.T) {
 		t.Parallel()
 		files := map[string]any{
-			"/home/projects/ts/foo.ts":	`export const foo = 1;`,
+			"/home/projects/ts/foo.ts": `export const foo = 1;`,
 			"/home/projects/ts/p1/tsconfig.json": `{
 				"compilerOptions": {
 					"noLib": true,
@@ -167,7 +167,7 @@ func TestProjectLifetime(t *testing.T) {
 				},
 				"include": ["main.ts"]
 			}`,
-			"/home/projects/ts/p1/main.ts":	`import { foo } from "../foo"; console.log(foo);`,
+			"/home/projects/ts/p1/main.ts": `import { foo } from "../foo"; console.log(foo);`,
 		}
 		session, _ := projecttestutil.Setup(files)
 
@@ -217,7 +217,7 @@ func TestProjectLifetime(t *testing.T) {
 				},
 				"include": ["src"]
 			}`,
-			"/home/projects/TS/p1/index.ts":	`export const x = 1;`,
+			"/home/projects/TS/p1/index.ts": `export const x = 1;`,
 		}
 		session, utils := projecttestutil.Setup(files)
 
@@ -257,12 +257,12 @@ func TestProjectLifetime(t *testing.T) {
 		// got a creation event for a file that retained the config, triggering a filename reload.
 		session.DidChangeWatchedFiles(context.Background(), []*lsproto.FileEvent{
 			{
-				Uri:	srcIndexUri,
-				Type:	lsproto.FileChangeTypeCreated,
+				Uri:  srcIndexUri,
+				Type: lsproto.FileChangeTypeCreated,
 			},
 			{
-				Uri:	indexUri,
-				Type:	lsproto.FileChangeTypeDeleted,
+				Uri:  indexUri,
+				Type: lsproto.FileChangeTypeDeleted,
 			},
 		})
 
@@ -303,7 +303,7 @@ func TestProjectLifetime(t *testing.T) {
 				"include": ["./app/**/*.ts"],
 				"exclude": ["**/.*/"]
 			}`,
-			"/home/projects/TS/monorepo/apps/web/app/existing.ts":	`export const existing = 1;`,
+			"/home/projects/TS/monorepo/apps/web/app/existing.ts": `export const existing = 1;`,
 		}
 		session, utils := projecttestutil.Setup(files)
 
@@ -363,8 +363,8 @@ func TestProjectLifetime(t *testing.T) {
 				},
 				"include": ["src"]
 			}`,
-			"/home/projects/TS/p1/src/index.ts":	`export const x = 1;`,
-			"/home/projects/TS/p1/src/other.ts":	`export const y = 2;`,
+			"/home/projects/TS/p1/src/index.ts": `export const x = 1;`,
+			"/home/projects/TS/p1/src/other.ts": `export const y = 2;`,
 		}
 		session, utils := projecttestutil.Setup(files)
 
@@ -391,12 +391,12 @@ func TestProjectLifetime(t *testing.T) {
 		oldTsconfigUri := lsproto.DocumentUri("file:///home/projects/TS/p1/src/tsconfig.json")
 		session.DidChangeWatchedFiles(context.Background(), []*lsproto.FileEvent{
 			{
-				Uri:	newTsconfigUri,
-				Type:	lsproto.FileChangeTypeCreated,
+				Uri:  newTsconfigUri,
+				Type: lsproto.FileChangeTypeCreated,
 			},
 			{
-				Uri:	oldTsconfigUri,
-				Type:	lsproto.FileChangeTypeDeleted,
+				Uri:  oldTsconfigUri,
+				Type: lsproto.FileChangeTypeDeleted,
 			},
 		})
 		session.WaitForBackgroundTasks()
@@ -435,8 +435,8 @@ func TestProjectLifetime(t *testing.T) {
 				},
 				"include": ["src"]
 			}`,
-			"/home/projects/TS/p1/src/index.ts":	``,
-			"/home/projects/TS/p1/src/x.ts":	`export const x = 1;`,
+			"/home/projects/TS/p1/src/index.ts": ``,
+			"/home/projects/TS/p1/src/x.ts":     `export const x = 1;`,
 		}
 		session, utils := projecttestutil.Setup(files)
 
@@ -464,12 +464,12 @@ func TestProjectLifetime(t *testing.T) {
 		// Send both events in a single batch
 		session.DidChangeWatchedFiles(context.Background(), []*lsproto.FileEvent{
 			{
-				Uri:	xUri,
-				Type:	lsproto.FileChangeTypeDeleted,
+				Uri:  xUri,
+				Type: lsproto.FileChangeTypeDeleted,
 			},
 			{
-				Uri:	lsproto.DocumentUri("file:///home/projects/TS/p1/src/y.ts"),
-				Type:	lsproto.FileChangeTypeCreated,
+				Uri:  lsproto.DocumentUri("file:///home/projects/TS/p1/src/y.ts"),
+				Type: lsproto.FileChangeTypeCreated,
 			},
 		})
 

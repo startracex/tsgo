@@ -18,89 +18,89 @@ import (
 type ParsingContext int
 
 const (
-	PCSourceElements		ParsingContext	= iota	// Elements in source file
-	PCBlockStatements					// Statements in block
-	PCSwitchClauses						// Clauses in switch statement
-	PCSwitchClauseStatements				// Statements in switch clause
-	PCTypeMembers						// Members in interface or type literal
-	PCClassMembers						// Members in class declaration
-	PCEnumMembers						// Members in enum declaration
-	PCHeritageClauseElement					// Elements in a heritage clause
-	PCVariableDeclarations					// Variable declarations in variable statement
-	PCObjectBindingElements					// Binding elements in object binding list
-	PCArrayBindingElements					// Binding elements in array binding list
-	PCArgumentExpressions					// Expressions in argument list
-	PCObjectLiteralMembers					// Members in object literal
-	PCJsxAttributes						// Attributes in jsx element
-	PCJsxChildren						// Things between opening and closing JSX tags
-	PCArrayLiteralMembers					// Members in array literal
-	PCParameters						// Parameters in parameter list
-	PCJSDocParameters					// JSDoc parameters in parameter list of JSDoc function type
-	PCRestProperties					// Property names in a rest type list
-	PCTypeParameters					// Type parameters in type parameter list
-	PCTypeArguments						// Type arguments in type argument list
-	PCTupleElementTypes					// Element types in tuple element type list
-	PCHeritageClauses					// Heritage clauses for a class or interface declaration.
-	PCImportOrExportSpecifiers				// Named import clause's import specifier list
-	PCImportAttributes					// Import attributes
-	PCJSDocComment						// Parsing via JSDocParser
-	PCCount							// Number of parsing contexts
+	PCSourceElements           ParsingContext = iota // Elements in source file
+	PCBlockStatements                                // Statements in block
+	PCSwitchClauses                                  // Clauses in switch statement
+	PCSwitchClauseStatements                         // Statements in switch clause
+	PCTypeMembers                                    // Members in interface or type literal
+	PCClassMembers                                   // Members in class declaration
+	PCEnumMembers                                    // Members in enum declaration
+	PCHeritageClauseElement                          // Elements in a heritage clause
+	PCVariableDeclarations                           // Variable declarations in variable statement
+	PCObjectBindingElements                          // Binding elements in object binding list
+	PCArrayBindingElements                           // Binding elements in array binding list
+	PCArgumentExpressions                            // Expressions in argument list
+	PCObjectLiteralMembers                           // Members in object literal
+	PCJsxAttributes                                  // Attributes in jsx element
+	PCJsxChildren                                    // Things between opening and closing JSX tags
+	PCArrayLiteralMembers                            // Members in array literal
+	PCParameters                                     // Parameters in parameter list
+	PCJSDocParameters                                // JSDoc parameters in parameter list of JSDoc function type
+	PCRestProperties                                 // Property names in a rest type list
+	PCTypeParameters                                 // Type parameters in type parameter list
+	PCTypeArguments                                  // Type arguments in type argument list
+	PCTupleElementTypes                              // Element types in tuple element type list
+	PCHeritageClauses                                // Heritage clauses for a class or interface declaration.
+	PCImportOrExportSpecifiers                       // Named import clause's import specifier list
+	PCImportAttributes                               // Import attributes
+	PCJSDocComment                                   // Parsing via JSDocParser
+	PCCount                                          // Number of parsing contexts
 )
 
 type ParsingContexts int
 
 type JSDocInfo struct {
-	parent	*ast.Node
-	jsDocs	[]*ast.Node
+	parent *ast.Node
+	jsDocs []*ast.Node
 }
 
 type jsdocScannerInfo uint8
 
 const (
-	jsdocScannerInfoHasJSDoc	jsdocScannerInfo	= 1 << iota
+	jsdocScannerInfoHasJSDoc jsdocScannerInfo = 1 << iota
 	jsdocScannerInfoHasDeprecated
 	jsdocScannerInfoHasSeeOrLink
 )
 
 type Parser struct {
-	scanner	*scanner.Scanner
-	factory	ast.NodeFactory
+	scanner *scanner.Scanner
+	factory ast.NodeFactory
 
-	opts		ast.SourceFileParseOptions
-	sourceText	string
+	opts       ast.SourceFileParseOptions
+	sourceText string
 
-	scriptKind		core.ScriptKind
-	languageVariant		core.LanguageVariant
-	diagnostics		[]*ast.Diagnostic
-	jsDiagnostics		[]*ast.Diagnostic
-	jsdocDiagnostics	[]*ast.Diagnostic
+	scriptKind       core.ScriptKind
+	languageVariant  core.LanguageVariant
+	diagnostics      []*ast.Diagnostic
+	jsDiagnostics    []*ast.Diagnostic
+	jsdocDiagnostics []*ast.Diagnostic
 
-	token				ast.Kind
-	sourceFlags			ast.NodeFlags
-	contextFlags			ast.NodeFlags
-	parsingContexts			ParsingContexts
-	statementHasAwaitIdentifier	bool
-	hasDeprecatedTag		bool
-	hasParseError			bool
+	token                       ast.Kind
+	sourceFlags                 ast.NodeFlags
+	contextFlags                ast.NodeFlags
+	parsingContexts             ParsingContexts
+	statementHasAwaitIdentifier bool
+	hasDeprecatedTag            bool
+	hasParseError               bool
 
-	identifierCount			int
-	notParenthesizedArrow		collections.Set[int]
-	nodeSliceArena			core.Arena[*ast.Node]
-	stringSliceArena		core.Arena[string]
-	jsdocInfos			[]JSDocInfo
-	possibleAwaitSpans		[]int
-	jsdocCommentsSpace		[]string
-	jsdocCommentRangesSpace		[]ast.CommentRange
-	jsdocTagCommentsSpace		[]string
-	jsdocTagCommentsPartsSpace	[]*ast.Node
-	reparseList			[]*ast.Node
+	identifierCount            int
+	notParenthesizedArrow      collections.Set[int]
+	nodeSliceArena             core.Arena[*ast.Node]
+	stringSliceArena           core.Arena[string]
+	jsdocInfos                 []JSDocInfo
+	possibleAwaitSpans         []int
+	jsdocCommentsSpace         []string
+	jsdocCommentRangesSpace    []ast.CommentRange
+	jsdocTagCommentsSpace      []string
+	jsdocTagCommentsPartsSpace []*ast.Node
+	reparseList                []*ast.Node
 
-	currentParent		*ast.Node
-	setParentFromContext	ast.Visitor
-	reparsedClones		[]*ast.Node
+	currentParent        *ast.Node
+	setParentFromContext ast.Visitor
+	reparsedClones       []*ast.Node
 
-	commonJSModuleIndicator		*ast.Node
-	jsdocHasCommonJSConstruct	bool
+	commonJSModuleIndicator   *ast.Node
+	jsdocHasCommonJSConstruct bool
 }
 
 func newParser() *Parser {
@@ -165,7 +165,7 @@ func (p *Parser) parseJSONText() *ast.SourceFile {
 		statements = p.newNodeList(core.NewTextRange(pos, p.nodePos()), nil)
 		eof = p.parseTokenNode()
 	} else {
-		var expressions any	// []*ast.Expression | *ast.Expression
+		var expressions any // []*ast.Expression | *ast.Expression
 
 		for p.token != ast.KindEndOfFile {
 			var expression *ast.Expression
@@ -248,7 +248,7 @@ func (p *Parser) validateJsonValue(sourceFile *ast.SourceFile, valueExpression *
 		return
 	case ast.KindPrefixUnaryExpression:
 		if valueExpression.AsPrefixUnaryExpression().Operator != ast.KindMinusToken || valueExpression.AsPrefixUnaryExpression().Operand.Kind != ast.KindNumericLiteral {
-			break	// not valid JSON syntax
+			break // not valid JSON syntax
 		}
 		return
 	case ast.KindObjectLiteralExpression:
@@ -341,30 +341,30 @@ func (p *Parser) parseErrorAtRange(loc core.TextRange, message *diagnostics.Mess
 }
 
 type ParserState struct {
-	scannerState			scanner.ScannerState
-	contextFlags			ast.NodeFlags
-	diagnosticsLen			int
-	jsDiagnosticsLen		int
-	jsdocInfosLen			int
-	reparsedClonesLen		int
-	statementHasAwaitIdentifier	bool
-	hasParseError			bool
-	commonJSModuleIndicator		*ast.Node
-	jsdocHasCommonJSConstruct	bool
+	scannerState                scanner.ScannerState
+	contextFlags                ast.NodeFlags
+	diagnosticsLen              int
+	jsDiagnosticsLen            int
+	jsdocInfosLen               int
+	reparsedClonesLen           int
+	statementHasAwaitIdentifier bool
+	hasParseError               bool
+	commonJSModuleIndicator     *ast.Node
+	jsdocHasCommonJSConstruct   bool
 }
 
 func (p *Parser) mark() ParserState {
 	return ParserState{
-		scannerState:			p.scanner.Mark(),
-		contextFlags:			p.contextFlags,
-		diagnosticsLen:			len(p.diagnostics),
-		jsDiagnosticsLen:		len(p.jsDiagnostics),
-		jsdocInfosLen:			len(p.jsdocInfos),
-		reparsedClonesLen:		len(p.reparsedClones),
-		statementHasAwaitIdentifier:	p.statementHasAwaitIdentifier,
-		hasParseError:			p.hasParseError,
-		commonJSModuleIndicator:	p.commonJSModuleIndicator,
-		jsdocHasCommonJSConstruct:	p.jsdocHasCommonJSConstruct,
+		scannerState:                p.scanner.Mark(),
+		contextFlags:                p.contextFlags,
+		diagnosticsLen:              len(p.diagnostics),
+		jsDiagnosticsLen:            len(p.jsDiagnostics),
+		jsdocInfosLen:               len(p.jsdocInfos),
+		reparsedClonesLen:           len(p.reparsedClones),
+		statementHasAwaitIdentifier: p.statementHasAwaitIdentifier,
+		hasParseError:               p.hasParseError,
+		commonJSModuleIndicator:     p.commonJSModuleIndicator,
+		jsdocHasCommonJSConstruct:   p.jsdocHasCommonJSConstruct,
 	}
 }
 
@@ -664,7 +664,7 @@ func (p *Parser) reparseTopLevelAwait(sourceFile *ast.SourceFile) *ast.Node {
 
 	result := p.factory.NewSourceFile(sourceFile.ParseOptions(), p.sourceText, p.newNodeList(sourceFile.Statements.Loc, statements), sourceFile.EndOfFileToken)
 	for _, s := range statements {
-		s.Parent = result.AsNode()	// force (re)set parent to reparsed source file
+		s.Parent = result.AsNode() // force (re)set parent to reparsed source file
 	}
 	return result
 }
@@ -906,7 +906,7 @@ func (p *Parser) isListElement(parsingContext ParsingContext, inErrorRecovery bo
 		return p.token == ast.KindOpenBracketToken || p.isLiteralPropertyName()
 	case PCObjectLiteralMembers:
 		switch p.token {
-		case ast.KindOpenBracketToken, ast.KindAsteriskToken, ast.KindDotDotDotToken, ast.KindDotToken:	// Not an object literal member, but don't want to close the object (see `tests/cases/fourslash/completionsDotInObjectLiteral.ts`)
+		case ast.KindOpenBracketToken, ast.KindAsteriskToken, ast.KindDotDotDotToken, ast.KindDotToken: // Not an object literal member, but don't want to close the object (see `tests/cases/fourslash/completionsDotInObjectLiteral.ts`)
 			return true
 		default:
 			return p.isLiteralPropertyName()
@@ -959,7 +959,7 @@ func (p *Parser) isListElement(parsingContext ParsingContext, inErrorRecovery bo
 			return false
 		}
 		if p.token == ast.KindStringLiteral {
-			return true	// For "arbitrary module namespace identifiers"
+			return true // For "arbitrary module namespace identifiers"
 		}
 		return tokenIsIdentifierOrKeyword(p.token)
 	case PCJsxAttributes:
@@ -1004,7 +1004,7 @@ func (p *Parser) isListTerminator(kind ParsingContext) bool {
 		return p.token == ast.KindCloseBracketToken
 	case PCJSDocParameters, PCParameters, PCRestProperties:
 		// Tokens other than ')' and ']' (the latter for index signatures) are here for better error recovery
-		return p.token == ast.KindCloseParenToken || p.token == ast.KindCloseBracketToken	/*|| token == ast.KindOpenBraceToken*/
+		return p.token == ast.KindCloseParenToken || p.token == ast.KindCloseBracketToken /*|| token == ast.KindOpenBraceToken*/
 	case PCTypeArguments:
 		// All other tokens should cause the type-argument to terminate except comma token
 		return p.token != ast.KindCommaToken
@@ -2367,11 +2367,11 @@ func (p *Parser) parseImportDeclarationOrImportEqualsDeclaration(pos int, jsdoc 
 	}
 	if identifier != nil && p.tokenAfterImportedIdentifierAllowsImportEqualsDeclaration() && phaseModifier != ast.KindDeferKeyword && phaseModifier != ast.KindSourceKeyword {
 		importEquals := p.checkJSSyntax(p.parseImportEqualsDeclaration(pos, jsdoc, modifiers, identifier, phaseModifier == ast.KindTypeKeyword))
-		p.statementHasAwaitIdentifier = saveHasAwaitIdentifier	// Import= declaration is always parsed in an Await context, no need to reparse
+		p.statementHasAwaitIdentifier = saveHasAwaitIdentifier // Import= declaration is always parsed in an Await context, no need to reparse
 		return importEquals
 	}
 	importClause := p.tryParseImportClause(identifier, afterImportPos, phaseModifier, false /*skipJSDocLeadingAsterisks*/)
-	p.statementHasAwaitIdentifier = saveHasAwaitIdentifier	// import clause is always parsed in an Await context
+	p.statementHasAwaitIdentifier = saveHasAwaitIdentifier // import clause is always parsed in an Await context
 	moduleSpecifier := p.parseModuleSpecifier()
 	attributes := p.tryParseImportAttributes()
 	p.parseSemicolon()
@@ -2803,7 +2803,20 @@ func (p *Parser) createUnionOrIntersectionTypeNode(operator ast.Kind, types *ast
 	}
 }
 
+func isContextualTypePrefixKeyword(token ast.Kind) bool {
+	switch token {
+	case ast.KindKeyOfKeyword, ast.KindUniqueKeyword, ast.KindReadonlyKeyword, ast.KindInferKeyword:
+		return true
+	}
+	return false
+}
+
 func (p *Parser) parseTypeOperatorOrHigher() *ast.TypeNode {
+	// A dot after a contextual type prefix starts a qualified name.
+	if isContextualTypePrefixKeyword(p.token) && p.lookAhead((*Parser).nextTokenIsDot) {
+		return p.doInContext(ast.NodeFlagsDisallowConditionalTypesContext, false, (*Parser).parsePostfixTypeOrHigher)
+	}
+
 	operator := p.token
 	switch operator {
 	case ast.KindKeyOfKeyword, ast.KindUniqueKeyword, ast.KindReadonlyKeyword:
@@ -3108,7 +3121,11 @@ func (p *Parser) newIdentifier(text string) *ast.Node {
 }
 
 func (p *Parser) createMissingIdentifier() *ast.Node {
-	return p.finishNode(p.newIdentifier(""), p.nodePos())
+	return p.createMissingIdentifierAt(p.nodePos())
+}
+
+func (p *Parser) createMissingIdentifierAt(pos int) *ast.Node {
+	return p.finishNodeWithEnd(p.newIdentifier(""), pos, pos)
 }
 
 func (p *Parser) parsePrivateIdentifier() *ast.Node {
@@ -3268,7 +3285,7 @@ func (p *Parser) nextIsStartOfMappedType() bool {
 func (p *Parser) parseMappedType() *ast.Node {
 	pos := p.nodePos()
 	p.parseExpected(ast.KindOpenBraceToken)
-	var readonlyToken *ast.Node	// ReadonlyKeyword | PlusToken | MinusToken
+	var readonlyToken *ast.Node // ReadonlyKeyword | PlusToken | MinusToken
 	if p.token == ast.KindReadonlyKeyword || p.token == ast.KindPlusToken || p.token == ast.KindMinusToken {
 		readonlyToken = p.parseTokenNode()
 		if readonlyToken.Kind != ast.KindReadonlyKeyword {
@@ -3282,7 +3299,7 @@ func (p *Parser) parseMappedType() *ast.Node {
 		nameType = p.parseType()
 	}
 	p.parseExpected(ast.KindCloseBracketToken)
-	var questionToken *ast.Node	// QuestionToken | PlusToken | MinusToken
+	var questionToken *ast.Node // QuestionToken | PlusToken | MinusToken
 	if p.token == ast.KindQuestionToken || p.token == ast.KindPlusToken || p.token == ast.KindMinusToken {
 		questionToken = p.parseTokenNode()
 		if questionToken.Kind != ast.KindQuestionToken {
@@ -3459,11 +3476,11 @@ func (p *Parser) parseParameterEx(inOuterAwaitContext bool, allowAmbiguity bool)
 	if p.token == ast.KindThisKeyword {
 		result := p.factory.NewParameterDeclaration(
 			modifiers,
-			nil,	/*dotDotDotToken*/
+			nil, /*dotDotDotToken*/
 			p.createIdentifier(true /*isIdentifier*/),
-			nil,	/*questionToken*/
+			nil, /*questionToken*/
 			p.parseTypeAnnotation(),
-			nil,	/*initializer*/
+			nil, /*initializer*/
 		)
 		if modifiers != nil {
 			p.parseErrorAtRange(modifiers.Nodes[0].Loc, diagnostics.Neither_decorators_nor_modifiers_may_be_applied_to_this_parameters)
@@ -4523,7 +4540,7 @@ func (p *Parser) parseParenthesizedArrowFunctionExpression(allowAmbiguity bool, 
 	// So we need just a bit of lookahead to ensure that it can only be a signature.
 	unwrappedType := returnType
 	for unwrappedType != nil && unwrappedType.Kind == ast.KindParenthesizedType {
-		unwrappedType = unwrappedType.Type()	// Skip parens if need be
+		unwrappedType = unwrappedType.Type() // Skip parens if need be
 	}
 	if !allowAmbiguity && p.token != ast.KindEqualsGreaterThanToken && p.token != ast.KindOpenBraceToken {
 		// Returning undefined here will cause our caller to rewind to where we started from.
@@ -4946,7 +4963,7 @@ func (p *Parser) parseJsxElementOrSelfClosingElementOrFragment(inExpressionConte
 			}
 		}
 		result = p.finishNode(p.factory.NewJsxElement(opening, children, closingElement), pos)
-		closingElement.Parent = result	// force reset parent pointers from possibly discarded parse result
+		closingElement.Parent = result // force reset parent pointers from possibly discarded parse result
 	case ast.KindJsxOpeningFragment:
 		result = p.finishNode(p.factory.NewJsxFragment(opening, p.parseJsxChildren(opening), p.parseJsxClosingFragment(inExpressionContext)), pos)
 	case ast.KindJsxSelfClosingElement:
@@ -5134,7 +5151,7 @@ func (p *Parser) parseJsxElementName() *ast.Expression {
 	// We only want to consider "this" as a primaryExpression
 	initialExpression := p.parseJsxTagName()
 	if ast.IsJsxNamespacedName(initialExpression) {
-		return initialExpression	// `a:b.c` is invalid syntax, don't even look for the `.` if we parse `a:b`, and let `parseAttribute` report "unexpected :" instead.
+		return initialExpression // `a:b.c` is invalid syntax, don't even look for the `.` if we parse `a:b`, and let `parseAttribute` report "unexpected :" instead.
 	}
 	expression := initialExpression
 	for p.parseOptional(ast.KindDotToken) {
@@ -5362,8 +5379,8 @@ func (p *Parser) parseLeftHandSideExpressionOrHigher() *ast.Expression {
 			expression = p.parseKeywordExpression()
 		} else if p.lookAhead((*Parser).nextTokenIsDot) {
 			// This is an 'import.*' metaproperty (i.e. 'import.meta')
-			p.nextToken()	// advance past the 'import'
-			p.nextToken()	// advance past the dot
+			p.nextToken() // advance past the 'import'
+			p.nextToken() // advance past the dot
 			expression = p.finishNode(p.factory.NewMetaProperty(ast.KindImportKeyword, p.parseImportMetaPropertyName()), pos)
 			if ast.IsImportPhaseMetaProperty(expression) {
 				if p.token == ast.KindOpenParenToken || p.token == ast.KindLessThanToken {
@@ -5407,10 +5424,19 @@ func (p *Parser) parseSuperExpression() *ast.Expression {
 		startPos := p.nodePos()
 		typeArguments := p.tryParseTypeArgumentsInExpression()
 		if typeArguments != nil {
-			p.parseErrorAt(startPos, p.nodePos(), diagnostics.X_super_may_not_use_type_arguments)
-			if !p.isTemplateStartOfTaggedTemplate() {
-				expression = p.finishNode(p.factory.NewExpressionWithTypeArguments(expression, typeArguments), pos)
+			if p.isTemplateStartOfTaggedTemplate() {
+				// A template following `super<...>` parses as a tagged template whose tag is a recovered
+				// `super.` property access. End the property access at `super` with a missing identifier
+				// at `startPos`, and place the type arguments on the tagged template so they stay inside
+				// the AST with non-overlapping ranges. Only the missing member access is reported, as for
+				// `super` followed by a template without type arguments.
+				p.parseErrorAtCurrentToken(diagnostics.X_super_must_be_followed_by_an_argument_list_or_member_access)
+				name := p.createMissingIdentifierAt(startPos)
+				access := p.finishNodeWithEnd(p.factory.NewPropertyAccessExpression(expression, nil /*questionDotToken*/, name, ast.NodeFlagsNone), pos, startPos)
+				return p.parseTaggedTemplateRest(pos, access, nil /*questionDotToken*/, typeArguments)
 			}
+			p.parseErrorAt(startPos, p.nodePos(), diagnostics.X_super_may_not_use_type_arguments)
+			expression = p.finishNode(p.factory.NewExpressionWithTypeArguments(expression, typeArguments), pos)
 		}
 	}
 	if p.token == ast.KindOpenParenToken || p.token == ast.KindDotToken || p.token == ast.KindOpenBracketToken {
@@ -6179,12 +6205,12 @@ func (p *Parser) scanClassMemberStart() bool {
 		// If it *is* a keyword, but not an accessor, check a little farther along
 		// to see if it should actually be parsed as a class member.
 		switch p.token {
-		case ast.KindOpenParenToken,	// Method declaration
-			ast.KindLessThanToken,		// Generic Method declaration
-			ast.KindExclamationToken,	// Non-null assertion on property name
-			ast.KindColonToken,		// Type Annotation for declaration
-			ast.KindEqualsToken,		// Initializer for declaration
-			ast.KindQuestionToken:		// Not valid, but permitted so that it gets caught later on.
+		case ast.KindOpenParenToken, // Method declaration
+			ast.KindLessThanToken,    // Generic Method declaration
+			ast.KindExclamationToken, // Non-null assertion on property name
+			ast.KindColonToken,       // Type Annotation for declaration
+			ast.KindEqualsToken,      // Initializer for declaration
+			ast.KindQuestionToken:    // Not valid, but permitted so that it gets caught later on.
 			return true
 		}
 		// Covers
@@ -6629,16 +6655,16 @@ func extractPragmas(commentRange ast.CommentRange, text string) []ast.Pragma {
 					break
 				}
 				args[argName] = ast.PragmaArgument{
-					Name:		argName,
-					Value:		value,
-					TextRange:	core.NewTextRange(commentRange.Pos()+pos+1, commentRange.Pos()+pos+1+len(value)),
+					Name:      argName,
+					Value:     value,
+					TextRange: core.NewTextRange(commentRange.Pos()+pos+1, commentRange.Pos()+pos+1+len(value)),
 				}
 				pos += len(value) + 2
 			}
 			return []ast.Pragma{{
-				CommentRange:	commentRange,
-				Name:		"reference",
-				Args:		args,
+				CommentRange: commentRange,
+				Name:         "reference",
+				Args:         args,
 			}}
 		}
 		if match(text, pos, "@") {
@@ -6648,8 +6674,8 @@ func extractPragmas(commentRange ast.CommentRange, text string) []ast.Pragma {
 				return nil
 			}
 			return []ast.Pragma{{
-				CommentRange:	commentRange,
-				Name:		pragmaName,
+				CommentRange: commentRange,
+				Name:         pragmaName,
 			}}
 		}
 	}
@@ -6681,14 +6707,14 @@ func extractPragmas(commentRange ast.CommentRange, text string) []ast.Pragma {
 				if argEnd != start {
 					args := make(map[string]ast.PragmaArgument, 1)
 					args["factory"] = ast.PragmaArgument{
-						Name:		"factory",
-						Value:		text[start:argEnd],
-						TextRange:	core.NewTextRange(commentRange.Pos()+start, commentRange.Pos()+argEnd),
+						Name:      "factory",
+						Value:     text[start:argEnd],
+						TextRange: core.NewTextRange(commentRange.Pos()+start, commentRange.Pos()+argEnd),
 					}
 					pragmas = append(pragmas, ast.Pragma{
-						CommentRange:	commentRange,
-						Name:		pragmaName,
-						Args:		args,
+						CommentRange: commentRange,
+						Name:         pragmaName,
+						Args:         args,
 					})
 				}
 			}
@@ -6790,22 +6816,22 @@ func (p *Parser) processPragmasIntoFields(context *ast.SourceFile) {
 					parsed = p.parseResolutionMode(resolutionMode.Value, resolutionMode.Pos(), resolutionMode.End())
 				}
 				context.TypeReferenceDirectives = append(context.TypeReferenceDirectives, &ast.FileReference{
-					TextRange:	types.TextRange,
-					FileName:	types.Value,
-					ResolutionMode:	parsed,
-					Preserve:	preserveOk && preserve.Value == "true",
+					TextRange:      types.TextRange,
+					FileName:       types.Value,
+					ResolutionMode: parsed,
+					Preserve:       preserveOk && preserve.Value == "true",
 				})
 			case libOk:
 				context.LibReferenceDirectives = append(context.LibReferenceDirectives, &ast.FileReference{
-					TextRange:	lib.TextRange,
-					FileName:	lib.Value,
-					Preserve:	preserveOk && preserve.Value == "true",
+					TextRange: lib.TextRange,
+					FileName:  lib.Value,
+					Preserve:  preserveOk && preserve.Value == "true",
 				})
 			case pathOk:
 				context.ReferencedFiles = append(context.ReferencedFiles, &ast.FileReference{
-					TextRange:	path.TextRange,
-					FileName:	path.Value,
-					Preserve:	preserveOk && preserve.Value == "true",
+					TextRange: path.TextRange,
+					FileName:  path.Value,
+					Preserve:  preserveOk && preserve.Value == "true",
 				})
 			default:
 				p.parseErrorAtRange(pragma.TextRange, diagnostics.Invalid_reference_directive_syntax)
@@ -6814,8 +6840,8 @@ func (p *Parser) processPragmasIntoFields(context *ast.SourceFile) {
 			// _last_ of either nocheck or check in a file is the "winner"
 			if context.CheckJsDirective == nil || pragma.TextRange.Pos() > context.CheckJsDirective.Range.Pos() {
 				context.CheckJsDirective = &ast.CheckJsDirective{
-					Enabled:	pragma.Name == "ts-check",
-					Range:		pragma.CommentRange,
+					Enabled: pragma.Name == "ts-check",
+					Range:   pragma.CommentRange,
 				}
 			}
 		case "jsx", "jsxfrag", "jsximportsource", "jsxruntime":

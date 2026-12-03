@@ -36,7 +36,7 @@ export declare var React: any;
 	defer done()
 	f.GoToFile(t, "bar.tsx")
 	f.VerifyCodeFixAll(t, fourslash.VerifyCodeFixAllOptions{
-		FixID:	"fixMissingImport",
+		FixID: "fixMissingImport",
 		NewFileContent: `import Foo from "./foo";
 
 export default function Bar(){

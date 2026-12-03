@@ -930,10 +930,10 @@ export function /*find*/bar() { }
 func TestFindAllRefsSpecialHandlingOfLocalness(t *testing.T) {
 	t.Parallel()
 	type testCase struct {
-		name		string
-		definition	string
-		usage		string
-		referenceTerm	string
+		name          string
+		definition    string
+		usage         string
+		referenceTerm string
 	}
 
 	for _, tc := range []testCase{
@@ -1116,10 +1116,10 @@ console.log(symbolA);
 func TestFindAllRefsDeclarationInOtherProject(t *testing.T) {
 	t.Parallel()
 	type testCase struct {
-		projectAlreadyLoaded			bool
-		disableReferencedProjectLoad		bool
-		disableSourceOfProjectReferenceRedirect	bool
-		dtsMapPresent				bool
+		projectAlreadyLoaded                    bool
+		disableReferencedProjectLoad            bool
+		disableSourceOfProjectReferenceRedirect bool
+		dtsMapPresent                           bool
 	}
 	// Pre-loaded = A file from project B is already open when FindAllRefs is invoked
 	// dRPL = Project A has disableReferencedProjectLoad
@@ -1129,22 +1129,22 @@ func TestFindAllRefsDeclarationInOtherProject(t *testing.T) {
 	//Pre-loaded |dRPL|dSOPRR|Map|     B state      | Notes        | B refs              | Notes
 	//-----------+----+------+- -+------------------+--------------+---------------------+---------------------------------------------------
 	for _, tc := range []testCase{
-		{true, true, true, true},	// Pre-loaded |              | index.ts, helper.ts | Via map and pre-loaded project
-		{true, true, true, false},	// Pre-loaded |              | lib/index.d.ts      | Even though project is loaded
-		{true, true, false, true},	// Pre-loaded |              | index.ts, helper.ts |
-		{true, true, false, false},	// Pre-loaded |              | index.ts, helper.ts |
-		{true, false, true, true},	// Pre-loaded |              | index.ts, helper.ts | Via map and pre-loaded project
-		{true, false, true, false},	// Pre-loaded |              | lib/index.d.ts      | Even though project is loaded
-		{true, false, false, true},	// Pre-loaded |              | index.ts, helper.ts |
-		{true, false, false, false},	// Pre-loaded |              | index.ts, helper.ts |
-		{false, true, true, true},	// Not loaded |              | lib/index.d.ts      | Even though map is present
-		{false, true, true, false},	// Not loaded |              | lib/index.d.ts      |
-		{false, true, false, true},	// Not loaded |              | index.ts            | But not helper.ts, which is not referenced from a
-		{false, true, false, false},	// Not loaded |              | index.ts            | But not helper.ts, which is not referenced from a
-		{false, false, true, true},	// Loaded     | Via map      | index.ts, helper.ts | Via map and newly loaded project
-		{false, false, true, false},	// Not loaded |              | lib/index.d.ts      |
-		{false, false, false, true},	// Loaded     | Via redirect | index.ts, helper.ts |
-		{false, false, false, false},	// Loaded     | Via redirect | index.ts, helper.ts |
+		{true, true, true, true},     // Pre-loaded |              | index.ts, helper.ts | Via map and pre-loaded project
+		{true, true, true, false},    // Pre-loaded |              | lib/index.d.ts      | Even though project is loaded
+		{true, true, false, true},    // Pre-loaded |              | index.ts, helper.ts |
+		{true, true, false, false},   // Pre-loaded |              | index.ts, helper.ts |
+		{true, false, true, true},    // Pre-loaded |              | index.ts, helper.ts | Via map and pre-loaded project
+		{true, false, true, false},   // Pre-loaded |              | lib/index.d.ts      | Even though project is loaded
+		{true, false, false, true},   // Pre-loaded |              | index.ts, helper.ts |
+		{true, false, false, false},  // Pre-loaded |              | index.ts, helper.ts |
+		{false, true, true, true},    // Not loaded |              | lib/index.d.ts      | Even though map is present
+		{false, true, true, false},   // Not loaded |              | lib/index.d.ts      |
+		{false, true, false, true},   // Not loaded |              | index.ts            | But not helper.ts, which is not referenced from a
+		{false, true, false, false},  // Not loaded |              | index.ts            | But not helper.ts, which is not referenced from a
+		{false, false, true, true},   // Loaded     | Via map      | index.ts, helper.ts | Via map and newly loaded project
+		{false, false, true, false},  // Not loaded |              | lib/index.d.ts      |
+		{false, false, false, true},  // Loaded     | Via redirect | index.ts, helper.ts |
+		{false, false, false, false}, // Loaded     | Via redirect | index.ts, helper.ts |
 	} {
 		subScenario := fmt.Sprintf(`Proj%sLoaded`, core.IfElse(tc.projectAlreadyLoaded, "Is", "IsNot")) +
 			`RefdProjLoadingIs` + core.IfElse(tc.disableReferencedProjectLoad, "Disabled", "Enabled") +

@@ -16,23 +16,23 @@ import (
 )
 
 type host struct {
-	orchestrator	*Orchestrator
-	host		compiler.CompilerHost
+	orchestrator *Orchestrator
+	host         compiler.CompilerHost
 
 	// Caches that last only for build cycle and then cleared out
-	extendedConfigCache	tsc.ExtendedConfigCache
-	sourceFiles		parseCache[ast.SourceFileParseOptions, *ast.SourceFile]
-	configTimes		collections.SyncMap[tspath.PathKey, time.Duration]
+	extendedConfigCache tsc.ExtendedConfigCache
+	sourceFiles         parseCache[ast.SourceFileParseOptions, *ast.SourceFile]
+	configTimes         collections.SyncMap[tspath.PathKey, time.Duration]
 
 	// caches that stay as long as they are needed
-	resolvedReferences	parseCache[tspath.PathKey, *tsoptions.ParsedCommandLine]
-	mTimes			*collections.SyncMap[tspath.PathKey, time.Time]
+	resolvedReferences parseCache[tspath.PathKey, *tsoptions.ParsedCommandLine]
+	mTimes             *collections.SyncMap[tspath.PathKey, time.Time]
 }
 
 var (
-	_	compiler.CompilerHost		= (*host)(nil)
-	_	incremental.BuildInfoReader	= (*host)(nil)
-	_	incremental.Host		= (*host)(nil)
+	_ compiler.CompilerHost       = (*host)(nil)
+	_ incremental.BuildInfoReader = (*host)(nil)
+	_ incremental.Host            = (*host)(nil)
 )
 
 func (h *host) FS() vfs.FS {

@@ -27,12 +27,12 @@ func (diagnosticCodeCollisionHandler) HandleRequest(ctx context.Context, method 
 		}
 		start := strings.Index(p.Content, "foo")
 		return contentmapper.TransformResult{
-			MappedOutput:	mappedOutput,
+			MappedOutput: mappedOutput,
 			Diagnostics: []contentmapper.Diagnostic{{
-				MessageText:	"Mapper diagnostic with a colliding code.",
-				Start:		start,
-				Length:		len("foo"),
-				Code:		diagnostics.Function_must_have_an_explicit_return_type_annotation_with_isolatedDeclarations.Code(),
+				MessageText: "Mapper diagnostic with a colliding code.",
+				Start:       start,
+				Length:      len("foo"),
+				Code:        diagnostics.Function_must_have_an_explicit_return_type_annotation_with_isolatedDeclarations.Code(),
 			}},
 		}, nil
 	default:

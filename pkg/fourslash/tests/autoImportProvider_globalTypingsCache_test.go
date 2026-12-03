@@ -35,23 +35,23 @@ BrowserRouter/**/`
 	defer done()
 	f.MarkTestAsStradaServer()
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: CompletionGlobalsInJSPlus(
 				[]fourslash.CompletionsExpectedItem{
 					&lsproto.CompletionItem{
-						Label:	"BrowserRouterFromDts",
+						Label: "BrowserRouterFromDts",
 						Data: &lsproto.CompletionItemData{
 							AutoImport: &lsproto.AutoImportFix{
 								ModuleSpecifier: "react-router-dom",
 							},
 						},
-						AdditionalTextEdits:	fourslash.AnyTextEdits,
-						SortText:		new(string(ls.SortTextAutoImportSuggestions)),
+						AdditionalTextEdits: fourslash.AnyTextEdits,
+						SortText:            new(string(ls.SortTextAutoImportSuggestions)),
 					},
 				}, false,
 			),

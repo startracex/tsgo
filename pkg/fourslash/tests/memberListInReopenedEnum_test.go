@@ -25,28 +25,28 @@ func TestMemberListInReopenedEnum(t *testing.T) {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "1", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"A",
-					Detail:	new("(enum member) E.A = 0"),
+					Label:  "A",
+					Detail: new("(enum member) E.A = 0"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"B",
-					Detail:	new("(enum member) E.B = 1"),
+					Label:  "B",
+					Detail: new("(enum member) E.B = 1"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"C",
-					Detail:	new("(enum member) E.C = 0"),
+					Label:  "C",
+					Detail: new("(enum member) E.C = 0"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"D",
-					Detail:	new("(enum member) E.D = 1"),
+					Label:  "D",
+					Detail: new("(enum member) E.D = 1"),
 				},
 			},
 		},

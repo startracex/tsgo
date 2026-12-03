@@ -13,25 +13,25 @@ import (
 )
 
 type fileIncludeData struct {
-	fileIncludeReasons	map[tspath.PathKey][]*FileIncludeReason
-	processingDiagnostics	[]*processingDiagnostic
+	fileIncludeReasons    map[tspath.PathKey][]*FileIncludeReason
+	processingDiagnostics []*processingDiagnostic
 }
 
 type includeProcessor struct {
-	reasonDiagnostics		collections.SyncMap[includeReasonDiagnosticKey, *ast.Diagnostic]
-	reasonToReferenceLocation	collections.SyncMap[*FileIncludeReason, *referenceFileLocation]
-	includeReasonToRelatedInfo	collections.SyncMap[*FileIncludeReason, *ast.Diagnostic]
-	redirectAndFileFormat		collections.SyncMap[tspath.PathKey, []*ast.Diagnostic]
-	computedDiagnostics		*ast.DiagnosticsCollection
-	computedDiagnosticsOnce		sync.Once
-	compilerOptionsSyntax		*ast.ObjectLiteralExpression
-	compilerOptionsSyntaxOnce	sync.Once
+	reasonDiagnostics          collections.SyncMap[includeReasonDiagnosticKey, *ast.Diagnostic]
+	reasonToReferenceLocation  collections.SyncMap[*FileIncludeReason, *referenceFileLocation]
+	includeReasonToRelatedInfo collections.SyncMap[*FileIncludeReason, *ast.Diagnostic]
+	redirectAndFileFormat      collections.SyncMap[tspath.PathKey, []*ast.Diagnostic]
+	computedDiagnostics        *ast.DiagnosticsCollection
+	computedDiagnosticsOnce    sync.Once
+	compilerOptionsSyntax      *ast.ObjectLiteralExpression
+	compilerOptionsSyntaxOnce  sync.Once
 }
 
 type includeReasonDiagnosticKey struct {
-	reason			*FileIncludeReason
-	relativeFileName	bool
-	relativeTo		tspath.RootedDirectoryPath
+	reason           *FileIncludeReason
+	relativeFileName bool
+	relativeTo       tspath.RootedDirectoryPath
 }
 
 func (i *includeProcessor) getDiagnostics(p *Program) *ast.DiagnosticsCollection {
@@ -67,22 +67,22 @@ func (i *fileIncludeData) addProcessingDiagnosticsForFileCasing(file tspath.Path
 		return r.isReferencedFile()
 	}) {
 		i.addProcessingDiagnostic(&processingDiagnostic{
-			kind:	processingDiagnosticKindExplainingFileInclude,
+			kind: processingDiagnosticKindExplainingFileInclude,
 			explanation: &includeExplainingDiagnostic{
-				file:			file,
-				diagnosticReason:	reason,
-				message:		diagnostics.Already_included_file_name_0_differs_from_file_name_1_only_in_casing,
-				args:			[]string{existingCasing, currentCasing},
+				file:             file,
+				diagnosticReason: reason,
+				message:          diagnostics.Already_included_file_name_0_differs_from_file_name_1_only_in_casing,
+				args:             []string{existingCasing, currentCasing},
 			},
 		})
 	} else {
 		i.addProcessingDiagnostic(&processingDiagnostic{
-			kind:	processingDiagnosticKindExplainingFileInclude,
+			kind: processingDiagnosticKindExplainingFileInclude,
 			explanation: &includeExplainingDiagnostic{
-				file:			file,
-				diagnosticReason:	reason,
-				message:		diagnostics.File_name_0_differs_from_already_included_file_name_1_only_in_casing,
-				args:			[]string{currentCasing, existingCasing},
+				file:             file,
+				diagnosticReason: reason,
+				message:          diagnostics.File_name_0_differs_from_already_included_file_name_1_only_in_casing,
+				args:             []string{currentCasing, existingCasing},
 			},
 		})
 	}

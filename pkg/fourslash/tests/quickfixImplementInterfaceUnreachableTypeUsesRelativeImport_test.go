@@ -27,8 +27,8 @@ class /*1*/X implements Foo {}`
 	defer done()
 	f.GoToMarker(t, "1")
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Implement interface 'Foo'",
-		NewFileContent:	``,
-		Index:		0,
+		Description:    "Implement interface 'Foo'",
+		NewFileContent: ``,
+		Index:          0,
 	})
 }

@@ -23,34 +23,34 @@ import (
 )
 
 type CompositeSymbolIdentity struct {
-	isConstructorNode	bool
-	symbolId		ast.SymbolId
-	nodeId			ast.NodeId
+	isConstructorNode bool
+	symbolId          ast.SymbolId
+	nodeId            ast.NodeId
 }
 
 type TrackedSymbolArgs struct {
-	symbol			*ast.Symbol
-	enclosingDeclaration	*ast.Node
-	meaning			ast.SymbolFlags
+	symbol               *ast.Symbol
+	enclosingDeclaration *ast.Node
+	meaning              ast.SymbolFlags
 }
 
 type SerializedTypeEntry struct {
-	node		*ast.Node
-	truncating	bool
-	addedLength	int
-	trackedSymbols	[]*TrackedSymbolArgs
+	node           *ast.Node
+	truncating     bool
+	addedLength    int
+	trackedSymbols []*TrackedSymbolArgs
 }
 
 type CompositeTypeCacheIdentity struct {
-	typeId			TypeId
-	flags			nodebuilder.Flags
-	internalFlags		nodebuilder.InternalFlags
-	inferTypeParameters	CacheHashKey
+	typeId              TypeId
+	flags               nodebuilder.Flags
+	internalFlags       nodebuilder.InternalFlags
+	inferTypeParameters CacheHashKey
 }
 
 type NodeBuilderLinks struct {
-	serializedTypes				map[CompositeTypeCacheIdentity]*SerializedTypeEntry	// Collection of types serialized at this location
-	fakeScopeForSignatureDeclaration	*string							// If present, this is a fake scope injected into an enclosing declaration chain.
+	serializedTypes                  map[CompositeTypeCacheIdentity]*SerializedTypeEntry // Collection of types serialized at this location
+	fakeScopeForSignatureDeclaration *string                                             // If present, this is a fake scope injected into an enclosing declaration chain.
 }
 
 type NodeBuilderSymbolLinks struct {
@@ -58,68 +58,68 @@ type NodeBuilderSymbolLinks struct {
 }
 
 type moduleSpecifierResult struct {
-	specifier		tspath.ModuleSpecifier
-	importAttributesType	*Type
+	specifier            tspath.ModuleSpecifier
+	importAttributesType *Type
 }
 
 type NodeBuilderContext struct {
-	host				Host
-	tracker				nodebuilder.SymbolTracker
-	approximateLength		int
-	maxTruncationLength		int
-	encounteredError		bool
-	truncating			bool
-	reportedDiagnostic		bool
-	flags				nodebuilder.Flags
-	internalFlags			nodebuilder.InternalFlags
-	depth				int
-	maxExpansionDepth		int	// -1 means no expansion, 0+ = verbosity levels
-	typeStack			[]*Type
-	canIncreaseExpansionDepth	bool
-	expansionTruncated		bool
-	enclosingDeclaration		*ast.Node
-	enclosingFile			*ast.SourceFile
-	inferTypeParameters		[]*Type
-	visitedTypes			collections.Set[TypeId]
-	symbolDepth			map[CompositeSymbolIdentity]int
-	trackedSymbols			[]*TrackedSymbolArgs
-	mapper				*TypeMapper
-	reverseMappedStack		[]*ast.Symbol
-	enclosingSymbolTypes		map[ast.SymbolId]*Type
-	suppressReportInferenceFallback	bool
-	remappedSymbolReferences	map[ast.SymbolId]*ast.Symbol
+	host                            Host
+	tracker                         nodebuilder.SymbolTracker
+	approximateLength               int
+	maxTruncationLength             int
+	encounteredError                bool
+	truncating                      bool
+	reportedDiagnostic              bool
+	flags                           nodebuilder.Flags
+	internalFlags                   nodebuilder.InternalFlags
+	depth                           int
+	maxExpansionDepth               int // -1 means no expansion, 0+ = verbosity levels
+	typeStack                       []*Type
+	canIncreaseExpansionDepth       bool
+	expansionTruncated              bool
+	enclosingDeclaration            *ast.Node
+	enclosingFile                   *ast.SourceFile
+	inferTypeParameters             []*Type
+	visitedTypes                    collections.Set[TypeId]
+	symbolDepth                     map[CompositeSymbolIdentity]int
+	trackedSymbols                  []*TrackedSymbolArgs
+	mapper                          *TypeMapper
+	reverseMappedStack              []*ast.Symbol
+	enclosingSymbolTypes            map[ast.SymbolId]*Type
+	suppressReportInferenceFallback bool
+	remappedSymbolReferences        map[ast.SymbolId]*ast.Symbol
 
 	// per signature scope state
-	typeParameterNames			collections.CopyOnWriteMap[TypeId, *ast.Identifier]
-	typeParameterNamesByText		collections.CopyOnWriteSet[string]
-	typeParameterNamesByTextNextNameCount	collections.CopyOnWriteMap[string, int]
-	typeParameterSymbolList			collections.CopyOnWriteSet[ast.SymbolId]
+	typeParameterNames                    collections.CopyOnWriteMap[TypeId, *ast.Identifier]
+	typeParameterNamesByText              collections.CopyOnWriteSet[string]
+	typeParameterNamesByTextNextNameCount collections.CopyOnWriteMap[string, int]
+	typeParameterSymbolList               collections.CopyOnWriteSet[ast.SymbolId]
 }
 
 type NodeBuilderImpl struct {
 	// host members
-	f	*ast.NodeFactory
-	ch	*Checker
-	e	*printer.EmitContext
-	pc	*pseudochecker.PseudoChecker
+	f  *ast.NodeFactory
+	ch *Checker
+	e  *printer.EmitContext
+	pc *pseudochecker.PseudoChecker
 
 	// cache
-	links		core.LinkStore[*ast.Node, NodeBuilderLinks]
-	symbolLinks	core.LinkStore[*ast.Symbol, NodeBuilderSymbolLinks]
+	links       core.LinkStore[*ast.Node, NodeBuilderLinks]
+	symbolLinks core.LinkStore[*ast.Symbol, NodeBuilderSymbolLinks]
 
 	// state
-	ctx	*NodeBuilderContext
+	ctx *NodeBuilderContext
 
 	// reusable visitor
-	cloneBindingNameVisitor	*ast.NodeVisitor
+	cloneBindingNameVisitor *ast.NodeVisitor
 
 	// symbols for synthesized identifiers, needed for e.g. inlay hints
-	idToSymbol	map[*ast.IdentifierNode]*ast.Symbol
+	idToSymbol map[*ast.IdentifierNode]*ast.Symbol
 }
 
 const (
-	defaultMaximumTruncationLength		= 160
-	noTruncationMaximumTruncationLength	= 1_000_000
+	defaultMaximumTruncationLength      = 160
+	noTruncationMaximumTruncationLength = 1_000_000
 )
 
 // Node builder utility functions
@@ -383,8 +383,8 @@ func (b *NodeBuilderImpl) mapToTypeNodes(list []*Type, isBareList bool) *ast.Nod
 
 	mayHaveNameCollisions := b.ctx.flags&nodebuilder.FlagsUseFullyQualifiedType == 0
 	type seenName struct {
-		t	*Type
-		i	int
+		t *Type
+		i int
 	}
 	var seenNames *collections.MultiMap[string, seenName]
 	if mayHaveNameCollisions {
@@ -408,7 +408,7 @@ func (b *NodeBuilderImpl) mapToTypeNodes(list []*Type, isBareList bool) *ast.Nod
 			}
 			break
 		}
-		b.ctx.approximateLength += 2	// Account for whitespace + separator
+		b.ctx.approximateLength += 2 // Account for whitespace + separator
 		typeNode := b.typeToTypeNode(t)
 		if typeNode != nil {
 			result = append(result, typeNode)
@@ -652,9 +652,9 @@ func (b *NodeBuilderImpl) symbolToEntityNameNode(symbol *ast.Symbol) *ast.Entity
 }
 
 func (b *NodeBuilderImpl) symbolToTypeNode(symbol *ast.Symbol, mask ast.SymbolFlags, typeArguments *ast.NodeList) *ast.TypeNode {
-	chain := b.lookupSymbolChain(symbol, mask, (b.ctx.flags&nodebuilder.FlagsUseAliasDefinedOutsideCurrentScope == 0))	// If we're using aliases outside the current scope, dont bother with the module
+	chain := b.lookupSymbolChain(symbol, mask, (b.ctx.flags&nodebuilder.FlagsUseAliasDefinedOutsideCurrentScope == 0)) // If we're using aliases outside the current scope, dont bother with the module
 	if len(chain) == 0 {
-		return nil	// TODO: shouldn't be possible, `lookupSymbolChain` should always at least return the input symbol and issue an error
+		return nil // TODO: shouldn't be possible, `lookupSymbolChain` should always at least return the input symbol and issue an error
 	}
 	isTypeOf := mask == ast.SymbolFlagsValue
 	if core.Some(chain[0].Declarations(), hasNonGlobalAugmentationExternalModuleSymbol) {
@@ -667,7 +667,7 @@ func (b *NodeBuilderImpl) symbolToTypeNode(symbol *ast.Symbol, mask ast.SymbolFl
 		if typeParameterNodes == nil {
 			typeParameterNodes = b.lookupTypeParameterNodes(chain, 0)
 		}
-		contextFile := ast.GetSourceFileOfNode(b.e.MostOriginal(b.ctx.enclosingDeclaration))	// TODO: Just use b.ctx.enclosingFile ? Or is the delayed lookup important for context moves?
+		contextFile := ast.GetSourceFileOfNode(b.e.MostOriginal(b.ctx.enclosingDeclaration)) // TODO: Just use b.ctx.enclosingFile ? Or is the delayed lookup important for context moves?
 		targetFile := ast.GetSourceFileOfModule(chain[0])
 		var specifierResult moduleSpecifierResult
 		var importModeOverride core.ResolutionMode
@@ -710,7 +710,7 @@ func (b *NodeBuilderImpl) symbolToTypeNode(symbol *ast.Symbol, mask ast.SymbolFl
 
 		attributes := b.createImportAttributesForModuleSpecifier(specifierResult, importModeOverride)
 		lit := b.f.NewLiteralTypeNode(b.newStringLiteral(specifierResult.specifier.AsString()))
-		b.ctx.approximateLength += len(specifierResult.specifier) + 10	// specifier + import("")
+		b.ctx.approximateLength += len(specifierResult.specifier) + 10 // specifier + import("")
 		if nonRootParts == nil || ast.IsEntityName(nonRootParts) {
 			if nonRootParts != nil {
 				// !!! TODO: smuggle type arguments out
@@ -731,7 +731,7 @@ func (b *NodeBuilderImpl) symbolToTypeNode(symbol *ast.Symbol, mask ast.SymbolFl
 
 	entityName := b.createAccessFromSymbolChain(chain, len(chain)-1, 0, typeArguments)
 	if ast.IsIndexedAccessTypeNode(entityName) {
-		return entityName	// Indexed accesses can never be `typeof`
+		return entityName // Indexed accesses can never be `typeof`
 	}
 	debug.Assert(ast.IsEntityName(entityName))
 	if isTypeOf {
@@ -905,7 +905,7 @@ func (b *NodeBuilderImpl) createExpressionFromSymbolChain(chain []*ast.Symbol, i
 		b.e.AddEmitFlags(expression, printer.EFNoAsciiEscaping)
 		b.setDisplayTypeArgumentsIfAny(expression, typeParameterNodes)
 	}
-	b.ctx.approximateLength += 2	// []
+	b.ctx.approximateLength += 2 // []
 	return b.f.NewElementAccessExpression(b.createExpressionFromSymbolChain(chain, index-1), nil, expression, ast.NodeFlagsNone)
 }
 
@@ -985,7 +985,7 @@ func (b *NodeBuilderImpl) getNameOfSymbolAsWritten(symbol *ast.Symbol) string {
 		return "default"
 	}
 	if len(symbol.Declarations()) > 0 {
-		name := core.FirstNonNil(symbol.Declarations(), ast.GetNameOfDeclaration)	// Try using a declaration with a name, first
+		name := core.FirstNonNil(symbol.Declarations(), ast.GetNameOfDeclaration) // Try using a declaration with a name, first
 		if name != nil {
 			// !!! TODO: JS Object.defineProperty declarations
 			// if ast.IsCallExpression(declaration) && ast.IsBindableObjectDefinePropertyCall(declaration) {
@@ -1001,7 +1001,7 @@ func (b *NodeBuilderImpl) getNameOfSymbolAsWritten(symbol *ast.Symbol) string {
 			}
 			return scanner.DeclarationNameToString(name)
 		}
-		declaration := symbol.Declarations()[0]	// Declaration may be nameless, but we'll try anyway
+		declaration := symbol.Declarations()[0] // Declaration may be nameless, but we'll try anyway
 		if declaration.Parent != nil && declaration.Parent.Kind == ast.KindVariableDeclaration {
 			return scanner.DeclarationNameToString(declaration.Parent.AsVariableDeclaration().Name())
 		}
@@ -1079,8 +1079,8 @@ func (b *NodeBuilderImpl) lookupSymbolChainWorker(symbol *ast.Symbol, meaning as
 }
 
 type sortedSymbolNamePair struct {
-	sym	*ast.Symbol
-	name	string
+	sym  *ast.Symbol
+	name string
 }
 
 /** @param endOfChain Set to false for recursive calls; non-recursive calls should always output something. */
@@ -1166,7 +1166,7 @@ func (b_ *NodeBuilderImpl) sortByBestName(a sortedSymbolNamePair, b sortedSymbol
 		// A is relative, B is non-relative: prefer B
 		return 1
 	}
-	return b_.ch.compareSymbols(a.sym, b.sym)	// must sort symbols for stable ordering
+	return b_.ch.compareSymbols(a.sym, b.sym) // must sort symbols for stable ordering
 }
 
 func canHaveModuleSpecifier(node *ast.Node) bool {
@@ -1320,13 +1320,13 @@ func (b *NodeBuilderImpl) getSpecifierForModuleSymbol(symbol *ast.Symbol, overri
 		contextFile,
 		host,
 		modulespecifiers.UserPreferences{
-			ImportModuleSpecifierPreference:	specifierPref,
-			ImportModuleSpecifierEnding:		endingPref,
+			ImportModuleSpecifierPreference: specifierPref,
+			ImportModuleSpecifierEnding:     endingPref,
 		},
 		modulespecifiers.ModuleSpecifierOptions{
 			OverrideImportMode: overrideImportMode,
 		},
-		false,	/*forAutoImports*/
+		false, /*forAutoImports*/
 	)
 	debug.Assert(len(moduleSpecifiersResult.Specifiers) > 0)
 	result = moduleSpecifierResult{specifier: moduleSpecifiersResult.Specifiers[0]}
@@ -1388,7 +1388,7 @@ func (b *NodeBuilderImpl) createImportAttributesForModuleSpecifier(result module
 	if importModeOverride != core.ResolutionModeNone {
 		resolutionMode = core.IfElse(importModeOverride == core.ResolutionModeESM, "import", "require")
 		attributes = append(attributes, b.f.NewImportAttribute(b.newStringLiteral("resolution-mode"), b.newStringLiteral(resolutionMode)))
-		b.ctx.approximateLength += len("resolution-mode") + len(resolutionMode) + 6	// `"resolution-mode": "value"`
+		b.ctx.approximateLength += len("resolution-mode") + len(resolutionMode) + 6 // `"resolution-mode": "value"`
 	}
 	for _, property := range properties {
 		name := property.Name()
@@ -1405,18 +1405,18 @@ func (b *NodeBuilderImpl) createImportAttributesForModuleSpecifier(result module
 			b.ctx.approximateLength += 2
 		}
 		attributes = append(attributes, b.f.NewImportAttribute(nameNode, b.newStringLiteral(value)))
-		b.ctx.approximateLength += len(name) + len(value) + 4	// `name: "value"`
+		b.ctx.approximateLength += len(name) + len(value) + 4 // `name: "value"`
 	}
 	if len(attributes) == 0 {
 		return nil
 	}
-	b.ctx.approximateLength += 16 + 2*(len(attributes)-1)	// `, { with: { , ... , } }`
+	b.ctx.approximateLength += 16 + 2*(len(attributes)-1) // `, { with: { , ... , } }`
 	return b.f.NewImportAttributes(ast.KindWithKeyword, b.f.NewNodeList(attributes), false)
 }
 
 func (b *NodeBuilderImpl) typeParameterToDeclarationWithConstraint(typeParameter *Type, constraintNode *ast.TypeNode) *ast.TypeParameterDeclarationNode {
 	restoreFlags := b.saveRestoreFlags()
-	b.ctx.flags &^= nodebuilder.FlagsWriteTypeParametersInQualifiedName	// Avoids potential infinite loop when building for a claimspace with a generic
+	b.ctx.flags &^= nodebuilder.FlagsWriteTypeParametersInQualifiedName // Avoids potential infinite loop when building for a claimspace with a generic
 	modifiers := ast.CreateModifiersFromModifierFlags(b.ch.getTypeParameterModifiers(typeParameter), b.f.NewModifier)
 	var modifiersList *ast.ModifierList
 	if len(modifiers) > 0 {
@@ -1433,7 +1433,7 @@ func (b *NodeBuilderImpl) typeParameterToDeclarationWithConstraint(typeParameter
 		modifiersList,
 		name.AsNode(),
 		constraintNode,
-		nil,	// expression
+		nil, // expression
 		defaultParameterDeclarationNode,
 	)
 }
@@ -1453,7 +1453,7 @@ func (b *NodeBuilderImpl) setTextRange(range_ *ast.Node, location *ast.Node) *as
 	}
 	if !ast.NodeIsSynthesized(range_) || (range_.Flags&ast.NodeFlagsSynthesized == 0) || b.ctx.enclosingFile == nil || b.ctx.enclosingFile != ast.GetSourceFileOfNode(b.e.MostOriginal(range_)) {
 		original := range_
-		range_ = range_.Clone(b.f)	// if `range` is synthesized or originates in another file, copy it so it definitely has synthetic positions
+		range_ = range_.Clone(b.f) // if `range` is synthesized or originates in another file, copy it so it definitely has synthetic positions
 		range_.Loc = core.NewTextRange(-1, -1)
 		if symbol, ok := b.idToSymbol[original]; ok {
 			b.idToSymbol[range_] = symbol
@@ -1711,7 +1711,7 @@ func (b *NodeBuilderImpl) symbolToTypeParameterDeclarations(symbol *ast.Symbol) 
 
 func (b *NodeBuilderImpl) typeParametersToTypeParameterDeclarations(symbol *ast.Symbol) []*ast.Node {
 	targetSymbol := b.ch.getTargetSymbol(symbol)
-	if targetSymbol.Flags()&(ast.SymbolFlagsClass|ast.SymbolFlagsInterface|ast.SymbolFlagsAlias) != 0 {
+	if targetSymbol.Flags()&(ast.SymbolFlagsClass|ast.SymbolFlagsInterface|ast.SymbolFlagsTypeAlias) != 0 {
 		var results []*ast.Node
 		params := b.ch.getLocalTypeParametersOfClassOrInterfaceOrTypeAlias(symbol)
 		for _, param := range params {
@@ -1812,7 +1812,7 @@ func (b *NodeBuilderImpl) cloneBindingName(node *ast.Node) *ast.Node {
 			bindingElement.DotDotDotToken,
 			bindingElement.PropertyName,
 			bindingElement.Name(),
-			nil,	// remove initializer
+			nil, // remove initializer
 		)
 	}
 
@@ -1872,9 +1872,9 @@ func (b *NodeBuilderImpl) typePredicateToTypePredicateNodeHelper(typePredicate *
 }
 
 type SignatureToSignatureDeclarationOptions struct {
-	modifiers	[]*ast.Node
-	name		*ast.PropertyName
-	questionToken	*ast.Node
+	modifiers     []*ast.Node
+	name          *ast.PropertyName
+	questionToken *ast.Node
 }
 
 func (b *NodeBuilderImpl) signatureToSignatureDeclarationHelper(signature *Signature, kind ast.Kind, options *SignatureToSignatureDeclarationOptions) *ast.Node {
@@ -2113,7 +2113,7 @@ func (b *NodeBuilderImpl) serializeReturnTypeForSignature(signature *Signature, 
 	suppressAny := b.ctx.flags&nodebuilder.FlagsSuppressAnyReturnType != 0
 	restoreFlags := b.saveRestoreFlags()
 	if suppressAny {
-		b.ctx.flags &^= nodebuilder.FlagsSuppressAnyReturnType	// suppress only toplevel `any`s
+		b.ctx.flags &^= nodebuilder.FlagsSuppressAnyReturnType // suppress only toplevel `any`s
 	}
 	var returnTypeNode *ast.Node
 
@@ -2467,7 +2467,7 @@ func (b *NodeBuilderImpl) trackComputedName(accessExpression *ast.Node, enclosin
 type propertyNameNodeKind int
 
 const (
-	propertyNameNodeKindIdentifier	propertyNameNodeKind	= iota
+	propertyNameNodeKindIdentifier propertyNameNodeKind = iota
 	propertyNameNodeKindNumericLiteral
 	propertyNameNodeKindStringLiteral
 )
@@ -2695,8 +2695,8 @@ func (b *NodeBuilderImpl) addPropertyToElementList(propertySymbol *ast.Symbol, t
 		}), SignatureKindCall)
 		for _, signature := range signatures {
 			methodDeclaration := b.signatureToSignatureDeclarationHelper(signature, ast.KindMethodSignature, &SignatureToSignatureDeclarationOptions{
-				name:		propertyName,
-				questionToken:	optionalToken,
+				name:          propertyName,
+				questionToken: optionalToken,
 			})
 			b.setCommentRange(methodDeclaration, core.Coalesce(signature.declaration, propertySymbol.ValueDeclaration()))
 			typeElements = append(typeElements, methodDeclaration)
@@ -2904,8 +2904,8 @@ func (b *NodeBuilderImpl) shouldWriteTypeOfFunctionSymbol(symbol *ast.Symbol, ty
 			symbol = b.ch.getMergedSymbol(symbol.ValueDeclaration().Parent.Symbol())
 		}
 		// typeof is allowed only for static/non local functions
-		return (b.ctx.flags&nodebuilder.FlagsUseTypeOfFunction != 0 || b.ctx.visitedTypes.Has(typeId)) &&	// it is type of the symbol uses itself recursively
-			(b.ctx.flags&nodebuilder.FlagsUseStructuralFallback == 0 || b.ch.IsValueSymbolAccessible(symbol, b.ctx.enclosingDeclaration)), symbol	// And the build is going to succeed without visibility error or there is no structural fallback allowed
+		return (b.ctx.flags&nodebuilder.FlagsUseTypeOfFunction != 0 || b.ctx.visitedTypes.Has(typeId)) && // it is type of the symbol uses itself recursively
+			(b.ctx.flags&nodebuilder.FlagsUseStructuralFallback == 0 || b.ch.IsValueSymbolAccessible(symbol, b.ctx.enclosingDeclaration)), symbol // And the build is going to succeed without visibility error or there is no structural fallback allowed
 	}
 	return false, symbol
 }
@@ -3183,7 +3183,7 @@ func (b *NodeBuilderImpl) typeReferenceToTypeNode(t *Type) *ast.TypeNode {
 				// Find group of type arguments for type parameters with the same declaring container.
 				start := i
 				parent := b.getParentSymbolOfTypeParameter(outerTypeParameters[i].AsTypeParameter())
-				for ok := true; ok; ok = i < length && b.getParentSymbolOfTypeParameter(outerTypeParameters[i].AsTypeParameter()) == parent {	// do-while loop
+				for ok := true; ok; ok = i < length && b.getParentSymbolOfTypeParameter(outerTypeParameters[i].AsTypeParameter()) == parent { // do-while loop
 					i++
 				}
 				// When type parameters are their own type arguments for the whole group (i.e. we have
@@ -3279,9 +3279,9 @@ func (b *NodeBuilderImpl) visitAndTransformType(t *Type, transform func(b *NodeB
 	// of types allows us to catch circular references to instantiations of the same anonymous type
 
 	key := CompositeTypeCacheIdentity{
-		typeId:		typeId,
-		flags:		b.ctx.flags,
-		internalFlags:	b.ctx.internalFlags,
+		typeId:        typeId,
+		flags:         b.ctx.flags,
+		internalFlags: b.ctx.internalFlags,
 	}
 	if len(b.ctx.inferTypeParameters) != 0 {
 		key.inferTypeParameters = getTypeListKey(b.ctx.inferTypeParameters)
@@ -3340,10 +3340,10 @@ func (b *NodeBuilderImpl) visitAndTransformType(t *Type, transform func(b *NodeB
 			links.serializedTypes = make(map[CompositeTypeCacheIdentity]*SerializedTypeEntry)
 		}
 		links.serializedTypes[key] = &SerializedTypeEntry{
-			node:		result,
-			truncating:	b.ctx.truncating,
-			addedLength:	addedLength,
-			trackedSymbols:	b.ctx.trackedSymbols,
+			node:           result,
+			truncating:     b.ctx.truncating,
+			addedLength:    addedLength,
+			trackedSymbols: b.ctx.trackedSymbols,
 		}
 	}
 	b.ctx.visitedTypes.Delete(typeId)

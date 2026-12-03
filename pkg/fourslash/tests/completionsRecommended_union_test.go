@@ -21,31 +21,31 @@ const e2: E | E2 = /*b*/`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "a", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"E",
-					Preselect:	new(true),
+					Label:     "E",
+					Preselect: new(true),
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, "b", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"E",
-					Preselect:	new(true),
+					Label:     "E",
+					Preselect: new(true),
 				},
 				&lsproto.CompletionItem{
 					Label: "E2",

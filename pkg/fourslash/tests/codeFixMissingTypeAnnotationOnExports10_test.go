@@ -19,7 +19,7 @@ export default foo();`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Extract default export to variable",
+		Description: "Extract default export to variable",
 		NewFileContent: `function foo() {
     return { x: 1, y: 1 };
 }
@@ -28,6 +28,6 @@ const _default_1: {
     y: number;
 } = foo();
 export default _default_1;`,
-		Index:	0,
+		Index: 0,
 	})
 }

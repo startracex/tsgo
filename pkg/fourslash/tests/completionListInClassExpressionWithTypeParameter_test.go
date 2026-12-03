@@ -22,10 +22,10 @@ func TestCompletionListInClassExpressionWithTypeParameter(t *testing.T) {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "0", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Excludes: []string{
@@ -34,17 +34,17 @@ func TestCompletionListInClassExpressionWithTypeParameter(t *testing.T) {
 		},
 	})
 	f.VerifyCompletions(t, []string{"0Type", "1"}, &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"TypeParam",
-					Detail:	new("(type parameter) TypeParam in myClass<TypeParam>"),
-					Kind:	new(lsproto.CompletionItemKindProperty),
+					Label:  "TypeParam",
+					Detail: new("(type parameter) TypeParam in myClass<TypeParam>"),
+					Kind:   new(lsproto.CompletionItemKindProperty),
 				},
 			},
 		},

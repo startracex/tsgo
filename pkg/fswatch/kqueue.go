@@ -88,23 +88,23 @@ import (
 func openForEvents(path string) (int, error) {
 	flags := unix.O_RDONLY
 	if runtime.GOOS == "darwin" {
-		flags = 0x8000	// O_EVTONLY, darwin-only
+		flags = 0x8000 // O_EVTONLY, darwin-only
 	}
 	return unix.Open(path, flags, 0)
 }
 
 // dirEntry tracks a watched path for kqueue's fd↔path mapping.
 type dirEntry struct {
-	path		string
-	watchPath	string
-	isDir		bool
-	state		any	// owns the current open fd, or nil after it is closed
-	identity	kqueueIdentity
+	path      string
+	watchPath string
+	isDir     bool
+	state     any // owns the current open fd, or nil after it is closed
+	identity  kqueueIdentity
 }
 
 type kqueueIdentity struct {
-	device	uint64
-	inode	uint64
+	device uint64
+	inode  uint64
 }
 
 // The native device number type differs across kqueue platforms.
@@ -118,9 +118,9 @@ const kqueueVnodeFflags = unix.NOTE_DELETE | unix.NOTE_WRITE | unix.NOTE_EXTEND 
 
 // kqueueSubscription.
 type kqueueSubscription struct {
-	dirWatch	*dirWatch
-	path		string
-	entries		map[string]*dirEntry
+	dirWatch *dirWatch
+	path     string
+	entries  map[string]*dirEntry
 }
 
 // kqueueBackend. It embeds treeReaderBackend (via Go
@@ -128,21 +128,21 @@ type kqueueSubscription struct {
 type kqueueBackend struct {
 	watcherBase
 
-	mu	sync.Mutex	// local lock for kqueue-specific maps
-	kq	int
+	mu sync.Mutex // local lock for kqueue-specific maps
+	kq int
 	// pipeFDs[0] is read in the Start goroutine only. pipeFDs[1] is written
 	// by Shutdown (any goroutine) to wake the loop, so it lives in
 	// pipeWriteFD as an atomic with a sentinel of -1 once closed.
-	pipeFDs		[2]int
-	pipeWriteFD	atomic.Int32
-	subsByPath	map[string][]*kqueueSubscription	// multimap<path, sub>
-	fdToEntry	map[int]*dirEntry
-	entriesByWatch	map[*dirWatch]map[string]*dirEntry
-	endedSignal	chan struct{}
+	pipeFDs        [2]int
+	pipeWriteFD    atomic.Int32
+	subsByPath     map[string][]*kqueueSubscription // multimap<path, sub>
+	fdToEntry      map[int]*dirEntry
+	entriesByWatch map[*dirWatch]map[string]*dirEntry
+	endedSignal    chan struct{}
 
 	// Persistent buffer reused across event batches. Only accessed
 	// from the start goroutine, so no synchronization needed.
-	watchersTouched	map[*dirWatch]struct{}
+	watchersTouched map[*dirWatch]struct{}
 }
 
 func init() {
@@ -151,13 +151,13 @@ func init() {
 
 func newKqueueBackend() *kqueueBackend {
 	b := &kqueueBackend{
-		kq:			-1,
-		pipeFDs:		[2]int{-1, -1},
-		subsByPath:		map[string][]*kqueueSubscription{},
-		fdToEntry:		map[int]*dirEntry{},
-		entriesByWatch:		map[*dirWatch]map[string]*dirEntry{},
-		endedSignal:		make(chan struct{}),
-		watchersTouched:	make(map[*dirWatch]struct{}),
+		kq:              -1,
+		pipeFDs:         [2]int{-1, -1},
+		subsByPath:      map[string][]*kqueueSubscription{},
+		fdToEntry:       map[int]*dirEntry{},
+		entriesByWatch:  map[*dirWatch]map[string]*dirEntry{},
+		endedSignal:     make(chan struct{}),
+		watchersTouched: make(map[*dirWatch]struct{}),
 	}
 	b.pipeWriteFD.Store(-1)
 	b.watcherBase.init(b)
@@ -466,8 +466,8 @@ func (b *kqueueBackend) subscribe(w *dirWatch) error {
 			if path == w.dir {
 				b.cleanupEntriesLocked(entries)
 				return &dirWatchError{
-					err:		fmt.Errorf("error watching %s: %w", w.dir, err),
-					dirWatch:	w,
+					err:      fmt.Errorf("error watching %s: %w", w.dir, err),
+					dirWatch: w,
 				}
 			}
 			delete(entries, path)
@@ -535,8 +535,8 @@ func (b *kqueueBackend) compareDir(_ int, path string, touched map[*dirWatch]str
 
 	dirStart := path + string(filepath.Separator)
 	type diskSnapshot struct {
-		entries			[]os.DirEntry
-		currentDisplayPaths	map[string]struct{}
+		entries             []os.DirEntry
+		currentDisplayPaths map[string]struct{}
 	}
 	snapshots := map[string]diskSnapshot{}
 
@@ -637,7 +637,7 @@ func (b *kqueueBackend) compareDir(_ int, path string, touched map[*dirWatch]str
 			if ent.IsDir() && sub.dirWatch.recursive {
 				_ = walkDir(fullWatchPath, true, func(p string, pIsDir bool) error {
 					if p == fullWatchPath {
-						return nil	// already handled above
+						return nil // already handled above
 					}
 					displayPath := sub.dirWatch.displayPath(p)
 					entry := &dirEntry{path: displayPath, watchPath: p, isDir: pIsDir}

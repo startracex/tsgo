@@ -20,28 +20,28 @@ x.p = "[|/**/|]";`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"x",
+					Label: "x",
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"x",
-							Range:		f.Ranges()[0].LSRange,
+							NewText: "x",
+							Range:   f.Ranges()[0].LSRange,
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"y",
+					Label: "y",
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"y",
-							Range:		f.Ranges()[0].LSRange,
+							NewText: "y",
+							Range:   f.Ranges()[0].LSRange,
 						},
 					},
 				},

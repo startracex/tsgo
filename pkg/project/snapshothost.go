@@ -18,24 +18,24 @@ import (
 
 // SnapshotHost owns the services shared by a collection of immutable snapshots.
 type SnapshotHost struct {
-	options		*SessionOptions
-	caseSensitivity	tspath.CaseSensitivity
-	fs		vfs.FS
+	options         *SessionOptions
+	caseSensitivity tspath.CaseSensitivity
+	fs              vfs.FS
 
-	parseCache		*ParseCache
-	contentMappedParseCache	*ContentMappedParseCache
-	extendedConfigCache	*ExtendedConfigCache
-	programCounter		*programCounter
-	contentMapperHost	contentmapper.Host
+	parseCache              *ParseCache
+	contentMappedParseCache *ContentMappedParseCache
+	extendedConfigCache     *ExtendedConfigCache
+	programCounter          *programCounter
+	contentMapperHost       contentmapper.Host
 
-	snapshotID	atomic.Uint64
+	snapshotID atomic.Uint64
 }
 
 type SourceFileLease struct {
-	cache		*ParseCache
-	key		ParseCacheKey
-	sourceFile	*ast.SourceFile
-	releaseOnce	sync.Once
+	cache       *ParseCache
+	key         ParseCacheKey
+	sourceFile  *ast.SourceFile
+	releaseOnce sync.Once
 }
 
 func (l *SourceFileLease) SourceFile() *ast.SourceFile {
@@ -56,9 +56,9 @@ func (s *SnapshotHost) AcquireSourceFile(options ast.SourceFileParseOptions, tex
 	fileHandle := NewCachedFileHandle(options.FileName, text)
 	key := NewParseCacheKey(options, fileHandle.Hash(), scriptKind)
 	return &SourceFileLease{
-		cache:		s.parseCache,
-		key:		key,
-		sourceFile:	s.parseCache.Acquire(key, fileHandle),
+		cache:      s.parseCache,
+		key:        key,
+		sourceFile: s.parseCache.Acquire(key, fileHandle),
 	}
 }
 
@@ -68,9 +68,9 @@ func (s *SnapshotHost) AcquireExistingSourceFile(key ParseCacheKey) *SourceFileL
 		return nil
 	}
 	return &SourceFileLease{
-		cache:		s.parseCache,
-		key:		key,
-		sourceFile:	sourceFile,
+		cache:      s.parseCache,
+		key:        key,
+		sourceFile: sourceFile,
 	}
 }
 
@@ -85,14 +85,14 @@ func NewSnapshotHost(init *SessionInit) *SnapshotHost {
 	}
 
 	return &SnapshotHost{
-		options:			init.Options,
-		caseSensitivity:		init.FS.CaseSensitivity(),
-		fs:				init.FS,
-		parseCache:			parseCache,
-		contentMappedParseCache:	contentMappedParseCache,
-		extendedConfigCache:		NewExtendedConfigCache(),
-		programCounter:			&programCounter{},
-		contentMapperHost:		newContentMapperHost(init),
+		options:                 init.Options,
+		caseSensitivity:         init.FS.CaseSensitivity(),
+		fs:                      init.FS,
+		parseCache:              parseCache,
+		contentMappedParseCache: contentMappedParseCache,
+		extendedConfigCache:     NewExtendedConfigCache(),
+		programCounter:          &programCounter{},
+		contentMapperHost:       newContentMapperHost(init),
 	}
 }
 
@@ -115,8 +115,8 @@ func (s *SnapshotHost) CloneSnapshot(
 	apiRequest *APISnapshotRequest,
 ) (*Snapshot, error) {
 	change := SnapshotChange{
-		apiRequest:	apiRequest,
-		fileChanges:	fileChanges,
+		apiRequest:  apiRequest,
+		fileChanges: fileChanges,
 	}
 	if apiRequest != nil {
 		change.fs = apiRequest.FileSystem
@@ -142,10 +142,10 @@ func (s *SnapshotHost) update(ctx context.Context, baseSnapshot *Snapshot, chang
 // adopting the clone in the background.
 func (s *SnapshotHost) CloneSnapshotWithAutoImports(ctx context.Context, baseSnapshot *Snapshot, uri lsproto.DocumentUri, logger logging.Logger) *Snapshot {
 	change := SnapshotChange{
-		reason:			UpdateReasonRequestedLanguageServiceWithAutoImports,
-		fs:			baseSnapshot.fs.fs,
-		fileSystemOverride:	baseSnapshot.fileSystemOverride,
-		ResourceRequest:	baseSnapshot.resourceRequestForDocument(uri),
+		reason:             UpdateReasonRequestedLanguageServiceWithAutoImports,
+		fs:                 baseSnapshot.fs.fs,
+		fileSystemOverride: baseSnapshot.fileSystemOverride,
+		ResourceRequest:    baseSnapshot.resourceRequestForDocument(uri),
 	}
 	change.AutoImports = uri
 	return baseSnapshot.Clone(ctx, change, baseSnapshot.overlays(), logger, nil)
@@ -156,8 +156,8 @@ func (s *SnapshotHost) newRootSnapshot(id uint64, relativePatternSupport bool) *
 	return s.newSnapshot(
 		id,
 		&SnapshotFS{
-			caseSensitivity:	s.caseSensitivity,
-			fs:			fileSystem,
+			caseSensitivity: s.caseSensitivity,
+			fs:              fileSystem,
 		},
 		&ConfigFileRegistry{},
 		nil,

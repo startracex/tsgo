@@ -74,7 +74,7 @@ import (
 // ---------------------------------------------------------------------------
 
 const (
-	inotifyMask	= unix.IN_CREATE |
+	inotifyMask = unix.IN_CREATE |
 		unix.IN_DELETE |
 		unix.IN_DELETE_SELF |
 		unix.IN_MODIFY |
@@ -84,34 +84,34 @@ const (
 		unix.IN_DONT_FOLLOW |
 		unix.IN_ONLYDIR |
 		unix.IN_EXCL_UNLINK
-	inotifyBufferSize	= 8192
+	inotifyBufferSize = 8192
 )
 
 // inotifySubscription.
 type inotifySubscription struct {
-	path		string
-	watchPath	string
-	dirWatch	*dirWatch
-	wd		int
+	path      string
+	watchPath string
+	dirWatch  *dirWatch
+	wd        int
 }
 
 // inotifyBackend.
 type inotifyBackend struct {
 	watcherBase
 
-	pipeFDs	[2]int
+	pipeFDs [2]int
 	// pipeWriteFD shadows pipeFDs[1] as an atomic so shutdown (any goroutine)
 	// can safely race against the start goroutine's deferred closeFDs.
 	// Sentinel -1 once closed.
-	pipeWriteFD	atomic.Int32
-	inotify		int
-	subscriptions	map[int][]*inotifySubscription	// multimap<wd, sub>
-	endedSignal	chan struct{}
+	pipeWriteFD   atomic.Int32
+	inotify       int
+	subscriptions map[int][]*inotifySubscription // multimap<wd, sub>
+	endedSignal   chan struct{}
 
 	// Persistent buffers reused across handleEvents calls. Only accessed
 	// from the start goroutine, so no synchronization needed.
-	readBuf		[]byte
-	watchersTouched	map[*dirWatch]struct{}
+	readBuf         []byte
+	watchersTouched map[*dirWatch]struct{}
 }
 
 func init() {
@@ -120,12 +120,12 @@ func init() {
 
 func newInotifyBackend() *inotifyBackend {
 	b := &inotifyBackend{
-		pipeFDs:		[2]int{-1, -1},
-		inotify:		-1,
-		subscriptions:		map[int][]*inotifySubscription{},
-		endedSignal:		make(chan struct{}),
-		readBuf:		make([]byte, inotifyBufferSize),
-		watchersTouched:	make(map[*dirWatch]struct{}),
+		pipeFDs:         [2]int{-1, -1},
+		inotify:         -1,
+		subscriptions:   map[int][]*inotifySubscription{},
+		endedSignal:     make(chan struct{}),
+		readBuf:         make([]byte, inotifyBufferSize),
+		watchersTouched: make(map[*dirWatch]struct{}),
 	}
 	b.pipeWriteFD.Store(-1)
 	b.watcherBase.init(b)
@@ -216,8 +216,8 @@ func (b *inotifyBackend) subscribe(w *dirWatch) error {
 	if !w.recursive {
 		if _, err := b.watchDir(w, w.dir, w.physicalDir); err != nil {
 			return &dirWatchError{
-				err:		fmt.Errorf("inotify_add_watch on '%s' failed: %w", w.dir, err),
-				dirWatch:	w,
+				err:      fmt.Errorf("inotify_add_watch on '%s' failed: %w", w.dir, err),
+				dirWatch: w,
 			}
 		}
 		return nil
@@ -229,8 +229,8 @@ func (b *inotifyBackend) subscribe(w *dirWatch) error {
 		path := w.displayPath(watchPath)
 		if _, err := b.watchDir(w, path, watchPath); err != nil {
 			return &dirWatchError{
-				err:		fmt.Errorf("inotify_add_watch on '%s' failed: %w", path, err),
-				dirWatch:	w,
+				err:      fmt.Errorf("inotify_add_watch on '%s' failed: %w", path, err),
+				dirWatch: w,
 			}
 		}
 		return nil
@@ -416,8 +416,8 @@ func (b *inotifyBackend) closeWatch(w *dirWatch) error {
 		if len(kept) == 0 {
 			if _, err := unix.InotifyRmWatch(b.inotify, uint32(wd)); err != nil && firstErr == nil {
 				firstErr = &dirWatchError{
-					err:		fmt.Errorf("unable to remove dirWatch: %w", err),
-					dirWatch:	w,
+					err:      fmt.Errorf("unable to remove dirWatch: %w", err),
+					dirWatch: w,
 				}
 			}
 			delete(b.subscriptions, wd)

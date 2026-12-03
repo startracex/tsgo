@@ -58,62 +58,62 @@ export const d1: number;
 	defer done()
 	f.MarkTestAsStradaServer()
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"a1",
+					Label: "a1",
 					Data: &lsproto.CompletionItemData{
 						AutoImport: &lsproto.AutoImportFix{
 							ModuleSpecifier: "pkg/a1",
 						},
 					},
-					AdditionalTextEdits:	fourslash.AnyTextEdits,
-					SortText:		new(string(ls.SortTextAutoImportSuggestions)),
+					AdditionalTextEdits: fourslash.AnyTextEdits,
+					SortText:            new(string(ls.SortTextAutoImportSuggestions)),
 				},
 				&lsproto.CompletionItem{
-					Label:	"b1",
+					Label: "b1",
 					Data: &lsproto.CompletionItemData{
 						AutoImport: &lsproto.AutoImportFix{
 							ModuleSpecifier: "pkg/b/b1.js",
 						},
 					},
-					AdditionalTextEdits:	fourslash.AnyTextEdits,
-					SortText:		new(string(ls.SortTextAutoImportSuggestions)),
+					AdditionalTextEdits: fourslash.AnyTextEdits,
+					SortText:            new(string(ls.SortTextAutoImportSuggestions)),
 				},
 				&lsproto.CompletionItem{
-					Label:	"c1",
+					Label: "c1",
 					Data: &lsproto.CompletionItemData{
 						AutoImport: &lsproto.AutoImportFix{
 							ModuleSpecifier: "pkg/c/c1.js",
 						},
 					},
-					AdditionalTextEdits:	fourslash.AnyTextEdits,
-					SortText:		new(string(ls.SortTextAutoImportSuggestions)),
+					AdditionalTextEdits: fourslash.AnyTextEdits,
+					SortText:            new(string(ls.SortTextAutoImportSuggestions)),
 				},
 				&lsproto.CompletionItem{
-					Label:	"c2",
+					Label: "c2",
 					Data: &lsproto.CompletionItemData{
 						AutoImport: &lsproto.AutoImportFix{
 							ModuleSpecifier: "pkg/c/subfolder/c2.mjs",
 						},
 					},
-					AdditionalTextEdits:	fourslash.AnyTextEdits,
-					SortText:		new(string(ls.SortTextAutoImportSuggestions)),
+					AdditionalTextEdits: fourslash.AnyTextEdits,
+					SortText:            new(string(ls.SortTextAutoImportSuggestions)),
 				},
 				&lsproto.CompletionItem{
-					Label:	"d1",
+					Label: "d1",
 					Data: &lsproto.CompletionItemData{
 						AutoImport: &lsproto.AutoImportFix{
 							ModuleSpecifier: "pkg/d/d1",
 						},
 					},
-					AdditionalTextEdits:	fourslash.AnyTextEdits,
-					SortText:		new(string(ls.SortTextAutoImportSuggestions)),
+					AdditionalTextEdits: fourslash.AnyTextEdits,
+					SortText:            new(string(ls.SortTextAutoImportSuggestions)),
 				},
 			},
 			Excludes: []string{

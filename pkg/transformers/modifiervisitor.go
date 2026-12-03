@@ -7,7 +7,7 @@ import (
 
 type modifierVisitor struct {
 	Transformer
-	AllowedModifiers	ast.ModifierFlags
+	AllowedModifiers ast.ModifierFlags
 }
 
 func (v *modifierVisitor) visit(node *ast.Node) *ast.Node {

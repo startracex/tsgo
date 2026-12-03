@@ -23,18 +23,18 @@ bar({ hello: true, /*1*/ });`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "1", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"world?",
-					InsertText:	new("world"),
-					FilterText:	new("world"),
-					SortText:	new(string(ls.SortTextOptionalMember)),
+					Label:      "world?",
+					InsertText: new("world"),
+					FilterText: new("world"),
+					SortText:   new(string(ls.SortTextOptionalMember)),
 				},
 			},
 		},

@@ -22,9 +22,9 @@ fo/**/`
 	defer done()
 	f.GoToMarker(t, "")
 	f.VerifyApplyCodeActionFromCompletion(t, new(""), &fourslash.ApplyCodeActionFromCompletionOptions{
-		Name:		"foo",
-		Source:		"./a",
-		Description:	"Add import from \"./a\"",
+		Name:        "foo",
+		Source:      "./a",
+		Description: "Add import from \"./a\"",
 		NewFileContent: new(`import {} from 'node:path';
 import { foo } from './a';
 

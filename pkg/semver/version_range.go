@@ -11,8 +11,8 @@ import (
 // range        ::= hyphen | simple ( ' ' simple ) * | ”
 // logical-or   ::= ( ' ' ) * '||' ( ' ' ) *
 var (
-	logicalOrRegExp		= regexp.MustCompile(`\|\|`)
-	whitespaceRegExp	= regexp.MustCompile(`\s+`)
+	logicalOrRegExp  = regexp.MustCompile(`\|\|`)
+	whitespaceRegExp = regexp.MustCompile(`\s+`)
 )
 
 // https://github.com/npm/node-semver#range-grammar
@@ -45,18 +45,18 @@ type VersionRange struct {
 }
 
 type versionComparator struct {
-	operator	comparatorOperator
-	operand		Version
+	operator comparatorOperator
+	operand  Version
 }
 
 type comparatorOperator string
 
 const (
-	rangeLessThan		comparatorOperator	= "<"
-	rangeLessThanEqual	comparatorOperator	= "<="
-	rangeEqual		comparatorOperator	= "="
-	rangeGreaterThanEqual	comparatorOperator	= ">="
-	rangeGreaterThan	comparatorOperator	= ">"
+	rangeLessThan         comparatorOperator = "<"
+	rangeLessThanEqual    comparatorOperator = "<="
+	rangeEqual            comparatorOperator = "="
+	rangeGreaterThanEqual comparatorOperator = ">="
+	rangeGreaterThan      comparatorOperator = ">"
 )
 
 func (v *VersionRange) String() string {
@@ -200,8 +200,8 @@ func parseHyphen(left, right string) ([]versionComparator, bool) {
 	if !isWildcard(leftResult.majorStr) {
 		// `MAJOR.*.*-...` gives us `>=MAJOR.0.0 ...`
 		comparators = append(comparators, versionComparator{
-			operator:	rangeGreaterThanEqual,
-			operand:	leftResult.version,
+			operator: rangeGreaterThanEqual,
+			operand:  leftResult.version,
 		})
 	}
 
@@ -224,8 +224,8 @@ func parseHyphen(left, right string) ([]versionComparator, bool) {
 		}
 
 		comparators = append(comparators, versionComparator{
-			operator:	operator,
-			operand:	operand,
+			operator: operator,
+			operand:  operand,
 		})
 	}
 
@@ -233,10 +233,10 @@ func parseHyphen(left, right string) ([]versionComparator, bool) {
 }
 
 type partialVersion struct {
-	version		Version
-	majorStr	string
-	minorStr	string
-	patchStr	string
+	version  Version
+	majorStr string
+	minorStr string
+	patchStr string
 }
 
 // Produces a "partial" version
@@ -304,15 +304,15 @@ func parsePartial(text string) (partialVersion, bool) {
 
 	result := partialVersion{
 		version: Version{
-			major:		majorNumeric,
-			minor:		minorNumeric,
-			patch:		patchNumeric,
-			prerelease:	prerelease,
-			build:		build,
+			major:      majorNumeric,
+			minor:      minorNumeric,
+			patch:      patchNumeric,
+			prerelease: prerelease,
+			build:      build,
 		},
-		majorStr:	majorStr,
-		minorStr:	minorStr,
-		patchStr:	patchStr,
+		majorStr: majorStr,
+		minorStr: minorStr,
+		patchStr: patchStr,
 	}
 
 	return result, true

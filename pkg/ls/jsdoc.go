@@ -16,8 +16,8 @@ import (
 // JSDocTagInfo mirrors Strada's `JSDocTagInfo`, but renders the tag's text as a
 // plain string instead of `SymbolDisplayPart[]`.
 type JSDocTagInfo struct {
-	Name	string
-	Text	string
+	Name string
+	Text string
 }
 
 // GetSymbolDocumentationComment renders a symbol's documentation comment as plain text.

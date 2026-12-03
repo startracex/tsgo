@@ -13,7 +13,7 @@ var rootPath = sync.OnceValue(func() string {
 	if !ok {
 		panic("could not get current filename")
 	}
-	filename = filepath.FromSlash(filename)	// runtime.Caller always returns forward slashes; https://go.dev/issues/3335, https://go.dev/cl/603275
+	filename = filepath.FromSlash(filename) // runtime.Caller always returns forward slashes; https://go.dev/issues/3335, https://go.dev/cl/603275
 
 	if strings.HasPrefix(filename, "github.com/") {
 		panic("repo root cannot be found when built with -trimpath")

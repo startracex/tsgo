@@ -32,13 +32,13 @@ type FileSource interface {
 
 type cachedLayeredFileSystem struct {
 	*cachedvfs.FS
-	layered	LayeredFileSystem
+	layered LayeredFileSystem
 }
 
 func newCachedLayeredFileSystem(fileSystem LayeredFileSystem) LayeredFileSystem {
 	return &cachedLayeredFileSystem{
-		FS:		cachedvfs.From(fileSystem),
-		layered:	fileSystem,
+		FS:      cachedvfs.From(fileSystem),
+		layered: fileSystem,
 	}
 }
 
@@ -62,8 +62,8 @@ func (fs *cachedLayeredFileSystem) ExpandFileChanges(change FileChangeSummary) F
 }
 
 var (
-	_	FileSource	= (*snapshotFSBuilder)(nil)
-	_	FileSource	= (*SnapshotFS)(nil)
+	_ FileSource = (*snapshotFSBuilder)(nil)
+	_ FileSource = (*SnapshotFS)(nil)
 )
 
 // realpathAliasSet is a thread-safe set of symlink paths that alias a single realpath.
@@ -80,8 +80,8 @@ func (p aliasPaths) Len() int {
 }
 
 type realpathAliasSet struct {
-	mu	sync.Mutex
-	paths	aliasPaths
+	mu    sync.Mutex
+	paths aliasPaths
 }
 
 func (s *realpathAliasSet) Add(path tspath.PathKey, fileName tspath.RootedFilePath) {
@@ -102,15 +102,15 @@ func (s *realpathAliasSet) Clone() *realpathAliasSet {
 }
 
 type SnapshotFS struct {
-	caseSensitivity		tspath.CaseSensitivity
-	fs			LayeredFileSystem
-	cacheFiles		map[tspath.PathKey]*cachedFile
-	cacheDirectories	map[tspath.PathKey]dirty.CloneableMap[tspath.PathKey, string]
-	readFiles		collections.SyncMap[tspath.PathKey, memoizedCachedFile]
+	caseSensitivity  tspath.CaseSensitivity
+	fs               LayeredFileSystem
+	cacheFiles       map[tspath.PathKey]*cachedFile
+	cacheDirectories map[tspath.PathKey]dirty.CloneableMap[tspath.PathKey, string]
+	readFiles        collections.SyncMap[tspath.PathKey, memoizedCachedFile]
 	// nodeModulesRealpathAliases maps realpath-based keys to sets of symlink-based keys,
 	// for files inside node_modules that are accessed through directory symlinks.
 	// This allows watch events (which use realpaths) to invalidate files cached under symlink paths.
-	nodeModulesRealpathAliases	map[tspath.PathKey]*realpathAliasSet
+	nodeModulesRealpathAliases map[tspath.PathKey]*realpathAliasSet
 }
 
 type memoizedCachedFile func() FileHandle
@@ -187,12 +187,12 @@ func mergeCachedDirectoryEntries(directoryEntries vfs.Entries, cachedEntries dir
 }
 
 type snapshotFSBuilder struct {
-	fs				LayeredFileSystem
-	cacheFiles			*dirty.SyncMap[tspath.PathKey, *cachedFile]
-	cacheDirectories		*dirty.Map[tspath.PathKey, dirty.CloneableMap[tspath.PathKey, string]]
-	sourceBackedReplacements	collections.Set[tspath.PathKey]
-	nodeModulesRealpathAliases	*dirty.SyncMap[tspath.PathKey, *realpathAliasSet]
-	caseSensitivity			tspath.CaseSensitivity
+	fs                         LayeredFileSystem
+	cacheFiles                 *dirty.SyncMap[tspath.PathKey, *cachedFile]
+	cacheDirectories           *dirty.Map[tspath.PathKey, dirty.CloneableMap[tspath.PathKey, string]]
+	sourceBackedReplacements   collections.Set[tspath.PathKey]
+	nodeModulesRealpathAliases *dirty.SyncMap[tspath.PathKey, *realpathAliasSet]
+	caseSensitivity            tspath.CaseSensitivity
 }
 
 func newSnapshotFSBuilderFromSource(
@@ -204,11 +204,11 @@ func newSnapshotFSBuilderFromSource(
 	fs = newCachedLayeredFileSystem(fs)
 
 	return &snapshotFSBuilder{
-		fs:				fs,
-		cacheFiles:			dirty.NewSyncMap(cacheFiles),
-		cacheDirectories:		dirty.NewMap(cacheDirectories),
-		nodeModulesRealpathAliases:	dirty.NewSyncMap(nodeModulesRealpathAliases),
-		caseSensitivity:		fs.CaseSensitivity(),
+		fs:                         fs,
+		cacheFiles:                 dirty.NewSyncMap(cacheFiles),
+		cacheDirectories:           dirty.NewMap(cacheDirectories),
+		nodeModulesRealpathAliases: dirty.NewSyncMap(nodeModulesRealpathAliases),
+		caseSensitivity:            fs.CaseSensitivity(),
 	}
 }
 
@@ -228,7 +228,7 @@ func (s *snapshotFSBuilder) Finalize() (*SnapshotFS, bool) {
 			parentPath := childPath.Parent()
 			parent := child.Directory()
 			if childPath == parentPath {
-				break	// reached root
+				break // reached root
 			}
 			baseName := child.BaseName()
 			if dirEntry, ok := s.cacheDirectories.Get(parentPath); ok {
@@ -300,11 +300,11 @@ func (s *snapshotFSBuilder) Finalize() (*SnapshotFS, bool) {
 	nodeModulesRealpathAliases, aliasesChanged := s.nodeModulesRealpathAliases.Finalize()
 
 	return &SnapshotFS{
-		caseSensitivity:		s.caseSensitivity,
-		fs:				s.fs,
-		cacheFiles:			cacheFiles,
-		cacheDirectories:		core.FirstResult(s.cacheDirectories.Finalize()),
-		nodeModulesRealpathAliases:	nodeModulesRealpathAliases,
+		caseSensitivity:            s.caseSensitivity,
+		fs:                         s.fs,
+		cacheFiles:                 cacheFiles,
+		cacheDirectories:           core.FirstResult(s.cacheDirectories.Finalize()),
+		nodeModulesRealpathAliases: nodeModulesRealpathAliases,
 	}, changed || aliasesChanged
 }
 
@@ -453,7 +453,7 @@ func (s *snapshotFSBuilder) reloadEntryIfNeeded(entry *dirty.SyncMapEntry[tspath
 		content, ok := s.fs.ReadFile(fileName)
 		entry.Locked(func(e dirty.Value[*cachedFile]) {
 			if e.Value() == nil || e.Value().MatchesDiskText() {
-				return	// another goroutine already reloaded it
+				return // another goroutine already reloaded it
 			}
 			if ok {
 				e.Change(func(file *cachedFile) {
@@ -824,18 +824,18 @@ func (s *snapshotFSBuilder) convertOpenAndCloseToChanges(change FileChangeSummar
 
 // sourceFS is a vfs.FS that sources files from a FileSource and tracks seen files.
 type sourceFS struct {
-	tracking		bool
-	missingDirectories	*collections.SyncSet[tspath.PathKey]
-	seenFiles		*collections.SyncMap[tspath.PathKey, tspath.RootedFilePath]
-	source			FileSource
-	caseSensitivity		tspath.CaseSensitivity
+	tracking           bool
+	missingDirectories *collections.SyncSet[tspath.PathKey]
+	seenFiles          *collections.SyncMap[tspath.PathKey, tspath.RootedFilePath]
+	source             FileSource
+	caseSensitivity    tspath.CaseSensitivity
 }
 
 func newSourceFS(tracking bool, source FileSource) *sourceFS {
 	fs := &sourceFS{
-		tracking:		tracking,
-		source:			source,
-		caseSensitivity:	source.FS().CaseSensitivity(),
+		tracking:        tracking,
+		source:          source,
+		caseSensitivity: source.FS().CaseSensitivity(),
 	}
 	if tracking {
 		fs.seenFiles = &collections.SyncMap[tspath.PathKey, tspath.RootedFilePath]{}

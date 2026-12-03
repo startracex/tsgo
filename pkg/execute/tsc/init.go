@@ -105,7 +105,7 @@ func generateTSConfig(options *collections.OrderedMap[string, any], locale local
 	// commentedOptional': Comment out unless it's on commandline
 	type commented int
 	const (
-		commentedNever	commented	= iota
+		commentedNever commented = iota
 		commentedAlways
 		commentedOptional
 	)

@@ -25,22 +25,22 @@ func setupCheckerPoolSession(t *testing.T, opts CheckerPoolOptions) (*Session, *
 	}
 
 	files := map[string]any{
-		"/src/tsconfig.json":	`{ "compilerOptions": { "noLib": true } }`,
-		"/src/index.ts":	"export const x: number = 1;",
+		"/src/tsconfig.json": `{ "compilerOptions": { "noLib": true } }`,
+		"/src/index.ts":      "export const x: number = 1;",
 	}
 	fs := bundled.WrapFS(vfstest.FromMap(files, tspath.CaseInsensitive))
 	session := NewSession(&SessionInit{
-		BackgroundCtx:	context.Background(),
+		BackgroundCtx: context.Background(),
 		Options: &SessionOptions{
-			CurrentDirectory:	"/",
-			DefaultLibraryPath:	bundled.LibPath(),
-			PositionEncoding:	lsproto.PositionEncodingKindUTF8,
-			WatchEnabled:		false,
-			LoggingEnabled:		true,
-			CheckerPoolOptions:	opts,
+			CurrentDirectory:   "/",
+			DefaultLibraryPath: bundled.LibPath(),
+			PositionEncoding:   lsproto.PositionEncodingKindUTF8,
+			WatchEnabled:       false,
+			LoggingEnabled:     true,
+			CheckerPoolOptions: opts,
 		},
-		FS:	fs,
-		Logger:	logging.NewTestLogger(),
+		FS:     fs,
+		Logger: logging.NewTestLogger(),
 	})
 	session.DidOpenFile(context.Background(), "file:///src/index.ts", 1, "export const x: number = 1;", lsproto.LanguageKindTypeScript)
 
@@ -112,8 +112,8 @@ func TestCheckerPoolSameRequestContention(t *testing.T) {
 	ls, err := session.GetLanguageService(context.Background(), "file:///src/index.ts")
 	assert.NilError(t, err)
 	for _, test := range []struct {
-		name		string
-		lifetime	core.CheckerLifetime
+		name     string
+		lifetime core.CheckerLifetime
 	}{
 		{"diagnostics", core.CheckerLifetimeDiagnostics},
 		{"query", core.CheckerLifetimeTemporary},
@@ -290,7 +290,7 @@ func TestCheckerPoolQueryContention(t *testing.T) {
 			ctx2 := core.WithRequestID(context.Background(), "query-wait")
 			ctx2 = core.WithCheckerLifetime(ctx2, core.CheckerLifetimeTemporary)
 			c2, release2 := pool.GetChecker(ctx2, nil)
-			_ = c2	// verified via c2Got flag
+			_ = c2 // verified via c2Got flag
 			c2Got.Store(c2 != nil)
 			release2()
 		}()
@@ -328,7 +328,7 @@ func TestCheckerPoolDiagnosticsContention(t *testing.T) {
 			ctx2 := core.WithRequestID(context.Background(), "diag-wait")
 			ctx2 = core.WithCheckerLifetime(ctx2, core.CheckerLifetimeDiagnostics)
 			c2, release2 := pool.GetChecker(ctx2, nil)
-			_ = c2	// verified via c2Got flag
+			_ = c2 // verified via c2Got flag
 			c2Got.Store(c2 != nil)
 			release2()
 		}()
@@ -1037,7 +1037,7 @@ func TestCheckerPoolMultipleConcurrentQueryCheckers(t *testing.T) {
 			ctx4 := core.WithRequestID(context.Background(), "multi-q-4")
 			ctx4 = core.WithCheckerLifetime(ctx4, core.CheckerLifetimeTemporary)
 			c4, release4 := pool.GetChecker(ctx4, nil)
-			_ = c4	// verified via c4Got flag
+			_ = c4 // verified via c4Got flag
 			c4Got.Store(c4 != nil)
 			release4()
 		}()

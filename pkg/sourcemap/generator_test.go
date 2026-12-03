@@ -12,13 +12,13 @@ func TestSourceMapGenerator_Empty(t *testing.T) {
 	gen := NewGenerator("main.js", "/", "/", tspath.CaseInsensitive)
 	sourceMap := gen.RawSourceMap()
 	assert.DeepEqual(t, sourceMap, &RawSourceMap{
-		Version:	3,
-		File:		"main.js",
-		SourceRoot:	"/",
-		Sources:	[]string{},
-		Mappings:	"",
-		Names:		[]string{},
-		SourcesContent:	nil,
+		Version:        3,
+		File:           "main.js",
+		SourceRoot:     "/",
+		Sources:        []string{},
+		Mappings:       "",
+		Names:          []string{},
+		SourcesContent: nil,
 	})
 }
 
@@ -37,13 +37,13 @@ func TestSourceMapGenerator_AddSource(t *testing.T) {
 	sourceMap := gen.RawSourceMap()
 	assert.Equal(t, int(sourceIndex), 0)
 	assert.DeepEqual(t, sourceMap, &RawSourceMap{
-		Version:	3,
-		File:		"main.js",
-		SourceRoot:	"/",
-		Sources:	[]string{"main.ts"},
-		Mappings:	"",
-		Names:		[]string{},
-		SourcesContent:	nil,
+		Version:        3,
+		File:           "main.js",
+		SourceRoot:     "/",
+		Sources:        []string{"main.ts"},
+		Mappings:       "",
+		Names:          []string{},
+		SourcesContent: nil,
 	})
 }
 
@@ -56,13 +56,13 @@ func TestSourceMapGenerator_SetSourceContent(t *testing.T) {
 	sourceMap := gen.RawSourceMap()
 	assert.Equal(t, int(sourceIndex), 0)
 	assert.DeepEqual(t, sourceMap, &RawSourceMap{
-		Version:	3,
-		File:		"main.js",
-		SourceRoot:	"/",
-		Sources:	[]string{"main.ts"},
-		Mappings:	"",
-		Names:		[]string{},
-		SourcesContent:	[]*string{&sourceContent},
+		Version:        3,
+		File:           "main.js",
+		SourceRoot:     "/",
+		Sources:        []string{"main.ts"},
+		Mappings:       "",
+		Names:          []string{},
+		SourcesContent: []*string{&sourceContent},
 	})
 }
 
@@ -76,13 +76,13 @@ func TestSourceMapGenerator_SetSourceContent_ForSecondSourceOnly(t *testing.T) {
 	sourceMap := gen.RawSourceMap()
 	assert.Equal(t, int(sourceIndex), 1)
 	assert.DeepEqual(t, sourceMap, &RawSourceMap{
-		Version:	3,
-		File:		"main.js",
-		SourceRoot:	"/",
-		Sources:	[]string{"skipped.ts", "main.ts"},
-		Mappings:	"",
-		Names:		[]string{},
-		SourcesContent:	[]*string{nil, &sourceContent},
+		Version:        3,
+		File:           "main.js",
+		SourceRoot:     "/",
+		Sources:        []string{"skipped.ts", "main.ts"},
+		Mappings:       "",
+		Names:          []string{},
+		SourcesContent: []*string{nil, &sourceContent},
 	})
 }
 
@@ -112,13 +112,13 @@ func TestSourceMapGenerator_AddName(t *testing.T) {
 	sourceMap := gen.RawSourceMap()
 	assert.Equal(t, int(nameIndex), 0)
 	assert.DeepEqual(t, sourceMap, &RawSourceMap{
-		Version:	3,
-		File:		"main.js",
-		SourceRoot:	"/",
-		Sources:	[]string{},
-		Mappings:	"",
-		Names:		[]string{"foo"},
-		SourcesContent:	nil,
+		Version:        3,
+		File:           "main.js",
+		SourceRoot:     "/",
+		Sources:        []string{},
+		Mappings:       "",
+		Names:          []string{"foo"},
+		SourcesContent: nil,
 	})
 }
 
@@ -128,13 +128,13 @@ func TestSourceMapGenerator_AddGeneratedMapping(t *testing.T) {
 	assert.NilError(t, gen.AddGeneratedMapping(0, 0))
 	sourceMap := gen.RawSourceMap()
 	assert.DeepEqual(t, sourceMap, &RawSourceMap{
-		Version:	3,
-		File:		"main.js",
-		SourceRoot:	"/",
-		Sources:	[]string{},
-		Mappings:	"A",
-		Names:		[]string{},
-		SourcesContent:	nil,
+		Version:        3,
+		File:           "main.js",
+		SourceRoot:     "/",
+		Sources:        []string{},
+		Mappings:       "A",
+		Names:          []string{},
+		SourcesContent: nil,
 	})
 }
 
@@ -164,13 +164,13 @@ func TestSourceMapGenerator_AddGeneratedMapping_OnSecondLineOnly(t *testing.T) {
 	assert.NilError(t, gen.AddGeneratedMapping(1, 0))
 	sourceMap := gen.RawSourceMap()
 	assert.DeepEqual(t, sourceMap, &RawSourceMap{
-		Version:	3,
-		File:		"main.js",
-		SourceRoot:	"/",
-		Sources:	[]string{},
-		Mappings:	";A",
-		Names:		[]string{},
-		SourcesContent:	nil,
+		Version:        3,
+		File:           "main.js",
+		SourceRoot:     "/",
+		Sources:        []string{},
+		Mappings:       ";A",
+		Names:          []string{},
+		SourcesContent: nil,
 	})
 }
 
@@ -181,13 +181,13 @@ func TestSourceMapGenerator_AddSourceMapping(t *testing.T) {
 	assert.NilError(t, gen.AddSourceMapping(0, 0, sourceIndex, 0, 0))
 	sourceMap := gen.RawSourceMap()
 	assert.DeepEqual(t, sourceMap, &RawSourceMap{
-		Version:	3,
-		File:		"main.js",
-		SourceRoot:	"/",
-		Sources:	[]string{"main.ts"},
-		Mappings:	"AAAA",
-		Names:		[]string{},
-		SourcesContent:	nil,
+		Version:        3,
+		File:           "main.js",
+		SourceRoot:     "/",
+		Sources:        []string{"main.ts"},
+		Mappings:       "AAAA",
+		Names:          []string{},
+		SourcesContent: nil,
 	})
 }
 
@@ -199,13 +199,13 @@ func TestSourceMapGenerator_AddSourceMapping_NextGeneratedCharacter(t *testing.T
 	assert.NilError(t, gen.AddSourceMapping(0, 1, sourceIndex, 0, 0))
 	sourceMap := gen.RawSourceMap()
 	assert.DeepEqual(t, sourceMap, &RawSourceMap{
-		Version:	3,
-		File:		"main.js",
-		SourceRoot:	"/",
-		Sources:	[]string{"main.ts"},
-		Mappings:	"AAAA,CAAA",
-		Names:		[]string{},
-		SourcesContent:	nil,
+		Version:        3,
+		File:           "main.js",
+		SourceRoot:     "/",
+		Sources:        []string{"main.ts"},
+		Mappings:       "AAAA,CAAA",
+		Names:          []string{},
+		SourcesContent: nil,
 	})
 }
 
@@ -217,13 +217,13 @@ func TestSourceMapGenerator_AddSourceMapping_NextGeneratedAndSourceCharacter(t *
 	assert.NilError(t, gen.AddSourceMapping(0, 1, sourceIndex, 0, 1))
 	sourceMap := gen.RawSourceMap()
 	assert.DeepEqual(t, sourceMap, &RawSourceMap{
-		Version:	3,
-		File:		"main.js",
-		SourceRoot:	"/",
-		Sources:	[]string{"main.ts"},
-		Mappings:	"AAAA,CAAC",
-		Names:		[]string{},
-		SourcesContent:	nil,
+		Version:        3,
+		File:           "main.js",
+		SourceRoot:     "/",
+		Sources:        []string{"main.ts"},
+		Mappings:       "AAAA,CAAC",
+		Names:          []string{},
+		SourcesContent: nil,
 	})
 }
 
@@ -235,13 +235,13 @@ func TestSourceMapGenerator_AddSourceMapping_NextGeneratedLine(t *testing.T) {
 	assert.NilError(t, gen.AddSourceMapping(1, 0, sourceIndex, 0, 0))
 	sourceMap := gen.RawSourceMap()
 	assert.DeepEqual(t, sourceMap, &RawSourceMap{
-		Version:	3,
-		File:		"main.js",
-		SourceRoot:	"/",
-		Sources:	[]string{"main.ts"},
-		Mappings:	"AAAA;AAAA",
-		Names:		[]string{},
-		SourcesContent:	nil,
+		Version:        3,
+		File:           "main.js",
+		SourceRoot:     "/",
+		Sources:        []string{"main.ts"},
+		Mappings:       "AAAA;AAAA",
+		Names:          []string{},
+		SourcesContent: nil,
 	})
 }
 
@@ -253,13 +253,13 @@ func TestSourceMapGenerator_AddSourceMapping_PreviousSourceCharacter(t *testing.
 	assert.NilError(t, gen.AddSourceMapping(0, 1, sourceIndex, 0, 0))
 	sourceMap := gen.RawSourceMap()
 	assert.DeepEqual(t, sourceMap, &RawSourceMap{
-		Version:	3,
-		File:		"main.js",
-		SourceRoot:	"/",
-		Sources:	[]string{"main.ts"},
-		Mappings:	"AAAC,CAAD",
-		Names:		[]string{},
-		SourcesContent:	nil,
+		Version:        3,
+		File:           "main.js",
+		SourceRoot:     "/",
+		Sources:        []string{"main.ts"},
+		Mappings:       "AAAC,CAAD",
+		Names:          []string{},
+		SourcesContent: nil,
 	})
 }
 
@@ -271,13 +271,13 @@ func TestSourceMapGenerator_AddNamedSourceMapping(t *testing.T) {
 	assert.NilError(t, gen.AddNamedSourceMapping(0, 0, sourceIndex, 0, 0, nameIndex))
 	sourceMap := gen.RawSourceMap()
 	assert.DeepEqual(t, sourceMap, &RawSourceMap{
-		Version:	3,
-		File:		"main.js",
-		SourceRoot:	"/",
-		Sources:	[]string{"main.ts"},
-		Mappings:	"AAAAA",
-		Names:		[]string{"foo"},
-		SourcesContent:	nil,
+		Version:        3,
+		File:           "main.js",
+		SourceRoot:     "/",
+		Sources:        []string{"main.ts"},
+		Mappings:       "AAAAA",
+		Names:          []string{"foo"},
+		SourcesContent: nil,
 	})
 }
 
@@ -291,13 +291,13 @@ func TestSourceMapGenerator_AddNamedSourceMapping_WithPreviousName(t *testing.T)
 	assert.NilError(t, gen.AddNamedSourceMapping(0, 1, sourceIndex, 0, 0, nameIndex1))
 	sourceMap := gen.RawSourceMap()
 	assert.DeepEqual(t, sourceMap, &RawSourceMap{
-		Version:	3,
-		File:		"main.js",
-		SourceRoot:	"/",
-		Sources:	[]string{"main.ts"},
-		Mappings:	"AAAAC,CAAAD",
-		Names:		[]string{"foo", "bar"},
-		SourcesContent:	nil,
+		Version:        3,
+		File:           "main.js",
+		SourceRoot:     "/",
+		Sources:        []string{"main.ts"},
+		Mappings:       "AAAAC,CAAAD",
+		Names:          []string{"foo", "bar"},
+		SourcesContent: nil,
 	})
 }
 

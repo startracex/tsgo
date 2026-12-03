@@ -11,8 +11,8 @@ import (
 )
 
 type SemanticToken struct {
-	Type	string
-	Text	string
+	Type string
+	Text string
 }
 
 func (f *FourslashTest) VerifySemanticTokens(t *testing.T, expected []SemanticToken) {
@@ -111,8 +111,8 @@ func decodeSemanticTokens(f *FourslashTest, data []uint32, tokenTypes, tokenModi
 		text := scriptInfo.content[startOffset:endOffset]
 
 		tokens = append(tokens, SemanticToken{
-			Type:	typeStr,
-			Text:	text,
+			Type: typeStr,
+			Text: text,
 		})
 
 		prevLine = line

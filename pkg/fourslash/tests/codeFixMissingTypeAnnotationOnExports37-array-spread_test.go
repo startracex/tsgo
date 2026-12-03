@@ -38,7 +38,7 @@ export const All = [
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Add annotation of type '[...typeof All_Part1_1, ...typeof Start, ...typeof All_Part3, ...typeof All_Part4, ...typeof End, ...typeof All_Part6]'",
+		Description: "Add annotation of type '[...typeof All_Part1_1, ...typeof Start, ...typeof All_Part3, ...typeof All_Part4, ...typeof End, ...typeof All_Part6]'",
 		NewFileContent: `const Start = [
   'A',
   'B',
@@ -78,6 +78,6 @@ export const All: [
     ...End,
     ...All_Part6
 ] as const;`,
-		Index:	1,
+		Index: 1,
 	})
 }

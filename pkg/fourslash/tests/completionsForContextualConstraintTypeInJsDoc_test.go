@@ -46,8 +46,8 @@ let x;
 	// doesn't exist for subsequent passes like the binder.
 
 	f.VerifyCompletions(t, f.Markers(), &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
-		ItemDefaults:	&fourslash.CompletionsExpectedItemDefaults{CommitCharacters: &[]string{".", ",", ";"}},
+		IsIncomplete: false,
+		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{CommitCharacters: &[]string{".", ",", ";"}},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				`"hello"`,

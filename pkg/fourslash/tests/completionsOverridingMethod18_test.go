@@ -31,32 +31,32 @@ class DecoratorSub extends DecoratorBase {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:			"foo",
-					InsertText:		new("protected foo(a: string): string;\nprotected foo(a: number): number;\n@decorator\nprotected foo(a: any) {\n}"),
-					FilterText:		new("foo"),
-					SortText:		new(string(ls.SortTextLocationPriority)),
-					AdditionalTextEdits:	fourslash.AnyTextEdits,
+					Label:               "foo",
+					InsertText:          new("protected foo(a: string): string;\nprotected foo(a: number): number;\n@decorator\nprotected foo(a: any) {\n}"),
+					FilterText:          new("foo"),
+					SortText:            new(string(ls.SortTextLocationPriority)),
+					AdditionalTextEdits: fourslash.AnyTextEdits,
 					Data: &lsproto.CompletionItemData{
 						Source: "ClassMemberSnippet/",
 					},
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
+		UserPreferences: &lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
 	})
 	f.VerifyApplyCodeActionFromCompletion(t, new(""), &fourslash.ApplyCodeActionFromCompletionOptions{
-		UserPreferences:	&lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
-		Name:			"foo",
-		Source:			"ClassMemberSnippet/",
-		Description:		"Update modifiers of 'foo'",
+		UserPreferences: &lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
+		Name:            "foo",
+		Source:          "ClassMemberSnippet/",
+		Description:     "Update modifiers of 'foo'",
 		NewFileContent: new(`declare function decorator(...args: any[]): any;
 class DecoratorBase {
     protected foo(a: string): string;

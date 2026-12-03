@@ -20,10 +20,10 @@ export function foo () {
 	defer done()
 	f.VerifyCodeFixAvailable(t, []string{"Add return type 'symbol'"})
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Add return type 'symbol'",
+		Description: "Add return type 'symbol'",
 		NewFileContent: `export function foo (): symbol {
     return Symbol();
 }`,
-		Index:	0,
+		Index: 0,
 	})
 }

@@ -19,8 +19,8 @@ func TestCompletionJsxNoCrash(t *testing.T) {
 
 	// The assertion here is simply "does not crash/panic".
 	f.VerifyCompletions(t, "1", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
-		ItemDefaults:	&fourslash.CompletionsExpectedItemDefaults{CommitCharacters: &[]string{".", ",", ";"}},
-		Items:		&fourslash.CompletionsExpectedItems{},
+		IsIncomplete: false,
+		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{CommitCharacters: &[]string{".", ",", ";"}},
+		Items:        &fourslash.CompletionsExpectedItems{},
 	})
 }

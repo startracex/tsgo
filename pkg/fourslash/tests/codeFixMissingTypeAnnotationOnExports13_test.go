@@ -19,13 +19,13 @@ export const { x: abcd, y: defg } = foo();`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Extract binding expressions to variable",
+		Description: "Extract binding expressions to variable",
 		NewFileContent: `function foo() {
     return { x: 1, y: 1 };
 }
 const dest = foo();
 export const abcd: number = dest.x;
 export const defg: number = dest.y;`,
-		Index:	0,
+		Index: 0,
 	})
 }

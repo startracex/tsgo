@@ -26,9 +26,9 @@ func GetStringEqualityComparer(ignoreCase bool) func(a, b string) bool {
 type Comparison = int
 
 const (
-	ComparisonLessThan	Comparison	= -1
-	ComparisonEqual		Comparison	= 0
-	ComparisonGreaterThan	Comparison	= 1
+	ComparisonLessThan    Comparison = -1
+	ComparisonEqual       Comparison = 0
+	ComparisonGreaterThan Comparison = 1
 )
 
 func CompareStringsCaseInsensitive(a string, b string) Comparison {

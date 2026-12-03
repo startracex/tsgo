@@ -11,8 +11,8 @@ import (
 func parseTS(t *testing.T, text string) *ast.SourceFile {
 	t.Helper()
 	return parser.ParseSourceFile(ast.SourceFileParseOptions{
-		FileName:	"/test.ts",
-		PathKey:	"/test.ts",
+		FileName: "/test.ts",
+		PathKey:  "/test.ts",
 	}, text, core.ScriptKindTS)
 }
 
@@ -20,12 +20,12 @@ func TestProbablyUsesSemicolons(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		name	string
-		src	string
-		want	bool
+		name string
+		src  string
+		want bool
 	}{
 		{
-			name:	"mixed semicolons and ASI favors semicolons when ratio exceeds one fifth",
+			name: "mixed semicolons and ASI favors semicolons when ratio exceeds one fifth",
 			// First five observations: 2 with semicolon, 3 without. Real ratio 2/3 > 1/5.
 			// Integer division bug compared against 1/5==0 and used with/without as ints,
 			// so the old check was effectively (with/without) > 0, which failed here.
@@ -35,23 +35,23 @@ let c = 3
 let d = 4
 let e = 5
 `,
-			want:	true,
+			want: true,
 		},
 		{
-			name:	"consistent ASI with no semicolons",
+			name: "consistent ASI with no semicolons",
 			src: `let a = 1
 let b = 2
 let c = 3
 `,
-			want:	false,
+			want: false,
 		},
 		{
-			name:	"consistent semicolons",
+			name: "consistent semicolons",
 			src: `let a = 1;
 let b = 2;
 let c = 3;
 `,
-			want:	true,
+			want: true,
 		},
 	}
 
@@ -70,59 +70,59 @@ func TestResolveOrganizeImportsSort(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		name		string
-		preferences	UserPreferences
-		want		OrganizeImportsSort
+		name        string
+		preferences UserPreferences
+		want        OrganizeImportsSort
 	}{
 		{
-			name:	"explicit sort wins",
+			name: "explicit sort wins",
 			preferences: UserPreferences{
-				OrganizeImportsSort:		OrganizeImportsSortOrdinal,
-				OrganizeImportsCollation:	OrganizeImportsCollationUnicode,
-				OrganizeImportsIgnoreCase:	core.TSTrue,
+				OrganizeImportsSort:       OrganizeImportsSortOrdinal,
+				OrganizeImportsCollation:  OrganizeImportsCollationUnicode,
+				OrganizeImportsIgnoreCase: core.TSTrue,
 			},
-			want:	OrganizeImportsSortOrdinal,
+			want: OrganizeImportsSortOrdinal,
 		},
 		{
-			name:	"unicode case-sensitive maps to natural",
+			name: "unicode case-sensitive maps to natural",
 			preferences: UserPreferences{
-				OrganizeImportsCollation:	OrganizeImportsCollationUnicode,
-				OrganizeImportsIgnoreCase:	core.TSFalse,
+				OrganizeImportsCollation:  OrganizeImportsCollationUnicode,
+				OrganizeImportsIgnoreCase: core.TSFalse,
 			},
-			want:	OrganizeImportsSortNatural,
+			want: OrganizeImportsSortNatural,
 		},
 		{
-			name:	"unicode ignore case maps to natural ignore case",
+			name: "unicode ignore case maps to natural ignore case",
 			preferences: UserPreferences{
-				OrganizeImportsCollation:	OrganizeImportsCollationUnicode,
-				OrganizeImportsIgnoreCase:	core.TSTrue,
+				OrganizeImportsCollation:  OrganizeImportsCollationUnicode,
+				OrganizeImportsIgnoreCase: core.TSTrue,
 			},
-			want:	OrganizeImportsSortNaturalIgnoreCase,
+			want: OrganizeImportsSortNaturalIgnoreCase,
 		},
 		{
-			name:	"unicode unknown case sensitivity stays auto for detection",
+			name: "unicode unknown case sensitivity stays auto for detection",
 			preferences: UserPreferences{
 				OrganizeImportsCollation: OrganizeImportsCollationUnicode,
 			},
-			want:	OrganizeImportsSortAuto,
+			want: OrganizeImportsSortAuto,
 		},
 		{
-			name:	"ordinal ignore case maps to ordinal ignore case",
+			name: "ordinal ignore case maps to ordinal ignore case",
 			preferences: UserPreferences{
 				OrganizeImportsIgnoreCase: core.TSTrue,
 			},
-			want:	OrganizeImportsSortOrdinalIgnoreCase,
+			want: OrganizeImportsSortOrdinalIgnoreCase,
 		},
 		{
-			name:	"ordinal case sensitive maps to ordinal",
+			name: "ordinal case sensitive maps to ordinal",
 			preferences: UserPreferences{
 				OrganizeImportsIgnoreCase: core.TSFalse,
 			},
-			want:	OrganizeImportsSortOrdinal,
+			want: OrganizeImportsSortOrdinal,
 		},
 		{
-			name:	"unknown ordinal stays auto",
-			want:	OrganizeImportsSortAuto,
+			name: "unknown ordinal stays auto",
+			want: OrganizeImportsSortAuto,
 		},
 	}
 
@@ -141,40 +141,40 @@ func TestCompareOrganizeImportsNaturalStrings(t *testing.T) {
 
 	comparer := getOrganizeImportsPresetStringComparer(OrganizeImportsSortNaturalIgnoreCase)
 	tests := []struct {
-		name	string
-		a	string
-		b	string
-		want	int
+		name string
+		a    string
+		b    string
+		want int
 	}{
 		{
-			name:	"numeric runs sort by numeric value",
-			a:	"a2",
-			b:	"a100",
-			want:	-1,
+			name: "numeric runs sort by numeric value",
+			a:    "a2",
+			b:    "a100",
+			want: -1,
 		},
 		{
-			name:	"numeric runs with equal value use raw tie break",
-			a:	"a02",
-			b:	"a2",
-			want:	-1,
+			name: "numeric runs with equal value use raw tie break",
+			a:    "a02",
+			b:    "a2",
+			want: -1,
 		},
 		{
-			name:	"accents are folded for primary comparison",
-			a:	"À",
-			b:	"B",
-			want:	-1,
+			name: "accents are folded for primary comparison",
+			a:    "À",
+			b:    "B",
+			want: -1,
 		},
 		{
-			name:	"raw comparison breaks accent ties",
-			a:	"A",
-			b:	"À",
-			want:	-1,
+			name: "raw comparison breaks accent ties",
+			a:    "A",
+			b:    "À",
+			want: -1,
 		},
 		{
-			name:	"hyphen sorts before slash like Intl.Collator fallback",
-			a:	"app-init",
-			b:	"app/app",
-			want:	-1,
+			name: "hyphen sorts before slash like Intl.Collator fallback",
+			a:    "app-init",
+			b:    "app/app",
+			want: -1,
 		},
 	}
 

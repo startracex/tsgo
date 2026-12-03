@@ -18,16 +18,16 @@ import (
 )
 
 type FileInfo struct {
-	version			string
-	signature		string
-	affectsGlobalScope	bool
-	impliedNodeFormat	core.ResolutionMode
+	version            string
+	signature          string
+	affectsGlobalScope bool
+	impliedNodeFormat  core.ResolutionMode
 }
 
-func (f *FileInfo) Version() string				{ return f.version }
-func (f *FileInfo) Signature() string				{ return f.signature }
-func (f *FileInfo) AffectsGlobalScope() bool			{ return f.affectsGlobalScope }
-func (f *FileInfo) ImpliedNodeFormat() core.ResolutionMode	{ return f.impliedNodeFormat }
+func (f *FileInfo) Version() string                        { return f.version }
+func (f *FileInfo) Signature() string                      { return f.signature }
+func (f *FileInfo) AffectsGlobalScope() bool               { return f.affectsGlobalScope }
+func (f *FileInfo) ImpliedNodeFormat() core.ResolutionMode { return f.impliedNodeFormat }
 
 func ComputeHash(text string, hashWithText bool) string {
 	hashBytes := xxh3.HashString128(text).Bytes()
@@ -41,19 +41,19 @@ func ComputeHash(text string, hashWithText bool) string {
 type FileEmitKind uint32
 
 const (
-	FileEmitKindNone	FileEmitKind	= 0
-	FileEmitKindJs		FileEmitKind	= 1 << 0	// emit js file
-	FileEmitKindJsMap	FileEmitKind	= 1 << 1	// emit js.map file
-	FileEmitKindJsInlineMap	FileEmitKind	= 1 << 2	// emit inline source map in js file
-	FileEmitKindDtsErrors	FileEmitKind	= 1 << 3	// emit dts errors
-	FileEmitKindDtsEmit	FileEmitKind	= 1 << 4	// emit d.ts file
-	FileEmitKindDtsMap	FileEmitKind	= 1 << 5	// emit d.ts.map file
+	FileEmitKindNone        FileEmitKind = 0
+	FileEmitKindJs          FileEmitKind = 1 << 0 // emit js file
+	FileEmitKindJsMap       FileEmitKind = 1 << 1 // emit js.map file
+	FileEmitKindJsInlineMap FileEmitKind = 1 << 2 // emit inline source map in js file
+	FileEmitKindDtsErrors   FileEmitKind = 1 << 3 // emit dts errors
+	FileEmitKindDtsEmit     FileEmitKind = 1 << 4 // emit d.ts file
+	FileEmitKindDtsMap      FileEmitKind = 1 << 5 // emit d.ts.map file
 
-	FileEmitKindDts		= FileEmitKindDtsErrors | FileEmitKindDtsEmit
-	FileEmitKindAllJs	= FileEmitKindJs | FileEmitKindJsMap | FileEmitKindJsInlineMap
-	FileEmitKindAllDtsEmit	= FileEmitKindDtsEmit | FileEmitKindDtsMap
-	FileEmitKindAllDts	= FileEmitKindDts | FileEmitKindDtsMap
-	FileEmitKindAll		= FileEmitKindAllJs | FileEmitKindAllDts
+	FileEmitKindDts        = FileEmitKindDtsErrors | FileEmitKindDtsEmit
+	FileEmitKindAllJs      = FileEmitKindJs | FileEmitKindJsMap | FileEmitKindJsInlineMap
+	FileEmitKindAllDtsEmit = FileEmitKindDtsEmit | FileEmitKindDtsMap
+	FileEmitKindAllDts     = FileEmitKindDts | FileEmitKindDtsMap
+	FileEmitKindAll        = FileEmitKindAllJs | FileEmitKindAllDts
 )
 
 func GetFileEmitKind(options *core.CompilerOptions) FileEmitKind {
@@ -109,8 +109,8 @@ func getPendingEmitKind(emitKind FileEmitKind, oldEmitKind FileEmitKind) FileEmi
 // Signature (Hash of d.ts emitted), is string if it was emitted using same d.ts.map option as what compilerOptions indicate,
 // otherwise tuple of string
 type emitSignature struct {
-	signature			string
-	signatureWithDifferentOptions	[]string
+	signature                     string
+	signatureWithDifferentOptions []string
 }
 
 // Covert to Emit signature based on oldOptions and EmitSignature format
@@ -132,27 +132,27 @@ func (e *emitSignature) getNewEmitSignature(oldOptions *core.CompilerOptions, ne
 
 type buildInfoDiagnosticWithFileName struct {
 	// filename if it is for a File thats other than its stored for
-	file			tspath.PathKey
-	noFile			bool
-	pos			int
-	end			int
-	code			int32
-	category		diagnostics.Category
-	source			string
-	messageText		string
-	messageKey		diagnostics.Key
-	messageArgs		[]string
-	messageChain		[]*buildInfoDiagnosticWithFileName
-	relatedInformation	[]*buildInfoDiagnosticWithFileName
-	reportsUnnecessary	bool
-	reportsDeprecated	bool
-	skippedOnNoEmit		bool
-	repopulateInfo		*ast.RepopulateDiagnosticInfo
+	file               tspath.PathKey
+	noFile             bool
+	pos                int
+	end                int
+	code               int32
+	category           diagnostics.Category
+	source             string
+	messageText        string
+	messageKey         diagnostics.Key
+	messageArgs        []string
+	messageChain       []*buildInfoDiagnosticWithFileName
+	relatedInformation []*buildInfoDiagnosticWithFileName
+	reportsUnnecessary bool
+	reportsDeprecated  bool
+	skippedOnNoEmit    bool
+	repopulateInfo     *ast.RepopulateDiagnosticInfo
 }
 
 type DiagnosticsOrBuildInfoDiagnosticsWithFileName struct {
-	diagnostics		[]*ast.Diagnostic
-	buildInfoDiagnostics	[]*buildInfoDiagnosticWithFileName
+	diagnostics          []*ast.Diagnostic
+	buildInfoDiagnostics []*buildInfoDiagnosticWithFileName
 }
 
 func (b *buildInfoDiagnosticWithFileName) toDiagnostic(p *compiler.Program, file *ast.SourceFile) *ast.Diagnostic {
@@ -307,51 +307,51 @@ type snapshot struct {
 	// These are the fields that get serialized
 
 	// Information of the file eg. its version, signature etc
-	fileInfos	collections.SyncMap[tspath.PathKey, *FileInfo]
-	options		*core.CompilerOptions
+	fileInfos collections.SyncMap[tspath.PathKey, *FileInfo]
+	options   *core.CompilerOptions
 	//  Contains the map of ReferencedSet=Referenced files of the file if module emit is enabled
-	referencedMap	referenceMap
+	referencedMap referenceMap
 	// Cache of semantic diagnostics for files with their Path being the key
-	semanticDiagnosticsPerFile	collections.SyncMap[tspath.PathKey, *DiagnosticsOrBuildInfoDiagnosticsWithFileName]
+	semanticDiagnosticsPerFile collections.SyncMap[tspath.PathKey, *DiagnosticsOrBuildInfoDiagnosticsWithFileName]
 	// Cache of dts emit diagnostics for files with their Path being the key
-	emitDiagnosticsPerFile	collections.SyncMap[tspath.PathKey, *DiagnosticsOrBuildInfoDiagnosticsWithFileName]
+	emitDiagnosticsPerFile collections.SyncMap[tspath.PathKey, *DiagnosticsOrBuildInfoDiagnosticsWithFileName]
 	// The map has key by source file's path that has been changed
-	changedFilesSet	collections.SyncSet[tspath.PathKey]
+	changedFilesSet collections.SyncSet[tspath.PathKey]
 	// Files pending to be emitted
-	affectedFilesPendingEmit	collections.SyncMap[tspath.PathKey, FileEmitKind]
+	affectedFilesPendingEmit collections.SyncMap[tspath.PathKey, FileEmitKind]
 	// Name of the file whose dts was the latest to change
-	latestChangedDtsFile	tspath.RootedFilePath
+	latestChangedDtsFile tspath.RootedFilePath
 	// Hash of d.ts emitted for the file, use to track when emit of d.ts changes
-	emitSignatures	collections.SyncMap[tspath.PathKey, *emitSignature]
+	emitSignatures collections.SyncMap[tspath.PathKey, *emitSignature]
 	// Recorded if program had errors that need to be reported even with --noCheck
-	hasErrors	core.Tristate
+	hasErrors core.Tristate
 	// Recorded if program had semantic errors only for non incremental build
-	hasSemanticErrors	bool
+	hasSemanticErrors bool
 	// If semantic diagnostic check is pending
-	checkPending	bool
+	checkPending bool
 	// Looked up package.json files from
-	packageJsons		[]tspath.RootedFilePath
-	missingPackageJsons	[]tspath.RootedFilePath
+	packageJsons        []tspath.RootedFilePath
+	missingPackageJsons []tspath.RootedFilePath
 
 	// Additional fields that are not serialized but needed to track state
 
 	// Reconstructed from build-info fileNames when loading incremental state.
-	fileOrder	[]tspath.PathKey
+	fileOrder []tspath.PathKey
 
 	// true if build info emit is pending
-	buildInfoEmitPending			atomic.Bool
-	hasErrorsFromOldState			core.Tristate
-	hasSemanticErrorsFromOldState		bool
-	allFilesExcludingDefaultLibraryFileOnce	sync.Once
-	packageJsonsFromOldState		[]tspath.RootedFilePath
-	missingPackageJsonsFromOldState		[]tspath.RootedFilePath
+	buildInfoEmitPending                    atomic.Bool
+	hasErrorsFromOldState                   core.Tristate
+	hasSemanticErrorsFromOldState           bool
+	allFilesExcludingDefaultLibraryFileOnce sync.Once
+	packageJsonsFromOldState                []tspath.RootedFilePath
+	missingPackageJsonsFromOldState         []tspath.RootedFilePath
 	//  Cache of all files excluding default library file for the current program
-	allFilesExcludingDefaultLibraryFile	[]*ast.SourceFile
-	hasChangedDtsFile			bool
-	hasEmitDiagnostics			bool
+	allFilesExcludingDefaultLibraryFile []*ast.SourceFile
+	hasChangedDtsFile                   bool
+	hasEmitDiagnostics                  bool
 
 	// Used with testing to add text of hash for better comparison
-	hashWithText	bool
+	hashWithText bool
 }
 
 func (s *snapshot) addFileToChangeSet(filePath tspath.PathKey) {

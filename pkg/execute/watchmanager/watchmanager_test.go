@@ -10,8 +10,8 @@ import (
 )
 
 var (
-	caseSensitiveOpts	= tspath.CaseSensitive
-	caseInsensitiveOpts	= tspath.CaseInsensitive
+	caseSensitiveOpts   = tspath.CaseSensitive
+	caseInsensitiveOpts = tspath.CaseInsensitive
 )
 
 // TestDirWatchSetCoverage checks the core coverage rules: a recursive watch
@@ -21,23 +21,23 @@ func TestDirWatchSetCoverage(t *testing.T) {
 	t.Parallel()
 
 	set := NewDirWatchSet(caseSensitiveOpts)
-	set.Set("/repo/src", true)		// recursive
-	set.Set("/repo/config", false)		// non-recursive
-	set.Set("/repo/node_modules/a", false)	// non-recursive
+	set.Set("/repo/src", true)             // recursive
+	set.Set("/repo/config", false)         // non-recursive
+	set.Set("/repo/node_modules/a", false) // non-recursive
 
 	tests := []struct {
-		dir	tspath.RootedDirectoryPath
-		want	bool
+		dir  tspath.RootedDirectoryPath
+		want bool
 	}{
-		{"/repo/src", true},			// exact recursive
-		{"/repo/src/nested", true},		// descendant of recursive
-		{"/repo/src/nested/deep", true},	// deep descendant of recursive
-		{"/repo/config", true},			// exact non-recursive
-		{"/repo/config/nested", false},		// descendant of non-recursive: NOT covered
-		{"/repo/node_modules/a", true},		// exact non-recursive
-		{"/repo/node_modules/b", false},	// sibling, absent
-		{"/repo", false},			// ancestor of watched dirs: NOT covered
-		{"/other", false},			// unrelated
+		{"/repo/src", true},             // exact recursive
+		{"/repo/src/nested", true},      // descendant of recursive
+		{"/repo/src/nested/deep", true}, // deep descendant of recursive
+		{"/repo/config", true},          // exact non-recursive
+		{"/repo/config/nested", false},  // descendant of non-recursive: NOT covered
+		{"/repo/node_modules/a", true},  // exact non-recursive
+		{"/repo/node_modules/b", false}, // sibling, absent
+		{"/repo", false},                // ancestor of watched dirs: NOT covered
+		{"/other", false},               // unrelated
 	}
 	for _, tt := range tests {
 		assert.Equal(t, set.Covered(tt.dir), tt.want, "Covered(%q)", tt.dir)
@@ -82,7 +82,7 @@ func TestDirWatchSetCanonicalDedup(t *testing.T) {
 
 	insensitive := NewDirWatchSet(caseInsensitiveOpts)
 	insensitive.Set("/repo/Node_Modules/PkgName", false)
-	insensitive.Set("/repo/node_modules/pkgname", false)	// same dir, different casing
+	insensitive.Set("/repo/node_modules/pkgname", false) // same dir, different casing
 
 	dirs := insensitive.Dirs()
 	assert.Equal(t, len(dirs), 1, "differently-cased dirs must collapse to one entry")
@@ -91,7 +91,7 @@ func TestDirWatchSetCanonicalDedup(t *testing.T) {
 
 	sensitive := NewDirWatchSet(caseSensitiveOpts)
 	sensitive.Set("/repo/Node_Modules/PkgName", false)
-	sensitive.Set("/repo/node_modules/pkgname", false)	// distinct dirs when case-sensitive
+	sensitive.Set("/repo/node_modules/pkgname", false) // distinct dirs when case-sensitive
 	assert.Equal(t, len(sensitive.Dirs()), 2, "case-sensitive FS keeps differently-cased dirs distinct")
 }
 
@@ -131,7 +131,7 @@ func TestDirWatchSetDirs(t *testing.T) {
 	set := NewDirWatchSet(caseSensitiveOpts)
 	set.Set("/repo/a", false)
 	set.Set("/repo/b", true)
-	set.Set("/repo/a", false)	// duplicate non-recursive add is idempotent
+	set.Set("/repo/a", false) // duplicate non-recursive add is idempotent
 
 	dirs := set.Dirs()
 	assert.Equal(t, len(dirs), 2)
@@ -145,23 +145,23 @@ func TestResolveDesiredDirsShallowProject(t *testing.T) {
 	t.Parallel()
 
 	existing := map[tspath.RootedDirectoryPath]bool{
-		"/":	true, "/app": true, "/app/src": true, "/srv": true, "/srv/app": true,
-		"/home":	true, "/home/user": true, "/home/user/project": true,
+		"/": true, "/app": true, "/app/src": true, "/srv": true, "/srv/app": true,
+		"/home": true, "/home/user": true, "/home/user/project": true,
 	}
 	wm := NewWatchManager(io.Discard, func(dir tspath.RootedDirectoryPath) bool { return existing[dir] }, caseSensitiveOpts)
 
 	resolved := wm.ResolveDesiredDirs(map[tspath.RootedDirectoryPath]bool{
-		"/app":			true,
-		"/app/src":		false,
-		"/srv/app":		true,
-		"/home/user/project":	true,
+		"/app":               true,
+		"/app/src":           false,
+		"/srv/app":           true,
+		"/home/user/project": true,
 	})
 
 	assert.DeepEqual(t, resolved, map[tspath.RootedDirectoryPath]bool{
-		"/app":			true,
-		"/app/src":		false,
-		"/srv/app":		true,
-		"/home/user/project":	true,
+		"/app":               true,
+		"/app/src":           false,
+		"/srv/app":           true,
+		"/home/user/project": true,
 	})
 }
 
@@ -171,16 +171,16 @@ func TestResolveDesiredDirsAncestorFallback(t *testing.T) {
 	t.Parallel()
 
 	existing := map[tspath.RootedDirectoryPath]bool{
-		"/":	true, "/app": true, "/home": true, "/home/user": true,
-		"/repo":	true, "/repo/a": true, "/repo/a/b": true, "/repo/a/b/c": true,
+		"/": true, "/app": true, "/home": true, "/home/user": true,
+		"/repo": true, "/repo/a": true, "/repo/a/b": true, "/repo/a/b/c": true,
 	}
 	wm := NewWatchManager(io.Discard, func(dir tspath.RootedDirectoryPath) bool { return existing[dir] }, caseSensitiveOpts)
 
 	resolved := wm.ResolveDesiredDirs(map[tspath.RootedDirectoryPath]bool{
-		"/app/missing":			true,	// ancestor /app is too shallow
-		"/home/user/missing":		true,	// ancestor /home/user is too shallow
-		"/repo/a/b/c/missing/deep":	true,	// ancestor /repo/a/b/c is deep enough, and is never recursive
-		"/nothing/exists/anywhere":	true,	// no existing ancestor except /
+		"/app/missing":             true, // ancestor /app is too shallow
+		"/home/user/missing":       true, // ancestor /home/user is too shallow
+		"/repo/a/b/c/missing/deep": true, // ancestor /repo/a/b/c is deep enough, and is never recursive
+		"/nothing/exists/anywhere": true, // no existing ancestor except /
 	})
 
 	assert.DeepEqual(t, resolved, map[tspath.RootedDirectoryPath]bool{"/repo/a/b/c": false})
@@ -194,8 +194,8 @@ func TestResolveDesiredDirsSkipsNonDiskPaths(t *testing.T) {
 	wm := NewWatchManager(io.Discard, func(dir tspath.RootedDirectoryPath) bool { return true }, caseSensitiveOpts)
 
 	resolved := wm.ResolveDesiredDirs(map[tspath.RootedDirectoryPath]bool{
-		"bundled:///libs":	false,
-		"/app":			true,
+		"bundled:///libs": false,
+		"/app":            true,
 	})
 
 	assert.DeepEqual(t, resolved, map[tspath.RootedDirectoryPath]bool{"/app": true})
@@ -208,8 +208,8 @@ func TestResolveDesiredDirsDeduplicatesCaseInsensitiveAncestors(t *testing.T) {
 		return strings.EqualFold(dir.AsString(), "/home/repo/project/src")
 	}, caseInsensitiveOpts)
 	resolved := manager.ResolveDesiredDirs(map[tspath.RootedDirectoryPath]bool{
-		"/home/Repo/Project/Src/missing/a":	false,
-		"/home/repo/project/src/missing/b":	true,
+		"/home/Repo/Project/Src/missing/a": false,
+		"/home/repo/project/src/missing/b": true,
 	})
 
 	assert.Equal(t, len(resolved), 1)

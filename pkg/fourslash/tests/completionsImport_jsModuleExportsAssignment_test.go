@@ -41,31 +41,31 @@ module.exports = {
 	f.Configure(t, opts666)
 	f.GoToMarker(t, "")
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
-		Items:	&fourslash.CompletionsExpectedItems{},
+		Items: &fourslash.CompletionsExpectedItems{},
 	})
 	f.Insert(t, "d")
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"defaults",
+					Label: "defaults",
 					Data: &lsproto.CompletionItemData{
 						AutoImport: &lsproto.AutoImportFix{
 							ModuleSpecifier: "./third_party/marked/src/defaults",
 						},
 					},
-					AdditionalTextEdits:	fourslash.AnyTextEdits,
-					SortText:		new(string(ls.SortTextAutoImportSuggestions)),
+					AdditionalTextEdits: fourslash.AnyTextEdits,
+					SortText:            new(string(ls.SortTextAutoImportSuggestions)),
 				},
 			},
 			Excludes: []string{
@@ -74,9 +74,9 @@ module.exports = {
 		},
 	})
 	f.VerifyApplyCodeActionFromCompletion(t, new(""), &fourslash.ApplyCodeActionFromCompletionOptions{
-		Name:		"defaults",
-		Source:		"./third_party/marked/src/defaults",
-		Description:	"Add import from \"./third_party/marked/src/defaults\"",
+		Name:        "defaults",
+		Source:      "./third_party/marked/src/defaults",
+		Description: "Add import from \"./third_party/marked/src/defaults\"",
 		AutoImportFix: &lsproto.AutoImportFix{
 			ModuleSpecifier: "./third_party/marked/src/defaults",
 		},

@@ -37,9 +37,9 @@ func TestSession(t *testing.T) {
 			},
 			"include": ["src"]
 		}`,
-		"/home/projects/TS/p1/src/index.ts":	`import { x } from "./x";`,
-		"/home/projects/TS/p1/src/x.ts":	`export const x = 1;`,
-		"/home/projects/TS/p1/config.ts":	`let x = 1, y = 2;`,
+		"/home/projects/TS/p1/src/index.ts": `import { x } from "./x";`,
+		"/home/projects/TS/p1/src/x.ts":     `export const x = 1;`,
+		"/home/projects/TS/p1/config.ts":    `let x = 1, y = 2;`,
 	}
 
 	t.Run("DidOpenFile", func(t *testing.T) {
@@ -146,8 +146,8 @@ func TestSession(t *testing.T) {
 					"strict": true
 				}
 			}`,
-			"/home/projects/TS/p1/src/a.ts":	"export const a = 1;\n",
-			"/home/projects/TS/p1/src/b.ts":	"export const b = 1;\n",
+			"/home/projects/TS/p1/src/a.ts": "export const a = 1;\n",
+			"/home/projects/TS/p1/src/b.ts": "export const b = 1;\n",
 		}
 		session, utils := projecttestutil.Setup(files)
 		oldContent := files["/home/projects/TS/p1/src/a.ts"].(string)
@@ -198,15 +198,15 @@ func TestSession(t *testing.T) {
 					Partial: new(lsproto.TextDocumentContentChangePartial{
 						Range: lsproto.Range{
 							Start: lsproto.Position{
-								Line:		0,
-								Character:	17,
+								Line:      0,
+								Character: 17,
 							},
 							End: lsproto.Position{
-								Line:		0,
-								Character:	18,
+								Line:      0,
+								Character: 18,
 							},
 						},
-						Text:	"2",
+						Text: "2",
 					}),
 				},
 			})
@@ -237,15 +237,15 @@ func TestSession(t *testing.T) {
 					Partial: new(lsproto.TextDocumentContentChangePartial{
 						Range: lsproto.Range{
 							Start: lsproto.Position{
-								Line:		0,
-								Character:	8,
+								Line:      0,
+								Character: 8,
 							},
 							End: lsproto.Position{
-								Line:		0,
-								Character:	9,
+								Line:      0,
+								Character: 9,
 							},
 						},
-						Text:	"2",
+						Text: "2",
 					}),
 				},
 			})
@@ -274,15 +274,15 @@ func TestSession(t *testing.T) {
 					Partial: new(lsproto.TextDocumentContentChangePartial{
 						Range: lsproto.Range{
 							Start: lsproto.Position{
-								Line:		0,
-								Character:	0,
+								Line:      0,
+								Character: 0,
 							},
 							End: lsproto.Position{
-								Line:		0,
-								Character:	0,
+								Line:      0,
+								Character: 0,
 							},
 						},
-						Text:	";",
+						Text: ";",
 					}),
 				},
 			})
@@ -314,15 +314,15 @@ func TestSession(t *testing.T) {
 					Partial: new(lsproto.TextDocumentContentChangePartial{
 						Range: lsproto.Range{
 							Start: lsproto.Position{
-								Line:		0,
-								Character:	0,
+								Line:      0,
+								Character: 0,
 							},
 							End: lsproto.Position{
-								Line:		0,
-								Character:	0,
+								Line:      0,
+								Character: 0,
 							},
 						},
-						Text:	`import { y } from "../y";\n`,
+						Text: `import { y } from "../y";\n`,
 					}),
 				},
 			})
@@ -360,15 +360,15 @@ func TestSession(t *testing.T) {
 					Partial: new(lsproto.TextDocumentContentChangePartial{
 						Range: lsproto.Range{
 							Start: lsproto.Position{
-								Line:		0,
-								Character:	0,
+								Line:      0,
+								Character: 0,
 							},
 							End: lsproto.Position{
-								Line:		0,
-								Character:	0,
+								Line:      0,
+								Character: 0,
 							},
 						},
-						Text:	"\n",
+						Text: "\n",
 					}),
 				},
 			})
@@ -385,8 +385,8 @@ func TestSession(t *testing.T) {
 
 			session.DidChangeWatchedFiles(context.Background(), []*lsproto.FileEvent{
 				{
-					Type:	lsproto.FileChangeTypeChanged,
-					Uri:	"file:///home/projects/TS/p1/tsconfig.json",
+					Type: lsproto.FileChangeTypeChanged,
+					Uri:  "file:///home/projects/TS/p1/tsconfig.json",
 				},
 			})
 
@@ -487,8 +487,8 @@ func TestSession(t *testing.T) {
 			session.DidSaveFile(context.Background(), "file:///home/projects/TS/p1/src/index.ts")
 			session.DidChangeWatchedFiles(context.Background(), []*lsproto.FileEvent{
 				{
-					Type:	lsproto.FileChangeTypeChanged,
-					Uri:	"file:///home/projects/TS/p1/src/index.ts",
+					Type: lsproto.FileChangeTypeChanged,
+					Uri:  "file:///home/projects/TS/p1/src/index.ts",
 				},
 			})
 
@@ -513,8 +513,8 @@ func TestSession(t *testing.T) {
 
 			session.DidChangeWatchedFiles(context.Background(), []*lsproto.FileEvent{
 				{
-					Type:	lsproto.FileChangeTypeChanged,
-					Uri:	"file:///home/projects/TS/p1/src/index.ts",
+					Type: lsproto.FileChangeTypeChanged,
+					Uri:  "file:///home/projects/TS/p1/src/index.ts",
 				},
 			})
 			session.DidSaveFile(context.Background(), "file:///home/projects/TS/p1/src/index.ts")
@@ -659,8 +659,8 @@ func TestSession(t *testing.T) {
 
 			session.DidChangeWatchedFiles(context.Background(), []*lsproto.FileEvent{
 				{
-					Type:	lsproto.FileChangeTypeChanged,
-					Uri:	"file:///home/projects/TS/p1/src/x.ts",
+					Type: lsproto.FileChangeTypeChanged,
+					Uri:  "file:///home/projects/TS/p1/src/x.ts",
 				},
 			})
 
@@ -686,8 +686,8 @@ func TestSession(t *testing.T) {
 
 			session.DidChangeWatchedFiles(context.Background(), []*lsproto.FileEvent{
 				{
-					Type:	lsproto.FileChangeTypeChanged,
-					Uri:	"file:///home/projects/TS/p1/src/x.ts",
+					Type: lsproto.FileChangeTypeChanged,
+					Uri:  "file:///home/projects/TS/p1/src/x.ts",
 				},
 			})
 
@@ -713,8 +713,8 @@ func TestSession(t *testing.T) {
 			// Simulate atomic save / rename where watcher reports Created (type 1)
 			session.DidChangeWatchedFiles(context.Background(), []*lsproto.FileEvent{
 				{
-					Type:	lsproto.FileChangeTypeCreated,
-					Uri:	"file:///home/projects/TS/p1/src/x.ts",
+					Type: lsproto.FileChangeTypeCreated,
+					Uri:  "file:///home/projects/TS/p1/src/x.ts",
 				},
 			})
 
@@ -743,16 +743,16 @@ func TestSession(t *testing.T) {
 			// Sequence sent by editors like VS Code on atomic save: tmp create -> target create -> tmp delete
 			session.DidChangeWatchedFiles(context.Background(), []*lsproto.FileEvent{
 				{
-					Type:	lsproto.FileChangeTypeCreated,
-					Uri:	"file:///home/projects/TS/p1/src/x.ts.tmp",
+					Type: lsproto.FileChangeTypeCreated,
+					Uri:  "file:///home/projects/TS/p1/src/x.ts.tmp",
 				},
 				{
-					Type:	lsproto.FileChangeTypeCreated,
-					Uri:	"file:///home/projects/TS/p1/src/x.ts",
+					Type: lsproto.FileChangeTypeCreated,
+					Uri:  "file:///home/projects/TS/p1/src/x.ts",
 				},
 				{
-					Type:	lsproto.FileChangeTypeDeleted,
-					Uri:	"file:///home/projects/TS/p1/src/x.ts.tmp",
+					Type: lsproto.FileChangeTypeDeleted,
+					Uri:  "file:///home/projects/TS/p1/src/x.ts.tmp",
 				},
 			})
 
@@ -778,17 +778,17 @@ func TestSession(t *testing.T) {
 							},
 							"files": ["src/index.ts"]
 						}`,
-						"/home/projects/TS/p1/src/index.ts":	`import { x } from "../../x";`,
-						"/home/projects/TS/x.ts":		`export const x = 1;`,
+						"/home/projects/TS/p1/src/index.ts": `import { x } from "../../x";`,
+						"/home/projects/TS/x.ts":            `export const x = 1;`,
 					}
 
 					session, utils := projecttestutil.SetupWithOptions(files, &project.SessionOptions{
-						CurrentDirectory:	tspath.RootedDirectoryPathFromNormalized(workspaceDir),
-						DefaultLibraryPath:	bundled.LibPath(),
-						TypingsLocation:	projecttestutil.TestTypingsLocation,
-						PositionEncoding:	lsproto.PositionEncodingKindUTF8,
-						WatchEnabled:		true,
-						LoggingEnabled:		true,
+						CurrentDirectory:   tspath.RootedDirectoryPathFromNormalized(workspaceDir),
+						DefaultLibraryPath: bundled.LibPath(),
+						TypingsLocation:    projecttestutil.TestTypingsLocation,
+						PositionEncoding:   lsproto.PositionEncodingKindUTF8,
+						WatchEnabled:       true,
+						LoggingEnabled:     true,
 					})
 					session.DidOpenFile(context.Background(), "file:///home/projects/TS/p1/src/index.ts", 1, files["/home/projects/TS/p1/src/index.ts"].(string), lsproto.LanguageKindTypeScript)
 					lsBefore, err := session.GetLanguageService(context.Background(), "file:///home/projects/TS/p1/src/index.ts")
@@ -803,8 +803,8 @@ func TestSession(t *testing.T) {
 
 					session.DidChangeWatchedFiles(context.Background(), []*lsproto.FileEvent{
 						{
-							Type:	lsproto.FileChangeTypeChanged,
-							Uri:	"file:///home/projects/TS/x.ts",
+							Type: lsproto.FileChangeTypeChanged,
+							Uri:  "file:///home/projects/TS/x.ts",
 						},
 					})
 
@@ -824,7 +824,7 @@ func TestSession(t *testing.T) {
 						"strict": false
 					}
 				}`,
-				"/home/projects/TS/p1/src/x.ts":	`export declare const x: number | undefined;`,
+				"/home/projects/TS/p1/src/x.ts": `export declare const x: number | undefined;`,
 				"/home/projects/TS/p1/src/index.ts": `
 					import { x } from "./x";
 					let y: number = x;`,
@@ -848,8 +848,8 @@ func TestSession(t *testing.T) {
 
 			session.DidChangeWatchedFiles(context.Background(), []*lsproto.FileEvent{
 				{
-					Type:	lsproto.FileChangeTypeChanged,
-					Uri:	"file:///home/projects/TS/p1/tsconfig.json",
+					Type: lsproto.FileChangeTypeChanged,
+					Uri:  "file:///home/projects/TS/p1/tsconfig.json",
 				},
 			})
 
@@ -868,8 +868,8 @@ func TestSession(t *testing.T) {
 					},
 					"files": ["src/index.ts", "src/x.ts"]
 				}`,
-				"/home/projects/TS/p1/src/x.ts":	`export declare const x: number | undefined;`,
-				"/home/projects/TS/p1/src/index.ts":	`import { x } from "./x";`,
+				"/home/projects/TS/p1/src/x.ts":     `export declare const x: number | undefined;`,
+				"/home/projects/TS/p1/src/index.ts": `import { x } from "./x";`,
 			}
 			session, utils := projecttestutil.Setup(files)
 			session.DidOpenFile(context.Background(), "file:///home/projects/TS/p1/src/index.ts", 1, files["/home/projects/TS/p1/src/index.ts"].(string), lsproto.LanguageKindTypeScript)
@@ -885,8 +885,8 @@ func TestSession(t *testing.T) {
 
 			session.DidChangeWatchedFiles(context.Background(), []*lsproto.FileEvent{
 				{
-					Type:	lsproto.FileChangeTypeDeleted,
-					Uri:	"file:///home/projects/TS/p1/src/x.ts",
+					Type: lsproto.FileChangeTypeDeleted,
+					Uri:  "file:///home/projects/TS/p1/src/x.ts",
 				},
 			})
 
@@ -913,8 +913,8 @@ func TestSession(t *testing.T) {
 					},
 					"include": ["src"]
 				}`,
-				"/home/projects/TS/p1/src/index.ts":	`let x = 2;`,
-				"/home/projects/TS/p1/src/x.ts":	`let y = x;`,
+				"/home/projects/TS/p1/src/index.ts": `let x = 2;`,
+				"/home/projects/TS/p1/src/x.ts":     `let y = x;`,
 			}
 			session, utils := projecttestutil.Setup(files)
 			session.DidOpenFile(context.Background(), "file:///home/projects/TS/p1/src/x.ts", 1, files["/home/projects/TS/p1/src/x.ts"].(string), lsproto.LanguageKindTypeScript)
@@ -930,8 +930,8 @@ func TestSession(t *testing.T) {
 
 			session.DidChangeWatchedFiles(context.Background(), []*lsproto.FileEvent{
 				{
-					Type:	lsproto.FileChangeTypeDeleted,
-					Uri:	"file:///home/projects/TS/p1/src/index.ts",
+					Type: lsproto.FileChangeTypeDeleted,
+					Uri:  "file:///home/projects/TS/p1/src/index.ts",
 				},
 			})
 
@@ -957,8 +957,8 @@ func TestSession(t *testing.T) {
 					},
 					"include": ["src"]
 				}`,
-				"/home/projects/TS/p1/src/index.ts":	`import { x } from "./sub/x";`,
-				"/home/projects/TS/p1/src/sub/x.ts":	`export const x = 1;`,
+				"/home/projects/TS/p1/src/index.ts": `import { x } from "./sub/x";`,
+				"/home/projects/TS/p1/src/sub/x.ts": `export const x = 1;`,
 			}
 			session, utils := projecttestutil.Setup(files)
 			session.DidOpenFile(context.Background(), "file:///home/projects/TS/p1/src/index.ts", 1, files["/home/projects/TS/p1/src/index.ts"].(string), lsproto.LanguageKindTypeScript)
@@ -980,8 +980,8 @@ func TestSession(t *testing.T) {
 			// Simulate this by sending a delete event for the directory URI.
 			session.DidChangeWatchedFiles(context.Background(), []*lsproto.FileEvent{
 				{
-					Type:	lsproto.FileChangeTypeDeleted,
-					Uri:	"file:///home/projects/TS/p1/src/sub",
+					Type: lsproto.FileChangeTypeDeleted,
+					Uri:  "file:///home/projects/TS/p1/src/sub",
 				},
 			})
 
@@ -1003,8 +1003,8 @@ func TestSession(t *testing.T) {
 					},
 					"files": ["src/index.ts"]
 				}`,
-				"/home/projects/TS/p1/src/index.ts":	`import { x } from "./sub/x";`,
-				"/home/projects/TS/p1/src/sub/x.ts":	`export const x = 1;`,
+				"/home/projects/TS/p1/src/index.ts": `import { x } from "./sub/x";`,
+				"/home/projects/TS/p1/src/sub/x.ts": `export const x = 1;`,
 			}
 			session, utils := projecttestutil.Setup(files)
 			session.DidOpenFile(context.Background(), "file:///home/projects/TS/p1/src/index.ts", 1, files["/home/projects/TS/p1/src/index.ts"].(string), lsproto.LanguageKindTypeScript)
@@ -1024,8 +1024,8 @@ func TestSession(t *testing.T) {
 			// Send a delete event for the directory URI.
 			session.DidChangeWatchedFiles(context.Background(), []*lsproto.FileEvent{
 				{
-					Type:	lsproto.FileChangeTypeDeleted,
-					Uri:	"file:///home/projects/TS/p1/src/sub",
+					Type: lsproto.FileChangeTypeDeleted,
+					Uri:  "file:///home/projects/TS/p1/src/sub",
 				},
 			})
 
@@ -1050,7 +1050,7 @@ func TestSession(t *testing.T) {
 				"/home/projects/TS/p1/index.ts": `import { content } from "./f/content";
 
 export const value = content;`,
-				"/home/projects/TS/p1/f/content.ts":	`export const content = 1;`,
+				"/home/projects/TS/p1/f/content.ts": `export const content = 1;`,
 			}
 			session, utils := projecttestutil.Setup(files)
 			contentURI := lsproto.DocumentUri("file:///home/projects/TS/p1/f/content.ts")
@@ -1068,8 +1068,8 @@ export const value = content;`,
 
 			session.DidChangeWatchedFiles(context.Background(), []*lsproto.FileEvent{
 				{
-					Type:	lsproto.FileChangeTypeDeleted,
-					Uri:	"file:///home/projects/TS/p1/f",
+					Type: lsproto.FileChangeTypeDeleted,
+					Uri:  "file:///home/projects/TS/p1/f",
 				},
 			})
 			session.DidCloseFile(context.Background(), contentURI)
@@ -1093,8 +1093,8 @@ export const value = content;`,
 				"/home/projects/TS/p1/index.ts": `import { content } from "./f/content";
 
 export const value = content;`,
-				"/home/projects/TS/p1/f/content.ts":	`export const content = 1;`,
-				"/home/projects/TS/p1/third.ts":	`export const third = 3;`,
+				"/home/projects/TS/p1/f/content.ts": `export const content = 1;`,
+				"/home/projects/TS/p1/third.ts":     `export const third = 3;`,
 			}
 			session, utils := projecttestutil.Setup(files)
 			contentURI := lsproto.DocumentUri("file:///home/projects/TS/p1/f/content.ts")
@@ -1113,8 +1113,8 @@ export const value = content;`,
 
 			session.DidChangeWatchedFiles(context.Background(), []*lsproto.FileEvent{
 				{
-					Type:	lsproto.FileChangeTypeDeleted,
-					Uri:	"file:///home/projects/TS/p1/f",
+					Type: lsproto.FileChangeTypeDeleted,
+					Uri:  "file:///home/projects/TS/p1/f",
 				},
 			})
 			session.DidOpenFile(context.Background(), thirdURI, 1, files["/home/projects/TS/p1/third.ts"].(string), lsproto.LanguageKindTypeScript)
@@ -1135,7 +1135,7 @@ export const value = content;`,
 					},
 					"files": ["src/index.ts", "src/y.ts"]
 				}`,
-				"/home/projects/TS/p1/src/index.ts":	`import { y } from "./y";`,
+				"/home/projects/TS/p1/src/index.ts": `import { y } from "./y";`,
 			}
 			session, utils := projecttestutil.Setup(files)
 			session.DidOpenFile(context.Background(), "file:///home/projects/TS/p1/src/index.ts", 1, files["/home/projects/TS/p1/src/index.ts"].(string), lsproto.LanguageKindTypeScript)
@@ -1153,8 +1153,8 @@ export const value = content;`,
 
 			session.DidChangeWatchedFiles(context.Background(), []*lsproto.FileEvent{
 				{
-					Type:	lsproto.FileChangeTypeCreated,
-					Uri:	"file:///home/projects/TS/p1/src/y.ts",
+					Type: lsproto.FileChangeTypeCreated,
+					Uri:  "file:///home/projects/TS/p1/src/y.ts",
 				},
 			})
 
@@ -1175,7 +1175,7 @@ export const value = content;`,
 					},
 					"files": ["src/index.ts"]
 				}`,
-				"/home/projects/TS/p1/src/index.ts":	`import { z } from "./z";`,
+				"/home/projects/TS/p1/src/index.ts": `import { z } from "./z";`,
 			}
 			session, utils := projecttestutil.Setup(files)
 			session.DidOpenFile(context.Background(), "file:///home/projects/TS/p1/src/index.ts", 1, files["/home/projects/TS/p1/src/index.ts"].(string), lsproto.LanguageKindTypeScript)
@@ -1193,8 +1193,8 @@ export const value = content;`,
 
 			session.DidChangeWatchedFiles(context.Background(), []*lsproto.FileEvent{
 				{
-					Type:	lsproto.FileChangeTypeCreated,
-					Uri:	"file:///home/projects/TS/p1/src/z.ts",
+					Type: lsproto.FileChangeTypeCreated,
+					Uri:  "file:///home/projects/TS/p1/src/z.ts",
 				},
 			})
 
@@ -1215,7 +1215,7 @@ export const value = content;`,
 					},
 					"include": ["src"]
 				}`,
-				"/home/projects/TS/p1/src/index.ts":	`a;`,
+				"/home/projects/TS/p1/src/index.ts": `a;`,
 			}
 			session, utils := projecttestutil.Setup(files)
 			session.DidOpenFile(context.Background(), "file:///home/projects/TS/p1/src/index.ts", 1, files["/home/projects/TS/p1/src/index.ts"].(string), lsproto.LanguageKindTypeScript)
@@ -1233,8 +1233,8 @@ export const value = content;`,
 
 			session.DidChangeWatchedFiles(context.Background(), []*lsproto.FileEvent{
 				{
-					Type:	lsproto.FileChangeTypeCreated,
-					Uri:	"file:///home/projects/TS/p1/src/a.ts",
+					Type: lsproto.FileChangeTypeCreated,
+					Uri:  "file:///home/projects/TS/p1/src/a.ts",
 				},
 			})
 
@@ -1255,8 +1255,8 @@ export const value = content;`,
 					},
 					"include": ["src"]
 				}`,
-				"/home/projects/TS/p1/src/index.ts":	`export const x = 1;`,
-				"/home/projects/TS/p1/src/data.txt":	`some text`,
+				"/home/projects/TS/p1/src/index.ts": `export const x = 1;`,
+				"/home/projects/TS/p1/src/data.txt": `some text`,
 			}
 			session, utils := projecttestutil.Setup(files)
 			session.DidOpenFile(context.Background(), "file:///home/projects/TS/p1/src/index.ts", 1, files["/home/projects/TS/p1/src/index.ts"].(string), lsproto.LanguageKindTypeScript)
@@ -1274,16 +1274,16 @@ export const value = content;`,
 
 			session.DidChangeWatchedFiles(context.Background(), []*lsproto.FileEvent{
 				{
-					Type:	lsproto.FileChangeTypeChanged,
-					Uri:	"file:///home/projects/TS/p1/src/data.txt",
+					Type: lsproto.FileChangeTypeChanged,
+					Uri:  "file:///home/projects/TS/p1/src/data.txt",
 				},
 				{
-					Type:	lsproto.FileChangeTypeCreated,
-					Uri:	"file:///home/projects/TS/p1/src/styles.css",
+					Type: lsproto.FileChangeTypeCreated,
+					Uri:  "file:///home/projects/TS/p1/src/styles.css",
 				},
 				{
-					Type:	lsproto.FileChangeTypeCreated,
-					Uri:	"file:///home/projects/TS/p1/src/image.png",
+					Type: lsproto.FileChangeTypeCreated,
+					Uri:  "file:///home/projects/TS/p1/src/image.png",
 				},
 			})
 
@@ -1299,16 +1299,16 @@ export const value = content;`,
 			files := map[string]any{
 				"/home/projects/pnpm/pnpm-workspace.yaml": `packages:
   - 'packages/*'`,
-				"/home/projects/pnpm/packages/alpha/package.json":	`{ "name": "@repo/alpha", "main": "index.ts" }`,
+				"/home/projects/pnpm/packages/alpha/package.json": `{ "name": "@repo/alpha", "main": "index.ts" }`,
 				"/home/projects/pnpm/packages/alpha/tsconfig.json": `{
 					"compilerOptions": { "noLib": true, "composite": true }
 				}`,
-				"/home/projects/pnpm/packages/alpha/index.ts":		`export const alpha = 1;`,
-				"/home/projects/pnpm/packages/beta/package.json":	`{ "name": "@repo/beta" }`,
+				"/home/projects/pnpm/packages/alpha/index.ts":    `export const alpha = 1;`,
+				"/home/projects/pnpm/packages/beta/package.json": `{ "name": "@repo/beta" }`,
 				"/home/projects/pnpm/packages/beta/tsconfig.json": `{
 					"compilerOptions": { "noLib": true }
 				}`,
-				"/home/projects/pnpm/packages/beta/index.ts":	`import { alpha } from "@repo/alpha";`,
+				"/home/projects/pnpm/packages/beta/index.ts": `import { alpha } from "@repo/alpha";`,
 			}
 			session, utils := projecttestutil.Setup(files)
 			session.DidOpenFile(context.Background(), "file:///home/projects/pnpm/packages/beta/index.ts", 1, files["/home/projects/pnpm/packages/beta/index.ts"].(string), lsproto.LanguageKindTypeScript)
@@ -1359,25 +1359,25 @@ export const value = content;`,
 					},
 					"files": ["src/index.ts"]
 				}`,
-				"/home/projects/myproject/src/index.ts":	`import { foo } from "mylib";`,
+				"/home/projects/myproject/src/index.ts": `import { foo } from "mylib";`,
 				// The real package lives as a sibling directory
 				"/home/projects/mylib/package.json": `{
 					"name": "mylib",
 					"main": "dist/index.js"
 				}`,
-				"/home/projects/mylib/dist/index.js":	`exports.foo = function() { return 1; };`,
-				"/home/projects/mylib/dist/index.d.ts":	`export declare function foo(): number;`,
+				"/home/projects/mylib/dist/index.js":   `exports.foo = function() { return 1; };`,
+				"/home/projects/mylib/dist/index.d.ts": `export declare function foo(): number;`,
 				// node_modules/mylib is a symlink to the sibling
-				"/home/projects/myproject/node_modules/mylib":	vfstest.Symlink("/home/projects/mylib"),
+				"/home/projects/myproject/node_modules/mylib": vfstest.Symlink("/home/projects/mylib"),
 			}
 
 			session, utils := projecttestutil.SetupWithOptions(files, &project.SessionOptions{
-				CurrentDirectory:	"/home/projects/myproject",
-				DefaultLibraryPath:	bundled.LibPath(),
-				TypingsLocation:	projecttestutil.TestTypingsLocation,
-				PositionEncoding:	lsproto.PositionEncodingKindUTF8,
-				WatchEnabled:		true,
-				LoggingEnabled:		true,
+				CurrentDirectory:   "/home/projects/myproject",
+				DefaultLibraryPath: bundled.LibPath(),
+				TypingsLocation:    projecttestutil.TestTypingsLocation,
+				PositionEncoding:   lsproto.PositionEncodingKindUTF8,
+				WatchEnabled:       true,
+				LoggingEnabled:     true,
 			})
 			session.DidOpenFile(context.Background(), "file:///home/projects/myproject/src/index.ts", 1, files["/home/projects/myproject/src/index.ts"].(string), lsproto.LanguageKindTypeScript)
 
@@ -1407,8 +1407,8 @@ export const value = content;`,
 			// A real editor would fire this for the realpath since it watches realpaths.
 			session.DidChangeWatchedFiles(context.Background(), []*lsproto.FileEvent{
 				{
-					Type:	lsproto.FileChangeTypeChanged,
-					Uri:	"file:///home/projects/mylib/package.json",
+					Type: lsproto.FileChangeTypeChanged,
+					Uri:  "file:///home/projects/mylib/package.json",
 				},
 			})
 
@@ -1429,7 +1429,7 @@ export const value = content;`,
 					},
 					"files": ["src/index.ts"]
 				}`,
-				"/home/projects/TS/p1/src/index.ts":	`import { helper } from "./lib/helper";`,
+				"/home/projects/TS/p1/src/index.ts": `import { helper } from "./lib/helper";`,
 			}
 			session, utils := projecttestutil.Setup(files)
 			session.DidOpenFile(context.Background(), "file:///home/projects/TS/p1/src/index.ts", 1, files["/home/projects/TS/p1/src/index.ts"].(string), lsproto.LanguageKindTypeScript)
@@ -1447,8 +1447,8 @@ export const value = content;`,
 
 			session.DidChangeWatchedFiles(context.Background(), []*lsproto.FileEvent{
 				{
-					Type:	lsproto.FileChangeTypeCreated,
-					Uri:	"file:///home/projects/TS/p1/src/lib/helper.ts",
+					Type: lsproto.FileChangeTypeCreated,
+					Uri:  "file:///home/projects/TS/p1/src/lib/helper.ts",
 				},
 			})
 
@@ -1469,9 +1469,9 @@ export const value = content;`,
 					},
 					"include": ["src"]
 				}`,
-				"/home/projects/TS/p1/src/index.ts":	`export const x = 1;`,
-				"/home/projects/TS/shared/utils.ts":	`export const util = "hello";`,
-				"/home/projects/TS/shared/helpers.ts":	`export const helper = 42;`,
+				"/home/projects/TS/p1/src/index.ts":   `export const x = 1;`,
+				"/home/projects/TS/shared/utils.ts":   `export const util = "hello";`,
+				"/home/projects/TS/shared/helpers.ts": `export const helper = 42;`,
 			}
 			session, utils := projecttestutil.Setup(files)
 			session.DidOpenFile(context.Background(), "file:///home/projects/TS/p1/src/index.ts", 1, files["/home/projects/TS/p1/src/index.ts"].(string), lsproto.LanguageKindTypeScript)
@@ -1492,8 +1492,8 @@ export const value = content;`,
 			// Send directory creation event (what VS Code sends when a symlink directory appears).
 			session.DidChangeWatchedFiles(context.Background(), []*lsproto.FileEvent{
 				{
-					Type:	lsproto.FileChangeTypeCreated,
-					Uri:	"file:///home/projects/TS/p1/src/linked",
+					Type: lsproto.FileChangeTypeCreated,
+					Uri:  "file:///home/projects/TS/p1/src/linked",
 				},
 			})
 
@@ -1514,7 +1514,7 @@ export const value = content;`,
 					"compilerOptions": {},
 					"include": ["src"]
 				}`,
-				"/home/projects/TS/p1/src/index.ts":	`export const x = 1;`,
+				"/home/projects/TS/p1/src/index.ts": `export const x = 1;`,
 			}
 			session, utils := projecttestutil.Setup(files)
 
@@ -1586,8 +1586,8 @@ export const value = content;`,
 	t.Run("refreshes code lenses and inlay hints when relevant user preferences change", func(t *testing.T) {
 		t.Parallel()
 		files := map[string]any{
-			"/src/tsconfig.json":	"{}",
-			"/src/index.ts":	"export const x = 1;",
+			"/src/tsconfig.json": "{}",
+			"/src/index.ts":      "export const x = 1;",
 		}
 		session, utils := projecttestutil.Setup(files)
 		session.DidOpenFile(context.Background(), "file:///src/index.ts", 1, files["/src/index.ts"].(string), lsproto.LanguageKindTypeScript)
@@ -1624,8 +1624,8 @@ export const value = content;`,
 	t.Run("locale change invalidates programs", func(t *testing.T) {
 		t.Parallel()
 		files := map[string]any{
-			"/src/tsconfig.json":	"{}",
-			"/src/index.ts":	"export const x = 1;",
+			"/src/tsconfig.json": "{}",
+			"/src/index.ts":      "export const x = 1;",
 		}
 		session, _ := projecttestutil.Setup(files)
 		defer session.Close()
@@ -1676,8 +1676,8 @@ export const value = content;`,
 	t.Run("schedules diagnostics refresh when reportStyleChecksAsWarnings changes", func(t *testing.T) {
 		t.Parallel()
 		files := map[string]any{
-			"/src/tsconfig.json":	"{}",
-			"/src/index.ts":	"export const x = 1;",
+			"/src/tsconfig.json": "{}",
+			"/src/index.ts":      "export const x = 1;",
 		}
 		session, utils := projecttestutil.Setup(files)
 		session.DidOpenFile(context.Background(), "file:///src/index.ts", 1, files["/src/index.ts"].(string), lsproto.LanguageKindTypeScript)
@@ -1703,8 +1703,8 @@ export const value = content;`,
 	t.Run("config parsing", func(t *testing.T) {
 		t.Parallel()
 		files := map[string]any{
-			"/src/tsconfig.json":	"{}",
-			"/src/index.ts":	"export const x = 1;",
+			"/src/tsconfig.json": "{}",
+			"/src/index.ts":      "export const x = 1;",
 		}
 		session, _ := projecttestutil.Setup(files)
 		session.DidOpenFile(context.Background(), "file:///src/index.ts", 1, files["/src/index.ts"].(string), lsproto.LanguageKindTypeScript)
@@ -1713,8 +1713,8 @@ export const value = content;`,
 
 		configMap1 := map[string]any{
 			"preferences": map[string]any{
-				"useAliasesForRenames":	true,
-				"quoteStyle":		"single",
+				"useAliasesForRenames": true,
+				"quoteStyle":           "single",
 			},
 			"unstable": map[string]any{
 				"organizeImportsSort": "ordinalIgnoreCase",
@@ -1731,8 +1731,8 @@ export const value = content;`,
 
 		configMap2 := map[string]any{
 			"preferences": map[string]any{
-				"useAliasesForRenames":	false,
-				"quoteStyle":		"double",
+				"useAliasesForRenames": false,
+				"quoteStyle":           "double",
 			},
 			"unstable": map[string]any{
 				"organizeImportsSort": "ordinal",
@@ -1764,7 +1764,7 @@ export const value = content;`,
 					},
 					"include": ["src"]
 				}`,
-				"/home/projects/TS/p1/src/index.ts":	`export const x: number = 1;`,
+				"/home/projects/TS/p1/src/index.ts": `export const x: number = 1;`,
 			}
 			session, _ := projecttestutil.Setup(files)
 
@@ -1817,8 +1817,8 @@ export const value = content;`,
 					"checkJs": true
 				}
 			}`,
-			"/home/projects/TS/p1/index.ts":	`export const x: number = 1;`,
-			"/home/projects/TS/p1/app.js":		`/** @type {number} */ var y = "not a number";`,
+			"/home/projects/TS/p1/index.ts": `export const x: number = 1;`,
+			"/home/projects/TS/p1/app.js":   `/** @type {number} */ var y = "not a number";`,
 		}
 		session, _ := projecttestutil.Setup(files)
 
@@ -1856,7 +1856,7 @@ func TestSessionCloseDoesNotBlockOnIdleCacheCleanTimer(t *testing.T) {
 		"/home/projects/TS/p1/tsconfig.json": `{
 			"compilerOptions": { "noLib": true }
 		}`,
-		"/home/projects/TS/p1/src/index.ts":	`export const x = 1;`,
+		"/home/projects/TS/p1/src/index.ts": `export const x = 1;`,
 	}
 
 	synctest.Test(t, func(t *testing.T) {

@@ -32,7 +32,7 @@ func TestGetTokenAtPosition(t *testing.T) {
 		baselineTokens(
 			t,
 			"GetTokenAtPosition",
-			false,	/*includeEOF*/
+			false, /*includeEOF*/
 			func(fileText string, positions []int) []*tokenInfo {
 				return tsGetTokensAtPositions(t, fileText, positions)
 			},
@@ -55,8 +55,8 @@ func TestGetTokenAtPosition(t *testing.T) {
     const s = /**@type {string}*/(x)
 }`
 		file := parser.ParseSourceFile(ast.SourceFileParseOptions{
-			FileName:	"/test.js",
-			PathKey:	"/test.js",
+			FileName: "/test.js",
+			PathKey:  "/test.js",
 		}, fileText, core.ScriptKindJS)
 
 		// Position of 'x' inside the parenthesized expression (position 52)
@@ -83,12 +83,12 @@ func TestGetTokenAtPosition(t *testing.T) {
     const s = /**@type {string}*/(x)  // Go-to-definition on x causes panic
 }`
 		file := parser.ParseSourceFile(ast.SourceFileParseOptions{
-			FileName:	"/test.js",
-			PathKey:	"/test.js",
+			FileName: "/test.js",
+			PathKey:  "/test.js",
 		}, fileText, core.ScriptKindJS)
 
 		// Find position of 'x' in the type assertion
-		xPos := 52	// Position of 'x' in (x)
+		xPos := 52 // Position of 'x' in (x)
 
 		// This should not panic
 		token := astnav.GetTouchingPropertyName(file, xPos)
@@ -103,8 +103,8 @@ func TestGetTokenAtPosition(t *testing.T) {
 			}
 		`
 		file := parser.ParseSourceFile(ast.SourceFileParseOptions{
-			FileName:	"/file.ts",
-			PathKey:	"/file.ts",
+			FileName: "/file.ts",
+			PathKey:  "/file.ts",
 		}, fileText, core.ScriptKindTS)
 		assert.Equal(t, astnav.GetTokenAtPosition(file, 0), astnav.GetTokenAtPosition(file, 0))
 	})
@@ -117,7 +117,7 @@ func TestGetTouchingPropertyName(t *testing.T) {
 	baselineTokens(
 		t,
 		"GetTouchingPropertyName",
-		false,	/*includeEOF*/
+		false, /*includeEOF*/
 		func(fileText string, positions []int) []*tokenInfo {
 			return tsGetTouchingPropertyName(t, fileText, positions)
 		},
@@ -147,8 +147,8 @@ func baselineTokens(t *testing.T, testName string, includeEOF bool, getTSTokens 
 			}
 			tsTokens := getTSTokens(string(fileText), positions)
 			file := parser.ParseSourceFile(ast.SourceFileParseOptions{
-				FileName:	"/file.ts",
-				PathKey:	"/file.ts",
+				FileName: "/file.ts",
+				PathKey:  "/file.ts",
 			}, string(fileText), core.ScriptKindTS)
 
 			var output strings.Builder
@@ -186,11 +186,11 @@ func baselineTokens(t *testing.T, testName string, includeEOF bool, getTSTokens 
 }
 
 type tokenRun struct {
-	StartPos	int	`json:"startPos"`
-	EndPos		int	`json:"endPos"`
-	Kind		string	`json:"kind"`
-	NodePos		int	`json:"nodePos"`
-	NodeEnd		int	`json:"nodeEnd"`
+	StartPos int    `json:"startPos"`
+	EndPos   int    `json:"endPos"`
+	Kind     string `json:"kind"`
+	NodePos  int    `json:"nodePos"`
+	NodeEnd  int    `json:"nodeEnd"`
 }
 
 func baselineGoTokensJSON(t *testing.T, testName string, getGoToken func(file *ast.SourceFile, pos int) *tokenInfo) {
@@ -201,8 +201,8 @@ func baselineGoTokensJSON(t *testing.T, testName string, getGoToken func(file *a
 			assert.NilError(t, err)
 
 			file := parser.ParseSourceFile(ast.SourceFileParseOptions{
-				FileName:	"/file.ts",
-				PathKey:	"/file.ts",
+				FileName: "/file.ts",
+				PathKey:  "/file.ts",
 			}, string(fileText), core.ScriptKindTS)
 
 			maxPos := len(fileText)
@@ -219,11 +219,11 @@ func baselineGoTokensJSON(t *testing.T, testName string, getGoToken func(file *a
 					}
 					if token != nil {
 						current = &tokenRun{
-							StartPos:	pos,
-							EndPos:		pos,
-							Kind:		token.Kind,
-							NodePos:	token.Pos,
-							NodeEnd:	token.End,
+							StartPos: pos,
+							EndPos:   pos,
+							Kind:     token.Kind,
+							NodePos:  token.Pos,
+							NodeEnd:  token.End,
 						}
 					} else {
 						current = nil
@@ -249,14 +249,14 @@ func baselineGoTokensJSON(t *testing.T, testName string, getGoToken func(file *a
 }
 
 type tokenDiff struct {
-	goToken	*tokenInfo
-	tsToken	*tokenInfo
+	goToken *tokenInfo
+	tsToken *tokenInfo
 }
 
 type tokenInfo struct {
-	Kind	string	`json:"kind"`
-	Pos	int	`json:"pos"`
-	End	int	`json:"end"`
+	Kind string `json:"kind"`
+	Pos  int    `json:"pos"`
+	End  int    `json:"end"`
 }
 
 func toTokenInfo(node *ast.Node) *tokenInfo {
@@ -269,9 +269,9 @@ func toTokenInfo(node *ast.Node) *tokenInfo {
 		kind = "EndOfFileToken"
 	}
 	return &tokenInfo{
-		Kind:	kind,
-		Pos:	node.Pos(),
-		End:	node.End(),
+		Kind: kind,
+		Pos:  node.Pos(),
+		End:  node.End(),
 	}
 }
 
@@ -464,7 +464,7 @@ func TestFindPrecedingToken(t *testing.T) {
 		baselineTokens(
 			t,
 			"FindPrecedingToken",
-			true,	/*includeEOF*/
+			true, /*includeEOF*/
 			func(fileText string, positions []int) []*tokenInfo {
 				return tsFindPrecedingTokens(t, fileText, positions)
 			},
@@ -506,13 +506,13 @@ func TestFindNextToken(t *testing.T) {
 func TestUnitFindPrecedingToken(t *testing.T) {
 	t.Parallel()
 	testCases := []struct {
-		name		string
-		fileContent	string
-		position	int
-		expectedKind	ast.Kind
+		name         string
+		fileContent  string
+		position     int
+		expectedKind ast.Kind
 	}{
 		{
-			name:	"after dot in jsdoc",
+			name: "after dot in jsdoc",
 			fileContent: `import {
     CharacterCodes,
     compareStringsCaseInsensitive,
@@ -559,22 +559,22 @@ backslashRegExp.
 export function isAnyDirectorySeparator(charCode: number): boolean {
     return charCode === CharacterCodes.slash || charCode === CharacterCodes.backslash;
 }`,
-			position:	839,
-			expectedKind:	ast.KindDotToken,
+			position:     839,
+			expectedKind: ast.KindDotToken,
 		},
 		{
-			name:		"after comma in parameter list",
-			fileContent:	`takesCb((n, s, ))`,
-			position:	15,
-			expectedKind:	ast.KindCommaToken,
+			name:         "after comma in parameter list",
+			fileContent:  `takesCb((n, s, ))`,
+			position:     15,
+			expectedKind: ast.KindCommaToken,
 		},
 	}
 	for _, testCase := range testCases {
 		t.Run(testCase.name, func(t *testing.T) {
 			t.Parallel()
 			file := parser.ParseSourceFile(ast.SourceFileParseOptions{
-				FileName:	"/file.ts",
-				PathKey:	"/file.ts",
+				FileName: "/file.ts",
+				PathKey:  "/file.ts",
 			}, testCase.fileContent, core.ScriptKindTS)
 			token := astnav.FindPrecedingToken(file, testCase.position)
 			assert.Equal(t, token.Kind, testCase.expectedKind)

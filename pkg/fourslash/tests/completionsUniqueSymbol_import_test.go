@@ -33,28 +33,28 @@ i[|./**/|];`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				"n",
 				&lsproto.CompletionItem{
-					Label:		"publicSym",
-					InsertText:	new("[publicSym]"),
+					Label:      "publicSym",
+					InsertText: new("[publicSym]"),
 					Data: &lsproto.CompletionItemData{
 						AutoImport: &lsproto.AutoImportFix{
 							ModuleSpecifier: "./a",
 						},
 					},
-					SortText:		new(string(ls.SortTextGlobalsOrKeywords)),
-					AdditionalTextEdits:	fourslash.AnyTextEdits,
+					SortText:            new(string(ls.SortTextGlobalsOrKeywords)),
+					AdditionalTextEdits: fourslash.AnyTextEdits,
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"[publicSym]",
-							Range:		f.Ranges()[0].LSRange,
+							NewText: "[publicSym]",
+							Range:   f.Ranges()[0].LSRange,
 						},
 					},
 				},
@@ -62,9 +62,9 @@ i[|./**/|];`
 		},
 	})
 	f.VerifyApplyCodeActionFromCompletion(t, new(""), &fourslash.ApplyCodeActionFromCompletionOptions{
-		Name:		"publicSym",
-		Source:		"./a",
-		Description:	"Update import from \"./a\"",
+		Name:        "publicSym",
+		Source:      "./a",
+		Description: "Update import from \"./a\"",
 		NewFileContent: new(`import { i, publicSym } from "./a";
 i.;`),
 	})

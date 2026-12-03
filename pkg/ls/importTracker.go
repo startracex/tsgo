@@ -16,41 +16,41 @@ import (
 type ImpExpKind int32
 
 const (
-	ImpExpKindUnknown	ImpExpKind	= iota
+	ImpExpKindUnknown ImpExpKind = iota
 	ImpExpKindImport
 	ImpExpKindExport
 )
 
 type ImportExportSymbol struct {
-	kind		ImpExpKind
-	symbol		*ast.Symbol
-	exportInfo	*ExportInfo
+	kind       ImpExpKind
+	symbol     *ast.Symbol
+	exportInfo *ExportInfo
 }
 
 type ExportKind int
 
 const (
-	ExportKindNamed		ExportKind	= 0
-	ExportKindDefault	ExportKind	= 1
-	ExportKindExportEquals	ExportKind	= 2
-	ExportKindUMD		ExportKind	= 3
-	ExportKindModule	ExportKind	= 4
+	ExportKindNamed        ExportKind = 0
+	ExportKindDefault      ExportKind = 1
+	ExportKindExportEquals ExportKind = 2
+	ExportKindUMD          ExportKind = 3
+	ExportKindModule       ExportKind = 4
 )
 
 type ExportInfo struct {
-	exportingModuleSymbol	*ast.Symbol
-	exportKind		ExportKind
+	exportingModuleSymbol *ast.Symbol
+	exportKind            ExportKind
 }
 
 type LocationAndSymbol struct {
-	importLocation	*ast.Node
-	importSymbol	*ast.Symbol
+	importLocation *ast.Node
+	importSymbol   *ast.Symbol
 }
 
 type ImportsResult struct {
-	importSearches		[]LocationAndSymbol
-	singleReferences	[]*ast.Node
-	indirectUsers		[]*ast.SourceFile
+	importSearches   []LocationAndSymbol
+	singleReferences []*ast.Node
+	indirectUsers    []*ast.SourceFile
 }
 
 type ImportTracker func(exportSymbol *ast.Symbol, exportInfo *ExportInfo, isForRename bool) *ImportsResult
@@ -58,17 +58,17 @@ type ImportTracker func(exportSymbol *ast.Symbol, exportInfo *ExportInfo, isForR
 type ModuleReferenceKind int32
 
 const (
-	ModuleReferenceKindImport	ModuleReferenceKind	= iota
+	ModuleReferenceKindImport ModuleReferenceKind = iota
 	ModuleReferenceKindReference
 	ModuleReferenceKindImplicit
 )
 
 // ModuleReference represents a reference to a module, either via import, <reference>, or implicit reference
 type ModuleReference struct {
-	kind		ModuleReferenceKind
-	literal		*ast.Node	// for import and implicit kinds (StringLiteralLike)
-	referencingFile	*ast.SourceFile
-	ref		*ast.FileReference	// for reference kind
+	kind            ModuleReferenceKind
+	literal         *ast.Node // for import and implicit kinds (StringLiteralLike)
+	referencingFile *ast.SourceFile
+	ref             *ast.FileReference // for reference kind
 }
 
 // Creates the imports map and returns an ImportTracker that uses it. Call this lazily to avoid calling `getDirectImportsMap` unnecessarily.
@@ -464,9 +464,9 @@ func getImportOrExportSymbol(node *ast.Node, symbol *ast.Symbol, checker *checke
 	exportInfo := func(symbol *ast.Symbol, kind ExportKind) *ImportExportSymbol {
 		if exportInfo := getExportInfo(symbol, kind, checker); exportInfo != nil {
 			return &ImportExportSymbol{
-				kind:		ImpExpKindExport,
-				symbol:		symbol,
-				exportInfo:	exportInfo,
+				kind:       ImpExpKindExport,
+				symbol:     symbol,
+				exportInfo: exportInfo,
 			}
 		}
 		return nil
@@ -480,11 +480,11 @@ func getImportOrExportSymbol(node *ast.Node, symbol *ast.Symbol, checker *checke
 			}
 			exportKind := core.IfElse(ex.AsExportAssignment().IsExportEquals, ExportKindExportEquals, ExportKindDefault)
 			return &ImportExportSymbol{
-				kind:	ImpExpKindExport,
-				symbol:	symbol,
+				kind:   ImpExpKindExport,
+				symbol: symbol,
 				exportInfo: &ExportInfo{
-					exportingModuleSymbol:	ex.Symbol().Parent(),
-					exportKind:		exportKind,
+					exportingModuleSymbol: ex.Symbol().Parent(),
+					exportKind:            exportKind,
 				},
 			}
 		}
@@ -540,8 +540,8 @@ func getImportOrExportSymbol(node *ast.Node, symbol *ast.Symbol, checker *checke
 					}
 					lhsSymbol := checker.GetSymbolAtLocation(exportNode.Name())
 					return &ImportExportSymbol{
-						kind:	ImpExpKindImport,
-						symbol:	lhsSymbol,
+						kind:   ImpExpKindImport,
+						symbol: lhsSymbol,
 					}
 				}
 				return exportInfo(symbol, getExportKindForDeclaration(exportNode))
@@ -595,8 +595,8 @@ func getImportOrExportSymbol(node *ast.Node, symbol *ast.Symbol, checker *checke
 		importedName := symbolNameNoDefault(importedSymbol)
 		if importedName == "" || importedName == ast.InternalSymbolNameDefault || importedName == symbol.Name() {
 			return &ImportExportSymbol{
-				kind:	ImpExpKindImport,
-				symbol:	importedSymbol,
+				kind:   ImpExpKindImport,
+				symbol: importedSymbol,
 			}
 		}
 		return nil
@@ -616,8 +616,8 @@ func getExportInfo(exportSymbol *ast.Symbol, exportKind ExportKind, c *checker.C
 		// `export` may appear in a namespace. In that case, just rely on global search.
 		if checker.IsExternalModuleSymbol(exportingModuleSymbol) {
 			return &ExportInfo{
-				exportingModuleSymbol:	exportingModuleSymbol,
-				exportKind:		exportKind,
+				exportingModuleSymbol: exportingModuleSymbol,
+				exportKind:            exportKind,
 			}
 		}
 	}
@@ -724,9 +724,9 @@ func findModuleReferences(program *compiler.Program, sourceFiles []*ast.SourceFi
 			for _, ref := range referencingFile.ReferencedFiles {
 				if program.GetSourceFileFromReference(referencingFile, ref) == searchSourceFile.AsSourceFile() {
 					refs = append(refs, ModuleReference{
-						kind:			ModuleReferenceKindReference,
-						referencingFile:	referencingFile,
-						ref:			ref,
+						kind:            ModuleReferenceKindReference,
+						referencingFile: referencingFile,
+						ref:             ref,
 					})
 				}
 			}
@@ -736,9 +736,9 @@ func findModuleReferences(program *compiler.Program, sourceFiles []*ast.SourceFi
 				referenced := program.GetResolvedTypeReferenceDirectiveFromTypeReferenceDirective(ref, referencingFile)
 				if referenced != nil && referenced.ResolvedFileName == searchSourceFile.AsSourceFile().FileName() {
 					refs = append(refs, ModuleReference{
-						kind:			ModuleReferenceKindReference,
-						referencingFile:	referencingFile,
-						ref:			ref,
+						kind:            ModuleReferenceKindReference,
+						referencingFile: referencingFile,
+						ref:             ref,
 					})
 				}
 			}
@@ -750,14 +750,14 @@ func findModuleReferences(program *compiler.Program, sourceFiles []*ast.SourceFi
 			if moduleSymbol == searchModuleSymbol {
 				if ast.NodeIsSynthesized(importDecl) {
 					refs = append(refs, ModuleReference{
-						kind:			ModuleReferenceKindImplicit,
-						literal:		moduleSpecifier,
-						referencingFile:	referencingFile,
+						kind:            ModuleReferenceKindImplicit,
+						literal:         moduleSpecifier,
+						referencingFile: referencingFile,
 					})
 				} else {
 					refs = append(refs, ModuleReference{
-						kind:		ModuleReferenceKindImport,
-						literal:	moduleSpecifier,
+						kind:    ModuleReferenceKindImport,
+						literal: moduleSpecifier,
 					})
 				}
 			}

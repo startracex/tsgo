@@ -23,32 +23,32 @@ f/**/;`
 	defer done()
 	f.GoToMarker(t, "")
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"foo",
+					Label: "foo",
 					Data: &lsproto.CompletionItemData{
 						AutoImport: &lsproto.AutoImportFix{
 							ModuleSpecifier: "./a",
 						},
 					},
-					Detail:			new("(alias) const foo: 0\nexport default foo"),
-					Kind:			new(lsproto.CompletionItemKindVariable),
-					AdditionalTextEdits:	fourslash.AnyTextEdits,
-					SortText:		new(string(ls.SortTextAutoImportSuggestions)),
+					Detail:              new("(alias) const foo: 0\nexport default foo"),
+					Kind:                new(lsproto.CompletionItemKindVariable),
+					AdditionalTextEdits: fourslash.AnyTextEdits,
+					SortText:            new(string(ls.SortTextAutoImportSuggestions)),
 				},
 			},
 		},
 	})
 	f.VerifyApplyCodeActionFromCompletion(t, new(""), &fourslash.ApplyCodeActionFromCompletionOptions{
-		Name:		"foo",
-		Source:		"./a",
-		Description:	"Add import from \"./a\"",
+		Name:        "foo",
+		Source:      "./a",
+		Description: "Add import from \"./a\"",
 		NewFileContent: new(`import foo from "./a";
 
 f;`),

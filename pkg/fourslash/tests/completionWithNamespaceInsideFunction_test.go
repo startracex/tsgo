@@ -35,16 +35,16 @@ function f2() {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, []string{"1", "2", "3"}, &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"f",
-					Detail:	new("function f(): void"),
+					Label:  "f",
+					Detail: new("function f(): void"),
 				},
 			},
 			Excludes: []string{
@@ -54,43 +54,43 @@ function f2() {
 		},
 	})
 	f.VerifyCompletions(t, "11", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"f2",
-					Detail:	new("function f2(): void"),
+					Label:  "f2",
+					Detail: new("function f2(): void"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"n2",
-					Detail:	new("namespace n2"),
+					Label:  "n2",
+					Detail: new("namespace n2"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"I2",
-					Detail:	new("class I2"),
+					Label:  "I2",
+					Detail: new("class I2"),
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, "22", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"f2",
-					Detail:	new("function f2(): void"),
+					Label:  "f2",
+					Detail: new("function f2(): void"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"n2",
-					Detail:	new("namespace n2"),
+					Label:  "n2",
+					Detail: new("namespace n2"),
 				},
 			},
 			Excludes: []string{
@@ -99,16 +99,16 @@ function f2() {
 		},
 	})
 	f.VerifyCompletions(t, "33", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"f2",
-					Detail:	new("function f2(): void"),
+					Label:  "f2",
+					Detail: new("function f2(): void"),
 				},
 			},
 			Excludes: []string{

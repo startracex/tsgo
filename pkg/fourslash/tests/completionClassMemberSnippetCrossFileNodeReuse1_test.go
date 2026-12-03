@@ -41,24 +41,24 @@ export class CollapsibleContainerNode extends ElementNode {
 	opts786.FormatCodeSettings.InsertSpaceAfterConstructor = core.TSFalse
 	f.Configure(t, opts786)
 	f.VerifyCompletions(t, "1", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:			"[\"constructor\"]",
-					InsertText:		new("[\"constructor\"]: KlassConstructor<typeof ElementNode>;"),
-					FilterText:		new("[\"constructor\"]"),
-					AdditionalTextEdits:	fourslash.AnyTextEdits,
+					Label:               "[\"constructor\"]",
+					InsertText:          new("[\"constructor\"]: KlassConstructor<typeof ElementNode>;"),
+					FilterText:          new("[\"constructor\"]"),
+					AdditionalTextEdits: fourslash.AnyTextEdits,
 					Data: &lsproto.CompletionItemData{
 						Source: "ClassMemberSnippet/",
 					},
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
+		UserPreferences: &lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
 	})
 }

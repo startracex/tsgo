@@ -302,15 +302,15 @@ func getDefaultCompilerOptions(configFileName tspath.RootedFilePath) *parsedComp
 	options := &core.CompilerOptions{}
 	if configFileName != "" && configFileName.BaseName() == "jsconfig.json" {
 		options = &core.CompilerOptions{
-			AllowJs:		core.TSTrue,
-			NoEmit:			core.TSTrue,
-			SkipLibCheck:		core.TSTrue,
-			MaxNodeModuleJsDepth:	new(2),
+			AllowJs:              core.TSTrue,
+			NoEmit:               core.TSTrue,
+			SkipLibCheck:         core.TSTrue,
+			MaxNodeModuleJsDepth: new(2),
 		}
 	}
 	return &parsedCompilerOptions{
-		CompilerOptions:	options,
-		unresolvedPaths:	make(unresolvedCompilerOptionPaths),
+		CompilerOptions: options,
+		unresolvedPaths: make(unresolvedCompilerOptionPaths),
 	}
 }
 

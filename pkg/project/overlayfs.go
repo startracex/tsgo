@@ -36,14 +36,14 @@ type FileHandle interface {
 }
 
 type fileBase struct {
-	fileName	tspath.RootedFilePath
-	content		string
-	hash		xxh3.Uint128
+	fileName tspath.RootedFilePath
+	content  string
+	hash     xxh3.Uint128
 
-	lineMapOnce	sync.Once
-	lineMap		*lsconv.LSPLineMap
-	lineInfoOnce	sync.Once
-	lineInfo	*sourcemap.ECMALineInfo
+	lineMapOnce  sync.Once
+	lineMap      *lsconv.LSPLineMap
+	lineInfoOnce sync.Once
+	lineInfo     *sourcemap.ECMALineInfo
 }
 
 func (f *fileBase) FileName() tspath.RootedFilePath {
@@ -75,15 +75,15 @@ func (f *fileBase) ECMALineInfo() *sourcemap.ECMALineInfo {
 
 type cachedFile struct {
 	fileBase
-	needsReload	bool
-	realpathPath	tspath.PathKey
+	needsReload  bool
+	realpathPath tspath.PathKey
 }
 
 func newCachedFile(fileName tspath.RootedFilePath, content string) *cachedFile {
 	return &cachedFile{
-		fileName:	fileName,
-		content:	content,
-		hash:		xxh3.HashString128(content),
+		fileName: fileName,
+		content:  content,
+		hash:     xxh3.HashString128(content),
 	}
 }
 
@@ -111,10 +111,10 @@ func (f *cachedFile) Kind() core.ScriptKind {
 
 func (f *cachedFile) Clone() *cachedFile {
 	return &cachedFile{
-		realpathPath:	f.realpathPath,
-		fileName:	f.fileName,
-		content:	f.content,
-		hash:		f.hash,
+		realpathPath: f.realpathPath,
+		fileName:     f.fileName,
+		content:      f.content,
+		hash:         f.hash,
 	}
 }
 
@@ -122,18 +122,18 @@ var _ FileHandle = (*Overlay)(nil)
 
 type Overlay struct {
 	fileBase
-	version		int32
-	kind		core.ScriptKind
-	matchesDiskText	bool
+	version         int32
+	kind            core.ScriptKind
+	matchesDiskText bool
 }
 
 func newOverlay(fileName tspath.RootedFilePath, content string, version int32, kind core.ScriptKind) *Overlay {
 	return &Overlay{
-		fileName:	fileName,
-		content:	content,
-		hash:		xxh3.HashString128(content),
-		version:	version,
-		kind:		kind,
+		fileName: fileName,
+		content:  content,
+		hash:     xxh3.HashString128(content),
+		version:  version,
+		kind:     kind,
 	}
 }
 
@@ -145,14 +145,14 @@ func (o *Overlay) Text() string {
 	return o.content
 }
 
-func (o *Overlay) OriginalFileName() tspath.RootedFilePath	{ return o.FileName() }
+func (o *Overlay) OriginalFileName() tspath.RootedFilePath { return o.FileName() }
 
 // SpanMap and OriginalText satisfy lsconv.Script. An overlay holds the editor's raw text (for a
 // content-mapped file, that is the original foreign text, not the transformed output), so it never
 // carries a span map and its original text is its own text.
-func (o *Overlay) SpanMap() *spanmap.SpanMap	{ return nil }
+func (o *Overlay) SpanMap() *spanmap.SpanMap { return nil }
 
-func (o *Overlay) OriginalText() string	{ return o.content }
+func (o *Overlay) OriginalText() string { return o.content }
 
 // MatchesDiskText may return false negatives, but never false positives.
 func (o *Overlay) MatchesDiskText() bool {
@@ -180,13 +180,13 @@ func (o *Overlay) Kind() core.ScriptKind {
 }
 
 type overlayFS struct {
-	caseSensitivity		tspath.CaseSensitivity
-	host			vfs.FS
-	positionEncoding	lsproto.PositionEncodingKind
+	caseSensitivity  tspath.CaseSensitivity
+	host             vfs.FS
+	positionEncoding lsproto.PositionEncodingKind
 
-	mu			sync.RWMutex
-	overlays		map[tspath.PathKey]*Overlay
-	overlayDirectories	map[tspath.PathKey]map[tspath.PathKey]string
+	mu                 sync.RWMutex
+	overlays           map[tspath.PathKey]*Overlay
+	overlayDirectories map[tspath.PathKey]map[tspath.PathKey]string
 }
 
 type LayeredFileSystem interface {
@@ -203,18 +203,18 @@ type RebasableFileSystem interface {
 
 func newOverlayFS(fs vfs.FS, overlays map[tspath.PathKey]*Overlay, positionEncoding lsproto.PositionEncodingKind) *overlayFS {
 	return &overlayFS{
-		caseSensitivity:	fs.CaseSensitivity(),
-		host:			fs,
-		positionEncoding:	positionEncoding,
-		overlays:		overlays,
-		overlayDirectories:	createOverlayDirectories(overlays),
+		caseSensitivity:    fs.CaseSensitivity(),
+		host:               fs,
+		positionEncoding:   positionEncoding,
+		overlays:           overlays,
+		overlayDirectories: createOverlayDirectories(overlays),
 	}
 }
 
 var (
-	_	vfs.FS			= (*overlayFS)(nil)
-	_	FileHandleSource	= (*overlayFS)(nil)
-	_	LayeredFileSystem	= (*overlayFS)(nil)
+	_ vfs.FS            = (*overlayFS)(nil)
+	_ FileHandleSource  = (*overlayFS)(nil)
+	_ LayeredFileSystem = (*overlayFS)(nil)
 )
 
 func (fs *overlayFS) Overlays() map[tspath.PathKey]*Overlay {
@@ -266,7 +266,7 @@ func (fs *overlayFS) GetFileByPath(fileName tspath.RootedFilePath, path tspath.P
 	return newCachedFile(fileName, content)
 }
 
-func (fs *overlayFS) CaseSensitivity() tspath.CaseSensitivity	{ return fs.caseSensitivity }
+func (fs *overlayFS) CaseSensitivity() tspath.CaseSensitivity { return fs.caseSensitivity }
 
 func (fs *overlayFS) FileExists(fileName tspath.RootedFilePath) bool {
 	fs.mu.RLock()
@@ -291,7 +291,7 @@ func (fs *overlayFS) WriteFile(path tspath.RootedFilePath, data string) error {
 func (fs *overlayFS) AppendFile(path tspath.RootedFilePath, data string) error {
 	return fs.host.AppendFile(path, data)
 }
-func (fs *overlayFS) Remove(path tspath.RootedPath) error	{ return fs.host.Remove(path) }
+func (fs *overlayFS) Remove(path tspath.RootedPath) error { return fs.host.Remove(path) }
 func (fs *overlayFS) Chtimes(path tspath.RootedPath, atime time.Time, mtime time.Time) error {
 	return fs.host.Chtimes(path, atime, mtime)
 }
@@ -323,9 +323,9 @@ func (fs *overlayFS) GetAccessibleEntries(directoryName tspath.RootedDirectoryPa
 		return hostEntries
 	}
 	entries := vfs.Entries{
-		Files:		slices.Clone(hostEntries.Files),
-		Directories:	slices.Clone(hostEntries.Directories),
-		Symlinks:	maps.Clone(hostEntries.Symlinks),
+		Files:       slices.Clone(hostEntries.Files),
+		Directories: slices.Clone(hostEntries.Directories),
+		Symlinks:    maps.Clone(hostEntries.Symlinks),
 	}
 	equalName := func(left string, right string) bool {
 		return fs.caseSensitivity.GetComparer()(left, right) == 0
@@ -370,23 +370,23 @@ type overlayFileInfo struct {
 	overlay *Overlay
 }
 
-func (info overlayFileInfo) Name() string		{ return info.overlay.FileName().BaseName() }
-func (info overlayFileInfo) Size() int64		{ return int64(len(info.overlay.Content())) }
-func (info overlayFileInfo) Mode() iofs.FileMode	{ return 0o444 }
-func (info overlayFileInfo) ModTime() time.Time		{ return time.Time{} }
-func (info overlayFileInfo) IsDir() bool		{ return false }
-func (info overlayFileInfo) Sys() any			{ return nil }
+func (info overlayFileInfo) Name() string        { return info.overlay.FileName().BaseName() }
+func (info overlayFileInfo) Size() int64         { return int64(len(info.overlay.Content())) }
+func (info overlayFileInfo) Mode() iofs.FileMode { return 0o444 }
+func (info overlayFileInfo) ModTime() time.Time  { return time.Time{} }
+func (info overlayFileInfo) IsDir() bool         { return false }
+func (info overlayFileInfo) Sys() any            { return nil }
 
 type overlayDirectoryInfo struct {
 	name string
 }
 
-func (info overlayDirectoryInfo) Name() string		{ return info.name }
-func (info overlayDirectoryInfo) Size() int64		{ return 0 }
-func (info overlayDirectoryInfo) Mode() iofs.FileMode	{ return iofs.ModeDir | 0o555 }
-func (info overlayDirectoryInfo) ModTime() time.Time	{ return time.Time{} }
-func (info overlayDirectoryInfo) IsDir() bool		{ return true }
-func (info overlayDirectoryInfo) Sys() any		{ return nil }
+func (info overlayDirectoryInfo) Name() string        { return info.name }
+func (info overlayDirectoryInfo) Size() int64         { return 0 }
+func (info overlayDirectoryInfo) Mode() iofs.FileMode { return iofs.ModeDir | 0o555 }
+func (info overlayDirectoryInfo) ModTime() time.Time  { return time.Time{} }
+func (info overlayDirectoryInfo) IsDir() bool         { return true }
+func (info overlayDirectoryInfo) Sys() any            { return nil }
 
 func createOverlayDirectories(overlays map[tspath.PathKey]*Overlay) map[tspath.PathKey]map[tspath.PathKey]string {
 	overlayDirectories := make(map[tspath.PathKey]map[tspath.PathKey]string)
@@ -420,15 +420,15 @@ func (fs *overlayFS) processChanges(changes []FileChange) (FileChangeSummary, ma
 
 	// Reduced collection of changes that occurred on a single file
 	type fileEvents struct {
-		openChange	*FileChange
-		closeChange	*FileChange
-		watchChanged	bool
-		changes		[]*FileChange
-		saved		bool
-		saveObserved	bool
-		created		bool
-		deleted		bool
-		watchObserved	bool
+		openChange    *FileChange
+		closeChange   *FileChange
+		watchChanged  bool
+		changes       []*FileChange
+		saved         bool
+		saveObserved  bool
+		created       bool
+		deleted       bool
+		watchObserved bool
 	}
 
 	fileEventMap := make(map[lsproto.DocumentUri]*fileEvents)

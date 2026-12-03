@@ -39,12 +39,12 @@ function abcdef(x, y) { }
 	assert.Assert(t, item.TextEdit.InsertReplaceEdit != nil)
 	assert.Equal(t, item.TextEdit.InsertReplaceEdit.NewText, "/**\n * $0\n * @param x ${1}\n * @param y ${2}\n */")
 	assert.DeepEqual(t, item.TextEdit.InsertReplaceEdit.Insert, lsproto.Range{
-		Start:	lsproto.Position{Line: 0, Character: 0},
-		End:	lsproto.Position{Line: 0, Character: 6},
+		Start: lsproto.Position{Line: 0, Character: 0},
+		End:   lsproto.Position{Line: 0, Character: 6},
 	})
 	assert.DeepEqual(t, item.TextEdit.InsertReplaceEdit.Replace, lsproto.Range{
-		Start:	lsproto.Position{Line: 0, Character: 0},
-		End:	lsproto.Position{Line: 0, Character: 6},
+		Start: lsproto.Position{Line: 0, Character: 0},
+		End:   lsproto.Position{Line: 0, Character: 6},
 	})
 }
 

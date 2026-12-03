@@ -16,11 +16,11 @@ func TestToRootedFilePath(t *testing.T) {
 	assert.Equal(t, ToRootedFilePath("file:///project/src/a.ts", "/ignored").AsString(), "file:///project/src/a.ts")
 	assert.Equal(t, ToRootedFilePath("^/untitled/ts-nul-authority/Untitled-1", "/ignored").AsString(), "^/untitled/ts-nul-authority/Untitled-1")
 	for input, expected := range map[string]string{
-		"c:":					"c:/",
-		"//server":				"//server/",
-		"file://server":			"file://server/",
-		"^/~ts-uri~/custom/ts-nul-authority":	"^/~ts-uri~/custom/ts-nul-authority/",
-		"^/~ts-uri~/custom/authority?query":	"^/~ts-uri~/custom/authority?query/",
+		"c:":                                 "c:/",
+		"//server":                           "//server/",
+		"file://server":                      "file://server/",
+		"^/~ts-uri~/custom/ts-nul-authority": "^/~ts-uri~/custom/ts-nul-authority/",
+		"^/~ts-uri~/custom/authority?query":  "^/~ts-uri~/custom/authority?query/",
 	} {
 		assert.Equal(t, ToRootedPath(input, "/ignored").AsString(), expected)
 		assert.Equal(t, ToRootedFilePath(input, "/ignored").AsString(), expected)
@@ -153,8 +153,8 @@ func TestExtensionMutationsPreserveNormalizedInvariant(t *testing.T) {
 	}
 
 	for _, test := range []struct {
-		fileName	RootedFilePath
-		component	string
+		fileName  RootedFilePath
+		component string
 	}{
 		{"//node_modules/pkg/index.d.ts", "node_modules"},
 		{"http://node_modules/pkg/index.d.ts", "node_modules"},
@@ -179,9 +179,9 @@ func TestFileNameStemsPreserveFilenamePrefixes(t *testing.T) {
 	t.Parallel()
 
 	for _, test := range []struct {
-		fileName	RootedFilePath
-		stem		FileNameStem
-		output		RootedFilePath
+		fileName RootedFilePath
+		stem     FileNameStem
+		output   RootedFilePath
 	}{
 		{"", "", ""},
 		{"/project/file.ts", "/project/file", "/project/file.js"},
@@ -228,10 +228,10 @@ func TestCompareFileNameStemsKeepsLiteralDotComponentsAndCasingPolicy(t *testing
 	t.Parallel()
 
 	for _, test := range []struct {
-		a			RootedFilePath
-		b			RootedFilePath
-		equalSensitive		bool
-		equalInsensitive	bool
+		a                RootedFilePath
+		b                RootedFilePath
+		equalSensitive   bool
+		equalInsensitive bool
 	}{
 		{"/project/.ts", "/project/.d.ts", true, true},
 		{"/project/..ts", "/project.ts", false, false},
@@ -296,9 +296,9 @@ func TestRootedFilePathFromAbsolute(t *testing.T) {
 	assert.Assert(t, ok)
 	assert.Equal(t, absolute, RootedFilePathFromNormalized("/project/a.ts"))
 	for input, expected := range map[string]string{
-		"c:":			"c:/",
-		"//server":		"//server/",
-		"file://server":	"file://server/",
+		"c:":            "c:/",
+		"//server":      "//server/",
+		"file://server": "file://server/",
 	} {
 		assert.Equal(t, RootedFilePathFromAbsolute(input).AsString(), expected)
 	}
@@ -552,12 +552,12 @@ func TestContainsFilePath(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		name		string
-		caseSensitivity	CaseSensitivity
-		directory	string
-		fileName	string
-		relative	string
-		contained	bool
+		name            string
+		caseSensitivity CaseSensitivity
+		directory       string
+		fileName        string
+		relative        string
+		contained       bool
 	}{
 		{name: "same path", caseSensitivity: CaseSensitive, directory: "/project/src", fileName: "/project/src", contained: true},
 		{name: "child", caseSensitivity: CaseSensitive, directory: "/project/src", fileName: "/project/src/a.ts", relative: "a.ts", contained: true},
@@ -784,8 +784,8 @@ func TestTryResolveDirectoryRejectsURLQueryOrFragment(t *testing.T) {
 	diskDirectory := RootedDirectoryPathFromNormalized("/project/src")
 	urlDirectory := RootedDirectoryPathFromNormalized("http://server/base")
 	for _, test := range []struct {
-		directory	RootedDirectoryPath
-		path		string
+		directory RootedDirectoryPath
+		path      string
 	}{
 		{diskDirectory, "https://example.com/a?b/"},
 		{diskDirectory, "http://localhost/#/routes/"},

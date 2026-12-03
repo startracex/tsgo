@@ -21,7 +21,7 @@ import (
 type identifierVariant int32
 
 const (
-	identifierVariantStandard	identifierVariant	= iota
+	identifierVariantStandard identifierVariant = iota
 	identifierVariantJSX
 	identifierVariantRegExpGroupName
 )
@@ -29,114 +29,114 @@ const (
 type EscapeSequenceScanningFlags int32
 
 const (
-	EscapeSequenceScanningFlagsString			EscapeSequenceScanningFlags	= 1 << 0
-	EscapeSequenceScanningFlagsReportErrors			EscapeSequenceScanningFlags	= 1 << 1
-	EscapeSequenceScanningFlagsRegularExpression		EscapeSequenceScanningFlags	= 1 << 2
-	EscapeSequenceScanningFlagsAnnexB			EscapeSequenceScanningFlags	= 1 << 3
-	EscapeSequenceScanningFlagsAnyUnicodeMode		EscapeSequenceScanningFlags	= 1 << 4
-	EscapeSequenceScanningFlagsAtomEscape			EscapeSequenceScanningFlags	= 1 << 5
-	EscapeSequenceScanningFlagsReportInvalidEscapeErrors	EscapeSequenceScanningFlags	= EscapeSequenceScanningFlagsRegularExpression | EscapeSequenceScanningFlagsReportErrors
-	EscapeSequenceScanningFlagsAllowExtendedUnicodeEscape	EscapeSequenceScanningFlags	= EscapeSequenceScanningFlagsString | EscapeSequenceScanningFlagsAnyUnicodeMode
+	EscapeSequenceScanningFlagsString                     EscapeSequenceScanningFlags = 1 << 0
+	EscapeSequenceScanningFlagsReportErrors               EscapeSequenceScanningFlags = 1 << 1
+	EscapeSequenceScanningFlagsRegularExpression          EscapeSequenceScanningFlags = 1 << 2
+	EscapeSequenceScanningFlagsAnnexB                     EscapeSequenceScanningFlags = 1 << 3
+	EscapeSequenceScanningFlagsAnyUnicodeMode             EscapeSequenceScanningFlags = 1 << 4
+	EscapeSequenceScanningFlagsAtomEscape                 EscapeSequenceScanningFlags = 1 << 5
+	EscapeSequenceScanningFlagsReportInvalidEscapeErrors  EscapeSequenceScanningFlags = EscapeSequenceScanningFlagsRegularExpression | EscapeSequenceScanningFlagsReportErrors
+	EscapeSequenceScanningFlagsAllowExtendedUnicodeEscape EscapeSequenceScanningFlags = EscapeSequenceScanningFlagsString | EscapeSequenceScanningFlagsAnyUnicodeMode
 )
 
 type ErrorCallback func(diagnostic *diagnostics.Message, start, length int, args ...any)
 
 var textToKeyword = map[string]ast.Kind{
-	"abstract":	ast.KindAbstractKeyword,
-	"accessor":	ast.KindAccessorKeyword,
-	"any":		ast.KindAnyKeyword,
-	"as":		ast.KindAsKeyword,
-	"asserts":	ast.KindAssertsKeyword,
-	"assert":	ast.KindAssertKeyword,
-	"bigint":	ast.KindBigIntKeyword,
-	"boolean":	ast.KindBooleanKeyword,
-	"break":	ast.KindBreakKeyword,
-	"case":		ast.KindCaseKeyword,
-	"catch":	ast.KindCatchKeyword,
-	"class":	ast.KindClassKeyword,
-	"continue":	ast.KindContinueKeyword,
-	"const":	ast.KindConstKeyword,
-	"constructor":	ast.KindConstructorKeyword,
-	"debugger":	ast.KindDebuggerKeyword,
-	"declare":	ast.KindDeclareKeyword,
-	"default":	ast.KindDefaultKeyword,
-	"defer":	ast.KindDeferKeyword,
-	"delete":	ast.KindDeleteKeyword,
-	"do":		ast.KindDoKeyword,
-	"else":		ast.KindElseKeyword,
-	"enum":		ast.KindEnumKeyword,
-	"export":	ast.KindExportKeyword,
-	"extends":	ast.KindExtendsKeyword,
-	"false":	ast.KindFalseKeyword,
-	"finally":	ast.KindFinallyKeyword,
-	"for":		ast.KindForKeyword,
-	"from":		ast.KindFromKeyword,
-	"function":	ast.KindFunctionKeyword,
-	"get":		ast.KindGetKeyword,
-	"if":		ast.KindIfKeyword,
-	"implements":	ast.KindImplementsKeyword,
-	"import":	ast.KindImportKeyword,
-	"in":		ast.KindInKeyword,
-	"infer":	ast.KindInferKeyword,
-	"instanceof":	ast.KindInstanceOfKeyword,
-	"interface":	ast.KindInterfaceKeyword,
-	"intrinsic":	ast.KindIntrinsicKeyword,
-	"is":		ast.KindIsKeyword,
-	"keyof":	ast.KindKeyOfKeyword,
-	"let":		ast.KindLetKeyword,
-	"module":	ast.KindModuleKeyword,
-	"namespace":	ast.KindNamespaceKeyword,
-	"never":	ast.KindNeverKeyword,
-	"new":		ast.KindNewKeyword,
-	"null":		ast.KindNullKeyword,
-	"number":	ast.KindNumberKeyword,
-	"object":	ast.KindObjectKeyword,
-	"package":	ast.KindPackageKeyword,
-	"private":	ast.KindPrivateKeyword,
-	"protected":	ast.KindProtectedKeyword,
-	"public":	ast.KindPublicKeyword,
-	"override":	ast.KindOverrideKeyword,
-	"out":		ast.KindOutKeyword,
-	"readonly":	ast.KindReadonlyKeyword,
-	"require":	ast.KindRequireKeyword,
-	"global":	ast.KindGlobalKeyword,
-	"return":	ast.KindReturnKeyword,
-	"satisfies":	ast.KindSatisfiesKeyword,
-	"set":		ast.KindSetKeyword,
-	"source":	ast.KindSourceKeyword,
-	"static":	ast.KindStaticKeyword,
-	"string":	ast.KindStringKeyword,
-	"super":	ast.KindSuperKeyword,
-	"switch":	ast.KindSwitchKeyword,
-	"symbol":	ast.KindSymbolKeyword,
-	"this":		ast.KindThisKeyword,
-	"throw":	ast.KindThrowKeyword,
-	"true":		ast.KindTrueKeyword,
-	"try":		ast.KindTryKeyword,
-	"type":		ast.KindTypeKeyword,
-	"typeof":	ast.KindTypeOfKeyword,
-	"undefined":	ast.KindUndefinedKeyword,
-	"unique":	ast.KindUniqueKeyword,
-	"unknown":	ast.KindUnknownKeyword,
-	"using":	ast.KindUsingKeyword,
-	"var":		ast.KindVarKeyword,
-	"void":		ast.KindVoidKeyword,
-	"while":	ast.KindWhileKeyword,
-	"with":		ast.KindWithKeyword,
-	"yield":	ast.KindYieldKeyword,
-	"async":	ast.KindAsyncKeyword,
-	"await":	ast.KindAwaitKeyword,
-	"of":		ast.KindOfKeyword,
+	"abstract":    ast.KindAbstractKeyword,
+	"accessor":    ast.KindAccessorKeyword,
+	"any":         ast.KindAnyKeyword,
+	"as":          ast.KindAsKeyword,
+	"asserts":     ast.KindAssertsKeyword,
+	"assert":      ast.KindAssertKeyword,
+	"bigint":      ast.KindBigIntKeyword,
+	"boolean":     ast.KindBooleanKeyword,
+	"break":       ast.KindBreakKeyword,
+	"case":        ast.KindCaseKeyword,
+	"catch":       ast.KindCatchKeyword,
+	"class":       ast.KindClassKeyword,
+	"continue":    ast.KindContinueKeyword,
+	"const":       ast.KindConstKeyword,
+	"constructor": ast.KindConstructorKeyword,
+	"debugger":    ast.KindDebuggerKeyword,
+	"declare":     ast.KindDeclareKeyword,
+	"default":     ast.KindDefaultKeyword,
+	"defer":       ast.KindDeferKeyword,
+	"delete":      ast.KindDeleteKeyword,
+	"do":          ast.KindDoKeyword,
+	"else":        ast.KindElseKeyword,
+	"enum":        ast.KindEnumKeyword,
+	"export":      ast.KindExportKeyword,
+	"extends":     ast.KindExtendsKeyword,
+	"false":       ast.KindFalseKeyword,
+	"finally":     ast.KindFinallyKeyword,
+	"for":         ast.KindForKeyword,
+	"from":        ast.KindFromKeyword,
+	"function":    ast.KindFunctionKeyword,
+	"get":         ast.KindGetKeyword,
+	"if":          ast.KindIfKeyword,
+	"implements":  ast.KindImplementsKeyword,
+	"import":      ast.KindImportKeyword,
+	"in":          ast.KindInKeyword,
+	"infer":       ast.KindInferKeyword,
+	"instanceof":  ast.KindInstanceOfKeyword,
+	"interface":   ast.KindInterfaceKeyword,
+	"intrinsic":   ast.KindIntrinsicKeyword,
+	"is":          ast.KindIsKeyword,
+	"keyof":       ast.KindKeyOfKeyword,
+	"let":         ast.KindLetKeyword,
+	"module":      ast.KindModuleKeyword,
+	"namespace":   ast.KindNamespaceKeyword,
+	"never":       ast.KindNeverKeyword,
+	"new":         ast.KindNewKeyword,
+	"null":        ast.KindNullKeyword,
+	"number":      ast.KindNumberKeyword,
+	"object":      ast.KindObjectKeyword,
+	"package":     ast.KindPackageKeyword,
+	"private":     ast.KindPrivateKeyword,
+	"protected":   ast.KindProtectedKeyword,
+	"public":      ast.KindPublicKeyword,
+	"override":    ast.KindOverrideKeyword,
+	"out":         ast.KindOutKeyword,
+	"readonly":    ast.KindReadonlyKeyword,
+	"require":     ast.KindRequireKeyword,
+	"global":      ast.KindGlobalKeyword,
+	"return":      ast.KindReturnKeyword,
+	"satisfies":   ast.KindSatisfiesKeyword,
+	"set":         ast.KindSetKeyword,
+	"source":      ast.KindSourceKeyword,
+	"static":      ast.KindStaticKeyword,
+	"string":      ast.KindStringKeyword,
+	"super":       ast.KindSuperKeyword,
+	"switch":      ast.KindSwitchKeyword,
+	"symbol":      ast.KindSymbolKeyword,
+	"this":        ast.KindThisKeyword,
+	"throw":       ast.KindThrowKeyword,
+	"true":        ast.KindTrueKeyword,
+	"try":         ast.KindTryKeyword,
+	"type":        ast.KindTypeKeyword,
+	"typeof":      ast.KindTypeOfKeyword,
+	"undefined":   ast.KindUndefinedKeyword,
+	"unique":      ast.KindUniqueKeyword,
+	"unknown":     ast.KindUnknownKeyword,
+	"using":       ast.KindUsingKeyword,
+	"var":         ast.KindVarKeyword,
+	"void":        ast.KindVoidKeyword,
+	"while":       ast.KindWhileKeyword,
+	"with":        ast.KindWithKeyword,
+	"yield":       ast.KindYieldKeyword,
+	"async":       ast.KindAsyncKeyword,
+	"await":       ast.KindAwaitKeyword,
+	"of":          ast.KindOfKeyword,
 }
 
 const (
-	minKeywordLength	= 2
-	maxKeywordLength	= 11
+	minKeywordLength = 2
+	maxKeywordLength = 11
 )
 
 type keywordEntry struct {
-	text	string
-	kind	ast.Kind
+	text string
+	kind ast.Kind
 }
 
 // keywordHashMultiplier gives keywordHash no collisions over textToKeyword. If the keyword set changes,
@@ -176,95 +176,95 @@ func lookupKeyword(str string) ast.Kind {
 
 var textToToken = func() map[string]ast.Kind {
 	m := map[string]ast.Kind{
-		"{":	ast.KindOpenBraceToken,
-		"}":	ast.KindCloseBraceToken,
-		"(":	ast.KindOpenParenToken,
-		")":	ast.KindCloseParenToken,
-		"[":	ast.KindOpenBracketToken,
-		"]":	ast.KindCloseBracketToken,
-		".":	ast.KindDotToken,
-		"...":	ast.KindDotDotDotToken,
-		";":	ast.KindSemicolonToken,
-		",":	ast.KindCommaToken,
-		"<":	ast.KindLessThanToken,
-		">":	ast.KindGreaterThanToken,
-		"<=":	ast.KindLessThanEqualsToken,
-		">=":	ast.KindGreaterThanEqualsToken,
-		"==":	ast.KindEqualsEqualsToken,
-		"!=":	ast.KindExclamationEqualsToken,
-		"===":	ast.KindEqualsEqualsEqualsToken,
-		"!==":	ast.KindExclamationEqualsEqualsToken,
-		"=>":	ast.KindEqualsGreaterThanToken,
-		"+":	ast.KindPlusToken,
-		"-":	ast.KindMinusToken,
-		"**":	ast.KindAsteriskAsteriskToken,
-		"*":	ast.KindAsteriskToken,
-		"/":	ast.KindSlashToken,
-		"%":	ast.KindPercentToken,
-		"++":	ast.KindPlusPlusToken,
-		"--":	ast.KindMinusMinusToken,
-		"<<":	ast.KindLessThanLessThanToken,
-		"</":	ast.KindLessThanSlashToken,
-		">>":	ast.KindGreaterThanGreaterThanToken,
-		">>>":	ast.KindGreaterThanGreaterThanGreaterThanToken,
-		"&":	ast.KindAmpersandToken,
-		"|":	ast.KindBarToken,
-		"^":	ast.KindCaretToken,
-		"!":	ast.KindExclamationToken,
-		"~":	ast.KindTildeToken,
-		"&&":	ast.KindAmpersandAmpersandToken,
-		"||":	ast.KindBarBarToken,
-		"?":	ast.KindQuestionToken,
-		"??":	ast.KindQuestionQuestionToken,
-		"?.":	ast.KindQuestionDotToken,
-		":":	ast.KindColonToken,
-		"=":	ast.KindEqualsToken,
-		"+=":	ast.KindPlusEqualsToken,
-		"-=":	ast.KindMinusEqualsToken,
-		"*=":	ast.KindAsteriskEqualsToken,
-		"**=":	ast.KindAsteriskAsteriskEqualsToken,
-		"/=":	ast.KindSlashEqualsToken,
-		"%=":	ast.KindPercentEqualsToken,
-		"<<=":	ast.KindLessThanLessThanEqualsToken,
-		">>=":	ast.KindGreaterThanGreaterThanEqualsToken,
-		">>>=":	ast.KindGreaterThanGreaterThanGreaterThanEqualsToken,
-		"&=":	ast.KindAmpersandEqualsToken,
-		"|=":	ast.KindBarEqualsToken,
-		"^=":	ast.KindCaretEqualsToken,
-		"||=":	ast.KindBarBarEqualsToken,
-		"&&=":	ast.KindAmpersandAmpersandEqualsToken,
-		"??=":	ast.KindQuestionQuestionEqualsToken,
-		"@":	ast.KindAtToken,
-		"#":	ast.KindHashToken,
-		"`":	ast.KindBacktickToken,
+		"{":    ast.KindOpenBraceToken,
+		"}":    ast.KindCloseBraceToken,
+		"(":    ast.KindOpenParenToken,
+		")":    ast.KindCloseParenToken,
+		"[":    ast.KindOpenBracketToken,
+		"]":    ast.KindCloseBracketToken,
+		".":    ast.KindDotToken,
+		"...":  ast.KindDotDotDotToken,
+		";":    ast.KindSemicolonToken,
+		",":    ast.KindCommaToken,
+		"<":    ast.KindLessThanToken,
+		">":    ast.KindGreaterThanToken,
+		"<=":   ast.KindLessThanEqualsToken,
+		">=":   ast.KindGreaterThanEqualsToken,
+		"==":   ast.KindEqualsEqualsToken,
+		"!=":   ast.KindExclamationEqualsToken,
+		"===":  ast.KindEqualsEqualsEqualsToken,
+		"!==":  ast.KindExclamationEqualsEqualsToken,
+		"=>":   ast.KindEqualsGreaterThanToken,
+		"+":    ast.KindPlusToken,
+		"-":    ast.KindMinusToken,
+		"**":   ast.KindAsteriskAsteriskToken,
+		"*":    ast.KindAsteriskToken,
+		"/":    ast.KindSlashToken,
+		"%":    ast.KindPercentToken,
+		"++":   ast.KindPlusPlusToken,
+		"--":   ast.KindMinusMinusToken,
+		"<<":   ast.KindLessThanLessThanToken,
+		"</":   ast.KindLessThanSlashToken,
+		">>":   ast.KindGreaterThanGreaterThanToken,
+		">>>":  ast.KindGreaterThanGreaterThanGreaterThanToken,
+		"&":    ast.KindAmpersandToken,
+		"|":    ast.KindBarToken,
+		"^":    ast.KindCaretToken,
+		"!":    ast.KindExclamationToken,
+		"~":    ast.KindTildeToken,
+		"&&":   ast.KindAmpersandAmpersandToken,
+		"||":   ast.KindBarBarToken,
+		"?":    ast.KindQuestionToken,
+		"??":   ast.KindQuestionQuestionToken,
+		"?.":   ast.KindQuestionDotToken,
+		":":    ast.KindColonToken,
+		"=":    ast.KindEqualsToken,
+		"+=":   ast.KindPlusEqualsToken,
+		"-=":   ast.KindMinusEqualsToken,
+		"*=":   ast.KindAsteriskEqualsToken,
+		"**=":  ast.KindAsteriskAsteriskEqualsToken,
+		"/=":   ast.KindSlashEqualsToken,
+		"%=":   ast.KindPercentEqualsToken,
+		"<<=":  ast.KindLessThanLessThanEqualsToken,
+		">>=":  ast.KindGreaterThanGreaterThanEqualsToken,
+		">>>=": ast.KindGreaterThanGreaterThanGreaterThanEqualsToken,
+		"&=":   ast.KindAmpersandEqualsToken,
+		"|=":   ast.KindBarEqualsToken,
+		"^=":   ast.KindCaretEqualsToken,
+		"||=":  ast.KindBarBarEqualsToken,
+		"&&=":  ast.KindAmpersandAmpersandEqualsToken,
+		"??=":  ast.KindQuestionQuestionEqualsToken,
+		"@":    ast.KindAtToken,
+		"#":    ast.KindHashToken,
+		"`":    ast.KindBacktickToken,
 	}
 	maps.Copy(m, textToKeyword)
 	return m
 }()
 
 type ScannerState struct {
-	pos				int		// Current position in text (and ending position of current token)
-	fullStartPos			int		// Starting position of current token including preceding whitespace
-	tokenStart			int		// Starting position of non-whitespace part of current token
-	token				ast.Kind	// Kind of current token
-	tokenValue			string		// Parsed value of current token
-	tokenFlags			ast.TokenFlags	// Flags for current token
-	commentDirectives		[]ast.CommentDirective
-	skipJSDocLeadingAsterisks	int	// Leading asterisks to skip when scanning types inside JSDoc. Should be 0 outside JSDoc
+	pos                       int            // Current position in text (and ending position of current token)
+	fullStartPos              int            // Starting position of current token including preceding whitespace
+	tokenStart                int            // Starting position of non-whitespace part of current token
+	token                     ast.Kind       // Kind of current token
+	tokenValue                string         // Parsed value of current token
+	tokenFlags                ast.TokenFlags // Flags for current token
+	commentDirectives         []ast.CommentDirective
+	skipJSDocLeadingAsterisks int // Leading asterisks to skip when scanning types inside JSDoc. Should be 0 outside JSDoc
 }
 
 type Scanner struct {
-	text		string
-	end		int
-	languageVariant	core.LanguageVariant
-	scriptTarget	core.ScriptTarget
-	onError		ErrorCallback
-	skipTrivia	bool
+	text            string
+	end             int
+	languageVariant core.LanguageVariant
+	scriptTarget    core.ScriptTarget
+	onError         ErrorCallback
+	skipTrivia      bool
 	ScannerState
 
-	numberCache	map[string]string
-	hexNumberCache	map[string]string
-	hexDigitCache	map[string]string
+	numberCache    map[string]string
+	hexNumberCache map[string]string
+	hexDigitCache  map[string]string
 }
 
 func defaultScanner() Scanner {
@@ -1246,14 +1246,14 @@ func (s *Scanner) ReScanSlashToken(reportErrors ...bool) ast.Kind {
 				saveTokenFlags := s.tokenFlags
 				s.end = endOfRegExpBody
 				parser := &regExpParser{
-					scanner:		s,
-					end:			endOfRegExpBody,
-					regExpFlags:		regExpFlags,
-					anyUnicodeMode:		regExpFlags&regularExpressionFlagsAnyUnicodeMode != 0,
-					unicodeSetsMode:	regExpFlags&regularExpressionFlagsUnicodeSets != 0,
-					annexB:			true,
-					namedCaptureGroups:	namedCaptureGroups,
-					groupSpecifiers:	make(map[string]bool),
+					scanner:            s,
+					end:                endOfRegExpBody,
+					regExpFlags:        regExpFlags,
+					anyUnicodeMode:     regExpFlags&regularExpressionFlagsAnyUnicodeMode != 0,
+					unicodeSetsMode:    regExpFlags&regularExpressionFlagsUnicodeSets != 0,
+					annexB:             true,
+					namedCaptureGroups: namedCaptureGroups,
+					groupSpecifiers:    make(map[string]bool),
 				}
 				parser.run()
 				s.end = saveEnd
@@ -1889,7 +1889,7 @@ func (s *Scanner) scanEscapeSequence(flags EscapeSequenceScanningFlags) string {
 		// ch was read as a single byte; for multi-byte UTF-8 characters,
 		// we need to decode the full rune and advance past all its bytes.
 		if ch >= utf8.RuneSelf {
-			s.pos--	// back up past the single-byte advance
+			s.pos-- // back up past the single-byte advance
 			var size int
 			ch, size = utf8.DecodeRuneInString(s.text[s.pos:])
 			s.pos += size
@@ -2196,7 +2196,7 @@ func (s *Scanner) scanHexDigits(minCount int, scanAsManyAsPossible bool, canHave
 		if s.tokenFlags&ast.TokenFlagsContainsSeparator != 0 {
 			digits = strings.ReplaceAll(digits, "_", "")
 		}
-		digits = strings.ToLower(digits)	// standardize hex literals to lowercase
+		digits = strings.ToLower(digits) // standardize hex literals to lowercase
 		s.hexDigitCache[original] = digits
 		return digits
 	}
@@ -2300,7 +2300,7 @@ func IsIdentifierPart(ch rune) bool {
 func IsIdentifierPartEx(ch rune, languageVariant core.LanguageVariant) bool {
 	return isWordCharacter(ch) || ch == '$' ||
 		ch >= utf8.RuneSelf && stringutil.IsUnicodeIdentifierPart(ch) ||
-		languageVariant == core.LanguageVariantJSX && ch == '-'	// ":" is part of JSXNamespacedName, but not JSXIdentifier.
+		languageVariant == core.LanguageVariantJSX && ch == '-' // ":" is part of JSXNamespacedName, but not JSXIdentifier.
 }
 
 var tokenToText = func() [ast.KindCount]string {
@@ -2350,9 +2350,9 @@ func couldStartTrivia(text string, pos int) bool {
 }
 
 type SkipTriviaOptions struct {
-	StopAfterLineBreak	bool
-	StopAtComments		bool
-	InJSDoc			bool
+	StopAfterLineBreak bool
+	StopAtComments     bool
+	InJSDoc            bool
 }
 
 func SkipTrivia(text string, pos int) int {
@@ -2453,8 +2453,8 @@ func SkipTriviaEx(text string, pos int, options *SkipTriviaOptions) int {
 // All conflict markers consist of the same character repeated seven times.  If it is
 // a <<<<<<< or >>>>>>> marker then it is also followed by a space.
 var (
-	mergeConflictMarkerLength		= len("<<<<<<<")
-	maxAsciiCharacter		byte	= 127
+	mergeConflictMarkerLength      = len("<<<<<<<")
+	maxAsciiCharacter         byte = 127
 )
 
 func isConflictMarkerTrivia(text string, pos int) bool {
@@ -2873,7 +2873,7 @@ func ComputePositionOfLineAndUTF16Character(lineStarts []core.TextPos, line int,
 		}
 		return res
 	}
-	debug.Assert(res <= len(text))	// Allow single character overflow for trailing newline
+	debug.Assert(res <= len(text)) // Allow single character overflow for trailing newline
 	return res
 }
 

@@ -32,17 +32,17 @@ import { } from "/**/";`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"#for-everywhere",
-					Kind:	new(lsproto.CompletionItemKindFile),
-					Detail:	new("#for-everywhere.js"),
+					Label:  "#for-everywhere",
+					Kind:   new(lsproto.CompletionItemKindFile),
+					Detail: new("#for-everywhere.js"),
 				},
 			},
 		},

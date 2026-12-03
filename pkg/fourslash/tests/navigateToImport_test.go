@@ -21,33 +21,33 @@ import {foo, bar as [|baz|]} from './library';`
 	defer done()
 	f.VerifyWorkspaceSymbol(t, []*fourslash.VerifyWorkspaceSymbolCase{
 		{
-			Pattern:	"foo",
-			Preferences:	nil,
+			Pattern:     "foo",
+			Preferences: nil,
 			Exact: new([]*lsproto.SymbolInformation{
 				{
-					Name:		"foo",
-					Kind:		lsproto.SymbolKindFunction,
-					Location:	f.Ranges()[0].LSLocation(),
+					Name:     "foo",
+					Kind:     lsproto.SymbolKindFunction,
+					Location: f.Ranges()[0].LSLocation(),
 				},
 			}),
 		}, {
-			Pattern:	"bar",
-			Preferences:	nil,
+			Pattern:     "bar",
+			Preferences: nil,
 			Exact: new([]*lsproto.SymbolInformation{
 				{
-					Name:		"bar",
-					Kind:		lsproto.SymbolKindFunction,
-					Location:	f.Ranges()[1].LSLocation(),
+					Name:     "bar",
+					Kind:     lsproto.SymbolKindFunction,
+					Location: f.Ranges()[1].LSLocation(),
 				},
 			}),
 		}, {
-			Pattern:	"baz",
-			Preferences:	nil,
+			Pattern:     "baz",
+			Preferences: nil,
 			Exact: new([]*lsproto.SymbolInformation{
 				{
-					Name:		"baz",
-					Kind:		lsproto.SymbolKindVariable,
-					Location:	f.Ranges()[2].LSLocation(),
+					Name:     "baz",
+					Kind:     lsproto.SymbolKindVariable,
+					Location: f.Ranges()[2].LSLocation(),
 				},
 			}),
 		},

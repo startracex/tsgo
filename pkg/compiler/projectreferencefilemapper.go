@@ -10,22 +10,22 @@ import (
 )
 
 type projectReferenceFileMapper struct {
-	config				*tsoptions.ParsedCommandLine
-	useSourceOfProjectReference	bool
-	dtsDirectories			collections.Set[tspath.PathKey]
+	config                      *tsoptions.ParsedCommandLine
+	useSourceOfProjectReference bool
+	dtsDirectories              collections.Set[tspath.PathKey]
 
-	configToProjectReference	map[tspath.PathKey]*tsoptions.ParsedCommandLine	// All the resolved references needed
-	referencesInConfigFile		map[tspath.PathKey][]tspath.PathKey		// Map of config file to its references
-	sourceToProjectReference	map[tspath.PathKey]*tsoptions.SourceOutputAndProjectReference
-	outputDtsToProjectReference	map[tspath.PathKey]*tsoptions.SourceOutputAndProjectReference
+	configToProjectReference    map[tspath.PathKey]*tsoptions.ParsedCommandLine // All the resolved references needed
+	referencesInConfigFile      map[tspath.PathKey][]tspath.PathKey             // Map of config file to its references
+	sourceToProjectReference    map[tspath.PathKey]*tsoptions.SourceOutputAndProjectReference
+	outputDtsToProjectReference map[tspath.PathKey]*tsoptions.SourceOutputAndProjectReference
 
 	// Store all the realpath from dts in node_modules to source file from project reference needed during parsing so it can be used later
-	realpathDtsToSource	collections.SyncMap[tspath.PathKey, *tsoptions.SourceOutputAndProjectReference]
+	realpathDtsToSource collections.SyncMap[tspath.PathKey, *tsoptions.SourceOutputAndProjectReference]
 }
 
 type projectReferenceFileMapperBuilder struct {
 	*projectReferenceFileMapper
-	host	module.ResolutionHost
+	host module.ResolutionHost
 }
 
 func (mapper *projectReferenceFileMapper) resolutionHost(host module.ResolutionHost) module.ResolutionHost {

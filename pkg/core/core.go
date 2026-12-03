@@ -22,7 +22,7 @@ import (
 )
 
 func ApplyDebugStackLimit() {
-	v := os.Getenv("TS_GO_DEBUG_STACK_LIMIT")	//nolint:forbidigo
+	v := os.Getenv("TS_GO_DEBUG_STACK_LIMIT") //nolint:forbidigo
 	if v == "" {
 		return
 	}
@@ -206,7 +206,7 @@ func Same[T any](s1 []T, s2 []T) bool {
 }
 
 func Some[T any](slice []T, f func(T) bool) bool {
-	for _, value := range slice {	//nolint:modernize
+	for _, value := range slice { //nolint:modernize
 		if f(value) {
 			return true
 		}
@@ -607,7 +607,7 @@ func GetSpellingSuggestionWithMaxCandidateCount[T any](name string, candidates i
 func getSpellingSuggestion[T any](name string, candidates iter.Seq[T], getName func(T) string, compare func(T, T) int, maxCandidates int) T {
 	runeName := []rune(name)
 	maximumLengthDifference := max(2, int(float64(len(runeName))*0.34))
-	bestDistance := math.Floor(float64(len(runeName))*0.4) + 0.9	// If the best result is worse than this, don't bother.
+	bestDistance := math.Floor(float64(len(runeName))*0.4) + 0.9 // If the best result is worse than this, don't bother.
 	buffers := levenshteinBuffersPool.Get().(*levenshteinBuffers)
 	defer levenshteinBuffersPool.Put(buffers)
 	var bestCandidate T
@@ -635,7 +635,7 @@ func getSpellingSuggestion[T any](name string, candidates iter.Seq[T], getName f
 			if distance < 0 {
 				continue
 			}
-			debug.Assert(distance <= bestDistance)	// Else `levenshteinWithMax` should return undefined
+			debug.Assert(distance <= bestDistance) // Else `levenshteinWithMax` should return undefined
 			if distance < bestDistance {
 				bestDistance = distance
 				bestCandidate = candidate
@@ -654,8 +654,8 @@ func GetSpellingSuggestionForStrings(name string, candidates iter.Seq[string]) s
 }
 
 type levenshteinBuffers struct {
-	previous	[]float64
-	current		[]float64
+	previous []float64
+	current  []float64
 }
 
 var levenshteinBuffersPool = sync.Pool{

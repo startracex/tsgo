@@ -25,24 +25,24 @@ import (
 //	client --(clientOut)--> serverIn --> server
 //	server --(serverOut)--> clientIn --> client
 type clientTransport struct {
-	serverIn	lsp.Reader	// server reads client->server messages
-	serverOut	lsp.Writer	// server writes server->client messages
-	clientIn	lsp.Reader	// client reads server->client messages
-	clientOut	lsp.Writer	// client writes client->server messages
-	closeClientOut	func()		// closes the client->server direction
-	closeServerOut	func()		// closes the server->client direction
+	serverIn       lsp.Reader // server reads client->server messages
+	serverOut      lsp.Writer // server writes server->client messages
+	clientIn       lsp.Reader // client reads server->client messages
+	clientOut      lsp.Writer // client writes client->server messages
+	closeClientOut func()     // closes the client->server direction
+	closeServerOut func()     // closes the server->client direction
 }
 
 func newClientTransport() clientTransport {
 	clientToServerReader, clientToServerWriter := io.Pipe()
 	serverToClientReader, serverToClientWriter := io.Pipe()
 	return clientTransport{
-		serverIn:	lsp.ToReader(clientToServerReader),
-		serverOut:	lsp.ToWriter(serverToClientWriter),
-		clientIn:	lsp.ToReader(serverToClientReader),
-		clientOut:	lsp.ToWriter(clientToServerWriter),
-		closeClientOut:	func() { _ = clientToServerWriter.Close() },
-		closeServerOut:	func() { _ = serverToClientWriter.Close() },
+		serverIn:       lsp.ToReader(clientToServerReader),
+		serverOut:      lsp.ToWriter(serverToClientWriter),
+		clientIn:       lsp.ToReader(serverToClientReader),
+		clientOut:      lsp.ToWriter(clientToServerWriter),
+		closeClientOut: func() { _ = clientToServerWriter.Close() },
+		closeServerOut: func() { _ = serverToClientWriter.Close() },
 	}
 }
 
@@ -54,30 +54,30 @@ type ServerNotificationHandler func(ctx context.Context, req *lsproto.RequestMes
 
 // LSPClient provides infrastructure for communicating with an LSP server in tests.
 type LSPClient struct {
-	Server		*lsp.Server
-	inputWriter	lsp.Writer
-	outputReader	lsp.Reader
-	id		int32
-	ctx		context.Context
+	Server       *lsp.Server
+	inputWriter  lsp.Writer
+	outputReader lsp.Reader
+	id           int32
+	ctx          context.Context
 
 	// inputWriterMu serializes writes to the server. The test goroutine (sending
 	// requests/notifications) and the MessageRouter goroutine (sending responses
 	// to server-initiated requests) both write to the same stream; a single
 	// message is written as multiple underlying writes (header, body, flush), so
 	// concurrent writers must not interleave.
-	inputWriterMu	sync.Mutex
+	inputWriterMu sync.Mutex
 
 	// OnServerRequest handles server-initiated requests (e.g., workspace/configuration).
 	// If nil, all server requests receive a MethodNotFound error.
-	onServerRequest	ServerRequestHandler
+	onServerRequest ServerRequestHandler
 
 	// OnServerNotification handles server-initiated notifications (e.g., $/progress).
 	// If nil, notifications are ignored.
-	OnServerNotification	ServerNotificationHandler
+	OnServerNotification ServerNotificationHandler
 
 	// Async message handling
-	pendingRequests		map[jsonrpc.ID]chan *lsproto.ResponseMessage
-	pendingRequestsMu	sync.Mutex
+	pendingRequests   map[jsonrpc.ID]chan *lsproto.ResponseMessage
+	pendingRequestsMu sync.Mutex
 }
 
 // writeToServer writes a message to the server, serializing concurrent writers.
@@ -98,12 +98,12 @@ func NewLSPClient(t *testing.T, serverOpts lsp.ServerOptions, onServerRequest Se
 	ctx, cancel := context.WithCancel(t.Context())
 	g, ctx := errgroup.WithContext(ctx)
 	client := &LSPClient{
-		Server:			server,
-		inputWriter:		transport.clientOut,
-		outputReader:		transport.clientIn,
-		pendingRequests:	make(map[jsonrpc.ID]chan *lsproto.ResponseMessage),
-		onServerRequest:	onServerRequest,
-		ctx:			ctx,
+		Server:          server,
+		inputWriter:     transport.clientOut,
+		outputReader:    transport.clientIn,
+		pendingRequests: make(map[jsonrpc.ID]chan *lsproto.ResponseMessage),
+		onServerRequest: onServerRequest,
+		ctx:             ctx,
 	}
 
 	// Start server goroutine
@@ -214,11 +214,11 @@ func (c *LSPClient) handleServerRequest(ctx context.Context, req *lsproto.Reques
 	if response == nil {
 		// Default: unknown server request
 		response = &lsproto.ResponseMessage{
-			ID:		req.ID,
-			JSONRPC:	req.JSONRPC,
+			ID:      req.ID,
+			JSONRPC: req.JSONRPC,
 			Error: &jsonrpc.ResponseError{
-				Code:		int32(lsproto.ErrorCodeMethodNotFound),
-				Message:	fmt.Sprintf("Unknown method: %s", req.Method),
+				Code:    int32(lsproto.ErrorCodeMethodNotFound),
+				Message: fmt.Sprintf("Unknown method: %s", req.Method),
 			},
 		}
 	}

@@ -22,7 +22,7 @@ homedir();`
 	defer done()
 	f.GoToFile(t, "/index.ts")
 	f.VerifyCodeFixAll(t, fourslash.VerifyCodeFixAllOptions{
-		FixID:	"fixMissingImport",
+		FixID: "fixMissingImport",
 		NewFileContent: `import { homedir } from "./os";
 import { join } from "./path";
 

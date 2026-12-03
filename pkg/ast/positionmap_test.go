@@ -81,7 +81,7 @@ func TestPositionMapFourByte(t *testing.T) {
 
 	// 'b' on second line
 	bUTF8 := strings.LastIndex(text, "b")
-	bUTF16 := bUTF8 - 2	// delta of 2 from emoji
+	bUTF16 := bUTF8 - 2 // delta of 2 from emoji
 	if got := pm.UTF8ToUTF16(bUTF8); got != bUTF16 {
 		t.Errorf("at b: UTF8ToUTF16(%d) = %d, want %d", bUTF8, got, bUTF16)
 	}
@@ -102,13 +102,13 @@ func TestPositionMapMultipleNonASCII(t *testing.T) {
 	// 🎉: UTF-8 [2,6), UTF-16 [1,3)
 	// x: UTF-8 [6,7), UTF-16 [3,4)
 	tests := []struct {
-		utf8	int
-		utf16	int
+		utf8  int
+		utf16 int
 	}{
 		{0, 0},
-		{2, 1},	// start of 🎉
-		{6, 3},	// x
-		{7, 4},	// end
+		{2, 1}, // start of 🎉
+		{6, 3}, // x
+		{7, 4}, // end
 	}
 	for _, tt := range tests {
 		if got := pm.UTF8ToUTF16(tt.utf8); got != tt.utf16 {

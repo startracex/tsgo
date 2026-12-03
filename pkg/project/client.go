@@ -29,9 +29,9 @@ type Client interface {
 }
 
 type ContentMapperSelector struct {
-	Base		tspath.RootedDirectoryPath	// Empty for workspace-independent patterns.
-	Pattern		string
-	Extension	string	// Used for conservative file-operation filters.
+	Base      tspath.RootedDirectoryPath // Empty for workspace-independent patterns.
+	Pattern   string
+	Extension string // Used for conservative file-operation filters.
 }
 
 func ContentMapperExtensionPattern(extension string) string {

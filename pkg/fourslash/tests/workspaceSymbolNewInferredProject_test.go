@@ -40,11 +40,11 @@ export const e = 1;
 	f.VerifyWorkspaceSymbol(t, []*fourslash.VerifyWorkspaceSymbolCase{
 		{Pattern: "b", Includes: new([]*lsproto.SymbolInformation{})},
 		{Pattern: "e", Includes: new([]*lsproto.SymbolInformation{{
-			Name:	"e",
-			Kind:	lsproto.SymbolKindVariable,
+			Name: "e",
+			Kind: lsproto.SymbolKindVariable,
 			Location: lsproto.Location{
-				Uri:	"file:///home/src/projects/p/e.ts",
-				Range:	lsproto.Range{Start: lsproto.Position{Line: 0, Character: 13}, End: lsproto.Position{Line: 0, Character: 14}},
+				Uri:   "file:///home/src/projects/p/e.ts",
+				Range: lsproto.Range{Start: lsproto.Position{Line: 0, Character: 13}, End: lsproto.Position{Line: 0, Character: 14}},
 			},
 		}})},
 	})

@@ -29,16 +29,16 @@ x/**/`
 	f.GoToMarker(t, "")
 	f.Insert(t, ".baz.")
 	f.VerifyCompletions(t, nil, &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"substring",
-					Kind:	new(lsproto.CompletionItemKindMethod),
+					Label: "substring",
+					Kind:  new(lsproto.CompletionItemKindMethod),
 				},
 			},
 		},

@@ -15,8 +15,8 @@ import (
 // can be cancelled while waiting for the state.
 
 type dynamicQueue[T any] struct {
-	idle	chan *dynamicQueueState[T]
-	ready	chan *dynamicQueueState[T]
+	idle  chan *dynamicQueueState[T]
+	ready chan *dynamicQueueState[T]
 }
 
 type dynamicQueueState[T any] struct {
@@ -25,8 +25,8 @@ type dynamicQueueState[T any] struct {
 
 func newDynamicQueue[T any]() *dynamicQueue[T] {
 	q := &dynamicQueue[T]{
-		idle:	make(chan *dynamicQueueState[T], 1),
-		ready:	make(chan *dynamicQueueState[T], 1),
+		idle:  make(chan *dynamicQueueState[T], 1),
+		ready: make(chan *dynamicQueueState[T], 1),
 	}
 	q.idle <- &dynamicQueueState[T]{}
 	return q

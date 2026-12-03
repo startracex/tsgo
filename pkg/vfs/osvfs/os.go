@@ -20,11 +20,11 @@ import (
 
 var (
 	// Semaphore for operations that are effectively blocking syscalls.
-	blockingOpSema	= core.NewLimitedSemaphore(128)
+	blockingOpSema = core.NewLimitedSemaphore(128)
 	// Semaphore for file reads.
-	readSema	= core.NewLimitedSemaphore(128)
+	readSema = core.NewLimitedSemaphore(128)
 	// Semaphore for file writes.
-	writeSema	= core.NewLimitedSemaphore(32)
+	writeSema = core.NewLimitedSemaphore(32)
 )
 
 // FS creates a new FS from the OS file system.
@@ -34,8 +34,8 @@ func FS() vfs.FS {
 
 var osVFS vfs.FS = &osFS{
 	common: internal.Common{
-		RootFor:	os.DirFS,
-		IsReparsePoint:	isReparsePoint,
+		RootFor:        os.DirFS,
+		IsReparsePoint: isReparsePoint,
 	},
 }
 

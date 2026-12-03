@@ -25,60 +25,60 @@ import (
 type buildKind uint
 
 const (
-	buildKindNone	buildKind	= iota
+	buildKindNone buildKind = iota
 	buildKindPseudo
 	buildKindProgram
 )
 
 type upstreamTask struct {
-	task		*BuildTask
-	refIndex	int
+	task     *BuildTask
+	refIndex int
 }
 type buildInfoEntry struct {
-	buildInfo	*incremental.BuildInfo
-	fileName	tspath.RootedFilePath
-	path		tspath.PathKey
-	mTime		time.Time
-	dtsTime		*time.Time
+	buildInfo *incremental.BuildInfo
+	fileName  tspath.RootedFilePath
+	path      tspath.PathKey
+	mTime     time.Time
+	dtsTime   *time.Time
 }
 
 type taskResult struct {
-	builder			strings.Builder
-	reportStatus		tsc.DiagnosticReporter
-	diagnosticReporter	tsc.DiagnosticReporter
-	exitStatus		tsc.ExitStatus
-	statistics		*tsc.Statistics
-	program			*incremental.Program
-	buildKind		buildKind
-	filesToDelete		[]tspath.RootedFilePath
+	builder            strings.Builder
+	reportStatus       tsc.DiagnosticReporter
+	diagnosticReporter tsc.DiagnosticReporter
+	exitStatus         tsc.ExitStatus
+	statistics         *tsc.Statistics
+	program            *incremental.Program
+	buildKind          buildKind
+	filesToDelete      []tspath.RootedFilePath
 }
 
 type BuildTask struct {
-	config		tspath.RootedFilePath
-	path		tspath.PathKey
-	resolved	*tsoptions.ParsedCommandLine
-	upStream	[]*upstreamTask
-	downStream	[]*BuildTask	// Only set and used in watch mode
-	status		*upToDateStatus
-	done		chan struct{}
+	config     tspath.RootedFilePath
+	path       tspath.PathKey
+	resolved   *tsoptions.ParsedCommandLine
+	upStream   []*upstreamTask
+	downStream []*BuildTask // Only set and used in watch mode
+	status     *upToDateStatus
+	done       chan struct{}
 
 	// task reporting
-	result	*taskResult
-	built	chan struct{}	// closed when result is ready to be reported
+	result *taskResult
+	built  chan struct{} // closed when result is ready to be reported
 
-	buildInfoEntry		*buildInfoEntry
-	buildInfoEntryMu	sync.Mutex
-	packageJsons		[]tspath.RootedFilePath
+	buildInfoEntry   *buildInfoEntry
+	buildInfoEntryMu sync.Mutex
+	packageJsons     []tspath.RootedFilePath
 
-	errors			[]*ast.Diagnostic
-	pending			atomic.Bool
-	isInitialCycle		bool
-	downStreamUpdateMu	sync.Mutex
-	dirty			bool
+	errors             []*ast.Diagnostic
+	pending            atomic.Bool
+	isInitialCycle     bool
+	downStreamUpdateMu sync.Mutex
+	dirty              bool
 
-	contentMapperProjectOnce	sync.Once
-	contentMapperProject		contentmapper.Project
-	contentMapperProjectErr		error
+	contentMapperProjectOnce sync.Once
+	contentMapperProject     contentmapper.Project
+	contentMapperProjectErr  error
 }
 
 func (t *BuildTask) getContentMapperProject(orchestrator *Orchestrator) (contentmapper.Project, error) {
@@ -87,9 +87,9 @@ func (t *BuildTask) getContentMapperProject(orchestrator *Orchestrator) (content
 			return
 		}
 		t.contentMapperProject = orchestrator.contentMapperHost.Project(contentmapper.ProjectSpec{
-			ConfigFileName:		t.resolved.ConfigName(),
-			Mappers:		t.resolved.ContentMappers(),
-			CompilerOptions:	t.resolved.CompilerOptions(),
+			ConfigFileName:  t.resolved.ConfigName(),
+			Mappers:         t.resolved.ContentMappers(),
+			CompilerOptions: t.resolved.CompilerOptions(),
 		})
 	})
 	return t.contentMapperProject, t.contentMapperProjectErr
@@ -261,9 +261,9 @@ func (t *BuildTask) compileAndEmit(ctx context.Context, orchestrator *Orchestrat
 		return
 	}
 	compilerHost := &compilerHost{
-		host:			orchestrator.host,
-		trace:			tsc.GetTraceWithWriterFromSys(&t.result.builder, orchestrator.opts.Command.Locale(), orchestrator.opts.Testing),
-		contentMapperProject:	contentMapperProject,
+		host:                 orchestrator.host,
+		trace:                tsc.GetTraceWithWriterFromSys(&t.result.builder, orchestrator.opts.Command.Locale(), orchestrator.opts.Testing),
+		contentMapperProject: contentMapperProject,
 	}
 	if !orchestrator.opts.Command.BuildOptions.Force.IsTrue() {
 		oldProgram = incremental.ReadBuildInfoProgram(t.resolved, orchestrator.host, compilerHost)
@@ -271,8 +271,8 @@ func (t *BuildTask) compileAndEmit(ctx context.Context, orchestrator *Orchestrat
 	compileTimes.BuildInfoReadTime = orchestrator.opts.Sys.Now().Sub(buildInfoReadStart)
 	parseStart := orchestrator.opts.Sys.Now()
 	program, programErr := compiler.NewProgram(ctx, compiler.ProgramOptions{
-		Config:	t.resolved,
-		Host:	compilerHost,
+		Config: t.resolved,
+		Host:   compilerHost,
 	})
 	if programErr != nil {
 		t.result.exitStatus = tsc.ExitStatusCancelled
@@ -284,19 +284,19 @@ func (t *BuildTask) compileAndEmit(ctx context.Context, orchestrator *Orchestrat
 	compileTimes.ChangesComputeTime = orchestrator.opts.Sys.Now().Sub(changesComputeStart)
 
 	result, statistics := tsc.EmitAndReportStatistics(ctx, tsc.EmitInput{
-		Sys:			orchestrator.opts.Sys,
-		ProgramLike:		t.result.program,
-		Program:		program,
-		Config:			t.resolved,
-		ReportDiagnostic:	t.reportDiagnostic,
-		ReportErrorSummary:	tsc.QuietDiagnosticsReporter,
-		Writer:			&t.result.builder,
+		Sys:                orchestrator.opts.Sys,
+		ProgramLike:        t.result.program,
+		Program:            program,
+		Config:             t.resolved,
+		ReportDiagnostic:   t.reportDiagnostic,
+		ReportErrorSummary: tsc.QuietDiagnosticsReporter,
+		Writer:             &t.result.builder,
 		WriteFile: func(fileName tspath.RootedFilePath, text string, data *compiler.WriteFileData) error {
 			return t.writeFile(orchestrator, fileName, text, data)
 		},
-		CompileTimes:		&compileTimes,
-		Testing:		orchestrator.opts.Testing,
-		TestingMTimesCache:	orchestrator.host.mTimes,
+		CompileTimes:       &compileTimes,
+		Testing:            orchestrator.opts.Testing,
+		TestingMTimesCache: orchestrator.host.mTimes,
 	})
 	t.result.exitStatus = result.Status
 	t.result.statistics = statistics
@@ -450,8 +450,8 @@ func (t *BuildTask) getUpToDateStatus(ctx context.Context, orchestrator *Orchest
 	}
 
 	// Report errors if build info indicates errors
-	if buildInfo.Errors ||	// Errors that need to be reported irrespective of "--noCheck"
-		(!t.resolved.CompilerOptions().NoCheck.IsTrue() && (buildInfo.SemanticErrors || buildInfo.CheckPending)) {	// Errors without --noCheck
+	if buildInfo.Errors || // Errors that need to be reported irrespective of "--noCheck"
+		(!t.resolved.CompilerOptions().NoCheck.IsTrue() && (buildInfo.SemanticErrors || buildInfo.CheckPending)) { // Errors without --noCheck
 		return &upToDateStatus{kind: upToDateStatusTypeOutOfDateBuildInfoWithErrors, data: buildInfoPath}
 	}
 
@@ -462,8 +462,8 @@ func (t *BuildTask) getUpToDateStatus(ctx context.Context, orchestrator *Orchest
 		}
 
 		// Errors need to be reported if build info has errors
-		if (t.resolved.CompilerOptions().GetEmitDeclarations() && buildInfo.EmitDiagnosticsPerFile != nil) ||	// Always reported errors
-			(!t.resolved.CompilerOptions().NoCheck.IsTrue() &&	// Semantic errors if not --noCheck
+		if (t.resolved.CompilerOptions().GetEmitDeclarations() && buildInfo.EmitDiagnosticsPerFile != nil) || // Always reported errors
+			(!t.resolved.CompilerOptions().NoCheck.IsTrue() && // Semantic errors if not --noCheck
 				(buildInfo.ChangeFileSet != nil || buildInfo.SemanticDiagnosticsPerFile != nil)) {
 			return &upToDateStatus{kind: upToDateStatusTypeOutOfDateBuildInfoWithErrors, data: buildInfoPath}
 		}
@@ -718,7 +718,7 @@ func (t *BuildTask) getUpToDateStatus(ctx context.Context, orchestrator *Orchest
 			upToDateStatusTypeUpToDateWithUpstreamTypes,
 			core.IfElse(inputTextUnchanged, upToDateStatusTypeUpToDateWithInputFileText, upToDateStatusTypeUpToDate),
 		),
-		data:	&inputOutputFileAndTime{newestInputFileAndTime, oldestOutputFileAndTime},
+		data: &inputOutputFileAndTime{newestInputFileAndTime, oldestOutputFileAndTime},
 	}
 }
 
@@ -982,9 +982,9 @@ func (t *BuildTask) loadOrStoreBuildInfo(orchestrator *Orchestrator, buildInfoFi
 		return t.buildInfoEntry.buildInfo, t.buildInfoEntry.mTime
 	}
 	t.buildInfoEntry = &buildInfoEntry{
-		buildInfo:	incremental.NewBuildInfoReader(orchestrator.host).ReadBuildInfo(t.resolved),
-		fileName:	buildInfoFileName,
-		path:		path,
+		buildInfo: incremental.NewBuildInfoReader(orchestrator.host).ReadBuildInfo(t.resolved),
+		fileName:  buildInfoFileName,
+		path:      path,
 	}
 	var mTime time.Time
 	if t.buildInfoEntry.buildInfo != nil {
@@ -1005,11 +1005,11 @@ func (t *BuildTask) onBuildInfoEmit(orchestrator *Orchestrator, buildInfoFileNam
 		dtsTime = t.buildInfoEntry.dtsTime
 	}
 	t.buildInfoEntry = &buildInfoEntry{
-		buildInfo:	buildInfo,
-		fileName:	buildInfoFileName,
-		path:		orchestrator.caseSensitivity.PathKey(tspath.RootedPath(buildInfoFileName)),
-		mTime:		mTime,
-		dtsTime:	dtsTime,
+		buildInfo: buildInfo,
+		fileName:  buildInfoFileName,
+		path:      orchestrator.caseSensitivity.PathKey(tspath.RootedPath(buildInfoFileName)),
+		mTime:     mTime,
+		dtsTime:   dtsTime,
 	}
 }
 

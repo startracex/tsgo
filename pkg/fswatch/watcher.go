@@ -116,15 +116,15 @@ type WatchOption interface {
 // WatchDirectoryRequest describes one directory subscription in a
 // [Watcher.WatchDirectories] batch.
 type WatchDirectoryRequest struct {
-	Dir		string
-	Callback	WatchCallback
-	Options		[]WatchOption
+	Dir      string
+	Callback WatchCallback
+	Options  []WatchOption
 }
 
 type watchOptions struct {
-	ignore		func(path string) bool
-	recursive	bool
-	file		string
+	ignore    func(path string) bool
+	recursive bool
+	file      string
 }
 
 // fileOption defers the file filter until the parent directory's comparer is
@@ -191,14 +191,14 @@ type WatchCallback func(events []Event, err error)
 
 // Package-level watcher instances. Platform init() functions set the factory.
 var (
-	inotifyWatcher		= &watcher{name: "inotify"}
-	fseventsWatcher		= &watcher{name: "fsevents"}
-	kqueueWatcher		= &watcher{name: "kqueue"}
-	windowsWatcher		= &watcher{name: "windows"}
-	fanotifyWatcher		= &watcher{name: "fanotify"}
-	fanotifyFallbackWatcher	= &fallbackWatcher{
-		primary:	fanotifyWatcher,
-		secondary:	inotifyWatcher,
+	inotifyWatcher          = &watcher{name: "inotify"}
+	fseventsWatcher         = &watcher{name: "fsevents"}
+	kqueueWatcher           = &watcher{name: "kqueue"}
+	windowsWatcher          = &watcher{name: "windows"}
+	fanotifyWatcher         = &watcher{name: "fanotify"}
+	fanotifyFallbackWatcher = &fallbackWatcher{
+		primary:   fanotifyWatcher,
+		secondary: inotifyWatcher,
 	}
 )
 
@@ -216,20 +216,20 @@ func AllWatchers() []Watcher {
 }
 
 // Inotify returns the inotify watcher (Linux and Android).
-func Inotify() Watcher	{ return inotifyWatcher }
+func Inotify() Watcher { return inotifyWatcher }
 
 // FSEvents returns the FSEvents watcher (macOS).
-func FSEvents() Watcher	{ return fseventsWatcher }
+func FSEvents() Watcher { return fseventsWatcher }
 
 // Kqueue returns the kqueue watcher (macOS, FreeBSD, and other BSDs).
-func Kqueue() Watcher	{ return kqueueWatcher }
+func Kqueue() Watcher { return kqueueWatcher }
 
 // Windows returns the ReadDirectoryChangesW watcher (Windows).
-func Windows() Watcher	{ return windowsWatcher }
+func Windows() Watcher { return windowsWatcher }
 
 // Fanotify returns the fanotify watcher (Linux, kernel ≥ 5.13). Directories on
 // filesystems that don't support fanotify watches automatically use inotify instead.
-func Fanotify() Watcher	{ return fanotifyFallbackWatcher }
+func Fanotify() Watcher { return fanotifyFallbackWatcher }
 
 // Default returns the recommended watcher for the current OS.
 func Default() Watcher {
@@ -258,19 +258,19 @@ func Default() Watcher {
 // fallbackWatcher keeps the primary backend for supported filesystems while
 // routing individual unsupported watches to the secondary backend.
 type fallbackWatcher struct {
-	primary		Watcher
-	secondary	Watcher
+	primary   Watcher
+	secondary Watcher
 }
 
-func (w *fallbackWatcher) Name() string				{ return w.primary.Name() }
-func (w *fallbackWatcher) Available() bool			{ return w.primary.Available() }
-func (w *fallbackWatcher) HasFastRecursiveBackend() bool	{ return w.primary.HasFastRecursiveBackend() }
+func (w *fallbackWatcher) Name() string                  { return w.primary.Name() }
+func (w *fallbackWatcher) Available() bool               { return w.primary.Available() }
+func (w *fallbackWatcher) HasFastRecursiveBackend() bool { return w.primary.HasFastRecursiveBackend() }
 
 func (w *fallbackWatcher) WatchDirectory(dir string, fn WatchCallback, opts ...WatchOption) (Watch, error) {
 	watches, err := w.WatchDirectories([]WatchDirectoryRequest{{
-		Dir:		dir,
-		Callback:	fn,
-		Options:	opts,
+		Dir:      dir,
+		Callback: fn,
+		Options:  opts,
 	}})
 	if err != nil {
 		return nil, err
@@ -312,27 +312,27 @@ func (w *fallbackWatcher) WatchFile(path string, fn WatchCallback) (Watch, error
 	return watch, err
 }
 
-func (w *fallbackWatcher) unexported()	{}
+func (w *fallbackWatcher) unexported() {}
 
 // watcher is the concrete implementation of [Watcher]. Each platform
 // watcher is a package-level *watcher whose factory is set by the
 // platform's init() function.
 type watcher struct {
-	name		string
-	mu		sync.Mutex
-	impl		watcherImpl
-	factory		func() watcherImpl	// nil if not available on this platform
-	dirWatches	map[string]*dirWatch
-	debounce	*debounce	// lazily created in getOrCreateDirWatch
-	sequence	func() uint64
+	name       string
+	mu         sync.Mutex
+	impl       watcherImpl
+	factory    func() watcherImpl // nil if not available on this platform
+	dirWatches map[string]*dirWatch
+	debounce   *debounce // lazily created in getOrCreateDirWatch
+	sequence   func() uint64
 }
 
 const recursiveConsolidateThreshold = 10
 
-func (w *watcher) Name() string		{ return w.name }
-func (w *watcher) String() string	{ return w.name }
-func (w *watcher) Available() bool	{ return w.factory != nil }
-func (w *watcher) unexported()		{}
+func (w *watcher) Name() string    { return w.name }
+func (w *watcher) String() string  { return w.name }
+func (w *watcher) Available() bool { return w.factory != nil }
+func (w *watcher) unexported()     {}
 
 // HasFastRecursiveBackend implements [Watcher.HasFastRecursiveBackend].
 func (w *watcher) HasFastRecursiveBackend() bool {
@@ -486,9 +486,9 @@ func (w *watcher) removeDirWatch(dw *dirWatch) {
 
 func (w *watcher) WatchDirectory(dir string, fn WatchCallback, opts ...WatchOption) (Watch, error) {
 	watches, err := w.WatchDirectories([]WatchDirectoryRequest{{
-		Dir:		dir,
-		Callback:	fn,
-		Options:	opts,
+		Dir:      dir,
+		Callback: fn,
+		Options:  opts,
 	}})
 	if err != nil {
 		return nil, err
@@ -505,10 +505,10 @@ func (w *watcher) WatchDirectories(requests []WatchDirectoryRequest) ([]Watch, e
 	}
 
 	type preparedWatch struct {
-		dw		*dirWatch
-		id		uint64
-		recursive	bool
-		dir		string
+		dw        *dirWatch
+		id        uint64
+		recursive bool
+		dir       string
 	}
 	prepared := make([]preparedWatch, 0, len(requests))
 	uniqueDirWatches := make([]*dirWatch, 0, len(requests))
@@ -621,12 +621,12 @@ func (w *watcher) WatchFile(path string, fn WatchCallback) (Watch, error) {
 }
 
 type watch struct {
-	mu		sync.Mutex
-	w		*watcher
-	dw		*dirWatch
-	impl		watcherImpl
-	id		uint64
-	cancelled	bool
+	mu        sync.Mutex
+	w         *watcher
+	dw        *dirWatch
+	impl      watcherImpl
+	id        uint64
+	cancelled bool
 }
 
 func (s *watch) Close() error {
@@ -644,7 +644,7 @@ func (s *watch) Close() error {
 	return nil
 }
 
-func (s *watch) unexported()	{}
+func (s *watch) unexported() {}
 
 // watcherImpl is the internal interface implemented by each platform watcher.
 type watcherImpl interface {
@@ -664,12 +664,12 @@ type watcherImpl interface {
 // watcherBase provides shared watch-tracking and lifecycle logic.
 // Concrete backends embed it and override subscribe/closeWatch/start.
 type watcherBase struct {
-	mu		sync.Mutex
-	subscriptions	map[*dirWatch]struct{}
-	started		chan struct{}
-	startErr	error
+	mu            sync.Mutex
+	subscriptions map[*dirWatch]struct{}
+	started       chan struct{}
+	startErr      error
 
-	self	watcherImpl	// back-reference for virtual dispatch
+	self watcherImpl // back-reference for virtual dispatch
 }
 
 func (b *watcherBase) init(self watcherImpl) {
@@ -687,7 +687,7 @@ func (b *watcherBase) notifyStarted() {
 	}
 }
 
-func (b *watcherBase) shutdown()	{}
+func (b *watcherBase) shutdown() {}
 
 func (b *watcherBase) run() error {
 	go func() {
@@ -792,55 +792,55 @@ func (b *watcherBase) handleWatcherError(werr *dirWatchError) {
 // ----- dirWatch: per-directory watch state -------------------------
 
 type callback struct {
-	id			uint64
-	dir			string
-	physicalDir		string
-	watchDir		string
-	watchPhysicalDir	string
-	recursive		bool
-	fn			WatchCallback
-	ignore			func(path string) bool
-	sinceSeq		uint64
-	terminal		error
-	delivered		bool
-	comparer		pathComparer
-	dirComparison		comparisonPath
-	physicalComparison	comparisonPath
-	fileComparison		comparisonPath
+	id                 uint64
+	dir                string
+	physicalDir        string
+	watchDir           string
+	watchPhysicalDir   string
+	recursive          bool
+	fn                 WatchCallback
+	ignore             func(path string) bool
+	sinceSeq           uint64
+	terminal           error
+	delivered          bool
+	comparer           pathComparer
+	dirComparison      comparisonPath
+	physicalComparison comparisonPath
+	fileComparison     comparisonPath
 }
 
 // dirWatchError associates an error with a specific directory watch.
 type dirWatchError struct {
-	err		error
-	dirWatch	*dirWatch
+	err      error
+	dirWatch *dirWatch
 }
 
-func (e *dirWatchError) Error() string	{ return e.err.Error() }
-func (e *dirWatchError) Unwrap() error	{ return e.err }
+func (e *dirWatchError) Error() string { return e.err.Error() }
+func (e *dirWatchError) Unwrap() error { return e.err }
 
 // dirWatch holds per-directory state: pending events, registered callbacks,
 // and a reference to the shared debouncer. Each watched directory has one.
 type dirWatch struct {
 	// dir is the caller-visible watch root used in delivered event paths.
-	dir	string
+	dir string
 	// physicalDir is the path passed to OS watcher APIs. It differs from dir
 	// when dir or an ancestor is a symlink or reparse point to a directory.
-	physicalDir	string
-	recursive	bool
-	events		eventList
-	comparer	pathComparer
-	dirFold		string
-	physicalDirFold	string
+	physicalDir     string
+	recursive       bool
+	events          eventList
+	comparer        pathComparer
+	dirFold         string
+	physicalDirFold string
 
 	// state stores per-directory platform-specific bookkeeping (fsevents, windows).
-	state	any
+	state any
 	// sequence returns a backend event sequence cutoff for new logical callbacks.
-	sequence	func() uint64
+	sequence func() uint64
 
-	mu		sync.Mutex
-	callbacks	[]callback
-	debounce	*debounce
-	nextCBID	uint64
+	mu        sync.Mutex
+	callbacks []callback
+	debounce  *debounce
+	nextCBID  uint64
 }
 
 func newDirWatch(dir string, physicalDir string, db *debounce) *dirWatch {
@@ -1148,10 +1148,10 @@ func (dw *dirWatch) addCallback(dir string, physicalDir string, recursive bool, 
 		sinceSeq = dw.sequence()
 	}
 	dw.callbacks = append(dw.callbacks, callback{
-		id:	id, dir: dir, physicalDir: physicalDir, watchDir: dw.dir, watchPhysicalDir: dw.physicalDir,
-		recursive:	recursive, fn: fn, ignore: ignore, sinceSeq: sinceSeq, comparer: dw.comparer,
-		dirComparison:	dw.comparer.prepare(dir), physicalComparison: dw.comparer.prepare(physicalDir),
-		fileComparison:	dw.comparer.prepare(file),
+		id: id, dir: dir, physicalDir: physicalDir, watchDir: dw.dir, watchPhysicalDir: dw.physicalDir,
+		recursive: recursive, fn: fn, ignore: ignore, sinceSeq: sinceSeq, comparer: dw.comparer,
+		dirComparison: dw.comparer.prepare(dir), physicalComparison: dw.comparer.prepare(physicalDir),
+		fileComparison: dw.comparer.prepare(file),
 	})
 	return id, true
 }

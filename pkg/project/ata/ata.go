@@ -19,9 +19,9 @@ import (
 )
 
 type TypingsInfo struct {
-	TypeAcquisition		*core.TypeAcquisition
-	CompilerOptions		*core.CompilerOptions
-	UnresolvedImports	*collections.Set[string]
+	TypeAcquisition   *core.TypeAcquisition
+	CompilerOptions   *core.CompilerOptions
+	UnresolvedImports *collections.Set[string]
 }
 
 func (ti TypingsInfo) Equals(other TypingsInfo) bool {
@@ -31,13 +31,13 @@ func (ti TypingsInfo) Equals(other TypingsInfo) bool {
 }
 
 type CachedTyping struct {
-	TypingsLocation	tspath.RootedFilePath
-	Version		*semver.Version
+	TypingsLocation tspath.RootedFilePath
+	Version         *semver.Version
 }
 
 type TypingsInstallerOptions struct {
-	TypingsLocation	tspath.RootedDirectoryPath
-	ThrottleLimit	int
+	TypingsLocation tspath.RootedDirectoryPath
+	ThrottleLimit   int
 }
 
 type NpmExecutor interface {
@@ -45,24 +45,24 @@ type NpmExecutor interface {
 }
 
 type TypingsInstaller struct {
-	typingsLocation	tspath.RootedDirectoryPath
-	fs		vfs.FS
-	npmExecutor	NpmExecutor
+	typingsLocation tspath.RootedDirectoryPath
+	fs              vfs.FS
+	npmExecutor     NpmExecutor
 
-	initOnce	sync.Once
+	initOnce sync.Once
 
-	packageNameToTypingLocation	collections.SyncMap[string, *CachedTyping]
-	missingTypingsSet		collections.SyncMap[string, bool]
+	packageNameToTypingLocation collections.SyncMap[string, *CachedTyping]
+	missingTypingsSet           collections.SyncMap[string, bool]
 
-	typesRegistry	map[string]map[string]string
+	typesRegistry map[string]map[string]string
 
-	installRunCount		atomic.Int32
-	concurrencySemaphore	chan struct{}
+	installRunCount      atomic.Int32
+	concurrencySemaphore chan struct{}
 }
 
 type resolutionHost struct {
-	fs			vfs.FS
-	currentDirectory	tspath.RootedDirectoryPath
+	fs               vfs.FS
+	currentDirectory tspath.RootedDirectoryPath
 }
 
 func (h *resolutionHost) FS() vfs.FS {
@@ -75,10 +75,10 @@ func (h *resolutionHost) GetCurrentDirectory() tspath.RootedDirectoryPath {
 
 func NewTypingsInstaller(options *TypingsInstallerOptions, fs vfs.FS, npmExecutor NpmExecutor) *TypingsInstaller {
 	return &TypingsInstaller{
-		typingsLocation:	options.TypingsLocation,
-		fs:			fs,
-		npmExecutor:		npmExecutor,
-		concurrencySemaphore:	make(chan struct{}, options.ThrottleLimit),
+		typingsLocation:      options.TypingsLocation,
+		fs:                   fs,
+		npmExecutor:          npmExecutor,
+		concurrencySemaphore: make(chan struct{}, options.ThrottleLimit),
 	}
 }
 
@@ -102,17 +102,17 @@ func (ti *TypingsInstaller) IsKnownTypesPackageName(projectID ProjectID, name st
 const tsVersionToUse = "latest"
 
 type TypingsInstallRequest struct {
-	ProjectID	ProjectID
-	TypingsInfo	*TypingsInfo
-	FileNames	[]tspath.RootedFilePath
-	ProjectRootPath	tspath.RootedDirectoryPath
-	FS		vfs.FS
-	Logger		logging.Logger
+	ProjectID       ProjectID
+	TypingsInfo     *TypingsInfo
+	FileNames       []tspath.RootedFilePath
+	ProjectRootPath tspath.RootedDirectoryPath
+	FS              vfs.FS
+	Logger          logging.Logger
 }
 
 type TypingsInstallResult struct {
-	TypingsFiles	[]tspath.RootedFilePath
-	FilesToWatch	[]tspath.RootedPath
+	TypingsFiles []tspath.RootedFilePath
+	FilesToWatch []tspath.RootedPath
 }
 
 func (ti *TypingsInstaller) InstallTypings(ctx context.Context, request *TypingsInstallRequest) (*TypingsInstallResult, error) {
@@ -148,8 +148,8 @@ func (ti *TypingsInstaller) discoverAndInstallTypings(ctx context.Context, reque
 				return nil, err
 			}
 			return &TypingsInstallResult{
-				TypingsFiles:	typingsFiles,
-				FilesToWatch:	filesToWatch,
+				TypingsFiles: typingsFiles,
+				FilesToWatch: filesToWatch,
 			}, nil
 		}
 		request.Logger.Log("ATA:: All typings are known to be missing or invalid - no need to install more typings")
@@ -158,8 +158,8 @@ func (ti *TypingsInstaller) discoverAndInstallTypings(ctx context.Context, reque
 	}
 
 	return &TypingsInstallResult{
-		TypingsFiles:	cachedTypingPaths,
-		FilesToWatch:	filesToWatch,
+		TypingsFiles: cachedTypingPaths,
+		FilesToWatch: filesToWatch,
 	}, nil
 	// !!! sheetal events to send
 	// this.event(response, "setTypings");
@@ -190,15 +190,15 @@ func (ti *TypingsInstaller) installTypings(
 
 	scopedTypings := make([]string, len(filteredTypings))
 	for i, packageName := range filteredTypings {
-		scopedTypings[i] = fmt.Sprintf("@types/%s@%s", packageName, tsVersionToUse)	// @tscore.VersionMajorMinor) // This is normally @tsVersionMajorMinor but for now lets use latest
+		scopedTypings[i] = fmt.Sprintf("@types/%s@%s", packageName, tsVersionToUse) // @tscore.VersionMajorMinor) // This is normally @tsVersionMajorMinor but for now lets use latest
 	}
 
 	if packageNames, ok := ti.installWorker(ctx, requestID, scopedTypings, logger); ok {
 		logger.Log(fmt.Sprintf("ATA:: Installed typings %v", packageNames))
 		var installedTypingFiles []tspath.RootedFilePath
 		resolver := module.NewResolver(module.ResolverOptions{
-			Host:			&resolutionHost{fs: ti.fs, currentDirectory: ti.typingsLocation},
-			CompilerOptions:	&core.CompilerOptions{ModuleResolution: core.ModuleResolutionKindNodeNext},
+			Host:            &resolutionHost{fs: ti.fs, currentDirectory: ti.typingsLocation},
+			CompilerOptions: &core.CompilerOptions{ModuleResolution: core.ModuleResolutionKindNodeNext},
 		})
 		for _, packageName := range filteredTypings {
 			typingFile := ti.typingToFileName(resolver, packageName)
@@ -360,7 +360,7 @@ func (ti *TypingsInstaller) filterTypings(
 
 func (ti *TypingsInstaller) init(ctx context.Context, fs vfs.FS, logger logging.Logger) {
 	ti.initOnce.Do(func() {
-		logger.Log("ATA:: Global cache location '" + ti.typingsLocation.AsString() + "'")	//, safe file path '" + safeListPath + "', types map path '" + typesMapLocation + "`")
+		logger.Log("ATA:: Global cache location '" + ti.typingsLocation.AsString() + "'") //, safe file path '" + safeListPath + "', types map path '" + typesMapLocation + "`")
 		ti.processCacheLocation(fs, logger)
 
 		// !!! sheetal handle npm path here if we would support it
@@ -407,8 +407,8 @@ type npmDependecyEntry struct {
 	Version string `json:"version"`
 }
 type npmLock struct {
-	Dependencies	map[string]npmDependecyEntry	`json:"dependencies"`
-	Packages	map[string]npmDependecyEntry	`json:"packages"`
+	Dependencies map[string]npmDependecyEntry `json:"dependencies"`
+	Packages     map[string]npmDependecyEntry `json:"packages"`
 }
 
 func (ti *TypingsInstaller) processCacheLocation(fs vfs.FS, logger logging.Logger) {
@@ -427,8 +427,8 @@ func (ti *TypingsInstaller) processCacheLocation(fs vfs.FS, logger logging.Logge
 
 		// !!! sheetal strada uses Node10
 		resolver := module.NewResolver(module.ResolverOptions{
-			Host:			&resolutionHost{fs: ti.fs, currentDirectory: ti.typingsLocation},
-			CompilerOptions:	&core.CompilerOptions{ModuleResolution: core.ModuleResolutionKindNodeNext},
+			Host:            &resolutionHost{fs: ti.fs, currentDirectory: ti.typingsLocation},
+			CompilerOptions: &core.CompilerOptions{ModuleResolution: core.ModuleResolutionKindNodeNext},
 		})
 		if npmConfig.DevDependencies != nil && (npmLock.Packages != nil || npmLock.Dependencies != nil) {
 			for key := range npmConfig.DevDependencies {

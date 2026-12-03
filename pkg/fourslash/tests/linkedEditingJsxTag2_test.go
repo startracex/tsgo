@@ -41,19 +41,19 @@ const jsx = (
 	}
 
 	f.VerifyLinkedEditing(t, map[string][]lsproto.Range{
-		"0":	linkedCursors,
-		"1":	linkedCursors,
-		"2":	nil,
-		"3":	nil,
-		"4":	nil,
-		"5":	nil,
-		"6":	linkedCursors,
-		"10":	nil,
-		"11":	nil,
-		"12":	nil,
-		"13":	nil,
-		"14":	nil,
-		"15":	nil,
-		"16":	nil,
+		"0":  linkedCursors,
+		"1":  linkedCursors,
+		"2":  nil,
+		"3":  nil,
+		"4":  nil,
+		"5":  nil,
+		"6":  linkedCursors,
+		"10": nil,
+		"11": nil,
+		"12": nil,
+		"13": nil,
+		"14": nil,
+		"15": nil,
+		"16": nil,
 	})
 }

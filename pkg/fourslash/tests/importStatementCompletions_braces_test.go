@@ -24,21 +24,21 @@ func verifyImportStatementFilterText(t *testing.T, typed string) {
 
 	const text = `import { foo$1 } from "./mod";`
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"foo",
-					InsertText:	new(text),
-					FilterText:	new(text),
+					Label:      "foo",
+					InsertText: new(text),
+					FilterText: new(text),
 					Data: &lsproto.CompletionItemData{
 						AutoImport: &lsproto.AutoImportFix{ModuleSpecifier: "./mod"},
 					},
-					InsertTextFormat:	new(lsproto.InsertTextFormatSnippet),
+					InsertTextFormat: new(lsproto.InsertTextFormatSnippet),
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{NewText: text, Range: f.Ranges()[0].LSRange},
 					},

@@ -29,13 +29,13 @@ profileTi/**/
 
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
 		UserPreferences: &lsutil.UserPreferences{
-			IncludeCompletionsForModuleExports:	core.TSTrue,
-			IncludeCompletionsForImportStatements:	core.TSTrue,
+			IncludeCompletionsForModuleExports:    core.TSTrue,
+			IncludeCompletionsForImportStatements: core.TSTrue,
 		},
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{"profileTitle"},
@@ -59,23 +59,23 @@ Comp/**/
 
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
 		UserPreferences: &lsutil.UserPreferences{
-			IncludeCompletionsForModuleExports:	core.TSTrue,
-			IncludeCompletionsForImportStatements:	core.TSTrue,
+			IncludeCompletionsForModuleExports:    core.TSTrue,
+			IncludeCompletionsForImportStatements: core.TSTrue,
 		},
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
-			Includes:	[]fourslash.CompletionsExpectedItem{"Component"},
-			Excludes:	[]string{"ComponentVue"},
+			Includes: []fourslash.CompletionsExpectedItem{"Component"},
+			Excludes: []string{"ComponentVue"},
 		},
 	})
 	f.VerifyApplyCodeActionFromCompletion(t, new(""), &fourslash.ApplyCodeActionFromCompletionOptions{
-		Name:		"Component",
-		Source:		"./Component.vue",
-		Description:	"Add import from \"./Component.vue\"",
+		Name:        "Component",
+		Source:      "./Component.vue",
+		Description: "Add import from \"./Component.vue\"",
 		NewFileContent: new(`import Component from "./Component.vue";
 
 Comp
@@ -101,13 +101,13 @@ export const profileTitle = help/**/;
 
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
 		UserPreferences: &lsutil.UserPreferences{
-			IncludeCompletionsForModuleExports:	core.TSTrue,
-			IncludeCompletionsForImportStatements:	core.TSTrue,
+			IncludeCompletionsForModuleExports:    core.TSTrue,
+			IncludeCompletionsForImportStatements: core.TSTrue,
 		},
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{"helper"},
@@ -129,19 +129,19 @@ const value = help/**/;
 
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
 		UserPreferences: &lsutil.UserPreferences{
-			IncludeCompletionsForModuleExports:	core.TSTrue,
-			IncludeCompletionsForImportStatements:	core.TSTrue,
+			IncludeCompletionsForModuleExports:    core.TSTrue,
+			IncludeCompletionsForImportStatements: core.TSTrue,
 		},
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
-		Items:	&fourslash.CompletionsExpectedItems{Includes: []fourslash.CompletionsExpectedItem{"helper"}},
+		Items: &fourslash.CompletionsExpectedItems{Includes: []fourslash.CompletionsExpectedItem{"helper"}},
 	})
 	f.VerifyApplyCodeActionFromCompletion(t, new(""), &fourslash.ApplyCodeActionFromCompletionOptions{
-		Name:		"helper",
-		Source:		"./dep",
-		Description:	"Add import from \"./dep\"",
+		Name:        "helper",
+		Source:      "./dep",
+		Description: "Add import from \"./dep\"",
 		NewFileContent: new(`import { helper } from "./dep";
 
 const value = help;
@@ -162,19 +162,19 @@ const value = help/**/;
 
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
 		UserPreferences: &lsutil.UserPreferences{
-			IncludeCompletionsForModuleExports:	core.TSTrue,
-			IncludeCompletionsForImportStatements:	core.TSTrue,
+			IncludeCompletionsForModuleExports:    core.TSTrue,
+			IncludeCompletionsForImportStatements: core.TSTrue,
 		},
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{Includes: []fourslash.CompletionsExpectedItem{
 			&lsproto.CompletionItem{
-				Label:			"helper",
-				SortText:		new(string(ls.SortTextAutoImportSuggestions)),
-				Data:			&lsproto.CompletionItemData{AutoImport: &lsproto.AutoImportFix{ModuleSpecifier: "./dep"}},
-				AdditionalTextEdits:	fourslash.AnyTextEdits,
+				Label:               "helper",
+				SortText:            new(string(ls.SortTextAutoImportSuggestions)),
+				Data:                &lsproto.CompletionItemData{AutoImport: &lsproto.AutoImportFix{ModuleSpecifier: "./dep"}},
+				AdditionalTextEdits: fourslash.AnyTextEdits,
 			},
 		}},
 	})
@@ -193,14 +193,14 @@ supplementalOn/**/
 
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
 		UserPreferences: &lsutil.UserPreferences{
-			IncludeCompletionsForModuleExports:	core.TSTrue,
-			IncludeCompletionsForImportStatements:	core.TSTrue,
+			IncludeCompletionsForModuleExports:    core.TSTrue,
+			IncludeCompletionsForImportStatements: core.TSTrue,
 		},
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
-		Items:	&fourslash.CompletionsExpectedItems{Excludes: []string{"supplementalOnly"}},
+		Items: &fourslash.CompletionsExpectedItems{Excludes: []string{"supplementalOnly"}},
 	})
 }
 
@@ -235,17 +235,17 @@ profileTi/**/
 
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
 		UserPreferences: &lsutil.UserPreferences{
-			IncludeCompletionsForModuleExports:	core.TSTrue,
-			IncludeCompletionsForImportStatements:	core.TSTrue,
+			IncludeCompletionsForModuleExports:    core.TSTrue,
+			IncludeCompletionsForImportStatements: core.TSTrue,
 		},
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
-			Includes:	[]fourslash.CompletionsExpectedItem{"profileTitle"},
-			Excludes:	[]string{"hiddenTitle"},
+			Includes: []fourslash.CompletionsExpectedItem{"profileTitle"},
+			Excludes: []string{"hiddenTitle"},
 		},
 	})
 	f.BaselineAutoImportsCompletions(t, []string{""})
@@ -287,26 +287,26 @@ export const existing = 2;
 
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
 		UserPreferences: &lsutil.UserPreferences{
-			IncludeCompletionsForModuleExports:	core.TSTrue,
-			IncludeCompletionsForImportStatements:	core.TSTrue,
+			IncludeCompletionsForModuleExports:    core.TSTrue,
+			IncludeCompletionsForImportStatements: core.TSTrue,
 		},
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{Includes: []fourslash.CompletionsExpectedItem{
 			&lsproto.CompletionItem{
-				Label:			"helper",
-				SortText:		new(string(ls.SortTextAutoImportSuggestions)),
-				Data:			&lsproto.CompletionItemData{AutoImport: &lsproto.AutoImportFix{ModuleSpecifier: "./aaa"}},
-				AdditionalTextEdits:	fourslash.AnyTextEdits,
+				Label:               "helper",
+				SortText:            new(string(ls.SortTextAutoImportSuggestions)),
+				Data:                &lsproto.CompletionItemData{AutoImport: &lsproto.AutoImportFix{ModuleSpecifier: "./aaa"}},
+				AdditionalTextEdits: fourslash.AnyTextEdits,
 			},
 		}},
 	})
 	f.VerifyApplyCodeActionFromCompletion(t, new(""), &fourslash.ApplyCodeActionFromCompletionOptions{
-		Name:		"helper",
-		Source:		"./aaa",
-		Description:	`Add import from "./aaa"`,
+		Name:        "helper",
+		Source:      "./aaa",
+		Description: `Add import from "./aaa"`,
 		NewFileContent: new(`<script lang="ts">
   import { helper } from "./aaa";
   import { existing } from "./dep";

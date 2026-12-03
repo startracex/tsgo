@@ -42,27 +42,27 @@ type ProgramOptions struct {
 }
 
 type ProgramConfig struct {
-	Config				*tsoptions.ParsedCommandLine
-	UseSourceOfProjectReference	bool
-	SingleThreaded			core.Tristate
-	TypingsLocation			tspath.RootedDirectoryPath
-	ProjectName			string
+	Config                      *tsoptions.ParsedCommandLine
+	UseSourceOfProjectReference bool
+	SingleThreaded              core.Tristate
+	TypingsLocation             tspath.RootedDirectoryPath
+	ProjectName                 string
 	// SkipModuleResolution avoids all module and type reference resolution while
 	// still collecting import metadata needed for emit.
-	SkipModuleResolution	bool
+	SkipModuleResolution bool
 }
 
 type ProgramHosts struct {
-	Host	CompilerHost
-	Tracing	*tracing.Tracing
+	Host    CompilerHost
+	Tracing *tracing.Tracing
 }
 
 type ProgramFactories struct {
-	CreateCheckerPool	func(*Program) CheckerPool
-	CreateModuleResolver	func(module.ResolverOptions) module.Resolver
+	CreateCheckerPool    func(*Program) CheckerPool
+	CreateModuleResolver func(module.ResolverOptions) module.Resolver
 	// AssignCheckers, for testing, returns the index of the checker for each
 	// file of the program, in place of the usual checker count and assignment.
-	AssignCheckers	func(files []*ast.SourceFile) []int
+	AssignCheckers func(files []*ast.SourceFile) []int
 }
 
 func (p *ProgramConfig) canUseProjectReferenceSource() bool {
@@ -70,9 +70,9 @@ func (p *ProgramConfig) canUseProjectReferenceSource() bool {
 }
 
 type lazyValue[T any] struct {
-	value		*T
-	once		sync.Once
-	initialized	atomic.Bool
+	value       *T
+	once        sync.Once
+	initialized atomic.Bool
 }
 
 func (l *lazyValue[T]) getValue(compute func() *T) *T {
@@ -93,59 +93,59 @@ func (l *lazyValue[T]) tryReuse(from *lazyValue[T]) {
 }
 
 type packageNamesInfo struct {
-	resolved		*collections.Set[string]
-	unresolved		*collections.Set[string]
-	deepImportPackages	*collections.Set[string]
+	resolved           *collections.Set[string]
+	unresolved         *collections.Set[string]
+	deepImportPackages *collections.Set[string]
 }
 
 type Program struct {
-	opts			ProgramConfig
-	hosts			ProgramHosts
-	resolutionData		*module.ResolutionData
-	checkerPool		CheckerPool	// always set; used as fallback for project system pools
-	includeProcessor	includeProcessor
-	moduleResolutionError	error
+	opts                  ProgramConfig
+	hosts                 ProgramHosts
+	resolutionData        *module.ResolutionData
+	checkerPool           CheckerPool // always set; used as fallback for project system pools
+	includeProcessor      includeProcessor
+	moduleResolutionError error
 
 	// compilerCheckerPool is set only when the built-in compiler checker pool is in use
 	// (i.e. CreateCheckerPool was not provided). It enables grouped parallel iteration,
 	// non-exclusive access for emit, and direct global diagnostics collection.
-	compilerCheckerPool	*checkerPool
+	compilerCheckerPool *checkerPool
 
-	caseSensitivity	tspath.CaseSensitivity
+	caseSensitivity tspath.CaseSensitivity
 
 	processedFiles
 
-	sourceFilesByNodeIDOnce	sync.Once
-	sourceFilesByNodeID	map[ast.NodeId]*ast.SourceFile
+	sourceFilesByNodeIDOnce sync.Once
+	sourceFilesByNodeID     map[ast.NodeId]*ast.SourceFile
 
-	usesUriStyleNodeCoreModules	core.Tristate
+	usesUriStyleNodeCoreModules core.Tristate
 
-	commonSourceDirectory		tspath.RootedDirectoryPath
-	commonSourceDirectoryOnce	sync.Once
+	commonSourceDirectory     tspath.RootedDirectoryPath
+	commonSourceDirectoryOnce sync.Once
 
-	declarationDiagnosticCache	collections.SyncMap[*ast.SourceFile, []*ast.Diagnostic]
+	declarationDiagnosticCache collections.SyncMap[*ast.SourceFile, []*ast.Diagnostic]
 
-	programDiagnostics		[]*ast.Diagnostic
-	hasEmitBlockingDiagnostics	collections.Set[tspath.PathKey]
-	contentMapperOptionDiagnostics	[]*ast.Diagnostic
+	programDiagnostics             []*ast.Diagnostic
+	hasEmitBlockingDiagnostics     collections.Set[tspath.PathKey]
+	contentMapperOptionDiagnostics []*ast.Diagnostic
 
-	sourceFilesToEmitOnce	sync.Once
-	sourceFilesToEmit	[]*ast.SourceFile
+	sourceFilesToEmitOnce sync.Once
+	sourceFilesToEmit     []*ast.SourceFile
 
 	// Cached unresolved imports for ATA
-	unresolvedImports	lazyValue[collections.Set[string]]
-	knownSymlinks		lazyValue[symlinks.KnownSymlinks]
+	unresolvedImports lazyValue[collections.Set[string]]
+	knownSymlinks     lazyValue[symlinks.KnownSymlinks]
 
 	// Used by auto-imports
-	packageNames	lazyValue[packageNamesInfo]
+	packageNames lazyValue[packageNamesInfo]
 
 	// Used by workspace/symbol
-	hasTSFileOnce	sync.Once
-	hasTSFile	bool
+	hasTSFileOnce sync.Once
+	hasTSFile     bool
 
 	// Cached map of package names to whether they bundle types
-	packagesMapOnce	sync.Once
-	packagesMap	map[string]bool
+	packagesMapOnce sync.Once
+	packagesMap     map[string]bool
 }
 
 // FileExists implements checker.Program.
@@ -293,7 +293,7 @@ func (p *Program) GetSourceFileFromReference(origin *ast.SourceFile, ref *ast.Fi
 			canonicalFileName := p.caseSensitivity.PathKey(tspath.RootedPath(fileName))
 			supported := slices.ContainsFunc(supportedExtensions, canonicalFileName.ExtensionIsOneOf)
 			if !supported {
-				return nil	// unsupported extensions are forced to fail
+				return nil // unsupported extensions are forced to fail
 			}
 		}
 
@@ -324,9 +324,9 @@ func NewProgram(ctx context.Context, opts ProgramOptions) (*Program, error) {
 		return nil, err
 	}
 	p := &Program{
-		opts:			opts.ProgramConfig,
-		hosts:			opts.ProgramHosts,
-		caseSensitivity:	opts.Host.FS().CaseSensitivity(),
+		opts:            opts.ProgramConfig,
+		hosts:           opts.ProgramHosts,
+		caseSensitivity: opts.Host.FS().CaseSensitivity(),
 	}
 	if opts.Tracing != nil {
 		defer opts.Tracing.Push(tracing.PhaseProgram, "createProgram", map[string]any{"configFilePath": opts.Config.CompilerOptions().ConfigFilePath}, true)()
@@ -365,10 +365,10 @@ func (p *Program) UpdateProgram(
 		return result, newFile, true, nil
 	} else {
 		program, err := NewProgram(ctx, ProgramOptions{
-			ProgramConfig:		p.opts,
-			Host:			newHost,
-			CreateCheckerPool:	createCheckerPool,
-			CreateModuleResolver:	createModuleResolver,
+			ProgramConfig:        p.opts,
+			Host:                 newHost,
+			CreateCheckerPool:    createCheckerPool,
+			CreateModuleResolver: createModuleResolver,
 		})
 		return program, newFile, false, err
 	}
@@ -438,15 +438,15 @@ func (p *Program) ReuseProgram(
 	}
 	// TODO: reverify compiler options when config has changed?
 	result := &Program{
-		opts:				p.opts,
-		hosts:				ProgramHosts{Host: newHost},
-		resolutionData:			p.resolutionData.Clone(),
-		caseSensitivity:		p.caseSensitivity,
-		processedFiles:			p.processedFiles,
-		usesUriStyleNodeCoreModules:	p.usesUriStyleNodeCoreModules,
-		programDiagnostics:		p.programDiagnostics,
-		hasEmitBlockingDiagnostics:	p.hasEmitBlockingDiagnostics,
-		contentMapperOptionDiagnostics:	slices.Clone(p.contentMapperOptionDiagnostics),
+		opts:                           p.opts,
+		hosts:                          ProgramHosts{Host: newHost},
+		resolutionData:                 p.resolutionData.Clone(),
+		caseSensitivity:                p.caseSensitivity,
+		processedFiles:                 p.processedFiles,
+		usesUriStyleNodeCoreModules:    p.usesUriStyleNodeCoreModules,
+		programDiagnostics:             p.programDiagnostics,
+		hasEmitBlockingDiagnostics:     p.hasEmitBlockingDiagnostics,
+		contentMapperOptionDiagnostics: slices.Clone(p.contentMapperOptionDiagnostics),
 	}
 	result.unresolvedImports.tryReuse(&p.unresolvedImports)
 	result.knownSymlinks.tryReuse(&p.knownSymlinks)
@@ -543,8 +543,8 @@ func (p *Program) replaceSyntheticImports(newFile *ast.SourceFile, newSupplement
 				clonedJSXRuntime = true
 			}
 			p.jsxRuntimeImportSpecifiers[path] = &jsxRuntimeImportSpecifier{
-				moduleReference:	jsxImport.moduleReference,
-				specifier:		newSyntheticImport(&factory, jsxImport.moduleReference, file),
+				moduleReference: jsxImport.moduleReference,
+				specifier:       newSyntheticImport(&factory, jsxImport.moduleReference, file),
 			}
 		}
 	}
@@ -589,9 +589,9 @@ func equalCheckJSDirectives(d1 *ast.CheckJsDirective, d2 *ast.CheckJsDirective) 
 	return d1 == nil && d2 == nil || d1 != nil && d2 != nil && d1.Enabled == d2.Enabled
 }
 
-func (p *Program) SourceFiles() []*ast.SourceFile		{ return p.files }
-func (p *Program) DuplicateSourceFiles() []*DuplicateSourceFile	{ return p.duplicateSourceFiles }
-func (p *Program) Options() *core.CompilerOptions		{ return p.opts.Config.CompilerOptions() }
+func (p *Program) SourceFiles() []*ast.SourceFile               { return p.files }
+func (p *Program) DuplicateSourceFiles() []*DuplicateSourceFile { return p.duplicateSourceFiles }
+func (p *Program) Options() *core.CompilerOptions               { return p.opts.Config.CompilerOptions() }
 
 // GetContentMapper returns the content mapper that produced the given source file, or nil if the
 // file was not produced by a content mapper.
@@ -613,9 +613,9 @@ func (p *Program) ContentMapperExtensionForFileName(fileName tspath.RootedFilePa
 func (p *Program) ContentMapperExtensionRewrites() []tspath.ExtensionRewrite {
 	return p.opts.Config.ContentMapperExtensionRewrites()
 }
-func (p *Program) CommandLine() *tsoptions.ParsedCommandLine	{ return p.opts.Config }
-func (p *Program) Host() CompilerHost				{ return p.hosts.Host }
-func (p *Program) Tracing() *tracing.Tracing			{ return p.hosts.Tracing }
+func (p *Program) CommandLine() *tsoptions.ParsedCommandLine { return p.opts.Config }
+func (p *Program) Host() CompilerHost                        { return p.hosts.Host }
+func (p *Program) Tracing() *tracing.Tracing                 { return p.hosts.Tracing }
 func (p *Program) GetConfigFileParsingDiagnostics() []*ast.Diagnostic {
 	return slices.Clip(p.opts.Config.GetConfigFileParsingDiagnostics())
 }
@@ -1268,11 +1268,11 @@ func (p *Program) verifyCompilerOptions() {
 			}
 			if sourceFileMayBeEmitted(file, p, false, false) && !rootPaths.Has(rootPath) {
 				p.addProcessingDiagnostic(&processingDiagnostic{
-					kind:	processingDiagnosticKindExplainingFileInclude,
+					kind: processingDiagnosticKindExplainingFileInclude,
 					explanation: &includeExplainingDiagnostic{
-						file:		file.PathKey(),
-						message:	diagnostics.File_0_is_not_listed_within_the_file_list_of_project_1_Projects_must_list_all_files_or_use_an_include_pattern,
-						args:		[]string{file.FileName().AsString(), configFilePath().AsString()},
+						file:    file.PathKey(),
+						message: diagnostics.File_0_is_not_listed_within_the_file_list_of_project_1_Projects_must_list_all_files_or_use_an_include_pattern,
+						args:    []string{file.FileName().AsString(), configFilePath().AsString()},
 					},
 				})
 			}
@@ -1427,7 +1427,7 @@ func (p *Program) verifyCompilerOptions() {
 				commonSourceDirectory = relativePath.AsModuleSpecifier().AsString()
 			}
 			diag := createDiagnosticForOption(
-				true,	/*onKey*/
+				true, /*onKey*/
 				option1,
 				option2,
 				diagnostics.The_common_source_directory_of_0_is_1_The_rootDir_setting_must_be_explicitly_set_to_this_or_another_path_to_adjust_your_output_s_file_layout,
@@ -2015,11 +2015,11 @@ func (p *Program) checkSourceFilesBelongToPath(sourceFiles []tspath.RootedFilePa
 	for _, file := range sourceFiles {
 		if !p.caseSensitivity.ContainsFilePath(rootDirectory, file) {
 			p.addProcessingDiagnostic(&processingDiagnostic{
-				kind:	processingDiagnosticKindExplainingFileInclude,
+				kind: processingDiagnosticKindExplainingFileInclude,
 				explanation: &includeExplainingDiagnostic{
-					file:		p.caseSensitivity.PathKey(tspath.RootedPath(file)),
-					message:	diagnostics.File_0_is_not_under_rootDir_1_rootDir_is_expected_to_contain_all_source_files,
-					args:		[]string{file.AsString(), rootDirectory.AsString()},
+					file:    p.caseSensitivity.PathKey(tspath.RootedPath(file)),
+					message: diagnostics.File_0_is_not_under_rootDir_1_rootDir_is_expected_to_contain_all_source_files,
+					args:    []string{file.AsString(), rootDirectory.AsString()},
 				},
 			})
 			allFilesBelongToPath = false
@@ -2030,33 +2030,33 @@ func (p *Program) checkSourceFilesBelongToPath(sourceFiles []tspath.RootedFilePa
 }
 
 type WriteFileData struct {
-	SourceMapUrlPos	int
-	BuildInfo	any
-	Diagnostics	[]*ast.Diagnostic
-	SkippedDtsWrite	bool
-	SourceFile	*ast.SourceFile
+	SourceMapUrlPos int
+	BuildInfo       any
+	Diagnostics     []*ast.Diagnostic
+	SkippedDtsWrite bool
+	SourceFile      *ast.SourceFile
 }
 
 type WriteFile func(fileName tspath.RootedFilePath, text string, data *WriteFileData) error
 
 type EmitOptions struct {
-	TargetSourceFiles	[]*ast.SourceFile	// Source files to emit. If `nil`, emits all files
-	EmitOnly		EmitOnly
-	ForceEmit		bool
-	WriteFile		WriteFile
+	TargetSourceFiles []*ast.SourceFile // Source files to emit. If `nil`, emits all files
+	EmitOnly          EmitOnly
+	ForceEmit         bool
+	WriteFile         WriteFile
 }
 
 type EmitResult struct {
-	EmitSkipped	bool
-	Diagnostics	[]*ast.Diagnostic	// Contains declaration emit diagnostics
-	EmittedFiles	[]tspath.RootedFilePath	// Array of files the compiler wrote to disk
-	SourceMaps	[]*SourceMapEmitResult	// Array of sourceMapData if compiler emitted sourcemaps
+	EmitSkipped  bool
+	Diagnostics  []*ast.Diagnostic       // Contains declaration emit diagnostics
+	EmittedFiles []tspath.RootedFilePath // Array of files the compiler wrote to disk
+	SourceMaps   []*SourceMapEmitResult  // Array of sourceMapData if compiler emitted sourcemaps
 }
 
 type SourceMapEmitResult struct {
-	InputSourceFileNames	[]string	// Input source file (which one can use on program to get the file), 1:1 mapping with the sourceMap.sources list
-	SourceMap		*sourcemap.RawSourceMap
-	GeneratedFile		string
+	InputSourceFileNames []string // Input source file (which one can use on program to get the file), 1:1 mapping with the sourceMap.sources list
+	SourceMap            *sourcemap.RawSourceMap
+	GeneratedFile        string
 }
 
 func (p *Program) Emit(ctx context.Context, options EmitOptions) *EmitResult {
@@ -2096,10 +2096,10 @@ func (p *Program) Emit(ctx context.Context, options EmitOptions) *EmitResult {
 			return nil
 		}
 		emitters = append(emitters, &emitter{
-			writer:		nil,
-			sourceFile:	sourceFile,
-			emitOnly:	options.EmitOnly,
-			forceEmit:	options.ForceEmit,
+			writer:     nil,
+			sourceFile: sourceFile,
+			emitOnly:   options.EmitOnly,
+			forceEmit:  options.ForceEmit,
 			writeFile: func(fileName tspath.RootedFilePath, text string, data *WriteFileData) error {
 				if err := ctx.Err(); err != nil {
 					return err
@@ -2109,7 +2109,7 @@ func (p *Program) Emit(ctx context.Context, options EmitOptions) *EmitResult {
 				}
 				return p.Host().FS().WriteFile(fileName, text)
 			},
-			tr:	p.hosts.Tracing,
+			tr: p.hosts.Tracing,
 		})
 	}
 	transformFile := func(emitter *emitter) {
@@ -2124,9 +2124,9 @@ func (p *Program) Emit(ctx context.Context, options EmitOptions) *EmitResult {
 		}
 		emitter.host = host
 		emitter.paths = outputpaths.GetOutputPathsFor(sourceFile, host.Options(), host, outputpaths.ForceEmitPaths{
-			Dts:		forceDtsEmit,
-			Js:		forceJsEmit,
-			DeclarationMap:	options.ForceEmit && options.EmitOnly == EmitOnlyDts,
+			Dts:            forceDtsEmit,
+			Js:             forceJsEmit,
+			DeclarationMap: options.ForceEmit && options.EmitOnly == EmitOnlyDts,
 		})
 		emitter.transform()
 	}
@@ -2204,7 +2204,7 @@ func CombineEmitResults(results []*EmitResult) *EmitResult {
 	result := &EmitResult{}
 	for _, emitResult := range results {
 		if emitResult == nil {
-			continue	// Skip nil results
+			continue // Skip nil results
 		}
 		if emitResult.EmitSkipped {
 			result.EmitSkipped = true
@@ -2240,7 +2240,7 @@ type ProgramLike interface {
 func HandleNoEmitOptions(ctx context.Context, program ProgramLike, files []*ast.SourceFile, emitBuildInfo func() *EmitResult) *EmitResult {
 	if !program.Options().NoEmit.IsTrue() {
 		if !program.Options().NoEmitOnError.IsTrue() {
-			return nil	// NoEmit is false and NoEmitOnError is also false, so we can proceed with normal emit
+			return nil // NoEmit is false and NoEmitOnError is also false, so we can proceed with normal emit
 		}
 
 		diagnostics := GetDiagnosticsOfAnyProgram(
@@ -2252,11 +2252,11 @@ func HandleNoEmitOptions(ctx context.Context, program ProgramLike, files []*ast.
 			program.GetSemanticDiagnostics,
 		)
 		if len(diagnostics) == 0 {
-			return nil	// NoEmitOnError is enabled, but no diagnostics were found, so we can proceed with emitting
+			return nil // NoEmitOnError is enabled, but no diagnostics were found, so we can proceed with emitting
 		}
 		return &EmitResult{
-			Diagnostics:	diagnostics,
-			EmitSkipped:	true,
+			Diagnostics: diagnostics,
+			EmitSkipped: true,
 		}
 	}
 	if files != nil {

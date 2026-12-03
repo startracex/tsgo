@@ -28,10 +28,10 @@ func updateCurrentLanguageServerSnapshot(ctx context.Context, session *Session, 
 	requestChanges := changes.SnapshotRequestChangesParams
 	requestChanges.EnsurePrograms = &EnsurePrograms{All: true}
 	return session.handleUpdateSnapshot(ctx, &UpdateSnapshotParams{
-		Snapshot:	base.Snapshot,
+		Snapshot: base.Snapshot,
 		Changes: &CreateSnapshotParams{
-			SnapshotRequestChangesParams:	requestChanges,
-			FileSystem:			changes.FileSystem,
+			SnapshotRequestChangesParams: requestChanges,
+			FileSystem:                   changes.FileSystem,
 		},
 	})
 }
@@ -49,9 +49,9 @@ func TestEditorChangeInvalidatesRequestSymlinkAlias(t *testing.T) {
 	defer session.Close()
 
 	base, err := updateCurrentLanguageServerSnapshot(ctx, session, &CreateSnapshotParams{
-		OpenProjects:	[]DocumentIdentifier{{FileName: "/tsconfig.json"}},
+		OpenProjects: []DocumentIdentifier{{FileName: "/tsconfig.json"}},
 		FileSystem: &requestfilesystem.RequestFileSystem{
-			Kind:	requestfilesystem.KindLayer,
+			Kind: requestfilesystem.KindLayer,
 			Symlinks: map[string]requestfilesystem.RequestSymlink{
 				"/alias.ts": {Target: "/target.ts"},
 			},
@@ -64,9 +64,9 @@ func TestEditorChangeInvalidatesRequestSymlinkAlias(t *testing.T) {
 		WholeDocument: &lsproto.TextDocumentContentChangeWholeDocument{Text: "new"},
 	}})
 	updated, err := updateCurrentLanguageServerSnapshot(ctx, session, &CreateSnapshotParams{
-		OpenProjects:	[]DocumentIdentifier{{FileName: "/tsconfig.json"}},
+		OpenProjects: []DocumentIdentifier{{FileName: "/tsconfig.json"}},
 		FileSystem: &requestfilesystem.RequestFileSystem{
-			Kind:	requestfilesystem.KindLayer,
+			Kind: requestfilesystem.KindLayer,
 			Symlinks: map[string]requestfilesystem.RequestSymlink{
 				"/alias.ts": {Target: "/target.ts"},
 			},
@@ -99,16 +99,16 @@ func TestLargeRequestLayerUpdateRetainsChanges(t *testing.T) {
 	defer session.Close()
 
 	base, err := updateCurrentLanguageServerSnapshot(ctx, session, &CreateSnapshotParams{
-		OpenProjects:	[]DocumentIdentifier{{FileName: "/tsconfig.json"}},
-		FileSystem:	&requestfilesystem.RequestFileSystem{Kind: requestfilesystem.KindLayer, Files: baseFiles},
+		OpenProjects: []DocumentIdentifier{{FileName: "/tsconfig.json"}},
+		FileSystem:   &requestfilesystem.RequestFileSystem{Kind: requestfilesystem.KindLayer, Files: baseFiles},
 	})
 	assert.NilError(t, err)
 
 	updated, err := session.handleUpdateSnapshot(ctx, &UpdateSnapshotParams{
-		Snapshot:	base.Snapshot,
+		Snapshot: base.Snapshot,
 		Changes: &CreateSnapshotParams{
-			EnsurePrograms:	&EnsurePrograms{All: true},
-			FileSystem:	&requestfilesystem.RequestFileSystem{Kind: requestfilesystem.KindLayer, Files: updatedFiles},
+			EnsurePrograms: &EnsurePrograms{All: true},
+			FileSystem:     &requestfilesystem.RequestFileSystem{Kind: requestfilesystem.KindLayer, Files: updatedFiles},
 		},
 	})
 	assert.NilError(t, err)
@@ -129,7 +129,7 @@ func TestAutoImportCloneRetainsRequestFileSystem(t *testing.T) {
 
 	base, err := updateCurrentLanguageServerSnapshot(ctx, session, &CreateSnapshotParams{
 		FileSystem: &requestfilesystem.RequestFileSystem{
-			Kind:	requestfilesystem.KindFull,
+			Kind: requestfilesystem.KindFull,
 			Files: map[string]string{
 				"/index.ts": "request",
 			},
@@ -150,8 +150,8 @@ func TestUnmaskedOverlayContinuesUpdating(t *testing.T) {
 
 	ctx := context.Background()
 	projectSession, _ := projecttestutil.Setup(map[string]any{
-		"/tsconfig.json":	`{ "compilerOptions": { "noLib": true }, "files": ["index.ts"] }`,
-		"/index.ts":		"host",
+		"/tsconfig.json": `{ "compilerOptions": { "noLib": true }, "files": ["index.ts"] }`,
+		"/index.ts":      "host",
 	})
 	defer projectSession.Close()
 	projectSession.DidOpenFile(ctx, "file:///index.ts", 1, "overlay1", lsproto.LanguageKindTypeScript)
@@ -159,10 +159,10 @@ func TestUnmaskedOverlayContinuesUpdating(t *testing.T) {
 	defer session.Close()
 
 	masked, err := updateCurrentLanguageServerSnapshot(ctx, session, &CreateSnapshotParams{
-		OpenProjects:	[]DocumentIdentifier{{FileName: "/tsconfig.json"}},
+		OpenProjects: []DocumentIdentifier{{FileName: "/tsconfig.json"}},
 		FileSystem: &requestfilesystem.RequestFileSystem{
-			Kind:	requestfilesystem.KindLayer,
-			Files:	map[string]string{"/index.ts": "request"},
+			Kind:  requestfilesystem.KindLayer,
+			Files: map[string]string{"/index.ts": "request"},
 		},
 	})
 	assert.NilError(t, err)
@@ -203,10 +203,10 @@ func TestRequestHostMountReadsEditorOverlays(t *testing.T) {
 
 			base, err := updateCurrentLanguageServerSnapshot(ctx, session, &CreateSnapshotParams{
 				FileSystem: &requestfilesystem.RequestFileSystem{
-					Kind:	kind,
+					Kind: kind,
 					Files: map[string]string{
-						"/host/index.ts":	"request",
-						"/host/new.ts":		"request",
+						"/host/index.ts": "request",
+						"/host/new.ts":   "request",
 					},
 					Symlinks: map[string]requestfilesystem.RequestSymlink{
 						"/mounted": {Target: "/host", Host: true},
@@ -236,13 +236,13 @@ func TestCreateSnapshotUsesFullFileSystem(t *testing.T) {
 	defer session.Close()
 
 	response, err := session.handleCreateSnapshot(context.Background(), &CreateSnapshotParams{
-		OpenProjects:	[]DocumentIdentifier{{FileName: "/tsconfig.json"}},
+		OpenProjects: []DocumentIdentifier{{FileName: "/tsconfig.json"}},
 		FileSystem: &requestfilesystem.RequestFileSystem{
-			Kind:	requestfilesystem.KindFull,
+			Kind: requestfilesystem.KindFull,
 			Files: map[string]string{
-				"/tsconfig.json":	`{ "compilerOptions": { "noLib": true }, "files": ["src/index.ts"] }`,
-				"/src/index.ts":	`export const value = "memory";`,
-				"/src/other.ts":	`export const other = true;`,
+				"/tsconfig.json": `{ "compilerOptions": { "noLib": true }, "files": ["src/index.ts"] }`,
+				"/src/index.ts":  `export const value = "memory";`,
+				"/src/other.ts":  `export const other = true;`,
 			},
 		},
 	})
@@ -269,15 +269,15 @@ func TestCreateSnapshotUsesFullFileSystem(t *testing.T) {
 	// Supplying a new filesystem replaces inherited snapshot file caches even
 	// when the caller does not redundantly list every file in FileChanges.
 	response, err = session.handleUpdateSnapshot(context.Background(), &UpdateSnapshotParams{
-		Snapshot:	response.Snapshot,
+		Snapshot: response.Snapshot,
 		Changes: &CreateSnapshotParams{
-			EnsurePrograms:	&EnsurePrograms{All: true},
+			EnsurePrograms: &EnsurePrograms{All: true},
 			FileSystem: &requestfilesystem.RequestFileSystem{
-				Kind:	requestfilesystem.KindFull,
+				Kind: requestfilesystem.KindFull,
 				Files: map[string]string{
-					"/tsconfig.json":	`{ "compilerOptions": { "noLib": true }, "files": ["src/index.ts", "src/other.ts"] }`,
-					"/src/index.ts":	`export const value = "updated";`,
-					"/src/other.ts":	`export const other = true;`,
+					"/tsconfig.json": `{ "compilerOptions": { "noLib": true }, "files": ["src/index.ts", "src/other.ts"] }`,
+					"/src/index.ts":  `export const value = "updated";`,
+					"/src/other.ts":  `export const other = true;`,
 				},
 			},
 		},
@@ -291,11 +291,11 @@ func TestCreateSnapshotUsesFullFileSystem(t *testing.T) {
 	// A new layer retains the base snapshot's supplied filesystem for every file
 	// other than its override.
 	temporary, err := session.handleUpdateSnapshot(context.Background(), &UpdateSnapshotParams{
-		Snapshot:	response.Snapshot,
+		Snapshot: response.Snapshot,
 		Changes: &CreateSnapshotParams{
 			FileSystem: &requestfilesystem.RequestFileSystem{
-				Kind:	requestfilesystem.KindLayer,
-				Files:	map[string]string{"/src/index.ts": `export const value = "temporary";`},
+				Kind:  requestfilesystem.KindLayer,
+				Files: map[string]string{"/src/index.ts": `export const value = "temporary";`},
 			},
 		},
 	})
@@ -322,7 +322,7 @@ func TestUpdateSnapshotRequestFileOverridesOpenOverlay(t *testing.T) {
 	defer session.Close()
 	response, err := session.handleCreateSnapshot(context.Background(), &CreateSnapshotParams{
 		FileSystem: &requestfilesystem.RequestFileSystem{
-			Kind:	requestfilesystem.KindLayer,
+			Kind: requestfilesystem.KindLayer,
 			Files: map[string]string{
 				"/index.ts": "request",
 			},
@@ -349,8 +349,8 @@ func TestUpdateSnapshotRequestTombstoneRemovesOpenOverlay(t *testing.T) {
 	defer session.Close()
 	response, err := session.handleCreateSnapshot(context.Background(), &CreateSnapshotParams{
 		FileSystem: &requestfilesystem.RequestFileSystem{
-			Kind:		requestfilesystem.KindLayer,
-			RemovedPaths:	[]string{"/index.ts"},
+			Kind:         requestfilesystem.KindLayer,
+			RemovedPaths: []string{"/index.ts"},
 		},
 	})
 	assert.NilError(t, err)
@@ -372,8 +372,8 @@ func TestUpdateSnapshotRequestTombstoneRemovesHostlessOpenOverlay(t *testing.T) 
 	defer session.Close()
 	response, err := session.handleCreateSnapshot(context.Background(), &CreateSnapshotParams{
 		FileSystem: &requestfilesystem.RequestFileSystem{
-			Kind:		requestfilesystem.KindLayer,
-			RemovedPaths:	[]string{"/index.ts"},
+			Kind:         requestfilesystem.KindLayer,
+			RemovedPaths: []string{"/index.ts"},
 		},
 	})
 	assert.NilError(t, err)
@@ -395,8 +395,8 @@ func TestUpdateSnapshotRequestFileMasksHostlessOpenOverlayDirectory(t *testing.T
 	defer session.Close()
 	response, err := session.handleCreateSnapshot(context.Background(), &CreateSnapshotParams{
 		FileSystem: &requestfilesystem.RequestFileSystem{
-			Kind:	requestfilesystem.KindLayer,
-			Files:	map[string]string{"/src": "request"},
+			Kind:  requestfilesystem.KindLayer,
+			Files: map[string]string{"/src": "request"},
 		},
 	})
 	assert.NilError(t, err)
@@ -414,8 +414,8 @@ func TestUpdateSnapshotRequestMaskUpdatesOpenConfiguredProjects(t *testing.T) {
 	t.Parallel()
 
 	projectSession, _ := projecttestutil.Setup(map[string]any{
-		"/tsconfig.json":	`{ "compilerOptions": { "noLib": true }, "files": ["index.ts"] }`,
-		"/index.ts":		"host",
+		"/tsconfig.json": `{ "compilerOptions": { "noLib": true }, "files": ["index.ts"] }`,
+		"/index.ts":      "host",
 	})
 	defer projectSession.Close()
 	projectSession.DidOpenFile(context.Background(), "file:///index.ts", 1, "overlay", lsproto.LanguageKindTypeScript)
@@ -432,10 +432,10 @@ func TestUpdateSnapshotRequestMaskUpdatesOpenConfiguredProjects(t *testing.T) {
 	assert.Assert(t, baseSnapshot.ProjectCollection.GetOpenConfiguredProjects().Has(project.ConfiguredProjectIDFromPathKey(tspath.PathKeyFromCanonical("/tsconfig.json"))))
 
 	masked, err := session.handleUpdateSnapshot(context.Background(), &UpdateSnapshotParams{
-		Snapshot:	base.Snapshot,
+		Snapshot: base.Snapshot,
 		Changes: &CreateSnapshotParams{
 			FileSystem: &requestfilesystem.RequestFileSystem{
-				Kind:	requestfilesystem.KindLayer,
+				Kind: requestfilesystem.KindLayer,
 				Files: map[string]string{
 					"/index.ts": "request",
 				},
@@ -471,14 +471,14 @@ func TestUpdateSnapshotConfigChangeSkipsMaskedOpenOverlay(t *testing.T) {
 	assert.NilError(t, err)
 
 	updated, err := session.handleUpdateSnapshot(context.Background(), &UpdateSnapshotParams{
-		Snapshot:	base.Snapshot,
+		Snapshot: base.Snapshot,
 		Changes: &CreateSnapshotParams{
 			FileSystem: &requestfilesystem.RequestFileSystem{
-				Kind:	requestfilesystem.KindLayer,
+				Kind: requestfilesystem.KindLayer,
 				Files: map[string]string{
 					"/tsconfig.json": `{ "compilerOptions": { "noLib": true }, "files": ["index.ts"] }`,
 				},
-				RemovedPaths:	[]string{"/index.ts"},
+				RemovedPaths: []string{"/index.ts"},
 			},
 		},
 	})
@@ -499,12 +499,12 @@ func TestCreateProgramRetainsFullFileSystem(t *testing.T) {
 
 	ctx := context.Background()
 	base, err := session.handleCreateSnapshot(ctx, &CreateSnapshotParams{
-		OpenFiles:	[]DocumentIdentifier{{FileName: "/old.ts"}},
+		OpenFiles: []DocumentIdentifier{{FileName: "/old.ts"}},
 		FileSystem: &requestfilesystem.RequestFileSystem{
-			Kind:	requestfilesystem.KindFull,
+			Kind: requestfilesystem.KindFull,
 			Files: map[string]string{
-				"/old.ts":	`export const oldValue = 1;`,
-				"/new.ts":	`export const newValue = 2;`,
+				"/old.ts": `export const oldValue = 1;`,
+				"/new.ts": `export const newValue = 2;`,
 			},
 		},
 	})
@@ -512,11 +512,11 @@ func TestCreateProgramRetainsFullFileSystem(t *testing.T) {
 	assert.Equal(t, len(base.Projects), 1)
 
 	created, err := session.handleUpdateSnapshot(ctx, &UpdateSnapshotParams{
-		Snapshot:	base.Snapshot,
+		Snapshot: base.Snapshot,
 		Changes: &CreateSnapshotParams{
 			CreatePrograms: []*CreateSnapshotProgramParams{{
-				RootFiles:		[]DocumentIdentifier{{FileName: "/new.ts"}},
-				CompilerOptions:	core.CompilerOptions{NoLib: core.TSTrue},
+				RootFiles:       []DocumentIdentifier{{FileName: "/new.ts"}},
+				CompilerOptions: core.CompilerOptions{NoLib: core.TSTrue},
 			}},
 		},
 	})
@@ -542,9 +542,9 @@ func TestSnapshotUpdateFullFileSystemIsTotal(t *testing.T) {
 	base, err := session.handleCreateSnapshot(context.Background(), &CreateSnapshotParams{})
 	assert.NilError(t, err)
 	replaced, err := session.handleUpdateSnapshot(context.Background(), &UpdateSnapshotParams{
-		Snapshot:	base.Snapshot,
+		Snapshot: base.Snapshot,
 		Changes: &CreateSnapshotParams{FileSystem: &requestfilesystem.RequestFileSystem{
-			Kind:	requestfilesystem.KindFull,
+			Kind: requestfilesystem.KindFull,
 			Files: map[string]string{
 				"/memory.ts": "memory",
 			},
@@ -564,8 +564,8 @@ func TestSnapshotUpdateCarriesHostFileSystemWithoutOverride(t *testing.T) {
 	t.Parallel()
 
 	projectSession, _ := projecttestutil.Setup(map[string]any{
-		"/tsconfig.json":	`{ "compilerOptions": { "noLib": true }, "files": ["index.ts"] }`,
-		"/index.ts":		`export const value = true;`,
+		"/tsconfig.json": `{ "compilerOptions": { "noLib": true }, "files": ["index.ts"] }`,
+		"/index.ts":      `export const value = true;`,
 	})
 	defer projectSession.Close()
 	session := NewLSPSession(projectSession, nil)
@@ -592,12 +592,12 @@ func TestSnapshotFileSystemLayersPreserveIncrementalState(t *testing.T) {
 			t.Run(operation+"/"+string(baseKind), func(t *testing.T) {
 				t.Parallel()
 				files := map[string]string{
-					"/a/tsconfig.json":		`{ "compilerOptions": { "noLib": true }, "include": ["**/*.ts"] }`,
-					"/a/index.ts":			`export const value = 1;`,
-					"/a/removed/nested.ts":		`export const nested = true;`,
-					"/a/removed/deep/file.ts":	`export const deep = true;`,
-					"/b/tsconfig.json":		`{ "compilerOptions": { "noLib": true }, "files": ["index.ts"] }`,
-					"/b/index.ts":			`export const unrelated = true;`,
+					"/a/tsconfig.json":        `{ "compilerOptions": { "noLib": true }, "include": ["**/*.ts"] }`,
+					"/a/index.ts":             `export const value = 1;`,
+					"/a/removed/nested.ts":    `export const nested = true;`,
+					"/a/removed/deep/file.ts": `export const deep = true;`,
+					"/b/tsconfig.json":        `{ "compilerOptions": { "noLib": true }, "files": ["index.ts"] }`,
+					"/b/index.ts":             `export const unrelated = true;`,
 				}
 				hostFiles := make(map[string]any, len(files))
 				for path, content := range files {
@@ -612,9 +612,9 @@ func TestSnapshotFileSystemLayersPreserveIncrementalState(t *testing.T) {
 					if operation == "snapshot filesystem" {
 						changes := *params.Changes
 						changes.FileSystem = &requestfilesystem.RequestFileSystem{
-							Kind:		requestfilesystem.KindSnapshot,
-							Snapshot:	uint64(params.Snapshot),
-							FileSystem:	changes.FileSystem,
+							Kind:       requestfilesystem.KindSnapshot,
+							Snapshot:   uint64(params.Snapshot),
+							FileSystem: changes.FileSystem,
 						}
 						return session.handleUpdateSnapshot(ctx, &UpdateSnapshotParams{Snapshot: params.Snapshot, Changes: &changes})
 					}
@@ -634,12 +634,12 @@ func TestSnapshotFileSystemLayersPreserveIncrementalState(t *testing.T) {
 				unrelatedFile := baseSnapshot.GetFile("/b/index.ts")
 
 				unchanged, err := updateSnapshot(&UpdateSnapshotParams{
-					Snapshot:	base.Snapshot,
+					Snapshot: base.Snapshot,
 					Changes: &CreateSnapshotParams{
-						EnsurePrograms:	&EnsurePrograms{All: true},
+						EnsurePrograms: &EnsurePrograms{All: true},
 						FileSystem: &requestfilesystem.RequestFileSystem{
-							Kind:	requestfilesystem.KindLayer,
-							Files:	map[string]string{"/a/index.ts": files["/a/index.ts"]},
+							Kind:  requestfilesystem.KindLayer,
+							Files: map[string]string{"/a/index.ts": files["/a/index.ts"]},
 						},
 					},
 				})
@@ -651,12 +651,12 @@ func TestSnapshotFileSystemLayersPreserveIncrementalState(t *testing.T) {
 
 				const updatedText = `export const value = 2;`
 				updated, err := updateSnapshot(&UpdateSnapshotParams{
-					Snapshot:	unchanged.Snapshot,
+					Snapshot: unchanged.Snapshot,
 					Changes: &CreateSnapshotParams{
-						EnsurePrograms:	&EnsurePrograms{All: true},
+						EnsurePrograms: &EnsurePrograms{All: true},
 						FileSystem: &requestfilesystem.RequestFileSystem{
-							Kind:	requestfilesystem.KindLayer,
-							Files:	map[string]string{"/a/index.ts": updatedText},
+							Kind:  requestfilesystem.KindLayer,
+							Files: map[string]string{"/a/index.ts": updatedText},
 						},
 					},
 				})
@@ -670,12 +670,12 @@ func TestSnapshotFileSystemLayersPreserveIncrementalState(t *testing.T) {
 				assert.Assert(t, updatedSnapshot.GetFile("/b/index.ts") == unrelatedFile)
 
 				removed, err := updateSnapshot(&UpdateSnapshotParams{
-					Snapshot:	updated.Snapshot,
+					Snapshot: updated.Snapshot,
 					Changes: &CreateSnapshotParams{
-						EnsurePrograms:	&EnsurePrograms{All: true},
+						EnsurePrograms: &EnsurePrograms{All: true},
 						FileSystem: &requestfilesystem.RequestFileSystem{
-							Kind:		requestfilesystem.KindLayer,
-							RemovedPaths:	[]string{"/a/removed"},
+							Kind:         requestfilesystem.KindLayer,
+							RemovedPaths: []string{"/a/removed"},
 						},
 					},
 				})
@@ -709,8 +709,8 @@ func TestSnapshotFileSystemLayerWithoutBaseUpdatesHostState(t *testing.T) {
 	t.Parallel()
 
 	projectSession, _ := projecttestutil.Setup(map[string]any{
-		"/tsconfig.json":	`{ "compilerOptions": { "noLib": true }, "files": ["index.ts"] }`,
-		"/index.ts":		`export const value = 1;`,
+		"/tsconfig.json": `{ "compilerOptions": { "noLib": true }, "files": ["index.ts"] }`,
+		"/index.ts":      `export const value = 1;`,
 	})
 	defer projectSession.Close()
 	session := NewLSPSession(projectSession, nil)
@@ -723,10 +723,10 @@ func TestSnapshotFileSystemLayerWithoutBaseUpdatesHostState(t *testing.T) {
 
 	const updatedText = `export const value = 2;`
 	updated, err := session.handleCreateSnapshot(ctx, &CreateSnapshotParams{
-		OpenProjects:	[]DocumentIdentifier{{FileName: "/tsconfig.json"}},
+		OpenProjects: []DocumentIdentifier{{FileName: "/tsconfig.json"}},
 		FileSystem: &requestfilesystem.RequestFileSystem{
-			Kind:	requestfilesystem.KindLayer,
-			Files:	map[string]string{"/index.ts": updatedText},
+			Kind:  requestfilesystem.KindLayer,
+			Files: map[string]string{"/index.ts": updatedText},
 		},
 	})
 	assert.NilError(t, err)
@@ -746,29 +746,29 @@ func TestEmitFromLayerOverFullFileSystemReturnsFileContents(t *testing.T) {
 	ctx := context.Background()
 
 	base, err := session.handleCreateSnapshot(ctx, &CreateSnapshotParams{
-		OpenProjects:	[]DocumentIdentifier{{FileName: "/tsconfig.json"}},
+		OpenProjects: []DocumentIdentifier{{FileName: "/tsconfig.json"}},
 		FileSystem: &requestfilesystem.RequestFileSystem{
-			Kind:	requestfilesystem.KindFull,
+			Kind: requestfilesystem.KindFull,
 			Files: map[string]string{
-				"/tsconfig.json":	`{ "compilerOptions": { "noLib": true, "outDir": "/out" }, "files": ["src/main.ts"] }`,
-				"/src/main.ts":		`export const value: number = 1;`,
+				"/tsconfig.json": `{ "compilerOptions": { "noLib": true, "outDir": "/out" }, "files": ["src/main.ts"] }`,
+				"/src/main.ts":   `export const value: number = 1;`,
 			},
 		},
 	})
 	assert.NilError(t, err)
 	layered, err := session.handleUpdateSnapshot(ctx, &UpdateSnapshotParams{
-		Snapshot:	base.Snapshot,
+		Snapshot: base.Snapshot,
 		Changes: &CreateSnapshotParams{FileSystem: &requestfilesystem.RequestFileSystem{
-			Kind:	requestfilesystem.KindLayer,
-			Files:	map[string]string{},
+			Kind:  requestfilesystem.KindLayer,
+			Files: map[string]string{},
 		}},
 	})
 	assert.NilError(t, err)
 	assert.Equal(t, len(layered.Projects), 0)
 
 	emitted, err := session.handleEmit(ctx, &EmitParams{
-		Snapshot:	layered.Snapshot,
-		Project:	base.Projects[0].Handle,
+		Snapshot: layered.Snapshot,
+		Project:  base.Projects[0].Handle,
 	})
 	assert.NilError(t, err)
 	assert.DeepEqual(t, emitted.EmittedFiles, []tspath.RootedFilePath{"/out/src/main.js"})
@@ -777,8 +777,8 @@ func TestEmitFromLayerOverFullFileSystemReturnsFileContents(t *testing.T) {
 	_, err = session.handleRelease(ctx, &ReleaseParams{Snapshot: base.Snapshot})
 	assert.NilError(t, err)
 	emittedAfterRelease, err := session.handleEmit(ctx, &EmitParams{
-		Snapshot:	layered.Snapshot,
-		Project:	base.Projects[0].Handle,
+		Snapshot: layered.Snapshot,
+		Project:  base.Projects[0].Handle,
 	})
 	assert.NilError(t, err)
 	assert.DeepEqual(t, emittedAfterRelease.EmittedFiles, emitted.EmittedFiles)
@@ -797,11 +797,11 @@ func TestReleaseSnapshotCompactsSoleLayeredFileSystem(t *testing.T) {
 
 	base, err := session.handleCreateSnapshot(context.Background(), &CreateSnapshotParams{
 		FileSystem: &requestfilesystem.RequestFileSystem{
-			Kind:	requestfilesystem.KindFull,
+			Kind: requestfilesystem.KindFull,
 			Files: map[string]string{
-				"/inherited.ts":	"inherited",
-				"/changed.ts":		"old",
-				"/removed.ts":		"removed",
+				"/inherited.ts": "inherited",
+				"/changed.ts":   "old",
+				"/removed.ts":   "removed",
 			},
 		},
 	})
@@ -810,14 +810,14 @@ func TestReleaseSnapshotCompactsSoleLayeredFileSystem(t *testing.T) {
 	assert.Assert(t, baseFileSystem != nil)
 
 	layered, err := session.handleUpdateSnapshot(context.Background(), &UpdateSnapshotParams{
-		Snapshot:	base.Snapshot,
+		Snapshot: base.Snapshot,
 		Changes: &CreateSnapshotParams{FileSystem: &requestfilesystem.RequestFileSystem{
-			Kind:	requestfilesystem.KindLayer,
+			Kind: requestfilesystem.KindLayer,
 			Files: map[string]string{
-				"/changed.ts":	"new",
-				"/added.ts":	"added",
+				"/changed.ts": "new",
+				"/added.ts":   "added",
 			},
-			RemovedPaths:	[]string{"/removed.ts"},
+			RemovedPaths: []string{"/removed.ts"},
 		}},
 	})
 	assert.NilError(t, err)
@@ -832,9 +832,9 @@ func TestReleaseSnapshotCompactsSoleLayeredFileSystem(t *testing.T) {
 	assert.Assert(t, session.snapshots[base.Snapshot] == nil)
 
 	for path, expected := range map[string]string{
-		"/inherited.ts":	"inherited",
-		"/changed.ts":		"new",
-		"/added.ts":		"added",
+		"/inherited.ts": "inherited",
+		"/changed.ts":   "new",
+		"/added.ts":     "added",
 	} {
 		contents, readOK := layeredSnapshot.ReadFile(tspath.RootedFilePathFromAbsolute(path))
 		assert.Assert(t, readOK, path)
@@ -857,7 +857,7 @@ func TestEagerSnapshotReleaseDoesNotRetainFileSystemHistory(t *testing.T) {
 
 	response, err := session.handleCreateSnapshot(context.Background(), &CreateSnapshotParams{
 		FileSystem: &requestfilesystem.RequestFileSystem{
-			Kind:	requestfilesystem.KindFull,
+			Kind: requestfilesystem.KindFull,
 			Files: map[string]string{
 				"/pkg/index.ts": "",
 			},
@@ -870,9 +870,9 @@ func TestEagerSnapshotReleaseDoesNotRetainFileSystemHistory(t *testing.T) {
 		oldSnapshot := response.Snapshot
 		content += string(character)
 		response, err = session.handleUpdateSnapshot(context.Background(), &UpdateSnapshotParams{
-			Snapshot:	oldSnapshot,
+			Snapshot: oldSnapshot,
 			Changes: &CreateSnapshotParams{FileSystem: &requestfilesystem.RequestFileSystem{
-				Kind:	requestfilesystem.KindLayer,
+				Kind: requestfilesystem.KindLayer,
 				Files: map[string]string{
 					"/pkg/index.ts": content,
 				},
@@ -907,17 +907,17 @@ func TestSnapshotReleaseCompactsChainedFileSystems(t *testing.T) {
 	var err error
 	responses[0], err = session.handleCreateSnapshot(context.Background(), &CreateSnapshotParams{
 		FileSystem: &requestfilesystem.RequestFileSystem{
-			Kind:	requestfilesystem.KindFull,
-			Files:	map[string]string{"/pkg/index.ts": "0"},
+			Kind:  requestfilesystem.KindFull,
+			Files: map[string]string{"/pkg/index.ts": "0"},
 		},
 	})
 	assert.NilError(t, err)
 	for i := 1; i < len(responses); i++ {
 		responses[i], err = session.handleUpdateSnapshot(context.Background(), &UpdateSnapshotParams{
-			Snapshot:	responses[i-1].Snapshot,
+			Snapshot: responses[i-1].Snapshot,
 			Changes: &CreateSnapshotParams{FileSystem: &requestfilesystem.RequestFileSystem{
-				Kind:	requestfilesystem.KindLayer,
-				Files:	map[string]string{"/pkg/index.ts": strconv.Itoa(i)},
+				Kind:  requestfilesystem.KindLayer,
+				Files: map[string]string{"/pkg/index.ts": strconv.Itoa(i)},
 			}},
 		})
 		assert.NilError(t, err)
@@ -950,24 +950,24 @@ func TestTemporarySnapshotRetainsLayeredFileSystemHistory(t *testing.T) {
 
 	base, err := session.handleCreateSnapshot(context.Background(), &CreateSnapshotParams{
 		FileSystem: &requestfilesystem.RequestFileSystem{
-			Kind:	requestfilesystem.KindFull,
-			Files:	map[string]string{"/pkg/index.ts": "base"},
+			Kind:  requestfilesystem.KindFull,
+			Files: map[string]string{"/pkg/index.ts": "base"},
 		},
 	})
 	assert.NilError(t, err)
 	layered, err := session.handleUpdateSnapshot(context.Background(), &UpdateSnapshotParams{
-		Snapshot:	base.Snapshot,
+		Snapshot: base.Snapshot,
 		Changes: &CreateSnapshotParams{FileSystem: &requestfilesystem.RequestFileSystem{
-			Kind:	requestfilesystem.KindLayer,
-			Files:	map[string]string{"/pkg/index.ts": "layered"},
+			Kind:  requestfilesystem.KindLayer,
+			Files: map[string]string{"/pkg/index.ts": "layered"},
 		}},
 	})
 	assert.NilError(t, err)
 	temporary, err := session.handleUpdateSnapshot(context.Background(), &UpdateSnapshotParams{
-		Snapshot:	layered.Snapshot,
+		Snapshot: layered.Snapshot,
 		Changes: &CreateSnapshotParams{FileSystem: &requestfilesystem.RequestFileSystem{
-			Kind:	requestfilesystem.KindLayer,
-			Files:	map[string]string{"/pkg/index.ts": "temporary"},
+			Kind:  requestfilesystem.KindLayer,
+			Files: map[string]string{"/pkg/index.ts": "temporary"},
 		}},
 	})
 	assert.NilError(t, err)
@@ -1004,10 +1004,10 @@ func TestSnapshotReleaseCompactionSupportsConcurrentReaders(t *testing.T) {
 	})
 	assert.NilError(t, err)
 	layered, err := session.handleUpdateSnapshot(context.Background(), &UpdateSnapshotParams{
-		Snapshot:	base.Snapshot,
+		Snapshot: base.Snapshot,
 		Changes: &CreateSnapshotParams{FileSystem: &requestfilesystem.RequestFileSystem{
-			Kind:	requestfilesystem.KindLayer,
-			Files:	map[string]string{"/pkg/file0.ts": "updated"},
+			Kind:  requestfilesystem.KindLayer,
+			Files: map[string]string{"/pkg/file0.ts": "updated"},
 		}},
 	})
 	assert.NilError(t, err)

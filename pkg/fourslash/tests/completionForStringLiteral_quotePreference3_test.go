@@ -20,25 +20,25 @@ a[|./**/|]`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"#",
-					InsertText:	new("[\"#\"]"),
+					Label:      "#",
+					InsertText: new("[\"#\"]"),
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"[\"#\"]",
-							Range:		f.Ranges()[0].LSRange,
+							NewText: "[\"#\"]",
+							Range:   f.Ranges()[0].LSRange,
 						},
 					},
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{QuotePreference: lsutil.QuotePreference("double")},
+		UserPreferences: &lsutil.UserPreferences{QuotePreference: lsutil.QuotePreference("double")},
 	})
 }

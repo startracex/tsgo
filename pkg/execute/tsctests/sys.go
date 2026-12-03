@@ -71,9 +71,9 @@ func getTestLibPathFor(libName string) string {
 }
 
 type TestClock struct {
-	start	time.Time
-	now	time.Time
-	nowMu	sync.Mutex
+	start time.Time
+	now   time.Time
+	nowMu sync.Mutex
 }
 
 func (t *TestClock) Now() time.Time {
@@ -82,7 +82,7 @@ func (t *TestClock) Now() time.Time {
 	if t.now.IsZero() {
 		t.now = t.start
 	}
-	t.now = t.now.Add(1 * time.Second)	// Simulate some time passing
+	t.now = t.now.Add(1 * time.Second) // Simulate some time passing
 	return t.now
 }
 
@@ -96,9 +96,9 @@ func NewTscSystem(files FileMap, caseSensitivity tspath.CaseSensitivity, cwd tsp
 		fs: &testFs{
 			FS: vfstest.FromMapWithClock(files, caseSensitivity, clock),
 		},
-		cwd:		cwd,
-		outputIsTTY:	true,
-		clock:		clock,
+		cwd:         cwd,
+		outputIsTTY: true,
+		clock:       clock,
 	}
 }
 
@@ -149,9 +149,9 @@ func newTestSys(tscInput *tscInput, forIncrementalCorrectness bool) *TestSys {
 	}
 	sys.mockWatchBackend.CaseSensitivity = caseSensitivity
 	sys.fsDiffer = &fsbaselineutil.FSDiffer{
-		FS:		sys.fs.FS.(iovfs.FsWithSys),
-		DefaultLibs:	func() *collections.SyncSet[tspath.RootedPath] { return sys.fs.defaultLibs },
-		WrittenFiles:	&sys.fs.writtenFiles,
+		FS:           sys.fs.FS.(iovfs.FsWithSys),
+		DefaultLibs:  func() *collections.SyncSet[tspath.RootedPath] { return sys.fs.defaultLibs },
+		WrittenFiles: &sys.fs.writtenFiles,
 	}
 
 	// Ensure the default library file is present
@@ -166,25 +166,25 @@ func newTestSys(tscInput *tscInput, forIncrementalCorrectness bool) *TestSys {
 }
 
 type TestSys struct {
-	currentWrite			*strings.Builder
-	programBaselines		strings.Builder
-	programIncludeBaselines		strings.Builder
-	tracer				*harnessutil.TracerForBaselining
-	fsDiffer			*fsbaselineutil.FSDiffer
-	forIncrementalCorrectness	bool
-	mockWatchBackend		*MockWatchBackend
+	currentWrite              *strings.Builder
+	programBaselines          strings.Builder
+	programIncludeBaselines   strings.Builder
+	tracer                    *harnessutil.TracerForBaselining
+	fsDiffer                  *fsbaselineutil.FSDiffer
+	forIncrementalCorrectness bool
+	mockWatchBackend          *MockWatchBackend
 
-	fs			*testFs
-	defaultLibraryPath	tspath.RootedDirectoryPath
-	cwd			tspath.RootedDirectoryPath
-	env			map[string]string
-	outputIsTTY		bool
-	clock			*TestClock
+	fs                 *testFs
+	defaultLibraryPath tspath.RootedDirectoryPath
+	cwd                tspath.RootedDirectoryPath
+	env                map[string]string
+	outputIsTTY        bool
+	clock              *TestClock
 }
 
 var (
-	_	tsc.System		= (*TestSys)(nil)
-	_	tsc.CommandLineTesting	= (*TestSys)(nil)
+	_ tsc.System             = (*TestSys)(nil)
+	_ tsc.CommandLineTesting = (*TestSys)(nil)
 )
 
 func (s *TestSys) Now() time.Time {
@@ -445,21 +445,21 @@ func (s *TestSys) serializeState(baseline *strings.Builder) {
 }
 
 var (
-	fakeTimeStamp	= "HH:MM:SS AM"
-	fakeDuration	= "d.ddds"
+	fakeTimeStamp = "HH:MM:SS AM"
+	fakeDuration  = "d.ddds"
 
-	buildStartingAt		= "build starting at "
-	buildFinishedIn		= "build finished in "
-	listFileStart		= "!!! List files start"
-	listFileEnd		= "!!! List files end"
-	statisticsStart		= "!!! Statistics start"
-	statisticsEnd		= "!!! Statistics end"
-	buildStatusReportStart	= "!!! Build Status Report Start"
-	buildStatusReportEnd	= "!!! Build Status Report End"
-	watchStatusReportStart	= "!!! Watch Status Report Start"
-	watchStatusReportEnd	= "!!! Watch Status Report End"
-	traceStart		= "!!! Trace start"
-	traceEnd		= "!!! Trace end"
+	buildStartingAt        = "build starting at "
+	buildFinishedIn        = "build finished in "
+	listFileStart          = "!!! List files start"
+	listFileEnd            = "!!! List files end"
+	statisticsStart        = "!!! Statistics start"
+	statisticsEnd          = "!!! Statistics end"
+	buildStatusReportStart = "!!! Build Status Report Start"
+	buildStatusReportEnd   = "!!! Build Status Report End"
+	watchStatusReportStart = "!!! Watch Status Report Start"
+	watchStatusReportEnd   = "!!! Watch Status Report End"
+	traceStart             = "!!! Trace start"
+	traceEnd               = "!!! Trace end"
 )
 
 func (s *TestSys) baselineOutput(baseline io.Writer) {
@@ -469,18 +469,18 @@ func (s *TestSys) baselineOutput(baseline io.Writer) {
 }
 
 type outputSanitizer struct {
-	forComparing	bool
-	lines		[]string
-	index		int
-	outputLines	[]string
+	forComparing bool
+	lines        []string
+	index        int
+	outputLines  []string
 }
 
 var (
-	englishVersion		= diagnostics.Version_0.Localize(locale.Default, core.Version())
-	fakeEnglishVersion	= diagnostics.Version_0.Localize(locale.Default, harnessutil.FakeTSVersion)
-	czech			= locale.Locale(language.MustParse("cs"))
-	czechVersion		= diagnostics.Version_0.Localize(czech, core.Version())
-	fakeCzechVersion	= diagnostics.Version_0.Localize(czech, harnessutil.FakeTSVersion)
+	englishVersion     = diagnostics.Version_0.Localize(locale.Default, core.Version())
+	fakeEnglishVersion = diagnostics.Version_0.Localize(locale.Default, harnessutil.FakeTSVersion)
+	czech              = locale.Locale(language.MustParse("cs"))
+	czechVersion       = diagnostics.Version_0.Localize(czech, core.Version())
+	fakeCzechVersion   = diagnostics.Version_0.Localize(czech, harnessutil.FakeTSVersion)
 )
 
 func (o *outputSanitizer) addOutputLine(s string) {
@@ -566,9 +566,9 @@ func (o *outputSanitizer) addOrSkipLinesForComparing(
 func (s *TestSys) getOutput(forComparing bool) string {
 	lines := strings.Split(s.currentWrite.String(), "\n")
 	transformer := &outputSanitizer{
-		forComparing:	forComparing,
-		lines:		lines,
-		outputLines:	make([]string, 0, len(lines)),
+		forComparing: forComparing,
+		lines:        lines,
+		outputLines:  make([]string, 0, len(lines)),
 	}
 	return transformer.transformLines()
 }

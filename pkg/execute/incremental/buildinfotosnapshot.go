@@ -11,10 +11,10 @@ import (
 
 func buildInfoToSnapshot(buildInfo *BuildInfo, config *tsoptions.ParsedCommandLine, host compiler.CompilerHost) *snapshot {
 	to := &toSnapshot{
-		buildInfo:		buildInfo,
-		buildInfoDirectory:	config.GetBuildInfoFileName().Directory(),
-		filePaths:		make([]tspath.PathKey, 0, len(buildInfo.FileNames)),
-		filePathSet:		make([]*collections.Set[tspath.PathKey], 0, len(buildInfo.FileIdsList)),
+		buildInfo:          buildInfo,
+		buildInfoDirectory: config.GetBuildInfoFileName().Directory(),
+		filePaths:          make([]tspath.PathKey, 0, len(buildInfo.FileNames)),
+		filePathSet:        make([]*collections.Set[tspath.PathKey], 0, len(buildInfo.FileIdsList)),
 	}
 	to.filePaths = core.Map(buildInfo.FileNames, func(fileName BuildInfoPath) tspath.PathKey {
 		return config.CaseSensitivity().PathKey(tspath.RootedPath(ResolveBuildInfoFileName(fileName, to.buildInfoDirectory, host.DefaultLibraryPath())))
@@ -45,11 +45,11 @@ func buildInfoToSnapshot(buildInfo *BuildInfo, config *tsoptions.ParsedCommandLi
 }
 
 type toSnapshot struct {
-	buildInfo		*BuildInfo
-	buildInfoDirectory	tspath.RootedDirectoryPath
-	snapshot		snapshot
-	filePaths		[]tspath.PathKey
-	filePathSet		[]*collections.Set[tspath.PathKey]
+	buildInfo          *BuildInfo
+	buildInfoDirectory tspath.RootedDirectoryPath
+	snapshot           snapshot
+	filePaths          []tspath.PathKey
+	filePathSet        []*collections.Set[tspath.PathKey]
 }
 
 func (t *toSnapshot) toAbsoluteFileName(path BuildInfoPath) tspath.RootedFilePath {
@@ -71,22 +71,22 @@ func (t *toSnapshot) toBuildInfoDiagnosticsWithFileName(diagnostics []*BuildInfo
 			file = t.filePathKey(d.File)
 		}
 		return &buildInfoDiagnosticWithFileName{
-			file:			file,
-			noFile:			d.NoFile,
-			pos:			d.Pos,
-			end:			d.End,
-			code:			d.Code,
-			category:		d.Category,
-			source:			d.Source,
-			messageText:		d.MessageText,
-			messageKey:		d.MessageKey,
-			messageArgs:		d.MessageArgs,
-			messageChain:		t.toBuildInfoDiagnosticsWithFileName(d.MessageChain),
-			relatedInformation:	t.toBuildInfoDiagnosticsWithFileName(d.RelatedInformation),
-			reportsUnnecessary:	d.ReportsUnnecessary,
-			reportsDeprecated:	d.ReportsDeprecated,
-			skippedOnNoEmit:	d.SkippedOnNoEmit,
-			repopulateInfo:		fromBuildInfoRepopulateInfo(d.RepopulateInfo),
+			file:               file,
+			noFile:             d.NoFile,
+			pos:                d.Pos,
+			end:                d.End,
+			code:               d.Code,
+			category:           d.Category,
+			source:             d.Source,
+			messageText:        d.MessageText,
+			messageKey:         d.MessageKey,
+			messageArgs:        d.MessageArgs,
+			messageChain:       t.toBuildInfoDiagnosticsWithFileName(d.MessageChain),
+			relatedInformation: t.toBuildInfoDiagnosticsWithFileName(d.RelatedInformation),
+			reportsUnnecessary: d.ReportsUnnecessary,
+			reportsDeprecated:  d.ReportsDeprecated,
+			skippedOnNoEmit:    d.SkippedOnNoEmit,
+			repopulateInfo:     fromBuildInfoRepopulateInfo(d.RepopulateInfo),
 		}
 	})
 }
@@ -102,10 +102,10 @@ func fromBuildInfoRepopulateInfo(info *BuildInfoRepopulateInfo) *ast.RepopulateD
 		return nil
 	}
 	return &ast.RepopulateDiagnosticInfo{
-		Kind:			info.Kind,
-		ModuleReference:	info.ModuleReference,
-		Mode:			info.Mode,
-		PackageName:		info.PackageName,
+		Kind:            info.Kind,
+		ModuleReference: info.ModuleReference,
+		Mode:            info.Mode,
+		PackageName:     info.PackageName,
 	}
 }
 
@@ -159,7 +159,7 @@ func (t *toSnapshot) setSemanticDiagnostics() {
 	for _, diagnostic := range t.buildInfo.SemanticDiagnosticsPerFile {
 		if diagnostic.FileId != 0 {
 			filePath := t.filePathKey(diagnostic.FileId)
-			t.snapshot.semanticDiagnosticsPerFile.Delete(filePath)	// does not have cached diagnostics
+			t.snapshot.semanticDiagnosticsPerFile.Delete(filePath) // does not have cached diagnostics
 		} else {
 			filePath := t.filePathKey(diagnostic.Diagnostics.FileId)
 			t.snapshot.semanticDiagnosticsPerFile.Store(filePath, t.toDiagnosticsOrBuildInfoDiagnosticsWithFileName(diagnostic.Diagnostics))

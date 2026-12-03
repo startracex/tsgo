@@ -310,8 +310,8 @@ func getPackageRealpathFuncs(fs vfs.FS, packageDirectory tspath.RootedDirectoryP
 }
 
 type resolutionHost struct {
-	fs			vfs.FS
-	currentDirectory	tspath.RootedDirectoryPath
+	fs               vfs.FS
+	currentDirectory tspath.RootedDirectoryPath
 }
 
 var _ module.ResolutionHost = (*resolutionHost)(nil)
@@ -329,8 +329,8 @@ func getModuleResolver(host RegistryCloneHost, currentDirectory tspath.RootedDir
 		return realpath(tspath.RootedFilePathFromPath(path)).AsPath()
 	}
 	rh := &resolutionHost{
-		fs:			wrapvfs.Wrap(host.FS(), wrapvfs.Replacements{Realpath: realpathPath}),
-		currentDirectory:	currentDirectory,
+		fs:               wrapvfs.Wrap(host.FS(), wrapvfs.Replacements{Realpath: realpathPath}),
+		currentDirectory: currentDirectory,
 	}
 	opts.Host = rh
 	opts.CompilerOptions = core.EmptyCompilerOptions

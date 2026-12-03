@@ -18,8 +18,8 @@ import (
 
 func parseSourceFile(code string) *ast.SourceFile {
 	return parser.ParseSourceFile(ast.SourceFileParseOptions{
-		FileName:	"/test.ts",
-		PathKey:	"/test.ts",
+		FileName: "/test.ts",
+		PathKey:  "/test.ts",
 	}, code, core.ScriptKindTS)
 }
 
@@ -62,10 +62,10 @@ func TestDecodeSourceFile_Metadata(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		name		string
-		fileName	tspath.RootedFilePath
-		scriptKind	core.ScriptKind
-		code		string
+		name       string
+		fileName   tspath.RootedFilePath
+		scriptKind core.ScriptKind
+		code       string
 	}{
 		{"JSON", tspath.RootedFilePathFromNormalized("/test.json"), core.ScriptKindJSON, `{"x": 1}`},
 		{"JSX", tspath.RootedFilePathFromNormalized("/test.jsx"), core.ScriptKindJSX, `const x = <div />;`},
@@ -76,8 +76,8 @@ func TestDecodeSourceFile_Metadata(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
 			sourceFile := parser.ParseSourceFile(ast.SourceFileParseOptions{
-				FileName:	tt.fileName,
-				PathKey:	tspath.CaseSensitive.PathKey(tt.fileName.AsPath()),
+				FileName: tt.fileName,
+				PathKey:  tspath.CaseSensitive.PathKey(tt.fileName.AsPath()),
 			}, tt.code, tt.scriptKind)
 			buf, _, err := encoder.EncodeSourceFile(sourceFile)
 			assert.NilError(t, err)
@@ -94,8 +94,8 @@ func TestDecodeSourceFile_Metadata(t *testing.T) {
 func TestDecodeSourceFileRejectsInvalidFileName(t *testing.T) {
 	t.Parallel()
 	sf := parser.ParseSourceFile(ast.SourceFileParseOptions{
-		FileName:	"/Test.ts",
-		PathKey:	"/test.ts",
+		FileName: "/Test.ts",
+		PathKey:  "/test.ts",
 	}, "", core.ScriptKindTS)
 	buf, _, err := encoder.EncodeSourceFile(sf)
 	assert.NilError(t, err)
@@ -111,8 +111,8 @@ func TestDecodeSourceFileRejectsInvalidFileName(t *testing.T) {
 func TestDecodeNodesRejectsInvalidStringOffsets(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
-		name		string
-		start, end	uint32
+		name       string
+		start, end uint32
 	}{
 		{"reversed", 1, 0},
 		{"past string data", 0, 2},
@@ -140,9 +140,9 @@ func TestDecodeNodesRejectsInvalidStringIndices(t *testing.T) {
 	factory := ast.NewNodeFactory(ast.NodeFactoryHooks{})
 	sourceFile := parseSourceFile("")
 	tests := []struct {
-		name	string
-		node	*ast.Node
-		strings	int
+		name    string
+		node    *ast.Node
+		strings int
 	}{
 		{"identifier", factory.NewIdentifier("x"), 1},
 		{"string literal", factory.NewStringLiteral("x", 0), 1},
@@ -219,9 +219,9 @@ func TestDecodeSourceFile_VariableDeclarationListFlags(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		name		string
-		code		string
-		expected	ast.NodeFlags
+		name     string
+		code     string
+		expected ast.NodeFlags
 	}{
 		{"const", "const x = 1;", ast.NodeFlagsConst},
 		{"let", "let x = 1;", ast.NodeFlagsLet},
@@ -371,6 +371,53 @@ func TestDecodeSourceFile_Positions(t *testing.T) {
 
 	assert.Equal(t, decoded.AsNode().Pos(), 0)
 	assert.Equal(t, decoded.AsNode().End(), len(code))
+}
+
+func TestDecodeNodes_RawNodeLists(t *testing.T) {
+	t.Parallel()
+	for _, kind := range []ast.Kind{ast.KindSyntaxList, ast.KindJSDocTypeLiteral} {
+		for _, count := range []int{0, 1, 2} {
+			t.Run(kind.String()+string(rune('0'+count)), func(t *testing.T) {
+				t.Parallel()
+				factory := ast.NewNodeFactory(ast.NodeFactoryHooks{})
+				children := make([]*ast.Node, 0, count)
+				for i := range count {
+					name := factory.NewIdentifier(string(rune('a' + i)))
+					if kind == ast.KindJSDocTypeLiteral {
+						name = factory.NewJSDocParameterOrPropertyTag(ast.KindJSDocPropertyTag, factory.NewIdentifier("property"), name, false, nil, true, nil)
+					}
+					children = append(children, name)
+				}
+				var node *ast.Node
+				if kind == ast.KindSyntaxList {
+					node = factory.NewSyntaxList(children)
+				} else {
+					node = factory.NewJSDocTypeLiteral(children, true)
+				}
+				buf, _, err := encoder.EncodeNode(node, nil)
+				assert.NilError(t, err)
+				decoded, err := encoder.DecodeNodes(buf)
+				assert.NilError(t, err)
+				var decodedChildren []*ast.Node
+				if kind == ast.KindSyntaxList {
+					decodedChildren = decoded.AsSyntaxList().Children
+				} else {
+					decodedChildren = decoded.AsJSDocTypeLiteral().JSDocPropertyTags
+					assert.Assert(t, decoded.AsJSDocTypeLiteral().IsArrayType)
+				}
+				assert.Equal(t, len(decodedChildren), count)
+				for i, child := range decodedChildren {
+					if kind == ast.KindJSDocTypeLiteral {
+						child = child.Name()
+					}
+					assert.Equal(t, child.Text(), string(rune('a'+i)))
+				}
+				reencoded, _, err := encoder.EncodeNode(decoded, nil)
+				assert.NilError(t, err)
+				assert.DeepEqual(t, reencoded, buf)
+			})
+		}
+	}
 }
 
 func TestDecodeSourceFile_ClassDeclaration(t *testing.T) {
@@ -575,14 +622,36 @@ func TestDecodeSourceFile_PostfixDecrement(t *testing.T) {
 	assert.Equal(t, postfix.Operator, ast.KindMinusMinusToken)
 }
 
+func TestDecodeNodes_JSDocParameterTag(t *testing.T) {
+	t.Parallel()
+	sf := parseSourceFile("/**\n * @param {string} a\n * @param b {number}\n */\nfunction f(a, b) {}")
+	tags := sf.Statements.Nodes[0].JSDoc(sf)[0].AsJSDoc().Tags.Nodes
+	assert.Equal(t, len(tags), 2)
+
+	for i, tag := range tags {
+		buf, _, err := encoder.EncodeNode(tag, sf)
+		assert.NilError(t, err)
+		decoded, err := encoder.DecodeNodes(buf)
+		assert.NilError(t, err)
+
+		original := tag.AsJSDocParameterOrPropertyTag()
+		param := decoded.AsJSDocParameterOrPropertyTag()
+		assert.Equal(t, param.IsNameFirst, i == 1)
+		assert.Equal(t, param.TagName.Text(), "param")
+		assert.Equal(t, param.Name().Text(), original.Name().Text())
+		assert.Equal(t, param.TypeExpression.Kind, ast.KindJSDocTypeExpression)
+		assert.Equal(t, param.TypeExpression.Type().Kind, original.TypeExpression.Type().Kind)
+	}
+}
+
 func BenchmarkDecodeSourceFile(b *testing.B) {
 	filePath := filepath.Join(repo.TestDataPath(), "fixtures/compiler/checker.ts")
 	fileContent, err := os.ReadFile(filePath)
 	assert.NilError(b, err)
 	code := string(fileContent)
 	sourceFile := parser.ParseSourceFile(ast.SourceFileParseOptions{
-		FileName:	"/checker.ts",
-		PathKey:	"/checker.ts",
+		FileName: "/checker.ts",
+		PathKey:  "/checker.ts",
 	}, code, core.ScriptKindTS)
 
 	buf, _, err := encoder.EncodeSourceFile(sourceFile)
@@ -591,8 +660,8 @@ func BenchmarkDecodeSourceFile(b *testing.B) {
 	b.Run("parse", func(b *testing.B) {
 		for b.Loop() {
 			parser.ParseSourceFile(ast.SourceFileParseOptions{
-				FileName:	"/checker.ts",
-				PathKey:	"/checker.ts",
+				FileName: "/checker.ts",
+				PathKey:  "/checker.ts",
 			}, code, core.ScriptKindTS)
 		}
 	})

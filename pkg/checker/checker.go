@@ -38,17 +38,17 @@ import (
 type CheckMode uint32
 
 const (
-	CheckModeNormal			CheckMode	= 0		// Normal type checking
-	CheckModeContextual		CheckMode	= 1 << 0	// Explicitly assigned contextual type, therefore not cacheable
-	CheckModeInferential		CheckMode	= 1 << 1	// Inferential typing
-	CheckModeSkipContextSensitive	CheckMode	= 1 << 2	// Skip context sensitive function expressions
-	CheckModeSkipGenericFunctions	CheckMode	= 1 << 3	// Skip single signature generic functions
-	CheckModeIsForSignatureHelp	CheckMode	= 1 << 4	// Call resolution for purposes of signature help
-	CheckModeRestBindingElement	CheckMode	= 1 << 5	// Checking a type that is going to be used to determine the type of a rest binding element
+	CheckModeNormal               CheckMode = 0      // Normal type checking
+	CheckModeContextual           CheckMode = 1 << 0 // Explicitly assigned contextual type, therefore not cacheable
+	CheckModeInferential          CheckMode = 1 << 1 // Inferential typing
+	CheckModeSkipContextSensitive CheckMode = 1 << 2 // Skip context sensitive function expressions
+	CheckModeSkipGenericFunctions CheckMode = 1 << 3 // Skip single signature generic functions
+	CheckModeIsForSignatureHelp   CheckMode = 1 << 4 // Call resolution for purposes of signature help
+	CheckModeRestBindingElement   CheckMode = 1 << 5 // Checking a type that is going to be used to determine the type of a rest binding element
 	//   e.g. in `const { a, ...rest } = foo`, when checking the type of `foo` to determine the type of `rest`,
 	//   we need to preserve generic types instead of substituting them for constraints
-	CheckModeTypeOnly	CheckMode	= 1 << 6	// Called from getTypeOfExpression, diagnostics may be omitted
-	CheckModeForceTuple	CheckMode	= 1 << 7
+	CheckModeTypeOnly   CheckMode = 1 << 6 // Called from getTypeOfExpression, diagnostics may be omitted
+	CheckModeForceTuple CheckMode = 1 << 7
 )
 
 type TypeSystemEntity any
@@ -56,7 +56,7 @@ type TypeSystemEntity any
 type TypeSystemPropertyName int32
 
 const (
-	TypeSystemPropertyNameType	TypeSystemPropertyName	= iota
+	TypeSystemPropertyNameType TypeSystemPropertyName = iota
 	TypeSystemPropertyNameResolvedBaseConstructorType
 	TypeSystemPropertyNameDeclaredType
 	TypeSystemPropertyNameResolvedReturnType
@@ -69,24 +69,24 @@ const (
 )
 
 type TypeResolution struct {
-	target		TypeSystemEntity
-	propertyName	TypeSystemPropertyName
-	result		bool
+	target       TypeSystemEntity
+	propertyName TypeSystemPropertyName
+	result       bool
 }
 
 // ContextualInfo
 
 type ContextualInfo struct {
-	node	*ast.Node
-	t	*Type
-	isCache	bool
+	node    *ast.Node
+	t       *Type
+	isCache bool
 }
 
 // InferenceContextInfo
 
 type InferenceContextInfo struct {
-	node	*ast.Node
-	context	*InferenceContext
+	node    *ast.Node
+	context *InferenceContext
 }
 
 // WideningKind
@@ -94,7 +94,7 @@ type InferenceContextInfo struct {
 type WideningKind int32
 
 const (
-	WideningKindNormal	WideningKind	= iota
+	WideningKindNormal WideningKind = iota
 	WideningKindFunctionReturn
 	WideningKindGeneratorNext
 	WideningKindGeneratorYield
@@ -103,15 +103,15 @@ const (
 // EnumLiteralKey
 
 type EnumLiteralKey struct {
-	enumSymbol	*ast.Symbol
-	value		any
+	enumSymbol *ast.Symbol
+	value      any
 }
 
 // EnumRelationKey
 
 type EnumRelationKey struct {
-	sourceId	ast.SymbolId
-	targetId	ast.SymbolId
+	sourceId ast.SymbolId
+	targetId ast.SymbolId
 }
 
 // TypeCacheKind
@@ -119,7 +119,7 @@ type EnumRelationKey struct {
 type CachedTypeKind int32
 
 const (
-	CachedTypeKindLiteralUnionBaseType	CachedTypeKind	= iota
+	CachedTypeKindLiteralUnionBaseType CachedTypeKind = iota
 	CachedTypeKindIndexType
 	CachedTypeKindStringIndexType
 	CachedTypeKindEquivalentBaseType
@@ -141,6 +141,7 @@ const (
 	CachedTypeKindDecoratorContextStatic
 	CachedTypeKindDecoratorContextPrivate
 	CachedTypeKindDecoratorContextPrivateStatic
+	CachedTypeKindNonDistributedConditionalType
 	CachedTypeKindSimplifiedConditionalTypeForReading
 	CachedTypeKindSimplifiedConditionalTypeForWriting
 )
@@ -148,119 +149,119 @@ const (
 // CachedTypeKey
 
 type CachedTypeKey struct {
-	kind	CachedTypeKind
-	typeId	TypeId
+	kind   CachedTypeKind
+	typeId TypeId
 }
 
 // NarrowedTypeKey
 
 type NarrowedTypeKey struct {
-	t		*Type
-	candidate	*Type
-	assumeTrue	bool
-	checkDerived	bool
+	t            *Type
+	candidate    *Type
+	assumeTrue   bool
+	checkDerived bool
 }
 
 // UnionOfUnionKey
 
 type UnionOfUnionKey struct {
-	id1	TypeId
-	id2	TypeId
-	r	UnionReduction
-	a	CacheHashKey
+	id1 TypeId
+	id2 TypeId
+	r   UnionReduction
+	a   CacheHashKey
 }
 
 // CachedSignatureKey
 
 type CachedSignatureKey struct {
-	sig	*Signature
-	key	CacheHashKey	// Type list key or one of the special keys below
+	sig *Signature
+	key CacheHashKey // Type list key or one of the special keys below
 }
 
 var (
-	SignatureKeyErased	= CacheHashKey(xxh3.HashString128("-"))
-	SignatureKeyCanonical	= CacheHashKey(xxh3.HashString128("*"))
-	SignatureKeyBase	= CacheHashKey(xxh3.HashString128("#"))
-	SignatureKeyInner	= CacheHashKey(xxh3.HashString128("<"))
-	SignatureKeyOuter	= CacheHashKey(xxh3.HashString128(">"))
+	SignatureKeyErased    = CacheHashKey(xxh3.HashString128("-"))
+	SignatureKeyCanonical = CacheHashKey(xxh3.HashString128("*"))
+	SignatureKeyBase      = CacheHashKey(xxh3.HashString128("#"))
+	SignatureKeyInner     = CacheHashKey(xxh3.HashString128("<"))
+	SignatureKeyOuter     = CacheHashKey(xxh3.HashString128(">"))
 )
 
 // StringMappingKey
 
 type StringMappingKey struct {
-	s	*ast.Symbol
-	t	*Type
+	s *ast.Symbol
+	t *Type
 }
 
 // AssignmentReducedKey
 
 type AssignmentReducedKey struct {
-	id1	TypeId
-	id2	TypeId
+	id1 TypeId
+	id2 TypeId
 }
 
 // DiscriminatedContextualTypeKey
 
 type DiscriminatedContextualTypeKey struct {
-	nodeId	ast.NodeId
-	typeId	TypeId
+	nodeId ast.NodeId
+	typeId TypeId
 }
 
 // InstantiationExpressionKey
 
 type InstantiationExpressionKey struct {
-	nodeId	ast.NodeId
-	typeId	TypeId
+	nodeId ast.NodeId
+	typeId TypeId
 }
 
 // SubstitutionTypeKey
 
 type SubstitutionTypeKey struct {
-	baseId		TypeId
-	constraintId	TypeId
+	baseId       TypeId
+	constraintId TypeId
 }
 
 // ReverseMappedTypeKey
 
 type ReverseMappedTypeKey struct {
-	sourceId	TypeId
-	targetId	TypeId
-	constraintId	TypeId
+	sourceId     TypeId
+	targetId     TypeId
+	constraintId TypeId
 }
 
 // IterationTypesKey
 
 type IterationTypesKey struct {
-	typeId	TypeId
-	use	IterationUse
+	typeId TypeId
+	use    IterationUse
 }
 
 // PropertiesTypesKey
 
 type PropertiesTypesKey struct {
-	typeId		TypeId
-	include		TypeFlags
-	includeOrigin	bool
+	typeId        TypeId
+	include       TypeFlags
+	includeOrigin bool
 }
 
 // NonExistentPropertyKey
 
 type NonExistentPropertyKey struct {
-	propNode	*ast.Node
-	containingType	*Type
-	isUncheckedJS	bool
+	propNode       *ast.Node
+	containingType *Type
+	isUncheckedJS  bool
 }
 
 // FlowLoopKey
 
 type FlowLoopKey struct {
-	flowNode	*ast.FlowNode
-	refKey		CacheHashKey
+	flowNode *ast.FlowNode
+	refKey   CacheHashKey
 }
 
 type FlowLoopInfo struct {
-	key	FlowLoopKey
-	types	[]*Type
+	key   FlowLoopKey
+	types []*Type
 }
 
 // InferenceFlags
@@ -268,85 +269,85 @@ type FlowLoopInfo struct {
 type InferenceFlags uint32
 
 const (
-	InferenceFlagsNone			InferenceFlags	= 0		// No special inference behaviors
-	InferenceFlagsNoDefault			InferenceFlags	= 1 << 0	// Infer silentNeverType for no inferences (otherwise anyType or unknownType)
-	InferenceFlagsAnyDefault		InferenceFlags	= 1 << 1	// Infer anyType (in JS files) for no inferences (otherwise unknownType)
-	InferenceFlagsSkippedGenericFunction	InferenceFlags	= 1 << 2	// A generic function was skipped during inference
-	InferenceFlagsNoConstraintChecks	InferenceFlags	= 1 << 3
+	InferenceFlagsNone                   InferenceFlags = 0      // No special inference behaviors
+	InferenceFlagsNoDefault              InferenceFlags = 1 << 0 // Infer silentNeverType for no inferences (otherwise anyType or unknownType)
+	InferenceFlagsAnyDefault             InferenceFlags = 1 << 1 // Infer anyType (in JS files) for no inferences (otherwise unknownType)
+	InferenceFlagsSkippedGenericFunction InferenceFlags = 1 << 2 // A generic function was skipped during inference
+	InferenceFlagsNoConstraintChecks     InferenceFlags = 1 << 3
 )
 
 // InferenceContext
 
 type InferenceContext struct {
-	inferences			[]*InferenceInfo	// Inferences made for each type parameter
-	signature			*Signature		// Generic signature for which inferences are made (if any)
-	flags				InferenceFlags		// Inference flags
-	compareTypes			TypeComparer		// Type comparer function
-	mapper				*TypeMapper		// Mapper that fixes inferences
-	nonFixingMapper			*TypeMapper		// Mapper that doesn't fix inferences
-	returnMapper			*TypeMapper		// Type mapper for inferences from return types (if any)
-	outerReturnMapper		*TypeMapper		// Type mapper for inferences from return types of outer function (if any)
-	inferredTypeParameters		[]*Type			// Inferred type parameters for function result
-	intraExpressionInferenceSites	[]IntraExpressionInferenceSite
-	mapperStorage			[2]InferenceTypeMapper
+	inferences                    []*InferenceInfo // Inferences made for each type parameter
+	signature                     *Signature       // Generic signature for which inferences are made (if any)
+	flags                         InferenceFlags   // Inference flags
+	compareTypes                  TypeComparer     // Type comparer function
+	mapper                        *TypeMapper      // Mapper that fixes inferences
+	nonFixingMapper               *TypeMapper      // Mapper that doesn't fix inferences
+	returnMapper                  *TypeMapper      // Type mapper for inferences from return types (if any)
+	outerReturnMapper             *TypeMapper      // Type mapper for inferences from return types of outer function (if any)
+	inferredTypeParameters        []*Type          // Inferred type parameters for function result
+	intraExpressionInferenceSites []IntraExpressionInferenceSite
+	mapperStorage                 [2]InferenceTypeMapper
 }
 
 type InferenceInfo struct {
-	typeParameter		*Type			// Type parameter for which inferences are being made
-	candidates		[]*Type			// Candidates in covariant positions in decreasing depth order
-	contraCandidates	[]*Type			// Candidates in contravariant positions
-	inferredType		*Type			// Cache for resolved inferred type
-	priority		InferencePriority	// Priority of current inference set
-	topLevel		bool			// True if all inferences are to top level occurrences
-	isFixed			bool			// True if inferences are fixed
-	impliedArity		int			// Implied arity (or -1)
+	typeParameter    *Type             // Type parameter for which inferences are being made
+	candidates       []*Type           // Candidates in covariant positions in decreasing depth order
+	contraCandidates []*Type           // Candidates in contravariant positions
+	inferredType     *Type             // Cache for resolved inferred type
+	priority         InferencePriority // Priority of current inference set
+	topLevel         bool              // True if all inferences are to top level occurrences
+	isFixed          bool              // True if inferences are fixed
+	impliedArity     int               // Implied arity (or -1)
 }
 
 type InferencePriority int32
 
 const (
-	InferencePriorityNone				InferencePriority	= 0
-	InferencePriorityNakedTypeVariable		InferencePriority	= 1 << 0	// Naked type variable in union or intersection type
-	InferencePrioritySpeculativeTuple		InferencePriority	= 1 << 1	// Speculative tuple inference
-	InferencePrioritySubstituteSource		InferencePriority	= 1 << 2	// Source of inference originated within a substitution type's substitute
-	InferencePriorityHomomorphicMappedType		InferencePriority	= 1 << 3	// Reverse inference for homomorphic mapped type
-	InferencePriorityPartialHomomorphicMappedType	InferencePriority	= 1 << 4	// Partial reverse inference for homomorphic mapped type
-	InferencePriorityMappedTypeConstraint		InferencePriority	= 1 << 5	// Reverse inference for mapped type
-	InferencePriorityContravariantConditional	InferencePriority	= 1 << 6	// Conditional type in contravariant position
-	InferencePriorityReturnType			InferencePriority	= 1 << 7	// Inference made from return type of generic function
-	InferencePriorityLiteralKeyof			InferencePriority	= 1 << 8	// Inference made from a string literal to a keyof T
-	InferencePriorityNoConstraints			InferencePriority	= 1 << 9	// Don't infer from constraints of instantiable types
-	InferencePriorityAlwaysStrict			InferencePriority	= 1 << 10	// Always use strict rules for contravariant inferences
-	InferencePriorityMaxValue			InferencePriority	= 1 << 11	// Seed for inference priority tracking
-	InferencePriorityCircularity			InferencePriority	= -1		// Inference circularity (value less than all other priorities)
+	InferencePriorityNone                         InferencePriority = 0
+	InferencePriorityNakedTypeVariable            InferencePriority = 1 << 0  // Naked type variable in union or intersection type
+	InferencePrioritySpeculativeTuple             InferencePriority = 1 << 1  // Speculative tuple inference
+	InferencePrioritySubstituteSource             InferencePriority = 1 << 2  // Source of inference originated within a substitution type's substitute
+	InferencePriorityHomomorphicMappedType        InferencePriority = 1 << 3  // Reverse inference for homomorphic mapped type
+	InferencePriorityPartialHomomorphicMappedType InferencePriority = 1 << 4  // Partial reverse inference for homomorphic mapped type
+	InferencePriorityMappedTypeConstraint         InferencePriority = 1 << 5  // Reverse inference for mapped type
+	InferencePriorityContravariantConditional     InferencePriority = 1 << 6  // Conditional type in contravariant position
+	InferencePriorityReturnType                   InferencePriority = 1 << 7  // Inference made from return type of generic function
+	InferencePriorityLiteralKeyof                 InferencePriority = 1 << 8  // Inference made from a string literal to a keyof T
+	InferencePriorityNoConstraints                InferencePriority = 1 << 9  // Don't infer from constraints of instantiable types
+	InferencePriorityAlwaysStrict                 InferencePriority = 1 << 10 // Always use strict rules for contravariant inferences
+	InferencePriorityMaxValue                     InferencePriority = 1 << 11 // Seed for inference priority tracking
+	InferencePriorityCircularity                  InferencePriority = -1      // Inference circularity (value less than all other priorities)
 
-	InferencePriorityPriorityImpliesCombination	= InferencePriorityReturnType | InferencePriorityMappedTypeConstraint | InferencePriorityLiteralKeyof	// These priorities imply that the resulting type should be a combination of all candidates
+	InferencePriorityPriorityImpliesCombination = InferencePriorityReturnType | InferencePriorityMappedTypeConstraint | InferencePriorityLiteralKeyof // These priorities imply that the resulting type should be a combination of all candidates
 )
 
 type IntraExpressionInferenceSite struct {
-	node	*ast.Node
-	t	*Type
+	node *ast.Node
+	t    *Type
 }
 
 type DeclarationMeaning uint32
 
 const (
-	DeclarationMeaningGetAccessor	DeclarationMeaning	= 1 << iota
+	DeclarationMeaningGetAccessor DeclarationMeaning = 1 << iota
 	DeclarationMeaningSetAccessor
 	DeclarationMeaningPropertyAssignment
 	DeclarationMeaningMethod
 	DeclarationMeaningPrivateStatic
-	DeclarationMeaningGetOrSetAccessor		= DeclarationMeaningGetAccessor | DeclarationMeaningSetAccessor
-	DeclarationMeaningPropertyAssignmentOrMethod	= DeclarationMeaningPropertyAssignment | DeclarationMeaningMethod
+	DeclarationMeaningGetOrSetAccessor           = DeclarationMeaningGetAccessor | DeclarationMeaningSetAccessor
+	DeclarationMeaningPropertyAssignmentOrMethod = DeclarationMeaningPropertyAssignment | DeclarationMeaningMethod
 )
 
 type DeclarationSpaces int32
 
 const (
-	DeclarationSpacesNone			DeclarationSpaces	= 0
-	DeclarationSpacesExportValue		DeclarationSpaces	= 1 << 0
-	DeclarationSpacesExportType		DeclarationSpaces	= 1 << 1
-	DeclarationSpacesExportNamespace	DeclarationSpaces	= 1 << 2
+	DeclarationSpacesNone            DeclarationSpaces = 0
+	DeclarationSpacesExportValue     DeclarationSpaces = 1 << 0
+	DeclarationSpacesExportType      DeclarationSpaces = 1 << 1
+	DeclarationSpacesExportNamespace DeclarationSpaces = 1 << 2
 )
 
 // IntrinsicTypeKind
@@ -354,7 +355,7 @@ const (
 type IntrinsicTypeKind int32
 
 const (
-	IntrinsicTypeKindUnknown	IntrinsicTypeKind	= iota
+	IntrinsicTypeKindUnknown IntrinsicTypeKind = iota
 	IntrinsicTypeKindUppercase
 	IntrinsicTypeKindLowercase
 	IntrinsicTypeKindCapitalize
@@ -363,26 +364,26 @@ const (
 )
 
 var intrinsicTypeKinds = map[string]IntrinsicTypeKind{
-	"Uppercase":	IntrinsicTypeKindUppercase,
-	"Lowercase":	IntrinsicTypeKindLowercase,
-	"Capitalize":	IntrinsicTypeKindCapitalize,
-	"Uncapitalize":	IntrinsicTypeKindUncapitalize,
-	"NoInfer":	IntrinsicTypeKindNoInfer,
+	"Uppercase":    IntrinsicTypeKindUppercase,
+	"Lowercase":    IntrinsicTypeKindLowercase,
+	"Capitalize":   IntrinsicTypeKindCapitalize,
+	"Uncapitalize": IntrinsicTypeKindUncapitalize,
+	"NoInfer":      IntrinsicTypeKindNoInfer,
 }
 
 type MappedTypeModifiers uint32
 
 const (
-	MappedTypeModifiersIncludeReadonly	MappedTypeModifiers	= 1 << 0
-	MappedTypeModifiersExcludeReadonly	MappedTypeModifiers	= 1 << 1
-	MappedTypeModifiersIncludeOptional	MappedTypeModifiers	= 1 << 2
-	MappedTypeModifiersExcludeOptional	MappedTypeModifiers	= 1 << 3
+	MappedTypeModifiersIncludeReadonly MappedTypeModifiers = 1 << 0
+	MappedTypeModifiersExcludeReadonly MappedTypeModifiers = 1 << 1
+	MappedTypeModifiersIncludeOptional MappedTypeModifiers = 1 << 2
+	MappedTypeModifiersExcludeOptional MappedTypeModifiers = 1 << 3
 )
 
 type MappedTypeNameTypeKind int32
 
 const (
-	MappedTypeNameTypeKindNone	MappedTypeNameTypeKind	= iota
+	MappedTypeNameTypeKindNone MappedTypeNameTypeKind = iota
 	MappedTypeNameTypeKindFiltering
 	MappedTypeNameTypeKindRemapping
 )
@@ -390,7 +391,7 @@ const (
 type ReferenceHint int32
 
 const (
-	ReferenceHintUnspecified	ReferenceHint	= iota
+	ReferenceHintUnspecified ReferenceHint = iota
 	ReferenceHintIdentifier
 	ReferenceHintProperty
 	ReferenceHintExportAssignment
@@ -403,161 +404,161 @@ const (
 type TypeFacts uint32
 
 const (
-	TypeFactsNone			TypeFacts	= 0
-	TypeFactsTypeofEQString		TypeFacts	= 1 << 0
-	TypeFactsTypeofEQNumber		TypeFacts	= 1 << 1
-	TypeFactsTypeofEQBigInt		TypeFacts	= 1 << 2
-	TypeFactsTypeofEQBoolean	TypeFacts	= 1 << 3
-	TypeFactsTypeofEQSymbol		TypeFacts	= 1 << 4
-	TypeFactsTypeofEQObject		TypeFacts	= 1 << 5
-	TypeFactsTypeofEQFunction	TypeFacts	= 1 << 6
-	TypeFactsTypeofEQHostObject	TypeFacts	= 1 << 7
-	TypeFactsTypeofNEString		TypeFacts	= 1 << 8
-	TypeFactsTypeofNENumber		TypeFacts	= 1 << 9
-	TypeFactsTypeofNEBigInt		TypeFacts	= 1 << 10
-	TypeFactsTypeofNEBoolean	TypeFacts	= 1 << 11
-	TypeFactsTypeofNESymbol		TypeFacts	= 1 << 12
-	TypeFactsTypeofNEObject		TypeFacts	= 1 << 13
-	TypeFactsTypeofNEFunction	TypeFacts	= 1 << 14
-	TypeFactsTypeofNEHostObject	TypeFacts	= 1 << 15
-	TypeFactsEQUndefined		TypeFacts	= 1 << 16
-	TypeFactsEQNull			TypeFacts	= 1 << 17
-	TypeFactsEQUndefinedOrNull	TypeFacts	= 1 << 18
-	TypeFactsNEUndefined		TypeFacts	= 1 << 19
-	TypeFactsNENull			TypeFacts	= 1 << 20
-	TypeFactsNEUndefinedOrNull	TypeFacts	= 1 << 21
-	TypeFactsTruthy			TypeFacts	= 1 << 22
-	TypeFactsFalsy			TypeFacts	= 1 << 23
-	TypeFactsIsUndefined		TypeFacts	= 1 << 24
-	TypeFactsIsNull			TypeFacts	= 1 << 25
-	TypeFactsIsUndefinedOrNull	TypeFacts	= TypeFactsIsUndefined | TypeFactsIsNull
-	TypeFactsAll			TypeFacts	= (1 << 27) - 1
+	TypeFactsNone               TypeFacts = 0
+	TypeFactsTypeofEQString     TypeFacts = 1 << 0
+	TypeFactsTypeofEQNumber     TypeFacts = 1 << 1
+	TypeFactsTypeofEQBigInt     TypeFacts = 1 << 2
+	TypeFactsTypeofEQBoolean    TypeFacts = 1 << 3
+	TypeFactsTypeofEQSymbol     TypeFacts = 1 << 4
+	TypeFactsTypeofEQObject     TypeFacts = 1 << 5
+	TypeFactsTypeofEQFunction   TypeFacts = 1 << 6
+	TypeFactsTypeofEQHostObject TypeFacts = 1 << 7
+	TypeFactsTypeofNEString     TypeFacts = 1 << 8
+	TypeFactsTypeofNENumber     TypeFacts = 1 << 9
+	TypeFactsTypeofNEBigInt     TypeFacts = 1 << 10
+	TypeFactsTypeofNEBoolean    TypeFacts = 1 << 11
+	TypeFactsTypeofNESymbol     TypeFacts = 1 << 12
+	TypeFactsTypeofNEObject     TypeFacts = 1 << 13
+	TypeFactsTypeofNEFunction   TypeFacts = 1 << 14
+	TypeFactsTypeofNEHostObject TypeFacts = 1 << 15
+	TypeFactsEQUndefined        TypeFacts = 1 << 16
+	TypeFactsEQNull             TypeFacts = 1 << 17
+	TypeFactsEQUndefinedOrNull  TypeFacts = 1 << 18
+	TypeFactsNEUndefined        TypeFacts = 1 << 19
+	TypeFactsNENull             TypeFacts = 1 << 20
+	TypeFactsNEUndefinedOrNull  TypeFacts = 1 << 21
+	TypeFactsTruthy             TypeFacts = 1 << 22
+	TypeFactsFalsy              TypeFacts = 1 << 23
+	TypeFactsIsUndefined        TypeFacts = 1 << 24
+	TypeFactsIsNull             TypeFacts = 1 << 25
+	TypeFactsIsUndefinedOrNull  TypeFacts = TypeFactsIsUndefined | TypeFactsIsNull
+	TypeFactsAll                TypeFacts = (1 << 27) - 1
 	// The following members encode facts about particular kinds of types for use in the getTypeFacts function.
 	// The presence of a particular fact means that the given test is true for some (and possibly all) values
 	// of that kind of type.
-	TypeFactsBaseStringStrictFacts		TypeFacts	= TypeFactsTypeofEQString | TypeFactsTypeofNENumber | TypeFactsTypeofNEBigInt | TypeFactsTypeofNEBoolean | TypeFactsTypeofNESymbol | TypeFactsTypeofNEObject | TypeFactsTypeofNEFunction | TypeFactsTypeofNEHostObject | TypeFactsNEUndefined | TypeFactsNENull | TypeFactsNEUndefinedOrNull
-	TypeFactsBaseStringFacts		TypeFacts	= TypeFactsBaseStringStrictFacts | TypeFactsEQUndefined | TypeFactsEQNull | TypeFactsEQUndefinedOrNull | TypeFactsFalsy
-	TypeFactsStringStrictFacts		TypeFacts	= TypeFactsBaseStringStrictFacts | TypeFactsTruthy | TypeFactsFalsy
-	TypeFactsStringFacts			TypeFacts	= TypeFactsBaseStringFacts | TypeFactsTruthy
-	TypeFactsEmptyStringStrictFacts		TypeFacts	= TypeFactsBaseStringStrictFacts | TypeFactsFalsy
-	TypeFactsEmptyStringFacts		TypeFacts	= TypeFactsBaseStringFacts
-	TypeFactsNonEmptyStringStrictFacts	TypeFacts	= TypeFactsBaseStringStrictFacts | TypeFactsTruthy
-	TypeFactsNonEmptyStringFacts		TypeFacts	= TypeFactsBaseStringFacts | TypeFactsTruthy
-	TypeFactsBaseNumberStrictFacts		TypeFacts	= TypeFactsTypeofEQNumber | TypeFactsTypeofNEString | TypeFactsTypeofNEBigInt | TypeFactsTypeofNEBoolean | TypeFactsTypeofNESymbol | TypeFactsTypeofNEObject | TypeFactsTypeofNEFunction | TypeFactsTypeofNEHostObject | TypeFactsNEUndefined | TypeFactsNENull | TypeFactsNEUndefinedOrNull
-	TypeFactsBaseNumberFacts		TypeFacts	= TypeFactsBaseNumberStrictFacts | TypeFactsEQUndefined | TypeFactsEQNull | TypeFactsEQUndefinedOrNull | TypeFactsFalsy
-	TypeFactsNumberStrictFacts		TypeFacts	= TypeFactsBaseNumberStrictFacts | TypeFactsTruthy | TypeFactsFalsy
-	TypeFactsNumberFacts			TypeFacts	= TypeFactsBaseNumberFacts | TypeFactsTruthy
-	TypeFactsZeroNumberStrictFacts		TypeFacts	= TypeFactsBaseNumberStrictFacts | TypeFactsFalsy
-	TypeFactsZeroNumberFacts		TypeFacts	= TypeFactsBaseNumberFacts
-	TypeFactsNonZeroNumberStrictFacts	TypeFacts	= TypeFactsBaseNumberStrictFacts | TypeFactsTruthy
-	TypeFactsNonZeroNumberFacts		TypeFacts	= TypeFactsBaseNumberFacts | TypeFactsTruthy
-	TypeFactsBaseBigIntStrictFacts		TypeFacts	= TypeFactsTypeofEQBigInt | TypeFactsTypeofNEString | TypeFactsTypeofNENumber | TypeFactsTypeofNEBoolean | TypeFactsTypeofNESymbol | TypeFactsTypeofNEObject | TypeFactsTypeofNEFunction | TypeFactsTypeofNEHostObject | TypeFactsNEUndefined | TypeFactsNENull | TypeFactsNEUndefinedOrNull
-	TypeFactsBaseBigIntFacts		TypeFacts	= TypeFactsBaseBigIntStrictFacts | TypeFactsEQUndefined | TypeFactsEQNull | TypeFactsEQUndefinedOrNull | TypeFactsFalsy
-	TypeFactsBigIntStrictFacts		TypeFacts	= TypeFactsBaseBigIntStrictFacts | TypeFactsTruthy | TypeFactsFalsy
-	TypeFactsBigIntFacts			TypeFacts	= TypeFactsBaseBigIntFacts | TypeFactsTruthy
-	TypeFactsZeroBigIntStrictFacts		TypeFacts	= TypeFactsBaseBigIntStrictFacts | TypeFactsFalsy
-	TypeFactsZeroBigIntFacts		TypeFacts	= TypeFactsBaseBigIntFacts
-	TypeFactsNonZeroBigIntStrictFacts	TypeFacts	= TypeFactsBaseBigIntStrictFacts | TypeFactsTruthy
-	TypeFactsNonZeroBigIntFacts		TypeFacts	= TypeFactsBaseBigIntFacts | TypeFactsTruthy
-	TypeFactsBaseBooleanStrictFacts		TypeFacts	= TypeFactsTypeofEQBoolean | TypeFactsTypeofNEString | TypeFactsTypeofNENumber | TypeFactsTypeofNEBigInt | TypeFactsTypeofNESymbol | TypeFactsTypeofNEObject | TypeFactsTypeofNEFunction | TypeFactsTypeofNEHostObject | TypeFactsNEUndefined | TypeFactsNENull | TypeFactsNEUndefinedOrNull
-	TypeFactsBaseBooleanFacts		TypeFacts	= TypeFactsBaseBooleanStrictFacts | TypeFactsEQUndefined | TypeFactsEQNull | TypeFactsEQUndefinedOrNull | TypeFactsFalsy
-	TypeFactsBooleanStrictFacts		TypeFacts	= TypeFactsBaseBooleanStrictFacts | TypeFactsTruthy | TypeFactsFalsy
-	TypeFactsBooleanFacts			TypeFacts	= TypeFactsBaseBooleanFacts | TypeFactsTruthy
-	TypeFactsFalseStrictFacts		TypeFacts	= TypeFactsBaseBooleanStrictFacts | TypeFactsFalsy
-	TypeFactsFalseFacts			TypeFacts	= TypeFactsBaseBooleanFacts
-	TypeFactsTrueStrictFacts		TypeFacts	= TypeFactsBaseBooleanStrictFacts | TypeFactsTruthy
-	TypeFactsTrueFacts			TypeFacts	= TypeFactsBaseBooleanFacts | TypeFactsTruthy
-	TypeFactsSymbolStrictFacts		TypeFacts	= TypeFactsTypeofEQSymbol | TypeFactsTypeofNEString | TypeFactsTypeofNENumber | TypeFactsTypeofNEBigInt | TypeFactsTypeofNEBoolean | TypeFactsTypeofNEObject | TypeFactsTypeofNEFunction | TypeFactsTypeofNEHostObject | TypeFactsNEUndefined | TypeFactsNENull | TypeFactsNEUndefinedOrNull | TypeFactsTruthy
-	TypeFactsSymbolFacts			TypeFacts	= TypeFactsSymbolStrictFacts | TypeFactsEQUndefined | TypeFactsEQNull | TypeFactsEQUndefinedOrNull | TypeFactsFalsy
-	TypeFactsObjectStrictFacts		TypeFacts	= TypeFactsTypeofEQObject | TypeFactsTypeofEQHostObject | TypeFactsTypeofNEString | TypeFactsTypeofNENumber | TypeFactsTypeofNEBigInt | TypeFactsTypeofNEBoolean | TypeFactsTypeofNESymbol | TypeFactsTypeofNEFunction | TypeFactsNEUndefined | TypeFactsNENull | TypeFactsNEUndefinedOrNull | TypeFactsTruthy
-	TypeFactsObjectFacts			TypeFacts	= TypeFactsObjectStrictFacts | TypeFactsEQUndefined | TypeFactsEQNull | TypeFactsEQUndefinedOrNull | TypeFactsFalsy
-	TypeFactsFunctionStrictFacts		TypeFacts	= TypeFactsTypeofEQFunction | TypeFactsTypeofEQHostObject | TypeFactsTypeofNEString | TypeFactsTypeofNENumber | TypeFactsTypeofNEBigInt | TypeFactsTypeofNEBoolean | TypeFactsTypeofNESymbol | TypeFactsTypeofNEObject | TypeFactsNEUndefined | TypeFactsNENull | TypeFactsNEUndefinedOrNull | TypeFactsTruthy
-	TypeFactsFunctionFacts			TypeFacts	= TypeFactsFunctionStrictFacts | TypeFactsEQUndefined | TypeFactsEQNull | TypeFactsEQUndefinedOrNull | TypeFactsFalsy
-	TypeFactsVoidFacts			TypeFacts	= TypeFactsTypeofNEString | TypeFactsTypeofNENumber | TypeFactsTypeofNEBigInt | TypeFactsTypeofNEBoolean | TypeFactsTypeofNESymbol | TypeFactsTypeofNEObject | TypeFactsTypeofNEFunction | TypeFactsTypeofNEHostObject | TypeFactsEQUndefined | TypeFactsEQUndefinedOrNull | TypeFactsNENull | TypeFactsFalsy
-	TypeFactsUndefinedFacts			TypeFacts	= TypeFactsTypeofNEString | TypeFactsTypeofNENumber | TypeFactsTypeofNEBigInt | TypeFactsTypeofNEBoolean | TypeFactsTypeofNESymbol | TypeFactsTypeofNEObject | TypeFactsTypeofNEFunction | TypeFactsTypeofNEHostObject | TypeFactsEQUndefined | TypeFactsEQUndefinedOrNull | TypeFactsNENull | TypeFactsFalsy | TypeFactsIsUndefined
-	TypeFactsNullFacts			TypeFacts	= TypeFactsTypeofEQObject | TypeFactsTypeofNEString | TypeFactsTypeofNENumber | TypeFactsTypeofNEBigInt | TypeFactsTypeofNEBoolean | TypeFactsTypeofNESymbol | TypeFactsTypeofNEFunction | TypeFactsTypeofNEHostObject | TypeFactsEQNull | TypeFactsEQUndefinedOrNull | TypeFactsNEUndefined | TypeFactsFalsy | TypeFactsIsNull
-	TypeFactsEmptyObjectStrictFacts		TypeFacts	= TypeFactsAll & ^(TypeFactsEQUndefined | TypeFactsEQNull | TypeFactsEQUndefinedOrNull | TypeFactsIsUndefinedOrNull)
-	TypeFactsEmptyObjectFacts		TypeFacts	= TypeFactsAll & ^TypeFactsIsUndefinedOrNull
-	TypeFactsUnknownFacts			TypeFacts	= TypeFactsAll & ^TypeFactsIsUndefinedOrNull
-	TypeFactsAllTypeofNE			TypeFacts	= TypeFactsTypeofNEString | TypeFactsTypeofNENumber | TypeFactsTypeofNEBigInt | TypeFactsTypeofNEBoolean | TypeFactsTypeofNESymbol | TypeFactsTypeofNEObject | TypeFactsTypeofNEFunction | TypeFactsNEUndefined
+	TypeFactsBaseStringStrictFacts     TypeFacts = TypeFactsTypeofEQString | TypeFactsTypeofNENumber | TypeFactsTypeofNEBigInt | TypeFactsTypeofNEBoolean | TypeFactsTypeofNESymbol | TypeFactsTypeofNEObject | TypeFactsTypeofNEFunction | TypeFactsTypeofNEHostObject | TypeFactsNEUndefined | TypeFactsNENull | TypeFactsNEUndefinedOrNull
+	TypeFactsBaseStringFacts           TypeFacts = TypeFactsBaseStringStrictFacts | TypeFactsEQUndefined | TypeFactsEQNull | TypeFactsEQUndefinedOrNull | TypeFactsFalsy
+	TypeFactsStringStrictFacts         TypeFacts = TypeFactsBaseStringStrictFacts | TypeFactsTruthy | TypeFactsFalsy
+	TypeFactsStringFacts               TypeFacts = TypeFactsBaseStringFacts | TypeFactsTruthy
+	TypeFactsEmptyStringStrictFacts    TypeFacts = TypeFactsBaseStringStrictFacts | TypeFactsFalsy
+	TypeFactsEmptyStringFacts          TypeFacts = TypeFactsBaseStringFacts
+	TypeFactsNonEmptyStringStrictFacts TypeFacts = TypeFactsBaseStringStrictFacts | TypeFactsTruthy
+	TypeFactsNonEmptyStringFacts       TypeFacts = TypeFactsBaseStringFacts | TypeFactsTruthy
+	TypeFactsBaseNumberStrictFacts     TypeFacts = TypeFactsTypeofEQNumber | TypeFactsTypeofNEString | TypeFactsTypeofNEBigInt | TypeFactsTypeofNEBoolean | TypeFactsTypeofNESymbol | TypeFactsTypeofNEObject | TypeFactsTypeofNEFunction | TypeFactsTypeofNEHostObject | TypeFactsNEUndefined | TypeFactsNENull | TypeFactsNEUndefinedOrNull
+	TypeFactsBaseNumberFacts           TypeFacts = TypeFactsBaseNumberStrictFacts | TypeFactsEQUndefined | TypeFactsEQNull | TypeFactsEQUndefinedOrNull | TypeFactsFalsy
+	TypeFactsNumberStrictFacts         TypeFacts = TypeFactsBaseNumberStrictFacts | TypeFactsTruthy | TypeFactsFalsy
+	TypeFactsNumberFacts               TypeFacts = TypeFactsBaseNumberFacts | TypeFactsTruthy
+	TypeFactsZeroNumberStrictFacts     TypeFacts = TypeFactsBaseNumberStrictFacts | TypeFactsFalsy
+	TypeFactsZeroNumberFacts           TypeFacts = TypeFactsBaseNumberFacts
+	TypeFactsNonZeroNumberStrictFacts  TypeFacts = TypeFactsBaseNumberStrictFacts | TypeFactsTruthy
+	TypeFactsNonZeroNumberFacts        TypeFacts = TypeFactsBaseNumberFacts | TypeFactsTruthy
+	TypeFactsBaseBigIntStrictFacts     TypeFacts = TypeFactsTypeofEQBigInt | TypeFactsTypeofNEString | TypeFactsTypeofNENumber | TypeFactsTypeofNEBoolean | TypeFactsTypeofNESymbol | TypeFactsTypeofNEObject | TypeFactsTypeofNEFunction | TypeFactsTypeofNEHostObject | TypeFactsNEUndefined | TypeFactsNENull | TypeFactsNEUndefinedOrNull
+	TypeFactsBaseBigIntFacts           TypeFacts = TypeFactsBaseBigIntStrictFacts | TypeFactsEQUndefined | TypeFactsEQNull | TypeFactsEQUndefinedOrNull | TypeFactsFalsy
+	TypeFactsBigIntStrictFacts         TypeFacts = TypeFactsBaseBigIntStrictFacts | TypeFactsTruthy | TypeFactsFalsy
+	TypeFactsBigIntFacts               TypeFacts = TypeFactsBaseBigIntFacts | TypeFactsTruthy
+	TypeFactsZeroBigIntStrictFacts     TypeFacts = TypeFactsBaseBigIntStrictFacts | TypeFactsFalsy
+	TypeFactsZeroBigIntFacts           TypeFacts = TypeFactsBaseBigIntFacts
+	TypeFactsNonZeroBigIntStrictFacts  TypeFacts = TypeFactsBaseBigIntStrictFacts | TypeFactsTruthy
+	TypeFactsNonZeroBigIntFacts        TypeFacts = TypeFactsBaseBigIntFacts | TypeFactsTruthy
+	TypeFactsBaseBooleanStrictFacts    TypeFacts = TypeFactsTypeofEQBoolean | TypeFactsTypeofNEString | TypeFactsTypeofNENumber | TypeFactsTypeofNEBigInt | TypeFactsTypeofNESymbol | TypeFactsTypeofNEObject | TypeFactsTypeofNEFunction | TypeFactsTypeofNEHostObject | TypeFactsNEUndefined | TypeFactsNENull | TypeFactsNEUndefinedOrNull
+	TypeFactsBaseBooleanFacts          TypeFacts = TypeFactsBaseBooleanStrictFacts | TypeFactsEQUndefined | TypeFactsEQNull | TypeFactsEQUndefinedOrNull | TypeFactsFalsy
+	TypeFactsBooleanStrictFacts        TypeFacts = TypeFactsBaseBooleanStrictFacts | TypeFactsTruthy | TypeFactsFalsy
+	TypeFactsBooleanFacts              TypeFacts = TypeFactsBaseBooleanFacts | TypeFactsTruthy
+	TypeFactsFalseStrictFacts          TypeFacts = TypeFactsBaseBooleanStrictFacts | TypeFactsFalsy
+	TypeFactsFalseFacts                TypeFacts = TypeFactsBaseBooleanFacts
+	TypeFactsTrueStrictFacts           TypeFacts = TypeFactsBaseBooleanStrictFacts | TypeFactsTruthy
+	TypeFactsTrueFacts                 TypeFacts = TypeFactsBaseBooleanFacts | TypeFactsTruthy
+	TypeFactsSymbolStrictFacts         TypeFacts = TypeFactsTypeofEQSymbol | TypeFactsTypeofNEString | TypeFactsTypeofNENumber | TypeFactsTypeofNEBigInt | TypeFactsTypeofNEBoolean | TypeFactsTypeofNEObject | TypeFactsTypeofNEFunction | TypeFactsTypeofNEHostObject | TypeFactsNEUndefined | TypeFactsNENull | TypeFactsNEUndefinedOrNull | TypeFactsTruthy
+	TypeFactsSymbolFacts               TypeFacts = TypeFactsSymbolStrictFacts | TypeFactsEQUndefined | TypeFactsEQNull | TypeFactsEQUndefinedOrNull | TypeFactsFalsy
+	TypeFactsObjectStrictFacts         TypeFacts = TypeFactsTypeofEQObject | TypeFactsTypeofEQHostObject | TypeFactsTypeofNEString | TypeFactsTypeofNENumber | TypeFactsTypeofNEBigInt | TypeFactsTypeofNEBoolean | TypeFactsTypeofNESymbol | TypeFactsTypeofNEFunction | TypeFactsNEUndefined | TypeFactsNENull | TypeFactsNEUndefinedOrNull | TypeFactsTruthy
+	TypeFactsObjectFacts               TypeFacts = TypeFactsObjectStrictFacts | TypeFactsEQUndefined | TypeFactsEQNull | TypeFactsEQUndefinedOrNull | TypeFactsFalsy
+	TypeFactsFunctionStrictFacts       TypeFacts = TypeFactsTypeofEQFunction | TypeFactsTypeofEQHostObject | TypeFactsTypeofNEString | TypeFactsTypeofNENumber | TypeFactsTypeofNEBigInt | TypeFactsTypeofNEBoolean | TypeFactsTypeofNESymbol | TypeFactsTypeofNEObject | TypeFactsNEUndefined | TypeFactsNENull | TypeFactsNEUndefinedOrNull | TypeFactsTruthy
+	TypeFactsFunctionFacts             TypeFacts = TypeFactsFunctionStrictFacts | TypeFactsEQUndefined | TypeFactsEQNull | TypeFactsEQUndefinedOrNull | TypeFactsFalsy
+	TypeFactsVoidFacts                 TypeFacts = TypeFactsTypeofNEString | TypeFactsTypeofNENumber | TypeFactsTypeofNEBigInt | TypeFactsTypeofNEBoolean | TypeFactsTypeofNESymbol | TypeFactsTypeofNEObject | TypeFactsTypeofNEFunction | TypeFactsTypeofNEHostObject | TypeFactsEQUndefined | TypeFactsEQUndefinedOrNull | TypeFactsNENull | TypeFactsFalsy
+	TypeFactsUndefinedFacts            TypeFacts = TypeFactsTypeofNEString | TypeFactsTypeofNENumber | TypeFactsTypeofNEBigInt | TypeFactsTypeofNEBoolean | TypeFactsTypeofNESymbol | TypeFactsTypeofNEObject | TypeFactsTypeofNEFunction | TypeFactsTypeofNEHostObject | TypeFactsEQUndefined | TypeFactsEQUndefinedOrNull | TypeFactsNENull | TypeFactsFalsy | TypeFactsIsUndefined
+	TypeFactsNullFacts                 TypeFacts = TypeFactsTypeofEQObject | TypeFactsTypeofNEString | TypeFactsTypeofNENumber | TypeFactsTypeofNEBigInt | TypeFactsTypeofNEBoolean | TypeFactsTypeofNESymbol | TypeFactsTypeofNEFunction | TypeFactsTypeofNEHostObject | TypeFactsEQNull | TypeFactsEQUndefinedOrNull | TypeFactsNEUndefined | TypeFactsFalsy | TypeFactsIsNull
+	TypeFactsEmptyObjectStrictFacts    TypeFacts = TypeFactsAll & ^(TypeFactsEQUndefined | TypeFactsEQNull | TypeFactsEQUndefinedOrNull | TypeFactsIsUndefinedOrNull)
+	TypeFactsEmptyObjectFacts          TypeFacts = TypeFactsAll & ^TypeFactsIsUndefinedOrNull
+	TypeFactsUnknownFacts              TypeFacts = TypeFactsAll & ^TypeFactsIsUndefinedOrNull
+	TypeFactsAllTypeofNE               TypeFacts = TypeFactsTypeofNEString | TypeFactsTypeofNENumber | TypeFactsTypeofNEBigInt | TypeFactsTypeofNEBoolean | TypeFactsTypeofNESymbol | TypeFactsTypeofNEObject | TypeFactsTypeofNEFunction | TypeFactsNEUndefined
 	// Masks
-	TypeFactsOrFactsMask	TypeFacts	= TypeFactsTypeofEQFunction | TypeFactsTypeofNEObject
-	TypeFactsAndFactsMask	TypeFacts	= TypeFactsAll & ^TypeFactsOrFactsMask
+	TypeFactsOrFactsMask  TypeFacts = TypeFactsTypeofEQFunction | TypeFactsTypeofNEObject
+	TypeFactsAndFactsMask TypeFacts = TypeFactsAll & ^TypeFactsOrFactsMask
 )
 
 type IterationUse uint32
 
 const (
-	IterationUseAllowsSyncIterablesFlag	IterationUse	= 1 << 0
-	IterationUseAllowsAsyncIterablesFlag	IterationUse	= 1 << 1
-	IterationUseAllowsStringInputFlag	IterationUse	= 1 << 2
-	IterationUseForOfFlag			IterationUse	= 1 << 3
-	IterationUseYieldStarFlag		IterationUse	= 1 << 4
-	IterationUseSpreadFlag			IterationUse	= 1 << 5
-	IterationUseDestructuringFlag		IterationUse	= 1 << 6
-	IterationUsePossiblyOutOfBounds		IterationUse	= 1 << 7
+	IterationUseAllowsSyncIterablesFlag  IterationUse = 1 << 0
+	IterationUseAllowsAsyncIterablesFlag IterationUse = 1 << 1
+	IterationUseAllowsStringInputFlag    IterationUse = 1 << 2
+	IterationUseForOfFlag                IterationUse = 1 << 3
+	IterationUseYieldStarFlag            IterationUse = 1 << 4
+	IterationUseSpreadFlag               IterationUse = 1 << 5
+	IterationUseDestructuringFlag        IterationUse = 1 << 6
+	IterationUsePossiblyOutOfBounds      IterationUse = 1 << 7
 	// Spread, Destructuring, Array element assignment
-	IterationUseElement			= IterationUseAllowsSyncIterablesFlag
-	IterationUseSpread			= IterationUseAllowsSyncIterablesFlag | IterationUseSpreadFlag
-	IterationUseDestructuring		= IterationUseAllowsSyncIterablesFlag | IterationUseDestructuringFlag
-	IterationUseForOf			= IterationUseAllowsSyncIterablesFlag | IterationUseAllowsStringInputFlag | IterationUseForOfFlag
-	IterationUseForAwaitOf			= IterationUseAllowsSyncIterablesFlag | IterationUseAllowsAsyncIterablesFlag | IterationUseAllowsStringInputFlag | IterationUseForOfFlag
-	IterationUseYieldStar			= IterationUseAllowsSyncIterablesFlag | IterationUseYieldStarFlag
-	IterationUseAsyncYieldStar		= IterationUseAllowsSyncIterablesFlag | IterationUseAllowsAsyncIterablesFlag | IterationUseYieldStarFlag
-	IterationUseGeneratorReturnType		= IterationUseAllowsSyncIterablesFlag
-	IterationUseAsyncGeneratorReturnType	= IterationUseAllowsAsyncIterablesFlag
-	IterationUseCacheFlags			= IterationUseAllowsSyncIterablesFlag | IterationUseAllowsAsyncIterablesFlag | IterationUseForOfFlag
+	IterationUseElement                  = IterationUseAllowsSyncIterablesFlag
+	IterationUseSpread                   = IterationUseAllowsSyncIterablesFlag | IterationUseSpreadFlag
+	IterationUseDestructuring            = IterationUseAllowsSyncIterablesFlag | IterationUseDestructuringFlag
+	IterationUseForOf                    = IterationUseAllowsSyncIterablesFlag | IterationUseAllowsStringInputFlag | IterationUseForOfFlag
+	IterationUseForAwaitOf               = IterationUseAllowsSyncIterablesFlag | IterationUseAllowsAsyncIterablesFlag | IterationUseAllowsStringInputFlag | IterationUseForOfFlag
+	IterationUseYieldStar                = IterationUseAllowsSyncIterablesFlag | IterationUseYieldStarFlag
+	IterationUseAsyncYieldStar           = IterationUseAllowsSyncIterablesFlag | IterationUseAllowsAsyncIterablesFlag | IterationUseYieldStarFlag
+	IterationUseGeneratorReturnType      = IterationUseAllowsSyncIterablesFlag
+	IterationUseAsyncGeneratorReturnType = IterationUseAllowsAsyncIterablesFlag
+	IterationUseCacheFlags               = IterationUseAllowsSyncIterablesFlag | IterationUseAllowsAsyncIterablesFlag | IterationUseForOfFlag
 )
 
 type IterationTypes struct {
-	yieldType	*Type
-	returnType	*Type
-	nextType	*Type
+	yieldType  *Type
+	returnType *Type
+	nextType   *Type
 }
 
 type IterationTypeKind int32
 
 const (
-	IterationTypeKindYield	IterationTypeKind	= iota
+	IterationTypeKindYield IterationTypeKind = iota
 	IterationTypeKindReturn
 	IterationTypeKindNext
 )
 
 type IterationTypesResolver struct {
-	iteratorSymbolName			string
-	getGlobalIteratorType			func() *Type
-	getGlobalIterableType			func() *Type
-	getGlobalIterableTypeChecked		func() *Type
-	getGlobalIterableIteratorType		func() *Type
-	getGlobalIterableIteratorTypeChecked	func() *Type
-	getGlobalIteratorObjectType		func() *Type
-	getGlobalGeneratorType			func() *Type
-	getGlobalBuiltinIteratorTypes		func() []*Type
-	resolveIterationType			func(t *Type, errorNode *ast.Node) *Type
-	mustHaveANextMethodDiagnostic		*diagnostics.Message
-	mustBeAMethodDiagnostic			*diagnostics.Message
-	mustHaveAValueDiagnostic		*diagnostics.Message
+	iteratorSymbolName                   string
+	getGlobalIteratorType                func() *Type
+	getGlobalIterableType                func() *Type
+	getGlobalIterableTypeChecked         func() *Type
+	getGlobalIterableIteratorType        func() *Type
+	getGlobalIterableIteratorTypeChecked func() *Type
+	getGlobalIteratorObjectType          func() *Type
+	getGlobalGeneratorType               func() *Type
+	getGlobalBuiltinIteratorTypes        func() []*Type
+	resolveIterationType                 func(t *Type, errorNode *ast.Node) *Type
+	mustHaveANextMethodDiagnostic        *diagnostics.Message
+	mustBeAMethodDiagnostic              *diagnostics.Message
+	mustHaveAValueDiagnostic             *diagnostics.Message
 }
 
 type WideningContext struct {
-	parent			*WideningContext	// Parent context
-	propertyName		string			// Name of property in parent
-	siblings		[]*Type			// Types of siblings
-	resolvedProperties	[]*ast.Symbol		// Properties occurring in sibling object literals
-	childContexts		map[string]*WideningContext
-	widenedTypes		map[*Type]*Type
+	parent             *WideningContext // Parent context
+	propertyName       string           // Name of property in parent
+	siblings           []*Type          // Types of siblings
+	resolvedProperties []*ast.Symbol    // Properties occurring in sibling object literals
+	childContexts      map[string]*WideningContext
+	widenedTypes       map[*Type]*Type
 }
 
 type VarianceStackEntry struct {
-	symbol		*ast.Symbol
-	typeParameters	[]*Type
+	symbol         *ast.Symbol
+	typeParameters []*Type
 }
 
 type ResolvingObjectType struct {
-	t		*Type		// Type being resolved
-	mapper		*TypeMapper	// Instantiation mapper
-	baseTypes	[]*Type		// Instantiated base types
-	resolvedMembers	ast.SymbolTable	// Members resolved by getDeclaredPropertyOfResolvingType
+	t               *Type           // Type being resolved
+	mapper          *TypeMapper     // Instantiation mapper
+	baseTypes       []*Type         // Instantiated base types
+	resolvedMembers ast.SymbolTable // Members resolved by getDeclaredPropertyOfResolvingType
 }
 
 const maxSerializationLevel = 2
@@ -594,357 +595,357 @@ type Host interface {
 var nextCheckerID atomic.Uint32
 
 type Checker struct {
-	id						uint32
-	program						Program
-	compilerOptions					*core.CompilerOptions
-	files						[]*ast.SourceFile
-	fileIndexMap					map[*ast.SourceFile]int
-	compareSymbols					func(*ast.Symbol, *ast.Symbol) int
-	compareSymbolChains				func([]*ast.Symbol, []*ast.Symbol) int
-	TypeCount					uint32
-	SymbolCount					uint32
-	SignatureCount					uint32
-	TotalInstantiationCount				uint32
-	instantiationCount				uint32
-	memberLayoutCount				uint32
-	instantiationStack				[]*Type
-	conditionalConstraintDepth			uint32
-	inlineLevel					int
-	serializationLevel				int
-	currentNode					*ast.Node
-	varianceTypeParameter				*Type
-	languageVersion					core.ScriptTarget
-	moduleKind					core.ModuleKind
-	moduleResolutionKind				core.ModuleResolutionKind
-	isInferencePartiallyBlocked			bool
-	legacyDecorators				bool
-	emitStandardClassFields				bool
-	strictNullChecks				bool
-	strictFunctionTypes				bool
-	strictBindCallApply				bool
-	strictPropertyInitialization			bool
-	strictBuiltinIteratorReturn			bool
-	noImplicitAny					bool
-	noImplicitThis					bool
-	useUnknownInCatchVariables			bool
-	exactOptionalPropertyTypes			bool
-	canCollectSymbolAliasAccessibilityData		bool
-	wasCanceled					bool
-	arrayVariances					[]VarianceFlags
-	globals						ast.SymbolTable
-	evaluate					evaluator.Evaluator
-	stringLiteralTypes				map[string]*Type
-	numberLiteralTypes				map[jsnum.Number]*Type
-	nanType						*Type
-	bigintLiteralTypes				map[jsnum.PseudoBigInt]*Type
-	enumLiteralTypes				map[EnumLiteralKey]*Type
-	enumNaNLiteralTypes				map[*ast.Symbol]*Type
-	indexedAccessTypes				map[CacheHashKey]*Type
-	templateLiteralTypes				map[CacheHashKey]*Type
-	stringMappingTypes				map[StringMappingKey]*Type
-	uniqueESSymbolTypes				map[*ast.Symbol]*Type
-	thisExpandoKinds				map[*ast.Symbol]thisAssignmentDeclarationKind
-	thisExpandoLocations				map[*ast.Symbol]*ast.Node
-	subtypeReductionCache				map[CacheHashKey][]*Type
-	cachedTypes					map[CachedTypeKey]*Type
-	cachedSignatures				map[CachedSignatureKey]*Signature
-	undefinedProperties				map[*ast.Symbol]*ast.Symbol
-	narrowedTypes					map[NarrowedTypeKey]*Type
-	assignmentReducedTypes				map[AssignmentReducedKey]*Type
-	discriminatedContextualTypes			map[DiscriminatedContextualTypeKey]*Type
-	instantiationExpressionTypes			map[InstantiationExpressionKey]*Type
-	substitutionTypes				map[SubstitutionTypeKey]*Type
-	reverseMappedCache				map[ReverseMappedTypeKey]*Type
-	reverseHomomorphicMappedCache			map[ReverseMappedTypeKey]*Type
-	iterationTypesCache				map[IterationTypesKey]IterationTypes
-	memberLayoutCache				map[CacheHashKey]*MemberLayout
-	markerTypes					collections.Set[*Type]
-	resolvingExplicitTypeOfSymbol			collections.Set[*ast.Symbol]
-	constructorOrFunctionChecked			collections.Set[*ast.Symbol]
-	undefinedSymbol					*ast.Symbol
-	argumentsSymbol					*ast.Symbol
-	requireSymbol					*ast.Symbol
-	unknownSymbol					*ast.Symbol
-	unresolvedSymbols				map[string]*ast.Symbol
-	errorTypes					map[CacheHashKey]*Type
-	moduleSymbols					map[*ast.Node]*ast.Symbol
-	globalThisSymbol				*ast.Symbol
-	symbolTableAliasCache				map[symbolTableID][]*ast.Symbol
-	classExpressionNameTables			map[ast.NodeId]ast.SymbolTable
-	resolveName					func(location *ast.Node, name string, meaning ast.SymbolFlags, nameNotFoundMessage *diagnostics.Message, isUse bool, excludeGlobals bool) *ast.Symbol
-	resolveNameForSymbolSuggestion			func(location *ast.Node, name string, meaning ast.SymbolFlags, nameNotFoundMessage *diagnostics.Message, isUse bool, excludeGlobals bool) *ast.Symbol
-	tupleTypes					map[CacheHashKey]*Type
-	unionTypes					map[CacheHashKey]*Type
-	unionOfUnionTypes				map[UnionOfUnionKey]*Type
-	intersectionTypes				map[CacheHashKey]*Type
-	propertiesTypes					map[PropertiesTypesKey]*Type
-	diagnostics					ast.DiagnosticsCollection
-	suggestionDiagnostics				ast.DiagnosticsCollection
-	symbolArena					core.Arena[ast.Symbol]
-	symbolWithDataArena				core.Arena[ast.SymbolWithData]
-	symbolExtraArena				ast.SymbolExtraArena
-	signatureArena					core.Arena[Signature]
-	signatureExtraArena				core.Arena[signatureExtra]
-	indexInfoArena					core.Arena[IndexInfo]
-	literalTypeArena				core.Arena[LiteralType]
-	objectTypeArena					core.Arena[ObjectType]
-	typeReferenceArena				core.Arena[TypeReference]
-	interfaceTypeArena				core.Arena[InterfaceType]
-	mappedTypeArena					core.Arena[MappedType]
-	unionTypeArena					core.Arena[UnionType]
-	intersectionTypeArena				core.Arena[IntersectionType]
-	typeParameterArena				core.Arena[TypeParameter]
-	indexedAccessTypeArena				core.Arena[IndexedAccessType]
-	conditionalTypeArena				core.Arena[ConditionalType]
-	typeListArena					core.Arena[*Type]
-	outerTypeParameterListArena			core.Arena[[]*Type]
-	valueSymbolExtraArena				core.Arena[valueSymbolExtra]
-	structuredTypeExtraArena			core.Arena[structuredTypeExtra]
-	lazyStateArena					core.Arena[LazyState]
-	memberLayoutArena				core.Arena[MemberLayout]
-	layoutMembers					ast.SymbolTable
-	layoutBaseIndices				[]int32
-	freeTypeSets					*temporaryTypeSet
-	freePropertyCounts				*temporaryPropertyCounts
-	mergedSymbols					symbolLinkStore[*ast.Symbol]
-	mergedExportsChecked				collections.Set[*ast.Symbol]
-	factory						ast.NodeFactory
-	nodeLinks					core.LinkStore[*ast.Node, NodeLinks]
-	signatureLinks					nodeLinkStore[SignatureLinks]
-	symbolNodeLinks					nodeLinkStore[SymbolNodeLinks]
-	typeNodeLinks					nodeLinkStore[TypeNodeLinks]
-	enumMemberLinks					core.LinkStore[*ast.Node, EnumMemberLinks]
-	assertionLinks					core.LinkStore[*ast.Node, AssertionLinks]
-	arrayLiteralLinks				core.LinkStore[*ast.Node, ArrayLiteralLinks]
-	switchStatementLinks				core.LinkStore[*ast.Node, SwitchStatementLinks]
-	jsxElementLinks					core.LinkStore[*ast.Node, JsxElementLinks]
-	computedNameLinks				core.LinkStore[*ast.Node, ComputedNameNodeLinks]
-	symbolReferenceLinks				core.LinkStore[*ast.Symbol, SymbolReferenceLinks]
-	valueSymbolLinks				symbolLinkStore[ValueSymbolLinks]
-	mappedSymbolLinks				core.LinkStore[*ast.Symbol, MappedSymbolLinks]
-	deferredSymbolLinks				core.LinkStore[*ast.Symbol, DeferredSymbolLinks]
-	aliasSymbolLinks				core.LinkStore[*ast.Symbol, AliasSymbolLinks]
-	moduleSymbolLinks				core.LinkStore[*ast.Symbol, ModuleSymbolLinks]
-	lateBoundLinks					core.LinkStore[*ast.Symbol, LateBoundLinks]
-	exportTypeLinks					core.LinkStore[*ast.Symbol, ExportTypeLinks]
-	membersAndExportsLinks				core.LinkStore[*ast.Symbol, MembersAndExportsLinks]
-	typeAliasLinks					core.LinkStore[*ast.Symbol, TypeAliasLinks]
-	declaredTypeLinks				core.LinkStore[*ast.Symbol, DeclaredTypeLinks]
-	spreadLinks					core.LinkStore[*ast.Symbol, SpreadLinks]
-	varianceLinks					core.LinkStore[*ast.Symbol, VarianceLinks]
-	ReverseMappedSymbolLinks			core.LinkStore[*ast.Symbol, ReverseMappedSymbolLinks]
-	markedAssignmentSymbolLinks			core.LinkStore[*ast.Symbol, MarkedAssignmentSymbolLinks]
-	symbolContainerLinks				core.LinkStore[*ast.Symbol, ContainingSymbolLinks]
-	externalModuleContainers			*externalModuleContainerIndex
-	sourceFileLinks					core.LinkStore[*ast.SourceFile, SourceFileLinks]
-	regExpScanner					*scanner.Scanner
-	patternForType					map[*Type]*ast.Node
-	contextFreeTypes				map[*ast.Node]*Type
-	anyType						*Type
-	autoType					*Type
-	wildcardType					*Type
-	blockedStringType				*Type
-	errorType					*Type
-	unresolvedType					*Type
-	nonInferrableAnyType				*Type
-	intrinsicMarkerType				*Type
-	unknownType					*Type
-	undefinedType					*Type
-	undefinedWideningType				*Type
-	missingType					*Type
-	undefinedOrMissingType				*Type
-	optionalType					*Type
-	nullType					*Type
-	nullWideningType				*Type
-	stringType					*Type
-	numberType					*Type
-	bigintType					*Type
-	regularFalseType				*Type
-	falseType					*Type
-	regularTrueType					*Type
-	trueType					*Type
-	booleanType					*Type
-	esSymbolType					*Type
-	voidType					*Type
-	neverType					*Type
-	silentNeverType					*Type
-	implicitNeverType				*Type
-	unreachableNeverType				*Type
-	nonPrimitiveType				*Type
-	stringOrNumberType				*Type
-	stringNumberSymbolType				*Type
-	numberOrBigIntType				*Type
-	templateConstraintType				*Type
-	numericStringType				*Type
-	uniqueLiteralType				*Type
-	uniqueLiteralMapper				*TypeMapper
-	reliabilityFlags				RelationComparisonResult
-	reportUnreliableMapper				*TypeMapper
-	reportUnmeasurableMapper			*TypeMapper
-	restrictiveMapper				*TypeMapper
-	permissiveMapper				*TypeMapper
-	emptyObjectType					*Type
-	emptyJsxObjectType				*Type
-	emptyFreshJsxObjectType				*Type
-	emptyTypeLiteralType				*Type
-	unknownEmptyObjectType				*Type
-	unknownUnionType				*Type
-	emptyGenericType				*Type
-	anyFunctionType					*Type
-	noConstraintType				*Type
-	circularConstraintType				*Type
-	resolvingDefaultType				*Type
-	markerSuperType					*Type
-	markerSubType					*Type
-	markerOtherType					*Type
-	markerSuperTypeForCheck				*Type
-	markerSubTypeForCheck				*Type
-	noTypePredicate					*TypePredicate
-	anySignature					*Signature
-	unknownSignature				*Signature
-	resolvingSignature				*Signature
-	silentNeverSignature				*Signature
-	cachedArgumentsReferenced			map[*ast.Node]bool
-	enumNumberIndexInfo				*IndexInfo
-	anyBaseTypeIndexInfo				*IndexInfo
-	patternAmbientModules				[]*ast.PatternAmbientModule
-	patternAmbientModuleAugmentations		ast.SymbolTable
-	patternAmbientModuleAugmentationTargets		ast.SymbolTable
-	moduleImportAttributesTypes			map[*ast.Symbol]*Type
-	globalObjectType				*Type
-	globalFunctionType				*Type
-	globalCallableFunctionType			*Type
-	globalNewableFunctionType			*Type
-	globalArrayType					*Type
-	globalReadonlyArrayType				*Type
-	globalStringType				*Type
-	globalNumberType				*Type
-	globalBooleanType				*Type
-	globalRegExpType				*Type
-	globalThisType					*Type
-	anyArrayType					*Type
-	autoArrayType					*Type
-	anyReadonlyArrayType				*Type
-	deferredGlobalImportMetaExpressionType		*Type
-	contextualBindingPatterns			[]*ast.Node
-	emptyStringType					*Type
-	zeroType					*Type
-	zeroBigIntType					*Type
-	typeofType					*Type
-	typeResolutions					[]TypeResolution
-	resolutionStart					int
-	varianceStack					[]VarianceStackEntry
-	callResolutionStack				[]*ast.Node
-	apparentArgumentCount				*int
-	lastGetCombinedNodeFlagsNode			*ast.Node
-	lastGetCombinedNodeFlagsResult			ast.NodeFlags
-	lastGetCombinedModifierFlagsNode		*ast.Node
-	lastGetCombinedModifierFlagsResult		ast.ModifierFlags
-	freeinferenceState				*InferenceState
-	freeFlowState					*FlowState
-	flowLoopCache					map[FlowLoopKey]*Type
-	flowLoopStack					[]FlowLoopInfo
-	sharedFlows					[]SharedFlow
-	antecedentTypes					[]*Type
-	flowAnalysisDisabled				bool
-	flowInvocationCount				int
-	flowTypeCache					map[*ast.Node]*Type
-	lastFlowNode					*ast.FlowNode
-	lastFlowNodeReachable				bool
-	flowNodeReachable				map[*ast.FlowNode]bool
-	flowNodePostSuper				map[*ast.FlowNode]bool
-	renamedBindingElementsInTypes			[]*ast.Node
-	contextualInfos					[]ContextualInfo
-	inferenceContextInfos				[]InferenceContextInfo
-	awaitedTypeStack				[]*Type
-	reverseMappedSourceStack			[]*Type
-	reverseMappedTargetStack			[]*Type
-	resolvingObjectTypeStack			[]ResolvingObjectType
-	reverseExpandingFlags				ExpandingFlags
-	freeRelater					*Relater
-	subtypeRelation					*Relation
-	strictSubtypeRelation				*Relation
-	assignableRelation				*Relation
-	comparableRelation				*Relation
-	identityRelation				*Relation
-	enumRelation					map[EnumRelationKey]RelationComparisonResult
-	getGlobalESSymbolType				func() *Type
-	getGlobalBigIntType				func() *Type
-	getGlobalImportMetaType				func() *Type
-	getGlobalImportAttributesType			func() *Type
-	getGlobalImportAttributesTypeChecked		func() *Type
-	getGlobalNonNullableTypeAliasOrNil		func() *ast.Symbol
-	getGlobalExtractSymbol				func() *ast.Symbol
-	getGlobalDisposableType				func() *Type
-	getGlobalAsyncDisposableType			func() *Type
-	getGlobalAwaitedSymbol				func() *ast.Symbol
-	getGlobalAwaitedSymbolOrNil			func() *ast.Symbol
-	getGlobalNaNSymbolOrNil				func() *ast.Symbol
-	getGlobalRecordSymbol				func() *ast.Symbol
-	getGlobalTemplateStringsArrayType		func() *Type
-	getGlobalESSymbolConstructorSymbolOrNil		func() *ast.Symbol
-	getGlobalESSymbolConstructorTypeSymbolOrNil	func() *ast.Symbol
-	getGlobalImportCallOptionsType			func() *Type
-	getGlobalImportCallOptionsTypeChecked		func() *Type
-	getGlobalPromiseType				func() *Type
-	getGlobalPromiseTypeChecked			func() *Type
-	getGlobalPromiseLikeType			func() *Type
-	getGlobalAbstractModuleSourceType		func() *Type
-	getGlobalPromiseConstructorSymbol		func() *ast.Symbol
-	getGlobalPromiseConstructorSymbolOrNil		func() *ast.Symbol
-	getGlobalOmitSymbol				func() *ast.Symbol
-	getGlobalNoInferSymbolOrNil			func() *ast.Symbol
-	getGlobalIteratorType				func() *Type
-	getGlobalIterableType				func() *Type
-	getGlobalIterableTypeChecked			func() *Type
-	getGlobalIterableIteratorType			func() *Type
-	getGlobalIterableIteratorTypeChecked		func() *Type
-	getGlobalIteratorObjectType			func() *Type
-	getGlobalGeneratorType				func() *Type
-	getGlobalAsyncIteratorType			func() *Type
-	getGlobalAsyncIterableType			func() *Type
-	getGlobalAsyncIterableTypeChecked		func() *Type
-	getGlobalAsyncIterableIteratorType		func() *Type
-	getGlobalAsyncIterableIteratorTypeChecked	func() *Type
-	getGlobalAsyncIteratorObjectType		func() *Type
-	getGlobalAsyncGeneratorType			func() *Type
-	getGlobalIteratorYieldResultType		func() *Type
-	getGlobalIteratorReturnResultType		func() *Type
-	getGlobalTypedPropertyDescriptorType		func() *Type
-	getGlobalClassDecoratorContextType		func() *Type
-	getGlobalClassMethodDecoratorContextType	func() *Type
-	getGlobalClassGetterDecoratorContextType	func() *Type
-	getGlobalClassSetterDecoratorContextType	func() *Type
-	getGlobalClassAccessorDecoratorContxtType	func() *Type
-	getGlobalClassAccessorDecoratorContextType	func() *Type
-	getGlobalClassAccessorDecoratorTargetType	func() *Type
-	getGlobalClassAccessorDecoratorResultType	func() *Type
-	getGlobalClassFieldDecoratorContextType		func() *Type
-	syncIterationTypesResolver			*IterationTypesResolver
-	asyncIterationTypesResolver			*IterationTypesResolver
-	isPrimitiveOrObjectOrEmptyType			func(*Type) bool
-	couldContainTypeVariables			func(*Type) bool
-	isStringIndexSignatureOnlyType			func(*Type) bool
-	markNodeAssignments				func(*ast.Node) bool
-	compareTypesAssignable				TypeComparer
-	emitResolverLinks				EmitResolverLinks
-	_jsxNamespace					string
-	_jsxFactoryEntity				*ast.Node
-	skipDirectInferenceNodes			collections.Set[*ast.Node]
-	ctx						context.Context
-	packagesMap					map[string]bool
-	activeMappers					[]*TypeMapper
-	activeTypeMappersCaches				[]clearableMap[*Type]
-	ambientModulesOnce				sync.Once
-	ambientModules					[]*ast.Symbol
-	withinUnreachableCode				bool
-	reportedUnreachableNodes			collections.Set[*ast.Node]
-	nonExistentProperties				collections.Set[NonExistentPropertyKey]
-	deferredDiagnosticCallbacks			[]func()
-	typeToStringNodebuilder				*NodeBuilder
+	id                                          uint32
+	program                                     Program
+	compilerOptions                             *core.CompilerOptions
+	files                                       []*ast.SourceFile
+	fileIndexMap                                map[*ast.SourceFile]int
+	compareSymbols                              func(*ast.Symbol, *ast.Symbol) int
+	compareSymbolChains                         func([]*ast.Symbol, []*ast.Symbol) int
+	TypeCount                                   uint32
+	SymbolCount                                 uint32
+	SignatureCount                              uint32
+	TotalInstantiationCount                     uint32
+	instantiationCount                          uint32
+	memberLayoutCount                           uint32
+	instantiationStack                          []*Type
+	conditionalConstraintDepth                  uint32
+	inlineLevel                                 int
+	serializationLevel                          int
+	currentNode                                 *ast.Node
+	varianceTypeParameter                       *Type
+	languageVersion                             core.ScriptTarget
+	moduleKind                                  core.ModuleKind
+	moduleResolutionKind                        core.ModuleResolutionKind
+	isInferencePartiallyBlocked                 bool
+	legacyDecorators                            bool
+	emitStandardClassFields                     bool
+	strictNullChecks                            bool
+	strictFunctionTypes                         bool
+	strictBindCallApply                         bool
+	strictPropertyInitialization                bool
+	strictBuiltinIteratorReturn                 bool
+	noImplicitAny                               bool
+	noImplicitThis                              bool
+	useUnknownInCatchVariables                  bool
+	exactOptionalPropertyTypes                  bool
+	canCollectSymbolAliasAccessibilityData      bool
+	wasCanceled                                 bool
+	arrayVariances                              []VarianceFlags
+	globals                                     ast.SymbolTable
+	evaluate                                    evaluator.Evaluator
+	stringLiteralTypes                          map[string]*Type
+	numberLiteralTypes                          map[jsnum.Number]*Type
+	nanType                                     *Type
+	bigintLiteralTypes                          map[jsnum.PseudoBigInt]*Type
+	enumLiteralTypes                            map[EnumLiteralKey]*Type
+	enumNaNLiteralTypes                         map[*ast.Symbol]*Type
+	indexedAccessTypes                          map[CacheHashKey]*Type
+	templateLiteralTypes                        map[CacheHashKey]*Type
+	stringMappingTypes                          map[StringMappingKey]*Type
+	uniqueESSymbolTypes                         map[*ast.Symbol]*Type
+	thisExpandoKinds                            map[*ast.Symbol]thisAssignmentDeclarationKind
+	thisExpandoLocations                        map[*ast.Symbol]*ast.Node
+	subtypeReductionCache                       map[CacheHashKey][]*Type
+	cachedTypes                                 map[CachedTypeKey]*Type
+	cachedSignatures                            map[CachedSignatureKey]*Signature
+	undefinedProperties                         map[*ast.Symbol]*ast.Symbol
+	narrowedTypes                               map[NarrowedTypeKey]*Type
+	assignmentReducedTypes                      map[AssignmentReducedKey]*Type
+	discriminatedContextualTypes                map[DiscriminatedContextualTypeKey]*Type
+	instantiationExpressionTypes                map[InstantiationExpressionKey]*Type
+	substitutionTypes                           map[SubstitutionTypeKey]*Type
+	reverseMappedCache                          map[ReverseMappedTypeKey]*Type
+	reverseHomomorphicMappedCache               map[ReverseMappedTypeKey]*Type
+	iterationTypesCache                         map[IterationTypesKey]IterationTypes
+	memberLayoutCache                           map[CacheHashKey]*MemberLayout
+	markerTypes                                 collections.Set[*Type]
+	resolvingExplicitTypeOfSymbol               collections.Set[*ast.Symbol]
+	constructorOrFunctionChecked                collections.Set[*ast.Symbol]
+	undefinedSymbol                             *ast.Symbol
+	argumentsSymbol                             *ast.Symbol
+	requireSymbol                               *ast.Symbol
+	unknownSymbol                               *ast.Symbol
+	unresolvedSymbols                           map[string]*ast.Symbol
+	errorTypes                                  map[CacheHashKey]*Type
+	moduleSymbols                               map[*ast.Node]*ast.Symbol
+	globalThisSymbol                            *ast.Symbol
+	symbolTableAliasCache                       map[symbolTableID][]*ast.Symbol
+	classExpressionNameTables                   map[ast.NodeId]ast.SymbolTable
+	resolveName                                 func(location *ast.Node, name string, meaning ast.SymbolFlags, nameNotFoundMessage *diagnostics.Message, isUse bool, excludeGlobals bool) *ast.Symbol
+	resolveNameForSymbolSuggestion              func(location *ast.Node, name string, meaning ast.SymbolFlags, nameNotFoundMessage *diagnostics.Message, isUse bool, excludeGlobals bool) *ast.Symbol
+	tupleTypes                                  map[CacheHashKey]*Type
+	unionTypes                                  map[CacheHashKey]*Type
+	unionOfUnionTypes                           map[UnionOfUnionKey]*Type
+	intersectionTypes                           map[CacheHashKey]*Type
+	propertiesTypes                             map[PropertiesTypesKey]*Type
+	diagnostics                                 ast.DiagnosticsCollection
+	suggestionDiagnostics                       ast.DiagnosticsCollection
+	symbolArena                                 core.Arena[ast.Symbol]
+	symbolWithDataArena                         core.Arena[ast.SymbolWithData]
+	symbolExtraArena                            ast.SymbolExtraArena
+	signatureArena                              core.Arena[Signature]
+	signatureExtraArena                         core.Arena[signatureExtra]
+	indexInfoArena                              core.Arena[IndexInfo]
+	literalTypeArena                            core.Arena[LiteralType]
+	objectTypeArena                             core.Arena[ObjectType]
+	typeReferenceArena                          core.Arena[TypeReference]
+	interfaceTypeArena                          core.Arena[InterfaceType]
+	mappedTypeArena                             core.Arena[MappedType]
+	unionTypeArena                              core.Arena[UnionType]
+	intersectionTypeArena                       core.Arena[IntersectionType]
+	typeParameterArena                          core.Arena[TypeParameter]
+	indexedAccessTypeArena                      core.Arena[IndexedAccessType]
+	conditionalTypeArena                        core.Arena[ConditionalType]
+	typeListArena                               core.Arena[*Type]
+	outerTypeParameterListArena                 core.Arena[[]*Type]
+	valueSymbolExtraArena                       core.Arena[valueSymbolExtra]
+	structuredTypeExtraArena                    core.Arena[structuredTypeExtra]
+	lazyStateArena                              core.Arena[LazyState]
+	memberLayoutArena                           core.Arena[MemberLayout]
+	layoutMembers                               ast.SymbolTable
+	layoutBaseIndices                           []int32
+	freeTypeSets                                *temporaryTypeSet
+	freePropertyCounts                          *temporaryPropertyCounts
+	mergedSymbols                               symbolLinkStore[*ast.Symbol]
+	mergedExportsChecked                        collections.Set[*ast.Symbol]
+	factory                                     ast.NodeFactory
+	nodeLinks                                   core.LinkStore[*ast.Node, NodeLinks]
+	signatureLinks                              nodeLinkStore[SignatureLinks]
+	symbolNodeLinks                             nodeLinkStore[SymbolNodeLinks]
+	typeNodeLinks                               nodeLinkStore[TypeNodeLinks]
+	enumMemberLinks                             core.LinkStore[*ast.Node, EnumMemberLinks]
+	assertionLinks                              core.LinkStore[*ast.Node, AssertionLinks]
+	arrayLiteralLinks                           core.LinkStore[*ast.Node, ArrayLiteralLinks]
+	switchStatementLinks                        core.LinkStore[*ast.Node, SwitchStatementLinks]
+	jsxElementLinks                             core.LinkStore[*ast.Node, JsxElementLinks]
+	computedNameLinks                           core.LinkStore[*ast.Node, ComputedNameNodeLinks]
+	symbolReferenceLinks                        core.LinkStore[*ast.Symbol, SymbolReferenceLinks]
+	valueSymbolLinks                            symbolLinkStore[ValueSymbolLinks]
+	mappedSymbolLinks                           core.LinkStore[*ast.Symbol, MappedSymbolLinks]
+	deferredSymbolLinks                         core.LinkStore[*ast.Symbol, DeferredSymbolLinks]
+	aliasSymbolLinks                            core.LinkStore[*ast.Symbol, AliasSymbolLinks]
+	moduleSymbolLinks                           core.LinkStore[*ast.Symbol, ModuleSymbolLinks]
+	lateBoundLinks                              core.LinkStore[*ast.Symbol, LateBoundLinks]
+	exportTypeLinks                             core.LinkStore[*ast.Symbol, ExportTypeLinks]
+	membersAndExportsLinks                      core.LinkStore[*ast.Symbol, MembersAndExportsLinks]
+	typeAliasLinks                              core.LinkStore[*ast.Symbol, TypeAliasLinks]
+	declaredTypeLinks                           core.LinkStore[*ast.Symbol, DeclaredTypeLinks]
+	spreadLinks                                 core.LinkStore[*ast.Symbol, SpreadLinks]
+	varianceLinks                               core.LinkStore[*ast.Symbol, VarianceLinks]
+	ReverseMappedSymbolLinks                    core.LinkStore[*ast.Symbol, ReverseMappedSymbolLinks]
+	markedAssignmentSymbolLinks                 core.LinkStore[*ast.Symbol, MarkedAssignmentSymbolLinks]
+	symbolContainerLinks                        core.LinkStore[*ast.Symbol, ContainingSymbolLinks]
+	externalModuleContainers                    *externalModuleContainerIndex
+	sourceFileLinks                             core.LinkStore[*ast.SourceFile, SourceFileLinks]
+	regExpScanner                               *scanner.Scanner
+	patternForType                              map[*Type]*ast.Node
+	contextFreeTypes                            map[*ast.Node]*Type
+	anyType                                     *Type
+	autoType                                    *Type
+	wildcardType                                *Type
+	blockedStringType                           *Type
+	errorType                                   *Type
+	unresolvedType                              *Type
+	nonInferrableAnyType                        *Type
+	intrinsicMarkerType                         *Type
+	unknownType                                 *Type
+	undefinedType                               *Type
+	undefinedWideningType                       *Type
+	missingType                                 *Type
+	undefinedOrMissingType                      *Type
+	optionalType                                *Type
+	nullType                                    *Type
+	nullWideningType                            *Type
+	stringType                                  *Type
+	numberType                                  *Type
+	bigintType                                  *Type
+	regularFalseType                            *Type
+	falseType                                   *Type
+	regularTrueType                             *Type
+	trueType                                    *Type
+	booleanType                                 *Type
+	esSymbolType                                *Type
+	voidType                                    *Type
+	neverType                                   *Type
+	silentNeverType                             *Type
+	implicitNeverType                           *Type
+	unreachableNeverType                        *Type
+	nonPrimitiveType                            *Type
+	stringOrNumberType                          *Type
+	stringNumberSymbolType                      *Type
+	numberOrBigIntType                          *Type
+	templateConstraintType                      *Type
+	numericStringType                           *Type
+	uniqueLiteralType                           *Type
+	uniqueLiteralMapper                         *TypeMapper
+	reliabilityFlags                            RelationComparisonResult
+	reportUnreliableMapper                      *TypeMapper
+	reportUnmeasurableMapper                    *TypeMapper
+	restrictiveMapper                           *TypeMapper
+	permissiveMapper                            *TypeMapper
+	emptyObjectType                             *Type
+	emptyJsxObjectType                          *Type
+	emptyFreshJsxObjectType                     *Type
+	emptyTypeLiteralType                        *Type
+	unknownEmptyObjectType                      *Type
+	unknownUnionType                            *Type
+	emptyGenericType                            *Type
+	anyFunctionType                             *Type
+	noConstraintType                            *Type
+	circularConstraintType                      *Type
+	resolvingDefaultType                        *Type
+	markerSuperType                             *Type
+	markerSubType                               *Type
+	markerOtherType                             *Type
+	markerSuperTypeForCheck                     *Type
+	markerSubTypeForCheck                       *Type
+	noTypePredicate                             *TypePredicate
+	anySignature                                *Signature
+	unknownSignature                            *Signature
+	resolvingSignature                          *Signature
+	silentNeverSignature                        *Signature
+	cachedArgumentsReferenced                   map[*ast.Node]bool
+	enumNumberIndexInfo                         *IndexInfo
+	anyBaseTypeIndexInfo                        *IndexInfo
+	patternAmbientModules                       []*ast.PatternAmbientModule
+	patternAmbientModuleAugmentations           ast.SymbolTable
+	patternAmbientModuleAugmentationTargets     ast.SymbolTable
+	moduleImportAttributesTypes                 map[*ast.Symbol]*Type
+	globalObjectType                            *Type
+	globalFunctionType                          *Type
+	globalCallableFunctionType                  *Type
+	globalNewableFunctionType                   *Type
+	globalArrayType                             *Type
+	globalReadonlyArrayType                     *Type
+	globalStringType                            *Type
+	globalNumberType                            *Type
+	globalBooleanType                           *Type
+	globalRegExpType                            *Type
+	globalThisType                              *Type
+	anyArrayType                                *Type
+	autoArrayType                               *Type
+	anyReadonlyArrayType                        *Type
+	deferredGlobalImportMetaExpressionType      *Type
+	contextualBindingPatterns                   []*ast.Node
+	emptyStringType                             *Type
+	zeroType                                    *Type
+	zeroBigIntType                              *Type
+	typeofType                                  *Type
+	typeResolutions                             []TypeResolution
+	resolutionStart                             int
+	varianceStack                               []VarianceStackEntry
+	callResolutionStack                         []*ast.Node
+	apparentArgumentCount                       *int
+	lastGetCombinedNodeFlagsNode                *ast.Node
+	lastGetCombinedNodeFlagsResult              ast.NodeFlags
+	lastGetCombinedModifierFlagsNode            *ast.Node
+	lastGetCombinedModifierFlagsResult          ast.ModifierFlags
+	freeinferenceState                          *InferenceState
+	freeFlowState                               *FlowState
+	flowLoopCache                               map[FlowLoopKey]*Type
+	flowLoopStack                               []FlowLoopInfo
+	sharedFlows                                 []SharedFlow
+	antecedentTypes                             []*Type
+	flowAnalysisDisabled                        bool
+	flowInvocationCount                         int
+	flowTypeCache                               map[*ast.Node]*Type
+	lastFlowNode                                *ast.FlowNode
+	lastFlowNodeReachable                       bool
+	flowNodeReachable                           map[*ast.FlowNode]bool
+	flowNodePostSuper                           map[*ast.FlowNode]bool
+	renamedBindingElementsInTypes               []*ast.Node
+	contextualInfos                             []ContextualInfo
+	inferenceContextInfos                       []InferenceContextInfo
+	awaitedTypeStack                            []*Type
+	reverseMappedSourceStack                    []*Type
+	reverseMappedTargetStack                    []*Type
+	resolvingObjectTypeStack                    []ResolvingObjectType
+	reverseExpandingFlags                       ExpandingFlags
+	freeRelater                                 *Relater
+	subtypeRelation                             *Relation
+	strictSubtypeRelation                       *Relation
+	assignableRelation                          *Relation
+	comparableRelation                          *Relation
+	identityRelation                            *Relation
+	enumRelation                                map[EnumRelationKey]RelationComparisonResult
+	getGlobalESSymbolType                       func() *Type
+	getGlobalBigIntType                         func() *Type
+	getGlobalImportMetaType                     func() *Type
+	getGlobalImportAttributesType               func() *Type
+	getGlobalImportAttributesTypeChecked        func() *Type
+	getGlobalNonNullableTypeAliasOrNil          func() *ast.Symbol
+	getGlobalExtractSymbol                      func() *ast.Symbol
+	getGlobalDisposableType                     func() *Type
+	getGlobalAsyncDisposableType                func() *Type
+	getGlobalAwaitedSymbol                      func() *ast.Symbol
+	getGlobalAwaitedSymbolOrNil                 func() *ast.Symbol
+	getGlobalNaNSymbolOrNil                     func() *ast.Symbol
+	getGlobalRecordSymbol                       func() *ast.Symbol
+	getGlobalTemplateStringsArrayType           func() *Type
+	getGlobalESSymbolConstructorSymbolOrNil     func() *ast.Symbol
+	getGlobalESSymbolConstructorTypeSymbolOrNil func() *ast.Symbol
+	getGlobalImportCallOptionsType              func() *Type
+	getGlobalImportCallOptionsTypeChecked       func() *Type
+	getGlobalPromiseType                        func() *Type
+	getGlobalPromiseTypeChecked                 func() *Type
+	getGlobalPromiseLikeType                    func() *Type
+	getGlobalAbstractModuleSourceType           func() *Type
+	getGlobalPromiseConstructorSymbol           func() *ast.Symbol
+	getGlobalPromiseConstructorSymbolOrNil      func() *ast.Symbol
+	getGlobalOmitSymbol                         func() *ast.Symbol
+	getGlobalNoInferSymbolOrNil                 func() *ast.Symbol
+	getGlobalIteratorType                       func() *Type
+	getGlobalIterableType                       func() *Type
+	getGlobalIterableTypeChecked                func() *Type
+	getGlobalIterableIteratorType               func() *Type
+	getGlobalIterableIteratorTypeChecked        func() *Type
+	getGlobalIteratorObjectType                 func() *Type
+	getGlobalGeneratorType                      func() *Type
+	getGlobalAsyncIteratorType                  func() *Type
+	getGlobalAsyncIterableType                  func() *Type
+	getGlobalAsyncIterableTypeChecked           func() *Type
+	getGlobalAsyncIterableIteratorType          func() *Type
+	getGlobalAsyncIterableIteratorTypeChecked   func() *Type
+	getGlobalAsyncIteratorObjectType            func() *Type
+	getGlobalAsyncGeneratorType                 func() *Type
+	getGlobalIteratorYieldResultType            func() *Type
+	getGlobalIteratorReturnResultType           func() *Type
+	getGlobalTypedPropertyDescriptorType        func() *Type
+	getGlobalClassDecoratorContextType          func() *Type
+	getGlobalClassMethodDecoratorContextType    func() *Type
+	getGlobalClassGetterDecoratorContextType    func() *Type
+	getGlobalClassSetterDecoratorContextType    func() *Type
+	getGlobalClassAccessorDecoratorContxtType   func() *Type
+	getGlobalClassAccessorDecoratorContextType  func() *Type
+	getGlobalClassAccessorDecoratorTargetType   func() *Type
+	getGlobalClassAccessorDecoratorResultType   func() *Type
+	getGlobalClassFieldDecoratorContextType     func() *Type
+	syncIterationTypesResolver                  *IterationTypesResolver
+	asyncIterationTypesResolver                 *IterationTypesResolver
+	isPrimitiveOrObjectOrEmptyType              func(*Type) bool
+	couldContainTypeVariables                   func(*Type) bool
+	isStringIndexSignatureOnlyType              func(*Type) bool
+	markNodeAssignments                         func(*ast.Node) bool
+	compareTypesAssignable                      TypeComparer
+	emitResolverLinks                           EmitResolverLinks
+	_jsxNamespace                               string
+	_jsxFactoryEntity                           *ast.Node
+	skipDirectInferenceNodes                    collections.Set[*ast.Node]
+	ctx                                         context.Context
+	packagesMap                                 map[string]bool
+	activeMappers                               []*TypeMapper
+	activeTypeMappersCaches                     []clearableMap[*Type]
+	ambientModulesOnce                          sync.Once
+	ambientModules                              []*ast.Symbol
+	withinUnreachableCode                       bool
+	reportedUnreachableNodes                    collections.Set[*ast.Node]
+	nonExistentProperties                       collections.Set[NonExistentPropertyKey]
+	deferredDiagnosticCallbacks                 []func()
+	typeToStringNodebuilder                     *NodeBuilder
 
-	mu	sync.Mutex
-	tracer	*Tracer	// Optional tracer for trace events and type recording (for --generateTrace)
+	mu     sync.Mutex
+	tracer *Tracer // Optional tracer for trace events and type recording (for --generateTrace)
 }
 
 func NewChecker(program Program, tracer *Tracer) (*Checker, *sync.Mutex) {
@@ -957,8 +958,8 @@ func NewChecker(program Program, tracer *Tracer) (*Checker, *sync.Mutex) {
 	c.compilerOptions = program.Options()
 	c.files = program.SourceFiles()
 	c.fileIndexMap = createFileIndexMap(c.files)
-	c.compareSymbols = c.compareSymbolsWorker		// Closure optimization
-	c.compareSymbolChains = c.compareSymbolChainsWorker	// Closure optimization
+	c.compareSymbols = c.compareSymbolsWorker           // Closure optimization
+	c.compareSymbolChains = c.compareSymbolChainsWorker // Closure optimization
 	c.languageVersion = c.compilerOptions.GetEmitScriptTarget()
 	c.moduleKind = c.compilerOptions.GetEmitModuleKind()
 	c.moduleResolutionKind = c.compilerOptions.GetModuleResolutionKind()
@@ -1057,9 +1058,9 @@ func NewChecker(program Program, tracer *Tracer) (*Checker, *sync.Mutex) {
 	c.stringOrNumberType = c.getUnionType([]*Type{c.stringType, c.numberType})
 	c.stringNumberSymbolType = c.getUnionType([]*Type{c.stringType, c.numberType, c.esSymbolType})
 	c.numberOrBigIntType = c.getUnionType([]*Type{c.numberType, c.bigintType})
-	c.numericStringType = c.getTemplateLiteralType([]string{"", ""}, []*Type{c.numberType})	// The `${number}` type
+	c.numericStringType = c.getTemplateLiteralType([]string{"", ""}, []*Type{c.numberType}) // The `${number}` type
 	c.templateConstraintType = c.getUnionType([]*Type{c.stringType, c.numberType, c.booleanType, c.bigintType, c.nullType, c.undefinedType})
-	c.uniqueLiteralType = c.newIntrinsicType(TypeFlagsNever, "never")	// Special `never` flagged by union reduction to behave as a literal
+	c.uniqueLiteralType = c.newIntrinsicType(TypeFlagsNever, "never") // Special `never` flagged by union reduction to behave as a literal
 	c.uniqueLiteralMapper = newFunctionTypeMapper(c.getUniqueLiteralTypeForTypeParameter)
 	c.reportUnreliableMapper = newFunctionTypeMapper(c.reportUnreliableWorker)
 	c.reportUnmeasurableMapper = newFunctionTypeMapper(c.reportUnmeasurableWorker)
@@ -1308,38 +1309,38 @@ func (c *Checker) containsMissingType(t *Type) bool {
 
 func (c *Checker) initializeIterationResolvers() {
 	c.syncIterationTypesResolver = &IterationTypesResolver{
-		iteratorSymbolName:			"iterator",
-		getGlobalIteratorType:			c.getGlobalIteratorType,
-		getGlobalIterableType:			c.getGlobalIterableType,
-		getGlobalIterableTypeChecked:		c.getGlobalIterableTypeChecked,
-		getGlobalIterableIteratorType:		c.getGlobalIterableIteratorType,
-		getGlobalIterableIteratorTypeChecked:	c.getGlobalIterableIteratorTypeChecked,
-		getGlobalIteratorObjectType:		c.getGlobalIteratorObjectType,
-		getGlobalGeneratorType:			c.getGlobalGeneratorType,
-		getGlobalBuiltinIteratorTypes:		c.getGlobalTypesResolver([]string{"ArrayIterator", "MapIterator", "SetIterator", "StringIterator"}, 1, false /*reportErrors*/),
+		iteratorSymbolName:                   "iterator",
+		getGlobalIteratorType:                c.getGlobalIteratorType,
+		getGlobalIterableType:                c.getGlobalIterableType,
+		getGlobalIterableTypeChecked:         c.getGlobalIterableTypeChecked,
+		getGlobalIterableIteratorType:        c.getGlobalIterableIteratorType,
+		getGlobalIterableIteratorTypeChecked: c.getGlobalIterableIteratorTypeChecked,
+		getGlobalIteratorObjectType:          c.getGlobalIteratorObjectType,
+		getGlobalGeneratorType:               c.getGlobalGeneratorType,
+		getGlobalBuiltinIteratorTypes:        c.getGlobalTypesResolver([]string{"ArrayIterator", "MapIterator", "SetIterator", "StringIterator"}, 1, false /*reportErrors*/),
 		resolveIterationType: func(t *Type, errorNode *ast.Node) *Type {
 			return t
 		},
-		mustHaveANextMethodDiagnostic:	diagnostics.An_iterator_must_have_a_next_method,
-		mustBeAMethodDiagnostic:	diagnostics.The_0_property_of_an_iterator_must_be_a_method,
-		mustHaveAValueDiagnostic:	diagnostics.The_type_returned_by_the_0_method_of_an_iterator_must_have_a_value_property,
+		mustHaveANextMethodDiagnostic: diagnostics.An_iterator_must_have_a_next_method,
+		mustBeAMethodDiagnostic:       diagnostics.The_0_property_of_an_iterator_must_be_a_method,
+		mustHaveAValueDiagnostic:      diagnostics.The_type_returned_by_the_0_method_of_an_iterator_must_have_a_value_property,
 	}
 	c.asyncIterationTypesResolver = &IterationTypesResolver{
-		iteratorSymbolName:			"asyncIterator",
-		getGlobalIteratorType:			c.getGlobalAsyncIteratorType,
-		getGlobalIterableType:			c.getGlobalAsyncIterableType,
-		getGlobalIterableTypeChecked:		c.getGlobalAsyncIterableTypeChecked,
-		getGlobalIterableIteratorType:		c.getGlobalAsyncIterableIteratorType,
-		getGlobalIterableIteratorTypeChecked:	c.getGlobalAsyncIterableIteratorTypeChecked,
-		getGlobalIteratorObjectType:		c.getGlobalAsyncIteratorObjectType,
-		getGlobalGeneratorType:			c.getGlobalAsyncGeneratorType,
-		getGlobalBuiltinIteratorTypes:		c.getGlobalTypesResolver([]string{"ReadableStreamAsyncIterator"}, 1, false /*reportErrors*/),
+		iteratorSymbolName:                   "asyncIterator",
+		getGlobalIteratorType:                c.getGlobalAsyncIteratorType,
+		getGlobalIterableType:                c.getGlobalAsyncIterableType,
+		getGlobalIterableTypeChecked:         c.getGlobalAsyncIterableTypeChecked,
+		getGlobalIterableIteratorType:        c.getGlobalAsyncIterableIteratorType,
+		getGlobalIterableIteratorTypeChecked: c.getGlobalAsyncIterableIteratorTypeChecked,
+		getGlobalIteratorObjectType:          c.getGlobalAsyncIteratorObjectType,
+		getGlobalGeneratorType:               c.getGlobalAsyncGeneratorType,
+		getGlobalBuiltinIteratorTypes:        c.getGlobalTypesResolver([]string{"ReadableStreamAsyncIterator"}, 1, false /*reportErrors*/),
 		resolveIterationType: func(t *Type, errorNode *ast.Node) *Type {
 			return c.getAwaitedTypeEx(t, errorNode, diagnostics.Type_of_await_operand_must_either_be_a_valid_promise_or_must_not_contain_a_callable_then_member)
 		},
-		mustHaveANextMethodDiagnostic:	diagnostics.An_async_iterator_must_have_a_next_method,
-		mustBeAMethodDiagnostic:	diagnostics.The_0_property_of_an_async_iterator_must_be_a_method,
-		mustHaveAValueDiagnostic:	diagnostics.The_type_returned_by_the_0_method_of_an_async_iterator_must_be_a_promise_for_a_type_with_a_value_property,
+		mustHaveANextMethodDiagnostic: diagnostics.An_async_iterator_must_have_a_next_method,
+		mustBeAMethodDiagnostic:       diagnostics.The_0_property_of_an_async_iterator_must_be_a_method,
+		mustHaveAValueDiagnostic:      diagnostics.The_type_returned_by_the_0_method_of_an_async_iterator_must_be_a_promise_for_a_type_with_a_value_property,
 	}
 }
 
@@ -1546,34 +1547,34 @@ func (c *Checker) addUndefinedToGlobalsOrErrorOnRedeclaration() {
 
 func (c *Checker) createNameResolver() *binder.NameResolver {
 	return &binder.NameResolver{
-		CompilerOptions:			c.compilerOptions,
-		GetSymbolOfDeclaration:			c.getSymbolOfDeclaration,
-		Error:					c.error,
-		Globals:				c.globals,
-		ArgumentsSymbol:			c.argumentsSymbol,
-		RequireSymbol:				c.requireSymbol,
-		Lookup:					c.getSymbol,
-		SymbolReferenced:			c.symbolReferenced,
-		SetRequiresScopeChangeCache:		c.setRequiresScopeChangeCache,
-		GetRequiresScopeChangeCache:		c.getRequiresScopeChangeCache,
-		OnPropertyWithInvalidInitializer:	c.checkAndReportErrorForInvalidInitializer,
-		OnFailedToResolveSymbol:		c.onFailedToResolveSymbol,
-		OnSuccessfullyResolvedSymbol:		c.onSuccessfullyResolvedSymbol,
+		CompilerOptions:                  c.compilerOptions,
+		GetSymbolOfDeclaration:           c.getSymbolOfDeclaration,
+		Error:                            c.error,
+		Globals:                          c.globals,
+		ArgumentsSymbol:                  c.argumentsSymbol,
+		RequireSymbol:                    c.requireSymbol,
+		Lookup:                           c.getSymbol,
+		SymbolReferenced:                 c.symbolReferenced,
+		SetRequiresScopeChangeCache:      c.setRequiresScopeChangeCache,
+		GetRequiresScopeChangeCache:      c.getRequiresScopeChangeCache,
+		OnPropertyWithInvalidInitializer: c.checkAndReportErrorForInvalidInitializer,
+		OnFailedToResolveSymbol:          c.onFailedToResolveSymbol,
+		OnSuccessfullyResolvedSymbol:     c.onSuccessfullyResolvedSymbol,
 	}
 }
 
 func (c *Checker) createNameResolverForSuggestion() *binder.NameResolver {
 	return &binder.NameResolver{
-		CompilerOptions:		c.compilerOptions,
-		GetSymbolOfDeclaration:		c.getSymbolOfDeclaration,
-		Error:				c.error,
-		Globals:			c.globals,
-		ArgumentsSymbol:		c.argumentsSymbol,
-		RequireSymbol:			c.requireSymbol,
-		Lookup:				c.getSuggestionForSymbolNameLookup,
-		SymbolReferenced:		c.symbolReferenced,
-		SetRequiresScopeChangeCache:	c.setRequiresScopeChangeCache,
-		GetRequiresScopeChangeCache:	c.getRequiresScopeChangeCache,
+		CompilerOptions:             c.compilerOptions,
+		GetSymbolOfDeclaration:      c.getSymbolOfDeclaration,
+		Error:                       c.error,
+		Globals:                     c.globals,
+		ArgumentsSymbol:             c.argumentsSymbol,
+		RequireSymbol:               c.requireSymbol,
+		Lookup:                      c.getSuggestionForSymbolNameLookup,
+		SymbolReferenced:            c.symbolReferenced,
+		SetRequiresScopeChangeCache: c.setRequiresScopeChangeCache,
+		GetRequiresScopeChangeCache: c.getRequiresScopeChangeCache,
 	}
 }
 
@@ -1660,7 +1661,7 @@ func (c *Checker) onFailedToResolveSymbol(errorLocation *ast.Node, name string, 
 	}
 	declarationName := name
 	if errorLocation != nil && ast.IsIdentifier(errorLocation) && errorLocation.Text() == name {
-		declarationName = scanner.DeclarationNameToString(errorLocation)	// use escape sequences from original file
+		declarationName = scanner.DeclarationNameToString(errorLocation) // use escape sequences from original file
 	}
 	// Report missing lib first
 	suggestedLib := c.getSuggestedLibForNonExistentName(name)
@@ -4113,7 +4114,7 @@ func (c *Checker) checkForOfStatement(node *ast.Node) {
 				c.checkExternalEmitHelpers(node, ExternalEmitHelpersForAwaitOfIncludes)
 			}
 		}
-	}	// Check the LHS and RHS
+	} // Check the LHS and RHS
 	// If the LHS is a declaration, just check it as a variable declaration, which will in turn check the RHS
 	// via checkRightHandSideOfForOf.
 	// If the LHS is an expression, check the LHS, as a destructuring assignment or as a reference.
@@ -4215,7 +4216,7 @@ func (c *Checker) checkReturnExpression(container *ast.Node, unwrappedReturnType
 	if functionFlags&ast.FunctionFlagsAsync != 0 {
 		unwrappedExprType = c.checkAwaitedType(exprType, false /*withAlias*/, node, diagnostics.The_return_type_of_an_async_function_must_either_be_a_valid_promise_or_must_not_contain_a_callable_then_member)
 	}
-	effectiveExpr := expr	// The effective expression for diagnostics purposes.
+	effectiveExpr := expr // The effective expression for diagnostics purposes.
 	if expr != nil {
 		effectiveExpr = c.getEffectiveCheckNode(expr)
 	}
@@ -4633,9 +4634,9 @@ func (c *Checker) checkKindsOfPropertyMemberOverrides(t *Type, baseType *Type) {
 	// derived class instance member variables and accessors, but not by other kinds of members.
 	// NOTE: assignability is checked in checkClassDeclaration
 	type MemberInfo struct {
-		missedProperties	[]string
-		baseTypeName		string
-		typeName		string
+		missedProperties []string
+		baseTypeName     string
+		typeName         string
 	}
 	var notImplementedInfo map[*ast.Node]MemberInfo
 basePropertyCheck:
@@ -4680,9 +4681,9 @@ basePropertyCheck:
 						notImplementedInfo = make(map[*ast.Node]MemberInfo)
 					}
 					notImplementedInfo[derivedClassDecl] = MemberInfo{
-						baseTypeName:		baseTypeName,
-						typeName:		typeName,
-						missedProperties:	missedProperties,
+						baseTypeName:     baseTypeName,
+						typeName:         typeName,
+						missedProperties: missedProperties,
 					}
 				}
 			}
@@ -5158,8 +5159,8 @@ func (c *Checker) checkInterfaceDeclaration(node *ast.Node) {
 }
 
 type InheritanceInfo struct {
-	prop		*ast.Symbol
-	containingType	*Type
+	prop           *ast.Symbol
+	containingType *Type
 }
 
 func (c *Checker) checkInheritedPropertiesAreIdentical(t *Type, typeNode *ast.Node) bool {
@@ -5588,7 +5589,7 @@ func (c *Checker) checkImportAttributes(declaration *ast.Node) {
 	isTypeOnly := ast.IsExclusivelyTypeOnlyImportOrExport(declaration) || ast.IsImportTypeNode(declaration)
 	override := c.getResolutionModeOverride(node.AsImportAttributes(), isTypeOnly)
 	if isTypeOnly {
-		return	// Other grammar checks do not apply to type-only imports with import attributes
+		return // Other grammar checks do not apply to type-only imports with import attributes
 	}
 
 	if !c.moduleKind.SupportsImportAttributes() {
@@ -5655,7 +5656,7 @@ func (c *Checker) checkImportEqualsDeclaration(node *ast.Node) {
 		diagnostics.An_import_declaration_can_only_be_used_at_the_top_level_of_a_namespace_or_module)
 	if c.checkGrammarModuleElementContext(node, diagnostic) {
 		c.checkExternalModuleNameInGlobalScope(node)
-		return	// If we hit an import declaration in an illegal context, just bail out to avoid cascading errors.
+		return // If we hit an import declaration in an illegal context, just bail out to avoid cascading errors.
 	}
 	c.checkGrammarModifiers(node)
 	if c.shouldCheckErasableSyntax(node) && node.Flags&ast.NodeFlagsAmbient == 0 {
@@ -5698,7 +5699,7 @@ func (c *Checker) checkExportDeclaration(node *ast.ExportDeclarationNode) {
 		diagnostics.An_export_declaration_can_only_be_used_at_the_top_level_of_a_namespace_or_module)
 	if c.checkGrammarModuleElementContext(node, diagnostic) {
 		c.checkExternalModuleNameInGlobalScope(node)
-		return	// If we hit an export in an illegal context, just bail out to avoid cascading errors.
+		return // If we hit an export in an illegal context, just bail out to avoid cascading errors.
 	}
 	exportDecl := node.AsExportDeclaration()
 	if !c.checkGrammarModifiers(node) && exportDecl.Modifiers() != nil {
@@ -5764,7 +5765,7 @@ func (c *Checker) checkExportSpecifier(node *ast.ExportSpecifierNode) {
 	if !hasModuleSpecifier {
 		exportedName := node.PropertyNameOrName()
 		if exportedName.Kind == ast.KindStringLiteral {
-			return	// Skip for invalid syntax like this: export { "x" }
+			return // Skip for invalid syntax like this: export { "x" }
 		}
 		// find immediate value referenced by exported name (SymbolFlags.Alias is set so we don't chase down aliases)
 		symbol := c.resolveName(exportedName, exportedName.Text(), ast.SymbolFlagsValue|ast.SymbolFlagsType|ast.SymbolFlagsNamespace|ast.SymbolFlagsAlias, nil /*nameNotFoundMessage*/, true /*isUse*/, false)
@@ -5797,7 +5798,7 @@ func (c *Checker) checkExportAssignment(node *ast.Node) {
 		diagnostics.An_export_assignment_must_be_at_the_top_level_of_a_file_or_module_declaration,
 		diagnostics.A_default_export_must_be_at_the_top_level_of_a_file_or_module_declaration)
 	if c.checkGrammarModuleElementContext(node, illegalContextMessage) {
-		return	// If we hit an export assignment in an illegal context, just bail out to avoid cascading errors.
+		return // If we hit an export assignment in an illegal context, just bail out to avoid cascading errors.
 	}
 	if c.shouldCheckErasableSyntax(node) && node.AsExportAssignment().IsExportEquals && node.Flags&ast.NodeFlagsAmbient == 0 {
 		c.error(node, diagnostics.This_syntax_is_not_allowed_when_erasableSyntaxOnly_is_enabled)
@@ -5998,7 +5999,7 @@ func (c *Checker) checkVariableLikeDeclaration(node *ast.Node) {
 	c.checkDecorators(node)
 	name := node.Name()
 	if name == nil {
-		return	// Missing array binding elements have no name
+		return // Missing array binding elements have no name
 	}
 	typeNode := node.Type()
 	initializer := node.Initializer()
@@ -6607,9 +6608,9 @@ func (c *Checker) getIterationTypesOfIterableFast(t *Type, r *IterationTypesReso
 
 func (r *IterationTypesResolver) getResolvedIterationTypes(yieldType *Type, returnType *Type, nextType *Type) IterationTypes {
 	return IterationTypes{
-		yieldType:	core.OrElse(r.resolveIterationType(yieldType, nil /*errorNode*/), yieldType),
-		returnType:	core.OrElse(r.resolveIterationType(returnType, nil /*errorNode*/), returnType),
-		nextType:	nextType,
+		yieldType:  core.OrElse(r.resolveIterationType(yieldType, nil /*errorNode*/), yieldType),
+		returnType: core.OrElse(r.resolveIterationType(returnType, nil /*errorNode*/), returnType),
+		nextType:   nextType,
 	}
 }
 
@@ -6667,9 +6668,9 @@ func (c *Checker) getAsyncFromSyncIterationTypes(iterationTypes IterationTypes, 
 		c.getGlobalAwaitedSymbol()
 	}
 	return IterationTypes{
-		yieldType:	core.OrElse(c.getAwaitedTypeEx(iterationTypes.yieldType, errorNode, nil), c.anyType),
-		returnType:	core.OrElse(c.getAwaitedTypeEx(iterationTypes.returnType, errorNode, nil), c.anyType),
-		nextType:	iterationTypes.nextType,
+		yieldType:  core.OrElse(c.getAwaitedTypeEx(iterationTypes.yieldType, errorNode, nil), c.anyType),
+		returnType: core.OrElse(c.getAwaitedTypeEx(iterationTypes.returnType, errorNode, nil), c.anyType),
+		nextType:   iterationTypes.nextType,
 	}
 }
 
@@ -7118,7 +7119,7 @@ func (c *Checker) checkTypeAliasDeclaration(node *ast.Node) {
 		}
 		// The `intrinsic` keyword is a leaf type node with no child nodes to check,
 		// so skipping the checkSourceElement below visits nothing.
-		return	//nolint:customlint // intrinsic keyword has no children to check
+		return //nolint:customlint // intrinsic keyword has no children to check
 	}
 	c.checkSourceElement(typeNode)
 	c.registerForUnusedIdentifiersCheck(node)
@@ -7302,7 +7303,7 @@ func (c *Checker) isReferenced(symbol *ast.Symbol) bool {
 type UnusedKind int32
 
 const (
-	UnusedKindLocal	UnusedKind	= iota
+	UnusedKindLocal UnusedKind = iota
 	UnusedKindParameter
 )
 
@@ -7342,7 +7343,7 @@ func (c *Checker) checkUnusedClassMembers(node *ast.Node) {
 		switch member.Kind {
 		case ast.KindMethodDeclaration, ast.KindPropertyDeclaration, ast.KindGetAccessor, ast.KindSetAccessor:
 			if ast.IsSetAccessorDeclaration(member) && member.Symbol().Flags()&ast.SymbolFlagsGetAccessor != 0 {
-				break	// Already would have reported an error on the getter.
+				break // Already would have reported an error on the getter.
 			}
 			symbol := c.getSymbolOfDeclaration(member)
 			if !c.isReferenced(symbol) && (ast.HasModifier(member, ast.ModifierFlagsPrivate) || member.Name() != nil && ast.IsPrivateIdentifier(member.Name())) && member.Flags&ast.NodeFlagsAmbient == 0 {
@@ -7804,7 +7805,7 @@ func (c *Checker) checkConstEnumAccess(node *ast.Node, t *Type) {
 		ast.IsElementAccessExpression(node.Parent) && node.Parent.Expression() == node ||
 		((ast.IsIdentifier(node) || ast.IsQualifiedName(node)) && isInRightSideOfImportOrExportAssignment(node) ||
 			ast.IsTypeQueryNode(node.Parent) && node.Parent.AsTypeQueryNode().ExprName == node) ||
-		ast.IsExportSpecifier(node.Parent)	// We allow reexporting const enums
+		ast.IsExportSpecifier(node.Parent) // We allow reexporting const enums
 	if !ok {
 		c.error(node, diagnostics.X_const_enums_can_only_be_used_in_property_or_index_access_expressions_or_the_right_hand_side_of_an_import_declaration_or_export_assignment_or_type_query)
 	}
@@ -8488,7 +8489,7 @@ func (c *Checker) checkImportCallExpression(node *ast.Node) *Type {
 	args := node.Arguments()
 	if len(args) == 0 {
 		// No call arguments exist, so there are no child expressions to check.
-		return c.createPromiseReturnType(node, c.anyType)	//nolint:customlint // no arguments to check
+		return c.createPromiseReturnType(node, c.anyType) //nolint:customlint // no arguments to check
 	}
 	specifier := args[0]
 	if c.compilerOptions.RewriteRelativeImportExtensions.IsTrue() &&
@@ -8897,8 +8898,8 @@ func (c *Checker) resolveNewExpression(node *ast.Node, candidatesOutArray *[]*Si
 }
 
 type constructorAccessibilityError struct {
-	kind		ast.ModifierFlags
-	declaringClass	*Type
+	kind           ast.ModifierFlags
+	declaringClass *Type
 }
 
 func (c *Checker) getConstructorAccessibilityError(node *ast.Node, signatures []*Signature, modifiersMask ast.ModifierFlags) *constructorAccessibilityError {
@@ -8923,8 +8924,8 @@ func (c *Checker) getConstructorAccessibilityError(node *ast.Node, signatures []
 				}
 			}
 			return &constructorAccessibilityError{
-				kind:		modifiers,
-				declaringClass:	c.getDeclaredTypeOfSymbol(declaration.Parent.Symbol()),
+				kind:           modifiers,
+				declaringClass: c.getDeclaredTypeOfSymbol(declaration.Parent.Symbol()),
 			}
 		}
 	}
@@ -9082,17 +9083,17 @@ func (c *Checker) resolveInstanceofExpression(node *ast.Node, candidatesOutArray
 }
 
 type CallState struct {
-	node				*ast.Node
-	typeArguments			[]*ast.Node
-	args				[]*ast.Node
-	candidates			[]*Signature
-	argCheckMode			CheckMode
-	isSingleNonGenericCandidate	bool
-	signatureHelpTrailingComma	bool
-	recursiveResolution		bool
-	candidatesForArgumentError	[]*Signature
-	candidateForArgumentArityError	*Signature
-	candidateForTypeArgumentError	*Signature
+	node                           *ast.Node
+	typeArguments                  []*ast.Node
+	args                           []*ast.Node
+	candidates                     []*Signature
+	argCheckMode                   CheckMode
+	isSingleNonGenericCandidate    bool
+	signatureHelpTrailingComma     bool
+	recursiveResolution            bool
+	candidatesForArgumentError     []*Signature
+	candidateForArgumentArityError *Signature
+	candidateForTypeArgumentError  *Signature
 }
 
 func (c *Checker) resolveCall(node *ast.Node, signatures []*Signature, candidatesOutArray *[]*Signature, checkMode CheckMode, callChainFlags SignatureFlags, headMessage *diagnostics.Message) *Signature {
@@ -9401,8 +9402,8 @@ func (c *Checker) hasCorrectArity(node *ast.Node, args []*ast.Node, signature *S
 			return true
 		}
 		argCount = core.IfElse(effectiveMinimumArguments == 0, len(args), 1)
-		effectiveParameterCount = core.IfElse(len(args) == 0, effectiveParameterCount, 1)	// class may have argumentless ctor functions - still resolve ctor and compare vs props member type
-		effectiveMinimumArguments = min(effectiveMinimumArguments, 1)				// sfc may specify context argument - handled by framework and not typechecked
+		effectiveParameterCount = core.IfElse(len(args) == 0, effectiveParameterCount, 1) // class may have argumentless ctor functions - still resolve ctor and compare vs props member type
+		effectiveMinimumArguments = min(effectiveMinimumArguments, 1)                     // sfc may specify context argument - handled by framework and not typechecked
 	case ast.IsNewExpression(node) && node.ArgumentList() == nil:
 		// This only happens when we have something of the form: 'new C'
 		return c.getMinArgumentCount(signature) == 0
@@ -9713,7 +9714,7 @@ func (c *Checker) inferTypeArguments(node *ast.Node, signature *Signature, args 
 					outerReturnMapper = c.createOuterReturnMapper(outerContext)
 				}
 				returnSourceType := c.instantiateType(contextualType, outerReturnMapper)
-				c.inferTypes(returnContext.inferences, returnSourceType, inferenceTargetType, InferencePriorityNone, false)
+				c.inferTypes(returnContext.inferences, returnSourceType, inferenceTargetType, InferencePriorityReturnType, false)
 				if core.Some(returnContext.inferences, hasInferenceCandidates) {
 					context.returnMapper = c.getMapperFromContext(c.cloneInferredPartOfContext(returnContext))
 				} else {
@@ -9970,10 +9971,10 @@ func (c *Checker) getArgumentArityError(node *ast.Node, signatures []*Signature,
 	if spreadIndex > -1 {
 		return NewDiagnosticForNode(args[spreadIndex], diagnostics.A_spread_argument_must_either_have_a_tuple_type_or_be_passed_to_a_rest_parameter)
 	}
-	minCount := math.MaxInt	// smallest parameter count
-	maxCount := math.MinInt	// largest parameter count
-	maxBelow := math.MinInt	// largest parameter count that is smaller than the number of arguments
-	minAbove := math.MaxInt	// smallest parameter count that is larger than the number of arguments
+	minCount := math.MaxInt // smallest parameter count
+	maxCount := math.MinInt // largest parameter count
+	maxBelow := math.MinInt // largest parameter count that is smaller than the number of arguments
+	minAbove := math.MaxInt // smallest parameter count that is larger than the number of arguments
 	var closestSignature *Signature
 	for _, sig := range signatures {
 		minParameter := c.getMinArgumentCount(sig)
@@ -10892,7 +10893,7 @@ func (c *Checker) checkNonNullAssertion(node *ast.Node) *Type {
 	if node.Flags&ast.NodeFlagsOptionalChain != 0 {
 		// checkNonNullChain checks the same operand expression (node.Expression()),
 		// so the child is still visited on this branch.
-		return c.checkNonNullChain(node)	//nolint:customlint // checkNonNullChain checks the operand
+		return c.checkNonNullChain(node) //nolint:customlint // checkNonNullChain checks the operand
 	}
 	return c.GetNonNullableType(c.checkExpression(node.Expression()))
 }
@@ -11810,7 +11811,7 @@ func (c *Checker) reportNonexistentProperty(propNode *ast.Node, containingType *
 	c.nonExistentProperties.Add(key)
 	links := c.nodeLinks.Get(propNode)
 	if links.flags&NodeCheckFlagsTypeChecked != 0 {
-		return	// error already made/in progress
+		return // error already made/in progress
 	}
 	links.flags |= NodeCheckFlagsTypeChecked
 	if ast.IsJSDocNameReferenceContext(propNode) {
@@ -12415,7 +12416,7 @@ func (c *Checker) tryGetThisTypeAt(node *ast.Node) *Type {
 func (c *Checker) TryGetThisTypeAtEx(node *ast.Node, includeGlobalThis bool, container *ast.Node) *Type {
 	reparsed := ast.GetReparsedNodeForNode(node)
 	if reparsed.Flags&ast.NodeFlagsJSDoc != 0 && reparsed.Flags&ast.NodeFlagsReparsed == 0 {
-		return nil	// Binder doesn't process non-reparsed JSDoc nodes
+		return nil // Binder doesn't process non-reparsed JSDoc nodes
 	}
 	return c.tryGetThisTypeAtEx(reparsed, includeGlobalThis, ast.GetReparsedNodeForNode(container))
 }
@@ -13159,10 +13160,10 @@ func (c *Checker) checkTruthinessOfType(t *Type, node *ast.Node) *Type {
 type PredicateSemantics uint32
 
 const (
-	PredicateSemanticsNone		PredicateSemantics	= 0
-	PredicateSemanticsAlways	PredicateSemantics	= 1 << 0
-	PredicateSemanticsNever		PredicateSemantics	= 1 << 1
-	PredicateSemanticsSometimes				= PredicateSemanticsAlways | PredicateSemanticsNever
+	PredicateSemanticsNone      PredicateSemantics = 0
+	PredicateSemanticsAlways    PredicateSemantics = 1 << 0
+	PredicateSemanticsNever     PredicateSemantics = 1 << 1
+	PredicateSemanticsSometimes                    = PredicateSemanticsAlways | PredicateSemanticsNever
 )
 
 func (c *Checker) getSyntacticTruthySemantics(node *ast.Node) PredicateSemantics {
@@ -13432,7 +13433,7 @@ func (c *Checker) checkObjectLiteral(node *ast.Node, checkMode CheckMode) *Type 
 		}
 		// An expando object literal has no property children (len == 0), so there
 		// is nothing to check here.
-		return result	//nolint:customlint // expando object literal has no property children to check
+		return result //nolint:customlint // expando object literal has no property children to check
 	}
 	c.checkNodeDeferred(node)
 	inDestructuringPattern := ast.IsAssignmentTarget(node)
@@ -14794,7 +14795,7 @@ func (c *Checker) getSymbolOfPartOfRightHandSideOfImportEquals(entityName *ast.N
 	//     import a = |b.c|; // Value, type, namespace
 	//     import a = |b.c|.d; // Namespace
 	if entityName.Kind == ast.KindIdentifier && ast.IsRightSideOfQualifiedNameOrPropertyAccess(entityName) {
-		entityName = entityName.Parent	// QualifiedName
+		entityName = entityName.Parent // QualifiedName
 	}
 	// Check for case 1 and 3 in the above example
 	if entityName.Kind == ast.KindIdentifier || entityName.Parent.Kind == ast.KindQualifiedName {
@@ -14990,7 +14991,7 @@ func (c *Checker) getTargetOfImportSpecifier(node *ast.Node) *ast.Symbol {
 			}
 		}
 	}
-	root := node.Parent.Parent.Parent	// ImportDeclaration
+	root := node.Parent.Parent.Parent // ImportDeclaration
 	if ast.IsBindingElement(node) {
 		root = ast.GetRootDeclaration(node)
 	}
@@ -15189,7 +15190,7 @@ func (c *Checker) canHaveSyntheticDefault(file *ast.Node, moduleSymbol *ast.Symb
 	// Declaration files (and ambient modules)
 	if file == nil || file.AsSourceFile().IsDeclarationFile {
 		// Definitely cannot have a synthetic default if they have a syntactic default member specified
-		defaultExportSymbol := c.resolveExportByName(moduleSymbol, ast.InternalSymbolNameDefault /*sourceNode*/, nil /*dontResolveAlias*/, true)	// Dont resolve alias because we want the immediately exported symbol's declaration
+		defaultExportSymbol := c.resolveExportByName(moduleSymbol, ast.InternalSymbolNameDefault /*sourceNode*/, nil /*dontResolveAlias*/, true) // Dont resolve alias because we want the immediately exported symbol's declaration
 		if defaultExportSymbol != nil && core.Some(defaultExportSymbol.Declarations(), isSyntacticDefault) {
 			return false
 		}
@@ -15523,8 +15524,8 @@ func (c *Checker) resolveExternalModule(
 
 	importingSourceFile := ast.GetSourceFileOfNode(location)
 	var (
-		contextSpecifier	*ast.Node
-		mode			core.ResolutionMode
+		contextSpecifier *ast.Node
+		mode             core.ResolutionMode
 	)
 
 	if ast.IsStringLiteralLike(location) || location.Parent != nil && ast.IsModuleDeclaration(location.Parent) && location.Parent.AsModuleDeclaration().Name() == location {
@@ -15828,6 +15829,8 @@ func (c *Checker) resolveExternalModule(
 
 		if resolutionDiagnostic != nil {
 			c.error(errorNode, resolutionDiagnostic, moduleReference, resolvedModule.ResolvedFileName)
+		} else if resolvedModule != nil && resolvedModule.UnclaimedContentMapperFile != "" {
+			c.error(errorNode, diagnostics.File_0_has_a_registered_content_mapper_extension_but_does_not_match_any_content_mapper_s_include, resolvedModule.UnclaimedContentMapperFile)
 		} else {
 			isExtensionlessRelativePathImport := tspath.PathIsRelative(moduleReference) && !tspath.HasExtension(moduleReference)
 			resolutionIsNode16OrNext := c.moduleResolutionKind == core.ModuleResolutionKindNode16 || c.moduleResolutionKind == core.ModuleResolutionKindNodeNext
@@ -15993,10 +15996,10 @@ func (c *Checker) createModuleNotFoundChain(resolvedModule *module.ResolvedModul
 	details := CreateModuleNotFoundChain(c.program, ast.GetSourceFileOfNode(errorNode), moduleReference, mode, packageName)
 	result := NewDiagnosticForNode(errorNode, details.Message, details.Args...)
 	result.SetRepopulateInfo(&ast.RepopulateDiagnosticInfo{
-		Kind:			ast.RepopulateModuleNotFound,
-		ModuleReference:	moduleReference,
-		Mode:			mode,
-		PackageName:		storedPackageName,
+		Kind:            ast.RepopulateModuleNotFound,
+		ModuleReference: moduleReference,
+		Mode:            mode,
+		PackageName:     storedPackageName,
 	})
 	return result
 }
@@ -16639,8 +16642,8 @@ func (c *Checker) getExportsOfModule(moduleSymbol *ast.Symbol) ast.SymbolTable {
 }
 
 type ExportCollision struct {
-	specifierText		string
-	exportsWithDuplicate	[]*ast.Node
+	specifierText        string
+	exportsWithDuplicate []*ast.Node
 }
 
 type ExportCollisionTable = map[string]*ExportCollision
@@ -17108,7 +17111,7 @@ func (c *Checker) getTypeOfVariableOrParameterOrPropertyWorker(symbol *ast.Symbo
 	switch declaration.Kind {
 	case ast.KindParameter, ast.KindPropertyDeclaration, ast.KindPropertySignature, ast.KindVariableDeclaration,
 		ast.KindBindingElement:
-		result = c.getWidenedTypeForVariableLikeDeclaration(declaration, !c.isParameterOfContextSensitiveSignature(symbol))	// only report diagnostics for context-insensitive parameters - context-sensitive ones may have their type fixed to something else
+		result = c.getWidenedTypeForVariableLikeDeclaration(declaration, !c.isParameterOfContextSensitiveSignature(symbol)) // only report diagnostics for context-insensitive parameters - context-sensitive ones may have their type fixed to something else
 	case ast.KindPropertyAssignment:
 		result = c.checkPropertyAssignment(declaration, CheckModeNormal)
 	case ast.KindShorthandPropertyAssignment:
@@ -17727,6 +17730,19 @@ func (c *Checker) getConstraintOfIndexedAccess(t *Type) *Type {
 
 func (c *Checker) getConstraintFromIndexedAccess(t *Type) *Type {
 	d := t.AsIndexedAccessType()
+	if d.resolvedConstraint == nil {
+		// The constraint is cached because it can be expensive to compute (e.g. when the index type is constrained
+		// to a large union) and type relations may request it many times, such as once per constituent of a target union.
+		d.resolvedConstraint = core.OrElse(c.computeConstraintFromIndexedAccess(t), c.noConstraintType)
+	}
+	if d.resolvedConstraint != c.noConstraintType {
+		return d.resolvedConstraint
+	}
+	return nil
+}
+
+func (c *Checker) computeConstraintFromIndexedAccess(t *Type) *Type {
+	d := t.AsIndexedAccessType()
 	if c.isMappedTypeGenericIndexedAccess(t) {
 		// For indexed access types of the form { [P in K]: E }[X], where K is non-generic and X is generic,
 		// we substitute an instantiation of E where P is replaced with X.
@@ -17882,9 +17898,9 @@ func (k CacheHashKey) IsZero() bool {
 }
 
 type keyBuilder struct {
-	inlineLength	int
-	overflowBuffer	[]byte
-	inlineBuffer	[192]byte
+	inlineLength   int
+	overflowBuffer []byte
+	inlineBuffer   [192]byte
 }
 
 func (b *keyBuilder) hash() CacheHashKey {
@@ -18578,10 +18594,10 @@ func (c *Checker) getTypeOfPrototypeProperty(prototype *ast.Symbol) *Type {
 type thisAssignmentDeclarationKind int32
 
 const (
-	thisAssignmentDeclarationNone		thisAssignmentDeclarationKind	= iota	// not (all) this.property assignments
-	thisAssignmentDeclarationTyped							// typed; use the type annotation
-	thisAssignmentDeclarationConstructor						// at least one in the constructor; use control flow
-	thisAssignmentDeclarationMethod							// methods only; look in base first, and if not found, union all declaration types plus undefined
+	thisAssignmentDeclarationNone        thisAssignmentDeclarationKind = iota // not (all) this.property assignments
+	thisAssignmentDeclarationTyped                                            // typed; use the type annotation
+	thisAssignmentDeclarationConstructor                                      // at least one in the constructor; use control flow
+	thisAssignmentDeclarationMethod                                           // methods only; look in base first, and if not found, union all declaration types plus undefined
 )
 
 func (c *Checker) getWidenedTypeForAssignmentDeclaration(symbol *ast.Symbol) *Type {
@@ -19303,7 +19319,7 @@ func (c *Checker) pushTypeResolution(target TypeSystemEntity, propertyName TypeS
 func (c *Checker) popTypeResolution() bool {
 	lastIndex := len(c.typeResolutions) - 1
 	result := c.typeResolutions[lastIndex].result
-	c.typeResolutions[lastIndex] = TypeResolution{}	// Clear the last entry to avoid memory leaks
+	c.typeResolutions[lastIndex] = TypeResolution{} // Clear the last entry to avoid memory leaks
 	c.typeResolutions = c.typeResolutions[:lastIndex]
 	return result
 }
@@ -23157,7 +23173,7 @@ func (c *Checker) getObjectTypeInstantiation(t *Type, m *TypeMapper, alias *Type
 	var target *Type
 	var typeParameters []*Type
 	switch {
-	case t.objectFlags&ObjectFlagsReference != 0:	// Deferred type reference
+	case t.objectFlags&ObjectFlagsReference != 0: // Deferred type reference
 		declaration = t.AsTypeReference().node
 	case t.objectFlags&ObjectFlagsInstantiationExpressionType != 0:
 		declaration = t.AsInstantiationExpressionType().node
@@ -23166,7 +23182,7 @@ func (c *Checker) getObjectTypeInstantiation(t *Type, m *TypeMapper, alias *Type
 	}
 	links := c.typeNodeLinks.Get(declaration)
 	switch {
-	case t.objectFlags&ObjectFlagsReference != 0:	// Deferred type reference
+	case t.objectFlags&ObjectFlagsReference != 0: // Deferred type reference
 		target = links.resolvedType
 	case t.objectFlags&ObjectFlagsInstantiated != 0:
 		target = t.Target()
@@ -23216,7 +23232,12 @@ func (c *Checker) getObjectTypeInstantiation(t *Type, m *TypeMapper, alias *Type
 	key := getTypeInstantiationKey(typeArguments, newAlias, t.objectFlags&ObjectFlagsSingleSignatureType != 0)
 	if data.instantiations == nil {
 		data.instantiations = make(map[CacheHashKey]*Type)
-		data.instantiations[getTypeInstantiationKey(typeParameters, target.alias, false)] = target
+		// The identity instantiation isn't the declared type itself when the type is declared in a
+		// distributive context, as instantiation maps distributed type parameters back to their
+		// non-distributed form.
+		if !c.isInDistributiveContext(declaration, nil /*symbol*/) {
+			data.instantiations[getTypeInstantiationKey(typeParameters, target.alias, false)] = target
+		}
 	}
 	result := data.instantiations[key]
 	if result == nil {
@@ -23267,13 +23288,13 @@ func (c *Checker) isTypeParameterPossiblyReferenced(tp *Type, node *ast.Node) bo
 			firstIdentifier := ast.GetFirstIdentifier(entityName)
 			if !ast.IsThisIdentifier(firstIdentifier) {
 				firstIdentifierSymbol := c.getResolvedSymbol(firstIdentifier)
-				tpDeclaration := tp.symbol.Declarations()[0]	// There is exactly one declaration, otherwise `containsReference` is not called
+				tpDeclaration := tp.symbol.Declarations()[0] // There is exactly one declaration, otherwise `containsReference` is not called
 				var tpScope *ast.Node
 				switch {
 				case ast.IsTypeParameterDeclaration(tpDeclaration):
-					tpScope = tpDeclaration.Parent	// Type parameter is a regular type parameter, e.g. foo<T>
+					tpScope = tpDeclaration.Parent // Type parameter is a regular type parameter, e.g. foo<T>
 				case tp.AsTypeParameter().isThisType:
-					tpScope = tpDeclaration	// Type parameter is the this type, and its declaration is the class declaration.
+					tpScope = tpDeclaration // Type parameter is the this type, and its declaration is the class declaration.
 				}
 				if tpScope != nil {
 					return core.Some(firstIdentifierSymbol.Declarations(), func(d *ast.Node) bool { return isNodeDescendantOf(d, tpScope) }) ||
@@ -23373,7 +23394,7 @@ func (c *Checker) cloneTypeParameter(tp *Type) *Type {
 }
 
 func (c *Checker) getHomomorphicTypeVariable(t *Type) *Type {
-	constraintType := c.getConstraintTypeFromMappedType(t)
+	constraintType := c.getActualTypeVariable(c.getConstraintTypeFromMappedType(t))
 	if constraintType.flags&TypeFlagsIndex != 0 {
 		typeVariable := c.getActualTypeVariable(constraintType.AsIndexType().target)
 		if typeVariable.flags&TypeFlagsTypeParameter != 0 {
@@ -23765,6 +23786,14 @@ func (c *Checker) getTypeFromTypeNodeWorker(node *ast.Node) *Type {
 		return c.getTypeFromInferTypeNode(node)
 	case ast.KindImportType:
 		return c.getTypeFromImportTypeNode(node)
+	case ast.KindIdentifier, ast.KindQualifiedName, ast.KindPropertyAccessExpression:
+		// These aren't valid TypeNodes, but we treat them as such because `IsPartOfTypeNode` returns `true` for them
+		// when they name a type. Callers should first ensure the node is a type expression by calling `IsPartOfTypeNode`.
+		symbol := c.getSymbolAtLocation(node, false /*ignoreErrors*/)
+		if symbol != nil {
+			return c.getDeclaredTypeOfSymbol(symbol)
+		}
+		return c.errorType
 	default:
 		return c.errorType
 	}
@@ -23891,18 +23920,29 @@ func (c *Checker) getTypeFromTypeReference(node *ast.Node) *Type {
 }
 
 func (c *Checker) getDistributedTypeParameter(node *ast.Node, t *Type) *Type {
-	if t.flags&TypeFlagsTypeParameter != 0 && !t.AsTypeParameter().isDistributed {
-		for n := node.Parent; n != nil && !ast.IsStatement(n); n = n.Parent {
-			if ast.IsConditionalTypeNode(n) {
-				if checkTypeNode := n.AsConditionalTypeNode().CheckType; isSimpleIdentifierTypeReference(checkTypeNode) && c.getSymbolFromTypeReference(checkTypeNode) == t.symbol {
-					// If node is contained in a distributive conditional type for the given type parameter,
-					// return the distributed form of the type parameter.
-					return c.getDistributedTypeFromTypeParameter(t)
+	if t.flags&TypeFlagsTypeParameter != 0 && !t.AsTypeParameter().isDistributed && c.isInDistributiveContext(node, t.symbol) {
+		// If node is contained in a distributive conditional type for the given type parameter,
+		// return the distributed form of the type parameter.
+		return c.getDistributedTypeFromTypeParameter(t)
+	}
+	return t
+}
+
+// Returns true if the node is, or is contained in, a distributive conditional type for the given type
+// parameter symbol, or for any type parameter when symbol is nil. Types declared in such a context may
+// reference distributed type parameters, so their identity instantiation isn't the declared type itself
+// (instantiation maps distributed type parameters back to their non-distributed form).
+func (c *Checker) isInDistributiveContext(node *ast.Node, symbol *ast.Symbol) bool {
+	for n := node; n != nil && !ast.IsStatement(n); n = n.Parent {
+		if ast.IsConditionalTypeNode(n) {
+			if checkTypeNode := n.AsConditionalTypeNode().CheckType; isSimpleIdentifierTypeReference(checkTypeNode) {
+				if s := c.getSymbolFromTypeReference(checkTypeNode); s != nil && s.Flags()&ast.SymbolFlagsTypeParameter != 0 && (symbol == nil || s == symbol) {
+					return true
 				}
 			}
 		}
 	}
-	return t
+	return false
 }
 
 func (c *Checker) getDistributedTypeFromTypeParameter(t *Type) *Type {
@@ -23913,6 +23953,25 @@ func (c *Checker) getDistributedTypeFromTypeParameter(t *Type) *Type {
 		tp.distributedType.AsTypeParameter().constraint = t
 	}
 	return tp.distributedType
+}
+
+// Returns the given conditional type with references to the distributed form of its check type parameter
+// mapped back to the non-distributed form. This is the identity instantiation of the conditional type,
+// which is cached in the instantiation map of the conditional type's root.
+func (c *Checker) getNonDistributedConditionalType(t *Type) *Type {
+	checkType := t.AsConditionalType().checkType
+	typeParameter := getNonDistributedTypeParameter(checkType)
+	if typeParameter == checkType {
+		return t
+	}
+	key := CachedTypeKey{kind: CachedTypeKindNonDistributedConditionalType, typeId: t.id}
+	if cached := c.cachedTypes[key]; cached != nil {
+		return cached
+	}
+	result := c.instantiateType(t, newSimpleTypeMapper(typeParameter, typeParameter))
+	debug.Assert(result.flags&TypeFlagsConditional != 0, "Identity instantiation of a conditional type should remain deferred")
+	c.cachedTypes[key] = result
+	return result
 }
 
 func getNonDistributedTypeParameter(t *Type) *Type {
@@ -24268,12 +24327,12 @@ func (c *Checker) createNormalizedTupleType(target *Type, elementTypes []*Type) 
 }
 
 type TupleNormalizer struct {
-	c			*Checker
-	types			[]*Type
-	infos			[]TupleElementInfo
-	lastRequiredIndex	int
-	firstRestIndex		int
-	lastOptionalOrRestIndex	int
+	c                       *Checker
+	types                   []*Type
+	infos                   []TupleElementInfo
+	lastRequiredIndex       int
+	firstRestIndex          int
+	lastOptionalOrRestIndex int
 }
 
 func (n *TupleNormalizer) normalize(c *Checker, elementTypes []*Type, elementInfos []TupleElementInfo) bool {
@@ -25211,19 +25270,24 @@ func (c *Checker) getTypeFromConditionalTypeNode(node *ast.Node) *Type {
 			outerTypeParameters = core.Filter(allOuterTypeParameters, func(tp *Type) bool { return c.isTypeParameterPossiblyReferenced(tp, node) })
 		}
 		root := &ConditionalRoot{
-			node:			node.AsConditionalTypeNode(),
-			checkType:		checkType,
-			extendsType:		c.getTypeFromTypeNode(node.AsConditionalTypeNode().ExtendsType),
-			isDistributive:		checkType.flags&TypeFlagsTypeParameter != 0,
-			inferTypeParameters:	c.getInferTypeParameters(node),
-			outerTypeParameters:	outerTypeParameters,
-			instantiations:		nil,
-			alias:			alias,
+			node:                node.AsConditionalTypeNode(),
+			checkType:           checkType,
+			extendsType:         c.getTypeFromTypeNode(node.AsConditionalTypeNode().ExtendsType),
+			isDistributive:      checkType.flags&TypeFlagsTypeParameter != 0,
+			inferTypeParameters: c.getInferTypeParameters(node),
+			outerTypeParameters: outerTypeParameters,
+			instantiations:      nil,
+			alias:               alias,
 		}
 		links.resolvedType = c.getConditionalType(root, nil /*mapper*/, false /*forConstraint*/, nil)
 		if outerTypeParameters != nil {
 			root.instantiations = make(map[CacheHashKey]*Type)
-			root.instantiations[getConditionalTypeKey(outerTypeParameters, nil /*alias*/, false /*forConstraint*/)] = links.resolvedType
+			// The identity instantiation isn't the declared type itself when the type is declared in a
+			// distributive context, as instantiation maps distributed type parameters back to their
+			// non-distributed form.
+			if !c.isInDistributiveContext(node, nil /*symbol*/) {
+				root.instantiations[getConditionalTypeKey(outerTypeParameters, nil /*alias*/, false /*forConstraint*/)] = links.resolvedType
+			}
 		}
 	}
 	return links.resolvedType
@@ -25659,8 +25723,8 @@ func (c *Checker) getTupleElementFlags(node *ast.Node) ElementFlags {
 
 func (c *Checker) getTupleElementInfo(node *ast.Node) TupleElementInfo {
 	return TupleElementInfo{
-		flags:			c.getTupleElementFlags(node),
-		labeledDeclaration:	core.IfElse(ast.IsNamedTupleMember(node) || ast.IsParameterDeclaration(node), node, nil),
+		flags:              c.getTupleElementFlags(node),
+		labeledDeclaration: core.IfElse(ast.IsNamedTupleMember(node) || ast.IsParameterDeclaration(node), node, nil),
 	}
 }
 
@@ -25937,7 +26001,7 @@ func (c *Checker) newType(flags TypeFlags, objectFlags ObjectFlags, t *Type, kin
 	t.flags = flags
 	t.objectFlags = objectFlags &^ (ObjectFlagsCouldContainTypeVariablesComputed | ObjectFlagsCouldContainTypeVariables | ObjectFlagsMembersResolved)
 	t.id = TypeId(c.TypeCount)
-	t.kind = kind	//nolint:customlint
+	t.kind = kind //nolint:customlint
 	t.checker = c
 	if c.tracer != nil {
 		c.tracer.RecordType(t)
@@ -26338,6 +26402,19 @@ func (c *Checker) getEnumLiteralType(value any, enumSymbol *ast.Symbol, symbol *
 	return t
 }
 
+// Look up the plain literal that contains this enum member without creating a new type.
+func (c *Checker) getMatchingNonEnumLiteral(t *Type) *Type {
+	if t.flags&TypeFlagsEnumLiteral != 0 {
+		switch {
+		case t.flags&TypeFlagsStringLiteral != 0:
+			return c.stringLiteralTypes[getStringLiteralValue(t)]
+		case t.flags&TypeFlagsNumberLiteral != 0:
+			return c.numberLiteralTypes[getNumberLiteralValue(t)]
+		}
+	}
+	return nil
+}
+
 func isLiteralType(t *Type) bool {
 	if t.flags&TypeFlagsBoolean != 0 {
 		return true
@@ -26560,7 +26637,7 @@ func (c *Checker) mapTypeEx(t *Type, f func(*Type) *Type, noReductions bool) *Ty
 type UnionReduction int32
 
 const (
-	UnionReductionNone	UnionReduction	= iota
+	UnionReductionNone UnionReduction = iota
 	UnionReductionLiteral
 	UnionReductionSubtype
 )
@@ -26666,9 +26743,16 @@ func (c *Checker) getUnionTypeWorker(types []*Type, unionReduction UnionReductio
 	}
 	if origin == nil && includes&TypeFlagsUnion != 0 {
 		namedUnions := c.addNamedUnions(nil, types)
+		// CompareTypes only returns 0 for identical types, so membership is a pointer lookup.
+		var namedTypes collections.Set[*Type]
+		for _, u := range namedUnions {
+			for _, t := range u.Types() {
+				namedTypes.Add(t)
+			}
+		}
 		var reducedTypes []*Type
 		for _, t := range typeSet {
-			if !core.Some(namedUnions, func(u *Type) bool { return containsType(u.Types(), t) }) {
+			if !namedTypes.Has(t) {
 				reducedTypes = append(reducedTypes, t)
 			}
 		}
@@ -26995,9 +27079,9 @@ func (c *Checker) intersectTypes(type1 *Type, type2 *Type) *Type {
 type IntersectionFlags uint32
 
 const (
-	IntersectionFlagsNone			IntersectionFlags	= 0
-	IntersectionFlagsNoSupertypeReduction	IntersectionFlags	= 1 << 0
-	IntersectionFlagsNoConstraintReduction	IntersectionFlags	= 1 << 1
+	IntersectionFlagsNone                  IntersectionFlags = 0
+	IntersectionFlagsNoSupertypeReduction  IntersectionFlags = 1 << 0
+	IntersectionFlagsNoConstraintReduction IntersectionFlags = 1 << 1
 )
 
 // We normalize combinations of intersection and union types based on the distributive property of the '&'
@@ -27241,6 +27325,18 @@ func (c *Checker) addTypeToIntersection(typeSet *orderedSet[*Type], includes Typ
 			}
 			if !typeSet.contains(t) {
 				if t.flags&TypeFlagsUnit != 0 && includes&TypeFlagsUnit != 0 {
+					// An enum member is a subtype of the plain literal with the same value.
+					if flags&TypeFlagsEnumLiteral != 0 {
+						if literal := c.getMatchingNonEnumLiteral(t); literal != nil && typeSet.replace(literal, t) {
+							return includes | flags&TypeFlagsIncludesMask
+						}
+					} else if flags&TypeFlagsStringOrNumberLiteral != 0 && includes&TypeFlagsEnumLiteral != 0 {
+						for _, existing := range typeSet.values {
+							if c.getMatchingNonEnumLiteral(existing) == t {
+								return includes
+							}
+						}
+					}
 					// We have seen two distinct unit types which means we should reduce to an
 					// empty intersection. Adding TypeFlags.NonPrimitive causes that to happen.
 					includes |= TypeFlagsNonPrimitive
@@ -27352,11 +27448,12 @@ func (c *Checker) intersectUnionsOfPrimitiveTypes(types []*Type) ([]*Type, bool)
 }
 
 // Check that the given type has a match in every union. A given type is matched by
-// an identical type, and a literal type is additionally matched by its corresponding
-// primitive type, and missingType is matched by undefinedType (and vice versa).
+// an identical type, a literal type by its corresponding primitive type, an enum member
+// by its plain literal, and missingType by undefinedType (and vice versa).
 func (c *Checker) eachUnionContains(unionTypes []*Type, t *Type) bool {
+	literal := c.getMatchingNonEnumLiteral(t)
 	for _, u := range unionTypes {
-		if !c.unionContainsType(u, t, true /*matchSymbol*/) {
+		if !c.unionContainsType(u, t, true /*matchSymbol*/) && (literal == nil || !containsType(u.Types(), literal)) {
 			return false
 		}
 	}
@@ -27802,7 +27899,7 @@ func (c *Checker) checkComputedPropertyName(node *ast.Node) *Type {
 			links.resolvedType = c.errorType
 			return links.resolvedType
 		}
-		links.resolvedType = c.checkExpression(node.Expression())
+		links.resolvedType = c.getRegularTypeOfLiteralType(c.checkExpression(node.Expression()))
 		// This will allow types number, string, symbol or any. It will also allow enums, the unknown
 		// type, and any union of these types (like string | number).
 		if links.resolvedType.flags&TypeFlagsNullable != 0 ||
@@ -27847,8 +27944,8 @@ func (c *Checker) getMappedTypeNameTypeKind(t *Type) MappedTypeNameTypeKind {
 
 func (c *Checker) getIndexTypeForGenericType(t *Type, indexFlags IndexFlags) *Type {
 	key := CachedTypeKey{
-		kind:	core.IfElse(indexFlags&IndexFlagsStringsOnly != 0, CachedTypeKindStringIndexType, CachedTypeKindIndexType),
-		typeId:	t.id,
+		kind:   core.IfElse(indexFlags&IndexFlagsStringsOnly != 0, CachedTypeKindStringIndexType, CachedTypeKindIndexType),
+		typeId: t.id,
 	}
 	if indexType := c.cachedTypes[key]; indexType != nil {
 		return indexType
@@ -28439,7 +28536,29 @@ func (c *Checker) getBaseConstraintOfType(t *Type) *Type {
 	return nil
 }
 
-func (c *Checker) getResolvedBaseConstraint(t *Type, stack []RecursionId) *Type {
+// baseConstraintFrame records a type's recursion identity and type ID on the
+// getResolvedBaseConstraint stack.
+type baseConstraintFrame struct {
+	identity RecursionId
+	id       TypeId
+}
+
+// repeatsInBaseConstraintWalk reports whether the candidate type shares a
+// recursion identity with a frame on stack and has an equal or higher type ID.
+// Type IDs are assigned in creation order: expanding instantiations
+// (Foo<T> -> Foo<Foo<T>>) create types with higher IDs, while walking into
+// component types with the same identity, such as the object type of an
+// indexed access (T["a"]["a"] -> T["a"]), moves to lower IDs and terminates.
+func repeatsInBaseConstraintWalk(identity RecursionId, id TypeId, stack []baseConstraintFrame) bool {
+	for _, f := range stack {
+		if f.identity == identity && id >= f.id {
+			return true
+		}
+	}
+	return false
+}
+
+func (c *Checker) getResolvedBaseConstraint(t *Type, stack []baseConstraintFrame) *Type {
 	constrained := t.AsConstrainedType()
 	if constrained == nil {
 		return t
@@ -28458,8 +28577,8 @@ func (c *Checker) getResolvedBaseConstraint(t *Type, stack []RecursionId) *Type 
 	// yet triggered the deeply nested limiter. We have no test cases that actually get to 50 levels of
 	// nesting, so it is effectively just a safety stop.
 	identity := getRecursionIdentity(t)
-	if len(stack) < 10 || len(stack) < 50 && !slices.Contains(stack, identity) {
-		constraint = c.computeBaseConstraint(c.getSimplifiedType(t /*writing*/, false), append(stack, identity))
+	if len(stack) < 10 || len(stack) < 50 && !repeatsInBaseConstraintWalk(identity, t.id, stack) {
+		constraint = c.computeBaseConstraint(c.getSimplifiedType(t /*writing*/, false), append(stack, baseConstraintFrame{identity, t.id}))
 	}
 	if !c.popTypeResolution() {
 		if t.flags&TypeFlagsTypeParameter != 0 {
@@ -28482,7 +28601,7 @@ func (c *Checker) getResolvedBaseConstraint(t *Type, stack []RecursionId) *Type 
 	return constraint
 }
 
-func (c *Checker) computeBaseConstraint(t *Type, stack []RecursionId) *Type {
+func (c *Checker) computeBaseConstraint(t *Type, stack []baseConstraintFrame) *Type {
 	switch {
 	case t.flags&TypeFlagsTypeParameter != 0:
 		constraint := c.getConstraintFromTypeParameter(t)
@@ -28585,7 +28704,7 @@ func (c *Checker) computeBaseConstraint(t *Type, stack []RecursionId) *Type {
 	return t
 }
 
-func (c *Checker) getNextBaseConstraint(t *Type, stack []RecursionId) *Type {
+func (c *Checker) getNextBaseConstraint(t *Type, stack []baseConstraintFrame) *Type {
 	if t == nil {
 		return nil
 	}
@@ -29231,7 +29350,7 @@ func (c *Checker) markLinkedReferences(location *ast.Node, hint ReferenceHint, p
 			return
 		}
 		if ast.IsJsxTagName(location) && isJsxIntrinsicTagName(location) {
-			return	// builtin JSX tag names aren't real type refs by most metrics, but are expressions, so must be filtered
+			return // builtin JSX tag names aren't real type refs by most metrics, but are expressions, so must be filtered
 		}
 		if ast.IsIdentifier(location) {
 			// A shorthand property with an object-assignment-initializer (e.g. `{ s = 5 }`) is only valid inside a
@@ -29251,7 +29370,7 @@ func (c *Checker) markLinkedReferences(location *ast.Node, hint ReferenceHint, p
 			computedName := res[3]
 			heritageClause := res[4]
 			if metaProperty != nil {
-				return	// identifiers in meta properties shouldn't be resolved, but are expressions, so must be filtered
+				return // identifiers in meta properties shouldn't be resolved, but are expressions, so must be filtered
 			}
 			if decorator != nil {
 				// Decorators on nodes that cannot be decorated (e.g. class expressions, static blocks,
@@ -29311,7 +29430,7 @@ func (c *Checker) markLinkedReferences(location *ast.Node, hint ReferenceHint, p
 						left = location.Parent.AsQualifiedName().Left
 					}
 					if left != location {
-						return	// Only mark the LHS (the RHS is a property lookup)
+						return // Only mark the LHS (the RHS is a property lookup)
 					}
 				}
 				c.markIdentifierAliasReferenced(location)
@@ -29565,7 +29684,7 @@ func (c *Checker) markExportSpecifierAliasReferenced(location *ast.ExportSpecifi
 	if location.Parent.Parent.ModuleSpecifier() == nil && !location.IsTypeOnly() && !location.Parent.Parent.IsTypeOnly() {
 		exportedName := location.PropertyNameOrName()
 		if exportedName.Kind == ast.KindStringLiteral {
-			return	// Skip for invalid syntax like this: export { "x" }
+			return // Skip for invalid syntax like this: export { "x" }
 		}
 		symbol := c.resolveName(exportedName, exportedName.Text(), ast.SymbolFlagsValue|ast.SymbolFlagsType|ast.SymbolFlagsNamespace|ast.SymbolFlagsAlias, nil /*nameNotFoundMessage*/, true /*isUse*/, false /*excludeGlobals*/)
 		if symbol != nil && (symbol == c.undefinedSymbol || symbol == c.globalThisSymbol || symbol.Declarations() != nil && ast.IsGlobalSourceFile(ast.GetDeclarationContainer(symbol.Declarations()[0]))) {
@@ -29576,8 +29695,8 @@ func (c *Checker) markExportSpecifierAliasReferenced(location *ast.ExportSpecifi
 				target = c.resolveAlias(target)
 			}
 			if target == nil || c.getSymbolFlags(target)&ast.SymbolFlagsValue != 0 {
-				c.markExportAsReferenced(location)		// marks export as used
-				c.markIdentifierAliasReferenced(exportedName)	// marks target of export as used
+				c.markExportAsReferenced(location)            // marks export as used
+				c.markIdentifierAliasReferenced(exportedName) // marks target of export as used
 			}
 		}
 	}
@@ -29785,10 +29904,10 @@ func (c *Checker) getEntityNameForDecoratorMetadataFromTypeList(typeNodes []*ast
 	var commonEntityName *ast.Node
 	for _, typeNode := range typeNodes {
 		if typeNode.Kind == ast.KindNeverKeyword {
-			continue	// Always elide `never` from the union/intersection if possible
+			continue // Always elide `never` from the union/intersection if possible
 		}
 		if !c.strictNullChecks && (typeNode.Kind == ast.KindLiteralType && typeNode.AsLiteralTypeNode().Literal.Kind == ast.KindNullKeyword || typeNode.Kind == ast.KindUndefinedKeyword) {
-			continue	// Elide null and undefined from unions for metadata, just like what we did prior to the implementation of strict null checks
+			continue // Elide null and undefined from unions for metadata, just like what we did prior to the implementation of strict null checks
 		}
 		individualEntityName := c.getEntityNameForDecoratorMetadata(typeNode)
 		if individualEntityName == nil {
@@ -30160,8 +30279,8 @@ func (c *Checker) getConstraintDeclaration(t *Type) *ast.Node {
 // such as `Recur<any, `${S}_${S}`>` double the text (or the number of placeholders) on every iteration and
 // exhaust memory long before the tail recursion limit in getConditionalType is reached (see #63271).
 const (
-	maxTemplateLiteralTypeLength	= 50_000_000
-	maxTemplateLiteralTypeSpans	= 100_000
+	maxTemplateLiteralTypeLength = 50_000_000
+	maxTemplateLiteralTypeSpans  = 100_000
 )
 
 func (c *Checker) getTemplateLiteralType(texts []string, types []*Type) *Type {
@@ -30183,7 +30302,7 @@ func (c *Checker) getTemplateLiteralType(texts []string, types []*Type) *Type {
 	var newTexts []string
 	var sb strings.Builder
 	sb.WriteString(texts[0])
-	textLength := 0	// combined length of the segments already moved into newTexts
+	textLength := 0 // combined length of the segments already moved into newTexts
 	tooLarge := false
 	var addSpans func([]string, []*Type) bool
 	addSpans = func(texts []string, types []*Type) bool {
@@ -31760,9 +31879,9 @@ func (c *Checker) getApparentTypeOfContextualType(node *ast.Node, contextFlags C
 }
 
 type ObjectLiteralDiscriminator struct {
-	c	*Checker
-	props	[]*ast.Node
-	members	[]*ast.Symbol
+	c       *Checker
+	props   []*ast.Node
+	members []*ast.Symbol
 }
 
 func (d *ObjectLiteralDiscriminator) len() int {
@@ -31785,7 +31904,7 @@ func (d *ObjectLiteralDiscriminator) matches(index int, t *Type) bool {
 			if initializer != nil {
 				propType = d.c.getContextFreeTypeOfExpression(prop.Initializer())
 			} else {
-				propType = d.c.trueType	// JsxAttribute without initializer is always true
+				propType = d.c.trueType // JsxAttribute without initializer is always true
 			}
 		} else {
 			propType = d.c.getContextFreeTypeOfExpression(prop.Name())
@@ -31884,7 +32003,7 @@ func (c *Checker) instantiateContextualType(contextualType *Type, node *ast.Node
 				// the 'boolean' type from the contextual type such that contextually typed boolean
 				// literals actually end up widening to 'boolean' (see #48363).
 				t := c.instantiateInstantiableTypes(contextualType, inferenceContext.returnMapper)
-				if t.flags&TypeFlagsAnyOrUnknown == 0 {
+				if t.flags&(TypeFlagsAnyOrUnknown|TypeFlagsNever) == 0 {
 					if t.flags&TypeFlagsUnion != 0 && containsType(t.Types(), c.regularFalseType) && containsType(t.Types(), c.regularTrueType) {
 						return c.filterType(t, func(t *Type) bool {
 							return t != c.regularFalseType && t != c.regularTrueType
@@ -32839,7 +32958,7 @@ func (c *Checker) getSymbolOfNameOrPropertyAccessExpression(name *ast.Node) *ast
 		success := c.resolveEntityName(
 			name,
 			/*all meanings*/ ast.SymbolFlagsValue|ast.SymbolFlagsType|ast.SymbolFlagsNamespace|ast.SymbolFlagsAlias,
-			true /*ignoreErrors*/, false /*dontResolveAlias*/, nil,	/*location*/
+			true /*ignoreErrors*/, false /*dontResolveAlias*/, nil, /*location*/
 		)
 		if success != nil && success != c.unknownSymbol {
 			return success
@@ -32956,10 +33075,10 @@ func (c *Checker) getSymbolOfNameOrPropertyAccessExpression(name *ast.Node) *ast
 	if name.Parent.Kind == ast.KindTypePredicate {
 		return c.resolveEntityName(
 			name,
-			ast.SymbolFlagsFunctionScopedVariable,	/*meaning*/
-			true,					/*ignoreErrors*/
-			false,					/*dontResolveAlias*/
-			nil,					/*location*/
+			ast.SymbolFlagsFunctionScopedVariable, /*meaning*/
+			true,                                  /*ignoreErrors*/
+			false,                                 /*dontResolveAlias*/
+			nil,                                   /*location*/
 		)
 	}
 	return nil
@@ -33002,7 +33121,7 @@ func (c *Checker) getTypeOfNode(node *ast.Node) *Type {
 			return c.getTypeWithThisArgument(
 				typeFromTypeNode,
 				classType.AsInterfaceType().thisType,
-				false,	/*needApparentType*/
+				false, /*needApparentType*/
 			)
 		}
 

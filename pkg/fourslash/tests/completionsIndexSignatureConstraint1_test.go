@@ -36,24 +36,24 @@ testFunc({
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"a?",
-					InsertText:	new("a"),
-					FilterText:	new("a"),
-					SortText:	new(string(ls.SortTextOptionalMember)),
+					Label:      "a?",
+					InsertText: new("a"),
+					FilterText: new("a"),
+					SortText:   new(string(ls.SortTextOptionalMember)),
 				},
 				&lsproto.CompletionItem{
-					Label:		"b?",
-					InsertText:	new("b"),
-					FilterText:	new("b"),
-					SortText:	new(string(ls.SortTextOptionalMember)),
+					Label:      "b?",
+					InsertText: new("b"),
+					FilterText: new("b"),
+					SortText:   new(string(ls.SortTextOptionalMember)),
 				},
 			},
 		},

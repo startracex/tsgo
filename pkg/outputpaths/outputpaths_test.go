@@ -10,9 +10,9 @@ import (
 )
 
 type outputPathsHost struct {
-	commonSourceDirectory		tspath.RootedDirectoryPath
-	contentMapperExtensions		[]string
-	contentMapperExtensionRewrites	[]tspath.ExtensionRewrite
+	commonSourceDirectory          tspath.RootedDirectoryPath
+	contentMapperExtensions        []string
+	contentMapperExtensionRewrites []tspath.ExtensionRewrite
 }
 
 func (h outputPathsHost) CommonSourceDirectory() tspath.RootedDirectoryPath {
@@ -34,9 +34,9 @@ func (outputPathsHost) CaseSensitivity() tspath.CaseSensitivity {
 func TestContentMapperOutputExtensionCaseInsensitivePaths(t *testing.T) {
 	t.Parallel()
 	host := outputPathsHost{
-		commonSourceDirectory:		"/src",
-		contentMapperExtensions:	[]string{".y.z"},
-		contentMapperExtensionRewrites:	[]tspath.ExtensionRewrite{{Source: ".y.z", Target: ".mjs"}},
+		commonSourceDirectory:          "/src",
+		contentMapperExtensions:        []string{".y.z"},
+		contentMapperExtensionRewrites: []tspath.ExtensionRewrite{{Source: ".y.z", Target: ".mjs"}},
 	}
 	options := &core.CompilerOptions{OutDir: "/dist"}
 	fileName := tspath.RootedFilePath("/src/Widget.Y.Z")
@@ -79,75 +79,75 @@ func TestGetBuildInfoFileNameAcrossRoots(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		name		string
-		rootDir		tspath.RootedDirectoryPath
-		outDir		tspath.RootedDirectoryPath
-		configFilePath	tspath.RootedFilePath
-		expected	tspath.RootedFilePath
+		name           string
+		rootDir        tspath.RootedDirectoryPath
+		outDir         tspath.RootedDirectoryPath
+		configFilePath tspath.RootedFilePath
+		expected       tspath.RootedFilePath
 	}{
 		{
-			name:		"same root",
-			rootDir:	"c:/src",
-			outDir:		"c:/out",
-			configFilePath:	"c:/src/project/tsconfig.json",
-			expected:	"c:/out/project/tsconfig.tsbuildinfo",
+			name:           "same root",
+			rootDir:        "c:/src",
+			outDir:         "c:/out",
+			configFilePath: "c:/src/project/tsconfig.json",
+			expected:       "c:/out/project/tsconfig.tsbuildinfo",
 		},
 		{
-			name:		"empty stem",
-			rootDir:	"c:/src",
-			outDir:		"c:/out",
-			configFilePath:	"c:/src/project/.json",
-			expected:	"c:/out/project/.tsbuildinfo",
+			name:           "empty stem",
+			rootDir:        "c:/src",
+			outDir:         "c:/out",
+			configFilePath: "c:/src/project/.json",
+			expected:       "c:/out/project/.tsbuildinfo",
 		},
 		{
-			name:		"dot stem",
-			rootDir:	"c:/src",
-			outDir:		"c:/out",
-			configFilePath:	"c:/src/project/..json",
-			expected:	"c:/out/project/..tsbuildinfo",
+			name:           "dot stem",
+			rootDir:        "c:/src",
+			outDir:         "c:/out",
+			configFilePath: "c:/src/project/..json",
+			expected:       "c:/out/project/..tsbuildinfo",
 		},
 		{
-			name:		"empty filename stem without rootDir",
-			outDir:		"c:/out",
-			configFilePath:	"c:/src/project/.json",
-			expected:	"c:/out/.tsbuildinfo",
+			name:           "empty filename stem without rootDir",
+			outDir:         "c:/out",
+			configFilePath: "c:/src/project/.json",
+			expected:       "c:/out/.tsbuildinfo",
 		},
 		{
-			name:		"parent-dot filename stem without rootDir",
-			outDir:		"c:/out",
-			configFilePath:	"c:/src/project/...json",
-			expected:	"c:/out/...tsbuildinfo",
+			name:           "parent-dot filename stem without rootDir",
+			outDir:         "c:/out",
+			configFilePath: "c:/src/project/...json",
+			expected:       "c:/out/...tsbuildinfo",
 		},
 		{
-			name:		"empty filename stem without outDir",
-			configFilePath:	"c:/src/project/.json",
-			expected:	"c:/src/project/.tsbuildinfo",
+			name:           "empty filename stem without outDir",
+			configFilePath: "c:/src/project/.json",
+			expected:       "c:/src/project/.tsbuildinfo",
 		},
 		{
-			name:		"dot filename stem without outDir",
-			configFilePath:	"c:/src/project/..json",
-			expected:	"c:/src/project/..tsbuildinfo",
+			name:           "dot filename stem without outDir",
+			configFilePath: "c:/src/project/..json",
+			expected:       "c:/src/project/..tsbuildinfo",
 		},
 		{
-			name:		"different drive",
-			rootDir:	"c:/src",
-			outDir:		"c:/out",
-			configFilePath:	"d:/project/tsconfig.json",
-			expected:	"d:/project/tsconfig.tsbuildinfo",
+			name:           "different drive",
+			rootDir:        "c:/src",
+			outDir:         "c:/out",
+			configFilePath: "d:/project/tsconfig.json",
+			expected:       "d:/project/tsconfig.tsbuildinfo",
 		},
 		{
-			name:		"different UNC authority",
-			rootDir:	"//server-a/src",
-			outDir:		"//server-a/out",
-			configFilePath:	"//server-b/project/tsconfig.json",
-			expected:	"//server-b/project/tsconfig.tsbuildinfo",
+			name:           "different UNC authority",
+			rootDir:        "//server-a/src",
+			outDir:         "//server-a/out",
+			configFilePath: "//server-b/project/tsconfig.json",
+			expected:       "//server-b/project/tsconfig.tsbuildinfo",
 		},
 		{
-			name:		"different URL authority",
-			rootDir:	"file://server-a/src",
-			outDir:		"file://server-a/out",
-			configFilePath:	"file://server-b/project/tsconfig.json",
-			expected:	"file://server-b/project/tsconfig.tsbuildinfo",
+			name:           "different URL authority",
+			rootDir:        "file://server-a/src",
+			outDir:         "file://server-a/out",
+			configFilePath: "file://server-b/project/tsconfig.json",
+			expected:       "file://server-b/project/tsconfig.tsbuildinfo",
 		},
 	}
 
@@ -156,10 +156,10 @@ func TestGetBuildInfoFileNameAcrossRoots(t *testing.T) {
 			t.Parallel()
 
 			options := &core.CompilerOptions{
-				Incremental:	core.TSTrue,
-				RootDir:	test.rootDir,
-				OutDir:		test.outDir,
-				ConfigFilePath:	test.configFilePath,
+				Incremental:    core.TSTrue,
+				RootDir:        test.rootDir,
+				OutDir:         test.outDir,
+				ConfigFilePath: test.configFilePath,
 			}
 			actual := outputpaths.GetBuildInfoFileName(options, tspath.CaseInsensitive)
 			assert.Equal(t, actual, test.expected)
@@ -186,14 +186,14 @@ func TestOutputFileNamesPreserveEmptyAndDotStems(t *testing.T) {
 	t.Parallel()
 
 	host := outputPathsHost{
-		commonSourceDirectory:		"/project/src",
-		contentMapperExtensions:	[]string{".css"},
+		commonSourceDirectory:   "/project/src",
+		contentMapperExtensions: []string{".css"},
 	}
 	options := &core.CompilerOptions{OutDir: "/project/out"}
 	for _, test := range []struct {
-		input		tspath.RootedFilePath
-		js		tspath.RootedFilePath
-		declaration	tspath.RootedFilePath
+		input       tspath.RootedFilePath
+		js          tspath.RootedFilePath
+		declaration tspath.RootedFilePath
 	}{
 		{"/project/src/.ts", "/project/out/.js", "/project/out/.d.ts"},
 		{"/project/src/..ts", "/project/out/..js", "/project/out/..d.ts"},

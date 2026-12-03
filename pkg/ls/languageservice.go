@@ -14,12 +14,12 @@ import (
 )
 
 type LanguageService struct {
-	projectID		autoimport.ProjectID
-	host			Host
-	activeConfig		lsutil.UserPreferences
-	program			*compiler.Program
-	converters		*lsconv.Converters
-	documentPositionMappers	map[tspath.PathKey]*sourcemap.DocumentPositionMapper
+	projectID               autoimport.ProjectID
+	host                    Host
+	activeConfig            lsutil.UserPreferences
+	program                 *compiler.Program
+	converters              *lsconv.Converters
+	documentPositionMappers map[tspath.PathKey]*sourcemap.DocumentPositionMapper
 }
 
 func NewLanguageService(
@@ -29,12 +29,12 @@ func NewLanguageService(
 	activeFile string,
 ) *LanguageService {
 	return &LanguageService{
-		projectID:			projectID,
-		host:				host,
-		program:			program,
-		converters:			host.Converters(),
-		activeConfig:			host.GetPreferences(activeFile),
-		documentPositionMappers:	map[tspath.PathKey]*sourcemap.DocumentPositionMapper{},
+		projectID:               projectID,
+		host:                    host,
+		program:                 program,
+		converters:              host.Converters(),
+		activeConfig:            host.GetPreferences(activeFile),
+		documentPositionMappers: map[tspath.PathKey]*sourcemap.DocumentPositionMapper{},
 	}
 }
 

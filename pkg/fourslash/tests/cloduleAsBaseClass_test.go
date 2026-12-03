@@ -40,10 +40,10 @@ D./*2*/`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "1", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
@@ -54,33 +54,33 @@ D./*2*/`
 	})
 	f.Insert(t, "foo()")
 	f.VerifyCompletions(t, "2", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: CompletionFunctionMembersPlus(
 				[]fourslash.CompletionsExpectedItem{
 					&lsproto.CompletionItem{
-						Label:		"bar",
-						SortText:	new(string(ls.SortTextLocalDeclarationPriority)),
+						Label:    "bar",
+						SortText: new(string(ls.SortTextLocalDeclarationPriority)),
 					},
 					&lsproto.CompletionItem{
-						Label:		"bar2",
-						SortText:	new(string(ls.SortTextLocalDeclarationPriority)),
+						Label:    "bar2",
+						SortText: new(string(ls.SortTextLocalDeclarationPriority)),
 					},
 					&lsproto.CompletionItem{
-						Label:		"baz",
-						SortText:	new(string(ls.SortTextLocationPriority)),
+						Label:    "baz",
+						SortText: new(string(ls.SortTextLocationPriority)),
 					},
 					&lsproto.CompletionItem{
-						Label:		"prototype",
-						SortText:	new(string(ls.SortTextLocationPriority)),
+						Label:    "prototype",
+						SortText: new(string(ls.SortTextLocationPriority)),
 					},
 					&lsproto.CompletionItem{
-						Label:		"x",
-						SortText:	new(string(ls.SortTextLocationPriority)),
+						Label:    "x",
+						SortText: new(string(ls.SortTextLocationPriority)),
 					},
 				},
 			),

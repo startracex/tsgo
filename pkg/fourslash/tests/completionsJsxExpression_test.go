@@ -30,20 +30,20 @@ const value = "test";
 	}), content)
 	defer done()
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"value",
-					Kind:		new(lsproto.CompletionItemKindVariable),
-					SortText:	new(string(ls.SortTextLocationPriority)),
+					Label:    "value",
+					Kind:     new(lsproto.CompletionItemKindVariable),
+					SortText: new(string(ls.SortTextLocationPriority)),
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{JsxAttributeCompletionStyle: lsutil.JsxAttributeCompletionStyleAuto},
+		UserPreferences: &lsutil.UserPreferences{JsxAttributeCompletionStyle: lsutil.JsxAttributeCompletionStyleAuto},
 	})
 }

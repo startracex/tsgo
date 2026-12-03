@@ -44,8 +44,8 @@ const testLibFolder = "/.lib"
 const FakeTSVersion = "FakeTSVersion"
 
 type TestFile struct {
-	UnitName	string
-	Content		string
+	UnitName string
+	Content  string
 }
 
 // This maps a compiler setting to its string value, after splitting by commas,
@@ -58,26 +58,26 @@ type TestFile struct {
 type TestConfiguration = map[string]string
 
 type NamedTestConfiguration struct {
-	Name	string
-	Config	TestConfiguration
+	Name   string
+	Config TestConfiguration
 }
 
 type HarnessOptions struct {
-	CaseSensitivity		tspath.CaseSensitivity
-	BaselineFile		string
-	IncludeBuiltFile	string
-	FileName		string
-	LibFiles		[]string
-	NoImplicitReferences	bool
-	CurrentDirectory	tspath.RootedDirectoryPath
-	Symlink			string
-	Link			string
-	NoTypesAndSymbols	bool
-	FullEmitPaths		bool
-	ReportDiagnostics	bool
-	CaptureSuggestions	bool
-	TypescriptVersion	string
-	CheckOrder		string
+	CaseSensitivity      tspath.CaseSensitivity
+	BaselineFile         string
+	IncludeBuiltFile     string
+	FileName             string
+	LibFiles             []string
+	NoImplicitReferences bool
+	CurrentDirectory     tspath.RootedDirectoryPath
+	Symlink              string
+	Link                 string
+	NoTypesAndSymbols    bool
+	FullEmitPaths        bool
+	ReportDiagnostics    bool
+	CaptureSuggestions   bool
+	TypescriptVersion    string
+	CheckOrder           string
 }
 
 func CompileFiles(
@@ -218,9 +218,9 @@ func CompileFilesEx(
 	var contentMapperProject contentmapper.Project
 	if contentMapperHost != nil {
 		contentMapperProject = contentMapperHost.Project(contentmapper.ProjectSpec{
-			ConfigFileName:		config.ConfigName(),
-			Mappers:		config.ContentMappers(),
-			CompilerOptions:	config.CompilerOptions(),
+			ConfigFileName:  config.ConfigName(),
+			Mappers:         config.ContentMappers(),
+			CompilerOptions: config.CompilerOptions(),
 		})
 		defer contentMapperProject.Close()
 	}
@@ -291,84 +291,84 @@ var compilerOptions = core.Concatenate(
 	tsoptions.OptionsDeclarations,
 	[]*tsoptions.CommandLineOption{
 		{
-			Name:	"allowNonTsExtensions",
-			Kind:	tsoptions.CommandLineOptionTypeBoolean,
+			Name: "allowNonTsExtensions",
+			Kind: tsoptions.CommandLineOptionTypeBoolean,
 		},
 		{
-			Name:	"noErrorTruncation",
-			Kind:	tsoptions.CommandLineOptionTypeBoolean,
+			Name: "noErrorTruncation",
+			Kind: tsoptions.CommandLineOptionTypeBoolean,
 		},
 		{
-			Name:	"suppressOutputPathCheck",
-			Kind:	tsoptions.CommandLineOptionTypeBoolean,
+			Name: "suppressOutputPathCheck",
+			Kind: tsoptions.CommandLineOptionTypeBoolean,
 		},
 		{
-			Name:	"noCheck",
-			Kind:	tsoptions.CommandLineOptionTypeBoolean,
+			Name: "noCheck",
+			Kind: tsoptions.CommandLineOptionTypeBoolean,
 		},
 	},
 )
 
 var harnessCommandLineOptions = []*tsoptions.CommandLineOption{
 	{
-		Name:	"useCaseSensitiveFileNames",
-		Kind:	tsoptions.CommandLineOptionTypeBoolean,
+		Name: "useCaseSensitiveFileNames",
+		Kind: tsoptions.CommandLineOptionTypeBoolean,
 	},
 	{
-		Name:	"baselineFile",
-		Kind:	tsoptions.CommandLineOptionTypeString,
+		Name: "baselineFile",
+		Kind: tsoptions.CommandLineOptionTypeString,
 	},
 	{
-		Name:	"includeBuiltFile",
-		Kind:	tsoptions.CommandLineOptionTypeString,
+		Name: "includeBuiltFile",
+		Kind: tsoptions.CommandLineOptionTypeString,
 	},
 	{
-		Name:	"fileName",
-		Kind:	tsoptions.CommandLineOptionTypeString,
+		Name: "fileName",
+		Kind: tsoptions.CommandLineOptionTypeString,
 	},
 	{
-		Name:	"libFiles",
-		Kind:	tsoptions.CommandLineOptionTypeList,
+		Name: "libFiles",
+		Kind: tsoptions.CommandLineOptionTypeList,
 	},
 	{
-		Name:	"noImplicitReferences",
-		Kind:	tsoptions.CommandLineOptionTypeBoolean,
+		Name: "noImplicitReferences",
+		Kind: tsoptions.CommandLineOptionTypeBoolean,
 	},
 	{
-		Name:	"currentDirectory",
-		Kind:	tsoptions.CommandLineOptionTypeString,
+		Name: "currentDirectory",
+		Kind: tsoptions.CommandLineOptionTypeString,
 	},
 	{
-		Name:	"symlink",
-		Kind:	tsoptions.CommandLineOptionTypeString,
+		Name: "symlink",
+		Kind: tsoptions.CommandLineOptionTypeString,
 	},
 	{
-		Name:	"link",
-		Kind:	tsoptions.CommandLineOptionTypeString,
+		Name: "link",
+		Kind: tsoptions.CommandLineOptionTypeString,
 	},
 	{
-		Name:	"noTypesAndSymbols",
-		Kind:	tsoptions.CommandLineOptionTypeBoolean,
+		Name: "noTypesAndSymbols",
+		Kind: tsoptions.CommandLineOptionTypeBoolean,
 	},
 	// Emitted js baseline will print full paths for every output file
 	{
-		Name:	"fullEmitPaths",
-		Kind:	tsoptions.CommandLineOptionTypeBoolean,
+		Name: "fullEmitPaths",
+		Kind: tsoptions.CommandLineOptionTypeBoolean,
 	},
 	// used to enable error collection in `transpile` baselines
 	{
-		Name:	"reportDiagnostics",
-		Kind:	tsoptions.CommandLineOptionTypeBoolean,
+		Name: "reportDiagnostics",
+		Kind: tsoptions.CommandLineOptionTypeBoolean,
 	},
 	// Adds suggestion diagnostics to error baselines
 	{
-		Name:	"captureSuggestions",
-		Kind:	tsoptions.CommandLineOptionTypeBoolean,
+		Name: "captureSuggestions",
+		Kind: tsoptions.CommandLineOptionTypeBoolean,
 	},
 	// Changes the order in which the checker is queried; see checkOrders
 	{
-		Name:	"checkOrder",
-		Kind:	tsoptions.CommandLineOptionTypeString,
+		Name: "checkOrder",
+		Kind: tsoptions.CommandLineOptionTypeString,
 	},
 }
 
@@ -494,22 +494,22 @@ func getOptionValue(t *testing.T, option *tsoptions.CommandLineOption, value str
 
 type cachedCompilerHost struct {
 	compiler.CompilerHost
-	tracer	*TracerForBaselining
+	tracer *TracerForBaselining
 }
 
 var sourceFileCache collections.SyncMap[SourceFileCacheKey, *ast.SourceFile]
 
 type SourceFileCacheKey struct {
-	opts		ast.SourceFileParseOptions
-	text		string
-	scriptKind	core.ScriptKind
+	opts       ast.SourceFileParseOptions
+	text       string
+	scriptKind core.ScriptKind
 }
 
 func GetSourceFileCacheKey(opts ast.SourceFileParseOptions, text string, scriptKind core.ScriptKind) SourceFileCacheKey {
 	return SourceFileCacheKey{
-		opts:		opts,
-		text:		text,
-		scriptKind:	scriptKind,
+		opts:       opts,
+		text:       text,
+		scriptKind: scriptKind,
 	}
 }
 
@@ -542,18 +542,18 @@ func (h *cachedCompilerHost) GetSourceFile(opts ast.SourceFileParseOptions) *ast
 }
 
 type TracerForBaselining struct {
-	currentDirectory	tspath.RootedDirectoryPath
-	caseSensitivity		tspath.CaseSensitivity
-	packageJsonCache	map[tspath.PathKey]bool
-	builder			*strings.Builder
+	currentDirectory tspath.RootedDirectoryPath
+	caseSensitivity  tspath.CaseSensitivity
+	packageJsonCache map[tspath.PathKey]bool
+	builder          *strings.Builder
 }
 
 func NewTracerForBaselining(currentDirectory tspath.RootedDirectoryPath, caseSensitivity tspath.CaseSensitivity, builder *strings.Builder) *TracerForBaselining {
 	return &TracerForBaselining{
-		currentDirectory:	currentDirectory,
-		caseSensitivity:	caseSensitivity,
-		packageJsonCache:	make(map[tspath.PathKey]bool),
-		builder:		builder,
+		currentDirectory: currentDirectory,
+		caseSensitivity:  caseSensitivity,
+		packageJsonCache: make(map[tspath.PathKey]bool),
+		builder:          builder,
 	}
 }
 
@@ -635,8 +635,8 @@ func createCompilerHost(fs vfs.FS, defaultLibraryPath tspath.RootedDirectoryPath
 		&strings.Builder{},
 	)
 	return &cachedCompilerHost{
-		CompilerHost:	compiler.NewCompilerHost(fs, defaultLibraryPath, nil, tracer.Trace, contentMapperProject),
-		tracer:		tracer,
+		CompilerHost: compiler.NewCompilerHost(fs, defaultLibraryPath, nil, tracer.Trace, contentMapperProject),
+		tracer:       tracer,
 	}
 }
 
@@ -876,29 +876,29 @@ func makeEditorRequests(ctx context.Context, program compiler.ProgramLike, files
 }
 
 type CompilationResult struct {
-	Diagnostics		[]*ast.Diagnostic
-	Result			*compiler.EmitResult
-	Program			compiler.ProgramLike
-	Options			*core.CompilerOptions
-	HarnessOptions		*HarnessOptions
-	JS			collections.OrderedMap[tspath.RootedFilePath, *TestFile]
-	DTS			collections.OrderedMap[tspath.RootedFilePath, *TestFile]
-	Maps			collections.OrderedMap[tspath.RootedFilePath, *TestFile]
-	Symlinks		map[string]string
-	Repeat			func(TestConfiguration) *CompilationResult
-	outputs			[]*TestFile
-	inputs			[]*TestFile
-	inputsAndOutputs	collections.OrderedMap[tspath.RootedFilePath, *CompilationOutput]
-	Trace			string
-	Host			compiler.CompilerHost
-	currentDirectory	tspath.RootedDirectoryPath
+	Diagnostics      []*ast.Diagnostic
+	Result           *compiler.EmitResult
+	Program          compiler.ProgramLike
+	Options          *core.CompilerOptions
+	HarnessOptions   *HarnessOptions
+	JS               collections.OrderedMap[tspath.RootedFilePath, *TestFile]
+	DTS              collections.OrderedMap[tspath.RootedFilePath, *TestFile]
+	Maps             collections.OrderedMap[tspath.RootedFilePath, *TestFile]
+	Symlinks         map[string]string
+	Repeat           func(TestConfiguration) *CompilationResult
+	outputs          []*TestFile
+	inputs           []*TestFile
+	inputsAndOutputs collections.OrderedMap[tspath.RootedFilePath, *CompilationOutput]
+	Trace            string
+	Host             compiler.CompilerHost
+	currentDirectory tspath.RootedDirectoryPath
 }
 
 type CompilationOutput struct {
-	Inputs	[]*TestFile
-	JS	*TestFile
-	DTS	*TestFile
-	Map	*TestFile
+	Inputs []*TestFile
+	JS     *TestFile
+	DTS    *TestFile
+	Map    *TestFile
 }
 
 func newCompilationResult(
@@ -915,13 +915,13 @@ func newCompilationResult(
 	}
 
 	c := &CompilationResult{
-		Diagnostics:		diagnostics,
-		Result:			result,
-		Program:		program,
-		Options:		options,
-		HarnessOptions:		harnessOptions,
-		Host:			host,
-		currentDirectory:	currentDirectory,
+		Diagnostics:      diagnostics,
+		Result:           result,
+		Program:          program,
+		Options:          options,
+		HarnessOptions:   harnessOptions,
+		Host:             host,
+		currentDirectory: currentDirectory,
 	}
 
 	fs := host.FS().(*OutputRecorderFS)
@@ -955,10 +955,10 @@ func newCompilationResult(
 				dtsPath := c.getOutputPath(fileName, tspath.GetDeclarationEmitExtensionForPath(fileNameString))
 				mapPath := c.getOutputPath(fileName, extname+".map")
 				outputs := &CompilationOutput{
-					Inputs:	[]*TestFile{input},
-					JS:	js.GetOrZero(jsPath),
-					DTS:	dts.GetOrZero(dtsPath),
-					Map:	maps.GetOrZero(mapPath),
+					Inputs: []*TestFile{input},
+					JS:     js.GetOrZero(jsPath),
+					DTS:    dts.GetOrZero(dtsPath),
+					Map:    maps.GetOrZero(mapPath),
 				}
 				c.inputsAndOutputs.Set(fileName, outputs)
 				if outputs.JS != nil {
@@ -1158,10 +1158,10 @@ func createProgramWithCheckers(t *testing.T, host compiler.CompilerHost, config 
 	}
 
 	programOptions := compiler.ProgramOptions{
-		Config:		config,
-		Host:		host,
-		SingleThreaded:	singleThreaded,
-		AssignCheckers:	assignCheckers,
+		Config:         config,
+		Host:           host,
+		SingleThreaded: singleThreaded,
+		AssignCheckers: assignCheckers,
 	}
 	program, err := compiler.NewProgram(t.Context(), programOptions)
 	if err != nil {
@@ -1223,7 +1223,7 @@ func getFileBasedTestConfigurationDescription(config TestConfiguration) string {
 }
 
 func GetFileBasedTestConfigurations(t *testing.T, settings map[string]string, varyByOptions *collections.Set[string]) []*NamedTestConfiguration {
-	var optionEntries [][]string	// Each element slice has the option name as the first element, and the values as the rest
+	var optionEntries [][]string // Each element slice has the option name as the first element, and the values as the rest
 	variationCount := 1
 	nonVaryingOptions := make(map[string]string)
 	for option, value := range settings {

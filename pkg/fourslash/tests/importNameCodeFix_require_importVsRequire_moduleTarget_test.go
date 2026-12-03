@@ -21,20 +21,20 @@ x`
 	defer done()
 	f.GoToFile(t, "index.js")
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Add import from \"./a\"",
+		Description: "Add import from \"./a\"",
 		NewFileContent: `import { x } from "./a";
 
 x`,
-		Index:	0,
+		Index: 0,
 	})
 	f.GoToPosition(t, 0)
 	f.InsertLine(t, "const fs = require('fs');\n")
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Add import from \"./a\"",
+		Description: "Add import from \"./a\"",
 		NewFileContent: `const fs = require('fs');
 const { x } = require('./a');
 
 x`,
-		Index:	0,
+		Index: 0,
 	})
 }

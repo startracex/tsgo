@@ -50,103 +50,103 @@ export { type foo, type /*typeExport3*/ } from "./exports";`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "valueImport0", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"__some type",
-					InsertText:	new("\"__some type\" as __some_type"),
+					Label:      "__some type",
+					InsertText: new("\"__some type\" as __some_type"),
 				},
 				&lsproto.CompletionItem{
-					Label:		"__some type2",
-					InsertText:	new("\"__some type2\" as __some_type2"),
+					Label:      "__some type2",
+					InsertText: new("\"__some type2\" as __some_type2"),
 				},
 				&lsproto.CompletionItem{
-					Label:		"__some value",
-					InsertText:	new("\"__some value\" as __some_value"),
+					Label:      "__some value",
+					InsertText: new("\"__some value\" as __some_value"),
 				},
 				"foo",
 				&lsproto.CompletionItem{
-					Label:		"type",
-					SortText:	new(string(ls.SortTextGlobalsOrKeywords)),
+					Label:    "type",
+					SortText: new(string(ls.SortTextGlobalsOrKeywords)),
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, "valueImport1", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"__some type",
-					InsertText:	new("\"__some type\""),
+					Label:      "__some type",
+					InsertText: new("\"__some type\""),
 				},
 				&lsproto.CompletionItem{
-					Label:		"__some type2",
-					InsertText:	new("\"__some type2\""),
+					Label:      "__some type2",
+					InsertText: new("\"__some type2\""),
 				},
 				&lsproto.CompletionItem{
-					Label:		"__some value",
-					InsertText:	new("\"__some value\""),
+					Label:      "__some value",
+					InsertText: new("\"__some value\""),
 				},
 				"foo",
 				&lsproto.CompletionItem{
-					Label:		"type",
-					SortText:	new(string(ls.SortTextGlobalsOrKeywords)),
+					Label:    "type",
+					SortText: new(string(ls.SortTextGlobalsOrKeywords)),
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, "valueImport2", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{},
 		},
 	})
 	f.VerifyCompletions(t, "valueImport3", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"__some type",
-					InsertText:	new("\"__some type\""),
+					Label:      "__some type",
+					InsertText: new("\"__some type\""),
 				},
 				&lsproto.CompletionItem{
-					Label:		"__some type2",
-					InsertText:	new("\"__some type2\""),
+					Label:      "__some type2",
+					InsertText: new("\"__some type2\""),
 				},
 				&lsproto.CompletionItem{
-					Label:		"__some value",
-					InsertText:	new("\"__some value\""),
+					Label:      "__some value",
+					InsertText: new("\"__some value\""),
 				},
 				&lsproto.CompletionItem{
-					Label:		"type",
-					SortText:	new(string(ls.SortTextGlobalsOrKeywords)),
+					Label:    "type",
+					SortText: new(string(ls.SortTextGlobalsOrKeywords)),
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, "namespaceImport1", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
@@ -155,256 +155,256 @@ export { type foo, type /*typeExport3*/ } from "./exports";`
 		},
 	})
 	f.VerifyCompletions(t, "valueExport0", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"__some type",
-					InsertText:	new("\"__some type\""),
+					Label:      "__some type",
+					InsertText: new("\"__some type\""),
 				},
 				&lsproto.CompletionItem{
-					Label:		"__some type2",
-					InsertText:	new("\"__some type2\""),
+					Label:      "__some type2",
+					InsertText: new("\"__some type2\""),
 				},
 				&lsproto.CompletionItem{
-					Label:		"__some value",
-					InsertText:	new("\"__some value\""),
+					Label:      "__some value",
+					InsertText: new("\"__some value\""),
 				},
 				"foo",
 				&lsproto.CompletionItem{
-					Label:		"type",
-					SortText:	new(string(ls.SortTextGlobalsOrKeywords)),
+					Label:    "type",
+					SortText: new(string(ls.SortTextGlobalsOrKeywords)),
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, "valueExport1", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"__some type",
-					InsertText:	new("\"__some type\""),
+					Label:      "__some type",
+					InsertText: new("\"__some type\""),
 				},
 				&lsproto.CompletionItem{
-					Label:		"__some type2",
-					InsertText:	new("\"__some type2\""),
+					Label:      "__some type2",
+					InsertText: new("\"__some type2\""),
 				},
 				&lsproto.CompletionItem{
-					Label:		"__some value",
-					InsertText:	new("\"__some value\""),
+					Label:      "__some value",
+					InsertText: new("\"__some value\""),
 				},
 				"foo",
 				&lsproto.CompletionItem{
-					Label:		"type",
-					SortText:	new(string(ls.SortTextGlobalsOrKeywords)),
+					Label:    "type",
+					SortText: new(string(ls.SortTextGlobalsOrKeywords)),
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, "valueExport2", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{},
 		},
 	})
 	f.VerifyCompletions(t, "valueExport3", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"__some type",
-					InsertText:	new("\"__some type\""),
+					Label:      "__some type",
+					InsertText: new("\"__some type\""),
 				},
 				&lsproto.CompletionItem{
-					Label:		"__some type2",
-					InsertText:	new("\"__some type2\""),
+					Label:      "__some type2",
+					InsertText: new("\"__some type2\""),
 				},
 				&lsproto.CompletionItem{
-					Label:		"__some value",
-					InsertText:	new("\"__some value\""),
+					Label:      "__some value",
+					InsertText: new("\"__some value\""),
 				},
 				&lsproto.CompletionItem{
-					Label:		"type",
-					SortText:	new(string(ls.SortTextGlobalsOrKeywords)),
+					Label:    "type",
+					SortText: new(string(ls.SortTextGlobalsOrKeywords)),
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, "typeImport0", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"__some type",
-					InsertText:	new("\"__some type\" as __some_type"),
+					Label:      "__some type",
+					InsertText: new("\"__some type\" as __some_type"),
 				},
 				&lsproto.CompletionItem{
-					Label:		"__some type2",
-					InsertText:	new("\"__some type2\" as __some_type2"),
+					Label:      "__some type2",
+					InsertText: new("\"__some type2\" as __some_type2"),
 				},
 				&lsproto.CompletionItem{
-					Label:		"__some value",
-					InsertText:	new("\"__some value\" as __some_value"),
+					Label:      "__some value",
+					InsertText: new("\"__some value\" as __some_value"),
 				},
 				"foo",
 			},
 		},
 	})
 	f.VerifyCompletions(t, "typeImport1", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"__some type",
-					InsertText:	new("\"__some type\""),
+					Label:      "__some type",
+					InsertText: new("\"__some type\""),
 				},
 				&lsproto.CompletionItem{
-					Label:		"__some type2",
-					InsertText:	new("\"__some type2\""),
+					Label:      "__some type2",
+					InsertText: new("\"__some type2\""),
 				},
 				&lsproto.CompletionItem{
-					Label:		"__some value",
-					InsertText:	new("\"__some value\""),
+					Label:      "__some value",
+					InsertText: new("\"__some value\""),
 				},
 				"foo",
 			},
 		},
 	})
 	f.VerifyCompletions(t, "typeImport2", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{},
 		},
 	})
 	f.VerifyCompletions(t, "typeImport3", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"__some type",
-					InsertText:	new("\"__some type\""),
+					Label:      "__some type",
+					InsertText: new("\"__some type\""),
 				},
 				&lsproto.CompletionItem{
-					Label:		"__some type2",
-					InsertText:	new("\"__some type2\""),
+					Label:      "__some type2",
+					InsertText: new("\"__some type2\""),
 				},
 				&lsproto.CompletionItem{
-					Label:		"__some value",
-					InsertText:	new("\"__some value\""),
+					Label:      "__some value",
+					InsertText: new("\"__some value\""),
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, "typeExport0", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"__some type",
-					InsertText:	new("\"__some type\""),
+					Label:      "__some type",
+					InsertText: new("\"__some type\""),
 				},
 				&lsproto.CompletionItem{
-					Label:		"__some type2",
-					InsertText:	new("\"__some type2\""),
+					Label:      "__some type2",
+					InsertText: new("\"__some type2\""),
 				},
 				&lsproto.CompletionItem{
-					Label:		"__some value",
-					InsertText:	new("\"__some value\""),
+					Label:      "__some value",
+					InsertText: new("\"__some value\""),
 				},
 				"foo",
 			},
 		},
 	})
 	f.VerifyCompletions(t, "typeExport1", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"__some type",
-					InsertText:	new("\"__some type\""),
+					Label:      "__some type",
+					InsertText: new("\"__some type\""),
 				},
 				&lsproto.CompletionItem{
-					Label:		"__some type2",
-					InsertText:	new("\"__some type2\""),
+					Label:      "__some type2",
+					InsertText: new("\"__some type2\""),
 				},
 				&lsproto.CompletionItem{
-					Label:		"__some value",
-					InsertText:	new("\"__some value\""),
+					Label:      "__some value",
+					InsertText: new("\"__some value\""),
 				},
 				"foo",
 			},
 		},
 	})
 	f.VerifyCompletions(t, "typeExport2", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{},
 		},
 	})
 	f.VerifyCompletions(t, "typeExport3", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"__some type",
-					InsertText:	new("\"__some type\""),
+					Label:      "__some type",
+					InsertText: new("\"__some type\""),
 				},
 				&lsproto.CompletionItem{
-					Label:		"__some type2",
-					InsertText:	new("\"__some type2\""),
+					Label:      "__some type2",
+					InsertText: new("\"__some type2\""),
 				},
 				&lsproto.CompletionItem{
-					Label:		"__some value",
-					InsertText:	new("\"__some value\""),
+					Label:      "__some value",
+					InsertText: new("\"__some value\""),
 				},
 			},
 		},

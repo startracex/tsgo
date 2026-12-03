@@ -16,28 +16,28 @@ import (
 )
 
 var (
-	_	tsoptions.ParseConfigHost	= (*configFileRegistryBuilder)(nil)
-	_	tsoptions.ExtendedConfigCache	= (*configFileRegistryBuilder)(nil)
+	_ tsoptions.ParseConfigHost     = (*configFileRegistryBuilder)(nil)
+	_ tsoptions.ExtendedConfigCache = (*configFileRegistryBuilder)(nil)
 )
 
 // configFileRegistryBuilder tracks changes made on top of a previous
 // configFileRegistry, producing a new clone with `finalize()` after
 // all changes have been made.
 type configFileRegistryBuilder struct {
-	hasRelativePatternCapability	bool
-	fs				*sourceFS
-	isOpenFile			func(tspath.PathKey) bool
-	extendedConfigCache		*ExtendedConfigCache
-	snapshotID			uint64
-	sessionOptions			*SessionOptions
-	customConfigFileName		string
+	hasRelativePatternCapability bool
+	fs                           *sourceFS
+	isOpenFile                   func(tspath.PathKey) bool
+	extendedConfigCache          *ExtendedConfigCache
+	snapshotID                   uint64
+	sessionOptions               *SessionOptions
+	customConfigFileName         string
 
-	base				*ConfigFileRegistry
-	configs				*dirty.SyncMap[tspath.PathKey, *configFileEntry]
-	configFileNames			*dirty.Map[tspath.PathKey, *configFileNames]
-	customConfigFileNameChanged	bool
-	contentMappersMu		sync.Mutex
-	allConfiguredContentMappers	*configuredContentMappers
+	base                        *ConfigFileRegistry
+	configs                     *dirty.SyncMap[tspath.PathKey, *configFileEntry]
+	configFileNames             *dirty.Map[tspath.PathKey, *configFileNames]
+	customConfigFileNameChanged bool
+	contentMappersMu            sync.Mutex
+	allConfiguredContentMappers *configuredContentMappers
 }
 
 func newConfigFileRegistryBuilder(
@@ -52,19 +52,19 @@ func newConfigFileRegistryBuilder(
 	logger *logging.LogTree,
 ) *configFileRegistryBuilder {
 	return &configFileRegistryBuilder{
-		hasRelativePatternCapability:	hasRelativePatternCapability,
-		fs:				newSourceFS(false, fs),
-		isOpenFile:			isOpenFile,
-		base:				oldConfigFileRegistry,
-		sessionOptions:			sessionOptions,
-		extendedConfigCache:		extendedConfigCache,
-		snapshotID:			snapshotID,
-		customConfigFileName:		customConfigFileName,
-		customConfigFileNameChanged:	customConfigFileName != oldConfigFileRegistry.customConfigFileName,
-		allConfiguredContentMappers:	oldConfigFileRegistry.contentMappers(),
+		hasRelativePatternCapability: hasRelativePatternCapability,
+		fs:                           newSourceFS(false, fs),
+		isOpenFile:                   isOpenFile,
+		base:                         oldConfigFileRegistry,
+		sessionOptions:               sessionOptions,
+		extendedConfigCache:          extendedConfigCache,
+		snapshotID:                   snapshotID,
+		customConfigFileName:         customConfigFileName,
+		customConfigFileNameChanged:  customConfigFileName != oldConfigFileRegistry.customConfigFileName,
+		allConfiguredContentMappers:  oldConfigFileRegistry.contentMappers(),
 
-		configs:		dirty.NewSyncMap(oldConfigFileRegistry.configs),
-		configFileNames:	dirty.NewMap(oldConfigFileRegistry.configFileNames),
+		configs:         dirty.NewSyncMap(oldConfigFileRegistry.configs),
+		configFileNames: dirty.NewMap(oldConfigFileRegistry.configFileNames),
 	}
 }
 
@@ -276,8 +276,8 @@ func (c *configFileRegistryBuilder) updateRootFilesWatch(fileName tspath.RootedF
 
 	slices.Sort(globs)
 	entry.rootFilesWatch = entry.rootFilesWatch.Clone(PatternsAndIgnored{
-		patternsInsideWorkspace:	globs,
-		ignored:			ignored,
+		patternsInsideWorkspace: globs,
+		ignored:                 ignored,
 	})
 }
 
@@ -398,8 +398,8 @@ func (c *configFileRegistryBuilder) didCloseFile(path tspath.PathKey) {
 }
 
 type changeFileResult struct {
-	affectedProjects	map[ID]struct{}
-	affectedFiles		map[tspath.PathKey]struct{}
+	affectedProjects map[ID]struct{}
+	affectedFiles    map[tspath.PathKey]struct{}
 }
 
 func (r changeFileResult) IsEmpty() bool {
@@ -445,8 +445,8 @@ func (c *configFileRegistryBuilder) invalidateCache(logger *logging.LogTree) cha
 	})
 
 	return changeFileResult{
-		affectedProjects:	affectedProjects,
-		affectedFiles:		affectedFiles,
+		affectedProjects: affectedProjects,
+		affectedFiles:    affectedFiles,
 	}
 }
 
@@ -639,8 +639,8 @@ func (c *configFileRegistryBuilder) DidChangeFiles(summary FileChangeSummary, lo
 	}
 
 	return changeFileResult{
-		affectedProjects:	affectedProjects,
-		affectedFiles:		affectedFiles,
+		affectedProjects: affectedProjects,
+		affectedFiles:    affectedFiles,
 	}
 }
 
@@ -823,12 +823,12 @@ func (c *configFileRegistryBuilder) GetExtendedConfig(fileName tspath.RootedFile
 	}
 
 	return c.extendedConfigCache.LoadAndAcquire(path, c.snapshotID, ExtendedConfigParseArgs{
-		FileName:		fileName,
-		Content:		content,
-		FS:			c.fs.source,
-		ResolutionStack:	resolutionStack,
-		ConfigFS:		fs,
-		Cache:			c,
+		FileName:        fileName,
+		Content:         content,
+		FS:              c.fs.source,
+		ResolutionStack: resolutionStack,
+		ConfigFS:        fs,
+		Cache:           c,
 	}).ExtendedConfigCacheEntry
 }
 

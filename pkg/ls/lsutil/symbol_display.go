@@ -10,7 +10,7 @@ import (
 type ScriptElementKind uint8
 
 const (
-	ScriptElementKindUnknown	ScriptElementKind	= iota
+	ScriptElementKindUnknown ScriptElementKind = iota
 	ScriptElementKindWarning
 	// predefined type (void) or keyword (class)
 	ScriptElementKindKeyword
@@ -85,8 +85,8 @@ const (
 type ScriptElementKindModifier uint32
 
 const (
-	ScriptElementKindModifierNone	ScriptElementKindModifier	= 0
-	ScriptElementKindModifierPublic	ScriptElementKindModifier	= 1 << iota
+	ScriptElementKindModifierNone   ScriptElementKindModifier = 0
+	ScriptElementKindModifierPublic ScriptElementKindModifier = 1 << iota
 	ScriptElementKindModifierPrivate
 	ScriptElementKindModifierProtected
 	ScriptElementKindModifierExported
@@ -110,8 +110,8 @@ const (
 )
 
 var scriptElementKindModifierNames = []struct {
-	flag	ScriptElementKindModifier
-	name	string
+	flag ScriptElementKindModifier
+	name string
 }{
 	{ScriptElementKindModifierPublic, "public"},
 	{ScriptElementKindModifierPrivate, "private"},
@@ -316,7 +316,7 @@ func isFirstDeclarationOfSymbolParameter(symbol *ast.Symbol) bool {
 
 func isLocalVariableOrFunction(symbol *ast.Symbol) bool {
 	if symbol.Parent() != nil {
-		return false	// This is exported symbol
+		return false // This is exported symbol
 	}
 
 	for _, decl := range symbol.Declarations() {
@@ -373,7 +373,7 @@ func getNormalizedSymbolModifiers(typeChecker *checker.Checker, symbol *ast.Symb
 		// omit deprecated flag if some declarations are not deprecated
 		var excludeFlags ast.ModifierFlags
 		if len(declarations) > 0 &&
-			isDeprecatedDeclaration(typeChecker, declaration) &&	// !!! include jsdoc node flags
+			isDeprecatedDeclaration(typeChecker, declaration) && // !!! include jsdoc node flags
 			core.Some(declarations, func(d *ast.Node) bool { return !isDeprecatedDeclaration(typeChecker, d) }) {
 			excludeFlags = ast.ModifierFlagsDeprecated
 		} else {

@@ -19,7 +19,7 @@ type ExtendedConfigCache struct {
 
 type extendedConfigCacheEntry struct {
 	*tsoptions.ExtendedConfigCacheEntry
-	mu	sync.Mutex
+	mu sync.Mutex
 }
 
 var _ tsoptions.ExtendedConfigCache = (*ExtendedConfigCache)(nil)

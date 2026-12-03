@@ -16,8 +16,8 @@ import (
 
 func newTestFSEventsWatcher(impl **fsEventsBackend) Watcher {
 	return &watcher{
-		name:		"fsevents",
-		sequence:	fsEventsGetCurrentEventID,
+		name:     "fsevents",
+		sequence: fsEventsGetCurrentEventID,
 		factory: func() watcherImpl {
 			*impl = newFSEventsBackend()
 			return *impl
@@ -213,8 +213,8 @@ func TestFSEventsSharedStreamFallsBackToChunks(t *testing.T) {
 	watches := make([]fseventsWatchSnapshot, 0, count)
 	for i := range count {
 		watches = append(watches, fseventsWatchSnapshot{
-			w:	&dirWatch{physicalDir: fmt.Sprintf("/watch/dir%04d", i)},
-			state:	&fseventsState{},
+			w:     &dirWatch{physicalDir: fmt.Sprintf("/watch/dir%04d", i)},
+			state: &fseventsState{},
 		})
 	}
 
@@ -272,13 +272,13 @@ func TestFSEventsOverflowMatchesWatch(t *testing.T) {
 	t.Parallel()
 
 	w := &dirWatch{
-		dir:		"/logical/root",
-		physicalDir:	"/physical/root",
+		dir:         "/logical/root",
+		physicalDir: "/physical/root",
 	}
 	cases := []struct {
-		name	string
-		rawPath	string
-		want	bool
+		name    string
+		rawPath string
+		want    bool
 	}{
 		{name: "physical root", rawPath: "/physical/root", want: true},
 		{name: "physical descendant", rawPath: "/physical/root/sub", want: true},
@@ -303,9 +303,9 @@ func TestFSEventsCaseSensitiveRouting(t *testing.T) {
 	t.Parallel()
 	for _, ignoreCase := range []bool{false, true} {
 		w := &dirWatch{
-			dir:		"/logical/root",
-			physicalDir:	"/physical/root",
-			comparer:	pathComparer{ignoreCase: ignoreCase},
+			dir:         "/logical/root",
+			physicalDir: "/physical/root",
+			comparer:    pathComparer{ignoreCase: ignoreCase},
 		}
 		for _, root := range []string{"/PHYSICAL/ROOT", "/LOGICAL/ROOT"} {
 			for _, suffix := range []string{"", "/File.ts", "/Nested/File.ts"} {
@@ -469,8 +469,8 @@ func TestFSEventsExpansionRouting(t *testing.T) {
 func TestFSEventsLazyPathFolding(t *testing.T) {
 	t.Parallel()
 	for _, tt := range []struct {
-		root, event	string
-		match, fold	bool
+		root, event string
+		match, fold bool
 	}{
 		{"/root", "/root/File\u00df.ts", true, false},
 		{"/root", "/other/\u00df/File.ts", false, false},
@@ -490,8 +490,8 @@ func TestFSEventsLazyPathFolding(t *testing.T) {
 	var cache comparisonCache
 	for _, root := range []string{"/SS", "/ss"} {
 		cb := callback{
-			dir:	root, physicalDir: root, comparer: pathComparer{ignoreCase: true},
-			physicalComparison:	pathComparer{ignoreCase: true}.prepare(root),
+			dir: root, physicalDir: root, comparer: pathComparer{ignoreCase: true},
+			physicalComparison: pathComparer{ignoreCase: true}.prepare(root),
 		}
 		e := cb.mapEventCached(Event{Path: "/\u00df/File.ts", Kind: EventUpdate}, &cache)
 		if e.Path != root+"/File.ts" {
@@ -506,11 +506,11 @@ func TestFSEventsLazyPathFolding(t *testing.T) {
 func BenchmarkFSEventsDisplayPath(b *testing.B) {
 	const root = "/Users/developer/work/TypeScript/packages/vscode-typescript"
 	for _, scenario := range []struct {
-		name	string
-		root	string
-		path	string
-		want	string
-		ok	bool
+		name string
+		root string
+		path string
+		want string
+		ok   bool
 	}{
 		{"exact-match", root, root + "/src/File.ts", root + "/src/File.ts", true},
 		{"case-mismatch", strings.ToLower(root), root + "/src/File.ts", strings.ToLower(root) + "/src/File.ts", true},

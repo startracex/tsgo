@@ -25,21 +25,21 @@ obj./*completions*/`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "completions", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"normalProperty",
-					SortText:	new(string(ls.SortTextLocationPriority)),
+					Label:    "normalProperty",
+					SortText: new(string(ls.SortTextLocationPriority)),
 				},
 				&lsproto.CompletionItem{
-					Label:		"mySymbol",
-					InsertText:	new("[mySymbol]"),
-					SortText:	new(string(ls.SortTextGlobalsOrKeywords)),
+					Label:      "mySymbol",
+					InsertText: new("[mySymbol]"),
+					SortText:   new(string(ls.SortTextGlobalsOrKeywords)),
 				},
 			},
 		},

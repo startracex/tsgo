@@ -11,11 +11,11 @@ import (
 type usingDeclarationTransformer struct {
 	transformers.Transformer
 
-	exportBindings		map[string]*ast.ExportSpecifierNode
-	exportBindingNames	[]string
-	exportVars		[]*ast.VariableDeclarationNode
-	defaultExportBinding	*ast.IdentifierNode
-	exportEqualsBinding	*ast.IdentifierNode
+	exportBindings       map[string]*ast.ExportSpecifierNode
+	exportBindingNames   []string
+	exportVars           []*ast.VariableDeclarationNode
+	defaultExportBinding *ast.IdentifierNode
+	exportEqualsBinding  *ast.IdentifierNode
 }
 
 func newUsingDeclarationTransformer(opts *transformers.TransformOptions) *transformers.Transformer {
@@ -26,7 +26,7 @@ func newUsingDeclarationTransformer(opts *transformers.TransformOptions) *transf
 type usingKind uint
 
 const (
-	usingKindNone	usingKind	= iota
+	usingKindNone usingKind = iota
 	usingKindSync
 	usingKindAsync
 )
@@ -140,15 +140,15 @@ func (tx *usingDeclarationTransformer) visitSourceFile(node *ast.SourceFile) *as
 			topLevelStatements = append(
 				topLevelStatements,
 				tx.Factory().NewExportDeclaration(
-					nil,	/*modifiers*/
-					false,	/*isTypeOnly*/
+					nil,   /*modifiers*/
+					false, /*isTypeOnly*/
 					tx.Factory().NewNamedExports(
 						tx.Factory().NewNodeList(
 							exportSpecifiers,
 						),
 					),
-					nil,	/*moduleSpecifier*/
-					nil,	/*attributes*/
+					nil, /*moduleSpecifier*/
+					nil, /*attributes*/
 				),
 			)
 		}
@@ -169,9 +169,9 @@ func (tx *usingDeclarationTransformer) visitSourceFile(node *ast.SourceFile) *as
 
 		if tx.exportEqualsBinding != nil {
 			topLevelStatements = append(topLevelStatements, tx.Factory().NewExportAssignment(
-				nil,	/*modifiers*/
-				true,	/*isExportEquals*/
-				nil,	/*typeNode*/
+				nil,  /*modifiers*/
+				true, /*isExportEquals*/
+				nil,  /*typeNode*/
 				tx.exportEqualsBinding,
 			))
 		}
@@ -227,7 +227,7 @@ func (tx *usingDeclarationTransformer) visitForStatement(node *ast.ForStatement)
 				tx.Factory().NewVariableStatement(nil /*modifiers*/, node.Initializer),
 				tx.Factory().UpdateForStatement(
 					node,
-					nil,	/*initializer*/
+					nil, /*initializer*/
 					node.Condition,
 					node.Incrementor,
 					node.Statement,
@@ -282,7 +282,7 @@ func (tx *usingDeclarationTransformer) visitForOfStatement(node *ast.ForInOrOfSt
 					usingVarStatement,
 					node.Statement,
 				}),
-				true,	/*multiLine*/
+				true, /*multiLine*/
 			)
 		}
 		return tx.Visitor().VisitNode(
@@ -361,8 +361,8 @@ func (tx *usingDeclarationTransformer) transformUsingDeclarations(statementsIn [
 				declarations = append(declarations, tx.Factory().UpdateVariableDeclaration(
 					declaration.AsVariableDeclaration(),
 					declaration.Name(),
-					nil,	/*exclamationToken*/
-					nil,	/*type*/
+					nil, /*exclamationToken*/
+					nil, /*type*/
 					tx.Factory().NewAddDisposableResourceHelper(
 						envBinding,
 						initializer,
@@ -708,9 +708,9 @@ func (tx *usingDeclarationTransformer) createDownlevelUsingStatements(bodyStatem
 	catchClause := tx.Factory().NewCatchClause(
 		tx.Factory().NewVariableDeclaration(
 			bodyCatchBinding,
-			nil,	/*exclamationToken*/
-			nil,	/*type*/
-			nil,	/*initializer*/
+			nil, /*exclamationToken*/
+			nil, /*type*/
+			nil, /*initializer*/
 		),
 		tx.Factory().NewBlock(tx.Factory().NewNodeList([]*ast.Statement{
 			tx.Factory().NewExpressionStatement(
@@ -733,12 +733,12 @@ func (tx *usingDeclarationTransformer) createDownlevelUsingStatements(bodyStatem
 		result := tx.Factory().NewUniqueName("result")
 		finallyBlock = tx.Factory().NewBlock(tx.Factory().NewNodeList([]*ast.Statement{
 			tx.Factory().NewVariableStatement(
-				nil,	/*modifiers*/
+				nil, /*modifiers*/
 				tx.Factory().NewVariableDeclarationList(tx.Factory().NewNodeList([]*ast.VariableDeclarationNode{
 					tx.Factory().NewVariableDeclaration(
 						result,
-						nil,	/*exclamationToken*/
-						nil,	/*type*/
+						nil, /*exclamationToken*/
+						nil, /*type*/
 						tx.Factory().NewDisposeResourcesHelper(envBinding),
 					),
 				}), ast.NodeFlagsConst),

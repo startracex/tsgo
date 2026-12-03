@@ -16,8 +16,8 @@ func TestSnapshotFileSystem(t *testing.T) {
 	t.Parallel()
 	ctx := context.Background()
 	projectSession, _ := projecttestutil.Setup(map[string]any{
-		"/tsconfig.json":	`{ "compilerOptions": { "noLib": true }, "files": ["index.ts", "extra.ts"] }`,
-		"/index.ts":		"export const value = 1;",
+		"/tsconfig.json": `{ "compilerOptions": { "noLib": true }, "files": ["index.ts", "extra.ts"] }`,
+		"/index.ts":      "export const value = 1;",
 	})
 	defer projectSession.Close()
 	projectSession.DidOpenFile(ctx, "file:///index.ts", 1, "export const value = 1;", lsproto.LanguageKindTypeScript)
@@ -30,14 +30,14 @@ func TestSnapshotFileSystem(t *testing.T) {
 	})
 	assert.NilError(t, err)
 	extras, err := session.handleUpdateSnapshot(ctx, &UpdateSnapshotParams{
-		Snapshot:	original.Snapshot,
+		Snapshot: original.Snapshot,
 		Changes: &CreateSnapshotParams{
 			FileSystem: &requestfilesystem.RequestFileSystem{
-				Kind:	requestfilesystem.KindLayer,
+				Kind: requestfilesystem.KindLayer,
 				Files: map[string]string{
 					"/extra.ts": "export const extra = true;",
 				},
-				RemovedPaths:	[]string{"/removed"},
+				RemovedPaths: []string{"/removed"},
 				Symlinks: map[string]requestfilesystem.RequestSymlink{
 					"/alias.ts": {Target: "/index.ts"},
 				},
@@ -46,11 +46,11 @@ func TestSnapshotFileSystem(t *testing.T) {
 	})
 	assert.NilError(t, err)
 	extras, err = session.handleUpdateSnapshot(ctx, &UpdateSnapshotParams{
-		Snapshot:	extras.Snapshot,
+		Snapshot: extras.Snapshot,
 		Changes: &CreateSnapshotParams{
 			FileSystem: &requestfilesystem.RequestFileSystem{
-				Kind:	requestfilesystem.KindLayer,
-				Files:	map[string]string{"/second.ts": "second"},
+				Kind:  requestfilesystem.KindLayer,
+				Files: map[string]string{"/second.ts": "second"},
 			},
 		},
 	})
@@ -61,35 +61,35 @@ func TestSnapshotFileSystem(t *testing.T) {
 	newOriginal, err := session.handleGetCurrentLanguageServerSnapshot(ctx, &GetCurrentLanguageServerSnapshotParams{})
 	assert.NilError(t, err)
 	target, err := session.handleUpdateSnapshot(ctx, &UpdateSnapshotParams{
-		Snapshot:	newOriginal.Snapshot,
+		Snapshot: newOriginal.Snapshot,
 		Changes: &CreateSnapshotParams{
 			FileSystem: &requestfilesystem.RequestFileSystem{
-				Kind:	requestfilesystem.KindLayer,
+				Kind: requestfilesystem.KindLayer,
 				Files: map[string]string{
-					"/extra.ts":		"target extra",
-					"/target.ts":		"target",
-					"/removed/nested.ts":	"removed",
+					"/extra.ts":          "target extra",
+					"/target.ts":         "target",
+					"/removed/nested.ts": "removed",
 				},
 			},
 		},
 	})
 	assert.NilError(t, err)
 	rebased, err := session.handleUpdateSnapshot(ctx, &UpdateSnapshotParams{
-		Snapshot:	target.Snapshot,
+		Snapshot: target.Snapshot,
 		Changes: &CreateSnapshotParams{
-			FileSystem:	&requestfilesystem.RequestFileSystem{Kind: requestfilesystem.KindSnapshot, Snapshot: uint64(extras.Snapshot)},
-			EnsurePrograms:	&EnsurePrograms{All: true},
+			FileSystem:     &requestfilesystem.RequestFileSystem{Kind: requestfilesystem.KindSnapshot, Snapshot: uint64(extras.Snapshot)},
+			EnsurePrograms: &EnsurePrograms{All: true},
 		},
 	})
 	assert.NilError(t, err)
 	assert.Assert(t, rebased.Snapshot != extras.Snapshot && rebased.Snapshot != target.Snapshot)
 	snapshot := session.snapshots[rebased.Snapshot].snapshot
 	for fileName, expected := range map[string]string{
-		"/extra.ts":	"export const extra = true;",
-		"/second.ts":	"second",
-		"/target.ts":	"target",
-		"/index.ts":	"export const value = 2;",
-		"/alias.ts":	"export const value = 2;",
+		"/extra.ts":  "export const extra = true;",
+		"/second.ts": "second",
+		"/target.ts": "target",
+		"/index.ts":  "export const value = 2;",
+		"/alias.ts":  "export const value = 2;",
 	} {
 		content, ok := snapshot.ReadFile(tspath.RootedFilePathFromAbsolute(fileName))
 		assert.Assert(t, ok, fileName)
@@ -122,8 +122,8 @@ func TestSnapshotFileSystemKinds(t *testing.T) {
 				sourceParams := &CreateSnapshotParams{}
 				if sourceKind != "host" {
 					sourceParams.FileSystem = &requestfilesystem.RequestFileSystem{
-						Kind:	sourceKind,
-						Files:	map[string]string{"/source.ts": "source", "/shared.ts": "source"},
+						Kind:  sourceKind,
+						Files: map[string]string{"/source.ts": "source", "/shared.ts": "source"},
 					}
 				}
 				source, err := session.handleCreateSnapshot(ctx, sourceParams)
@@ -131,15 +131,15 @@ func TestSnapshotFileSystemKinds(t *testing.T) {
 				targetParams := &CreateSnapshotParams{}
 				if targetKind != "host" {
 					targetParams.FileSystem = &requestfilesystem.RequestFileSystem{
-						Kind:	targetKind,
-						Files:	map[string]string{"/target.ts": "target", "/shared.ts": "target"},
+						Kind:  targetKind,
+						Files: map[string]string{"/target.ts": "target", "/shared.ts": "target"},
 					}
 				}
 				target, err := session.handleCreateSnapshot(ctx, targetParams)
 				assert.NilError(t, err)
 				rebased, err := session.handleUpdateSnapshot(ctx, &UpdateSnapshotParams{
-					Snapshot:	target.Snapshot,
-					Changes:	&CreateSnapshotParams{FileSystem: &requestfilesystem.RequestFileSystem{Kind: requestfilesystem.KindSnapshot, Snapshot: uint64(source.Snapshot)}},
+					Snapshot: target.Snapshot,
+					Changes:  &CreateSnapshotParams{FileSystem: &requestfilesystem.RequestFileSystem{Kind: requestfilesystem.KindSnapshot, Snapshot: uint64(source.Snapshot)}},
 				})
 				assert.NilError(t, err)
 				assert.Assert(t, rebased.Snapshot != source.Snapshot && rebased.Snapshot != target.Snapshot)
@@ -180,32 +180,32 @@ func TestSnapshotFileSystemRejectsInactiveSnapshots(t *testing.T) {
 	snapshot, err := session.handleCreateSnapshot(ctx, &CreateSnapshotParams{})
 	assert.NilError(t, err)
 	_, err = session.handleUpdateSnapshot(ctx, &UpdateSnapshotParams{
-		Snapshot:	snapshot.Snapshot,
-		Changes:	&CreateSnapshotParams{FileSystem: &requestfilesystem.RequestFileSystem{Kind: requestfilesystem.KindSnapshot, Snapshot: 999}},
+		Snapshot: snapshot.Snapshot,
+		Changes:  &CreateSnapshotParams{FileSystem: &requestfilesystem.RequestFileSystem{Kind: requestfilesystem.KindSnapshot, Snapshot: 999}},
 	})
 	assert.ErrorIs(t, err, ErrClientError)
 	_, err = session.handleUpdateSnapshot(ctx, &UpdateSnapshotParams{
-		Snapshot:	999,
-		Changes:	&CreateSnapshotParams{FileSystem: &requestfilesystem.RequestFileSystem{Kind: requestfilesystem.KindSnapshot, Snapshot: uint64(snapshot.Snapshot)}},
+		Snapshot: 999,
+		Changes:  &CreateSnapshotParams{FileSystem: &requestfilesystem.RequestFileSystem{Kind: requestfilesystem.KindSnapshot, Snapshot: uint64(snapshot.Snapshot)}},
 	})
 	assert.ErrorIs(t, err, ErrClientError)
 	assert.Equal(t, session.snapshots[snapshot.Snapshot].refCount, 1)
 	rebased, err := session.handleUpdateSnapshot(ctx, &UpdateSnapshotParams{
-		Snapshot:	snapshot.Snapshot,
-		Changes:	&CreateSnapshotParams{FileSystem: &requestfilesystem.RequestFileSystem{Kind: requestfilesystem.KindSnapshot, Snapshot: uint64(snapshot.Snapshot)}},
+		Snapshot: snapshot.Snapshot,
+		Changes:  &CreateSnapshotParams{FileSystem: &requestfilesystem.RequestFileSystem{Kind: requestfilesystem.KindSnapshot, Snapshot: uint64(snapshot.Snapshot)}},
 	})
 	assert.NilError(t, err)
 	assert.Assert(t, rebased.Snapshot != snapshot.Snapshot)
 	assert.Equal(t, session.snapshots[snapshot.Snapshot].refCount, 1)
 	assert.NilError(t, session.releaseSnapshot(snapshot.Snapshot))
 	_, err = session.handleUpdateSnapshot(ctx, &UpdateSnapshotParams{
-		Snapshot:	rebased.Snapshot,
-		Changes:	&CreateSnapshotParams{FileSystem: &requestfilesystem.RequestFileSystem{Kind: requestfilesystem.KindSnapshot, Snapshot: uint64(snapshot.Snapshot)}},
+		Snapshot: rebased.Snapshot,
+		Changes:  &CreateSnapshotParams{FileSystem: &requestfilesystem.RequestFileSystem{Kind: requestfilesystem.KindSnapshot, Snapshot: uint64(snapshot.Snapshot)}},
 	})
 	assert.ErrorIs(t, err, ErrClientError)
 	_, err = session.handleUpdateSnapshot(ctx, &UpdateSnapshotParams{
-		Snapshot:	snapshot.Snapshot,
-		Changes:	&CreateSnapshotParams{FileSystem: &requestfilesystem.RequestFileSystem{Kind: requestfilesystem.KindSnapshot, Snapshot: uint64(rebased.Snapshot)}},
+		Snapshot: snapshot.Snapshot,
+		Changes:  &CreateSnapshotParams{FileSystem: &requestfilesystem.RequestFileSystem{Kind: requestfilesystem.KindSnapshot, Snapshot: uint64(rebased.Snapshot)}},
 	})
 	assert.ErrorIs(t, err, ErrClientError)
 }
@@ -221,8 +221,8 @@ func TestCreateSnapshotWithSnapshotFileSystem(t *testing.T) {
 			defer session.Close()
 			source, err := session.handleCreateSnapshot(t.Context(), &CreateSnapshotParams{
 				FileSystem: &requestfilesystem.RequestFileSystem{
-					Kind:	requestfilesystem.KindLayer,
-					Files:	map[string]string{"/source.ts": "source", "/shared.ts": "source", "/removed/nested.ts": "removed"},
+					Kind:  requestfilesystem.KindLayer,
+					Files: map[string]string{"/source.ts": "source", "/shared.ts": "source", "/removed/nested.ts": "removed"},
 				},
 			})
 			assert.NilError(t, err)
@@ -236,17 +236,17 @@ func TestCreateSnapshotWithSnapshotFileSystem(t *testing.T) {
 			assert.Equal(t, content, "source")
 			created, err := session.handleCreateSnapshot(t.Context(), &CreateSnapshotParams{
 				FileSystem: &requestfilesystem.RequestFileSystem{
-					Kind:	requestfilesystem.KindSnapshot, Snapshot: uint64(source.Snapshot),
+					Kind: requestfilesystem.KindSnapshot, Snapshot: uint64(source.Snapshot),
 					FileSystem: &requestfilesystem.RequestFileSystem{
-						Kind:	kind,
-						Files:	map[string]string{"/extra.ts": "extra", "/shared.ts": "extra"},
+						Kind:  kind,
+						Files: map[string]string{"/extra.ts": "extra", "/shared.ts": "extra"},
 						Directories: map[string]requestfilesystem.RequestDirectoryEntries{
 							"/listed": {Files: []string{"entry.ts"}},
 						},
 						Symlinks: map[string]requestfilesystem.RequestSymlink{
 							"/alias.ts": {Target: "/shared.ts"},
 						},
-						RemovedPaths:	[]string{"/removed"},
+						RemovedPaths: []string{"/removed"},
 					},
 				},
 			})
@@ -255,7 +255,7 @@ func TestCreateSnapshotWithSnapshotFileSystem(t *testing.T) {
 			assert.NilError(t, session.releaseSnapshot(source.Snapshot))
 			snapshot := session.snapshots[created.Snapshot].snapshot
 			for fileName, expected := range map[tspath.RootedFilePath]string{
-				"/extra.ts":	"extra", "/shared.ts": "extra", "/alias.ts": "extra",
+				"/extra.ts": "extra", "/shared.ts": "extra", "/alias.ts": "extra",
 			} {
 				content, ok = snapshot.ReadFile(fileName)
 				assert.Assert(t, ok)
@@ -284,34 +284,34 @@ func TestSnapshotFileSystemRejectsInvalidDescriptors(t *testing.T) {
 	assert.NilError(t, err)
 	assert.NilError(t, session.releaseSnapshot(released.Snapshot))
 	for name, fileSystem := range map[string]*requestfilesystem.RequestFileSystem{
-		"invalid kind":		{Kind: "invalid"},
-		"zero snapshot":	{Kind: requestfilesystem.KindSnapshot},
-		"unknown snapshot":	{Kind: requestfilesystem.KindSnapshot, Snapshot: 999},
-		"released snapshot":	{Kind: requestfilesystem.KindSnapshot, Snapshot: uint64(released.Snapshot)},
-		"snapshot on layer":	{Kind: requestfilesystem.KindLayer, Snapshot: uint64(source.Snapshot)},
+		"invalid kind":      {Kind: "invalid"},
+		"zero snapshot":     {Kind: requestfilesystem.KindSnapshot},
+		"unknown snapshot":  {Kind: requestfilesystem.KindSnapshot, Snapshot: 999},
+		"released snapshot": {Kind: requestfilesystem.KindSnapshot, Snapshot: uint64(released.Snapshot)},
+		"snapshot on layer": {Kind: requestfilesystem.KindLayer, Snapshot: uint64(source.Snapshot)},
 		"nested filesystem on full": {
-			Kind:		requestfilesystem.KindFull,
-			FileSystem:	&requestfilesystem.RequestFileSystem{Kind: requestfilesystem.KindLayer},
+			Kind:       requestfilesystem.KindFull,
+			FileSystem: &requestfilesystem.RequestFileSystem{Kind: requestfilesystem.KindLayer},
 		},
 		"nested snapshot": {
-			Kind:	requestfilesystem.KindSnapshot, Snapshot: uint64(source.Snapshot),
-			FileSystem:	&requestfilesystem.RequestFileSystem{Kind: requestfilesystem.KindSnapshot, Snapshot: uint64(source.Snapshot)},
+			Kind: requestfilesystem.KindSnapshot, Snapshot: uint64(source.Snapshot),
+			FileSystem: &requestfilesystem.RequestFileSystem{Kind: requestfilesystem.KindSnapshot, Snapshot: uint64(source.Snapshot)},
 		},
 		"invalid nested kind": {
-			Kind:	requestfilesystem.KindSnapshot, Snapshot: uint64(source.Snapshot),
-			FileSystem:	&requestfilesystem.RequestFileSystem{Kind: "invalid"},
+			Kind: requestfilesystem.KindSnapshot, Snapshot: uint64(source.Snapshot),
+			FileSystem: &requestfilesystem.RequestFileSystem{Kind: "invalid"},
 		},
 		"unnested entries": {
-			Kind:	requestfilesystem.KindSnapshot, Snapshot: uint64(source.Snapshot),
-			Files:	map[string]string{"/extra.ts": "extra"},
+			Kind: requestfilesystem.KindSnapshot, Snapshot: uint64(source.Snapshot),
+			Files: map[string]string{"/extra.ts": "extra"},
 		},
 	} {
 		t.Log(name)
 		_, err = session.handleCreateSnapshot(t.Context(), &CreateSnapshotParams{FileSystem: fileSystem})
 		assert.ErrorIs(t, err, ErrClientError, name)
 		_, err = session.handleUpdateSnapshot(t.Context(), &UpdateSnapshotParams{
-			Snapshot:	source.Snapshot,
-			Changes:	&CreateSnapshotParams{FileSystem: fileSystem},
+			Snapshot: source.Snapshot,
+			Changes:  &CreateSnapshotParams{FileSystem: fileSystem},
 		})
 		assert.ErrorIs(t, err, ErrClientError, name)
 		assert.Equal(t, session.snapshots[source.Snapshot].refCount, 1)

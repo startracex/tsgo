@@ -32,24 +32,24 @@ function/**/
 	// Includes consumes the keyword match; Excludes then verifies no auto-import `function` remains.
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
 		UserPreferences: &lsutil.UserPreferences{
-			IncludeCompletionsForModuleExports:	core.TSTrue,
-			IncludeCompletionsForImportStatements:	core.TSTrue,
+			IncludeCompletionsForModuleExports:    core.TSTrue,
+			IncludeCompletionsForImportStatements: core.TSTrue,
 		},
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"function",
-					Kind:		new(lsproto.CompletionItemKindKeyword),
-					SortText:	new(string(ls.SortTextGlobalsOrKeywords)),
+					Label:    "function",
+					Kind:     new(lsproto.CompletionItemKindKeyword),
+					SortText: new(string(ls.SortTextGlobalsOrKeywords)),
 				},
 			},
 			// After Includes consumes the keyword entry, no other `function` item should remain.
-			Excludes:	[]string{"function"},
+			Excludes: []string{"function"},
 		},
 	})
 }

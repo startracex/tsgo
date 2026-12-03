@@ -17,8 +17,8 @@ export const a = Symbol();`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Add annotation of type 'unique symbol'",
-		NewFileContent:	`export const a: unique symbol = Symbol();`,
-		Index:		0,
+		Description:    "Add annotation of type 'unique symbol'",
+		NewFileContent: `export const a: unique symbol = Symbol();`,
+		Index:          0,
 	})
 }

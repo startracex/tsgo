@@ -36,9 +36,9 @@ func WorkGroupConcurrency(singleThreaded bool) int {
 }
 
 type parallelWorkGroup struct {
-	done		atomic.Bool
-	wg		sync.WaitGroup
-	semaphore	Semaphore
+	done      atomic.Bool
+	wg        sync.WaitGroup
+	semaphore Semaphore
 }
 
 var _ WorkGroup = (*parallelWorkGroup)(nil)
@@ -61,9 +61,9 @@ func (w *parallelWorkGroup) RunAndWait() {
 }
 
 type singleThreadedWorkGroup struct {
-	done	atomic.Bool
-	fnsMu	sync.Mutex
-	fns	[]func()
+	done  atomic.Bool
+	fnsMu sync.Mutex
+	fns   []func()
 }
 
 var _ WorkGroup = (*singleThreadedWorkGroup)(nil)
@@ -97,23 +97,23 @@ func (w *singleThreadedWorkGroup) pop() func() {
 	}
 	end := len(w.fns) - 1
 	fn := w.fns[end]
-	w.fns[end] = nil	// Allow GC
+	w.fns[end] = nil // Allow GC
 	w.fns = w.fns[:end]
 	return fn
 }
 
 // ThrottleGroup is like errgroup.Group but with global concurrency limiting via a semaphore.
 type ThrottleGroup struct {
-	semaphore	chan struct{}
-	group		*errgroup.Group
+	semaphore chan struct{}
+	group     *errgroup.Group
 }
 
 // NewThrottleGroup creates a new ThrottleGroup with the given context and semaphore for concurrency limiting.
 func NewThrottleGroup(ctx context.Context, semaphore chan struct{}) *ThrottleGroup {
 	g, _ := errgroup.WithContext(ctx)
 	return &ThrottleGroup{
-		semaphore:	semaphore,
-		group:		g,
+		semaphore: semaphore,
+		group:     g,
 	}
 }
 

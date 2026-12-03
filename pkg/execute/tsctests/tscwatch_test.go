@@ -29,46 +29,46 @@ func TestWatch(t *testing.T) {
 	"files": [%s]
 }`, fileNames.String())
 		return &tscInput{
-			subScenario:		"watch handles many bun dependency files",
-			files:			files,
-			commandLineArgs:	[]string{"--watch"},
+			subScenario:     "watch handles many bun dependency files",
+			files:           files,
+			commandLineArgs: []string{"--watch"},
 		}
 	}
 	testCases := []*tscInput{
 		{
-			subScenario:	"watch with no tsconfig",
+			subScenario: "watch with no tsconfig",
 			files: FileMap{
 				"/home/src/workspaces/project/index.ts": "",
 			},
-			commandLineArgs:	[]string{"index.ts", "--watch"},
+			commandLineArgs: []string{"index.ts", "--watch"},
 		},
 		{
-			subScenario:	"watch with tsconfig and incremental",
+			subScenario: "watch with tsconfig and incremental",
 			files: FileMap{
-				"/home/src/workspaces/project/index.ts":	"",
-				"/home/src/workspaces/project/tsconfig.json":	"{}",
+				"/home/src/workspaces/project/index.ts":      "",
+				"/home/src/workspaces/project/tsconfig.json": "{}",
 			},
-			commandLineArgs:	[]string{"--watch", "--incremental"},
+			commandLineArgs: []string{"--watch", "--incremental"},
 		},
 		bunDependencyTest(),
 		{
-			subScenario:	"watch skips build when no files change",
+			subScenario: "watch skips build when no files change",
 			files: FileMap{
-				"/home/src/workspaces/project/index.ts":	`const x: number = 1;`,
-				"/home/src/workspaces/project/tsconfig.json":	"{}",
+				"/home/src/workspaces/project/index.ts":      `const x: number = 1;`,
+				"/home/src/workspaces/project/tsconfig.json": "{}",
 			},
-			commandLineArgs:	[]string{"--watch"},
+			commandLineArgs: []string{"--watch"},
 			edits: []*tscEdit{
 				noChange,
 			},
 		},
 		{
-			subScenario:	"watch rebuilds when file is modified",
+			subScenario: "watch rebuilds when file is modified",
 			files: FileMap{
-				"/home/src/workspaces/project/index.ts":	`const x: number = 1;`,
-				"/home/src/workspaces/project/tsconfig.json":	"{}",
+				"/home/src/workspaces/project/index.ts":      `const x: number = 1;`,
+				"/home/src/workspaces/project/tsconfig.json": "{}",
 			},
-			commandLineArgs:	[]string{"--watch"},
+			commandLineArgs: []string{"--watch"},
 			edits: []*tscEdit{
 				newTscEdit("modify file", func(sys *TestSys) {
 					sys.writeFileNoError("/home/src/workspaces/project/index.ts", `const x: number = 2;`)
@@ -76,30 +76,30 @@ func TestWatch(t *testing.T) {
 			},
 		},
 		{
-			subScenario:	"watch rebuilds when source file is deleted",
+			subScenario: "watch rebuilds when source file is deleted",
 			files: FileMap{
-				"/home/src/workspaces/project/a.ts":		`import { b } from "./b";`,
-				"/home/src/workspaces/project/b.ts":		`export const b = 1;`,
-				"/home/src/workspaces/project/tsconfig.json":	"{}",
+				"/home/src/workspaces/project/a.ts":          `import { b } from "./b";`,
+				"/home/src/workspaces/project/b.ts":          `export const b = 1;`,
+				"/home/src/workspaces/project/tsconfig.json": "{}",
 			},
-			commandLineArgs:	[]string{"--watch"},
+			commandLineArgs: []string{"--watch"},
 			edits: []*tscEdit{
 				{
-					caption:	"delete imported file",
+					caption: "delete imported file",
 					edit: func(sys *TestSys) {
 						sys.removeNoError("/home/src/workspaces/project/b.ts")
 					},
-					expectedDiff:	"incremental resolves to .js output from prior build (TS7016) while clean build cannot find module at all (TS2307)",
+					expectedDiff: "incremental resolves to .js output from prior build (TS7016) while clean build cannot find module at all (TS2307)",
 				},
 			},
 		},
 		{
-			subScenario:	"watch detects new file resolving failed import",
+			subScenario: "watch detects new file resolving failed import",
 			files: FileMap{
-				"/home/src/workspaces/project/a.ts":		`import { b } from "./b";`,
-				"/home/src/workspaces/project/tsconfig.json":	"{}",
+				"/home/src/workspaces/project/a.ts":          `import { b } from "./b";`,
+				"/home/src/workspaces/project/tsconfig.json": "{}",
 			},
-			commandLineArgs:	[]string{"--watch"},
+			commandLineArgs: []string{"--watch"},
 			edits: []*tscEdit{
 				newTscEdit("create missing file", func(sys *TestSys) {
 					sys.writeFileNoError("/home/src/workspaces/project/b.ts", `export const b = 1;`)
@@ -108,12 +108,12 @@ func TestWatch(t *testing.T) {
 		},
 		// Directory-level change detection via imports
 		{
-			subScenario:	"watch detects imported file added in new directory",
+			subScenario: "watch detects imported file added in new directory",
 			files: FileMap{
-				"/home/src/workspaces/project/index.ts":	`import { util } from "./lib/util";`,
-				"/home/src/workspaces/project/tsconfig.json":	"{}",
+				"/home/src/workspaces/project/index.ts":      `import { util } from "./lib/util";`,
+				"/home/src/workspaces/project/tsconfig.json": "{}",
 			},
-			commandLineArgs:	[]string{"--watch"},
+			commandLineArgs: []string{"--watch"},
 			edits: []*tscEdit{
 				newTscEdit("create directory and imported file", func(sys *TestSys) {
 					sys.writeFileNoError("/home/src/workspaces/project/lib/util.ts", `export const util = "hello";`)
@@ -121,31 +121,31 @@ func TestWatch(t *testing.T) {
 			},
 		},
 		{
-			subScenario:	"watch detects imported directory removed",
+			subScenario: "watch detects imported directory removed",
 			files: FileMap{
-				"/home/src/workspaces/project/index.ts":	`import { util } from "./lib/util";`,
-				"/home/src/workspaces/project/lib/util.ts":	`export const util = "hello";`,
-				"/home/src/workspaces/project/tsconfig.json":	"{}",
+				"/home/src/workspaces/project/index.ts":      `import { util } from "./lib/util";`,
+				"/home/src/workspaces/project/lib/util.ts":   `export const util = "hello";`,
+				"/home/src/workspaces/project/tsconfig.json": "{}",
 			},
-			commandLineArgs:	[]string{"--watch"},
+			commandLineArgs: []string{"--watch"},
 			edits: []*tscEdit{
 				{
-					caption:	"remove directory with imported file",
+					caption: "remove directory with imported file",
 					edit: func(sys *TestSys) {
 						sys.removeNoError("/home/src/workspaces/project/lib/util.ts")
 					},
-					expectedDiff:	"incremental resolves to .js output from prior build (TS7016) while clean build cannot find module at all (TS2307)",
+					expectedDiff: "incremental resolves to .js output from prior build (TS7016) while clean build cannot find module at all (TS2307)",
 				},
 			},
 		},
 		{
-			subScenario:	"watch detects import path restructured",
+			subScenario: "watch detects import path restructured",
 			files: FileMap{
-				"/home/src/workspaces/project/index.ts":	`import { util } from "./lib/util";`,
-				"/home/src/workspaces/project/lib/util.ts":	`export const util = "v1";`,
-				"/home/src/workspaces/project/tsconfig.json":	"{}",
+				"/home/src/workspaces/project/index.ts":      `import { util } from "./lib/util";`,
+				"/home/src/workspaces/project/lib/util.ts":   `export const util = "v1";`,
+				"/home/src/workspaces/project/tsconfig.json": "{}",
 			},
-			commandLineArgs:	[]string{"--watch"},
+			commandLineArgs: []string{"--watch"},
 			edits: []*tscEdit{
 				newTscEdit("move file to new path and update import", func(sys *TestSys) {
 					sys.removeNoError("/home/src/workspaces/project/lib/util.ts")
@@ -156,15 +156,15 @@ func TestWatch(t *testing.T) {
 		},
 		// tsconfig include/exclude change detection
 		{
-			subScenario:	"watch rebuilds when tsconfig include pattern adds file",
+			subScenario: "watch rebuilds when tsconfig include pattern adds file",
 			files: FileMap{
-				"/home/src/workspaces/project/index.ts":	`const x = 1;`,
+				"/home/src/workspaces/project/index.ts": `const x = 1;`,
 				"/home/src/workspaces/project/tsconfig.json": `{
 	"compilerOptions": {},
 	"include": ["*.ts"]
 }`,
 			},
-			commandLineArgs:	[]string{"--watch"},
+			commandLineArgs: []string{"--watch"},
 			edits: []*tscEdit{
 				newTscEdit("widen include pattern to add src dir", func(sys *TestSys) {
 					sys.writeFileNoError("/home/src/workspaces/project/src/extra.ts", `export const extra = 2;`)
@@ -176,12 +176,12 @@ func TestWatch(t *testing.T) {
 			},
 		},
 		{
-			subScenario:	"watch rebuilds when tsconfig is modified to change strict",
+			subScenario: "watch rebuilds when tsconfig is modified to change strict",
 			files: FileMap{
-				"/home/src/workspaces/project/index.ts":	`const x = null; const y: string = x;`,
-				"/home/src/workspaces/project/tsconfig.json":	`{}`,
+				"/home/src/workspaces/project/index.ts":      `const x = null; const y: string = x;`,
+				"/home/src/workspaces/project/tsconfig.json": `{}`,
 			},
-			commandLineArgs:	[]string{"--watch"},
+			commandLineArgs: []string{"--watch"},
 			edits: []*tscEdit{
 				newTscEdit("enable strict mode", func(sys *TestSys) {
 					sys.writeFileNoError("/home/src/workspaces/project/tsconfig.json", `{"compilerOptions": {"strict": true}}`)
@@ -190,15 +190,15 @@ func TestWatch(t *testing.T) {
 		},
 		// Path resolution: tsconfig include pointing to non-existent directory
 		{
-			subScenario:	"watch detects file added to previously non-existent include path",
+			subScenario: "watch detects file added to previously non-existent include path",
 			files: FileMap{
-				"/home/src/workspaces/project/index.ts":	`const x = 1;`,
+				"/home/src/workspaces/project/index.ts": `const x = 1;`,
 				"/home/src/workspaces/project/tsconfig.json": `{
 	"compilerOptions": {},
 	"include": ["index.ts", "src/**/*.ts"]
 }`,
 			},
-			commandLineArgs:	[]string{"--watch"},
+			commandLineArgs: []string{"--watch"},
 			edits: []*tscEdit{
 				newTscEdit("create src dir with ts file matching include", func(sys *TestSys) {
 					sys.writeFileNoError("/home/src/workspaces/project/src/helper.ts", `export const helper = "added";`)
@@ -206,15 +206,15 @@ func TestWatch(t *testing.T) {
 			},
 		},
 		{
-			subScenario:	"watch detects new file in existing include directory",
+			subScenario: "watch detects new file in existing include directory",
 			files: FileMap{
-				"/home/src/workspaces/project/src/a.ts":	`export const a = 1;`,
+				"/home/src/workspaces/project/src/a.ts": `export const a = 1;`,
 				"/home/src/workspaces/project/tsconfig.json": `{
 	"compilerOptions": {},
 	"include": ["src/**/*.ts"]
 }`,
 			},
-			commandLineArgs:	[]string{"--watch"},
+			commandLineArgs: []string{"--watch"},
 			edits: []*tscEdit{
 				newTscEdit("add new file to existing src directory", func(sys *TestSys) {
 					sys.writeFileNoError("/home/src/workspaces/project/src/b.ts", `export const b = 2;`)
@@ -223,15 +223,15 @@ func TestWatch(t *testing.T) {
 		},
 		// Wildcard include: nested subdirectory detection
 		{
-			subScenario:	"watch detects file added in new nested subdirectory",
+			subScenario: "watch detects file added in new nested subdirectory",
 			files: FileMap{
-				"/home/src/workspaces/project/src/a.ts":	`export const a = 1;`,
+				"/home/src/workspaces/project/src/a.ts": `export const a = 1;`,
 				"/home/src/workspaces/project/tsconfig.json": `{
 	"compilerOptions": {},
 	"include": ["src/**/*.ts"]
 }`,
 			},
-			commandLineArgs:	[]string{"--watch"},
+			commandLineArgs: []string{"--watch"},
 			edits: []*tscEdit{
 				newTscEdit("create nested dir with ts file", func(sys *TestSys) {
 					sys.writeFileNoError("/home/src/workspaces/project/src/deep/nested/util.ts", `export const util = "nested";`)
@@ -239,15 +239,15 @@ func TestWatch(t *testing.T) {
 			},
 		},
 		{
-			subScenario:	"watch detects file added in multiple new subdirectories simultaneously",
+			subScenario: "watch detects file added in multiple new subdirectories simultaneously",
 			files: FileMap{
-				"/home/src/workspaces/project/src/a.ts":	`export const a = 1;`,
+				"/home/src/workspaces/project/src/a.ts": `export const a = 1;`,
 				"/home/src/workspaces/project/tsconfig.json": `{
 	"compilerOptions": {},
 	"include": ["src/**/*.ts"]
 }`,
 			},
-			commandLineArgs:	[]string{"--watch"},
+			commandLineArgs: []string{"--watch"},
 			edits: []*tscEdit{
 				newTscEdit("create multiple new subdirs with files", func(sys *TestSys) {
 					sys.writeFileNoError("/home/src/workspaces/project/src/models/user.ts", `export interface User { name: string; }`)
@@ -256,19 +256,19 @@ func TestWatch(t *testing.T) {
 			},
 		},
 		{
-			subScenario:	"watch detects nested subdirectory removed and recreated",
+			subScenario: "watch detects nested subdirectory removed and recreated",
 			files: FileMap{
-				"/home/src/workspaces/project/src/lib/helper.ts":	`export const helper = "v1";`,
+				"/home/src/workspaces/project/src/lib/helper.ts": `export const helper = "v1";`,
 				"/home/src/workspaces/project/tsconfig.json": `{
 	"compilerOptions": {},
 	"include": ["src/**/*.ts"]
 }`,
 			},
-			commandLineArgs:	[]string{"--watch"},
+			commandLineArgs: []string{"--watch"},
 			edits: []*tscEdit{
 				{
-					caption:	"remove nested dir",
-					expectedDiff:	"incremental has prior state and does not report no-inputs error",
+					caption:      "remove nested dir",
+					expectedDiff: "incremental has prior state and does not report no-inputs error",
 					edit: func(sys *TestSys) {
 						sys.removeNoError("/home/src/workspaces/project/src/lib/helper.ts")
 					},
@@ -280,12 +280,12 @@ func TestWatch(t *testing.T) {
 		},
 		// Path resolution: import from non-existent node_modules package
 		{
-			subScenario:	"watch detects node modules package added",
+			subScenario: "watch detects node modules package added",
 			files: FileMap{
-				"/home/src/workspaces/project/index.ts":	`import { lib } from "mylib";`,
-				"/home/src/workspaces/project/tsconfig.json":	`{}`,
+				"/home/src/workspaces/project/index.ts":      `import { lib } from "mylib";`,
+				"/home/src/workspaces/project/tsconfig.json": `{}`,
 			},
-			commandLineArgs:	[]string{"--watch"},
+			commandLineArgs: []string{"--watch"},
 			edits: []*tscEdit{
 				newTscEdit("install package in node_modules", func(sys *TestSys) {
 					sys.writeFileNoError("/home/src/workspaces/project/node_modules/mylib/package.json", `{"name": "mylib", "main": "index.js", "types": "index.d.ts"}`)
@@ -296,18 +296,18 @@ func TestWatch(t *testing.T) {
 		},
 		// Path resolution: node_modules package removed
 		{
-			subScenario:	"watch detects node modules package removed",
+			subScenario: "watch detects node modules package removed",
 			files: FileMap{
-				"/home/src/workspaces/project/index.ts":			`import { lib } from "mylib";`,
-				"/home/src/workspaces/project/tsconfig.json":			`{}`,
-				"/home/src/workspaces/project/node_modules/mylib/package.json":	`{"name": "mylib", "main": "index.js", "types": "index.d.ts"}`,
-				"/home/src/workspaces/project/node_modules/mylib/index.js":	`exports.lib = "hello";`,
-				"/home/src/workspaces/project/node_modules/mylib/index.d.ts":	`export declare const lib: string;`,
+				"/home/src/workspaces/project/index.ts":                        `import { lib } from "mylib";`,
+				"/home/src/workspaces/project/tsconfig.json":                   `{}`,
+				"/home/src/workspaces/project/node_modules/mylib/package.json": `{"name": "mylib", "main": "index.js", "types": "index.d.ts"}`,
+				"/home/src/workspaces/project/node_modules/mylib/index.js":     `exports.lib = "hello";`,
+				"/home/src/workspaces/project/node_modules/mylib/index.d.ts":   `export declare const lib: string;`,
 			},
-			commandLineArgs:	[]string{"--watch"},
+			commandLineArgs: []string{"--watch"},
 			edits: []*tscEdit{
 				{
-					caption:	"remove node_modules package",
+					caption: "remove node_modules package",
 					edit: func(sys *TestSys) {
 						sys.removeNoError("/home/src/workspaces/project/node_modules/mylib/index.d.ts")
 						sys.removeNoError("/home/src/workspaces/project/node_modules/mylib/index.js")
@@ -318,18 +318,18 @@ func TestWatch(t *testing.T) {
 		},
 		// Path resolution: node_modules removed then reinstalled (npm ci after rm -rf)
 		{
-			subScenario:	"watch detects node modules reinstalled after deletion",
+			subScenario: "watch detects node modules reinstalled after deletion",
 			files: FileMap{
-				"/home/src/workspaces/project/index.ts":			`import { lib } from "mylib";`,
-				"/home/src/workspaces/project/tsconfig.json":			`{}`,
-				"/home/src/workspaces/project/node_modules/mylib/package.json":	`{"name": "mylib", "main": "index.js", "types": "index.d.ts"}`,
-				"/home/src/workspaces/project/node_modules/mylib/index.js":	`exports.lib = "hello";`,
-				"/home/src/workspaces/project/node_modules/mylib/index.d.ts":	`export declare const lib: string;`,
+				"/home/src/workspaces/project/index.ts":                        `import { lib } from "mylib";`,
+				"/home/src/workspaces/project/tsconfig.json":                   `{}`,
+				"/home/src/workspaces/project/node_modules/mylib/package.json": `{"name": "mylib", "main": "index.js", "types": "index.d.ts"}`,
+				"/home/src/workspaces/project/node_modules/mylib/index.js":     `exports.lib = "hello";`,
+				"/home/src/workspaces/project/node_modules/mylib/index.d.ts":   `export declare const lib: string;`,
 			},
-			commandLineArgs:	[]string{"--watch"},
+			commandLineArgs: []string{"--watch"},
 			edits: []*tscEdit{
 				{
-					caption:	"delete node_modules entirely",
+					caption: "delete node_modules entirely",
 					edit: func(sys *TestSys) {
 						sys.removeNoError("/home/src/workspaces/project/node_modules/mylib/index.d.ts")
 						sys.removeNoError("/home/src/workspaces/project/node_modules/mylib/index.js")
@@ -345,16 +345,16 @@ func TestWatch(t *testing.T) {
 		},
 		// Config file lifecycle
 		{
-			subScenario:	"watch handles tsconfig deleted",
+			subScenario: "watch handles tsconfig deleted",
 			files: FileMap{
-				"/home/src/workspaces/project/index.ts":	`const x = 1;`,
-				"/home/src/workspaces/project/tsconfig.json":	`{}`,
+				"/home/src/workspaces/project/index.ts":      `const x = 1;`,
+				"/home/src/workspaces/project/tsconfig.json": `{}`,
 			},
-			commandLineArgs:	[]string{"--watch"},
+			commandLineArgs: []string{"--watch"},
 			edits: []*tscEdit{
 				{
-					caption:	"delete tsconfig",
-					expectedDiff:	"incremental reports config read error while clean build without tsconfig prints usage help",
+					caption:      "delete tsconfig",
+					expectedDiff: "incremental reports config read error while clean build without tsconfig prints usage help",
 					edit: func(sys *TestSys) {
 						sys.removeNoError("/home/src/workspaces/project/tsconfig.json")
 					},
@@ -362,9 +362,9 @@ func TestWatch(t *testing.T) {
 			},
 		},
 		{
-			subScenario:	"watch handles tsconfig with extends base modified",
+			subScenario: "watch handles tsconfig with extends base modified",
 			files: FileMap{
-				"/home/src/workspaces/project/index.ts":	`const x = null; const y: string = x;`,
+				"/home/src/workspaces/project/index.ts": `const x = null; const y: string = x;`,
 				"/home/src/workspaces/project/base.json": `{
 	"compilerOptions": { "strict": false }
 }`,
@@ -372,7 +372,7 @@ func TestWatch(t *testing.T) {
 	"extends": "./base.json"
 }`,
 			},
-			commandLineArgs:	[]string{"--watch"},
+			commandLineArgs: []string{"--watch"},
 			edits: []*tscEdit{
 				newTscEdit("modify base config to enable strict", func(sys *TestSys) {
 					sys.writeFileNoError("/home/src/workspaces/project/base.json", `{
@@ -382,12 +382,12 @@ func TestWatch(t *testing.T) {
 			},
 		},
 		{
-			subScenario:	"watch rebuilds when tsconfig is touched but content unchanged",
+			subScenario: "watch rebuilds when tsconfig is touched but content unchanged",
 			files: FileMap{
-				"/home/src/workspaces/project/index.ts":	`const x = 1;`,
-				"/home/src/workspaces/project/tsconfig.json":	`{}`,
+				"/home/src/workspaces/project/index.ts":      `const x = 1;`,
+				"/home/src/workspaces/project/tsconfig.json": `{}`,
 			},
-			commandLineArgs:	[]string{"--watch"},
+			commandLineArgs: []string{"--watch"},
 			edits: []*tscEdit{
 				newTscEdit("touch tsconfig without changing content", func(sys *TestSys) {
 					content := sys.readFileNoError("/home/src/workspaces/project/tsconfig.json")
@@ -396,16 +396,16 @@ func TestWatch(t *testing.T) {
 			},
 		},
 		{
-			subScenario:	"watch with tsconfig files list entry deleted",
+			subScenario: "watch with tsconfig files list entry deleted",
 			files: FileMap{
-				"/home/src/workspaces/project/a.ts":	`export const a = 1;`,
-				"/home/src/workspaces/project/b.ts":	`export const b = 2;`,
+				"/home/src/workspaces/project/a.ts": `export const a = 1;`,
+				"/home/src/workspaces/project/b.ts": `export const b = 2;`,
 				"/home/src/workspaces/project/tsconfig.json": `{
 	"compilerOptions": {},
 	"files": ["a.ts", "b.ts"]
 }`,
 			},
-			commandLineArgs:	[]string{"--watch"},
+			commandLineArgs: []string{"--watch"},
 			edits: []*tscEdit{
 				newTscEdit("delete file listed in files array", func(sys *TestSys) {
 					sys.removeNoError("/home/src/workspaces/project/b.ts")
@@ -414,20 +414,20 @@ func TestWatch(t *testing.T) {
 		},
 		// Module resolution & dependencies
 		{
-			subScenario:	"watch detects module going missing then coming back",
+			subScenario: "watch detects module going missing then coming back",
 			files: FileMap{
-				"/home/src/workspaces/project/index.ts":	`import { util } from "./util";`,
-				"/home/src/workspaces/project/util.ts":		`export const util = "v1";`,
-				"/home/src/workspaces/project/tsconfig.json":	`{}`,
+				"/home/src/workspaces/project/index.ts":      `import { util } from "./util";`,
+				"/home/src/workspaces/project/util.ts":       `export const util = "v1";`,
+				"/home/src/workspaces/project/tsconfig.json": `{}`,
 			},
-			commandLineArgs:	[]string{"--watch"},
+			commandLineArgs: []string{"--watch"},
 			edits: []*tscEdit{
 				{
-					caption:	"delete util module",
+					caption: "delete util module",
 					edit: func(sys *TestSys) {
 						sys.removeNoError("/home/src/workspaces/project/util.ts")
 					},
-					expectedDiff:	"incremental resolves to .js output from prior build while clean build cannot find module",
+					expectedDiff: "incremental resolves to .js output from prior build while clean build cannot find module",
 				},
 				newTscEdit("recreate util module with new content", func(sys *TestSys) {
 					sys.writeFileNoError("/home/src/workspaces/project/util.ts", `export const util = "v2";`)
@@ -435,12 +435,12 @@ func TestWatch(t *testing.T) {
 			},
 		},
 		{
-			subScenario:	"watch detects scoped package installed",
+			subScenario: "watch detects scoped package installed",
 			files: FileMap{
-				"/home/src/workspaces/project/index.ts":	`import { lib } from "@scope/mylib";`,
-				"/home/src/workspaces/project/tsconfig.json":	`{}`,
+				"/home/src/workspaces/project/index.ts":      `import { lib } from "@scope/mylib";`,
+				"/home/src/workspaces/project/tsconfig.json": `{}`,
 			},
-			commandLineArgs:	[]string{"--watch"},
+			commandLineArgs: []string{"--watch"},
 			edits: []*tscEdit{
 				newTscEdit("install scoped package", func(sys *TestSys) {
 					sys.writeFileNoError("/home/src/workspaces/project/node_modules/@scope/mylib/package.json", `{"name": "@scope/mylib", "types": "index.d.ts"}`)
@@ -449,15 +449,15 @@ func TestWatch(t *testing.T) {
 			},
 		},
 		{
-			subScenario:	"watch detects package json types field edited",
+			subScenario: "watch detects package json types field edited",
 			files: FileMap{
-				"/home/src/workspaces/project/index.ts":			`import { lib } from "mylib";`,
-				"/home/src/workspaces/project/tsconfig.json":			`{}`,
-				"/home/src/workspaces/project/node_modules/mylib/package.json":	`{"name": "mylib", "types": "old.d.ts"}`,
-				"/home/src/workspaces/project/node_modules/mylib/old.d.ts":	`export declare const lib: number;`,
-				"/home/src/workspaces/project/node_modules/mylib/new.d.ts":	`export declare const lib: string;`,
+				"/home/src/workspaces/project/index.ts":                        `import { lib } from "mylib";`,
+				"/home/src/workspaces/project/tsconfig.json":                   `{}`,
+				"/home/src/workspaces/project/node_modules/mylib/package.json": `{"name": "mylib", "types": "old.d.ts"}`,
+				"/home/src/workspaces/project/node_modules/mylib/old.d.ts":     `export declare const lib: number;`,
+				"/home/src/workspaces/project/node_modules/mylib/new.d.ts":     `export declare const lib: string;`,
 			},
-			commandLineArgs:	[]string{"--watch"},
+			commandLineArgs: []string{"--watch"},
 			edits: []*tscEdit{
 				newTscEdit("change package.json types field", func(sys *TestSys) {
 					sys.writeFileNoError("/home/src/workspaces/project/node_modules/mylib/package.json", `{"name": "mylib", "types": "new.d.ts"}`)
@@ -465,13 +465,13 @@ func TestWatch(t *testing.T) {
 			},
 		},
 		{
-			subScenario:	"watch detects at-types package installed later",
+			subScenario: "watch detects at-types package installed later",
 			files: FileMap{
-				"/home/src/workspaces/project/index.ts":				`import * as lib from "untyped-lib";`,
-				"/home/src/workspaces/project/tsconfig.json":				`{}`,
-				"/home/src/workspaces/project/node_modules/untyped-lib/index.js":	`module.exports = {};`,
+				"/home/src/workspaces/project/index.ts":                          `import * as lib from "untyped-lib";`,
+				"/home/src/workspaces/project/tsconfig.json":                     `{}`,
+				"/home/src/workspaces/project/node_modules/untyped-lib/index.js": `module.exports = {};`,
 			},
-			commandLineArgs:	[]string{"--watch"},
+			commandLineArgs: []string{"--watch"},
 			edits: []*tscEdit{
 				newTscEdit("install @types for the library", func(sys *TestSys) {
 					sys.writeFileNoError("/home/src/workspaces/project/node_modules/@types/untyped-lib/index.d.ts", `declare module "untyped-lib" { export const value: string; }`)
@@ -481,20 +481,20 @@ func TestWatch(t *testing.T) {
 		},
 		// File operations
 		{
-			subScenario:	"watch detects file renamed and renamed back",
+			subScenario: "watch detects file renamed and renamed back",
 			files: FileMap{
-				"/home/src/workspaces/project/index.ts":	`import { helper } from "./helper";`,
-				"/home/src/workspaces/project/helper.ts":	`export const helper = 1;`,
-				"/home/src/workspaces/project/tsconfig.json":	`{}`,
+				"/home/src/workspaces/project/index.ts":      `import { helper } from "./helper";`,
+				"/home/src/workspaces/project/helper.ts":     `export const helper = 1;`,
+				"/home/src/workspaces/project/tsconfig.json": `{}`,
 			},
-			commandLineArgs:	[]string{"--watch"},
+			commandLineArgs: []string{"--watch"},
 			edits: []*tscEdit{
 				{
-					caption:	"rename helper to helper2",
+					caption: "rename helper to helper2",
 					edit: func(sys *TestSys) {
 						sys.renameFileNoError("/home/src/workspaces/project/helper.ts", "/home/src/workspaces/project/helper2.ts")
 					},
-					expectedDiff:	"incremental resolves to .js output from prior build while clean build cannot find module",
+					expectedDiff: "incremental resolves to .js output from prior build while clean build cannot find module",
 				},
 				newTscEdit("rename back to helper", func(sys *TestSys) {
 					sys.renameFileNoError("/home/src/workspaces/project/helper2.ts", "/home/src/workspaces/project/helper.ts")
@@ -502,13 +502,13 @@ func TestWatch(t *testing.T) {
 			},
 		},
 		{
-			subScenario:	"watch detects file deleted and new file added simultaneously",
+			subScenario: "watch detects file deleted and new file added simultaneously",
 			files: FileMap{
-				"/home/src/workspaces/project/a.ts":		`import { b } from "./b";`,
-				"/home/src/workspaces/project/b.ts":		`export const b = 1;`,
-				"/home/src/workspaces/project/tsconfig.json":	`{}`,
+				"/home/src/workspaces/project/a.ts":          `import { b } from "./b";`,
+				"/home/src/workspaces/project/b.ts":          `export const b = 1;`,
+				"/home/src/workspaces/project/tsconfig.json": `{}`,
 			},
-			commandLineArgs:	[]string{"--watch"},
+			commandLineArgs: []string{"--watch"},
 			edits: []*tscEdit{
 				newTscEdit("delete b.ts and create c.ts with updated import", func(sys *TestSys) {
 					sys.removeNoError("/home/src/workspaces/project/b.ts")
@@ -518,13 +518,13 @@ func TestWatch(t *testing.T) {
 			},
 		},
 		{
-			subScenario:	"watch handles file rapidly recreated",
+			subScenario: "watch handles file rapidly recreated",
 			files: FileMap{
-				"/home/src/workspaces/project/index.ts":	`import { val } from "./data";`,
-				"/home/src/workspaces/project/data.ts":		`export const val = "original";`,
-				"/home/src/workspaces/project/tsconfig.json":	`{}`,
+				"/home/src/workspaces/project/index.ts":      `import { val } from "./data";`,
+				"/home/src/workspaces/project/data.ts":       `export const val = "original";`,
+				"/home/src/workspaces/project/tsconfig.json": `{}`,
 			},
-			commandLineArgs:	[]string{"--watch"},
+			commandLineArgs: []string{"--watch"},
 			edits: []*tscEdit{
 				newTscEdit("delete and immediately recreate with new content", func(sys *TestSys) {
 					sys.removeNoError("/home/src/workspaces/project/data.ts")
@@ -535,14 +535,14 @@ func TestWatch(t *testing.T) {
 		// Symlinks — only node_modules symlinks are resolved via Realpath,
 		// matching the TypeScript compiler's behavior (see program.ts:2119).
 		{
-			subScenario:	"watch detects change in symlinked node_modules file",
+			subScenario: "watch detects change in symlinked node_modules file",
 			files: FileMap{
-				"/home/src/workspaces/project/index.ts":			`import { shared } from "shared";`,
-				"/home/src/workspaces/shared/index.ts":				`export const shared = "v1";`,
-				"/home/src/workspaces/project/node_modules/shared/index.ts":	vfstest.Symlink("/home/src/workspaces/shared/index.ts"),
-				"/home/src/workspaces/project/tsconfig.json":			`{}`,
+				"/home/src/workspaces/project/index.ts":                     `import { shared } from "shared";`,
+				"/home/src/workspaces/shared/index.ts":                      `export const shared = "v1";`,
+				"/home/src/workspaces/project/node_modules/shared/index.ts": vfstest.Symlink("/home/src/workspaces/shared/index.ts"),
+				"/home/src/workspaces/project/tsconfig.json":                `{}`,
 			},
-			commandLineArgs:	[]string{"--watch"},
+			commandLineArgs: []string{"--watch"},
 			edits: []*tscEdit{
 				newTscEdit("modify symlink target", func(sys *TestSys) {
 					sys.writeFileNoError("/home/src/workspaces/shared/index.ts", `export const shared = "v2";`)
@@ -552,12 +552,12 @@ func TestWatch(t *testing.T) {
 		// Ancestor fallback stability — when a tsconfig include references a
 		// directory that doesn't exist
 		{
-			subScenario:	"watch stability with ancestor directory fallback",
+			subScenario: "watch stability with ancestor directory fallback",
 			files: FileMap{
-				"/home/src/workspaces/project/index.ts":	`const x: number = 1;`,
-				"/home/src/workspaces/project/tsconfig.json":	`{ "include": ["*.ts", "missing/**/*"] }`,
+				"/home/src/workspaces/project/index.ts":      `const x: number = 1;`,
+				"/home/src/workspaces/project/tsconfig.json": `{ "include": ["*.ts", "missing/**/*"] }`,
 			},
-			commandLineArgs:	[]string{"--watch"},
+			commandLineArgs: []string{"--watch"},
 			edits: []*tscEdit{
 				newTscEdit("trivial file change", func(sys *TestSys) {
 					sys.writeFileNoError("/home/src/workspaces/project/index.ts", `const x: number = 2;`)
@@ -567,13 +567,13 @@ func TestWatch(t *testing.T) {
 		// Global (script) files: commenting out a global declaration in one
 		// file must surface the resulting error in another file that used it.
 		{
-			subScenario:	"watch detects error across global script files when global decl removed",
+			subScenario: "watch detects error across global script files when global decl removed",
 			files: FileMap{
-				"/home/src/workspaces/project/a.ts":		`console.log(a);`,
-				"/home/src/workspaces/project/x.ts":		`const a = 1;`,
-				"/home/src/workspaces/project/tsconfig.json":	`{}`,
+				"/home/src/workspaces/project/a.ts":          `console.log(a);`,
+				"/home/src/workspaces/project/x.ts":          `const a = 1;`,
+				"/home/src/workspaces/project/tsconfig.json": `{}`,
 			},
-			commandLineArgs:	[]string{"--watch"},
+			commandLineArgs: []string{"--watch"},
 			edits: []*tscEdit{
 				newTscEdit("comment out global declaration", func(sys *TestSys) {
 					sys.writeFileNoError("/home/src/workspaces/project/x.ts", `// const a = 1;`)
@@ -586,12 +586,12 @@ func TestWatch(t *testing.T) {
 		// Ancestor fallback: creating deeply nested directories that didn't
 		// exist at initial build time should trigger a rebuild and re-watch.
 		{
-			subScenario:	"watch detects file added in deeply nested non-existent include path",
+			subScenario: "watch detects file added in deeply nested non-existent include path",
 			files: FileMap{
-				"/home/src/workspaces/project/index.ts":	`const x: number = 1;`,
-				"/home/src/workspaces/project/tsconfig.json":	`{ "include": ["*.ts", "deep/nested/dir/**/*"] }`,
+				"/home/src/workspaces/project/index.ts":      `const x: number = 1;`,
+				"/home/src/workspaces/project/tsconfig.json": `{ "include": ["*.ts", "deep/nested/dir/**/*"] }`,
 			},
-			commandLineArgs:	[]string{"--watch"},
+			commandLineArgs: []string{"--watch"},
 			edits: []*tscEdit{
 				newTscEdit("create deeply nested file matching include", func(sys *TestSys) {
 					sys.writeFileNoError("/home/src/workspaces/project/deep/nested/dir/added.ts", `export const added = 1;`)
@@ -638,11 +638,11 @@ func noEmitWatchTestInput(
 	noEmitOpt := `"noEmit": true`
 	tsconfigText, optionString := listToTsconfig(noEmitOpt, tsconfigOptions...)
 	return &tscInput{
-		subScenario:		subScenario,
-		commandLineArgs:	commandLineArgs,
+		subScenario:     subScenario,
+		commandLineArgs: commandLineArgs,
 		files: FileMap{
-			"/home/src/workspaces/project/a.ts":		aText,
-			"/home/src/workspaces/project/tsconfig.json":	tsconfigText,
+			"/home/src/workspaces/project/a.ts":          aText,
+			"/home/src/workspaces/project/tsconfig.json": tsconfigText,
 		},
 		edits: []*tscEdit{
 			newTscEdit("fix error", func(sys *TestSys) {

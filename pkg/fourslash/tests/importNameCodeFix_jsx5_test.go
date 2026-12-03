@@ -31,10 +31,10 @@ import React from "react";
 	defer done()
 	f.GoToFile(t, "/a.tsx")
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Add import from \"react-native\"",
+		Description: "Add import from \"react-native\"",
 		NewFileContent: `import React from "react";
 import { Text } from "react-native";
 <Text />;`,
-		Index:	0,
+		Index: 0,
 	})
 }

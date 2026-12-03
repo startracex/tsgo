@@ -22,23 +22,23 @@ Foo./**/`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: CompletionFunctionMembersPlus(
 				[]fourslash.CompletionsExpectedItem{
 					&lsproto.CompletionItem{
-						Label:		"prototype",
-						SortText:	new(string(ls.SortTextLocationPriority)),
+						Label:    "prototype",
+						SortText: new(string(ls.SortTextLocationPriority)),
 					},
 					&lsproto.CompletionItem{
-						Label:		"m",
-						Kind:		new(lsproto.CompletionItemKindMethod),
-						SortText:	new(string(ls.DeprecateSortText(ls.SortTextLocalDeclarationPriority))),
-						Tags:		&[]lsproto.CompletionItemTag{lsproto.CompletionItemTagDeprecated},
+						Label:    "m",
+						Kind:     new(lsproto.CompletionItemKindMethod),
+						SortText: new(string(ls.DeprecateSortText(ls.SortTextLocalDeclarationPriority))),
+						Tags:     &[]lsproto.CompletionItemTag{lsproto.CompletionItemTagDeprecated},
 					},
 				},
 			),

@@ -35,7 +35,7 @@ export class C implements Base {[| |]}`
 	defer done()
 	f.GoToFile(t, "index.ts")
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Implement interface 'Base'",
+		Description: "Implement interface 'Base'",
 		NewFileContent: `import type { Base } from './interface';
 import type A from './types1';
 import type { B, C, D } from './types2';
@@ -46,6 +46,6 @@ export class C implements Base {
         throw new Error('Method not implemented.');
     }
 }`,
-		Index:	0,
+		Index: 0,
 	})
 }

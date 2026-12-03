@@ -38,7 +38,7 @@ export const All = {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Add annotation of type 'typeof All_Part1_1 & typeof Start & typeof All_Part3 & typeof All_Part4 & typeof End & typeof All_Part6'",
+		Description: "Add annotation of type 'typeof All_Part1_1 & typeof Start & typeof All_Part3 & typeof All_Part4 & typeof End & typeof All_Part6'",
 		NewFileContent: `const Start = {
   A: 'A',
   B: 'B',
@@ -71,7 +71,7 @@ export const All: typeof All_Part1_1 & typeof Start & typeof All_Part3 & typeof 
     ...End,
     ...All_Part6
 };`,
-		Index:	1,
+		Index: 1,
 	})
 }
 
@@ -90,7 +90,7 @@ export const all = { ...N.Nested.values };`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Add annotation of type 'typeof N.Nested.values'",
+		Description: "Add annotation of type 'typeof N.Nested.values'",
 		NewFileContent: `declare namespace N {
     namespace Nested {
         const values: { x: number };

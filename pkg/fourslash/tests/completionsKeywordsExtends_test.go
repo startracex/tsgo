@@ -19,16 +19,16 @@ class C e/*c*/ {}`
 	defer done()
 	f.VerifyCompletions(t, "a", nil)
 	f.VerifyCompletions(t, []string{"b", "c"}, &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"extends",
-					SortText:	new(string(ls.SortTextGlobalsOrKeywords)),
+					Label:    "extends",
+					SortText: new(string(ls.SortTextGlobalsOrKeywords)),
 				},
 			},
 		},

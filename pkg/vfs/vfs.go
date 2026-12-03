@@ -48,30 +48,30 @@ type FS interface {
 }
 
 type Entries struct {
-	Files		[]string
-	Directories	[]string
+	Files       []string
+	Directories []string
 	// Symlinks contains the names of entries in Files or Directories that were
 	// originally symbolic links (or reparse points) on disk. The names are the
 	// same as those in Files/Directories (i.e., the link name, not the target).
 	// nil means symlink information is not available and the entries may need
 	// to be re-checked for symlinks.
-	Symlinks	map[string]struct{}
+	Symlinks map[string]struct{}
 }
 
 type (
 	// DirEntry is [fs.DirEntry].
-	DirEntry	= fs.DirEntry
+	DirEntry = fs.DirEntry
 
 	// FileInfo is [fs.FileInfo].
-	FileInfo	= fs.FileInfo
+	FileInfo = fs.FileInfo
 )
 
 var (
-	ErrInvalid	= fs.ErrInvalid		// "invalid argument"
-	ErrPermission	= fs.ErrPermission	// "permission denied"
-	ErrExist	= fs.ErrExist		// "file already exists"
-	ErrNotExist	= fs.ErrNotExist	// "file does not exist"
-	ErrClosed	= fs.ErrClosed		// "file already closed"
+	ErrInvalid    = fs.ErrInvalid    // "invalid argument"
+	ErrPermission = fs.ErrPermission // "permission denied"
+	ErrExist      = fs.ErrExist      // "file already exists"
+	ErrNotExist   = fs.ErrNotExist   // "file does not exist"
+	ErrClosed     = fs.ErrClosed     // "file already closed"
 )
 
 // WalkDirFunc is like [fs.WalkDirFunc], but reports rooted, normalized
@@ -80,8 +80,8 @@ type WalkDirFunc func(path tspath.RootedPath, d fs.DirEntry, err error) error
 
 var (
 	// SkipAll is [fs.SkipAll].
-	SkipAll	= fs.SkipAll	//nolint:errname
+	SkipAll = fs.SkipAll //nolint:errname
 
 	// SkipDir is [fs.SkipDir].
-	SkipDir	= fs.SkipDir	//nolint:errname
+	SkipDir = fs.SkipDir //nolint:errname
 )

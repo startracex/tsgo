@@ -25,9 +25,9 @@ import (
 )
 
 const (
-	inferredProjectName	= "/dev/null/inferred"	// lowercase so canonicalization is a no-op regardless of case sensitivity
-	syntheticProjectPrefix	= "/dev/null/synthetic/"
-	hr			= "-----------------------------------------------"
+	inferredProjectName    = "/dev/null/inferred" // lowercase so canonicalization is a no-op regardless of case sensitivity
+	syntheticProjectPrefix = "/dev/null/synthetic/"
+	hr                     = "-----------------------------------------------"
 )
 
 type ID string
@@ -58,11 +58,11 @@ func NewSyntheticProjectID(id int) SyntheticProjectID {
 	return SyntheticProjectID(fmt.Sprintf("%s%d", syntheticProjectPrefix, id))
 }
 
-func (id ID) String() string			{ return string(id) }
-func (id ConfiguredProjectID) String() string	{ return id.pathKey.AsString() }
-func (id ConfiguredProjectID) AsID() ID		{ return ID(id.pathKey) }
-func (id InferredProjectID) AsID() ID		{ return ID(id) }
-func (id SyntheticProjectID) AsID() ID		{ return ID(id) }
+func (id ID) String() string                  { return string(id) }
+func (id ConfiguredProjectID) String() string { return id.pathKey.AsString() }
+func (id ConfiguredProjectID) AsID() ID       { return ID(id.pathKey) }
+func (id InferredProjectID) AsID() ID         { return ID(id) }
+func (id SyntheticProjectID) AsID() ID        { return ID(id) }
 
 func (id ID) Configured() (ConfiguredProjectID, bool) {
 	value, ok := tspath.TryPathKeyFromCanonical(string(id))
@@ -132,7 +132,7 @@ func ParseSyntheticProjectID(value string) (SyntheticProjectID, bool) {
 type Kind int
 
 const (
-	KindInferred	Kind	= iota
+	KindInferred Kind = iota
 	KindConfigured
 	KindSynthetic
 )
@@ -140,7 +140,7 @@ const (
 type ProgramUpdateKind int
 
 const (
-	ProgramUpdateKindNone	ProgramUpdateKind	= iota
+	ProgramUpdateKindNone ProgramUpdateKind = iota
 	ProgramUpdateKindCloned
 	ProgramUpdateKindSameFileNames
 	ProgramUpdateKindNewFiles
@@ -149,7 +149,7 @@ const (
 type PendingReload int
 
 const (
-	PendingReloadNone	PendingReload	= iota
+	PendingReloadNone PendingReload = iota
 	PendingReloadFileNames
 	PendingReloadFull
 )
@@ -157,44 +157,44 @@ const (
 // Project represents a TypeScript project.
 // If changing struct fields, also update the Clone method.
 type Project struct {
-	Kind			Kind
-	id			ID
-	handle			Handle
-	projectDirectory	tspath.RootedDirectoryPath
-	configFileName		tspath.RootedFilePath
-	configFilePath		tspath.PathKey
+	Kind             Kind
+	id               ID
+	handle           Handle
+	projectDirectory tspath.RootedDirectoryPath
+	configFileName   tspath.RootedFilePath
+	configFilePath   tspath.PathKey
 
-	dirty		bool
-	dirtyFilePath	tspath.PathKey
+	dirty         bool
+	dirtyFilePath tspath.PathKey
 
-	host				*compilerHost
-	CommandLine			*tsoptions.ParsedCommandLine
-	commandLineWithTypingsFiles	*tsoptions.ParsedCommandLine
-	commandLineWithTypingsFilesOnce	sync.Once
-	Program				*compiler.Program
+	host                            *compilerHost
+	CommandLine                     *tsoptions.ParsedCommandLine
+	commandLineWithTypingsFiles     *tsoptions.ParsedCommandLine
+	commandLineWithTypingsFilesOnce sync.Once
+	Program                         *compiler.Program
 	// The kind of update that was performed on the program last time it was updated.
-	ProgramUpdateKind	ProgramUpdateKind
+	ProgramUpdateKind ProgramUpdateKind
 	// The ID of the snapshot that created the program stored in this project.
-	ProgramLastUpdate	uint64
+	ProgramLastUpdate uint64
 	// Set of projects that this project could be referencing.
 	// Only set before actually loading config file to get actual project references
-	potentialProjectReferences	*collections.Set[tspath.PathKey]
+	potentialProjectReferences *collections.Set[tspath.PathKey]
 
-	programFilesWatch		*WatchedFiles[*collections.SyncMap[tspath.PathKey, tspath.RootedFilePath]]
-	typingsWatch			*WatchedFiles[PatternsAndIgnored]
-	contentMapperWatch		*WatchedFiles[[]tspath.RootedFilePath]
-	contentMapperWatchedFiles	*collections.Set[tspath.PathKey]
+	programFilesWatch         *WatchedFiles[*collections.SyncMap[tspath.PathKey, tspath.RootedFilePath]]
+	typingsWatch              *WatchedFiles[PatternsAndIgnored]
+	contentMapperWatch        *WatchedFiles[[]tspath.RootedFilePath]
+	contentMapperWatchedFiles *collections.Set[tspath.PathKey]
 
-	checkerPool	*checkerPool
+	checkerPool *checkerPool
 
-	moduleResolverFactory	ModuleResolverFactory
-	moduleResolverID	uint64
+	moduleResolverFactory ModuleResolverFactory
+	moduleResolverID      uint64
 
 	// installedTypingsInfo is the value of `project.ComputeTypingsInfo()` that was
 	// used during the most recently completed typings installation.
-	installedTypingsInfo	*ata.TypingsInfo
+	installedTypingsInfo *ata.TypingsInfo
 	// typingsFiles are the root files added by the typings installer.
-	typingsFiles	[]tspath.RootedFilePath
+	typingsFiles []tspath.RootedFilePath
 }
 
 var _ ls.Project = (*Project)(nil)
@@ -227,17 +227,17 @@ func NewInferredProject(
 	p := NewProject(inferredProjectID.AsID(), KindInferred, projectDirectory, builder, logger)
 	if compilerOptions == nil {
 		compilerOptions = &core.CompilerOptions{
-			AllowJs:			core.TSTrue,
-			Module:				core.ModuleKindESNext,
-			ModuleResolution:		core.ModuleResolutionKindBundler,
-			Target:				core.ScriptTargetLatestStandard,
-			Jsx:				core.JsxEmitReactJSX,
-			AllowImportingTsExtensions:	core.TSTrue,
-			StrictNullChecks:		core.TSTrue,
-			StrictFunctionTypes:		core.TSTrue,
-			SourceMap:			core.TSTrue,
-			AllowNonTsExtensions:		core.TSTrue,
-			ResolveJsonModule:		core.TSTrue,
+			AllowJs:                    core.TSTrue,
+			Module:                     core.ModuleKindESNext,
+			ModuleResolution:           core.ModuleResolutionKindBundler,
+			Target:                     core.ScriptTargetLatestStandard,
+			Jsx:                        core.JsxEmitReactJSX,
+			AllowImportingTsExtensions: core.TSTrue,
+			StrictNullChecks:           core.TSTrue,
+			StrictFunctionTypes:        core.TSTrue,
+			SourceMap:                  core.TSTrue,
+			AllowNonTsExtensions:       core.TSTrue,
+			ResolveJsonModule:          core.TSTrue,
 		}
 	}
 	p.CommandLine = newInferredProjectCommandLine(
@@ -297,11 +297,11 @@ func NewProject(
 		logger.Log(fmt.Sprintf("Creating %sProject: %s, currentDirectory: %s", kind.String(), id, projectDirectory))
 	}
 	project := &Project{
-		Kind:			kind,
-		id:			id,
-		handle:			Handle(nextProjectHandle.Add(1)),
-		projectDirectory:	projectDirectory,
-		dirty:			true,
+		Kind:             kind,
+		id:               id,
+		handle:           Handle(nextProjectHandle.Add(1)),
+		projectDirectory: projectDirectory,
+		dirty:            true,
 	}
 
 	project.programFilesWatch = NewWatchedFiles(
@@ -420,36 +420,36 @@ func (p *Project) IsSourceFromProjectReference(path tspath.PathKey) bool {
 
 func (p *Project) Clone() *Project {
 	return &Project{
-		Kind:			p.Kind,
-		id:			p.id,
-		handle:			p.handle,
-		projectDirectory:	p.projectDirectory,
-		configFileName:		p.configFileName,
-		configFilePath:		p.configFilePath,
+		Kind:             p.Kind,
+		id:               p.id,
+		handle:           p.handle,
+		projectDirectory: p.projectDirectory,
+		configFileName:   p.configFileName,
+		configFilePath:   p.configFilePath,
 
-		dirty:		p.dirty,
-		dirtyFilePath:	p.dirtyFilePath,
+		dirty:         p.dirty,
+		dirtyFilePath: p.dirtyFilePath,
 
-		host:				p.host,
-		CommandLine:			p.CommandLine,
-		commandLineWithTypingsFiles:	p.commandLineWithTypingsFiles,
-		Program:			p.Program,
-		ProgramUpdateKind:		ProgramUpdateKindNone,
-		ProgramLastUpdate:		p.ProgramLastUpdate,
-		potentialProjectReferences:	p.potentialProjectReferences,
+		host:                        p.host,
+		CommandLine:                 p.CommandLine,
+		commandLineWithTypingsFiles: p.commandLineWithTypingsFiles,
+		Program:                     p.Program,
+		ProgramUpdateKind:           ProgramUpdateKindNone,
+		ProgramLastUpdate:           p.ProgramLastUpdate,
+		potentialProjectReferences:  p.potentialProjectReferences,
 
-		programFilesWatch:		p.programFilesWatch,
-		typingsWatch:			p.typingsWatch,
-		contentMapperWatch:		p.contentMapperWatch,
-		contentMapperWatchedFiles:	p.contentMapperWatchedFiles,
+		programFilesWatch:         p.programFilesWatch,
+		typingsWatch:              p.typingsWatch,
+		contentMapperWatch:        p.contentMapperWatch,
+		contentMapperWatchedFiles: p.contentMapperWatchedFiles,
 
-		checkerPool:	p.checkerPool,
+		checkerPool: p.checkerPool,
 
-		moduleResolverFactory:	p.moduleResolverFactory,
-		moduleResolverID:	p.moduleResolverID,
+		moduleResolverFactory: p.moduleResolverFactory,
+		moduleResolverID:      p.moduleResolverID,
 
-		installedTypingsInfo:	p.installedTypingsInfo,
-		typingsFiles:		p.typingsFiles,
+		installedTypingsInfo: p.installedTypingsInfo,
+		typingsFiles:         p.typingsFiles,
 	}
 }
 
@@ -522,8 +522,8 @@ func (p *Project) hasPotentialProjectReference(projectTreeRequest *ProjectTreeRe
 }
 
 type CreateProgramResult struct {
-	Program		*compiler.Program
-	UpdateKind	ProgramUpdateKind
+	Program    *compiler.Program
+	UpdateKind ProgramUpdateKind
 }
 
 func (p *Project) CreateProgram(ctx context.Context) CreateProgramResult {
@@ -598,12 +598,12 @@ func (p *Project) CreateProgram(ctx context.Context) CreateProgramResult {
 		newProgram, err = compiler.NewProgram(
 			programCtx,
 			compiler.ProgramOptions{
-				Host:				p.host,
-				Config:				commandLine,
-				UseSourceOfProjectReference:	true,
-				TypingsLocation:		typingsLocation,
-				CreateCheckerPool:		createCheckerPool,
-				CreateModuleResolver:		createModuleResolver,
+				Host:                        p.host,
+				Config:                      commandLine,
+				UseSourceOfProjectReference: true,
+				TypingsLocation:             typingsLocation,
+				CreateCheckerPool:           createCheckerPool,
+				CreateModuleResolver:        createModuleResolver,
 			},
 		)
 	}
@@ -618,8 +618,8 @@ func (p *Project) CreateProgram(ctx context.Context) CreateProgramResult {
 	newProgram.BindSourceFiles()
 
 	return CreateProgramResult{
-		Program:	newProgram,
-		UpdateKind:	updateKind,
+		Program:    newProgram,
+		UpdateKind: updateKind,
 	}
 }
 
@@ -657,10 +657,10 @@ func (p *Project) GetTypeAcquisition() *core.TypeAcquisition {
 	if p.Kind == KindInferred || p.Kind == KindSynthetic {
 		// For inferred and synthetic projects, use default settings.
 		return &core.TypeAcquisition{
-			Enable:					core.TSTrue,
-			Include:				nil,
-			Exclude:				nil,
-			DisableFilenameBasedTypeAcquisition:	core.TSFalse,
+			Enable:                              core.TSTrue,
+			Include:                             nil,
+			Exclude:                             nil,
+			DisableFilenameBasedTypeAcquisition: core.TSFalse,
 		}
 	}
 
@@ -700,8 +700,8 @@ func (p *Project) ShouldTriggerATA(snapshotID uint64) bool {
 
 func (p *Project) ComputeTypingsInfo() ata.TypingsInfo {
 	return ata.TypingsInfo{
-		CompilerOptions:	p.CommandLine.CompilerOptions(),
-		TypeAcquisition:	p.GetTypeAcquisition(),
-		UnresolvedImports:	p.GetUnresolvedImports(),
+		CompilerOptions:   p.CommandLine.CompilerOptions(),
+		TypeAcquisition:   p.GetTypeAcquisition(),
+		UnresolvedImports: p.GetUnresolvedImports(),
 	}
 }

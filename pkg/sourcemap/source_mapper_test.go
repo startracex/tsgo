@@ -33,8 +33,8 @@ func TestSourceMapperPreservesEmptySourceEntries(t *testing.T) {
 	t.Parallel()
 
 	host := &sourceMapperTestHost{files: map[tspath.RootedFilePath]string{
-		"/project/out/out.d.ts":	"generated",
-		"/project/src/real.ts":		"source",
+		"/project/out/out.d.ts": "generated",
+		"/project/src/real.ts":  "source",
 	}}
 	mapper := convertDocumentToSourceMapper(
 		host,
@@ -43,18 +43,18 @@ func TestSourceMapperPreservesEmptySourceEntries(t *testing.T) {
 	)
 	assert.Assert(t, mapper != nil)
 	assert.DeepEqual(t, mapper.GetSourcePosition(&DocumentPosition{
-		FileName:	"/project/out/out.d.ts",
-		Pos:		0,
+		FileName: "/project/out/out.d.ts",
+		Pos:      0,
 	}), &DocumentPosition{
-		FileName:	"/project/src/real.ts",
-		Pos:		0,
+		FileName: "/project/src/real.ts",
+		Pos:      0,
 	})
 	assert.DeepEqual(t, mapper.GetGeneratedPosition(&DocumentPosition{
-		FileName:	"/project/src/real.ts",
-		Pos:		0,
+		FileName: "/project/src/real.ts",
+		Pos:      0,
 	}), &DocumentPosition{
-		FileName:	"/project/out/out.d.ts",
-		Pos:		0,
+		FileName: "/project/out/out.d.ts",
+		Pos:      0,
 	})
 }
 
@@ -62,8 +62,8 @@ func TestSourceMapperResolvesEmptySourceToSourceRoot(t *testing.T) {
 	t.Parallel()
 
 	host := &sourceMapperTestHost{files: map[tspath.RootedFilePath]string{
-		"/project/out/out.d.ts":	"generated",
-		"/project/src":			"source",
+		"/project/out/out.d.ts": "generated",
+		"/project/src":          "source",
 	}}
 	mapper := convertDocumentToSourceMapper(
 		host,
@@ -72,11 +72,11 @@ func TestSourceMapperResolvesEmptySourceToSourceRoot(t *testing.T) {
 	)
 	assert.Assert(t, mapper != nil)
 	assert.DeepEqual(t, mapper.GetSourcePosition(&DocumentPosition{
-		FileName:	"/project/out/out.d.ts",
-		Pos:		0,
+		FileName: "/project/out/out.d.ts",
+		Pos:      0,
 	}), &DocumentPosition{
-		FileName:	"/project/src",
-		Pos:		0,
+		FileName: "/project/src",
+		Pos:      0,
 	})
 }
 
@@ -84,8 +84,8 @@ func TestSourceMapperResolvesEmptySourceToMapURLWithoutSourceRoot(t *testing.T) 
 	t.Parallel()
 
 	host := &sourceMapperTestHost{files: map[tspath.RootedFilePath]string{
-		"/project/out/out.d.ts":	"generated",
-		"/project/out/out.d.ts.map":	"source",
+		"/project/out/out.d.ts":     "generated",
+		"/project/out/out.d.ts.map": "source",
 	}}
 	mapper := convertDocumentToSourceMapper(
 		host,
@@ -94,11 +94,11 @@ func TestSourceMapperResolvesEmptySourceToMapURLWithoutSourceRoot(t *testing.T) 
 	)
 	assert.Assert(t, mapper != nil)
 	assert.DeepEqual(t, mapper.GetSourcePosition(&DocumentPosition{
-		FileName:	"/project/out/out.d.ts",
-		Pos:		0,
+		FileName: "/project/out/out.d.ts",
+		Pos:      0,
 	}), &DocumentPosition{
-		FileName:	"/project/out/out.d.ts.map",
-		Pos:		0,
+		FileName: "/project/out/out.d.ts.map",
+		Pos:      0,
 	})
 }
 
@@ -106,18 +106,18 @@ func TestSourceMapperTreatsEmptySourceRootAsAbsent(t *testing.T) {
 	t.Parallel()
 
 	host := &sourceMapperTestHost{files: map[tspath.RootedFilePath]string{
-		"/project/out/out.d.ts":	"generated",
-		"/project/out/out.d.ts.map":	"map-relative empty source",
-		"/project/out/a.ts":		"map-relative source",
-		"/project/src/a.ts":		"parent-relative source",
-		"/":				"unrelated root",
-		"/a.ts":			"unrelated root source",
-		"/missing.ts":			"unrelated root source",
+		"/project/out/out.d.ts":     "generated",
+		"/project/out/out.d.ts.map": "map-relative empty source",
+		"/project/out/a.ts":         "map-relative source",
+		"/project/src/a.ts":         "parent-relative source",
+		"/":                         "unrelated root",
+		"/a.ts":                     "unrelated root source",
+		"/missing.ts":               "unrelated root source",
 	}}
 	for _, test := range []struct {
-		name		string
-		source		string
-		fileName	tspath.RootedFilePath
+		name     string
+		source   string
+		fileName tspath.RootedFilePath
 	}{
 		{"empty source", "", "/project/out/out.d.ts.map"},
 		{"relative source", "a.ts", "/project/out/a.ts"},
@@ -127,8 +127,8 @@ func TestSourceMapperTreatsEmptySourceRootAsAbsent(t *testing.T) {
 		t.Run(test.name, func(t *testing.T) {
 			t.Parallel()
 			for _, root := range []struct {
-				name	string
-				field	string
+				name  string
+				field string
 			}{
 				{"absent", ""},
 				{"empty", `"sourceRoot":"",`},
@@ -142,23 +142,23 @@ func TestSourceMapperTreatsEmptySourceRootAsAbsent(t *testing.T) {
 					)
 					assert.Assert(t, mapper != nil)
 					sourcePosition := mapper.GetSourcePosition(&DocumentPosition{
-						FileName:	"/project/out/out.d.ts",
-						Pos:		0,
+						FileName: "/project/out/out.d.ts",
+						Pos:      0,
 					})
 					if test.fileName == "" {
 						assert.Assert(t, sourcePosition == nil)
 						return
 					}
 					assert.DeepEqual(t, sourcePosition, &DocumentPosition{
-						FileName:	test.fileName,
-						Pos:		0,
+						FileName: test.fileName,
+						Pos:      0,
 					})
 					assert.DeepEqual(t, mapper.GetGeneratedPosition(&DocumentPosition{
-						FileName:	test.fileName,
-						Pos:		0,
+						FileName: test.fileName,
+						Pos:      0,
 					}), &DocumentPosition{
-						FileName:	"/project/out/out.d.ts",
-						Pos:		0,
+						FileName: "/project/out/out.d.ts",
+						Pos:      0,
 					})
 				})
 			}
@@ -170,9 +170,9 @@ func TestSourceMapperPrefixesAbsoluteSourceWithNonemptySourceRoot(t *testing.T) 
 	t.Parallel()
 
 	host := &sourceMapperTestHost{files: map[tspath.RootedFilePath]string{
-		"/project/out/out.d.ts":	"generated",
-		"/project/src/actual/a.ts":	"prefixed source",
-		"/actual/a.ts":			"unprefixed source",
+		"/project/out/out.d.ts":    "generated",
+		"/project/src/actual/a.ts": "prefixed source",
+		"/actual/a.ts":             "unprefixed source",
 	}}
 	mapper := convertDocumentToSourceMapper(
 		host,
@@ -181,11 +181,11 @@ func TestSourceMapperPrefixesAbsoluteSourceWithNonemptySourceRoot(t *testing.T) 
 	)
 	assert.Assert(t, mapper != nil)
 	assert.DeepEqual(t, mapper.GetSourcePosition(&DocumentPosition{
-		FileName:	"/project/out/out.d.ts",
-		Pos:		0,
+		FileName: "/project/out/out.d.ts",
+		Pos:      0,
 	}), &DocumentPosition{
-		FileName:	"/project/src/actual/a.ts",
-		Pos:		0,
+		FileName: "/project/src/actual/a.ts",
+		Pos:      0,
 	})
 }
 
@@ -193,8 +193,8 @@ func TestSourceMapperRetainsDuplicateSourceIndices(t *testing.T) {
 	t.Parallel()
 
 	host := &sourceMapperTestHost{files: map[tspath.RootedFilePath]string{
-		"/project/out/out.d.ts":	"generated",
-		"/project/src":			"source",
+		"/project/out/out.d.ts": "generated",
+		"/project/src":          "source",
 	}}
 	mapper := convertDocumentToSourceMapper(
 		host,
@@ -203,11 +203,11 @@ func TestSourceMapperRetainsDuplicateSourceIndices(t *testing.T) {
 	)
 	assert.Assert(t, mapper != nil)
 	assert.DeepEqual(t, mapper.GetGeneratedPosition(&DocumentPosition{
-		FileName:	"/project/src",
-		Pos:		0,
+		FileName: "/project/src",
+		Pos:      0,
 	}), &DocumentPosition{
-		FileName:	"/project/out/out.d.ts",
-		Pos:		0,
+		FileName: "/project/out/out.d.ts",
+		Pos:      0,
 	})
 }
 
@@ -215,8 +215,8 @@ func TestSourceMapperPreservesNullSourceEntries(t *testing.T) {
 	t.Parallel()
 
 	host := &sourceMapperTestHost{files: map[tspath.RootedFilePath]string{
-		"/project/out/out.d.ts":	"generated",
-		"/project/out/real.ts":		"source",
+		"/project/out/out.d.ts": "generated",
+		"/project/out/real.ts":  "source",
 	}}
 	mapper := convertDocumentToSourceMapper(
 		host,
@@ -225,11 +225,11 @@ func TestSourceMapperPreservesNullSourceEntries(t *testing.T) {
 	)
 	assert.Assert(t, mapper != nil)
 	assert.DeepEqual(t, mapper.GetSourcePosition(&DocumentPosition{
-		FileName:	"/project/out/out.d.ts",
-		Pos:		0,
+		FileName: "/project/out/out.d.ts",
+		Pos:      0,
 	}), &DocumentPosition{
-		FileName:	"/project/out/real.ts",
-		Pos:		0,
+		FileName: "/project/out/real.ts",
+		Pos:      0,
 	})
 
 	nullMapper := convertDocumentToSourceMapper(
@@ -239,8 +239,8 @@ func TestSourceMapperPreservesNullSourceEntries(t *testing.T) {
 	)
 	assert.Assert(t, nullMapper != nil)
 	assert.Assert(t, nullMapper.GetSourcePosition(&DocumentPosition{
-		FileName:	"/project/out/out.d.ts",
-		Pos:		0,
+		FileName: "/project/out/out.d.ts",
+		Pos:      0,
 	}) == nil)
 }
 
@@ -254,8 +254,8 @@ func TestSourceMapperIgnoresOutOfRangeSourceIndex(t *testing.T) {
 	)
 	assert.Assert(t, mapper != nil)
 	assert.Assert(t, mapper.GetSourcePosition(&DocumentPosition{
-		FileName:	"/project/out/out.d.ts",
-		Pos:		0,
+		FileName: "/project/out/out.d.ts",
+		Pos:      0,
 	}) == nil)
 }
 
@@ -272,8 +272,8 @@ func TestSourceMapperIgnoresSourceURLSuffix(t *testing.T) {
 	)
 	assert.Assert(t, mapper != nil)
 	assert.Assert(t, mapper.GetSourcePosition(&DocumentPosition{
-		FileName:	"/project/out/out.d.ts",
-		Pos:		0,
+		FileName: "/project/out/out.d.ts",
+		Pos:      0,
 	}) == nil)
 }
 
@@ -291,9 +291,9 @@ func TestTryParseBase64Url(t *testing.T) {
 	t.Parallel()
 
 	for _, test := range []struct {
-		url	string
-		payload	string
-		matched	bool
+		url     string
+		payload string
+		matched bool
 	}{
 		{"out.d.ts.map", "", false},
 		{"data:", "", true},
@@ -325,8 +325,8 @@ func TestSourceMapperSkipsMalformedDataURL(t *testing.T) {
 
 	const generatedFile = "/project/out/out.d.ts"
 	host := &sourceMapperTestHost{files: map[tspath.RootedFilePath]string{
-		generatedFile:		"declare const value: number;\n//# sourceMappingURL=data:application/json;charset=x",
-		"/project/out/src.ts":	"export const value = 0;",
+		generatedFile:         "declare const value: number;\n//# sourceMappingURL=data:application/json;charset=x",
+		"/project/out/src.ts": "export const value = 0;",
 	}}
 	assert.Assert(t, GetDocumentPositionMapper(host, generatedFile) == nil)
 
@@ -334,10 +334,10 @@ func TestSourceMapperSkipsMalformedDataURL(t *testing.T) {
 	mapper := GetDocumentPositionMapper(host, generatedFile)
 	assert.Assert(t, mapper != nil)
 	assert.DeepEqual(t, mapper.GetSourcePosition(&DocumentPosition{
-		FileName:	generatedFile,
-		Pos:		0,
+		FileName: generatedFile,
+		Pos:      0,
 	}), &DocumentPosition{
-		FileName:	"/project/out/src.ts",
-		Pos:		0,
+		FileName: "/project/out/src.ts",
+		Pos:      0,
 	})
 }

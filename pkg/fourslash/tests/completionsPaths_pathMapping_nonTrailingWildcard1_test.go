@@ -33,69 +33,69 @@ import {} from "foo/_dir//*3*/";
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "0", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"_a/suffix",
-					Kind:	new(lsproto.CompletionItemKindFile),
-					Detail:	new("_a/suffix.ts"),
+					Label:  "_a/suffix",
+					Kind:   new(lsproto.CompletionItemKindFile),
+					Detail: new("_a/suffix.ts"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"_b/suffix",
-					Kind:	new(lsproto.CompletionItemKindFile),
-					Detail:	new("_b/suffix.ts"),
+					Label:  "_b/suffix",
+					Kind:   new(lsproto.CompletionItemKindFile),
+					Detail: new("_b/suffix.ts"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"_dir",
-					Detail:	new("_dir"),
+					Label:  "_dir",
+					Detail: new("_dir"),
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, "1", nil)
 	f.VerifyCompletions(t, "2", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"_a/suffix",
-					Kind:	new(lsproto.CompletionItemKindFile),
-					Detail:	new("_a/suffix.ts"),
+					Label:  "_a/suffix",
+					Kind:   new(lsproto.CompletionItemKindFile),
+					Detail: new("_a/suffix.ts"),
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							Range:		f.Ranges()[0].LSRange,
-							NewText:	"_a/suffix",
+							Range:   f.Ranges()[0].LSRange,
+							NewText: "_a/suffix",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"_b/suffix",
-					Kind:	new(lsproto.CompletionItemKindFile),
-					Detail:	new("_b/suffix.ts"),
+					Label:  "_b/suffix",
+					Kind:   new(lsproto.CompletionItemKindFile),
+					Detail: new("_b/suffix.ts"),
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							Range:		f.Ranges()[0].LSRange,
-							NewText:	"_b/suffix",
+							Range:   f.Ranges()[0].LSRange,
+							NewText: "_b/suffix",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"_dir",
-					Kind:	new(lsproto.CompletionItemKindFolder),
-					Detail:	new("_dir"),
+					Label:  "_dir",
+					Kind:   new(lsproto.CompletionItemKindFolder),
+					Detail: new("_dir"),
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							Range:		f.Ranges()[0].LSRange,
-							NewText:	"_dir",
+							Range:   f.Ranges()[0].LSRange,
+							NewText: "_dir",
 						},
 					},
 				},
@@ -103,17 +103,17 @@ import {} from "foo/_dir//*3*/";
 		},
 	})
 	f.VerifyCompletions(t, "3", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"x/suffix",
-					Kind:	new(lsproto.CompletionItemKindFile),
-					Detail:	new("x/suffix.ts"),
+					Label:  "x/suffix",
+					Kind:   new(lsproto.CompletionItemKindFile),
+					Detail: new("x/suffix.ts"),
 				},
 			},
 		},

@@ -3,7 +3,7 @@ package dirty
 import "maps"
 
 type MapEntry[K comparable, V Cloneable[V]] struct {
-	m	*Map[K, V]
+	m *Map[K, V]
 	mapEntry[K, V]
 }
 
@@ -50,14 +50,14 @@ func (e *MapEntry[K, V]) Locked(fn func(Value[V])) {
 }
 
 type Map[K comparable, V Cloneable[V]] struct {
-	base	map[K]V
-	dirty	map[K]*MapEntry[K, V]
+	base  map[K]V
+	dirty map[K]*MapEntry[K, V]
 }
 
 func NewMap[K comparable, V Cloneable[V]](base map[K]V) *Map[K, V] {
 	return &Map[K, V]{
-		base:	base,
-		dirty:	make(map[K]*MapEntry[K, V]),
+		base:  base,
+		dirty: make(map[K]*MapEntry[K, V]),
 	}
 }
 
@@ -73,11 +73,11 @@ func (m *Map[K, V]) Get(key K) (*MapEntry[K, V], bool) {
 		return nil, false
 	}
 	return &MapEntry[K, V]{
-		m:		m,
-		key:		key,
-		original:	value,
-		value:		value,
-		dirty:		false,
+		m:        m,
+		key:      key,
+		original: value,
+		value:    value,
+		dirty:    false,
 	}, true
 }
 
@@ -88,10 +88,10 @@ func (m *Map[K, V]) Get(key K) (*MapEntry[K, V], bool) {
 // exist in the base map, use `Change` instead.
 func (m *Map[K, V]) Add(key K, value V) {
 	m.dirty[key] = &MapEntry[K, V]{
-		m:	m,
-		key:	key,
-		value:	value,
-		dirty:	true,
+		m:     m,
+		key:   key,
+		value: value,
+		dirty: true,
 	}
 }
 
@@ -127,14 +127,14 @@ func (m *Map[K, V]) Range(fn func(*MapEntry[K, V]) bool) {
 	}
 	for key, value := range m.base {
 		if _, ok := seenInDirty[key]; ok {
-			continue	// already processed in dirty entries
+			continue // already processed in dirty entries
 		}
 		if !fn(&MapEntry[K, V]{
-			m:		m,
-			key:		key,
-			original:	value,
-			value:		value,
-			dirty:		false,
+			m:        m,
+			key:      key,
+			original: value,
+			value:    value,
+			dirty:    false,
 		}) {
 			break
 		}
@@ -148,7 +148,7 @@ func (m *Map[K, V]) Clear() {
 
 func (m *Map[K, V]) Finalize() (result map[K]V, changed bool) {
 	if len(m.dirty) == 0 {
-		return m.base, false	// no changes, return base map
+		return m.base, false // no changes, return base map
 	}
 	if m.base == nil {
 		result = make(map[K]V, len(m.dirty))

@@ -33,9 +33,9 @@ func initProjectInfoClient(t *testing.T, files map[string]string) *lsptestutil.L
 		switch req.Method {
 		case lsproto.MethodClientRegisterCapability, lsproto.MethodClientUnregisterCapability, lsproto.MethodWindowWorkDoneProgressCreate:
 			return &lsproto.ResponseMessage{
-				ID:		req.ID,
-				JSONRPC:	req.JSONRPC,
-				Result:		lsproto.Null{},
+				ID:      req.ID,
+				JSONRPC: req.JSONRPC,
+				Result:  lsproto.Null{},
 			}
 		default:
 			return nil
@@ -43,10 +43,10 @@ func initProjectInfoClient(t *testing.T, files map[string]string) *lsptestutil.L
 	}
 
 	client, closeClient := lsptestutil.NewLSPClient(t, lsp.ServerOptions{
-		Err:			io.Discard,
-		Cwd:			"/home/projects",
-		FS:			fs,
-		DefaultLibraryPath:	bundled.LibPath(),
+		Err:                io.Discard,
+		Cwd:                "/home/projects",
+		FS:                 fs,
+		DefaultLibraryPath: bundled.LibPath(),
 	}, onServerRequest)
 	t.Cleanup(func() { _ = closeClient() })
 
@@ -64,10 +64,10 @@ func TestInitializeCodeActionKinds(t *testing.T) {
 	t.Parallel()
 
 	client, closeClient := lsptestutil.NewLSPClient(t, lsp.ServerOptions{
-		Err:			io.Discard,
-		Cwd:			"/home/projects",
-		FS:			bundled.WrapFS(vfstest.FromMap(map[string]string{}, tspath.CaseInsensitive)),
-		DefaultLibraryPath:	bundled.LibPath(),
+		Err:                io.Discard,
+		Cwd:                "/home/projects",
+		FS:                 bundled.WrapFS(vfstest.FromMap(map[string]string{}, tspath.CaseInsensitive)),
+		DefaultLibraryPath: bundled.LibPath(),
 	}, nil)
 	t.Cleanup(func() { _ = closeClient() })
 
@@ -86,8 +86,8 @@ func TestProjectInfoConfiguredProject(t *testing.T) {
 	}
 
 	client := initProjectInfoClient(t, map[string]string{
-		"/home/projects/tsconfig.json":	`{}`,
-		"/home/projects/index.ts":	"export const x = 1;",
+		"/home/projects/tsconfig.json": `{}`,
+		"/home/projects/index.ts":      "export const x = 1;",
 	})
 
 	uri := lsproto.DocumentUri("file:///home/projects/index.ts")
@@ -140,20 +140,20 @@ func TestEmptyFileURIDoesNotStopServer(t *testing.T) {
 
 	client.SendNotification(t, lsproto.TextDocumentDidOpenInfo, &lsproto.DidOpenTextDocumentParams{
 		TextDocument: &lsproto.TextDocumentItem{
-			Uri:		"file://",
-			LanguageId:	"typescript",
-			Version:	1,
-			Text:		"export const root = true;",
+			Uri:        "file://",
+			LanguageId: "typescript",
+			Version:    1,
+			Text:       "export const root = true;",
 		},
 	})
 
 	uri := lsproto.DocumentUri("file:///home/projects/index.ts")
 	client.SendNotification(t, lsproto.TextDocumentDidOpenInfo, &lsproto.DidOpenTextDocumentParams{
 		TextDocument: &lsproto.TextDocumentItem{
-			Uri:		uri,
-			LanguageId:	"typescript",
-			Version:	1,
-			Text:		"export const x = 1;",
+			Uri:        uri,
+			LanguageId: "typescript",
+			Version:    1,
+			Text:       "export const x = 1;",
 		},
 	})
 

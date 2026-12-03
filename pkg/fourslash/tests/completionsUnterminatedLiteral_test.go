@@ -20,6 +20,6 @@ function foo(a"/*1*/`
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
 			CommitCharacters: &DefaultCommitCharacters,
 		},
-		Items:	&fourslash.CompletionsExpectedItems{},
+		Items: &fourslash.CompletionsExpectedItems{},
 	})
 }

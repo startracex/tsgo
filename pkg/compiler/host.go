@@ -32,11 +32,11 @@ type CompilerHost interface {
 var _ CompilerHost = (*compilerHost)(nil)
 
 type compilerHost struct {
-	fs			vfs.FS
-	defaultLibraryPath	tspath.RootedDirectoryPath
-	extendedConfigCache	tsoptions.ExtendedConfigCache
-	trace			func(msg *diagnostics.Message, args ...any)
-	contentMapperProject	contentmapper.Project
+	fs                   vfs.FS
+	defaultLibraryPath   tspath.RootedDirectoryPath
+	extendedConfigCache  tsoptions.ExtendedConfigCache
+	trace                func(msg *diagnostics.Message, args ...any)
+	contentMapperProject contentmapper.Project
 }
 
 func NewCachedFSCompilerHost(
@@ -60,11 +60,11 @@ func NewCompilerHost(
 		trace = func(msg *diagnostics.Message, args ...any) {}
 	}
 	return &compilerHost{
-		fs:			fs,
-		defaultLibraryPath:	defaultLibraryPath,
-		extendedConfigCache:	extendedConfigCache,
-		trace:			trace,
-		contentMapperProject:	contentMapperProject,
+		fs:                   fs,
+		defaultLibraryPath:   defaultLibraryPath,
+		extendedConfigCache:  extendedConfigCache,
+		trace:                trace,
+		contentMapperProject: contentMapperProject,
 	}
 }
 

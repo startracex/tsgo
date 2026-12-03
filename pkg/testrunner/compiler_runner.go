@@ -27,9 +27,9 @@ import (
 )
 
 var (
-	compilerBaselineRegex	= regexp.MustCompile(`\.tsx?$`)
-	requireStr		= "require("
-	referencesRegex		= regexp.MustCompile(`reference\spath`)
+	compilerBaselineRegex = regexp.MustCompile(`\.tsx?$`)
+	requireStr            = "require("
+	referencesRegex       = regexp.MustCompile(`reference\spath`)
 )
 
 // Posix-style path to sources under test
@@ -38,7 +38,7 @@ var srcFolder = tspath.RootedDirectoryPathFromNormalized("/.src")
 type CompilerTestType int
 
 const (
-	TestTypeConformance	CompilerTestType	= iota
+	TestTypeConformance CompilerTestType = iota
 	TestTypeRegression
 )
 
@@ -50,9 +50,9 @@ func (t *CompilerTestType) String() string {
 }
 
 type CompilerBaselineRunner struct {
-	testFiles	[]string
-	basePath	string
-	testSuitName	string
+	testFiles    []string
+	basePath     string
+	testSuitName string
 }
 
 var _ Runner = (*CompilerBaselineRunner)(nil)
@@ -60,8 +60,8 @@ var _ Runner = (*CompilerBaselineRunner)(nil)
 func NewCompilerBaselineRunner(testType CompilerTestType) *CompilerBaselineRunner {
 	testSuitName := testType.String()
 	return &CompilerBaselineRunner{
-		basePath:	"tests/cases/" + testSuitName,
-		testSuitName:	testSuitName,
+		basePath:     "tests/cases/" + testSuitName,
+		testSuitName: testSuitName,
 	}
 }
 
@@ -170,9 +170,9 @@ func (r *CompilerBaselineRunner) runTest(t *testing.T, filename string) {
 // When a program checks its files on several checkers, these tests can see different results depending on which
 // checker answers a query first.
 var concurrentSkippedTests = map[string]string{
-	"checkOrderCircularDefaults.ts":		"Circular default results depend on which checker resolves the cycle first.",
-	"checkOrderSpreadCycle.ts":			"Spread cycle results depend on which checker resolves the cycle first.",
-	"checkOrderStableInstantiationErrors.ts":	"Instantiation limit errors depend on which checker instantiates first.",
+	"checkOrderCircularDefaults.ts":          "Circular default results depend on which checker resolves the cycle first.",
+	"checkOrderSpreadCycle.ts":               "Spread cycle results depend on which checker resolves the cycle first.",
+	"checkOrderStableInstantiationErrors.ts": "Instantiation limit errors depend on which checker instantiates first.",
 }
 
 func (r *CompilerBaselineRunner) runSingleConfigTest(t *testing.T, testName string, test *compilerFileBasedTest, config *harnessutil.NamedTestConfiguration) {
@@ -209,9 +209,9 @@ var compilerTestVaryBy = func() *collections.Set[string] {
 }()
 
 type compilerFileBasedTest struct {
-	filename	string
-	content		string
-	configurations	[]*harnessutil.NamedTestConfiguration
+	filename       string
+	content        string
+	configurations []*harnessutil.NamedTestConfiguration
 }
 
 func getCompilerFileBasedTest(t *testing.T, filename string) *compilerFileBasedTest {
@@ -222,30 +222,30 @@ func getCompilerFileBasedTest(t *testing.T, filename string) *compilerFileBasedT
 	settings := extractCompilerSettings(content)
 	configurations := harnessutil.GetFileBasedTestConfigurations(t, settings, compilerTestVaryBy)
 	return &compilerFileBasedTest{
-		filename:	filename,
-		content:	content,
-		configurations:	configurations,
+		filename:       filename,
+		content:        content,
+		configurations: configurations,
 	}
 }
 
 type compilerTest struct {
-	testName		string
-	filename		string
-	basename		string
-	configuredName		string	// name with configuration description, e.g. `file`
-	currentDirectory	tspath.RootedDirectoryPath
-	options			*core.CompilerOptions
-	harnessOptions		*harnessutil.HarnessOptions
-	result			*harnessutil.CompilationResult
-	tsConfigFiles		[]*harnessutil.TestFile
-	toBeCompiled		[]*harnessutil.TestFile	// equivalent to the files that will be passed on the command line
-	otherFiles		[]*harnessutil.TestFile	// equivalent to other files on the file system not directly passed to the compiler (ie things that are referenced by other files)
-	hasNonDtsFiles		bool
+	testName         string
+	filename         string
+	basename         string
+	configuredName   string // name with configuration description, e.g. `file`
+	currentDirectory tspath.RootedDirectoryPath
+	options          *core.CompilerOptions
+	harnessOptions   *harnessutil.HarnessOptions
+	result           *harnessutil.CompilationResult
+	tsConfigFiles    []*harnessutil.TestFile
+	toBeCompiled     []*harnessutil.TestFile // equivalent to the files that will be passed on the command line
+	otherFiles       []*harnessutil.TestFile // equivalent to other files on the file system not directly passed to the compiler (ie things that are referenced by other files)
+	hasNonDtsFiles   bool
 }
 
 type testCaseContentWithConfig struct {
 	testCaseContent
-	configuration	harnessutil.TestConfiguration
+	configuration harnessutil.TestConfiguration
 }
 
 func newCompilerTest(
@@ -268,8 +268,8 @@ func newCompilerTest(
 		configuration = namedConfiguration.Config
 	}
 	testCaseContentWithConfig := testCaseContentWithConfig{
-		testCaseContent:	*testContent,
-		configuration:		configuration,
+		testCaseContent: *testContent,
+		configuration:   configuration,
 	}
 
 	harnessConfig := testCaseContentWithConfig.configuration
@@ -350,18 +350,18 @@ func newCompilerTest(
 	otherFiles = core.Map(otherFiles, withContentMappedText)
 
 	return &compilerTest{
-		testName:		testName,
-		filename:		filename,
-		basename:		basename,
-		configuredName:		configuredName,
-		currentDirectory:	currentDirectory,
-		options:		result.Options,
-		harnessOptions:		result.HarnessOptions,
-		result:			result,
-		tsConfigFiles:		tsConfigFiles,
-		toBeCompiled:		toBeCompiled,
-		otherFiles:		otherFiles,
-		hasNonDtsFiles:		hasNonDtsFiles,
+		testName:         testName,
+		filename:         filename,
+		basename:         basename,
+		configuredName:   configuredName,
+		currentDirectory: currentDirectory,
+		options:          result.Options,
+		harnessOptions:   result.HarnessOptions,
+		result:           result,
+		tsConfigFiles:    tsConfigFiles,
+		toBeCompiled:     toBeCompiled,
+		otherFiles:       otherFiles,
+		hasNonDtsFiles:   hasNonDtsFiles,
 	}
 }
 
@@ -381,7 +381,7 @@ func (c *compilerTest) verifyDiagnostics(t *testing.T, suiteName string) {
 			})
 		}
 		tsbaseline.DoErrorBaseline(t, c.configuredName, files, diagnostics, c.result.Options.Pretty.IsTrue(), baseline.Options{
-			Subfolder:	suiteName,
+			Subfolder: suiteName,
 
 			DiffFixupOld: func(old string) string {
 				var sb strings.Builder
@@ -389,8 +389,8 @@ func (c *compilerTest) verifyDiagnostics(t *testing.T, suiteName string) {
 
 				for line := range strings.SplitSeq(old, "\n") {
 					const (
-						relativePrefixNew	= "==== "
-						relativePrefixOld	= relativePrefixNew + "./"
+						relativePrefixNew = "==== "
+						relativePrefixOld = relativePrefixNew + "./"
 					)
 					if rest, ok := strings.CutPrefix(line, relativePrefixOld); ok {
 						line = relativePrefixNew + rest
@@ -431,14 +431,14 @@ func (c *compilerTest) contentMappedFileNames() map[string]bool {
 }
 
 var skippedEmitTests = map[string]string{
-	"filesEmittingIntoSameOutput.ts":			"Output order nondeterministic due to collision on filename during parallel emit.",
-	"jsFileCompilationWithJsEmitPathSameAsInput.ts":	"Output order nondeterministic due to collision on filename during parallel emit.",
-	"grammarErrors.ts":					"Output order nondeterministic due to collision on filename during parallel emit.",
-	"jsFileCompilationEmitBlockedCorrectly.ts":		"Output order nondeterministic due to collision on filename during parallel emit.",
-	"jsDeclarationsReexportAliasesEsModuleInterop.ts":	"cls.d.ts is missing statements when run concurrently.",
-	"jsFileCompilationWithoutJsExtensions.ts":		"No files are emitted.",
-	"typeOnlyMerge2.ts":					"Nondeterministic contents when run concurrently.",
-	"typeOnlyMerge3.ts":					"Nondeterministic contents when run concurrently.",
+	"filesEmittingIntoSameOutput.ts":                  "Output order nondeterministic due to collision on filename during parallel emit.",
+	"jsFileCompilationWithJsEmitPathSameAsInput.ts":   "Output order nondeterministic due to collision on filename during parallel emit.",
+	"grammarErrors.ts":                                "Output order nondeterministic due to collision on filename during parallel emit.",
+	"jsFileCompilationEmitBlockedCorrectly.ts":        "Output order nondeterministic due to collision on filename during parallel emit.",
+	"jsDeclarationsReexportAliasesEsModuleInterop.ts": "cls.d.ts is missing statements when run concurrently.",
+	"jsFileCompilationWithoutJsExtensions.ts":         "No files are emitted.",
+	"typeOnlyMerge2.ts":                               "Nondeterministic contents when run concurrently.",
+	"typeOnlyMerge3.ts":                               "Nondeterministic contents when run concurrently.",
 }
 
 func (c *compilerTest) verifyJavaScriptOutput(t *testing.T, suiteName string) {
@@ -539,17 +539,17 @@ func (c *compilerTest) verifyModuleResolution(t *testing.T, suiteName string) {
 	t.Run("module resolution", func(t *testing.T) {
 		defer testutil.RecoverAndFail(t, "Panic on creating module resolution baseline for test "+c.filename)
 		tsbaseline.DoModuleResolutionBaseline(t, c.configuredName, c.result.Trace, baseline.Options{
-			Subfolder:	suiteName,
+			Subfolder: suiteName,
 
-			SkipDiffWithOld:	true,
+			SkipDiffWithOld: true,
 		})
 	})
 }
 
 func createHarnessTestFile(unit *testUnit, currentDirectory tspath.RootedDirectoryPath) *harnessutil.TestFile {
 	return &harnessutil.TestFile{
-		UnitName:	tspath.ToRootedFilePath(unit.name, currentDirectory).AsString(),
-		Content:	unit.content,
+		UnitName: tspath.ToRootedFilePath(unit.name, currentDirectory).AsString(),
+		Content:  unit.content,
 	}
 }
 

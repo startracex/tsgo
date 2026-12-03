@@ -8,10 +8,10 @@ import (
 )
 
 type NodeBuilder struct {
-	ctxStack	[]*NodeBuilderContext
-	host		Host
-	impl		*NodeBuilderImpl
-	verbosity	*VerbosityContext	// nil for non-hover callers
+	ctxStack  []*NodeBuilderContext
+	host      Host
+	impl      *NodeBuilderImpl
+	verbosity *VerbosityContext // nil for non-hover callers
 }
 
 // VerbosityContext controls hover-expansion behavior in the node builder.
@@ -19,10 +19,10 @@ type NodeBuilder struct {
 // Level 0 = default hover (maxExpansionDepth = 0; detects expandability without expanding).
 // Level 1+ = expansion enabled (maxExpansionDepth = Level).
 type VerbosityContext struct {
-	Level			int	// 0 = default (no expansion), 1+ = expansion depth
-	MaxTruncationLength	int	// 0 = use default
-	CanIncreaseVerbosity	bool	// output: whether increasing Level would reveal more
-	Truncated		bool	// output: whether output was truncated
+	Level                int  // 0 = default (no expansion), 1+ = expansion depth
+	MaxTruncationLength  int  // 0 = use default
+	CanIncreaseVerbosity bool // output: whether increasing Level would reveal more
+	Truncated            bool // output: whether output was truncated
 }
 
 // EmitContext implements NodeBuilderInterface.
@@ -39,20 +39,20 @@ func (b *NodeBuilder) enterContext(enclosingDeclaration *ast.Node, flags nodebui
 	}
 	b.ctxStack = append(b.ctxStack, b.impl.ctx)
 	b.impl.ctx = &NodeBuilderContext{
-		host:				b.host,
-		tracker:			tracker,
-		flags:				flags,
-		internalFlags:			internalFlags,
-		maxExpansionDepth:		verbosityLevel,
-		maxTruncationLength:		maxTruncationLength,
-		enclosingDeclaration:		enclosingDeclaration,
-		enclosingFile:			ast.GetSourceFileOfNode(enclosingDeclaration),
-		inferTypeParameters:		make([]*Type, 0),
-		symbolDepth:			make(map[CompositeSymbolIdentity]int),
-		trackedSymbols:			make([]*TrackedSymbolArgs, 0),
-		reverseMappedStack:		make([]*ast.Symbol, 0),
-		enclosingSymbolTypes:		make(map[ast.SymbolId]*Type),
-		remappedSymbolReferences:	make(map[ast.SymbolId]*ast.Symbol),
+		host:                     b.host,
+		tracker:                  tracker,
+		flags:                    flags,
+		internalFlags:            internalFlags,
+		maxExpansionDepth:        verbosityLevel,
+		maxTruncationLength:      maxTruncationLength,
+		enclosingDeclaration:     enclosingDeclaration,
+		enclosingFile:            ast.GetSourceFileOfNode(enclosingDeclaration),
+		inferTypeParameters:      make([]*Type, 0),
+		symbolDepth:              make(map[CompositeSymbolIdentity]int),
+		trackedSymbols:           make([]*TrackedSymbolArgs, 0),
+		reverseMappedStack:       make([]*ast.Symbol, 0),
+		enclosingSymbolTypes:     make(map[ast.SymbolId]*Type),
+		remappedSymbolReferences: make(map[ast.SymbolId]*ast.Symbol),
 	}
 	tracker = NewSymbolTrackerImpl(b.impl.ctx, tracker)
 	b.impl.ctx.tracker = tracker
@@ -287,7 +287,7 @@ func NewNodeBuilderEx(ch *Checker, e *printer.EmitContext, idToSymbol map[*ast.I
 
 func (c *Checker) getNodeBuilder() (*NodeBuilder, func()) {
 	releaseNodes := func() {
-		c.typeToStringNodebuilder.EmitContext().Factory.ReleaseArenas()	// Allow any allocated nodes to be freed if they're no longer in a cache
+		c.typeToStringNodebuilder.EmitContext().Factory.ReleaseArenas() // Allow any allocated nodes to be freed if they're no longer in a cache
 		if c.typeToStringNodebuilder.impl.ctx == nil {
 			// Nested operations return during the outermost operation, so only the outermost one clears.
 			c.typeToStringNodebuilder.EmitContext().ClearDisplayTypeArguments()

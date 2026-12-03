@@ -12,8 +12,8 @@ import (
 type LSPLineStarts []core.TextPos
 
 type LSPLineMap struct {
-	LineStarts	LSPLineStarts
-	AsciiOnly	bool	// TODO(jakebailey): collect ascii-only info per line
+	LineStarts LSPLineStarts
+	AsciiOnly  bool // TODO(jakebailey): collect ascii-only info per line
 }
 
 func ComputeLSPLineStarts(text string) *LSPLineMap {
@@ -48,8 +48,8 @@ func ComputeLSPLineStarts(text string) *LSPLineMap {
 	lineStarts = append(lineStarts, lineStart)
 
 	return &LSPLineMap{
-		LineStarts:	lineStarts,
-		AsciiOnly:	asciiOnly,
+		LineStarts: lineStarts,
+		AsciiOnly:  asciiOnly,
 	}
 }
 

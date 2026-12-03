@@ -23,8 +23,8 @@ func TestDocumentURIToFileName(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		uri		lsproto.DocumentUri
-		fileName	tspath.RootedFilePath
+		uri      lsproto.DocumentUri
+		fileName tspath.RootedFilePath
 	}{
 		{"file:///path/to/file.ts", "/path/to/file.ts"},
 		{"file://server/share/file.ts", "//server/share/file.ts"},
@@ -62,8 +62,8 @@ func TestFileNameToDocumentURI(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		fileName	tspath.RootedFilePath
-		uri		lsproto.DocumentUri
+		fileName tspath.RootedFilePath
+		uri      lsproto.DocumentUri
 	}{
 		{tspath.RootedFilePath("/path/to/file.ts"), "file:///path/to/file.ts"},
 		{tspath.RootedFilePath("//server/share/file.ts"), "file://server/share/file.ts"},
@@ -209,25 +209,25 @@ func TestNonFileDocumentURIRoundTripsThroughNormalizedFileName(t *testing.T) {
 }
 
 type testScript struct {
-	name		string
-	text		string
-	originalText	string
-	spanMap		*spanmap.SpanMap
+	name         string
+	text         string
+	originalText string
+	spanMap      *spanmap.SpanMap
 }
 
-func (s *testScript) FileName() tspath.RootedFilePath	{ return tspath.ToRootedFilePath(s.name, "/") }
+func (s *testScript) FileName() tspath.RootedFilePath { return tspath.ToRootedFilePath(s.name, "/") }
 
 func (s *testScript) OriginalFileName() tspath.RootedFilePath {
 	return tspath.ToRootedFilePath(s.name, "/")
 }
-func (s *testScript) Text() string	{ return s.text }
+func (s *testScript) Text() string { return s.text }
 func (s *testScript) OriginalText() string {
 	if s.originalText != "" {
 		return s.originalText
 	}
 	return s.text
 }
-func (s *testScript) SpanMap() *spanmap.SpanMap	{ return s.spanMap }
+func (s *testScript) SpanMap() *spanmap.SpanMap { return s.spanMap }
 
 func newTestConverters(text string) (*lsconv.Converters, *testScript) {
 	script := &testScript{name: "test.ts", text: text}
@@ -247,16 +247,16 @@ func TestConvertersSourceFileProjectionExpansion(t *testing.T) {
 	supplementalOptions.PathKey = "/component.vue::supplemental"
 	supplemental := parser.ParseSourceFile(supplementalOptions, "  x", core.ScriptKindTS)
 	canonical.SetContentMapperInfo(ast.ContentMapperSourceFileInfo{
-		OriginalText:			original,
-		ContentMapper:			"mapper",
-		SpanMap:			spanmap.New([]spanmap.Segment{{VirtualStart: 1, VirtualEnd: 2, OriginalEnd: 1, Kind: spanmap.KindVerbatim, Features: spanmap.FeatureAll}}),
-		SupplementalSourceFiles:	[]*ast.SourceFile{supplemental},
+		OriginalText:            original,
+		ContentMapper:           "mapper",
+		SpanMap:                 spanmap.New([]spanmap.Segment{{VirtualStart: 1, VirtualEnd: 2, OriginalEnd: 1, Kind: spanmap.KindVerbatim, Features: spanmap.FeatureAll}}),
+		SupplementalSourceFiles: []*ast.SourceFile{supplemental},
 	})
 	supplemental.SetContentMapperInfo(ast.ContentMapperSourceFileInfo{
-		OriginalText:		original,
-		ContentMapper:		"mapper",
-		SpanMap:		spanmap.New([]spanmap.Segment{{VirtualStart: 2, VirtualEnd: 3, OriginalEnd: 1, Kind: spanmap.KindVerbatim, Features: spanmap.FeatureAll}}),
-		CanonicalSourceFile:	canonical,
+		OriginalText:        original,
+		ContentMapper:       "mapper",
+		SpanMap:             spanmap.New([]spanmap.Segment{{VirtualStart: 2, VirtualEnd: 3, OriginalEnd: 1, Kind: spanmap.KindVerbatim, Features: spanmap.FeatureAll}}),
+		CanonicalSourceFile: canonical,
 	})
 	lineMap := lsconv.ComputeLSPLineStarts(original)
 	converters := lsconv.NewConverters(lsproto.PositionEncodingKindUTF16, func(_ tspath.RootedFilePath) *lsconv.LSPLineMap { return lineMap })
@@ -289,8 +289,8 @@ func TestConvertersFailedContentMapperPosition(t *testing.T) {
 	assert.Equal(t, positions[0].Position, core.TextPos(0))
 
 	ranges := converters.FromLSPRangeIntersectingForSourceFile(file, lsproto.Range{
-		Start:	lsproto.Position{Line: 1},
-		End:	lsproto.Position{Line: 1, Character: 5},
+		Start: lsproto.Position{Line: 1},
+		End:   lsproto.Position{Line: 1, Character: 5},
 	}, spanmap.FeatureInlayHints)
 	assert.Equal(t, len(ranges), 1)
 	assert.Equal(t, ranges[0].Span, core.NewTextRange(0, 0))
@@ -312,16 +312,16 @@ func TestConvertersInvalidUTF8(t *testing.T) {
 	// (line, char) → byte position. Each row asserts both directions where the
 	// position lies on a character boundary.
 	mappings := []struct {
-		line, char	uint32
-		bytePos		core.TextPos
+		line, char uint32
+		bytePos    core.TextPos
 	}{
-		{0, 0, 0},	// 'a'
-		{0, 1, 1},	// invalid byte 0x80
-		{0, 2, 2},	// 'b'
-		{0, 3, 3},	// newline (line end)
-		{1, 0, 4},	// 'c'
-		{1, 1, 5},	// 'd'
-		{1, 2, 6},	// EOF
+		{0, 0, 0}, // 'a'
+		{0, 1, 1}, // invalid byte 0x80
+		{0, 2, 2}, // 'b'
+		{0, 3, 3}, // newline (line end)
+		{1, 0, 4}, // 'c'
+		{1, 1, 5}, // 'd'
+		{1, 2, 6}, // EOF
 	}
 	for _, m := range mappings {
 		lc := lsproto.Position{Line: m.line, Character: m.char}
@@ -432,9 +432,9 @@ function utf8SeqLen(b) {
 `
 
 type jsTuple struct {
-	BytePos	int	`json:"bytePos"`
-	Line	int	`json:"line"`
-	Char	int	`json:"char"`
+	BytePos int `json:"bytePos"`
+	Line    int `json:"line"`
+	Char    int `json:"char"`
 }
 
 func runJSReference(t *testing.T, texts []string) [][]jsTuple {
@@ -475,8 +475,8 @@ func TestConvertersAgainstJSReference(t *testing.T) {
 	t.Parallel()
 
 	cases := []struct {
-		name	string
-		text	string
+		name string
+		text string
 	}{
 		{"empty", ""},
 		{"ascii", "hello\nworld"},
@@ -485,7 +485,7 @@ func TestConvertersAgainstJSReference(t *testing.T) {
 		{"trailing_newline", "abc\n"},
 		{"bmp_em_dash", "ab\u2014cd\nef"},
 		{"bmp_multi", "α\nβ\nγδε\nzz"},
-		{"supplementary_emoji", "x\U0001F600y\nz"},	// 😀 is 4 UTF-8 bytes, 2 UTF-16 units
+		{"supplementary_emoji", "x\U0001F600y\nz"}, // 😀 is 4 UTF-8 bytes, 2 UTF-16 units
 		{"supplementary_at_lineend", "ab\U0001F600\ncd\U0001F60A"},
 		{"supplementary_only", "\U0001F600\U0001F601\U0001F602"},
 		{"mixed", "α — \U0001F600\r\nβ\nγ\r"},

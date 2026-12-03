@@ -7,8 +7,8 @@ import (
 )
 
 var (
-	CompilerNameMap	= GetNameMapFromList(OptionsDeclarations)
-	BuildNameMap	= GetNameMapFromList(BuildOpts)
+	CompilerNameMap = GetNameMapFromList(OptionsDeclarations)
+	BuildNameMap    = GetNameMapFromList(BuildOpts)
 )
 
 func GetNameMapFromList(optDecls []*CommandLineOption) *NameMap {
@@ -21,14 +21,14 @@ func GetNameMapFromList(optDecls []*CommandLineOption) *NameMap {
 		}
 	}
 	return &NameMap{
-		optionsNames:		optionsNames,
-		shortOptionNames:	shortOptionNames,
+		optionsNames:     optionsNames,
+		shortOptionNames: shortOptionNames,
 	}
 }
 
 type NameMap struct {
-	optionsNames		*collections.OrderedMap[string, *CommandLineOption]
-	shortOptionNames	map[string]string
+	optionsNames     *collections.OrderedMap[string, *CommandLineOption]
+	shortOptionNames map[string]string
 }
 
 func (nm *NameMap) Get(name string) *CommandLineOption {

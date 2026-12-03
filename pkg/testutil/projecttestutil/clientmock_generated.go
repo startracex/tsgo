@@ -70,135 +70,135 @@ var _ project.Client = &ClientMock{}
 //	}
 type ClientMock struct {
 	// GetLocaleFunc mocks the GetLocale method.
-	GetLocaleFunc	func() locale.Locale
+	GetLocaleFunc func() locale.Locale
 
 	// IsActiveFunc mocks the IsActive method.
-	IsActiveFunc	func() bool
+	IsActiveFunc func() bool
 
 	// ProgressFinishFunc mocks the ProgressFinish method.
-	ProgressFinishFunc	func(message *diagnostics.Message, args ...any)
+	ProgressFinishFunc func(message *diagnostics.Message, args ...any)
 
 	// ProgressStartFunc mocks the ProgressStart method.
-	ProgressStartFunc	func(message *diagnostics.Message, args ...any)
+	ProgressStartFunc func(message *diagnostics.Message, args ...any)
 
 	// PublishDiagnosticsFunc mocks the PublishDiagnostics method.
-	PublishDiagnosticsFunc	func(ctx context.Context, params *lsproto.PublishDiagnosticsParams) error
+	PublishDiagnosticsFunc func(ctx context.Context, params *lsproto.PublishDiagnosticsParams) error
 
 	// RefreshCodeLensFunc mocks the RefreshCodeLens method.
-	RefreshCodeLensFunc	func(ctx context.Context) error
+	RefreshCodeLensFunc func(ctx context.Context) error
 
 	// RefreshDiagnosticsFunc mocks the RefreshDiagnostics method.
-	RefreshDiagnosticsFunc	func(ctx context.Context) error
+	RefreshDiagnosticsFunc func(ctx context.Context) error
 
 	// RefreshInlayHintsFunc mocks the RefreshInlayHints method.
-	RefreshInlayHintsFunc	func(ctx context.Context) error
+	RefreshInlayHintsFunc func(ctx context.Context) error
 
 	// RegisterContentMapperSelectorsFunc mocks the RegisterContentMapperSelectors method.
-	RegisterContentMapperSelectorsFunc	func(ctx context.Context, selectors []project.ContentMapperSelector) error
+	RegisterContentMapperSelectorsFunc func(ctx context.Context, selectors []project.ContentMapperSelector) error
 
 	// SendTelemetryFunc mocks the SendTelemetry method.
-	SendTelemetryFunc	func(ctx context.Context, telemetry lsproto.TelemetryEvent) error
+	SendTelemetryFunc func(ctx context.Context, telemetry lsproto.TelemetryEvent) error
 
 	// SetLocaleFunc mocks the SetLocale method.
-	SetLocaleFunc	func(localeMoqParam string)
+	SetLocaleFunc func(localeMoqParam string)
 
 	// UnwatchFilesFunc mocks the UnwatchFiles method.
-	UnwatchFilesFunc	func(ctx context.Context, id project.WatcherID) error
+	UnwatchFilesFunc func(ctx context.Context, id project.WatcherID) error
 
 	// WatchFilesFunc mocks the WatchFiles method.
-	WatchFilesFunc	func(ctx context.Context, id project.WatcherID, watchers []*lsproto.FileSystemWatcher) error
+	WatchFilesFunc func(ctx context.Context, id project.WatcherID, watchers []*lsproto.FileSystemWatcher) error
 
 	// calls tracks calls to the methods.
-	calls	struct {
+	calls struct {
 		// GetLocale holds details about calls to the GetLocale method.
-		GetLocale	[]struct{}
+		GetLocale []struct{}
 		// IsActive holds details about calls to the IsActive method.
-		IsActive	[]struct{}
+		IsActive []struct{}
 		// ProgressFinish holds details about calls to the ProgressFinish method.
-		ProgressFinish	[]struct {
+		ProgressFinish []struct {
 			// Message is the message argument value.
-			Message	*diagnostics.Message
+			Message *diagnostics.Message
 			// Args is the args argument value.
-			Args	[]any
+			Args []any
 		}
 		// ProgressStart holds details about calls to the ProgressStart method.
-		ProgressStart	[]struct {
+		ProgressStart []struct {
 			// Message is the message argument value.
-			Message	*diagnostics.Message
+			Message *diagnostics.Message
 			// Args is the args argument value.
-			Args	[]any
+			Args []any
 		}
 		// PublishDiagnostics holds details about calls to the PublishDiagnostics method.
-		PublishDiagnostics	[]struct {
+		PublishDiagnostics []struct {
 			// Ctx is the ctx argument value.
-			Ctx	context.Context
+			Ctx context.Context
 			// Params is the params argument value.
-			Params	*lsproto.PublishDiagnosticsParams
+			Params *lsproto.PublishDiagnosticsParams
 		}
 		// RefreshCodeLens holds details about calls to the RefreshCodeLens method.
-		RefreshCodeLens	[]struct {
+		RefreshCodeLens []struct {
 			// Ctx is the ctx argument value.
 			Ctx context.Context
 		}
 		// RefreshDiagnostics holds details about calls to the RefreshDiagnostics method.
-		RefreshDiagnostics	[]struct {
+		RefreshDiagnostics []struct {
 			// Ctx is the ctx argument value.
 			Ctx context.Context
 		}
 		// RefreshInlayHints holds details about calls to the RefreshInlayHints method.
-		RefreshInlayHints	[]struct {
+		RefreshInlayHints []struct {
 			// Ctx is the ctx argument value.
 			Ctx context.Context
 		}
 		// RegisterContentMapperSelectors holds details about calls to the RegisterContentMapperSelectors method.
-		RegisterContentMapperSelectors	[]struct {
+		RegisterContentMapperSelectors []struct {
 			// Ctx is the ctx argument value.
-			Ctx	context.Context
+			Ctx context.Context
 			// Selectors is the selectors argument value.
-			Selectors	[]project.ContentMapperSelector
+			Selectors []project.ContentMapperSelector
 		}
 		// SendTelemetry holds details about calls to the SendTelemetry method.
-		SendTelemetry	[]struct {
+		SendTelemetry []struct {
 			// Ctx is the ctx argument value.
-			Ctx	context.Context
+			Ctx context.Context
 			// Telemetry is the telemetry argument value.
-			Telemetry	lsproto.TelemetryEvent
+			Telemetry lsproto.TelemetryEvent
 		}
 		// SetLocale holds details about calls to the SetLocale method.
-		SetLocale	[]struct {
+		SetLocale []struct {
 			// LocaleMoqParam is the localeMoqParam argument value.
 			LocaleMoqParam string
 		}
 		// UnwatchFiles holds details about calls to the UnwatchFiles method.
-		UnwatchFiles	[]struct {
+		UnwatchFiles []struct {
 			// Ctx is the ctx argument value.
-			Ctx	context.Context
+			Ctx context.Context
 			// ID is the id argument value.
-			ID	project.WatcherID
+			ID project.WatcherID
 		}
 		// WatchFiles holds details about calls to the WatchFiles method.
-		WatchFiles	[]struct {
+		WatchFiles []struct {
 			// Ctx is the ctx argument value.
-			Ctx	context.Context
+			Ctx context.Context
 			// ID is the id argument value.
-			ID	project.WatcherID
+			ID project.WatcherID
 			// Watchers is the watchers argument value.
-			Watchers	[]*lsproto.FileSystemWatcher
+			Watchers []*lsproto.FileSystemWatcher
 		}
 	}
-	lockGetLocale				sync.RWMutex
-	lockIsActive				sync.RWMutex
-	lockProgressFinish			sync.RWMutex
-	lockProgressStart			sync.RWMutex
-	lockPublishDiagnostics			sync.RWMutex
-	lockRefreshCodeLens			sync.RWMutex
-	lockRefreshDiagnostics			sync.RWMutex
-	lockRefreshInlayHints			sync.RWMutex
-	lockRegisterContentMapperSelectors	sync.RWMutex
-	lockSendTelemetry			sync.RWMutex
-	lockSetLocale				sync.RWMutex
-	lockUnwatchFiles			sync.RWMutex
-	lockWatchFiles				sync.RWMutex
+	lockGetLocale                      sync.RWMutex
+	lockIsActive                       sync.RWMutex
+	lockProgressFinish                 sync.RWMutex
+	lockProgressStart                  sync.RWMutex
+	lockPublishDiagnostics             sync.RWMutex
+	lockRefreshCodeLens                sync.RWMutex
+	lockRefreshDiagnostics             sync.RWMutex
+	lockRefreshInlayHints              sync.RWMutex
+	lockRegisterContentMapperSelectors sync.RWMutex
+	lockSendTelemetry                  sync.RWMutex
+	lockSetLocale                      sync.RWMutex
+	lockUnwatchFiles                   sync.RWMutex
+	lockWatchFiles                     sync.RWMutex
 }
 
 // GetLocale calls GetLocaleFunc.
@@ -254,11 +254,11 @@ func (mock *ClientMock) IsActiveCalls() []struct{} {
 // ProgressFinish calls ProgressFinishFunc.
 func (mock *ClientMock) ProgressFinish(message *diagnostics.Message, args ...any) {
 	callInfo := struct {
-		Message	*diagnostics.Message
-		Args	[]any
+		Message *diagnostics.Message
+		Args    []any
 	}{
-		Message:	message,
-		Args:		args,
+		Message: message,
+		Args:    args,
 	}
 	mock.lockProgressFinish.Lock()
 	mock.calls.ProgressFinish = append(mock.calls.ProgressFinish, callInfo)
@@ -274,12 +274,12 @@ func (mock *ClientMock) ProgressFinish(message *diagnostics.Message, args ...any
 //
 //	len(mockedClient.ProgressFinishCalls())
 func (mock *ClientMock) ProgressFinishCalls() []struct {
-	Message	*diagnostics.Message
-	Args	[]any
+	Message *diagnostics.Message
+	Args    []any
 } {
 	var calls []struct {
-		Message	*diagnostics.Message
-		Args	[]any
+		Message *diagnostics.Message
+		Args    []any
 	}
 	mock.lockProgressFinish.RLock()
 	calls = mock.calls.ProgressFinish
@@ -290,11 +290,11 @@ func (mock *ClientMock) ProgressFinishCalls() []struct {
 // ProgressStart calls ProgressStartFunc.
 func (mock *ClientMock) ProgressStart(message *diagnostics.Message, args ...any) {
 	callInfo := struct {
-		Message	*diagnostics.Message
-		Args	[]any
+		Message *diagnostics.Message
+		Args    []any
 	}{
-		Message:	message,
-		Args:		args,
+		Message: message,
+		Args:    args,
 	}
 	mock.lockProgressStart.Lock()
 	mock.calls.ProgressStart = append(mock.calls.ProgressStart, callInfo)
@@ -310,12 +310,12 @@ func (mock *ClientMock) ProgressStart(message *diagnostics.Message, args ...any)
 //
 //	len(mockedClient.ProgressStartCalls())
 func (mock *ClientMock) ProgressStartCalls() []struct {
-	Message	*diagnostics.Message
-	Args	[]any
+	Message *diagnostics.Message
+	Args    []any
 } {
 	var calls []struct {
-		Message	*diagnostics.Message
-		Args	[]any
+		Message *diagnostics.Message
+		Args    []any
 	}
 	mock.lockProgressStart.RLock()
 	calls = mock.calls.ProgressStart
@@ -326,11 +326,11 @@ func (mock *ClientMock) ProgressStartCalls() []struct {
 // PublishDiagnostics calls PublishDiagnosticsFunc.
 func (mock *ClientMock) PublishDiagnostics(ctx context.Context, params *lsproto.PublishDiagnosticsParams) error {
 	callInfo := struct {
-		Ctx	context.Context
-		Params	*lsproto.PublishDiagnosticsParams
+		Ctx    context.Context
+		Params *lsproto.PublishDiagnosticsParams
 	}{
-		Ctx:	ctx,
-		Params:	params,
+		Ctx:    ctx,
+		Params: params,
 	}
 	mock.lockPublishDiagnostics.Lock()
 	mock.calls.PublishDiagnostics = append(mock.calls.PublishDiagnostics, callInfo)
@@ -347,12 +347,12 @@ func (mock *ClientMock) PublishDiagnostics(ctx context.Context, params *lsproto.
 //
 //	len(mockedClient.PublishDiagnosticsCalls())
 func (mock *ClientMock) PublishDiagnosticsCalls() []struct {
-	Ctx	context.Context
-	Params	*lsproto.PublishDiagnosticsParams
+	Ctx    context.Context
+	Params *lsproto.PublishDiagnosticsParams
 } {
 	var calls []struct {
-		Ctx	context.Context
-		Params	*lsproto.PublishDiagnosticsParams
+		Ctx    context.Context
+		Params *lsproto.PublishDiagnosticsParams
 	}
 	mock.lockPublishDiagnostics.RLock()
 	calls = mock.calls.PublishDiagnostics
@@ -462,11 +462,11 @@ func (mock *ClientMock) RefreshInlayHintsCalls() []struct {
 // RegisterContentMapperSelectors calls RegisterContentMapperSelectorsFunc.
 func (mock *ClientMock) RegisterContentMapperSelectors(ctx context.Context, selectors []project.ContentMapperSelector) error {
 	callInfo := struct {
-		Ctx		context.Context
-		Selectors	[]project.ContentMapperSelector
+		Ctx       context.Context
+		Selectors []project.ContentMapperSelector
 	}{
-		Ctx:		ctx,
-		Selectors:	selectors,
+		Ctx:       ctx,
+		Selectors: selectors,
 	}
 	mock.lockRegisterContentMapperSelectors.Lock()
 	mock.calls.RegisterContentMapperSelectors = append(mock.calls.RegisterContentMapperSelectors, callInfo)
@@ -483,12 +483,12 @@ func (mock *ClientMock) RegisterContentMapperSelectors(ctx context.Context, sele
 //
 //	len(mockedClient.RegisterContentMapperSelectorsCalls())
 func (mock *ClientMock) RegisterContentMapperSelectorsCalls() []struct {
-	Ctx		context.Context
-	Selectors	[]project.ContentMapperSelector
+	Ctx       context.Context
+	Selectors []project.ContentMapperSelector
 } {
 	var calls []struct {
-		Ctx		context.Context
-		Selectors	[]project.ContentMapperSelector
+		Ctx       context.Context
+		Selectors []project.ContentMapperSelector
 	}
 	mock.lockRegisterContentMapperSelectors.RLock()
 	calls = mock.calls.RegisterContentMapperSelectors
@@ -499,11 +499,11 @@ func (mock *ClientMock) RegisterContentMapperSelectorsCalls() []struct {
 // SendTelemetry calls SendTelemetryFunc.
 func (mock *ClientMock) SendTelemetry(ctx context.Context, telemetry lsproto.TelemetryEvent) error {
 	callInfo := struct {
-		Ctx		context.Context
-		Telemetry	lsproto.TelemetryEvent
+		Ctx       context.Context
+		Telemetry lsproto.TelemetryEvent
 	}{
-		Ctx:		ctx,
-		Telemetry:	telemetry,
+		Ctx:       ctx,
+		Telemetry: telemetry,
 	}
 	mock.lockSendTelemetry.Lock()
 	mock.calls.SendTelemetry = append(mock.calls.SendTelemetry, callInfo)
@@ -520,12 +520,12 @@ func (mock *ClientMock) SendTelemetry(ctx context.Context, telemetry lsproto.Tel
 //
 //	len(mockedClient.SendTelemetryCalls())
 func (mock *ClientMock) SendTelemetryCalls() []struct {
-	Ctx		context.Context
-	Telemetry	lsproto.TelemetryEvent
+	Ctx       context.Context
+	Telemetry lsproto.TelemetryEvent
 } {
 	var calls []struct {
-		Ctx		context.Context
-		Telemetry	lsproto.TelemetryEvent
+		Ctx       context.Context
+		Telemetry lsproto.TelemetryEvent
 	}
 	mock.lockSendTelemetry.RLock()
 	calls = mock.calls.SendTelemetry
@@ -568,11 +568,11 @@ func (mock *ClientMock) SetLocaleCalls() []struct {
 // UnwatchFiles calls UnwatchFilesFunc.
 func (mock *ClientMock) UnwatchFiles(ctx context.Context, id project.WatcherID) error {
 	callInfo := struct {
-		Ctx	context.Context
-		ID	project.WatcherID
+		Ctx context.Context
+		ID  project.WatcherID
 	}{
-		Ctx:	ctx,
-		ID:	id,
+		Ctx: ctx,
+		ID:  id,
 	}
 	mock.lockUnwatchFiles.Lock()
 	mock.calls.UnwatchFiles = append(mock.calls.UnwatchFiles, callInfo)
@@ -589,12 +589,12 @@ func (mock *ClientMock) UnwatchFiles(ctx context.Context, id project.WatcherID) 
 //
 //	len(mockedClient.UnwatchFilesCalls())
 func (mock *ClientMock) UnwatchFilesCalls() []struct {
-	Ctx	context.Context
-	ID	project.WatcherID
+	Ctx context.Context
+	ID  project.WatcherID
 } {
 	var calls []struct {
-		Ctx	context.Context
-		ID	project.WatcherID
+		Ctx context.Context
+		ID  project.WatcherID
 	}
 	mock.lockUnwatchFiles.RLock()
 	calls = mock.calls.UnwatchFiles
@@ -605,13 +605,13 @@ func (mock *ClientMock) UnwatchFilesCalls() []struct {
 // WatchFiles calls WatchFilesFunc.
 func (mock *ClientMock) WatchFiles(ctx context.Context, id project.WatcherID, watchers []*lsproto.FileSystemWatcher) error {
 	callInfo := struct {
-		Ctx		context.Context
-		ID		project.WatcherID
-		Watchers	[]*lsproto.FileSystemWatcher
+		Ctx      context.Context
+		ID       project.WatcherID
+		Watchers []*lsproto.FileSystemWatcher
 	}{
-		Ctx:		ctx,
-		ID:		id,
-		Watchers:	watchers,
+		Ctx:      ctx,
+		ID:       id,
+		Watchers: watchers,
 	}
 	mock.lockWatchFiles.Lock()
 	mock.calls.WatchFiles = append(mock.calls.WatchFiles, callInfo)
@@ -628,14 +628,14 @@ func (mock *ClientMock) WatchFiles(ctx context.Context, id project.WatcherID, wa
 //
 //	len(mockedClient.WatchFilesCalls())
 func (mock *ClientMock) WatchFilesCalls() []struct {
-	Ctx		context.Context
-	ID		project.WatcherID
-	Watchers	[]*lsproto.FileSystemWatcher
+	Ctx      context.Context
+	ID       project.WatcherID
+	Watchers []*lsproto.FileSystemWatcher
 } {
 	var calls []struct {
-		Ctx		context.Context
-		ID		project.WatcherID
-		Watchers	[]*lsproto.FileSystemWatcher
+		Ctx      context.Context
+		ID       project.WatcherID
+		Watchers []*lsproto.FileSystemWatcher
 	}
 	mock.lockWatchFiles.RLock()
 	calls = mock.calls.WatchFiles

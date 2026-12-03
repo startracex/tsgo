@@ -37,7 +37,7 @@ func visit(v Visitor, node *Node) bool {
 }
 
 func visitNodes(v Visitor, nodes []*Node) bool {
-	for _, node := range nodes {	//nolint:modernize
+	for _, node := range nodes { //nolint:modernize
 		if v(node) {
 			return true
 		}
@@ -60,9 +60,9 @@ func visitModifiers(v Visitor, modifiers *ModifierList) bool {
 }
 
 type NodeFactoryHooks struct {
-	OnCreate	func(node *Node)			// Hooks the creation of a node.
-	OnUpdate	func(node *Node, original *Node)	// Hooks the updating of a node.
-	OnClone		func(node *Node, original *Node)	// Hooks the cloning of a node.
+	OnCreate func(node *Node)                 // Hooks the creation of a node.
+	OnUpdate func(node *Node, original *Node) // Hooks the updating of a node.
+	OnClone  func(node *Node, original *Node) // Hooks the cloning of a node.
 }
 
 type NodeFactoryCoercible interface {
@@ -75,7 +75,7 @@ func NewNodeFactory(hooks NodeFactoryHooks) *NodeFactory {
 
 func newNode(kind Kind, n *Node, hooks NodeFactoryHooks) *Node {
 	n.Loc = core.UndefinedTextRange()
-	n.Kind = kind	//nolint:customlint
+	n.Kind = kind //nolint:customlint
 	if hooks.OnCreate != nil {
 		hooks.OnCreate(n)
 	}
@@ -121,8 +121,8 @@ func cloneNode(updated *Node, original *Node, hooks NodeFactoryHooks) *Node {
 // NodeList
 
 type NodeList struct {
-	Loc	core.TextRange
-	Nodes	[]*Node
+	Loc   core.TextRange
+	Nodes []*Node
 }
 
 func (f *NodeFactory) NewNodeList(nodes []*Node) *NodeList {
@@ -132,8 +132,8 @@ func (f *NodeFactory) NewNodeList(nodes []*Node) *NodeList {
 	return list
 }
 
-func (list *NodeList) Pos() int	{ return list.Loc.Pos() }
-func (list *NodeList) End() int	{ return list.Loc.End() }
+func (list *NodeList) Pos() int { return list.Loc.Pos() }
+func (list *NodeList) End() int { return list.Loc.End() }
 
 func (list *NodeList) HasTrailingComma() bool {
 	if len(list.Nodes) == 0 {
@@ -153,7 +153,7 @@ func (list *NodeList) Clone(f NodeFactoryCoercible) *NodeList {
 
 type ModifierList struct {
 	NodeList
-	ModifierFlags	ModifierFlags
+	ModifierFlags ModifierFlags
 }
 
 func (f *NodeFactory) NewModifierList(nodes []*Node) *ModifierList {
@@ -177,18 +177,18 @@ func (list *ModifierList) Clone(f *NodeFactory) *ModifierList {
 // Kind is set only by newNode; the protectedfield lint rejects other writes.
 
 type Node struct {
-	Kind	Kind	`customlint:"protected"`
-	Flags	NodeFlags
-	Loc	core.TextRange
-	id	atomic.Uint64
-	Parent	*Node
+	Kind   Kind `customlint:"protected"`
+	Flags  NodeFlags
+	Loc    core.TextRange
+	id     atomic.Uint64
+	Parent *Node
 }
 
 // Shared node accessors dispatch on Kind to the enclosing concrete node.
 
-func (n *Node) AsNode() *Node	{ return n }
-func (n *Node) Pos() int	{ return n.Loc.Pos() }
-func (n *Node) End() int	{ return n.Loc.End() }
+func (n *Node) AsNode() *Node { return n }
+func (n *Node) Pos() int      { return n.Loc.Pos() }
+func (n *Node) End() int      { return n.Loc.End() }
 func (n *Node) IterChildren() iter.Seq[*Node] {
 	// `true` stops a TS visitor early, whereas `false` stops a Go iterator yield,
 	// so the result is inverted.
@@ -198,10 +198,10 @@ func (n *Node) IterChildren() iter.Seq[*Node] {
 		})
 	}
 }
-func (n *Node) ParameterList() *ParameterList		{ return n.FunctionLikeData().Parameters }
-func (n *Node) Parameters() []*ParameterDeclarationNode	{ return n.ParameterList().Nodes }
-func (n *Node) KindString() string			{ return n.Kind.String() }
-func (n *Node) KindValue() int16			{ return int16(n.Kind) }
+func (n *Node) ParameterList() *ParameterList           { return n.FunctionLikeData().Parameters }
+func (n *Node) Parameters() []*ParameterDeclarationNode { return n.ParameterList().Nodes }
+func (n *Node) KindString() string                      { return n.Kind.String() }
+func (n *Node) KindValue() int16                        { return int16(n.Kind) }
 func (n *Node) Decorators() []*Node {
 	if n.Modifiers() == nil {
 		return nil
@@ -211,7 +211,7 @@ func (n *Node) Decorators() []*Node {
 
 type MutableNode Node
 
-func (n *Node) AsMutable() *MutableNode	{ return (*MutableNode)(n) }
+func (n *Node) AsMutable() *MutableNode { return (*MutableNode)(n) }
 
 func (n *Node) Symbol() *Symbol {
 	data := n.DeclarationData()
@@ -1186,13 +1186,13 @@ type NodeBase struct {
 // Aliases for Node unions not covered by ast_generated.go
 
 type (
-	NamedMember			= Node	// Node with NamedMemberBase
-	AnyValidImportOrReExport	= Node	// (ImportDeclaration | ExportDeclaration | JSDocImportTag) & { moduleSpecifier: StringLiteral } | ImportEqualsDeclaration & { moduleReference: ExternalModuleReference & { expression: StringLiteral }} | RequireOrImportCall | ValidImportTypeNode
-	ValidImportTypeNode		= Node	// ImportType & { argument: LiteralTypeNode & { literal: StringLiteral } }
-	TypeOnlyImportDeclaration	= Node	// ImportClause | ImportEqualsDeclaration | ImportSpecifier | NamespaceImport with isTypeOnly: true
-	StringLiteralLike		= Node	// StringLiteral | NoSubstitutionTemplateLiteral
-	ObjectLiteralLike		= Node	// ObjectLiteralExpression | ObjectBindingPattern
-	AnyImportOrRequireStatement	= Node	// AnyImportSyntax | RequireVariableStatement
+	NamedMember                 = Node // Node with NamedMemberBase
+	AnyValidImportOrReExport    = Node // (ImportDeclaration | ExportDeclaration | JSDocImportTag) & { moduleSpecifier: StringLiteral } | ImportEqualsDeclaration & { moduleReference: ExternalModuleReference & { expression: StringLiteral }} | RequireOrImportCall | ValidImportTypeNode
+	ValidImportTypeNode         = Node // ImportType & { argument: LiteralTypeNode & { literal: StringLiteral } }
+	TypeOnlyImportDeclaration   = Node // ImportClause | ImportEqualsDeclaration | ImportSpecifier | NamespaceImport with isTypeOnly: true
+	StringLiteralLike           = Node // StringLiteral | NoSubstitutionTemplateLiteral
+	ObjectLiteralLike           = Node // ObjectLiteralExpression | ObjectBindingPattern
+	AnyImportOrRequireStatement = Node // AnyImportSyntax | RequireVariableStatement
 )
 
 func IsWriteOnlyAccess(node *Node) bool {
@@ -1272,7 +1272,7 @@ func declarationIsWriteAccess(decl *Node) bool {
 		KindEnumDeclaration,
 		KindEnumMember,
 		KindExportSpecifier,
-		KindImportClause,	// default import
+		KindImportClause, // default import
 		KindImportEqualsDeclaration,
 		KindImportSpecifier,
 		KindInterfaceDeclaration,
@@ -1433,14 +1433,14 @@ func reverseAccessKind(a AccessKind) AccessKind {
 type AccessKind int32
 
 const (
-	AccessKindRead		AccessKind	= iota	// Only reads from a variable
-	AccessKindWrite					// Only writes to a variable without ever reading it. E.g.: `x=1;`.
-	AccessKindReadWrite				// Reads from and writes to a variable. E.g.: `f(x++);`, `x/=1`.
+	AccessKindRead      AccessKind = iota // Only reads from a variable
+	AccessKindWrite                       // Only writes to a variable without ever reading it. E.g.: `x=1;`.
+	AccessKindReadWrite                   // Reads from and writes to a variable. E.g.: `f(x++);`, `x/=1`.
 )
 
 // DeclarationBase
 
-func (node *DeclarationBase) DeclarationData() *DeclarationBase	{ return node }
+func (node *DeclarationBase) DeclarationData() *DeclarationBase { return node }
 
 func IsDeclarationNode(node *Node) bool {
 	return node.DeclarationData() != nil
@@ -1448,16 +1448,16 @@ func IsDeclarationNode(node *Node) bool {
 
 // ExportableBase
 
-func (node *ExportableBase) ExportableData() *ExportableBase	{ return node }
+func (node *ExportableBase) ExportableData() *ExportableBase { return node }
 
 // ModifiersBase
 
-func (node *ModifiersBase) Modifiers() *ModifierList			{ return node.modifiers }
-func (node *ModifiersBase) setModifiers(modifiers *ModifierList)	{ node.modifiers = modifiers }
+func (node *ModifiersBase) Modifiers() *ModifierList             { return node.modifiers }
+func (node *ModifiersBase) setModifiers(modifiers *ModifierList) { node.modifiers = modifiers }
 
 // LocalsContainerBase
 
-func (node *LocalsContainerBase) LocalsContainerData() *LocalsContainerBase	{ return node }
+func (node *LocalsContainerBase) LocalsContainerData() *LocalsContainerBase { return node }
 
 func IsLocalsContainer(node *Node) bool {
 	return node.LocalsContainerData() != nil
@@ -1468,11 +1468,11 @@ func IsLocalsContainer(node *Node) bool {
 func (node *FunctionLikeBase) LocalsContainerData() *LocalsContainerBase {
 	return &node.LocalsContainerBase
 }
-func (node *FunctionLikeBase) FunctionLikeData() *FunctionLikeBase	{ return node }
+func (node *FunctionLikeBase) FunctionLikeData() *FunctionLikeBase { return node }
 
 // BodyBase
 
-func (node *BodyBase) BodyData() *BodyBase	{ return node }
+func (node *BodyBase) BodyData() *BodyBase { return node }
 
 func (node *CaseOrDefaultClauseBase) CaseOrDefaultClauseData() *CaseOrDefaultClauseBase {
 	return node
@@ -1487,11 +1487,11 @@ func (node *FunctionLikeWithBodyBase) LocalsContainerData() *LocalsContainerBase
 func (node *FunctionLikeWithBodyBase) FunctionLikeData() *FunctionLikeBase {
 	return &node.FunctionLikeBase
 }
-func (node *FunctionLikeWithBodyBase) BodyData() *BodyBase	{ return &node.BodyBase }
+func (node *FunctionLikeWithBodyBase) BodyData() *BodyBase { return &node.BodyBase }
 
 // FlowNodeBase
 
-func (node *FlowNodeBase) FlowNodeData() *FlowNodeBase	{ return node }
+func (node *FlowNodeBase) FlowNodeData() *FlowNodeBase { return node }
 
 // if you provide nil for file, this code will walk to the root of the tree to find the file
 func (node *Node) JSDoc(file *SourceFile) []*Node {
@@ -1550,9 +1550,9 @@ func (node *CompositeBase) computeSubtreeFacts() SubtreeFacts {
 
 // TypeSyntaxBase
 
-func (node *TypeSyntaxBase) computeSubtreeFacts() SubtreeFacts	{ return SubtreeContainsTypeScript }
+func (node *TypeSyntaxBase) computeSubtreeFacts() SubtreeFacts { return SubtreeContainsTypeScript }
 
-func (node *TypeSyntaxBase) propagateSubtreeFacts() SubtreeFacts	{ return SubtreeContainsTypeScript }
+func (node *TypeSyntaxBase) propagateSubtreeFacts() SubtreeFacts { return SubtreeContainsTypeScript }
 
 func (node *Token) computeSubtreeFacts() SubtreeFacts {
 	switch node.Kind {
@@ -1728,9 +1728,9 @@ func (node *FunctionDeclaration) propagateSubtreeFacts() SubtreeFacts {
 
 // ClassLikeBase
 
-func (node *ClassLikeBase) Name() *DeclarationName	{ return node.name }
+func (node *ClassLikeBase) Name() *DeclarationName { return node.name }
 
-func (node *ClassLikeBase) ClassLikeData() *ClassLikeBase	{ return node }
+func (node *ClassLikeBase) ClassLikeData() *ClassLikeBase { return node }
 
 func (node *ClassLikeBase) computeSubtreeFacts() SubtreeFacts {
 	if node.modifiers != nil && node.modifiers.ModifierFlags&ModifierFlagsAmbient != 0 {
@@ -1858,9 +1858,9 @@ func (node *ExportSpecifier) computeSubtreeFacts() SubtreeFacts {
 
 // NamedMemberBase
 
-func (node *NamedMemberBase) Modifiers() *ModifierList			{ return node.modifiers }
-func (node *NamedMemberBase) setModifiers(modifiers *ModifierList)	{ node.modifiers = modifiers }
-func (node *NamedMemberBase) Name() *DeclarationName			{ return node.name }
+func (node *NamedMemberBase) Modifiers() *ModifierList             { return node.modifiers }
+func (node *NamedMemberBase) setModifiers(modifiers *ModifierList) { node.modifiers = modifiers }
+func (node *NamedMemberBase) Name() *DeclarationName               { return node.name }
 
 func (node *ConstructorDeclaration) computeSubtreeFacts() SubtreeFacts {
 	if node.Body == nil {
@@ -1879,7 +1879,7 @@ func (node *ConstructorDeclaration) propagateSubtreeFacts() SubtreeFacts {
 	return node.SubtreeFacts() & ^SubtreeExclusionsConstructor
 }
 
-func (node *AccessorDeclarationBase) IsAccessorDeclaration()	{}
+func (node *AccessorDeclarationBase) IsAccessorDeclaration() {}
 
 func (node *AccessorDeclarationBase) computeSubtreeFacts() SubtreeFacts {
 	if node.Body == nil {
@@ -1957,10 +1957,10 @@ func (node *KeywordExpression) computeSubtreeFacts() SubtreeFacts {
 
 // TemplateLiteralLikeBase
 
-func (node *LiteralLikeNodeBase) LiteralLikeData() *LiteralLikeNodeBase	{ return node }
+func (node *LiteralLikeNodeBase) LiteralLikeData() *LiteralLikeNodeBase { return node }
 
 func (node *BigIntLiteral) computeSubtreeFacts() SubtreeFacts {
-	return SubtreeFactsNone	// `bigint` is not downleveled in any way
+	return SubtreeFactsNone // `bigint` is not downleveled in any way
 }
 
 func (node *Identifier) computeSubtreeFacts() SubtreeFacts {
@@ -1989,7 +1989,7 @@ func (node *BinaryExpression) computeSubtreeFacts() SubtreeFacts {
 	return facts
 }
 
-func (node *BinaryExpression) setModifiers(modifiers *ModifierList)	{ node.modifiers = modifiers }
+func (node *BinaryExpression) setModifiers(modifiers *ModifierList) { node.modifiers = modifiers }
 
 func (node *YieldExpression) computeSubtreeFacts() SubtreeFacts {
 	return propagateSubtreeFacts(node.Expression) | SubtreeContainsForAwaitOrAsyncGenerator
@@ -2290,36 +2290,36 @@ func (node *Node) IsJSDoc() bool {
 // PatternAmbientModule
 
 type PatternAmbientModule struct {
-	Pattern	core.Pattern
-	Symbol	*Symbol
+	Pattern core.Pattern
+	Symbol  *Symbol
 }
 
 type CommentDirectiveKind int32
 
 const (
-	CommentDirectiveKindUnknown	CommentDirectiveKind	= iota
+	CommentDirectiveKindUnknown CommentDirectiveKind = iota
 	CommentDirectiveKindExpectError
 	CommentDirectiveKindIgnore
 )
 
 type CommentDirective struct {
-	Loc	core.TextRange
-	Kind	CommentDirectiveKind
+	Loc  core.TextRange
+	Kind CommentDirectiveKind
 }
 
 // SourceFile
 
 type SourceFileMetaData struct {
-	PackageJsonType		string
-	PackageJsonDirectory	tspath.RootedDirectoryPath
-	ImpliedNodeFormat	core.ResolutionMode
+	PackageJsonType      string
+	PackageJsonDirectory tspath.RootedDirectoryPath
+	ImpliedNodeFormat    core.ResolutionMode
 }
 
 // SourceFileDataKey identifies lazily-computed data attached to a SourceFile by
 // another package. Prefer regular SourceFile fields for ast-owned data.
 type SourceFileDataKey[T any] struct {
-	key	sourceFileDataKey
-	_	[0]T
+	key sourceFileDataKey
+	_   [0]T
 }
 
 type sourceFileDataKey uint64
@@ -2327,8 +2327,8 @@ type sourceFileDataKey uint64
 var sourceFileDataKeyCounter atomic.Uint64
 
 type sourceFileDataCell[T any] struct {
-	once	sync.Once
-	value	T
+	once  sync.Once
+	value T
 }
 
 func NewSourceFileDataKey[T any]() *SourceFileDataKey[T] {
@@ -2363,8 +2363,8 @@ func (file *SourceFile) getDataCell[T any](key *SourceFileDataKey[T]) *sourceFil
 }
 
 type CheckJsDirective struct {
-	Enabled	bool
-	Range	CommentRange
+	Enabled bool
+	Range   CommentRange
 }
 
 type HasFileName interface {
@@ -2373,8 +2373,8 @@ type HasFileName interface {
 }
 
 type TokenCacheKey struct {
-	parent	*Node
-	loc	core.TextRange
+	parent *Node
+	loc    core.TextRange
 }
 
 type SourceFile struct {
@@ -2384,77 +2384,77 @@ type SourceFile struct {
 	CompositeBase
 
 	// Fields set by NewSourceFile
-	fileName		tspath.RootedFilePath	// For debugging convenience
-	parseOptions		SourceFileParseOptions
-	text			string
-	contentMapperInfo	*ContentMapperSourceFileInfo
-	Statements		*NodeList	// NodeList[*Statement]
-	EndOfFileToken		*TokenNode	// TokenNode[*EndOfFileToken]
+	fileName          tspath.RootedFilePath // For debugging convenience
+	parseOptions      SourceFileParseOptions
+	text              string
+	contentMapperInfo *ContentMapperSourceFileInfo
+	Statements        *NodeList  // NodeList[*Statement]
+	EndOfFileToken    *TokenNode // TokenNode[*EndOfFileToken]
 
 	// Fields for lazily-computed data owned by packages outside ast.
-	dataMu	sync.Mutex
-	data	map[sourceFileDataKey]any
+	dataMu sync.Mutex
+	data   map[sourceFileDataKey]any
 
 	// Fields set by parser
-	diagnostics			[]*Diagnostic
-	jsDiagnostics			[]*Diagnostic
-	jsdocDiagnostics		[]*Diagnostic
-	LanguageVariant			core.LanguageVariant
-	ScriptKind			core.ScriptKind
-	IsDeclarationFile		bool
-	UsesUriStyleNodeCoreModules	core.Tristate
-	IdentifierCount			int
-	imports				[]*LiteralLikeNode	// []LiteralLikeNode
-	ModuleAugmentations		[]*ModuleName		// []ModuleName
-	AmbientModuleNames		[]string
-	CommentDirectives		[]CommentDirective
-	jsdocCache			map[*Node][]*Node
-	jsdocMu				sync.RWMutex
-	hasLazyJSDoc			bool
-	identifiersOnce			sync.Once
-	identifiers			collections.Set[string]
-	ReparsedClones			[]*Node
-	Pragmas				[]Pragma
-	ReferencedFiles			[]*FileReference
-	TypeReferenceDirectives		[]*FileReference
-	LibReferenceDirectives		[]*FileReference
-	CheckJsDirective		*CheckJsDirective
-	NodeCount			int
-	TextCount			int
-	CommonJSModuleIndicator		*Node
+	diagnostics                 []*Diagnostic
+	jsDiagnostics               []*Diagnostic
+	jsdocDiagnostics            []*Diagnostic
+	LanguageVariant             core.LanguageVariant
+	ScriptKind                  core.ScriptKind
+	IsDeclarationFile           bool
+	UsesUriStyleNodeCoreModules core.Tristate
+	IdentifierCount             int
+	imports                     []*LiteralLikeNode // []LiteralLikeNode
+	ModuleAugmentations         []*ModuleName      // []ModuleName
+	AmbientModuleNames          []string
+	CommentDirectives           []CommentDirective
+	jsdocCache                  map[*Node][]*Node
+	jsdocMu                     sync.RWMutex
+	hasLazyJSDoc                bool
+	identifiersOnce             sync.Once
+	identifiers                 collections.Set[string]
+	ReparsedClones              []*Node
+	Pragmas                     []Pragma
+	ReferencedFiles             []*FileReference
+	TypeReferenceDirectives     []*FileReference
+	LibReferenceDirectives      []*FileReference
+	CheckJsDirective            *CheckJsDirective
+	NodeCount                   int
+	TextCount                   int
+	CommonJSModuleIndicator     *Node
 	// If this is the SourceFile itself, then this module was "forced"
 	// to be an external module (previously "true").
-	ExternalModuleIndicator	*Node
+	ExternalModuleIndicator *Node
 
 	// Fields set by binder
 
-	isBound			atomic.Bool
-	bindOnce		sync.Once
-	bindDiagnostics		[]*Diagnostic
-	SymbolCount		int
-	PatternAmbientModules	[]*PatternAmbientModule
-	GlobalExports		SymbolTable
+	isBound               atomic.Bool
+	bindOnce              sync.Once
+	bindDiagnostics       []*Diagnostic
+	SymbolCount           int
+	PatternAmbientModules []*PatternAmbientModule
+	GlobalExports         SymbolTable
 
 	// Fields set by ECMALineMap
 
-	ecmaLineMapMu	sync.RWMutex
-	ecmaLineMap	[]core.TextPos
+	ecmaLineMapMu sync.RWMutex
+	ecmaLineMap   []core.TextPos
 
 	// Fields set by language service
 
-	Hash			xxh3.Uint128
-	tokenCacheMu		sync.Mutex
-	tokenCache		map[TokenCacheKey]*Node
-	tokenFactory		*NodeFactory
-	declarationMapMu	sync.Mutex
-	declarationMap		map[string][]*Node
-	nameTableOnce		sync.Once
-	nameTable		map[string]int
+	Hash             xxh3.Uint128
+	tokenCacheMu     sync.Mutex
+	tokenCache       map[TokenCacheKey]*Node
+	tokenFactory     *NodeFactory
+	declarationMapMu sync.Mutex
+	declarationMap   map[string][]*Node
+	nameTableOnce    sync.Once
+	nameTable        map[string]int
 
 	// Fields for UTF-8 to UTF-16 position mapping
 
-	positionMapOnce	sync.Once
-	positionMap	*PositionMap
+	positionMapOnce sync.Once
+	positionMap     *PositionMap
 }
 
 func (f *NodeFactory) NewSourceFile(opts SourceFileParseOptions, text string, statements *NodeList, endOfFileToken *TokenNode) *Node {
@@ -2538,29 +2538,29 @@ func (node *SourceFile) VirtualFileName() tspath.RootedFilePath {
 type MappedDiagnosticDirectivePolicy uint8
 
 const (
-	MappedDiagnosticDirectivePolicyIgnore	MappedDiagnosticDirectivePolicy	= iota
+	MappedDiagnosticDirectivePolicyIgnore MappedDiagnosticDirectivePolicy = iota
 	MappedDiagnosticDirectivePolicyExpect
 )
 
 type MappedDiagnosticDirective struct {
-	OriginalRange		core.TextRange
-	VirtualRange		core.TextRange
-	Policy			MappedDiagnosticDirectivePolicy
-	UnusedCode		int32
-	UnusedMessageText	string
-	Source			string
+	OriginalRange     core.TextRange
+	VirtualRange      core.TextRange
+	Policy            MappedDiagnosticDirectivePolicy
+	UnusedCode        int32
+	UnusedMessageText string
+	Source            string
 }
 
 type ContentMapperSourceFileInfo struct {
-	ContentMapper		string
-	TransformIdentity	string
-	ParseOptions		SourceFileParseOptions
-	VirtualFileName		tspath.RootedFilePath
-	OriginalText		string
-	SpanMap			*spanmap.SpanMap
-	DiagnosticDirectives	[]MappedDiagnosticDirective
-	SupplementalSourceFiles	[]*SourceFile
-	CanonicalSourceFile	*SourceFile
+	ContentMapper           string
+	TransformIdentity       string
+	ParseOptions            SourceFileParseOptions
+	VirtualFileName         tspath.RootedFilePath
+	OriginalText            string
+	SpanMap                 *spanmap.SpanMap
+	DiagnosticDirectives    []MappedDiagnosticDirective
+	SupplementalSourceFiles []*SourceFile
+	CanonicalSourceFile     *SourceFile
 }
 
 // ContentMapperParseOptions returns the parse options used to acquire this file from the mapped parse cache.
@@ -2896,7 +2896,7 @@ func createToken(kind Kind, file *SourceFile, pos, end int, flags TokenFlags) *N
 		return file.tokenFactory.NewIdentifier(text)
 	case KindPrivateIdentifier:
 		return file.tokenFactory.NewPrivateIdentifier(text)
-	default:	// Punctuation and keywords
+	default: // Punctuation and keywords
 		return file.tokenFactory.NewToken(kind)
 	}
 }
@@ -3044,56 +3044,56 @@ type SourceFileLike interface {
 
 type CommentRange struct {
 	core.TextRange
-	Kind			Kind
-	HasTrailingNewLine	bool
+	Kind               Kind
+	HasTrailingNewLine bool
 }
 
 func (f *NodeFactory) NewCommentRange(kind Kind, pos int, end int, hasTrailingNewLine bool) CommentRange {
 	return CommentRange{
-		TextRange:		core.NewTextRange(pos, end),
-		Kind:			kind,
-		HasTrailingNewLine:	hasTrailingNewLine,
+		TextRange:          core.NewTextRange(pos, end),
+		Kind:               kind,
+		HasTrailingNewLine: hasTrailingNewLine,
 	}
 }
 
 type FileReference struct {
 	core.TextRange
-	FileName	string
-	ResolutionMode	core.ResolutionMode
-	Preserve	bool
+	FileName       string
+	ResolutionMode core.ResolutionMode
+	Preserve       bool
 }
 
 type PragmaArgument struct {
 	core.TextRange
-	Name	string
-	Value	string
+	Name  string
+	Value string
 }
 
 type Pragma struct {
 	CommentRange
-	Name	string
-	Args	map[string]PragmaArgument
+	Name string
+	Args map[string]PragmaArgument
 }
 
 type PragmaKindFlags = uint8
 
 const (
-	PragmaKindTripleSlashXML	PragmaKindFlags	= 1 << iota
+	PragmaKindTripleSlashXML PragmaKindFlags = 1 << iota
 	PragmaKindSingleLine
 	PragmaKindMultiLine
-	PragmaKindFlagsNone	PragmaKindFlags	= 0
-	PragmaKindAll				= PragmaKindTripleSlashXML | PragmaKindSingleLine | PragmaKindMultiLine
-	PragmaKindDefault			= PragmaKindAll
+	PragmaKindFlagsNone PragmaKindFlags = 0
+	PragmaKindAll                       = PragmaKindTripleSlashXML | PragmaKindSingleLine | PragmaKindMultiLine
+	PragmaKindDefault                   = PragmaKindAll
 )
 
 type PragmaArgumentSpecification struct {
-	Name		string
-	Optional	bool
-	CaptureSpan	bool
+	Name        string
+	Optional    bool
+	CaptureSpan bool
 }
 type PragmaSpecification struct {
-	Args	[]PragmaArgumentSpecification
-	Kind	PragmaKindFlags
+	Args []PragmaArgumentSpecification
+	Kind PragmaKindFlags
 }
 
 func (spec *PragmaSpecification) IsTripleSlash() bool {
@@ -3113,13 +3113,22 @@ func forEachChild_JSDocParameterOrPropertyTag(node *JSDocParameterOrPropertyTag,
 }
 
 func visitEachChild_JSDocParameterOrPropertyTag(node *JSDocParameterOrPropertyTag, v *NodeVisitor) *Node {
-	return v.Factory.UpdateJSDocParameterOrPropertyTag(node, requiredChild(node.TagName, v.visitNode(node.TagName)), requiredChild(node.name, v.visitNode(node.name)), node.IsBracketed, v.visitNode(node.TypeExpression), node.IsNameFirst, v.visitNodes(node.Comment))
+	tagName := v.visitNode(node.TagName)
+	var name, typeExpression *Node
+	if node.IsNameFirst {
+		name = v.visitNode(node.name)
+		typeExpression = v.visitNode(node.TypeExpression)
+	} else {
+		typeExpression = v.visitNode(node.TypeExpression)
+		name = v.visitNode(node.name)
+	}
+	return v.Factory.UpdateJSDocParameterOrPropertyTag(node, requiredChild(node.TagName, tagName), requiredChild(node.name, name), node.IsBracketed, typeExpression, node.IsNameFirst, v.visitNodes(node.Comment))
 }
 
 func (f *NodeFactory) ReleaseArenas() {
 	*f = NodeFactory{
-		hooks:		f.hooks,
-		textCount:	f.textCount,
-		nodeCount:	f.nodeCount,
+		hooks:     f.hooks,
+		textCount: f.textCount,
+		nodeCount: f.nodeCount,
 	}
 }

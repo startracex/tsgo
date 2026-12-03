@@ -16,8 +16,8 @@ func TestFormatNoTrailingSpace(t *testing.T) {
 	t.Parallel()
 
 	testCases := []struct {
-		name	string
-		text	string
+		name string
+		text string
 	}{
 		{"simple statement without trailing newline", "1;"},
 		{"function call without trailing newline", "console.log('hello');"},
@@ -33,16 +33,16 @@ func TestFormatNoTrailingSpace(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			t.Parallel()
 			ctx := format.WithFormatCodeSettings(t.Context(), lsutil.FormatCodeSettings{
-				TabSize:		4,
-				IndentSize:		4,
-				NewLineCharacter:	"\n",
-				ConvertTabsToSpaces:	core.TSTrue,
-				IndentStyle:		lsutil.IndentStyleSmart,
-				TrimTrailingWhitespace:	core.TSTrue,
+				TabSize:                4,
+				IndentSize:             4,
+				NewLineCharacter:       "\n",
+				ConvertTabsToSpaces:    core.TSTrue,
+				IndentStyle:            lsutil.IndentStyleSmart,
+				TrimTrailingWhitespace: core.TSTrue,
 			}, "\n")
 			sourceFile := parser.ParseSourceFile(ast.SourceFileParseOptions{
-				FileName:	"/test.ts",
-				PathKey:	"/test.ts",
+				FileName: "/test.ts",
+				PathKey:  "/test.ts",
 			}, tc.text, core.ScriptKindTS)
 			edits := format.FormatDocument(ctx, sourceFile)
 			newText := applyBulkEdits(tc.text, edits)

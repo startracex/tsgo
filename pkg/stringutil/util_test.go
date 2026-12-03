@@ -5,24 +5,24 @@ import "testing"
 func TestEncodeURI(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
-		name		string
-		input		string
-		expected	string
+		name     string
+		input    string
+		expected string
 	}{
 		{
-			name:		"encodes spaces as percent20",
-			input:		"a b",
-			expected:	"a%20b",
+			name:     "encodes spaces as percent20",
+			input:    "a b",
+			expected: "a%20b",
 		},
 		{
-			name:		"preserves reserved uri characters",
-			input:		";/?:@&=+$,#",
-			expected:	";/?:@&=+$,#",
+			name:     "preserves reserved uri characters",
+			input:    ";/?:@&=+$,#",
+			expected: ";/?:@&=+$,#",
 		},
 		{
-			name:		"encodes brackets and unicode using utf8 bytes",
-			input:		"①Ⅻㄨㄩ U1[abc]",
-			expected:	"%E2%91%A0%E2%85%AB%E3%84%A8%E3%84%A9%20U1%5Babc%5D",
+			name:     "encodes brackets and unicode using utf8 bytes",
+			input:    "①Ⅻㄨㄩ U1[abc]",
+			expected: "%E2%91%A0%E2%85%AB%E3%84%A8%E3%84%A9%20U1%5Babc%5D",
 		},
 	}
 

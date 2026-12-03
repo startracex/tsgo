@@ -29,13 +29,13 @@ func _() {
 }
 
 const (
-	_ScriptTarget_name_0	= "NoneES5ES2015ES2016ES2017ES2018ES2019ES2020ES2021ES2022ES2023ES2024ES2025ES2026"
-	_ScriptTarget_name_1	= "ESNextJSON"
+	_ScriptTarget_name_0 = "NoneES5ES2015ES2016ES2017ES2018ES2019ES2020ES2021ES2022ES2023ES2024ES2025ES2026"
+	_ScriptTarget_name_1 = "ESNextJSON"
 )
 
 var (
-	_ScriptTarget_index_0	= [...]uint8{0, 4, 7, 13, 19, 25, 31, 37, 43, 49, 55, 61, 67, 73, 79}
-	_ScriptTarget_index_1	= [...]uint8{0, 6, 10}
+	_ScriptTarget_index_0 = [...]uint8{0, 4, 7, 13, 19, 25, 31, 37, 43, 49, 55, 61, 67, 73, 79}
+	_ScriptTarget_index_1 = [...]uint8{0, 6, 10}
 )
 
 func (i ScriptTarget) String() string {

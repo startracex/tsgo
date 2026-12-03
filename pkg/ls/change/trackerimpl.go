@@ -44,8 +44,8 @@ func (t *Tracker) getTextChangesFromChanges() map[tspath.RootedFilePath][]*lspro
 			// if (span.length == newText.length && stringContainsAt(targetSourceFile.text, newText, span.start)) { return nil }
 
 			return &lsproto.TextEdit{
-				NewText:	newText,
-				Range:		t.toLSPEditRange(sourceFile, change.TextRange),
+				NewText: newText,
+				Range:   t.toLSPEditRange(sourceFile, change.TextRange),
 			}
 		})
 
@@ -410,7 +410,7 @@ func needSemicolonBetween(a, b *ast.Node) bool {
 		ast.IsClassOrTypeElement(b) &&
 		b.Name().Kind == ast.KindComputedPropertyName ||
 		ast.IsStatementButNotDeclaration(a) &&
-			ast.IsStatementButNotDeclaration(b)	// TODO: only if b would start with a `(` or `[`
+			ast.IsStatementButNotDeclaration(b) // TODO: only if b would start with a `(` or `[`
 }
 
 func (t *Tracker) getInsertionPositionAtSourceFileTop(sourceFile *ast.SourceFile) int {

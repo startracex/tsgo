@@ -23,17 +23,17 @@ switch (u) {
 	f, done := fourslash.NewFourslash(t, capabilities, content)
 	defer done()
 	f.VerifyCompletions(t, "1", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"case \"$1\": ...",
-					InsertText:	new("case \"$1\":\ncase \"2\":"),
-					SortText:	new(string(ls.SortTextGlobalsOrKeywords)),
+					Label:      "case \"$1\": ...",
+					InsertText: new("case \"$1\":\ncase \"2\":"),
+					SortText:   new(string(ls.SortTextGlobalsOrKeywords)),
 				},
 			},
 		},

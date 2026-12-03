@@ -29,7 +29,7 @@ class C implements N.I {}`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Implement interface 'N.I'",
+		Description: "Implement interface 'N.I'",
 		NewFileContent: `namespace N {
     /**enum prefix */
     export enum /**enum identifier prefix */ E /**open-brace prefix*/ {
@@ -51,6 +51,6 @@ class C implements N.I {
         throw new Error("Method not implemented.");
     }
 }`,
-		Index:	0,
+		Index: 0,
 	})
 }

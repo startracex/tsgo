@@ -19,11 +19,11 @@ export function f(x: Foo<string, unknown>) { return x; }
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Add return type 'Foo'",
+		Description: "Add return type 'Foo'",
 		NewFileContent: `
 export interface Foo<S = string, T = unknown> {}
 export function f(x: Foo<string, unknown>): Foo { return x; }
 `,
-		Index:	0,
+		Index: 0,
 	})
 }

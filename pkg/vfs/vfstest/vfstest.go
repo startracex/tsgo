@@ -22,16 +22,16 @@ import (
 type MapFS struct {
 	// mu protects m.
 	// A single mutex is sufficient as we only use fstest.Map's Open method.
-	mu	sync.RWMutex
+	mu sync.RWMutex
 
 	// keys in m are canonicalPaths
-	m	fstest.MapFS
+	m fstest.MapFS
 
-	caseSensitivity	tspath.CaseSensitivity
+	caseSensitivity tspath.CaseSensitivity
 
-	symlinks	map[canonicalPath]canonicalPath
+	symlinks map[canonicalPath]canonicalPath
 
-	clock	Clock
+	clock Clock
 }
 
 type Clock interface {
@@ -52,13 +52,13 @@ func (c *clockImpl) SinceStart() time.Duration {
 }
 
 var (
-	_	iovfs.RealpathFS	= (*MapFS)(nil)
-	_	iovfs.WritableFS	= (*MapFS)(nil)
+	_ iovfs.RealpathFS = (*MapFS)(nil)
+	_ iovfs.WritableFS = (*MapFS)(nil)
 )
 
 type sys struct {
-	original	any
-	realpath	string
+	original any
+	realpath string
 }
 
 // FromMap creates a new [vfs.FS] from a map of paths to file contents.
@@ -145,9 +145,9 @@ func convertMapFS(input fstest.MapFS, caseSensitivity tspath.CaseSensitivity, cl
 		clock = &clockImpl{start: time.Now()}
 	}
 	m := &MapFS{
-		m:			make(fstest.MapFS, len(input)),
-		caseSensitivity:	caseSensitivity,
-		clock:			clock,
+		m:               make(fstest.MapFS, len(input)),
+		caseSensitivity: caseSensitivity,
+		clock:           clock,
 	}
 
 	// Verify that the input is well-formed.
@@ -236,8 +236,8 @@ func (m *MapFS) remove(path string) error {
 
 func Symlink(target string) *fstest.MapFile {
 	return &fstest.MapFile{
-		Data:	[]byte(target),
-		Mode:	fs.ModeSymlink,
+		Data: []byte(target),
+		Mode: fs.ModeSymlink,
 	}
 }
 
@@ -291,8 +291,8 @@ func (m *MapFS) setEntry(realpath string, canonical canonicalPath, file fstest.M
 	}
 
 	file.Sys = &sys{
-		original:	file.Sys,
-		realpath:	realpath,
+		original: file.Sys,
+		realpath: realpath,
 	}
 	m.set(canonical, &file)
 
@@ -366,8 +366,8 @@ func (m *MapFS) mkdirAll(p string, perm fs.FileMode) error {
 
 	for _, dir := range toCreate {
 		m.setEntry(dir, m.getCanonicalPath(dir), fstest.MapFile{
-			Mode:		fs.ModeDir | perm&^umask,
-			ModTime:	m.clock.Now(),
+			Mode:    fs.ModeDir | perm&^umask,
+			ModTime: m.clock.Now(),
 		})
 	}
 
@@ -376,8 +376,8 @@ func (m *MapFS) mkdirAll(p string, perm fs.FileMode) error {
 
 type fileInfo struct {
 	fs.FileInfo
-	sys		any
-	realpath	string
+	sys      any
+	realpath string
 }
 
 func (fi *fileInfo) Name() string {
@@ -390,7 +390,7 @@ func (fi *fileInfo) Sys() any {
 
 type file struct {
 	fs.File
-	fileInfo	*fileInfo
+	fileInfo *fileInfo
 }
 
 func (f *file) Stat() (fs.FileInfo, error) {
@@ -399,7 +399,7 @@ func (f *file) Stat() (fs.FileInfo, error) {
 
 type readDirFile struct {
 	fs.ReadDirFile
-	fileInfo	*fileInfo
+	fileInfo *fileInfo
 }
 
 func (f *readDirFile) Stat() (fs.FileInfo, error) {
@@ -445,25 +445,25 @@ func (m *MapFS) Open(name string) (fs.File, error) {
 		}
 
 		return &readDirFile{
-			ReadDirFile:	f.(fs.ReadDirFile),
+			ReadDirFile: f.(fs.ReadDirFile),
 			fileInfo: &fileInfo{
-				FileInfo:	info,
-				sys:		info.Sys(),
-				realpath:	".",
+				FileInfo: info,
+				sys:      info.Sys(),
+				realpath: ".",
 			},
 		}, nil
 	}
 
 	if f, ok := f.(fs.ReadDirFile); ok {
 		return &readDirFile{
-			ReadDirFile:	f,
-			fileInfo:	newInfo,
+			ReadDirFile: f,
+			fileInfo:    newInfo,
 		}, nil
 	}
 
 	return &file{
-		File:		f,
-		fileInfo:	newInfo,
+		File:     f,
+		fileInfo: newInfo,
 	}, nil
 }
 
@@ -484,9 +484,9 @@ func convertInfo(info fs.FileInfo) (*fileInfo, bool) {
 		return nil, false
 	}
 	return &fileInfo{
-		FileInfo:	info,
-		sys:		sys.original,
-		realpath:	sys.realpath,
+		FileInfo: info,
+		sys:      sys.original,
+		realpath: sys.realpath,
 	}, true
 }
 
@@ -505,8 +505,8 @@ func (m *MapFS) AddSymlink(path string, target string) {
 
 	canonical := m.getCanonicalPath(path)
 	m.setEntry(path, canonical, fstest.MapFile{
-		Data:	[]byte(target),
-		Mode:	fs.ModeSymlink,
+		Data: []byte(target),
+		Mode: fs.ModeSymlink,
 	})
 }
 
@@ -539,9 +539,9 @@ func (m *MapFS) WriteFile(path string, data string, perm fs.FileMode) error {
 
 	m.setEntry(path, cp, fstest.MapFile{
 		// SAFETY: File data is never mutated in place; reads and appends copy it.
-		Data:		unsafe.Slice(unsafe.StringData(data), len(data)),
-		ModTime:	m.clock.Now(),
-		Mode:		perm &^ umask,
+		Data:    unsafe.Slice(unsafe.StringData(data), len(data)),
+		ModTime: m.clock.Now(),
+		Mode:    perm &^ umask,
 	})
 
 	return nil
@@ -588,9 +588,9 @@ func (m *MapFS) AppendFile(path string, data string, perm fs.FileMode) error {
 	}
 
 	m.setEntry(path, cp, fstest.MapFile{
-		Data:		combined,
-		ModTime:	m.clock.Now(),
-		Mode:		mode,
+		Data:    combined,
+		ModTime: m.clock.Now(),
+		Mode:    mode,
 	})
 
 	return nil

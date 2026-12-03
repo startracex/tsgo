@@ -39,7 +39,7 @@ import (
 //   - '/' matches one or more literal slashes.
 //   - any other character matches itself literally.
 type Glob struct {
-	elems []element	// pattern elements
+	elems []element // pattern elements
 }
 
 // Parse builds a Glob for the given pattern, returning an error if the pattern
@@ -150,8 +150,8 @@ func readRangeRune(input string) (rune, int, error) {
 }
 
 var (
-	errBadRange	= errors.New("'[' patterns must be of the form [x-y]")
-	errInvalidUTF8	= errors.New("invalid UTF-8 encoding")
+	errBadRange    = errors.New("'[' patterns must be of the form [x-y]")
+	errInvalidUTF8 = errors.New("invalid UTF-8 encoding")
 )
 
 func (g *Glob) parseLiteral(pattern string, nested bool) string {
@@ -182,23 +182,23 @@ type element fmt.Stringer
 
 // element types.
 type (
-	slash		struct{}	// One or more '/' separators
-	literal		string		// string literal, not containing /, *, ?, {}, or []
-	star		struct{}	// *
-	anyChar		struct{}	// ?
-	starStar	struct{}	// **
-	group		[]*Glob		// {foo, bar, ...} grouping
-	charRange	struct {	// [a-z] character range
-		negate		bool
-		low, high	rune
+	slash     struct{} // One or more '/' separators
+	literal   string   // string literal, not containing /, *, ?, {}, or []
+	star      struct{} // *
+	anyChar   struct{} // ?
+	starStar  struct{} // **
+	group     []*Glob  // {foo, bar, ...} grouping
+	charRange struct { // [a-z] character range
+		negate    bool
+		low, high rune
 	}
 )
 
-func (s slash) String() string		{ return "/" }
-func (l literal) String() string	{ return string(l) }
-func (s star) String() string		{ return "*" }
-func (a anyChar) String() string	{ return "?" }
-func (s starStar) String() string	{ return "**" }
+func (s slash) String() string    { return "/" }
+func (l literal) String() string  { return string(l) }
+func (s star) String() string     { return "*" }
+func (a anyChar) String() string  { return "?" }
+func (s starStar) String() string { return "**" }
 func (g group) String() string {
 	var parts []string
 	for _, g := range g {

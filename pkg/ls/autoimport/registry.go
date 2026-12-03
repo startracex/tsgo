@@ -85,7 +85,7 @@ var knownRecursiveSearchPackages = collections.NewSetFromItems(
 type newProgramStructure int
 
 const (
-	newProgramStructureFalse	newProgramStructure	= iota
+	newProgramStructureFalse newProgramStructure = iota
 	newProgramStructureSameFileNames
 	newProgramStructureDifferentFileNames
 )
@@ -95,14 +95,14 @@ const (
 // Adding a new preference here automatically integrates it into the rebuild
 // checks via Equal.
 type bucketBuildPreferences struct {
-	fileExcludePatterns			[]string
-	autoImportEntrypointDirectorySearch	core.Tristate
+	fileExcludePatterns                 []string
+	autoImportEntrypointDirectorySearch core.Tristate
 }
 
 func bucketBuildPreferencesFromUserPreferences(prefs lsutil.UserPreferences) bucketBuildPreferences {
 	return bucketBuildPreferences{
-		fileExcludePatterns:			prefs.AutoImportFileExcludePatterns,
-		autoImportEntrypointDirectorySearch:	prefs.AutoImportEntrypointDirectorySearch,
+		fileExcludePatterns:                 prefs.AutoImportFileExcludePatterns,
+		autoImportEntrypointDirectorySearch: prefs.AutoImportEntrypointDirectorySearch,
 	}
 }
 
@@ -130,26 +130,26 @@ type BucketState struct {
 	// indicate that no other files have been edited, so it should be ignored if
 	// `multipleFilesDirty` is set. It should not be used for node_modules buckets,
 	// which rely on `dirtyPackages` instead.
-	dirtyFile		tspath.PathKey
-	multipleFilesDirty	bool
-	newProgramStructure	newProgramStructure
+	dirtyFile           tspath.PathKey
+	multipleFilesDirty  bool
+	newProgramStructure newProgramStructure
 	// buildPreferences holds the user preferences that were in effect when
 	// the bucket was built. If changed, the bucket should be rebuilt.
-	buildPreferences	bucketBuildPreferences
+	buildPreferences bucketBuildPreferences
 	// dirtyPackages is the set of package names that need to be re-indexed.
 	// This is used for granular updates: when a file in a local workspace package
 	// changes, only that package needs to be re-extracted rather than rebuilding
 	// the entire node_modules bucket.
 	// If nil, no granular updates are pending.
 	// If set but multipleFilesDirty is true, the entire bucket needs to be rebuilt.
-	dirtyPackages	*collections.Set[string]
+	dirtyPackages *collections.Set[string]
 	// recursiveSearchPackages tracks which packages were recursively directory-searched
 	// when the bucket was built. nil means all non-exports packages were searched
 	// (e.g. when the autoImportEntrypointDirectorySearch preference is enabled).
 	// A non-nil set lists only the specific packages that were searched.
 	// Used for rebuild detection: a rebuild is triggered when target packages are
 	// not a subset of the currently searched packages.
-	recursiveSearchPackages	*collections.Set[string]
+	recursiveSearchPackages *collections.Set[string]
 }
 
 func (b BucketState) Clone() BucketState {
@@ -209,7 +209,7 @@ func recursiveSearchSubset(target, current *collections.Set[string]) bool {
 }
 
 type RegistryBucket struct {
-	state	BucketState
+	state BucketState
 
 	// Paths maps file paths to package names. For project buckets, the package name
 	// is always empty string. For node_modules buckets, this enables reverse lookup
@@ -220,7 +220,7 @@ type RegistryBucket struct {
 	//
 	// Paths is considered immutable after the bucket is finalized.
 	// It should be fully replaced rather than mutated while changing a bucket.
-	Paths	map[tspath.PathKey]string
+	Paths map[tspath.PathKey]string
 	// PackageFiles maps package names to their file paths and file names.
 	// All package directory names in node_modules are keys; indexed packages have
 	// non-nil maps with path→fileName entries, unindexed packages have nil maps.
@@ -229,7 +229,7 @@ type RegistryBucket struct {
 	//
 	// PackageFiles is considered immutable after the bucket is finalized.
 	// It should be fully replaced rather than mutated while changing a bucket.
-	PackageFiles	map[string]map[tspath.PathKey]tspath.RootedFilePath
+	PackageFiles map[string]map[tspath.PathKey]tspath.RootedFilePath
 	// ResolvedPackageNames is only defined for project buckets. It is the set of
 	// package names that were resolved from imports in the project's program files.
 	// This is passed to node_modules buckets so they include packages that are
@@ -237,7 +237,7 @@ type RegistryBucket struct {
 	//
 	// ResolvedPackageNames is considered immutable after the bucket is finalized.
 	// It should be fully replaced rather than mutated while changing a bucket.
-	ResolvedPackageNames	*collections.Set[string]
+	ResolvedPackageNames *collections.Set[string]
 	// DependencyNames is only defined for node_modules buckets. It is the set of
 	// package names that will be included in the bucket if present in the directory,
 	// computed from package.json dependencies plus resolved package names from
@@ -247,36 +247,36 @@ type RegistryBucket struct {
 	//
 	// DependencyNames is considered immutable after the bucket is finalized.
 	// It should be fully replaced rather than mutated while changing a bucket.
-	DependencyNames	*collections.Set[string]
+	DependencyNames *collections.Set[string]
 	// AmbientModuleNames is only defined for node_modules buckets. It is the set of
 	// ambient module names found while extracting exports in the bucket.
 	//
 	// AmbientModuleNames is considered immutable after the bucket is finalized.
 	// It should be fully replaced rather than mutated while changing a bucket.
-	AmbientModuleNames	map[string][]tspath.RootedFilePath
+	AmbientModuleNames map[string][]tspath.RootedFilePath
 	// Index is considered immutable after the bucket is finalized.
 	// It should be cloned and replaced rather than mutated while changing a bucket.
-	Index	*Index[*Export]
+	Index *Index[*Export]
 }
 
 func newRegistryBucket() *RegistryBucket {
 	return &RegistryBucket{
 		state: BucketState{
-			multipleFilesDirty:	true,
-			newProgramStructure:	newProgramStructureDifferentFileNames,
+			multipleFilesDirty:  true,
+			newProgramStructure: newProgramStructureDifferentFileNames,
 		},
 	}
 }
 
 func (b *RegistryBucket) Clone() *RegistryBucket {
 	return &RegistryBucket{
-		state:			b.state.Clone(),
-		Paths:			b.Paths,
-		PackageFiles:		b.PackageFiles,
-		ResolvedPackageNames:	b.ResolvedPackageNames,
-		DependencyNames:	b.DependencyNames,
-		AmbientModuleNames:	b.AmbientModuleNames,
-		Index:			b.Index,
+		state:                b.state.Clone(),
+		Paths:                b.Paths,
+		PackageFiles:         b.PackageFiles,
+		ResolvedPackageNames: b.ResolvedPackageNames,
+		DependencyNames:      b.DependencyNames,
+		AmbientModuleNames:   b.AmbientModuleNames,
+		Index:                b.Index,
 	}
 }
 
@@ -311,42 +311,42 @@ func (b *RegistryBucket) markNodeModulesDirty(packageName string) {
 }
 
 type directory struct {
-	name		tspath.RootedDirectoryPath
-	packageJson	*packagejson.InfoCacheEntry
-	hasNodeModules	bool
+	name           tspath.RootedDirectoryPath
+	packageJson    *packagejson.InfoCacheEntry
+	hasNodeModules bool
 }
 
 func (d *directory) Clone() *directory {
 	return &directory{
-		name:		d.name,
-		packageJson:	d.packageJson,
-		hasNodeModules:	d.hasNodeModules,
+		name:           d.name,
+		packageJson:    d.packageJson,
+		hasNodeModules: d.hasNodeModules,
 	}
 }
 
 type Registry struct {
-	caseSensitivity	tspath.CaseSensitivity
-	userPreferences	lsutil.UserPreferences
+	caseSensitivity tspath.CaseSensitivity
+	userPreferences lsutil.UserPreferences
 
 	// exports      map[tspath.PathKey][]*RawExport
-	directories	map[tspath.PathKey]*directory
+	directories map[tspath.PathKey]*directory
 
-	nodeModules		map[tspath.PathKey]*RegistryBucket
-	projects		map[ProjectID]*RegistryBucket
-	uniquePackageCount	int
+	nodeModules        map[tspath.PathKey]*RegistryBucket
+	projects           map[ProjectID]*RegistryBucket
+	uniquePackageCount int
 
 	// entrypoints maps from file path to the resolved entrypoints for that file, shared across all node_modules buckets.
-	entrypoints	map[tspath.PathKey][]*module.ResolvedEntrypoint
+	entrypoints map[tspath.PathKey][]*module.ResolvedEntrypoint
 
 	// specifierCache maps from importing file to target file to specifier.
-	specifierCache	map[tspath.PathKey]*collections.SyncMap[tspath.PathKey, tspath.ModuleSpecifier]
+	specifierCache map[tspath.PathKey]*collections.SyncMap[tspath.PathKey, tspath.ModuleSpecifier]
 }
 
 func NewRegistry(caseSensitivity tspath.CaseSensitivity, preferences lsutil.UserPreferences) *Registry {
 	return &Registry{
-		caseSensitivity:	caseSensitivity,
-		userPreferences:	preferences,
-		directories:		make(map[tspath.PathKey]*directory),
+		caseSensitivity: caseSensitivity,
+		userPreferences: preferences,
+		directories:     make(map[tspath.PathKey]*directory),
 	}
 }
 
@@ -414,18 +414,18 @@ func (r *Registry) Clone(ctx context.Context, change RegistryChange, host Regist
 }
 
 type BucketStats struct {
-	Name		string
-	ExportCount	int
-	FileCount	int
-	State		BucketState
-	DependencyNames	*collections.Set[string]
-	PackageNames	*collections.Set[string]
+	Name            string
+	ExportCount     int
+	FileCount       int
+	State           BucketState
+	DependencyNames *collections.Set[string]
+	PackageNames    *collections.Set[string]
 }
 
 type CacheStats struct {
-	ProjectBuckets		[]BucketStats
-	NodeModulesBuckets	[]BucketStats
-	UniquePackageCount	int
+	ProjectBuckets     []BucketStats
+	NodeModulesBuckets []BucketStats
+	UniquePackageCount int
 }
 
 func (r *Registry) GetCacheStats() *CacheStats {
@@ -439,12 +439,12 @@ func (r *Registry) GetCacheStats() *CacheStats {
 			exportCount = len(bucket.Index.entries)
 		}
 		stats.ProjectBuckets = append(stats.ProjectBuckets, BucketStats{
-			Name:			projectID.String(),
-			ExportCount:		exportCount,
-			FileCount:		len(bucket.Paths),
-			State:			bucket.state,
-			DependencyNames:	bucket.DependencyNames,
-			PackageNames:		nil,
+			Name:            projectID.String(),
+			ExportCount:     exportCount,
+			FileCount:       len(bucket.Paths),
+			State:           bucket.state,
+			DependencyNames: bucket.DependencyNames,
+			PackageNames:    nil,
 		})
 	}
 
@@ -464,12 +464,12 @@ func (r *Registry) GetCacheStats() *CacheStats {
 			}
 		}
 		stats.NodeModulesBuckets = append(stats.NodeModulesBuckets, BucketStats{
-			Name:			string(path),
-			ExportCount:		exportCount,
-			FileCount:		fileCount,
-			State:			bucket.state,
-			DependencyNames:	bucket.DependencyNames,
-			PackageNames:		packageNames,
+			Name:            string(path),
+			ExportCount:     exportCount,
+			FileCount:       fileCount,
+			State:           bucket.state,
+			DependencyNames: bucket.DependencyNames,
+			PackageNames:    packageNames,
 		})
 	}
 
@@ -484,17 +484,17 @@ func (r *Registry) GetCacheStats() *CacheStats {
 }
 
 type RegistryChange struct {
-	RequestedFile		tspath.PathKey
-	RequestedFileName	tspath.RootedFilePath
-	OpenFiles		map[tspath.PathKey]tspath.RootedFilePath
-	Changed			collections.Set[lsproto.DocumentUri]
-	Created			collections.Set[lsproto.DocumentUri]
-	Deleted			collections.Set[lsproto.DocumentUri]
+	RequestedFile     tspath.PathKey
+	RequestedFileName tspath.RootedFilePath
+	OpenFiles         map[tspath.PathKey]tspath.RootedFilePath
+	Changed           collections.Set[lsproto.DocumentUri]
+	Created           collections.Set[lsproto.DocumentUri]
+	Deleted           collections.Set[lsproto.DocumentUri]
 	// RebuiltPrograms maps from project ID to:
 	//   - true: the program was rebuilt with a different set of file names
 	//   - false: the program was rebuilt but the set of file names is unchanged
-	RebuiltPrograms	map[ProjectID]bool
-	UserPreferences	*lsutil.UserPreferences
+	RebuiltPrograms map[ProjectID]bool
+	UserPreferences *lsutil.UserPreferences
 }
 
 type RegistryCloneHost interface {
@@ -507,47 +507,47 @@ type RegistryCloneHost interface {
 }
 
 type registryBuilder struct {
-	host			RegistryCloneHost
-	base			*Registry
-	currentDirectory	tspath.RootedDirectoryPath
+	host             RegistryCloneHost
+	base             *Registry
+	currentDirectory tspath.RootedDirectoryPath
 
-	userPreferences	lsutil.UserPreferences
-	directories	*dirty.Map[tspath.PathKey, *directory]
-	nodeModules	*dirty.Map[tspath.PathKey, *RegistryBucket]
-	projects	*dirty.Map[ProjectID, *RegistryBucket]
-	specifierCache	*dirty.MapBuilder[tspath.PathKey, *collections.SyncMap[tspath.PathKey, tspath.ModuleSpecifier], *collections.SyncMap[tspath.PathKey, tspath.ModuleSpecifier]]
-	resolverOptions	module.ResolverOptions
+	userPreferences lsutil.UserPreferences
+	directories     *dirty.Map[tspath.PathKey, *directory]
+	nodeModules     *dirty.Map[tspath.PathKey, *RegistryBucket]
+	projects        *dirty.Map[ProjectID, *RegistryBucket]
+	specifierCache  *dirty.MapBuilder[tspath.PathKey, *collections.SyncMap[tspath.PathKey, tspath.ModuleSpecifier], *collections.SyncMap[tspath.PathKey, tspath.ModuleSpecifier]]
+	resolverOptions module.ResolverOptions
 
-	uniquePackageCount	int
-	entrypoints		*dirty.MapBuilder[tspath.PathKey, []*module.ResolvedEntrypoint, []*module.ResolvedEntrypoint]
+	uniquePackageCount int
+	entrypoints        *dirty.MapBuilder[tspath.PathKey, []*module.ResolvedEntrypoint, []*module.ResolvedEntrypoint]
 }
 
 func newRegistryBuilder(registry *Registry, host RegistryCloneHost, currentDirectory tspath.RootedDirectoryPath) *registryBuilder {
 	return &registryBuilder{
-		host:			host,
-		base:			registry,
-		currentDirectory:	currentDirectory,
+		host:             host,
+		base:             registry,
+		currentDirectory: currentDirectory,
 
-		userPreferences:	registry.userPreferences,
-		directories:		dirty.NewMap(registry.directories),
-		nodeModules:		dirty.NewMap(registry.nodeModules),
-		projects:		dirty.NewMap(registry.projects),
-		specifierCache:		dirty.NewMapBuilder(registry.specifierCache, core.Identity, core.Identity),
-		uniquePackageCount:	registry.uniquePackageCount,
-		entrypoints:		dirty.NewMapBuilder(registry.entrypoints, core.Identity, core.Identity),
+		userPreferences:    registry.userPreferences,
+		directories:        dirty.NewMap(registry.directories),
+		nodeModules:        dirty.NewMap(registry.nodeModules),
+		projects:           dirty.NewMap(registry.projects),
+		specifierCache:     dirty.NewMapBuilder(registry.specifierCache, core.Identity, core.Identity),
+		uniquePackageCount: registry.uniquePackageCount,
+		entrypoints:        dirty.NewMapBuilder(registry.entrypoints, core.Identity, core.Identity),
 	}
 }
 
 func (b *registryBuilder) Build() *Registry {
 	return &Registry{
-		caseSensitivity:	b.base.caseSensitivity,
-		userPreferences:	b.userPreferences,
-		directories:		core.FirstResult(b.directories.Finalize()),
-		nodeModules:		core.FirstResult(b.nodeModules.Finalize()),
-		projects:		core.FirstResult(b.projects.Finalize()),
-		specifierCache:		core.FirstResult(b.specifierCache.Build()),
-		uniquePackageCount:	b.uniquePackageCount,
-		entrypoints:		b.entrypoints.Build(),
+		caseSensitivity:    b.base.caseSensitivity,
+		userPreferences:    b.userPreferences,
+		directories:        core.FirstResult(b.directories.Finalize()),
+		nodeModules:        core.FirstResult(b.nodeModules.Finalize()),
+		projects:           core.FirstResult(b.projects.Finalize()),
+		specifierCache:     core.FirstResult(b.specifierCache.Build()),
+		uniquePackageCount: b.uniquePackageCount,
+		entrypoints:        b.entrypoints.Build(),
 	}
 }
 
@@ -642,9 +642,9 @@ func (b *registryBuilder) updateBucketAndDirectoryExistence(change RegistryChang
 			})
 		} else {
 			b.directories.Add(dirPath, &directory{
-				name:		dirName,
-				packageJson:	b.host.GetPackageJson(packageJsonFileName),
-				hasNodeModules:	hasNodeModules,
+				name:           dirName,
+				packageJson:    b.host.GetPackageJson(packageJsonFileName),
+				hasNodeModules: hasNodeModules,
 			})
 		}
 
@@ -795,20 +795,20 @@ func (b *registryBuilder) markBucketsDirty(change RegistryChange, logger *loggin
 
 func (b *registryBuilder) updateIndexes(ctx context.Context, change RegistryChange, logger *logging.LogTree) {
 	type nodeModulesBucketTask struct {
-		entry		*dirty.MapEntry[tspath.PathKey, *RegistryBucket]
-		dependencyNames	*collections.Set[string]
-		dirName		tspath.RootedDirectoryPath
-		dirPath		tspath.PathKey
+		entry           *dirty.MapEntry[tspath.PathKey, *RegistryBucket]
+		dependencyNames *collections.Set[string]
+		dirName         tspath.RootedDirectoryPath
+		dirPath         tspath.PathKey
 
 		// For granular updates.
-		isUpdate	bool
-		existingBucket	*RegistryBucket
-		dirtyPackages	*collections.Set[string]
+		isUpdate       bool
+		existingBucket *RegistryBucket
+		dirtyPackages  *collections.Set[string]
 
 		// Filled by discovery.
-		packageNames		*collections.Set[string]
-		directoryPackageNames	*collections.Set[string]
-		discovered		[]*discoveredPackage
+		packageNames          *collections.Set[string]
+		directoryPackageNames *collections.Set[string]
+		discovered            []*discoveredPackage
 	}
 
 	projectID, _ := b.host.GetDefaultProject(change.RequestedFile)
@@ -868,20 +868,20 @@ func (b *registryBuilder) updateIndexes(ctx context.Context, change RegistryChan
 
 			if needsFullRebuild {
 				nodeModulesTasks = append(nodeModulesTasks, &nodeModulesBucketTask{
-					entry:			nodeModulesBucket,
-					dependencyNames:	dependencies,
-					dirName:		dirName,
-					dirPath:		dirPath,
+					entry:           nodeModulesBucket,
+					dependencyNames: dependencies,
+					dirName:         dirName,
+					dirPath:         dirPath,
 				})
 			} else if canDoGranularUpdate {
 				nodeModulesTasks = append(nodeModulesTasks, &nodeModulesBucketTask{
-					entry:			nodeModulesBucket,
-					dependencyNames:	dependencies,
-					dirName:		dirName,
-					dirPath:		dirPath,
-					isUpdate:		true,
-					existingBucket:		nodeModulesBucket.Value(),
-					dirtyPackages:		dirtyPackages,
+					entry:           nodeModulesBucket,
+					dependencyNames: dependencies,
+					dirName:         dirName,
+					dirPath:         dirPath,
+					isUpdate:        true,
+					existingBucket:  nodeModulesBucket.Value(),
+					dirtyPackages:   dirtyPackages,
 				})
 			}
 		}
@@ -1012,8 +1012,8 @@ func (b *registryBuilder) updateIndexes(ctx context.Context, change RegistryChan
 
 	for _, task := range nodeModulesTasks {
 		br := &bucketBuildResult{
-			replaceBucket:	task.entry.Replace,
-			resolutionPath:	task.entry.Key(),
+			replaceBucket:  task.entry.Replace,
+			resolutionPath: task.entry.Key(),
 		}
 		allResults = append(allResults, br)
 		wg.Go(func() {
@@ -1046,8 +1046,8 @@ func (b *registryBuilder) updateIndexes(ctx context.Context, change RegistryChan
 		}
 		if shouldRebuild {
 			br := &bucketBuildResult{
-				replaceBucket:	project.Replace,
-				resolutionPath:	b.base.caseSensitivity.PathKey(program.BaseDirectory().AsPath()),
+				replaceBucket:  project.Replace,
+				resolutionPath: b.base.caseSensitivity.PathKey(program.BaseDirectory().AsPath()),
 			}
 			allResults = append(allResults, br)
 			wg.Go(func() {
@@ -1179,7 +1179,7 @@ func hasSymlinkToNodeModules(filePath tspath.PathKey, projectRootPath tspath.Pat
 			symlinkPaths.Range(func(symlinkPath tspath.RootedFilePath) bool {
 				if symlinkPath.ContainsLowercaseDirectorySequence("/node_modules/") {
 					found = true
-					return false	// stop ranging
+					return false // stop ranging
 				}
 				return true
 			})
@@ -1204,37 +1204,37 @@ func hasSymlinkToNodeModules(filePath tspath.PathKey, projectRootPath tspath.Pat
 		symlinkPaths.Range(func(symlinkPath tspath.RootedDirectoryPath) bool {
 			if symlinkPath.ContainsLowercaseDirectorySequence("/node_modules/") {
 				found = true
-				return false	// stop ranging
+				return false // stop ranging
 			}
 			return true
 		})
-		return nil, found	// stop if we found a match
+		return nil, found // stop if we found a match
 	})
 	return found
 }
 
 type failedAmbientModuleLookupSource struct {
-	mu		sync.Mutex
-	fileName	tspath.RootedFilePath
-	packageName	string
+	mu          sync.Mutex
+	fileName    tspath.RootedFilePath
+	packageName string
 }
 
 type bucketBuildResult struct {
-	replaceBucket	func(*RegistryBucket)
-	resolutionPath	tspath.PathKey
-	err		error
+	replaceBucket  func(*RegistryBucket)
+	resolutionPath tspath.PathKey
+	err            error
 
-	bucket	*RegistryBucket
+	bucket *RegistryBucket
 	// entrypoints are the resolved entrypoints from this bucket's packages,
 	// to be merged into the registry-level entrypoints map.
-	entrypoints	map[tspath.PathKey][]*module.ResolvedEntrypoint
+	entrypoints map[tspath.PathKey][]*module.ResolvedEntrypoint
 	// removedEntrypointPaths lists paths whose entrypoints should be removed from
 	// the registry-level map before merging new entrypoints. Used for granular updates.
-	removedEntrypointPaths	[]tspath.PathKey
+	removedEntrypointPaths []tspath.PathKey
 	// File path to filename and package name
-	possibleFailedAmbientModuleLookupSources	*collections.SyncMap[tspath.PathKey, *failedAmbientModuleLookupSource]
+	possibleFailedAmbientModuleLookupSources *collections.SyncMap[tspath.PathKey, *failedAmbientModuleLookupSource]
 	// Likely ambient module name
-	possibleFailedAmbientModuleLookupTargets	*collections.SyncSet[string]
+	possibleFailedAmbientModuleLookupTargets *collections.SyncSet[string]
 }
 
 func (b *registryBuilder) buildProjectBucket(
@@ -1303,7 +1303,7 @@ func (b *registryBuilder) buildProjectBucket(
 	idx := &Index[*Export]{}
 	paths := make(map[tspath.PathKey]string, len(exports))
 	for path, fileExports := range exports {
-		paths[path] = ""	// Empty string for project buckets
+		paths[path] = "" // Empty string for project buckets
 		for _, exp := range fileExports {
 			idx.insertAsWords(exp)
 		}
@@ -1360,42 +1360,42 @@ func (b *registryBuilder) computeDependenciesForNodeModulesDirectory(change Regi
 // both are stored so extraction can fall back to the @types package if the real package has no
 // TypeScript entrypoints.
 type discoveredPackage struct {
-	packageName		string
-	packageJson		*packagejson.InfoCacheEntry
-	realpath		tspath.RootedDirectoryPath
-	typesPackageJson	*packagejson.InfoCacheEntry
-	typesRealpath		tspath.RootedDirectoryPath
-	dirPath			tspath.PathKey	// bucket directory path (used as extraction context)
-	isLocal			bool		// true if realpath is within the workspace root
+	packageName      string
+	packageJson      *packagejson.InfoCacheEntry
+	realpath         tspath.RootedDirectoryPath
+	typesPackageJson *packagejson.InfoCacheEntry
+	typesRealpath    tspath.RootedDirectoryPath
+	dirPath          tspath.PathKey // bucket directory path (used as extraction context)
+	isLocal          bool           // true if realpath is within the workspace root
 }
 
 // perPackageExtractionResult holds the extraction output for one physical package.
 // Produced once per unique realpath during the extraction phase, then installed
 // into every bucket that needs it during the bucket-building phase.
 type perPackageExtractionResult struct {
-	packageFiles				map[tspath.PathKey]tspath.RootedFilePath
-	entrypoints				[]*module.ResolvedEntrypoint
-	exports					map[tspath.PathKey][]*Export
-	ambientModules				map[string][]tspath.RootedFilePath
-	statsExports				int
-	statsUsedChecker			int
-	skippedEntrypoints			int
-	isSymlinked				bool
-	failedAmbientModuleLookupSources	map[tspath.PathKey]*failedAmbientModuleLookupSource
-	failedAmbientModuleLookupTargets	*collections.Set[string]
+	packageFiles                     map[tspath.PathKey]tspath.RootedFilePath
+	entrypoints                      []*module.ResolvedEntrypoint
+	exports                          map[tspath.PathKey][]*Export
+	ambientModules                   map[string][]tspath.RootedFilePath
+	statsExports                     int
+	statsUsedChecker                 int
+	skippedEntrypoints               int
+	isSymlinked                      bool
+	failedAmbientModuleLookupSources map[tspath.PathKey]*failedAmbientModuleLookupSource
+	failedAmbientModuleLookupTargets *collections.Set[string]
 }
 
 // packageExtractionResult holds the results of extracting exports from a set of packages.
 type packageExtractionResult struct {
-	exports						map[tspath.PathKey][]*Export
-	packageFiles					map[string]map[tspath.PathKey]tspath.RootedFilePath
-	ambientModuleNames				map[string][]tspath.RootedFilePath
-	entrypoints					[][]*module.ResolvedEntrypoint
-	workspacePackages				*collections.Set[string]
-	possibleFailedAmbientModuleLookupSources	*collections.SyncMap[tspath.PathKey, *failedAmbientModuleLookupSource]
-	possibleFailedAmbientModuleLookupTargets	*collections.SyncSet[string]
-	stats						extractorStats
-	skippedEntrypointsCount				int
+	exports                                  map[tspath.PathKey][]*Export
+	packageFiles                             map[string]map[tspath.PathKey]tspath.RootedFilePath
+	ambientModuleNames                       map[string][]tspath.RootedFilePath
+	entrypoints                              [][]*module.ResolvedEntrypoint
+	workspacePackages                        *collections.Set[string]
+	possibleFailedAmbientModuleLookupSources *collections.SyncMap[tspath.PathKey, *failedAmbientModuleLookupSource]
+	possibleFailedAmbientModuleLookupTargets *collections.SyncSet[string]
+	stats                                    extractorStats
+	skippedEntrypointsCount                  int
 }
 
 // discoverBucketPackages resolves the package.json and realpath for each package name
@@ -1431,13 +1431,13 @@ func (b *registryBuilder) discoverBucketPackages(
 				caseSensitivity.PathKey(realpath.AsPath()),
 			)
 		result = append(result, &discoveredPackage{
-			packageName:		packageName,
-			packageJson:		packageJson,
-			realpath:		realpath,
-			typesPackageJson:	typesPackageJson,
-			typesRealpath:		typesRealpath,
-			dirPath:		dirPath,
-			isLocal:		isLocal,
+			packageName:      packageName,
+			packageJson:      packageJson,
+			realpath:         realpath,
+			typesPackageJson: typesPackageJson,
+			typesRealpath:    typesRealpath,
+			dirPath:          dirPath,
+			isLocal:          isLocal,
 		})
 	}
 	return result
@@ -1477,13 +1477,13 @@ func (b *registryBuilder) extractPackage(
 	}
 
 	result := &perPackageExtractionResult{
-		packageFiles:				make(map[tspath.PathKey]tspath.RootedFilePath),
-		entrypoints:				packageEntrypoints,
-		exports:				make(map[tspath.PathKey][]*Export),
-		ambientModules:				make(map[string][]tspath.RootedFilePath),
-		skippedEntrypoints:			skippedEntrypoints,
-		failedAmbientModuleLookupSources:	make(map[tspath.PathKey]*failedAmbientModuleLookupSource),
-		failedAmbientModuleLookupTargets:	&collections.Set[string]{},
+		packageFiles:                     make(map[tspath.PathKey]tspath.RootedFilePath),
+		entrypoints:                      packageEntrypoints,
+		exports:                          make(map[tspath.PathKey][]*Export),
+		ambientModules:                   make(map[string][]tspath.RootedFilePath),
+		skippedEntrypoints:               skippedEntrypoints,
+		failedAmbientModuleLookupSources: make(map[tspath.PathKey]*failedAmbientModuleLookupSource),
+		failedAmbientModuleLookupTargets: &collections.Set[string]{},
 	}
 
 	// Resolve entrypoint source files and build the alias resolver.
@@ -1582,12 +1582,12 @@ func installExtractions(
 	extractionCache map[tspath.RootedDirectoryPath]*perPackageExtractionResult,
 ) *packageExtractionResult {
 	result := &packageExtractionResult{
-		exports:					make(map[tspath.PathKey][]*Export),
-		packageFiles:					make(map[string]map[tspath.PathKey]tspath.RootedFilePath),
-		ambientModuleNames:				make(map[string][]tspath.RootedFilePath),
-		workspacePackages:				&collections.Set[string]{},
-		possibleFailedAmbientModuleLookupSources:	&collections.SyncMap[tspath.PathKey, *failedAmbientModuleLookupSource]{},
-		possibleFailedAmbientModuleLookupTargets:	&collections.SyncSet[string]{},
+		exports:                                  make(map[tspath.PathKey][]*Export),
+		packageFiles:                             make(map[string]map[tspath.PathKey]tspath.RootedFilePath),
+		ambientModuleNames:                       make(map[string][]tspath.RootedFilePath),
+		workspacePackages:                        &collections.Set[string]{},
+		possibleFailedAmbientModuleLookupSources: &collections.SyncMap[tspath.PathKey, *failedAmbientModuleLookupSource]{},
+		possibleFailedAmbientModuleLookupTargets: &collections.SyncSet[string]{},
 	}
 
 	for _, pkg := range discovered {
@@ -1664,14 +1664,14 @@ func (b *registryBuilder) buildNodeModulesBucket(
 	}
 
 	result.bucket = &RegistryBucket{
-		Index:			&Index[*Export]{},
-		DependencyNames:	dependencies,
-		PackageFiles:		allPackageFiles,
-		AmbientModuleNames:	extraction.ambientModuleNames,
-		Paths:			paths,
+		Index:              &Index[*Export]{},
+		DependencyNames:    dependencies,
+		PackageFiles:       allPackageFiles,
+		AmbientModuleNames: extraction.ambientModuleNames,
+		Paths:              paths,
 		state: BucketState{
-			buildPreferences:		bucketBuildPreferencesFromUserPreferences(b.userPreferences),
-			recursiveSearchPackages:	recursiveSearchPackages.Clone(),
+			buildPreferences:        bucketBuildPreferencesFromUserPreferences(b.userPreferences),
+			recursiveSearchPackages: recursiveSearchPackages.Clone(),
 		},
 	}
 	result.entrypoints = make(map[tspath.PathKey][]*module.ResolvedEntrypoint, len(extraction.exports))
@@ -1809,14 +1809,14 @@ func (b *registryBuilder) updateNodeModulesBucket(
 	}
 
 	result.bucket = &RegistryBucket{
-		Index:			newIndex,
-		DependencyNames:	existingBucket.DependencyNames,
-		PackageFiles:		newPackageFiles,
-		AmbientModuleNames:	newAmbientModuleNames,
-		Paths:			newPaths,
+		Index:              newIndex,
+		DependencyNames:    existingBucket.DependencyNames,
+		PackageFiles:       newPackageFiles,
+		AmbientModuleNames: newAmbientModuleNames,
+		Paths:              newPaths,
 		state: BucketState{
-			buildPreferences:		bucketBuildPreferencesFromUserPreferences(b.userPreferences),
-			recursiveSearchPackages:	recursiveSearchPackages.Clone(),
+			buildPreferences:        bucketBuildPreferencesFromUserPreferences(b.userPreferences),
+			recursiveSearchPackages: recursiveSearchPackages.Clone(),
 		},
 	}
 	result.entrypoints = newEntrypoints

@@ -10,18 +10,18 @@ import (
 type SymbolAccessibility int32
 
 const (
-	SymbolAccessibilityAccessible	SymbolAccessibility	= iota
+	SymbolAccessibilityAccessible SymbolAccessibility = iota
 	SymbolAccessibilityNotAccessible
 	SymbolAccessibilityCannotBeNamed
 	SymbolAccessibilityNotResolved
 )
 
 type SymbolAccessibilityResult struct {
-	Accessibility		SymbolAccessibility
-	AliasesToMakeVisible	[]*ast.Node	// aliases that need to have this symbol visible
-	ErrorSymbolName		string		// Optional - symbol name that results in error
-	ErrorNode		*ast.Node	// Optional - node that results in error
-	ErrorModuleName		string		// Optional - If the symbol is not visible from module, module's name
+	Accessibility        SymbolAccessibility
+	AliasesToMakeVisible []*ast.Node // aliases that need to have this symbol visible
+	ErrorSymbolName      string      // Optional - symbol name that results in error
+	ErrorNode            *ast.Node   // Optional - node that results in error
+	ErrorModuleName      string      // Optional - If the symbol is not visible from module, module's name
 }
 
 /**
@@ -34,7 +34,7 @@ type TypeReferenceSerializationKind int32
 const (
 	// The TypeReferenceNode could not be resolved.
 	// The type name should be emitted using a safe fallback.
-	TypeReferenceSerializationKindUnknown	= iota
+	TypeReferenceSerializationKindUnknown = iota
 
 	// The TypeReferenceNode resolves to a type with a constructor
 	// function that can be reached at runtime (e.g. a `class`
@@ -92,12 +92,12 @@ type EmitResolver interface {
 	// JSX Emit
 	GetJsxFactoryEntity(location *ast.Node) *ast.Node
 	GetJsxFragmentFactoryEntity(location *ast.Node) *ast.Node
-	SetReferencedImportDeclaration(node *ast.IdentifierNode, ref *ast.Declaration)	// for overriding the reference resolver behavior for generated identifiers
+	SetReferencedImportDeclaration(node *ast.IdentifierNode, ref *ast.Declaration) // for overriding the reference resolver behavior for generated identifiers
 
 	// declaration emit checker functionality projections
 	PrecalculateDeclarationEmitVisibility(file *ast.SourceFile)
 	IsSymbolAccessible(symbol *ast.Symbol, enclosingDeclaration *ast.Node, meaning ast.SymbolFlags, shouldComputeAliasToMarkVisible bool) SymbolAccessibilityResult
-	IsEntityNameVisible(entityName *ast.Node, enclosingDeclaration *ast.Node) SymbolAccessibilityResult	// previously SymbolVisibilityResult in strada - ErrorModuleName never set
+	IsEntityNameVisible(entityName *ast.Node, enclosingDeclaration *ast.Node) SymbolAccessibilityResult // previously SymbolVisibilityResult in strada - ErrorModuleName never set
 	IsExpandoFunctionDeclaration(node *ast.Node) bool
 	IsExpandoFunctionDeclarationUnsafe(node *ast.Node) bool
 	IsLiteralConstDeclaration(node *ast.Node) bool

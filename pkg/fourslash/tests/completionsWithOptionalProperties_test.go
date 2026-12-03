@@ -26,19 +26,19 @@ foo({
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"world?",
-					InsertText:	new("world"),
-					FilterText:	new("world"),
-					Kind:		new(lsproto.CompletionItemKindField),
-					SortText:	new(string(ls.SortTextOptionalMember)),
+					Label:      "world?",
+					InsertText: new("world"),
+					FilterText: new("world"),
+					Kind:       new(lsproto.CompletionItemKindField),
+					SortText:   new(string(ls.SortTextOptionalMember)),
 				},
 			},
 		},

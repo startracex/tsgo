@@ -30,9 +30,9 @@ function example() {
 func TestOrganizeImportsUnicodeReferenceBoundaries(t *testing.T) {
 	t.Parallel()
 	for _, tt := range []struct {
-		name	string
-		use	string
-		used	bool
+		name string
+		use  string
+		used bool
 	}{
 		{name: "following nonidentifier", use: "obj¬;", used: true},
 		{name: "preceding nonidentifier", use: "¬obj;", used: true},

@@ -16,17 +16,17 @@ import (
 
 type ImplementationParams struct {
 	// The text document.
-	TextDocument	TextDocumentIdentifier	`json:"textDocument" lsp:"required"`
+	TextDocument TextDocumentIdentifier `json:"textDocument" lsp:"required"`
 
 	// The position inside the text document.
-	Position	Position	`json:"position" lsp:"required"`
+	Position Position `json:"position" lsp:"required"`
 
 	// An optional token that a server can use to report work done progress.
-	WorkDoneToken	*IntegerOrString	`json:"workDoneToken,omitzero"`
+	WorkDoneToken *IntegerOrString `json:"workDoneToken,omitzero"`
 
 	// An optional token that a server can use to report partial results (e.g. streaming) to
 	// the client.
-	PartialResultToken	*IntegerOrString	`json:"partialResultToken,omitzero"`
+	PartialResultToken *IntegerOrString `json:"partialResultToken,omitzero"`
 }
 
 func (s *ImplementationParams) TextDocumentURI() DocumentUri {
@@ -46,9 +46,9 @@ func (s *ImplementationParams) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Represents a location inside a resource, such as a line
 // inside a text file.
 type Location struct {
-	Uri	DocumentUri	`json:"uri" lsp:"required"`
+	Uri DocumentUri `json:"uri" lsp:"required"`
 
-	Range	Range	`json:"range" lsp:"required"`
+	Range Range `json:"range" lsp:"required"`
 }
 
 func (s Location) GetLocation() Location {
@@ -64,13 +64,13 @@ func (s *Location) UnmarshalJSONFrom(dec *json.Decoder) error {
 type ImplementationRegistrationOptions struct {
 	// A document selector to identify the scope of the registration. If set to null
 	// the document selector provided on the client side will be used.
-	DocumentSelector	DocumentSelectorOrNull	`json:"documentSelector" lsp:"required"`
+	DocumentSelector DocumentSelectorOrNull `json:"documentSelector" lsp:"required"`
 
-	WorkDoneProgress	*bool	`json:"workDoneProgress,omitzero"`
+	WorkDoneProgress *bool `json:"workDoneProgress,omitzero"`
 
 	// The id used to register the request. The id can be used to deregister
 	// the request again. See also Registration#id.
-	Id	*string	`json:"id,omitzero"`
+	Id *string `json:"id,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*ImplementationRegistrationOptions)(nil)
@@ -81,17 +81,17 @@ func (s *ImplementationRegistrationOptions) UnmarshalJSONFrom(dec *json.Decoder)
 
 type TypeDefinitionParams struct {
 	// The text document.
-	TextDocument	TextDocumentIdentifier	`json:"textDocument" lsp:"required"`
+	TextDocument TextDocumentIdentifier `json:"textDocument" lsp:"required"`
 
 	// The position inside the text document.
-	Position	Position	`json:"position" lsp:"required"`
+	Position Position `json:"position" lsp:"required"`
 
 	// An optional token that a server can use to report work done progress.
-	WorkDoneToken	*IntegerOrString	`json:"workDoneToken,omitzero"`
+	WorkDoneToken *IntegerOrString `json:"workDoneToken,omitzero"`
 
 	// An optional token that a server can use to report partial results (e.g. streaming) to
 	// the client.
-	PartialResultToken	*IntegerOrString	`json:"partialResultToken,omitzero"`
+	PartialResultToken *IntegerOrString `json:"partialResultToken,omitzero"`
 }
 
 func (s *TypeDefinitionParams) TextDocumentURI() DocumentUri {
@@ -111,13 +111,13 @@ func (s *TypeDefinitionParams) UnmarshalJSONFrom(dec *json.Decoder) error {
 type TypeDefinitionRegistrationOptions struct {
 	// A document selector to identify the scope of the registration. If set to null
 	// the document selector provided on the client side will be used.
-	DocumentSelector	DocumentSelectorOrNull	`json:"documentSelector" lsp:"required"`
+	DocumentSelector DocumentSelectorOrNull `json:"documentSelector" lsp:"required"`
 
-	WorkDoneProgress	*bool	`json:"workDoneProgress,omitzero"`
+	WorkDoneProgress *bool `json:"workDoneProgress,omitzero"`
 
 	// The id used to register the request. The id can be used to deregister
 	// the request again. See also Registration#id.
-	Id	*string	`json:"id,omitzero"`
+	Id *string `json:"id,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*TypeDefinitionRegistrationOptions)(nil)
@@ -129,11 +129,11 @@ func (s *TypeDefinitionRegistrationOptions) UnmarshalJSONFrom(dec *json.Decoder)
 // A workspace folder inside a client.
 type WorkspaceFolder struct {
 	// The associated URI for this workspace folder.
-	Uri	URI	`json:"uri" lsp:"required"`
+	Uri URI `json:"uri" lsp:"required"`
 
 	// The name of the workspace folder. Used to refer to this
 	// workspace folder in the user interface.
-	Name	string	`json:"name" lsp:"required"`
+	Name string `json:"name" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*WorkspaceFolder)(nil)
@@ -168,14 +168,14 @@ func (s *ConfigurationParams) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Parameters for a DocumentColorRequest.
 type DocumentColorParams struct {
 	// An optional token that a server can use to report work done progress.
-	WorkDoneToken	*IntegerOrString	`json:"workDoneToken,omitzero"`
+	WorkDoneToken *IntegerOrString `json:"workDoneToken,omitzero"`
 
 	// An optional token that a server can use to report partial results (e.g. streaming) to
 	// the client.
-	PartialResultToken	*IntegerOrString	`json:"partialResultToken,omitzero"`
+	PartialResultToken *IntegerOrString `json:"partialResultToken,omitzero"`
 
 	// The text document.
-	TextDocument	TextDocumentIdentifier	`json:"textDocument" lsp:"required"`
+	TextDocument TextDocumentIdentifier `json:"textDocument" lsp:"required"`
 }
 
 func (s *DocumentColorParams) TextDocumentURI() DocumentUri {
@@ -191,10 +191,10 @@ func (s *DocumentColorParams) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Represents a color range from a document.
 type ColorInformation struct {
 	// The range in the document where this color appears.
-	Range	Range	`json:"range" lsp:"required"`
+	Range Range `json:"range" lsp:"required"`
 
 	// The actual color value for this color range.
-	Color	Color	`json:"color" lsp:"required"`
+	Color Color `json:"color" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*ColorInformation)(nil)
@@ -206,13 +206,13 @@ func (s *ColorInformation) UnmarshalJSONFrom(dec *json.Decoder) error {
 type DocumentColorRegistrationOptions struct {
 	// A document selector to identify the scope of the registration. If set to null
 	// the document selector provided on the client side will be used.
-	DocumentSelector	DocumentSelectorOrNull	`json:"documentSelector" lsp:"required"`
+	DocumentSelector DocumentSelectorOrNull `json:"documentSelector" lsp:"required"`
 
-	WorkDoneProgress	*bool	`json:"workDoneProgress,omitzero"`
+	WorkDoneProgress *bool `json:"workDoneProgress,omitzero"`
 
 	// The id used to register the request. The id can be used to deregister
 	// the request again. See also Registration#id.
-	Id	*string	`json:"id,omitzero"`
+	Id *string `json:"id,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*DocumentColorRegistrationOptions)(nil)
@@ -224,20 +224,20 @@ func (s *DocumentColorRegistrationOptions) UnmarshalJSONFrom(dec *json.Decoder) 
 // Parameters for a ColorPresentationRequest.
 type ColorPresentationParams struct {
 	// An optional token that a server can use to report work done progress.
-	WorkDoneToken	*IntegerOrString	`json:"workDoneToken,omitzero"`
+	WorkDoneToken *IntegerOrString `json:"workDoneToken,omitzero"`
 
 	// An optional token that a server can use to report partial results (e.g. streaming) to
 	// the client.
-	PartialResultToken	*IntegerOrString	`json:"partialResultToken,omitzero"`
+	PartialResultToken *IntegerOrString `json:"partialResultToken,omitzero"`
 
 	// The text document.
-	TextDocument	TextDocumentIdentifier	`json:"textDocument" lsp:"required"`
+	TextDocument TextDocumentIdentifier `json:"textDocument" lsp:"required"`
 
 	// The color to request presentations for.
-	Color	Color	`json:"color" lsp:"required"`
+	Color Color `json:"color" lsp:"required"`
 
 	// The range where the color would be inserted. Serves as a context.
-	Range	Range	`json:"range" lsp:"required"`
+	Range Range `json:"range" lsp:"required"`
 }
 
 func (s *ColorPresentationParams) TextDocumentURI() DocumentUri {
@@ -254,16 +254,16 @@ type ColorPresentation struct {
 	// The label of this color presentation. It will be shown on the color
 	// picker header. By default this is also the text that is inserted when selecting
 	// this color presentation.
-	Label	string	`json:"label" lsp:"required"`
+	Label string `json:"label" lsp:"required"`
 
 	// An edit which is applied to a document when selecting
 	// this presentation for the color. When `falsy` the label
 	// is used.
-	TextEdit	*TextEdit	`json:"textEdit,omitzero"`
+	TextEdit *TextEdit `json:"textEdit,omitzero"`
 
 	// An optional array of additional edits that are applied when
 	// selecting this color presentation. Edits must not overlap with the main edit nor with themselves.
-	AdditionalTextEdits	*[]*TextEdit	`json:"additionalTextEdits,omitzero"`
+	AdditionalTextEdits *[]*TextEdit `json:"additionalTextEdits,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*ColorPresentation)(nil)
@@ -275,14 +275,14 @@ func (s *ColorPresentation) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Parameters for a FoldingRangeRequest.
 type FoldingRangeParams struct {
 	// An optional token that a server can use to report work done progress.
-	WorkDoneToken	*IntegerOrString	`json:"workDoneToken,omitzero"`
+	WorkDoneToken *IntegerOrString `json:"workDoneToken,omitzero"`
 
 	// An optional token that a server can use to report partial results (e.g. streaming) to
 	// the client.
-	PartialResultToken	*IntegerOrString	`json:"partialResultToken,omitzero"`
+	PartialResultToken *IntegerOrString `json:"partialResultToken,omitzero"`
 
 	// The text document.
-	TextDocument	TextDocumentIdentifier	`json:"textDocument" lsp:"required"`
+	TextDocument TextDocumentIdentifier `json:"textDocument" lsp:"required"`
 }
 
 func (s *FoldingRangeParams) TextDocumentURI() DocumentUri {
@@ -300,29 +300,29 @@ func (s *FoldingRangeParams) UnmarshalJSONFrom(dec *json.Decoder) error {
 type FoldingRange struct {
 	// The zero-based start line of the range to fold. The folded area starts after the line's last character.
 	// To be valid, the end must be zero or larger and smaller than the number of lines in the document.
-	StartLine	uint32	`json:"startLine" lsp:"required"`
+	StartLine uint32 `json:"startLine" lsp:"required"`
 
 	// The zero-based character offset from where the folded range starts. If not defined, defaults to the length of the start line.
-	StartCharacter	*uint32	`json:"startCharacter,omitzero"`
+	StartCharacter *uint32 `json:"startCharacter,omitzero"`
 
 	// The zero-based end line of the range to fold. The folded area ends with the line's last character.
 	// To be valid, the end must be zero or larger and smaller than the number of lines in the document.
-	EndLine	uint32	`json:"endLine" lsp:"required"`
+	EndLine uint32 `json:"endLine" lsp:"required"`
 
 	// The zero-based character offset before the folded range ends. If not defined, defaults to the length of the end line.
-	EndCharacter	*uint32	`json:"endCharacter,omitzero"`
+	EndCharacter *uint32 `json:"endCharacter,omitzero"`
 
 	// Describes the kind of the folding range such as 'comment' or 'region'. The kind
 	// is used to categorize folding ranges and used by commands like 'Fold all comments'.
 	// See FoldingRangeKind for an enumeration of standardized kinds.
-	Kind	*FoldingRangeKind	`json:"kind,omitzero"`
+	Kind *FoldingRangeKind `json:"kind,omitzero"`
 
 	// The text that the client should show when the specified range is
 	// collapsed. If not defined or not supported by the client, a default
 	// will be chosen by the client.
 	//
 	// Since: 3.17.0
-	CollapsedText	*string	`json:"collapsedText,omitzero"`
+	CollapsedText *string `json:"collapsedText,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*FoldingRange)(nil)
@@ -334,13 +334,13 @@ func (s *FoldingRange) UnmarshalJSONFrom(dec *json.Decoder) error {
 type FoldingRangeRegistrationOptions struct {
 	// A document selector to identify the scope of the registration. If set to null
 	// the document selector provided on the client side will be used.
-	DocumentSelector	DocumentSelectorOrNull	`json:"documentSelector" lsp:"required"`
+	DocumentSelector DocumentSelectorOrNull `json:"documentSelector" lsp:"required"`
 
-	WorkDoneProgress	*bool	`json:"workDoneProgress,omitzero"`
+	WorkDoneProgress *bool `json:"workDoneProgress,omitzero"`
 
 	// The id used to register the request. The id can be used to deregister
 	// the request again. See also Registration#id.
-	Id	*string	`json:"id,omitzero"`
+	Id *string `json:"id,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*FoldingRangeRegistrationOptions)(nil)
@@ -351,17 +351,17 @@ func (s *FoldingRangeRegistrationOptions) UnmarshalJSONFrom(dec *json.Decoder) e
 
 type DeclarationParams struct {
 	// The text document.
-	TextDocument	TextDocumentIdentifier	`json:"textDocument" lsp:"required"`
+	TextDocument TextDocumentIdentifier `json:"textDocument" lsp:"required"`
 
 	// The position inside the text document.
-	Position	Position	`json:"position" lsp:"required"`
+	Position Position `json:"position" lsp:"required"`
 
 	// An optional token that a server can use to report work done progress.
-	WorkDoneToken	*IntegerOrString	`json:"workDoneToken,omitzero"`
+	WorkDoneToken *IntegerOrString `json:"workDoneToken,omitzero"`
 
 	// An optional token that a server can use to report partial results (e.g. streaming) to
 	// the client.
-	PartialResultToken	*IntegerOrString	`json:"partialResultToken,omitzero"`
+	PartialResultToken *IntegerOrString `json:"partialResultToken,omitzero"`
 }
 
 func (s *DeclarationParams) TextDocumentURI() DocumentUri {
@@ -379,15 +379,15 @@ func (s *DeclarationParams) UnmarshalJSONFrom(dec *json.Decoder) error {
 }
 
 type DeclarationRegistrationOptions struct {
-	WorkDoneProgress	*bool	`json:"workDoneProgress,omitzero"`
+	WorkDoneProgress *bool `json:"workDoneProgress,omitzero"`
 
 	// A document selector to identify the scope of the registration. If set to null
 	// the document selector provided on the client side will be used.
-	DocumentSelector	DocumentSelectorOrNull	`json:"documentSelector" lsp:"required"`
+	DocumentSelector DocumentSelectorOrNull `json:"documentSelector" lsp:"required"`
 
 	// The id used to register the request. The id can be used to deregister
 	// the request again. See also Registration#id.
-	Id	*string	`json:"id,omitzero"`
+	Id *string `json:"id,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*DeclarationRegistrationOptions)(nil)
@@ -399,17 +399,17 @@ func (s *DeclarationRegistrationOptions) UnmarshalJSONFrom(dec *json.Decoder) er
 // A parameter literal used in selection range requests.
 type SelectionRangeParams struct {
 	// An optional token that a server can use to report work done progress.
-	WorkDoneToken	*IntegerOrString	`json:"workDoneToken,omitzero"`
+	WorkDoneToken *IntegerOrString `json:"workDoneToken,omitzero"`
 
 	// An optional token that a server can use to report partial results (e.g. streaming) to
 	// the client.
-	PartialResultToken	*IntegerOrString	`json:"partialResultToken,omitzero"`
+	PartialResultToken *IntegerOrString `json:"partialResultToken,omitzero"`
 
 	// The text document.
-	TextDocument	TextDocumentIdentifier	`json:"textDocument" lsp:"required"`
+	TextDocument TextDocumentIdentifier `json:"textDocument" lsp:"required"`
 
 	// The positions inside the text document.
-	Positions	[]Position	`json:"positions" lsp:"required"`
+	Positions []Position `json:"positions" lsp:"required"`
 }
 
 func (s *SelectionRangeParams) TextDocumentURI() DocumentUri {
@@ -426,10 +426,10 @@ func (s *SelectionRangeParams) UnmarshalJSONFrom(dec *json.Decoder) error {
 // may have a parent selection range that contains it.
 type SelectionRange struct {
 	// The range of this selection range.
-	Range	Range	`json:"range" lsp:"required"`
+	Range Range `json:"range" lsp:"required"`
 
 	// The parent selection range containing this range. Therefore `parent.range` must contain `this.range`.
-	Parent	*SelectionRange	`json:"parent,omitzero"`
+	Parent *SelectionRange `json:"parent,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*SelectionRange)(nil)
@@ -439,15 +439,15 @@ func (s *SelectionRange) UnmarshalJSONFrom(dec *json.Decoder) error {
 }
 
 type SelectionRangeRegistrationOptions struct {
-	WorkDoneProgress	*bool	`json:"workDoneProgress,omitzero"`
+	WorkDoneProgress *bool `json:"workDoneProgress,omitzero"`
 
 	// A document selector to identify the scope of the registration. If set to null
 	// the document selector provided on the client side will be used.
-	DocumentSelector	DocumentSelectorOrNull	`json:"documentSelector" lsp:"required"`
+	DocumentSelector DocumentSelectorOrNull `json:"documentSelector" lsp:"required"`
 
 	// The id used to register the request. The id can be used to deregister
 	// the request again. See also Registration#id.
-	Id	*string	`json:"id,omitzero"`
+	Id *string `json:"id,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*SelectionRangeRegistrationOptions)(nil)
@@ -483,13 +483,13 @@ func (s *WorkDoneProgressCancelParams) UnmarshalJSONFrom(dec *json.Decoder) erro
 // Since: 3.16.0
 type CallHierarchyPrepareParams struct {
 	// The text document.
-	TextDocument	TextDocumentIdentifier	`json:"textDocument" lsp:"required"`
+	TextDocument TextDocumentIdentifier `json:"textDocument" lsp:"required"`
 
 	// The position inside the text document.
-	Position	Position	`json:"position" lsp:"required"`
+	Position Position `json:"position" lsp:"required"`
 
 	// An optional token that a server can use to report work done progress.
-	WorkDoneToken	*IntegerOrString	`json:"workDoneToken,omitzero"`
+	WorkDoneToken *IntegerOrString `json:"workDoneToken,omitzero"`
 }
 
 func (s *CallHierarchyPrepareParams) TextDocumentURI() DocumentUri {
@@ -512,36 +512,36 @@ func (s *CallHierarchyPrepareParams) UnmarshalJSONFrom(dec *json.Decoder) error 
 // Since: 3.16.0
 type CallHierarchyItem struct {
 	// The name of this item.
-	Name	string	`json:"name" lsp:"required"`
+	Name string `json:"name" lsp:"required"`
 
 	// The kind of this item.
-	Kind	SymbolKind	`json:"kind" lsp:"required"`
+	Kind SymbolKind `json:"kind" lsp:"required"`
 
 	// Tags for this item.
-	Tags	*[]SymbolTag	`json:"tags,omitzero"`
+	Tags *[]SymbolTag `json:"tags,omitzero"`
 
 	// More detail for this item, e.g. the signature of a function.
-	Detail	*string	`json:"detail,omitzero"`
+	Detail *string `json:"detail,omitzero"`
 
 	// The resource identifier of this item.
-	Uri	DocumentUri	`json:"uri" lsp:"required"`
+	Uri DocumentUri `json:"uri" lsp:"required"`
 
 	// The range enclosing this symbol not including leading/trailing whitespace but everything else, e.g. comments and code.
-	Range	Range	`json:"range" lsp:"required"`
+	Range Range `json:"range" lsp:"required"`
 
 	// The range that should be selected and revealed when this symbol is being picked, e.g. the name of a function.
 	// Must be contained by the `range`.
-	SelectionRange	Range	`json:"selectionRange" lsp:"required"`
+	SelectionRange Range `json:"selectionRange" lsp:"required"`
 
 	// A data entry field that is preserved between a call hierarchy prepare and
 	// incoming calls or outgoing calls requests.
-	Data	*CallHierarchyItemData	`json:"data,omitzero"`
+	Data *CallHierarchyItemData `json:"data,omitzero"`
 }
 
 func (s CallHierarchyItem) GetLocation() Location {
 	return Location{
-		Uri:	s.Uri,
-		Range:	s.Range,
+		Uri:   s.Uri,
+		Range: s.Range,
 	}
 }
 
@@ -557,13 +557,13 @@ func (s *CallHierarchyItem) UnmarshalJSONFrom(dec *json.Decoder) error {
 type CallHierarchyRegistrationOptions struct {
 	// A document selector to identify the scope of the registration. If set to null
 	// the document selector provided on the client side will be used.
-	DocumentSelector	DocumentSelectorOrNull	`json:"documentSelector" lsp:"required"`
+	DocumentSelector DocumentSelectorOrNull `json:"documentSelector" lsp:"required"`
 
-	WorkDoneProgress	*bool	`json:"workDoneProgress,omitzero"`
+	WorkDoneProgress *bool `json:"workDoneProgress,omitzero"`
 
 	// The id used to register the request. The id can be used to deregister
 	// the request again. See also Registration#id.
-	Id	*string	`json:"id,omitzero"`
+	Id *string `json:"id,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*CallHierarchyRegistrationOptions)(nil)
@@ -577,13 +577,13 @@ func (s *CallHierarchyRegistrationOptions) UnmarshalJSONFrom(dec *json.Decoder) 
 // Since: 3.16.0
 type CallHierarchyIncomingCallsParams struct {
 	// An optional token that a server can use to report work done progress.
-	WorkDoneToken	*IntegerOrString	`json:"workDoneToken,omitzero"`
+	WorkDoneToken *IntegerOrString `json:"workDoneToken,omitzero"`
 
 	// An optional token that a server can use to report partial results (e.g. streaming) to
 	// the client.
-	PartialResultToken	*IntegerOrString	`json:"partialResultToken,omitzero"`
+	PartialResultToken *IntegerOrString `json:"partialResultToken,omitzero"`
 
-	Item	*CallHierarchyItem	`json:"item" lsp:"required"`
+	Item *CallHierarchyItem `json:"item" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*CallHierarchyIncomingCallsParams)(nil)
@@ -597,11 +597,11 @@ func (s *CallHierarchyIncomingCallsParams) UnmarshalJSONFrom(dec *json.Decoder) 
 // Since: 3.16.0
 type CallHierarchyIncomingCall struct {
 	// The item that makes the call.
-	From	*CallHierarchyItem	`json:"from" lsp:"required"`
+	From *CallHierarchyItem `json:"from" lsp:"required"`
 
 	// The ranges at which the calls appear. This is relative to the caller
 	// denoted by `this.from`.
-	FromRanges	[]Range	`json:"fromRanges" lsp:"required"`
+	FromRanges []Range `json:"fromRanges" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*CallHierarchyIncomingCall)(nil)
@@ -615,13 +615,13 @@ func (s *CallHierarchyIncomingCall) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Since: 3.16.0
 type CallHierarchyOutgoingCallsParams struct {
 	// An optional token that a server can use to report work done progress.
-	WorkDoneToken	*IntegerOrString	`json:"workDoneToken,omitzero"`
+	WorkDoneToken *IntegerOrString `json:"workDoneToken,omitzero"`
 
 	// An optional token that a server can use to report partial results (e.g. streaming) to
 	// the client.
-	PartialResultToken	*IntegerOrString	`json:"partialResultToken,omitzero"`
+	PartialResultToken *IntegerOrString `json:"partialResultToken,omitzero"`
 
-	Item	*CallHierarchyItem	`json:"item" lsp:"required"`
+	Item *CallHierarchyItem `json:"item" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*CallHierarchyOutgoingCallsParams)(nil)
@@ -635,12 +635,12 @@ func (s *CallHierarchyOutgoingCallsParams) UnmarshalJSONFrom(dec *json.Decoder) 
 // Since: 3.16.0
 type CallHierarchyOutgoingCall struct {
 	// The item that is called.
-	To	*CallHierarchyItem	`json:"to" lsp:"required"`
+	To *CallHierarchyItem `json:"to" lsp:"required"`
 
 	// The range at which this item is called. This is the range relative to the caller, e.g the item
 	// passed to `provideCallHierarchyOutgoingCalls`
 	// and not `this.to`.
-	FromRanges	[]Range	`json:"fromRanges" lsp:"required"`
+	FromRanges []Range `json:"fromRanges" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*CallHierarchyOutgoingCall)(nil)
@@ -652,14 +652,14 @@ func (s *CallHierarchyOutgoingCall) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Since: 3.16.0
 type SemanticTokensParams struct {
 	// An optional token that a server can use to report work done progress.
-	WorkDoneToken	*IntegerOrString	`json:"workDoneToken,omitzero"`
+	WorkDoneToken *IntegerOrString `json:"workDoneToken,omitzero"`
 
 	// An optional token that a server can use to report partial results (e.g. streaming) to
 	// the client.
-	PartialResultToken	*IntegerOrString	`json:"partialResultToken,omitzero"`
+	PartialResultToken *IntegerOrString `json:"partialResultToken,omitzero"`
 
 	// The text document.
-	TextDocument	TextDocumentIdentifier	`json:"textDocument" lsp:"required"`
+	TextDocument TextDocumentIdentifier `json:"textDocument" lsp:"required"`
 }
 
 func (s *SemanticTokensParams) TextDocumentURI() DocumentUri {
@@ -678,10 +678,10 @@ type SemanticTokens struct {
 	// the client will include the result id in the next semantic token request.
 	// A server can then instead of computing all semantic tokens again simply
 	// send a delta.
-	ResultId	*string	`json:"resultId,omitzero"`
+	ResultId *string `json:"resultId,omitzero"`
 
 	// The actual tokens.
-	Data	[]uint32	`json:"data" lsp:"required"`
+	Data []uint32 `json:"data" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*SemanticTokens)(nil)
@@ -705,23 +705,23 @@ func (s *SemanticTokensPartialResult) UnmarshalJSONFrom(dec *json.Decoder) error
 type SemanticTokensRegistrationOptions struct {
 	// A document selector to identify the scope of the registration. If set to null
 	// the document selector provided on the client side will be used.
-	DocumentSelector	DocumentSelectorOrNull	`json:"documentSelector" lsp:"required"`
+	DocumentSelector DocumentSelectorOrNull `json:"documentSelector" lsp:"required"`
 
-	WorkDoneProgress	*bool	`json:"workDoneProgress,omitzero"`
+	WorkDoneProgress *bool `json:"workDoneProgress,omitzero"`
 
 	// The legend used by the server
-	Legend	*SemanticTokensLegend	`json:"legend" lsp:"required"`
+	Legend *SemanticTokensLegend `json:"legend" lsp:"required"`
 
 	// Server supports providing semantic tokens for a specific range
 	// of a document.
-	Range	*BooleanOrEmptyObject	`json:"range,omitzero"`
+	Range *BooleanOrEmptyObject `json:"range,omitzero"`
 
 	// Server supports providing semantic tokens for a full document.
-	Full	*BooleanOrSemanticTokensFullDelta	`json:"full,omitzero"`
+	Full *BooleanOrSemanticTokensFullDelta `json:"full,omitzero"`
 
 	// The id used to register the request. The id can be used to deregister
 	// the request again. See also Registration#id.
-	Id	*string	`json:"id,omitzero"`
+	Id *string `json:"id,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*SemanticTokensRegistrationOptions)(nil)
@@ -733,18 +733,18 @@ func (s *SemanticTokensRegistrationOptions) UnmarshalJSONFrom(dec *json.Decoder)
 // Since: 3.16.0
 type SemanticTokensDeltaParams struct {
 	// An optional token that a server can use to report work done progress.
-	WorkDoneToken	*IntegerOrString	`json:"workDoneToken,omitzero"`
+	WorkDoneToken *IntegerOrString `json:"workDoneToken,omitzero"`
 
 	// An optional token that a server can use to report partial results (e.g. streaming) to
 	// the client.
-	PartialResultToken	*IntegerOrString	`json:"partialResultToken,omitzero"`
+	PartialResultToken *IntegerOrString `json:"partialResultToken,omitzero"`
 
 	// The text document.
-	TextDocument	TextDocumentIdentifier	`json:"textDocument" lsp:"required"`
+	TextDocument TextDocumentIdentifier `json:"textDocument" lsp:"required"`
 
 	// The result id of a previous response. The result Id can either point to a full response
 	// or a delta response depending on what was received last.
-	PreviousResultId	string	`json:"previousResultId" lsp:"required"`
+	PreviousResultId string `json:"previousResultId" lsp:"required"`
 }
 
 func (s *SemanticTokensDeltaParams) TextDocumentURI() DocumentUri {
@@ -759,10 +759,10 @@ func (s *SemanticTokensDeltaParams) UnmarshalJSONFrom(dec *json.Decoder) error {
 
 // Since: 3.16.0
 type SemanticTokensDelta struct {
-	ResultId	*string	`json:"resultId,omitzero"`
+	ResultId *string `json:"resultId,omitzero"`
 
 	// The semantic token edits to transform a previous result into a new result.
-	Edits	[]*SemanticTokensEdit	`json:"edits" lsp:"required"`
+	Edits []*SemanticTokensEdit `json:"edits" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*SemanticTokensDelta)(nil)
@@ -785,17 +785,17 @@ func (s *SemanticTokensDeltaPartialResult) UnmarshalJSONFrom(dec *json.Decoder) 
 // Since: 3.16.0
 type SemanticTokensRangeParams struct {
 	// An optional token that a server can use to report work done progress.
-	WorkDoneToken	*IntegerOrString	`json:"workDoneToken,omitzero"`
+	WorkDoneToken *IntegerOrString `json:"workDoneToken,omitzero"`
 
 	// An optional token that a server can use to report partial results (e.g. streaming) to
 	// the client.
-	PartialResultToken	*IntegerOrString	`json:"partialResultToken,omitzero"`
+	PartialResultToken *IntegerOrString `json:"partialResultToken,omitzero"`
 
 	// The text document.
-	TextDocument	TextDocumentIdentifier	`json:"textDocument" lsp:"required"`
+	TextDocument TextDocumentIdentifier `json:"textDocument" lsp:"required"`
 
 	// The range the semantic tokens are requested for.
-	Range	Range	`json:"range" lsp:"required"`
+	Range Range `json:"range" lsp:"required"`
 }
 
 func (s *SemanticTokensRangeParams) TextDocumentURI() DocumentUri {
@@ -813,24 +813,24 @@ func (s *SemanticTokensRangeParams) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Since: 3.16.0
 type ShowDocumentParams struct {
 	// The uri to show.
-	Uri	URI	`json:"uri" lsp:"required"`
+	Uri URI `json:"uri" lsp:"required"`
 
 	// Indicates to show the resource in an external program.
 	// To show, for example, `https://code.visualstudio.com/`
 	// in the default WEB browser set `external` to `true`.
-	External	*bool	`json:"external,omitzero"`
+	External *bool `json:"external,omitzero"`
 
 	// An optional property to indicate whether the editor
 	// showing the document should take focus or not.
 	// Clients might ignore this property if an external
 	// program is started.
-	TakeFocus	*bool	`json:"takeFocus,omitzero"`
+	TakeFocus *bool `json:"takeFocus,omitzero"`
 
 	// An optional selection range if the document is a text
 	// document. Clients might ignore the property if an
 	// external program is started or the file is not a text
 	// file.
-	Selection	*Range	`json:"selection,omitzero"`
+	Selection *Range `json:"selection,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*ShowDocumentParams)(nil)
@@ -855,13 +855,13 @@ func (s *ShowDocumentResult) UnmarshalJSONFrom(dec *json.Decoder) error {
 
 type LinkedEditingRangeParams struct {
 	// The text document.
-	TextDocument	TextDocumentIdentifier	`json:"textDocument" lsp:"required"`
+	TextDocument TextDocumentIdentifier `json:"textDocument" lsp:"required"`
 
 	// The position inside the text document.
-	Position	Position	`json:"position" lsp:"required"`
+	Position Position `json:"position" lsp:"required"`
 
 	// An optional token that a server can use to report work done progress.
-	WorkDoneToken	*IntegerOrString	`json:"workDoneToken,omitzero"`
+	WorkDoneToken *IntegerOrString `json:"workDoneToken,omitzero"`
 }
 
 func (s *LinkedEditingRangeParams) TextDocumentURI() DocumentUri {
@@ -884,12 +884,12 @@ func (s *LinkedEditingRangeParams) UnmarshalJSONFrom(dec *json.Decoder) error {
 type LinkedEditingRanges struct {
 	// A list of ranges that can be edited together. The ranges must have
 	// identical length and contain identical text content. The ranges cannot overlap.
-	Ranges	[]Range	`json:"ranges" lsp:"required"`
+	Ranges []Range `json:"ranges" lsp:"required"`
 
 	// An optional word pattern (regular expression) that describes valid contents for
 	// the given ranges. If no pattern is provided, the client configuration's word
 	// pattern will be used.
-	WordPattern	*string	`json:"wordPattern,omitzero"`
+	WordPattern *string `json:"wordPattern,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*LinkedEditingRanges)(nil)
@@ -901,13 +901,13 @@ func (s *LinkedEditingRanges) UnmarshalJSONFrom(dec *json.Decoder) error {
 type LinkedEditingRangeRegistrationOptions struct {
 	// A document selector to identify the scope of the registration. If set to null
 	// the document selector provided on the client side will be used.
-	DocumentSelector	DocumentSelectorOrNull	`json:"documentSelector" lsp:"required"`
+	DocumentSelector DocumentSelectorOrNull `json:"documentSelector" lsp:"required"`
 
-	WorkDoneProgress	*bool	`json:"workDoneProgress,omitzero"`
+	WorkDoneProgress *bool `json:"workDoneProgress,omitzero"`
 
 	// The id used to register the request. The id can be used to deregister
 	// the request again. See also Registration#id.
-	Id	*string	`json:"id,omitzero"`
+	Id *string `json:"id,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*LinkedEditingRangeRegistrationOptions)(nil)
@@ -945,7 +945,7 @@ func (s *CreateFilesParams) UnmarshalJSONFrom(dec *json.Decoder) error {
 // the client capability: `workspace.workspaceEdit.failureHandling`
 type WorkspaceEdit struct {
 	// Holds changes to existing resources.
-	Changes	*map[DocumentUri][]*TextEdit	`json:"changes,omitzero"`
+	Changes *map[DocumentUri][]*TextEdit `json:"changes,omitzero"`
 
 	// Depending on the client capability `workspace.workspaceEdit.resourceOperations` document changes
 	// are either an array of `TextDocumentEdit`s to express changes to n different text documents
@@ -957,7 +957,7 @@ type WorkspaceEdit struct {
 	//
 	// If a client neither supports `documentChanges` nor `workspace.workspaceEdit.resourceOperations` then
 	// only plain `TextEdit`s using the `changes` property are supported.
-	DocumentChanges	*[]TextDocumentEditOrCreateFileOrRenameFileOrDeleteFile	`json:"documentChanges,omitzero"`
+	DocumentChanges *[]TextDocumentEditOrCreateFileOrRenameFileOrDeleteFile `json:"documentChanges,omitzero"`
 
 	// A map of change annotations that can be referenced in `AnnotatedTextEdit`s or create, rename and
 	// delete file / folder operations.
@@ -965,7 +965,7 @@ type WorkspaceEdit struct {
 	// Whether clients honor this property depends on the client capability `workspace.changeAnnotationSupport`.
 	//
 	// Since: 3.16.0
-	ChangeAnnotations	*map[string]*ChangeAnnotation	`json:"changeAnnotations,omitzero"`
+	ChangeAnnotations *map[string]*ChangeAnnotation `json:"changeAnnotations,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*WorkspaceEdit)(nil)
@@ -1021,17 +1021,17 @@ func (s *DeleteFilesParams) UnmarshalJSONFrom(dec *json.Decoder) error {
 
 type MonikerParams struct {
 	// The text document.
-	TextDocument	TextDocumentIdentifier	`json:"textDocument" lsp:"required"`
+	TextDocument TextDocumentIdentifier `json:"textDocument" lsp:"required"`
 
 	// The position inside the text document.
-	Position	Position	`json:"position" lsp:"required"`
+	Position Position `json:"position" lsp:"required"`
 
 	// An optional token that a server can use to report work done progress.
-	WorkDoneToken	*IntegerOrString	`json:"workDoneToken,omitzero"`
+	WorkDoneToken *IntegerOrString `json:"workDoneToken,omitzero"`
 
 	// An optional token that a server can use to report partial results (e.g. streaming) to
 	// the client.
-	PartialResultToken	*IntegerOrString	`json:"partialResultToken,omitzero"`
+	PartialResultToken *IntegerOrString `json:"partialResultToken,omitzero"`
 }
 
 func (s *MonikerParams) TextDocumentURI() DocumentUri {
@@ -1053,17 +1053,17 @@ func (s *MonikerParams) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Since: 3.16.0
 type Moniker struct {
 	// The scheme of the moniker. For example tsc or .Net
-	Scheme	string	`json:"scheme" lsp:"required"`
+	Scheme string `json:"scheme" lsp:"required"`
 
 	// The identifier of the moniker. The value is opaque in LSIF however
 	// schema owners are allowed to define the structure if they want.
-	Identifier	string	`json:"identifier" lsp:"required"`
+	Identifier string `json:"identifier" lsp:"required"`
 
 	// The scope in which the moniker is unique
-	Unique	UniquenessLevel	`json:"unique" lsp:"required"`
+	Unique UniquenessLevel `json:"unique" lsp:"required"`
 
 	// The moniker kind if known.
-	Kind	*MonikerKind	`json:"kind,omitzero"`
+	Kind *MonikerKind `json:"kind,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*Moniker)(nil)
@@ -1075,9 +1075,9 @@ func (s *Moniker) UnmarshalJSONFrom(dec *json.Decoder) error {
 type MonikerRegistrationOptions struct {
 	// A document selector to identify the scope of the registration. If set to null
 	// the document selector provided on the client side will be used.
-	DocumentSelector	DocumentSelectorOrNull	`json:"documentSelector" lsp:"required"`
+	DocumentSelector DocumentSelectorOrNull `json:"documentSelector" lsp:"required"`
 
-	WorkDoneProgress	*bool	`json:"workDoneProgress,omitzero"`
+	WorkDoneProgress *bool `json:"workDoneProgress,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*MonikerRegistrationOptions)(nil)
@@ -1091,13 +1091,13 @@ func (s *MonikerRegistrationOptions) UnmarshalJSONFrom(dec *json.Decoder) error 
 // Since: 3.17.0
 type TypeHierarchyPrepareParams struct {
 	// The text document.
-	TextDocument	TextDocumentIdentifier	`json:"textDocument" lsp:"required"`
+	TextDocument TextDocumentIdentifier `json:"textDocument" lsp:"required"`
 
 	// The position inside the text document.
-	Position	Position	`json:"position" lsp:"required"`
+	Position Position `json:"position" lsp:"required"`
 
 	// An optional token that a server can use to report work done progress.
-	WorkDoneToken	*IntegerOrString	`json:"workDoneToken,omitzero"`
+	WorkDoneToken *IntegerOrString `json:"workDoneToken,omitzero"`
 }
 
 func (s *TypeHierarchyPrepareParams) TextDocumentURI() DocumentUri {
@@ -1117,40 +1117,40 @@ func (s *TypeHierarchyPrepareParams) UnmarshalJSONFrom(dec *json.Decoder) error 
 // Since: 3.17.0
 type TypeHierarchyItem struct {
 	// The name of this item.
-	Name	string	`json:"name" lsp:"required"`
+	Name string `json:"name" lsp:"required"`
 
 	// The kind of this item.
-	Kind	SymbolKind	`json:"kind" lsp:"required"`
+	Kind SymbolKind `json:"kind" lsp:"required"`
 
 	// Tags for this item.
-	Tags	*[]SymbolTag	`json:"tags,omitzero"`
+	Tags *[]SymbolTag `json:"tags,omitzero"`
 
 	// More detail for this item, e.g. the signature of a function.
-	Detail	*string	`json:"detail,omitzero"`
+	Detail *string `json:"detail,omitzero"`
 
 	// The resource identifier of this item.
-	Uri	DocumentUri	`json:"uri" lsp:"required"`
+	Uri DocumentUri `json:"uri" lsp:"required"`
 
 	// The range enclosing this symbol not including leading/trailing whitespace
 	// but everything else, e.g. comments and code.
-	Range	Range	`json:"range" lsp:"required"`
+	Range Range `json:"range" lsp:"required"`
 
 	// The range that should be selected and revealed when this symbol is being
 	// picked, e.g. the name of a function. Must be contained by the
 	// `range`.
-	SelectionRange	Range	`json:"selectionRange" lsp:"required"`
+	SelectionRange Range `json:"selectionRange" lsp:"required"`
 
 	// A data entry field that is preserved between a type hierarchy prepare and
 	// supertypes or subtypes requests. It could also be used to identify the
 	// type hierarchy in the server, helping improve the performance on
 	// resolving supertypes and subtypes.
-	Data	*TypeHierarchyItemData	`json:"data,omitzero"`
+	Data *TypeHierarchyItemData `json:"data,omitzero"`
 }
 
 func (s TypeHierarchyItem) GetLocation() Location {
 	return Location{
-		Uri:	s.Uri,
-		Range:	s.Range,
+		Uri:   s.Uri,
+		Range: s.Range,
 	}
 }
 
@@ -1166,13 +1166,13 @@ func (s *TypeHierarchyItem) UnmarshalJSONFrom(dec *json.Decoder) error {
 type TypeHierarchyRegistrationOptions struct {
 	// A document selector to identify the scope of the registration. If set to null
 	// the document selector provided on the client side will be used.
-	DocumentSelector	DocumentSelectorOrNull	`json:"documentSelector" lsp:"required"`
+	DocumentSelector DocumentSelectorOrNull `json:"documentSelector" lsp:"required"`
 
-	WorkDoneProgress	*bool	`json:"workDoneProgress,omitzero"`
+	WorkDoneProgress *bool `json:"workDoneProgress,omitzero"`
 
 	// The id used to register the request. The id can be used to deregister
 	// the request again. See also Registration#id.
-	Id	*string	`json:"id,omitzero"`
+	Id *string `json:"id,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*TypeHierarchyRegistrationOptions)(nil)
@@ -1186,13 +1186,13 @@ func (s *TypeHierarchyRegistrationOptions) UnmarshalJSONFrom(dec *json.Decoder) 
 // Since: 3.17.0
 type TypeHierarchySupertypesParams struct {
 	// An optional token that a server can use to report work done progress.
-	WorkDoneToken	*IntegerOrString	`json:"workDoneToken,omitzero"`
+	WorkDoneToken *IntegerOrString `json:"workDoneToken,omitzero"`
 
 	// An optional token that a server can use to report partial results (e.g. streaming) to
 	// the client.
-	PartialResultToken	*IntegerOrString	`json:"partialResultToken,omitzero"`
+	PartialResultToken *IntegerOrString `json:"partialResultToken,omitzero"`
 
-	Item	*TypeHierarchyItem	`json:"item" lsp:"required"`
+	Item *TypeHierarchyItem `json:"item" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*TypeHierarchySupertypesParams)(nil)
@@ -1206,13 +1206,13 @@ func (s *TypeHierarchySupertypesParams) UnmarshalJSONFrom(dec *json.Decoder) err
 // Since: 3.17.0
 type TypeHierarchySubtypesParams struct {
 	// An optional token that a server can use to report work done progress.
-	WorkDoneToken	*IntegerOrString	`json:"workDoneToken,omitzero"`
+	WorkDoneToken *IntegerOrString `json:"workDoneToken,omitzero"`
 
 	// An optional token that a server can use to report partial results (e.g. streaming) to
 	// the client.
-	PartialResultToken	*IntegerOrString	`json:"partialResultToken,omitzero"`
+	PartialResultToken *IntegerOrString `json:"partialResultToken,omitzero"`
 
-	Item	*TypeHierarchyItem	`json:"item" lsp:"required"`
+	Item *TypeHierarchyItem `json:"item" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*TypeHierarchySubtypesParams)(nil)
@@ -1226,21 +1226,21 @@ func (s *TypeHierarchySubtypesParams) UnmarshalJSONFrom(dec *json.Decoder) error
 // Since: 3.17.0
 type InlineValueParams struct {
 	// An optional token that a server can use to report work done progress.
-	WorkDoneToken	*IntegerOrString	`json:"workDoneToken,omitzero"`
+	WorkDoneToken *IntegerOrString `json:"workDoneToken,omitzero"`
 
 	// An optional token that a server can use to report partial results (e.g. streaming) to
 	// the client.
-	PartialResultToken	*IntegerOrString	`json:"partialResultToken,omitzero"`
+	PartialResultToken *IntegerOrString `json:"partialResultToken,omitzero"`
 
 	// The text document.
-	TextDocument	TextDocumentIdentifier	`json:"textDocument" lsp:"required"`
+	TextDocument TextDocumentIdentifier `json:"textDocument" lsp:"required"`
 
 	// The document range for which inline values information will be returned.
-	Range	Range	`json:"range" lsp:"required"`
+	Range Range `json:"range" lsp:"required"`
 
 	// Additional information about the context in which inline values information was
 	// requested.
-	Context	*InlineValueContext	`json:"context" lsp:"required"`
+	Context *InlineValueContext `json:"context" lsp:"required"`
 }
 
 func (s *InlineValueParams) TextDocumentURI() DocumentUri {
@@ -1257,15 +1257,15 @@ func (s *InlineValueParams) UnmarshalJSONFrom(dec *json.Decoder) error {
 //
 // Since: 3.17.0
 type InlineValueRegistrationOptions struct {
-	WorkDoneProgress	*bool	`json:"workDoneProgress,omitzero"`
+	WorkDoneProgress *bool `json:"workDoneProgress,omitzero"`
 
 	// A document selector to identify the scope of the registration. If set to null
 	// the document selector provided on the client side will be used.
-	DocumentSelector	DocumentSelectorOrNull	`json:"documentSelector" lsp:"required"`
+	DocumentSelector DocumentSelectorOrNull `json:"documentSelector" lsp:"required"`
 
 	// The id used to register the request. The id can be used to deregister
 	// the request again. See also Registration#id.
-	Id	*string	`json:"id,omitzero"`
+	Id *string `json:"id,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*InlineValueRegistrationOptions)(nil)
@@ -1279,17 +1279,17 @@ func (s *InlineValueRegistrationOptions) UnmarshalJSONFrom(dec *json.Decoder) er
 // Since: 3.17.0
 type InlayHintParams struct {
 	// An optional token that a server can use to report work done progress.
-	WorkDoneToken	*IntegerOrString	`json:"workDoneToken,omitzero"`
+	WorkDoneToken *IntegerOrString `json:"workDoneToken,omitzero"`
 
 	// An optional token that a server can use to report partial results (e.g. streaming) to
 	// the client.
-	PartialResultToken	*IntegerOrString	`json:"partialResultToken,omitzero"`
+	PartialResultToken *IntegerOrString `json:"partialResultToken,omitzero"`
 
 	// The text document.
-	TextDocument	TextDocumentIdentifier	`json:"textDocument" lsp:"required"`
+	TextDocument TextDocumentIdentifier `json:"textDocument" lsp:"required"`
 
 	// The document range for which inlay hints should be computed.
-	Range	Range	`json:"range" lsp:"required"`
+	Range Range `json:"range" lsp:"required"`
 }
 
 func (s *InlayHintParams) TextDocumentURI() DocumentUri {
@@ -1310,45 +1310,45 @@ type InlayHint struct {
 	//
 	// If multiple hints have the same position, they will be shown in the order
 	// they appear in the response.
-	Position	Position	`json:"position" lsp:"required"`
+	Position Position `json:"position" lsp:"required"`
 
 	// The label of this hint. A human readable string or an array of
 	// InlayHintLabelPart label parts.
 	//
 	// *Note* that neither the string nor the label part can be empty.
-	Label	StringOrInlayHintLabelParts	`json:"label" lsp:"required"`
+	Label StringOrInlayHintLabelParts `json:"label" lsp:"required"`
 
 	// The kind of this hint. Can be omitted in which case the client
 	// should fall back to a reasonable default.
-	Kind	*InlayHintKind	`json:"kind,omitzero"`
+	Kind *InlayHintKind `json:"kind,omitzero"`
 
 	// Optional text edits that are performed when accepting this inlay hint.
 	//
 	// *Note* that edits are expected to change the document so that the inlay
 	// hint (or its nearest variant) is now part of the document and the inlay
 	// hint itself is now obsolete.
-	TextEdits	*[]*TextEdit	`json:"textEdits,omitzero"`
+	TextEdits *[]*TextEdit `json:"textEdits,omitzero"`
 
 	// The tooltip text when you hover over this item.
-	Tooltip	*StringOrMarkupContent	`json:"tooltip,omitzero"`
+	Tooltip *StringOrMarkupContent `json:"tooltip,omitzero"`
 
 	// Render padding before the hint.
 	//
 	// Note: Padding should use the editor's background color, not the
 	// background color of the hint itself. That means padding can be used
 	// to visually align/separate an inlay hint.
-	PaddingLeft	*bool	`json:"paddingLeft,omitzero"`
+	PaddingLeft *bool `json:"paddingLeft,omitzero"`
 
 	// Render padding after the hint.
 	//
 	// Note: Padding should use the editor's background color, not the
 	// background color of the hint itself. That means padding can be used
 	// to visually align/separate an inlay hint.
-	PaddingRight	*bool	`json:"paddingRight,omitzero"`
+	PaddingRight *bool `json:"paddingRight,omitzero"`
 
 	// A data entry field that is preserved on an inlay hint between
 	// a `textDocument/inlayHint` and a `inlayHint/resolve` request.
-	Data	*InlayHintData	`json:"data,omitzero"`
+	Data *InlayHintData `json:"data,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*InlayHint)(nil)
@@ -1361,19 +1361,19 @@ func (s *InlayHint) UnmarshalJSONFrom(dec *json.Decoder) error {
 //
 // Since: 3.17.0
 type InlayHintRegistrationOptions struct {
-	WorkDoneProgress	*bool	`json:"workDoneProgress,omitzero"`
+	WorkDoneProgress *bool `json:"workDoneProgress,omitzero"`
 
 	// The server provides support to resolve additional
 	// information for an inlay hint item.
-	ResolveProvider	*bool	`json:"resolveProvider,omitzero"`
+	ResolveProvider *bool `json:"resolveProvider,omitzero"`
 
 	// A document selector to identify the scope of the registration. If set to null
 	// the document selector provided on the client side will be used.
-	DocumentSelector	DocumentSelectorOrNull	`json:"documentSelector" lsp:"required"`
+	DocumentSelector DocumentSelectorOrNull `json:"documentSelector" lsp:"required"`
 
 	// The id used to register the request. The id can be used to deregister
 	// the request again. See also Registration#id.
-	Id	*string	`json:"id,omitzero"`
+	Id *string `json:"id,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*InlayHintRegistrationOptions)(nil)
@@ -1387,20 +1387,20 @@ func (s *InlayHintRegistrationOptions) UnmarshalJSONFrom(dec *json.Decoder) erro
 // Since: 3.17.0
 type DocumentDiagnosticParams struct {
 	// An optional token that a server can use to report work done progress.
-	WorkDoneToken	*IntegerOrString	`json:"workDoneToken,omitzero"`
+	WorkDoneToken *IntegerOrString `json:"workDoneToken,omitzero"`
 
 	// An optional token that a server can use to report partial results (e.g. streaming) to
 	// the client.
-	PartialResultToken	*IntegerOrString	`json:"partialResultToken,omitzero"`
+	PartialResultToken *IntegerOrString `json:"partialResultToken,omitzero"`
 
 	// The text document.
-	TextDocument	TextDocumentIdentifier	`json:"textDocument" lsp:"required"`
+	TextDocument TextDocumentIdentifier `json:"textDocument" lsp:"required"`
 
 	// The additional identifier provided during registration.
-	Identifier	*string	`json:"identifier,omitzero"`
+	Identifier *string `json:"identifier,omitzero"`
 
 	// The result id of a previous response if provided.
-	PreviousResultId	*string	`json:"previousResultId,omitzero"`
+	PreviousResultId *string `json:"previousResultId,omitzero"`
 }
 
 func (s *DocumentDiagnosticParams) TextDocumentURI() DocumentUri {
@@ -1432,26 +1432,26 @@ func (s *DiagnosticServerCancellationData) UnmarshalJSONFrom(dec *json.Decoder) 
 type DiagnosticRegistrationOptions struct {
 	// A document selector to identify the scope of the registration. If set to null
 	// the document selector provided on the client side will be used.
-	DocumentSelector	DocumentSelectorOrNull	`json:"documentSelector" lsp:"required"`
+	DocumentSelector DocumentSelectorOrNull `json:"documentSelector" lsp:"required"`
 
-	WorkDoneProgress	*bool	`json:"workDoneProgress,omitzero"`
+	WorkDoneProgress *bool `json:"workDoneProgress,omitzero"`
 
 	// An optional identifier under which the diagnostics are
 	// managed by the client.
-	Identifier	*string	`json:"identifier,omitzero"`
+	Identifier *string `json:"identifier,omitzero"`
 
 	// Whether the language has inter file dependencies meaning that
 	// editing code in one file can result in a different diagnostic
 	// set in another file. Inter file dependencies are common for
 	// most programming languages and typically uncommon for linters.
-	InterFileDependencies	bool	`json:"interFileDependencies" lsp:"required"`
+	InterFileDependencies bool `json:"interFileDependencies" lsp:"required"`
 
 	// The server provides support for workspace diagnostics as well.
-	WorkspaceDiagnostics	bool	`json:"workspaceDiagnostics" lsp:"required"`
+	WorkspaceDiagnostics bool `json:"workspaceDiagnostics" lsp:"required"`
 
 	// The id used to register the request. The id can be used to deregister
 	// the request again. See also Registration#id.
-	Id	*string	`json:"id,omitzero"`
+	Id *string `json:"id,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*DiagnosticRegistrationOptions)(nil)
@@ -1465,18 +1465,18 @@ func (s *DiagnosticRegistrationOptions) UnmarshalJSONFrom(dec *json.Decoder) err
 // Since: 3.17.0
 type WorkspaceDiagnosticParams struct {
 	// An optional token that a server can use to report work done progress.
-	WorkDoneToken	*IntegerOrString	`json:"workDoneToken,omitzero"`
+	WorkDoneToken *IntegerOrString `json:"workDoneToken,omitzero"`
 
 	// An optional token that a server can use to report partial results (e.g. streaming) to
 	// the client.
-	PartialResultToken	*IntegerOrString	`json:"partialResultToken,omitzero"`
+	PartialResultToken *IntegerOrString `json:"partialResultToken,omitzero"`
 
 	// The additional identifier provided during registration.
-	Identifier	*string	`json:"identifier,omitzero"`
+	Identifier *string `json:"identifier,omitzero"`
 
 	// The currently known diagnostic reports with their
 	// previous result ids.
-	PreviousResultIds	[]PreviousResultId	`json:"previousResultIds" lsp:"required"`
+	PreviousResultIds []PreviousResultId `json:"previousResultIds" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*WorkspaceDiagnosticParams)(nil)
@@ -1516,21 +1516,21 @@ func (s *WorkspaceDiagnosticReportPartialResult) UnmarshalJSONFrom(dec *json.Dec
 // Since: 3.18.0
 type InlineCompletionParams struct {
 	// The text document.
-	TextDocument	TextDocumentIdentifier	`json:"textDocument" lsp:"required"`
+	TextDocument TextDocumentIdentifier `json:"textDocument" lsp:"required"`
 
 	// The position inside the text document.
-	Position	Position	`json:"position" lsp:"required"`
+	Position Position `json:"position" lsp:"required"`
 
 	// An optional token that a server can use to report work done progress.
-	WorkDoneToken	*IntegerOrString	`json:"workDoneToken,omitzero"`
+	WorkDoneToken *IntegerOrString `json:"workDoneToken,omitzero"`
 
 	// An optional token that a server can use to report partial results (e.g. streaming) to
 	// the client.
-	PartialResultToken	*IntegerOrString	`json:"partialResultToken,omitzero"`
+	PartialResultToken *IntegerOrString `json:"partialResultToken,omitzero"`
 
 	// Additional information about the context in which inline completions were
 	// requested.
-	Context	*InlineCompletionContext	`json:"context" lsp:"required"`
+	Context *InlineCompletionContext `json:"context" lsp:"required"`
 }
 
 func (s *InlineCompletionParams) TextDocumentURI() DocumentUri {
@@ -1566,16 +1566,16 @@ func (s *InlineCompletionList) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Since: 3.18.0
 type InlineCompletionItem struct {
 	// The text to replace the range with. Must be set.
-	InsertText	StringOrStringValue	`json:"insertText" lsp:"required"`
+	InsertText StringOrStringValue `json:"insertText" lsp:"required"`
 
 	// A text that is used to decide if this inline completion should be shown. When `falsy` the InlineCompletionItem.insertText is used.
-	FilterText	*string	`json:"filterText,omitzero"`
+	FilterText *string `json:"filterText,omitzero"`
 
 	// The range to replace. Must begin and end on the same line.
-	Range	*Range	`json:"range,omitzero"`
+	Range *Range `json:"range,omitzero"`
 
 	// An optional Command that is executed *after* inserting this completion.
-	Command	*Command	`json:"command,omitzero"`
+	Command *Command `json:"command,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*InlineCompletionItem)(nil)
@@ -1588,15 +1588,15 @@ func (s *InlineCompletionItem) UnmarshalJSONFrom(dec *json.Decoder) error {
 //
 // Since: 3.18.0
 type InlineCompletionRegistrationOptions struct {
-	WorkDoneProgress	*bool	`json:"workDoneProgress,omitzero"`
+	WorkDoneProgress *bool `json:"workDoneProgress,omitzero"`
 
 	// A document selector to identify the scope of the registration. If set to null
 	// the document selector provided on the client side will be used.
-	DocumentSelector	DocumentSelectorOrNull	`json:"documentSelector" lsp:"required"`
+	DocumentSelector DocumentSelectorOrNull `json:"documentSelector" lsp:"required"`
 
 	// The id used to register the request. The id can be used to deregister
 	// the request again. See also Registration#id.
-	Id	*string	`json:"id,omitzero"`
+	Id *string `json:"id,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*InlineCompletionRegistrationOptions)(nil)
@@ -1641,11 +1641,11 @@ func (s *TextDocumentContentResult) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Since: 3.18.0
 type TextDocumentContentRegistrationOptions struct {
 	// The schemes for which the server provides content.
-	Schemes	[]string	`json:"schemes" lsp:"required"`
+	Schemes []string `json:"schemes" lsp:"required"`
 
 	// The id used to register the request. The id can be used to deregister
 	// the request again. See also Registration#id.
-	Id	*string	`json:"id,omitzero"`
+	Id *string `json:"id,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*TextDocumentContentRegistrationOptions)(nil)
@@ -1690,19 +1690,19 @@ func (s *UnregistrationParams) UnmarshalJSONFrom(dec *json.Decoder) error {
 
 type InitializeParams struct {
 	// An optional token that a server can use to report work done progress.
-	WorkDoneToken	*IntegerOrString	`json:"workDoneToken,omitzero"`
+	WorkDoneToken *IntegerOrString `json:"workDoneToken,omitzero"`
 
 	// The process Id of the parent process that started
 	// the server.
 	//
 	// Is `null` if the process has not been started by another process.
 	// If the parent process is not alive then the server should exit.
-	ProcessId	IntegerOrNull	`json:"processId" lsp:"required"`
+	ProcessId IntegerOrNull `json:"processId" lsp:"required"`
 
 	// Information about the client
 	//
 	// Since: 3.15.0
-	ClientInfo	*ClientInfo	`json:"clientInfo,omitzero"`
+	ClientInfo *ClientInfo `json:"clientInfo,omitzero"`
 
 	// The locale the client is currently showing the user interface
 	// in. This must not necessarily be the locale of the operating
@@ -1712,29 +1712,29 @@ type InitializeParams struct {
 	// (See https://en.wikipedia.org/wiki/IETF_language_tag)
 	//
 	// Since: 3.16.0
-	Locale	*string	`json:"locale,omitzero"`
+	Locale *string `json:"locale,omitzero"`
 
 	// The rootPath of the workspace. Is null
 	// if no folder is open.
 	//
 	// Deprecated: in favour of rootUri.
-	RootPath	*StringOrNull	`json:"rootPath,omitzero" lsp:"nullable"`
+	RootPath *StringOrNull `json:"rootPath,omitzero" lsp:"nullable"`
 
 	// The rootUri of the workspace. Is null if no
 	// folder is open. If both `rootPath` and `rootUri` are set
 	// `rootUri` wins.
 	//
 	// Deprecated: in favour of workspaceFolders.
-	RootUri	DocumentUriOrNull	`json:"rootUri" lsp:"required"`
+	RootUri DocumentUriOrNull `json:"rootUri" lsp:"required"`
 
 	// The capabilities provided by the client (editor or tool)
-	Capabilities	*ClientCapabilities	`json:"capabilities" lsp:"required"`
+	Capabilities *ClientCapabilities `json:"capabilities" lsp:"required"`
 
 	// User provided initialization options.
-	InitializationOptions	*InitializationOptionsOrNull	`json:"initializationOptions,omitzero" lsp:"nullable"`
+	InitializationOptions *InitializationOptionsOrNull `json:"initializationOptions,omitzero" lsp:"nullable"`
 
 	// The initial trace setting. If omitted trace is disabled ('off').
-	Trace	*TraceValue	`json:"trace,omitzero"`
+	Trace *TraceValue `json:"trace,omitzero"`
 
 	// The workspace folders configured in the client when the server starts.
 	//
@@ -1743,7 +1743,7 @@ type InitializeParams struct {
 	// configured.
 	//
 	// Since: 3.6.0
-	WorkspaceFolders	*WorkspaceFoldersOrNull	`json:"workspaceFolders,omitzero" lsp:"nullable"`
+	WorkspaceFolders *WorkspaceFoldersOrNull `json:"workspaceFolders,omitzero" lsp:"nullable"`
 }
 
 var _ json.UnmarshalerFrom = (*InitializeParams)(nil)
@@ -1755,12 +1755,12 @@ func (s *InitializeParams) UnmarshalJSONFrom(dec *json.Decoder) error {
 // The result returned from an initialize request.
 type InitializeResult struct {
 	// The capabilities the language server provides.
-	Capabilities	*ServerCapabilities	`json:"capabilities" lsp:"required"`
+	Capabilities *ServerCapabilities `json:"capabilities" lsp:"required"`
 
 	// Information about the server.
 	//
 	// Since: 3.15.0
-	ServerInfo	*ServerInfo	`json:"serverInfo,omitzero"`
+	ServerInfo *ServerInfo `json:"serverInfo,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*InitializeResult)(nil)
@@ -1812,10 +1812,10 @@ func (s *DidChangeConfigurationRegistrationOptions) UnmarshalJSONFrom(dec *json.
 // The parameters of a notification message.
 type ShowMessageParams struct {
 	// The message type. See MessageType
-	Type	MessageType	`json:"type" lsp:"required"`
+	Type MessageType `json:"type" lsp:"required"`
 
 	// The actual message.
-	Message	string	`json:"message" lsp:"required"`
+	Message string `json:"message" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*ShowMessageParams)(nil)
@@ -1826,13 +1826,13 @@ func (s *ShowMessageParams) UnmarshalJSONFrom(dec *json.Decoder) error {
 
 type ShowMessageRequestParams struct {
 	// The message type. See MessageType
-	Type	MessageType	`json:"type" lsp:"required"`
+	Type MessageType `json:"type" lsp:"required"`
 
 	// The actual message.
-	Message	string	`json:"message" lsp:"required"`
+	Message string `json:"message" lsp:"required"`
 
 	// The message action items to present.
-	Actions	*[]*MessageActionItem	`json:"actions,omitzero"`
+	Actions *[]*MessageActionItem `json:"actions,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*ShowMessageRequestParams)(nil)
@@ -1855,10 +1855,10 @@ func (s *MessageActionItem) UnmarshalJSONFrom(dec *json.Decoder) error {
 // The log message parameters.
 type LogMessageParams struct {
 	// The message type. See MessageType
-	Type	MessageType	`json:"type" lsp:"required"`
+	Type MessageType `json:"type" lsp:"required"`
 
 	// The actual message.
-	Message	string	`json:"message" lsp:"required"`
+	Message string `json:"message" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*LogMessageParams)(nil)
@@ -1897,7 +1897,7 @@ type DidChangeTextDocumentParams struct {
 	// The document that did change. The version number points
 	// to the version after all provided content changes have
 	// been applied.
-	TextDocument	VersionedTextDocumentIdentifier	`json:"textDocument" lsp:"required"`
+	TextDocument VersionedTextDocumentIdentifier `json:"textDocument" lsp:"required"`
 
 	// The actual content changes. The content changes describe single state changes
 	// to the document. So if there are two content changes c1 (at array index 0) and
@@ -1910,7 +1910,7 @@ type DidChangeTextDocumentParams struct {
 	// - apply the 'textDocument/didChange' notifications in the order you receive them.
 	// - apply the `TextDocumentContentChangeEvent`s in a single notification in the order
 	//  you receive them.
-	ContentChanges	[]TextDocumentContentChangePartialOrWholeDocument	`json:"contentChanges" lsp:"required"`
+	ContentChanges []TextDocumentContentChangePartialOrWholeDocument `json:"contentChanges" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*DidChangeTextDocumentParams)(nil)
@@ -1923,10 +1923,10 @@ func (s *DidChangeTextDocumentParams) UnmarshalJSONFrom(dec *json.Decoder) error
 type TextDocumentChangeRegistrationOptions struct {
 	// A document selector to identify the scope of the registration. If set to null
 	// the document selector provided on the client side will be used.
-	DocumentSelector	DocumentSelectorOrNull	`json:"documentSelector" lsp:"required"`
+	DocumentSelector DocumentSelectorOrNull `json:"documentSelector" lsp:"required"`
 
 	// How documents are synced to the server.
-	SyncKind	TextDocumentSyncKind	`json:"syncKind" lsp:"required"`
+	SyncKind TextDocumentSyncKind `json:"syncKind" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*TextDocumentChangeRegistrationOptions)(nil)
@@ -1954,11 +1954,11 @@ func (s *DidCloseTextDocumentParams) UnmarshalJSONFrom(dec *json.Decoder) error 
 // The parameters sent in a save text document notification
 type DidSaveTextDocumentParams struct {
 	// The document that was saved.
-	TextDocument	TextDocumentIdentifier	`json:"textDocument" lsp:"required"`
+	TextDocument TextDocumentIdentifier `json:"textDocument" lsp:"required"`
 
 	// Optional the content when saved. Depends on the includeText value
 	// when the save notification was requested.
-	Text	*string	`json:"text,omitzero"`
+	Text *string `json:"text,omitzero"`
 }
 
 func (s *DidSaveTextDocumentParams) TextDocumentURI() DocumentUri {
@@ -1975,10 +1975,10 @@ func (s *DidSaveTextDocumentParams) UnmarshalJSONFrom(dec *json.Decoder) error {
 type TextDocumentSaveRegistrationOptions struct {
 	// A document selector to identify the scope of the registration. If set to null
 	// the document selector provided on the client side will be used.
-	DocumentSelector	DocumentSelectorOrNull	`json:"documentSelector" lsp:"required"`
+	DocumentSelector DocumentSelectorOrNull `json:"documentSelector" lsp:"required"`
 
 	// The client is supposed to include the content on save.
-	IncludeText	*bool	`json:"includeText,omitzero"`
+	IncludeText *bool `json:"includeText,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*TextDocumentSaveRegistrationOptions)(nil)
@@ -1990,10 +1990,10 @@ func (s *TextDocumentSaveRegistrationOptions) UnmarshalJSONFrom(dec *json.Decode
 // The parameters sent in a will save text document notification.
 type WillSaveTextDocumentParams struct {
 	// The document that will be saved.
-	TextDocument	TextDocumentIdentifier	`json:"textDocument" lsp:"required"`
+	TextDocument TextDocumentIdentifier `json:"textDocument" lsp:"required"`
 
 	// The 'TextDocumentSaveReason'.
-	Reason	TextDocumentSaveReason	`json:"reason" lsp:"required"`
+	Reason TextDocumentSaveReason `json:"reason" lsp:"required"`
 }
 
 func (s *WillSaveTextDocumentParams) TextDocumentURI() DocumentUri {
@@ -2010,11 +2010,11 @@ func (s *WillSaveTextDocumentParams) UnmarshalJSONFrom(dec *json.Decoder) error 
 type TextEdit struct {
 	// The range of the text document to be manipulated. To insert
 	// text into a document create a range where start === end.
-	Range	Range	`json:"range" lsp:"required"`
+	Range Range `json:"range" lsp:"required"`
 
 	// The string to be inserted. For delete operations use an
 	// empty string.
-	NewText	string	`json:"newText" lsp:"required"`
+	NewText string `json:"newText" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*TextEdit)(nil)
@@ -2057,15 +2057,15 @@ func (s *DidChangeWatchedFilesRegistrationOptions) UnmarshalJSONFrom(dec *json.D
 // The publish diagnostic notification's parameters.
 type PublishDiagnosticsParams struct {
 	// The URI for which diagnostic information is reported.
-	Uri	DocumentUri	`json:"uri" lsp:"required"`
+	Uri DocumentUri `json:"uri" lsp:"required"`
 
 	// Optional the version number of the document the diagnostics are published for.
 	//
 	// Since: 3.15.0
-	Version	*int32	`json:"version,omitzero"`
+	Version *int32 `json:"version,omitzero"`
 
 	// An array of diagnostic information items.
-	Diagnostics	[]*Diagnostic	`json:"diagnostics" lsp:"required"`
+	Diagnostics []*Diagnostic `json:"diagnostics" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*PublishDiagnosticsParams)(nil)
@@ -2077,21 +2077,21 @@ func (s *PublishDiagnosticsParams) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Completion parameters
 type CompletionParams struct {
 	// The text document.
-	TextDocument	TextDocumentIdentifier	`json:"textDocument" lsp:"required"`
+	TextDocument TextDocumentIdentifier `json:"textDocument" lsp:"required"`
 
 	// The position inside the text document.
-	Position	Position	`json:"position" lsp:"required"`
+	Position Position `json:"position" lsp:"required"`
 
 	// An optional token that a server can use to report work done progress.
-	WorkDoneToken	*IntegerOrString	`json:"workDoneToken,omitzero"`
+	WorkDoneToken *IntegerOrString `json:"workDoneToken,omitzero"`
 
 	// An optional token that a server can use to report partial results (e.g. streaming) to
 	// the client.
-	PartialResultToken	*IntegerOrString	`json:"partialResultToken,omitzero"`
+	PartialResultToken *IntegerOrString `json:"partialResultToken,omitzero"`
 
 	// The completion context. This is only available it the client specifies
 	// to send this using the client capability `textDocument.completion.contextSupport === true`
-	Context	*CompletionContext	`json:"context,omitzero"`
+	Context *CompletionContext `json:"context,omitzero"`
 }
 
 func (s *CompletionParams) TextDocumentURI() DocumentUri {
@@ -2118,50 +2118,50 @@ type CompletionItem struct {
 	//
 	// If label details are provided the label itself should
 	// be an unqualified name of the completion item.
-	Label	string	`json:"label" lsp:"required"`
+	Label string `json:"label" lsp:"required"`
 
 	// Additional details for the label
 	//
 	// Since: 3.17.0
-	LabelDetails	*CompletionItemLabelDetails	`json:"labelDetails,omitzero"`
+	LabelDetails *CompletionItemLabelDetails `json:"labelDetails,omitzero"`
 
 	// The kind of this completion item. Based of the kind
 	// an icon is chosen by the editor.
-	Kind	*CompletionItemKind	`json:"kind,omitzero"`
+	Kind *CompletionItemKind `json:"kind,omitzero"`
 
 	// Tags for this completion item.
 	//
 	// Since: 3.15.0
-	Tags	*[]CompletionItemTag	`json:"tags,omitzero"`
+	Tags *[]CompletionItemTag `json:"tags,omitzero"`
 
 	// A human-readable string with additional information
 	// about this item, like type or symbol information.
-	Detail	*string	`json:"detail,omitzero"`
+	Detail *string `json:"detail,omitzero"`
 
 	// A human-readable string that represents a doc-comment.
-	Documentation	*StringOrMarkupContent	`json:"documentation,omitzero"`
+	Documentation *StringOrMarkupContent `json:"documentation,omitzero"`
 
 	// Indicates if this item is deprecated.
 	//
 	// Deprecated: Use `tags` instead.
-	Deprecated	*bool	`json:"deprecated,omitzero"`
+	Deprecated *bool `json:"deprecated,omitzero"`
 
 	// Select this item when showing.
 	//
 	// *Note* that only one completion item can be selected and that the
 	// tool / client decides which item that is. The rule is that the *first*
 	// item of those that match best is selected.
-	Preselect	*bool	`json:"preselect,omitzero"`
+	Preselect *bool `json:"preselect,omitzero"`
 
 	// A string that should be used when comparing this item
 	// with other items. When `falsy` the label
 	// is used.
-	SortText	*string	`json:"sortText,omitzero"`
+	SortText *string `json:"sortText,omitzero"`
 
 	// A string that should be used when filtering a set of
 	// completion items. When `falsy` the label
 	// is used.
-	FilterText	*string	`json:"filterText,omitzero"`
+	FilterText *string `json:"filterText,omitzero"`
 
 	// A string that should be inserted into a document when selecting
 	// this completion. When `falsy` the label
@@ -2174,7 +2174,7 @@ type CompletionItem struct {
 	// `console` is provided it will only insert `sole`. Therefore it is
 	// recommended to use `textEdit` instead since it avoids additional client
 	// side interpretation.
-	InsertText	*string	`json:"insertText,omitzero"`
+	InsertText *string `json:"insertText,omitzero"`
 
 	// The format of the insert text. The format applies to both the
 	// `insertText` property and the `newText` property of a provided
@@ -2182,14 +2182,14 @@ type CompletionItem struct {
 	//
 	// Please note that the insertTextFormat doesn't apply to
 	// `additionalTextEdits`.
-	InsertTextFormat	*InsertTextFormat	`json:"insertTextFormat,omitzero"`
+	InsertTextFormat *InsertTextFormat `json:"insertTextFormat,omitzero"`
 
 	// How whitespace and indentation is handled during completion
 	// item insertion. If not provided the clients default value depends on
 	// the `textDocument.completion.insertTextMode` client capability.
 	//
 	// Since: 3.16.0
-	InsertTextMode	*InsertTextMode	`json:"insertTextMode,omitzero"`
+	InsertTextMode *InsertTextMode `json:"insertTextMode,omitzero"`
 
 	// An edit which is applied to a document when selecting
 	// this completion. When an edit is provided the value of
@@ -2211,7 +2211,7 @@ type CompletionItem struct {
 	// contained and starting at the same position.
 	//
 	// Since: 3.16.0 additional type `InsertReplaceEdit`
-	TextEdit	*TextEditOrInsertReplaceEdit	`json:"textEdit,omitzero"`
+	TextEdit *TextEditOrInsertReplaceEdit `json:"textEdit,omitzero"`
 
 	// The edit text used if the completion item is part of a CompletionList and
 	// CompletionList defines an item default for the text edit range.
@@ -2223,7 +2223,7 @@ type CompletionItem struct {
 	// property is used as a text.
 	//
 	// Since: 3.17.0
-	TextEditText	*string	`json:"textEditText,omitzero"`
+	TextEditText *string `json:"textEditText,omitzero"`
 
 	// An optional array of additional edits that are applied when
 	// selecting this completion. Edits must not overlap (including the same insert position)
@@ -2232,21 +2232,21 @@ type CompletionItem struct {
 	// Additional text edits should be used to change text unrelated to the current cursor position
 	// (for example adding an import statement at the top of the file if the completion item will
 	// insert an unqualified type).
-	AdditionalTextEdits	*[]*TextEdit	`json:"additionalTextEdits,omitzero"`
+	AdditionalTextEdits *[]*TextEdit `json:"additionalTextEdits,omitzero"`
 
 	// An optional set of characters that when pressed while this completion is active will accept it first and
 	// then type that character. *Note* that all commit characters should have `length=1` and that superfluous
 	// characters will be ignored.
-	CommitCharacters	*[]string	`json:"commitCharacters,omitzero"`
+	CommitCharacters *[]string `json:"commitCharacters,omitzero"`
 
 	// An optional command that is executed *after* inserting this completion. *Note* that
 	// additional modifications to the current document should be described with the
 	// additionalTextEdits-property.
-	Command	*Command	`json:"command,omitzero"`
+	Command *Command `json:"command,omitzero"`
 
 	// A data entry field that is preserved on a completion item between a
 	// CompletionRequest and a CompletionResolveRequest.
-	Data	*CompletionItemData	`json:"data,omitzero"`
+	Data *CompletionItemData `json:"data,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*CompletionItem)(nil)
@@ -2262,7 +2262,7 @@ type CompletionList struct {
 	//
 	// Recomputed lists have all their items replaced (not appended) in the
 	// incomplete completion sessions.
-	IsIncomplete	bool	`json:"isIncomplete" lsp:"required"`
+	IsIncomplete bool `json:"isIncomplete" lsp:"required"`
 
 	// In many cases the items of an actual completion result share the same
 	// value for properties like `commitCharacters` or the range of a text
@@ -2279,7 +2279,7 @@ type CompletionList struct {
 	// capability.
 	//
 	// Since: 3.17.0
-	ItemDefaults	*CompletionItemDefaults	`json:"itemDefaults,omitzero"`
+	ItemDefaults *CompletionItemDefaults `json:"itemDefaults,omitzero"`
 
 	// Specifies how fields from a completion item should be combined with those
 	// from `completionList.itemDefaults`.
@@ -2298,10 +2298,10 @@ type CompletionList struct {
 	// capability.
 	//
 	// Since: 3.18.0
-	ApplyKind	*CompletionItemApplyKinds	`json:"applyKind,omitzero"`
+	ApplyKind *CompletionItemApplyKinds `json:"applyKind,omitzero"`
 
 	// The completion items.
-	Items	[]*CompletionItem	`json:"items" lsp:"required"`
+	Items []*CompletionItem `json:"items" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*CompletionList)(nil)
@@ -2314,9 +2314,9 @@ func (s *CompletionList) UnmarshalJSONFrom(dec *json.Decoder) error {
 type CompletionRegistrationOptions struct {
 	// A document selector to identify the scope of the registration. If set to null
 	// the document selector provided on the client side will be used.
-	DocumentSelector	DocumentSelectorOrNull	`json:"documentSelector" lsp:"required"`
+	DocumentSelector DocumentSelectorOrNull `json:"documentSelector" lsp:"required"`
 
-	WorkDoneProgress	*bool	`json:"workDoneProgress,omitzero"`
+	WorkDoneProgress *bool `json:"workDoneProgress,omitzero"`
 
 	// Most tools trigger completion request automatically without explicitly requesting
 	// it using a keyboard shortcut (e.g. Ctrl+Space). Typically they do so when the user
@@ -2326,7 +2326,7 @@ type CompletionRegistrationOptions struct {
 	//
 	// If code complete should automatically be trigger on characters not being valid inside
 	// an identifier (for example `.` in JavaScript) list them in `triggerCharacters`.
-	TriggerCharacters	*[]string	`json:"triggerCharacters,omitzero"`
+	TriggerCharacters *[]string `json:"triggerCharacters,omitzero"`
 
 	// The list of all possible characters that commit a completion. This field can be used
 	// if clients don't support individual commit characters per completion item. See
@@ -2336,17 +2336,17 @@ type CompletionRegistrationOptions struct {
 	// completion item the ones on the completion item win.
 	//
 	// Since: 3.2.0
-	AllCommitCharacters	*[]string	`json:"allCommitCharacters,omitzero"`
+	AllCommitCharacters *[]string `json:"allCommitCharacters,omitzero"`
 
 	// The server provides support to resolve additional
 	// information for a completion item.
-	ResolveProvider	*bool	`json:"resolveProvider,omitzero"`
+	ResolveProvider *bool `json:"resolveProvider,omitzero"`
 
 	// The server supports the following `CompletionItem` specific
 	// capabilities.
 	//
 	// Since: 3.17.0
-	CompletionItem	*ServerCompletionItemOptions	`json:"completionItem,omitzero"`
+	CompletionItem *ServerCompletionItemOptions `json:"completionItem,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*CompletionRegistrationOptions)(nil)
@@ -2358,16 +2358,16 @@ func (s *CompletionRegistrationOptions) UnmarshalJSONFrom(dec *json.Decoder) err
 // Parameters for a HoverRequest.
 type HoverParams struct {
 	// The text document.
-	TextDocument	TextDocumentIdentifier	`json:"textDocument" lsp:"required"`
+	TextDocument TextDocumentIdentifier `json:"textDocument" lsp:"required"`
 
 	// The position inside the text document.
-	Position	Position	`json:"position" lsp:"required"`
+	Position Position `json:"position" lsp:"required"`
 
 	// An optional token that a server can use to report work done progress.
-	WorkDoneToken	*IntegerOrString	`json:"workDoneToken,omitzero"`
+	WorkDoneToken *IntegerOrString `json:"workDoneToken,omitzero"`
 
 	// Controls how many levels of type definitions will be expanded. Default is 0.
-	VerbosityLevel	*int32	`json:"verbosityLevel,omitzero"`
+	VerbosityLevel *int32 `json:"verbosityLevel,omitzero"`
 }
 
 func (s *HoverParams) TextDocumentURI() DocumentUri {
@@ -2387,17 +2387,17 @@ func (s *HoverParams) UnmarshalJSONFrom(dec *json.Decoder) error {
 // The result of a hover request.
 type Hover struct {
 	// The hover's content
-	Contents	MarkupContentOrStringOrMarkedStringWithLanguageOrMarkedStrings	`json:"contents" lsp:"required"`
+	Contents MarkupContentOrStringOrMarkedStringWithLanguageOrMarkedStrings `json:"contents" lsp:"required"`
 
 	// An optional range inside the text document that is used to
 	// visualize the hover, e.g. by changing the background color.
-	Range	*Range	`json:"range,omitzero"`
+	Range *Range `json:"range,omitzero"`
 
 	// Whether the verbosity level can be increased for this hover.
-	CanIncreaseVerbosity	bool	`json:"canIncreaseVerbosity,omitzero" lsp:"nullable"`
+	CanIncreaseVerbosity bool `json:"canIncreaseVerbosity,omitzero" lsp:"nullable"`
 
 	// VS-specific rich content (symbol icon + colorized/classified text) rendered by clients that support Visual Studio extensions, in place of `contents`.
-	VSRawContent	*VSContainerElement	`json:"_vs_rawContent,omitzero"`
+	VSRawContent *VSContainerElement `json:"_vs_rawContent,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*Hover)(nil)
@@ -2410,9 +2410,9 @@ func (s *Hover) UnmarshalJSONFrom(dec *json.Decoder) error {
 type HoverRegistrationOptions struct {
 	// A document selector to identify the scope of the registration. If set to null
 	// the document selector provided on the client side will be used.
-	DocumentSelector	DocumentSelectorOrNull	`json:"documentSelector" lsp:"required"`
+	DocumentSelector DocumentSelectorOrNull `json:"documentSelector" lsp:"required"`
 
-	WorkDoneProgress	*bool	`json:"workDoneProgress,omitzero"`
+	WorkDoneProgress *bool `json:"workDoneProgress,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*HoverRegistrationOptions)(nil)
@@ -2424,19 +2424,19 @@ func (s *HoverRegistrationOptions) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Parameters for a SignatureHelpRequest.
 type SignatureHelpParams struct {
 	// The text document.
-	TextDocument	TextDocumentIdentifier	`json:"textDocument" lsp:"required"`
+	TextDocument TextDocumentIdentifier `json:"textDocument" lsp:"required"`
 
 	// The position inside the text document.
-	Position	Position	`json:"position" lsp:"required"`
+	Position Position `json:"position" lsp:"required"`
 
 	// An optional token that a server can use to report work done progress.
-	WorkDoneToken	*IntegerOrString	`json:"workDoneToken,omitzero"`
+	WorkDoneToken *IntegerOrString `json:"workDoneToken,omitzero"`
 
 	// The signature help context. This is only available if the client specifies
 	// to send this using the client capability `textDocument.signatureHelp.contextSupport === true`
 	//
 	// Since: 3.15.0
-	Context	*SignatureHelpContext	`json:"context,omitzero"`
+	Context *SignatureHelpContext `json:"context,omitzero"`
 }
 
 func (s *SignatureHelpParams) TextDocumentURI() DocumentUri {
@@ -2458,7 +2458,7 @@ func (s *SignatureHelpParams) UnmarshalJSONFrom(dec *json.Decoder) error {
 // active and only one active parameter.
 type SignatureHelp struct {
 	// One or more signatures.
-	Signatures	[]*SignatureInformation	`json:"signatures" lsp:"required"`
+	Signatures []*SignatureInformation `json:"signatures" lsp:"required"`
 
 	// The active signature. If omitted or the value lies outside the
 	// range of `signatures` the value defaults to zero or is ignored if
@@ -2469,7 +2469,7 @@ type SignatureHelp struct {
 	//
 	// In future version of the protocol this property might become
 	// mandatory to better express this.
-	ActiveSignature	*uint32	`json:"activeSignature,omitzero"`
+	ActiveSignature *uint32 `json:"activeSignature,omitzero"`
 
 	// The active parameter of the active signature.
 	//
@@ -2490,7 +2490,7 @@ type SignatureHelp struct {
 	//
 	// Since version 3.16.0 the `SignatureInformation` itself provides a
 	// `activeParameter` property and it should be used instead of this one.
-	ActiveParameter	*UintegerOrNull	`json:"activeParameter,omitzero" lsp:"nullable"`
+	ActiveParameter *UintegerOrNull `json:"activeParameter,omitzero" lsp:"nullable"`
 }
 
 var _ json.UnmarshalerFrom = (*SignatureHelp)(nil)
@@ -2503,12 +2503,12 @@ func (s *SignatureHelp) UnmarshalJSONFrom(dec *json.Decoder) error {
 type SignatureHelpRegistrationOptions struct {
 	// A document selector to identify the scope of the registration. If set to null
 	// the document selector provided on the client side will be used.
-	DocumentSelector	DocumentSelectorOrNull	`json:"documentSelector" lsp:"required"`
+	DocumentSelector DocumentSelectorOrNull `json:"documentSelector" lsp:"required"`
 
-	WorkDoneProgress	*bool	`json:"workDoneProgress,omitzero"`
+	WorkDoneProgress *bool `json:"workDoneProgress,omitzero"`
 
 	// List of characters that trigger signature help automatically.
-	TriggerCharacters	*[]string	`json:"triggerCharacters,omitzero"`
+	TriggerCharacters *[]string `json:"triggerCharacters,omitzero"`
 
 	// List of characters that re-trigger signature help.
 	//
@@ -2516,7 +2516,7 @@ type SignatureHelpRegistrationOptions struct {
 	// are also counted as re-trigger characters.
 	//
 	// Since: 3.15.0
-	RetriggerCharacters	*[]string	`json:"retriggerCharacters,omitzero"`
+	RetriggerCharacters *[]string `json:"retriggerCharacters,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*SignatureHelpRegistrationOptions)(nil)
@@ -2528,17 +2528,17 @@ func (s *SignatureHelpRegistrationOptions) UnmarshalJSONFrom(dec *json.Decoder) 
 // Parameters for a DefinitionRequest.
 type DefinitionParams struct {
 	// The text document.
-	TextDocument	TextDocumentIdentifier	`json:"textDocument" lsp:"required"`
+	TextDocument TextDocumentIdentifier `json:"textDocument" lsp:"required"`
 
 	// The position inside the text document.
-	Position	Position	`json:"position" lsp:"required"`
+	Position Position `json:"position" lsp:"required"`
 
 	// An optional token that a server can use to report work done progress.
-	WorkDoneToken	*IntegerOrString	`json:"workDoneToken,omitzero"`
+	WorkDoneToken *IntegerOrString `json:"workDoneToken,omitzero"`
 
 	// An optional token that a server can use to report partial results (e.g. streaming) to
 	// the client.
-	PartialResultToken	*IntegerOrString	`json:"partialResultToken,omitzero"`
+	PartialResultToken *IntegerOrString `json:"partialResultToken,omitzero"`
 }
 
 func (s *DefinitionParams) TextDocumentURI() DocumentUri {
@@ -2559,9 +2559,9 @@ func (s *DefinitionParams) UnmarshalJSONFrom(dec *json.Decoder) error {
 type DefinitionRegistrationOptions struct {
 	// A document selector to identify the scope of the registration. If set to null
 	// the document selector provided on the client side will be used.
-	DocumentSelector	DocumentSelectorOrNull	`json:"documentSelector" lsp:"required"`
+	DocumentSelector DocumentSelectorOrNull `json:"documentSelector" lsp:"required"`
 
-	WorkDoneProgress	*bool	`json:"workDoneProgress,omitzero"`
+	WorkDoneProgress *bool `json:"workDoneProgress,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*DefinitionRegistrationOptions)(nil)
@@ -2573,19 +2573,19 @@ func (s *DefinitionRegistrationOptions) UnmarshalJSONFrom(dec *json.Decoder) err
 // Parameters for a ReferencesRequest.
 type ReferenceParams struct {
 	// The text document.
-	TextDocument	TextDocumentIdentifier	`json:"textDocument" lsp:"required"`
+	TextDocument TextDocumentIdentifier `json:"textDocument" lsp:"required"`
 
 	// The position inside the text document.
-	Position	Position	`json:"position" lsp:"required"`
+	Position Position `json:"position" lsp:"required"`
 
 	// An optional token that a server can use to report work done progress.
-	WorkDoneToken	*IntegerOrString	`json:"workDoneToken,omitzero"`
+	WorkDoneToken *IntegerOrString `json:"workDoneToken,omitzero"`
 
 	// An optional token that a server can use to report partial results (e.g. streaming) to
 	// the client.
-	PartialResultToken	*IntegerOrString	`json:"partialResultToken,omitzero"`
+	PartialResultToken *IntegerOrString `json:"partialResultToken,omitzero"`
 
-	Context	*ReferenceContext	`json:"context" lsp:"required"`
+	Context *ReferenceContext `json:"context" lsp:"required"`
 }
 
 func (s *ReferenceParams) TextDocumentURI() DocumentUri {
@@ -2606,9 +2606,9 @@ func (s *ReferenceParams) UnmarshalJSONFrom(dec *json.Decoder) error {
 type ReferenceRegistrationOptions struct {
 	// A document selector to identify the scope of the registration. If set to null
 	// the document selector provided on the client side will be used.
-	DocumentSelector	DocumentSelectorOrNull	`json:"documentSelector" lsp:"required"`
+	DocumentSelector DocumentSelectorOrNull `json:"documentSelector" lsp:"required"`
 
-	WorkDoneProgress	*bool	`json:"workDoneProgress,omitzero"`
+	WorkDoneProgress *bool `json:"workDoneProgress,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*ReferenceRegistrationOptions)(nil)
@@ -2620,17 +2620,17 @@ func (s *ReferenceRegistrationOptions) UnmarshalJSONFrom(dec *json.Decoder) erro
 // Parameters for a DocumentHighlightRequest.
 type DocumentHighlightParams struct {
 	// The text document.
-	TextDocument	TextDocumentIdentifier	`json:"textDocument" lsp:"required"`
+	TextDocument TextDocumentIdentifier `json:"textDocument" lsp:"required"`
 
 	// The position inside the text document.
-	Position	Position	`json:"position" lsp:"required"`
+	Position Position `json:"position" lsp:"required"`
 
 	// An optional token that a server can use to report work done progress.
-	WorkDoneToken	*IntegerOrString	`json:"workDoneToken,omitzero"`
+	WorkDoneToken *IntegerOrString `json:"workDoneToken,omitzero"`
 
 	// An optional token that a server can use to report partial results (e.g. streaming) to
 	// the client.
-	PartialResultToken	*IntegerOrString	`json:"partialResultToken,omitzero"`
+	PartialResultToken *IntegerOrString `json:"partialResultToken,omitzero"`
 }
 
 func (s *DocumentHighlightParams) TextDocumentURI() DocumentUri {
@@ -2652,10 +2652,10 @@ func (s *DocumentHighlightParams) UnmarshalJSONFrom(dec *json.Decoder) error {
 // the background color of its range.
 type DocumentHighlight struct {
 	// The range this highlight applies to.
-	Range	Range	`json:"range" lsp:"required"`
+	Range Range `json:"range" lsp:"required"`
 
 	// The highlight kind, default is text.
-	Kind	*DocumentHighlightKind	`json:"kind,omitzero"`
+	Kind *DocumentHighlightKind `json:"kind,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*DocumentHighlight)(nil)
@@ -2668,9 +2668,9 @@ func (s *DocumentHighlight) UnmarshalJSONFrom(dec *json.Decoder) error {
 type DocumentHighlightRegistrationOptions struct {
 	// A document selector to identify the scope of the registration. If set to null
 	// the document selector provided on the client side will be used.
-	DocumentSelector	DocumentSelectorOrNull	`json:"documentSelector" lsp:"required"`
+	DocumentSelector DocumentSelectorOrNull `json:"documentSelector" lsp:"required"`
 
-	WorkDoneProgress	*bool	`json:"workDoneProgress,omitzero"`
+	WorkDoneProgress *bool `json:"workDoneProgress,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*DocumentHighlightRegistrationOptions)(nil)
@@ -2682,14 +2682,14 @@ func (s *DocumentHighlightRegistrationOptions) UnmarshalJSONFrom(dec *json.Decod
 // Parameters for a DocumentSymbolRequest.
 type DocumentSymbolParams struct {
 	// An optional token that a server can use to report work done progress.
-	WorkDoneToken	*IntegerOrString	`json:"workDoneToken,omitzero"`
+	WorkDoneToken *IntegerOrString `json:"workDoneToken,omitzero"`
 
 	// An optional token that a server can use to report partial results (e.g. streaming) to
 	// the client.
-	PartialResultToken	*IntegerOrString	`json:"partialResultToken,omitzero"`
+	PartialResultToken *IntegerOrString `json:"partialResultToken,omitzero"`
 
 	// The text document.
-	TextDocument	TextDocumentIdentifier	`json:"textDocument" lsp:"required"`
+	TextDocument TextDocumentIdentifier `json:"textDocument" lsp:"required"`
 }
 
 func (s *DocumentSymbolParams) TextDocumentURI() DocumentUri {
@@ -2706,26 +2706,26 @@ func (s *DocumentSymbolParams) UnmarshalJSONFrom(dec *json.Decoder) error {
 // interfaces etc.
 type SymbolInformation struct {
 	// The name of this symbol.
-	Name	string	`json:"name" lsp:"required"`
+	Name string `json:"name" lsp:"required"`
 
 	// The kind of this symbol.
-	Kind	SymbolKind	`json:"kind" lsp:"required"`
+	Kind SymbolKind `json:"kind" lsp:"required"`
 
 	// Tags for this symbol.
 	//
 	// Since: 3.16.0
-	Tags	*[]SymbolTag	`json:"tags,omitzero"`
+	Tags *[]SymbolTag `json:"tags,omitzero"`
 
 	// The name of the symbol containing this symbol. This information is for
 	// user interface purposes (e.g. to render a qualifier in the user interface
 	// if necessary). It can't be used to re-infer a hierarchy for the document
 	// symbols.
-	ContainerName	*string	`json:"containerName,omitzero"`
+	ContainerName *string `json:"containerName,omitzero"`
 
 	// Indicates if this symbol is deprecated.
 	//
 	// Deprecated: Use tags instead
-	Deprecated	*bool	`json:"deprecated,omitzero"`
+	Deprecated *bool `json:"deprecated,omitzero"`
 
 	// The location of this symbol. The location's range is used by a tool
 	// to reveal the location in the editor. If the symbol is selected in the
@@ -2736,7 +2736,7 @@ type SymbolInformation struct {
 	// The range doesn't have to denote a node range in the sense of an abstract
 	// syntax tree. It can therefore not be used to re-construct a hierarchy of
 	// the symbols.
-	Location	Location	`json:"location" lsp:"required"`
+	Location Location `json:"location" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*SymbolInformation)(nil)
@@ -2752,35 +2752,35 @@ func (s *SymbolInformation) UnmarshalJSONFrom(dec *json.Decoder) error {
 type DocumentSymbol struct {
 	// The name of this symbol. Will be displayed in the user interface and therefore must not be
 	// an empty string or a string only consisting of white spaces.
-	Name	string	`json:"name" lsp:"required"`
+	Name string `json:"name" lsp:"required"`
 
 	// More detail for this symbol, e.g the signature of a function.
-	Detail	*string	`json:"detail,omitzero"`
+	Detail *string `json:"detail,omitzero"`
 
 	// The kind of this symbol.
-	Kind	SymbolKind	`json:"kind" lsp:"required"`
+	Kind SymbolKind `json:"kind" lsp:"required"`
 
 	// Tags for this document symbol.
 	//
 	// Since: 3.16.0
-	Tags	*[]SymbolTag	`json:"tags,omitzero"`
+	Tags *[]SymbolTag `json:"tags,omitzero"`
 
 	// Indicates if this symbol is deprecated.
 	//
 	// Deprecated: Use tags instead
-	Deprecated	*bool	`json:"deprecated,omitzero"`
+	Deprecated *bool `json:"deprecated,omitzero"`
 
 	// The range enclosing this symbol not including leading/trailing whitespace but everything else
 	// like comments. This information is typically used to determine if the clients cursor is
 	// inside the symbol to reveal in the symbol in the UI.
-	Range	Range	`json:"range" lsp:"required"`
+	Range Range `json:"range" lsp:"required"`
 
 	// The range that should be selected and revealed when this symbol is being picked, e.g the name of a function.
 	// Must be contained by the `range`.
-	SelectionRange	Range	`json:"selectionRange" lsp:"required"`
+	SelectionRange Range `json:"selectionRange" lsp:"required"`
 
 	// Children of this symbol, e.g. properties of a class.
-	Children	*[]*DocumentSymbol	`json:"children,omitzero"`
+	Children *[]*DocumentSymbol `json:"children,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*DocumentSymbol)(nil)
@@ -2793,15 +2793,15 @@ func (s *DocumentSymbol) UnmarshalJSONFrom(dec *json.Decoder) error {
 type DocumentSymbolRegistrationOptions struct {
 	// A document selector to identify the scope of the registration. If set to null
 	// the document selector provided on the client side will be used.
-	DocumentSelector	DocumentSelectorOrNull	`json:"documentSelector" lsp:"required"`
+	DocumentSelector DocumentSelectorOrNull `json:"documentSelector" lsp:"required"`
 
-	WorkDoneProgress	*bool	`json:"workDoneProgress,omitzero"`
+	WorkDoneProgress *bool `json:"workDoneProgress,omitzero"`
 
 	// A human-readable string that is shown when multiple outlines trees
 	// are shown for the same document.
 	//
 	// Since: 3.16.0
-	Label	*string	`json:"label,omitzero"`
+	Label *string `json:"label,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*DocumentSymbolRegistrationOptions)(nil)
@@ -2813,20 +2813,20 @@ func (s *DocumentSymbolRegistrationOptions) UnmarshalJSONFrom(dec *json.Decoder)
 // The parameters of a CodeActionRequest.
 type CodeActionParams struct {
 	// An optional token that a server can use to report work done progress.
-	WorkDoneToken	*IntegerOrString	`json:"workDoneToken,omitzero"`
+	WorkDoneToken *IntegerOrString `json:"workDoneToken,omitzero"`
 
 	// An optional token that a server can use to report partial results (e.g. streaming) to
 	// the client.
-	PartialResultToken	*IntegerOrString	`json:"partialResultToken,omitzero"`
+	PartialResultToken *IntegerOrString `json:"partialResultToken,omitzero"`
 
 	// The document in which the command was invoked.
-	TextDocument	TextDocumentIdentifier	`json:"textDocument" lsp:"required"`
+	TextDocument TextDocumentIdentifier `json:"textDocument" lsp:"required"`
 
 	// The range for which the command was invoked.
-	Range	Range	`json:"range" lsp:"required"`
+	Range Range `json:"range" lsp:"required"`
 
 	// Context carrying additional information.
-	Context	*CodeActionContext	`json:"context" lsp:"required"`
+	Context *CodeActionContext `json:"context" lsp:"required"`
 }
 
 func (s *CodeActionParams) TextDocumentURI() DocumentUri {
@@ -2845,19 +2845,19 @@ func (s *CodeActionParams) UnmarshalJSONFrom(dec *json.Decoder) error {
 // function when invoked.
 type Command struct {
 	// Title of the command, like `save`.
-	Title	string	`json:"title" lsp:"required"`
+	Title string `json:"title" lsp:"required"`
 
 	// An optional tooltip.
 	//
 	// Since: 3.18.0
-	Tooltip	*string	`json:"tooltip,omitzero"`
+	Tooltip *string `json:"tooltip,omitzero"`
 
 	// The identifier of the actual command handler.
-	Command	string	`json:"command" lsp:"required"`
+	Command string `json:"command" lsp:"required"`
 
 	// Arguments that the command handler should be
 	// invoked with.
-	Arguments	*[]any	`json:"arguments,omitzero"`
+	Arguments *[]any `json:"arguments,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*Command)(nil)
@@ -2872,15 +2872,15 @@ func (s *Command) UnmarshalJSONFrom(dec *json.Decoder) error {
 // A CodeAction must set either `edit` and/or a `command`. If both are supplied, the `edit` is applied first, then the `command` is executed.
 type CodeAction struct {
 	// A short, human-readable, title for this code action.
-	Title	string	`json:"title" lsp:"required"`
+	Title string `json:"title" lsp:"required"`
 
 	// The kind of the code action.
 	//
 	// Used to filter code actions.
-	Kind	*CodeActionKind	`json:"kind,omitzero"`
+	Kind *CodeActionKind `json:"kind,omitzero"`
 
 	// The diagnostics that this code action resolves.
-	Diagnostics	*[]*Diagnostic	`json:"diagnostics,omitzero"`
+	Diagnostics *[]*Diagnostic `json:"diagnostics,omitzero"`
 
 	// Marks this as a preferred action. Preferred actions are used by the `auto fix` command and can be targeted
 	// by keybindings.
@@ -2889,7 +2889,7 @@ type CodeAction struct {
 	// A refactoring should be marked preferred if it is the most reasonable choice of actions to take.
 	//
 	// Since: 3.15.0
-	IsPreferred	*bool	`json:"isPreferred,omitzero"`
+	IsPreferred *bool `json:"isPreferred,omitzero"`
 
 	// Marks that the code action cannot currently be applied.
 	//
@@ -2906,26 +2906,26 @@ type CodeAction struct {
 	//  error message with `reason` in the editor.
 	//
 	// Since: 3.16.0
-	Disabled	*CodeActionDisabled	`json:"disabled,omitzero"`
+	Disabled *CodeActionDisabled `json:"disabled,omitzero"`
 
 	// The workspace edit this code action performs.
-	Edit	*WorkspaceEdit	`json:"edit,omitzero"`
+	Edit *WorkspaceEdit `json:"edit,omitzero"`
 
 	// A command this code action executes. If a code action
 	// provides an edit and a command, first the edit is
 	// executed and then the command.
-	Command	*Command	`json:"command,omitzero"`
+	Command *Command `json:"command,omitzero"`
 
 	// A data entry field that is preserved on a code action between
 	// a `textDocument/codeAction` and a `codeAction/resolve` request.
 	//
 	// Since: 3.16.0
-	Data	*CodeActionData	`json:"data,omitzero"`
+	Data *CodeActionData `json:"data,omitzero"`
 
 	// Tags for this code action.
 	//
 	// Since: 3.18.0
-	Tags	*[]CodeActionTag	`json:"tags,omitzero"`
+	Tags *[]CodeActionTag `json:"tags,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*CodeAction)(nil)
@@ -2938,15 +2938,15 @@ func (s *CodeAction) UnmarshalJSONFrom(dec *json.Decoder) error {
 type CodeActionRegistrationOptions struct {
 	// A document selector to identify the scope of the registration. If set to null
 	// the document selector provided on the client side will be used.
-	DocumentSelector	DocumentSelectorOrNull	`json:"documentSelector" lsp:"required"`
+	DocumentSelector DocumentSelectorOrNull `json:"documentSelector" lsp:"required"`
 
-	WorkDoneProgress	*bool	`json:"workDoneProgress,omitzero"`
+	WorkDoneProgress *bool `json:"workDoneProgress,omitzero"`
 
 	// CodeActionKinds that this server may return.
 	//
 	// The list of kinds may be generic, such as `CodeActionKind.Refactor`, or the server
 	// may list out every specific kind they provide.
-	CodeActionKinds	*[]CodeActionKind	`json:"codeActionKinds,omitzero"`
+	CodeActionKinds *[]CodeActionKind `json:"codeActionKinds,omitzero"`
 
 	// Static documentation for a class of code actions.
 	//
@@ -2962,13 +2962,13 @@ type CodeActionRegistrationOptions struct {
 	// At most one documentation entry should be shown per provider.
 	//
 	// Since: 3.18.0
-	Documentation	*[]*CodeActionKindDocumentation	`json:"documentation,omitzero"`
+	Documentation *[]*CodeActionKindDocumentation `json:"documentation,omitzero"`
 
 	// The server provides support to resolve additional
 	// information for a code action.
 	//
 	// Since: 3.16.0
-	ResolveProvider	*bool	`json:"resolveProvider,omitzero"`
+	ResolveProvider *bool `json:"resolveProvider,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*CodeActionRegistrationOptions)(nil)
@@ -2980,11 +2980,11 @@ func (s *CodeActionRegistrationOptions) UnmarshalJSONFrom(dec *json.Decoder) err
 // The parameters of a WorkspaceSymbolRequest.
 type WorkspaceSymbolParams struct {
 	// An optional token that a server can use to report work done progress.
-	WorkDoneToken	*IntegerOrString	`json:"workDoneToken,omitzero"`
+	WorkDoneToken *IntegerOrString `json:"workDoneToken,omitzero"`
 
 	// An optional token that a server can use to report partial results (e.g. streaming) to
 	// the client.
-	PartialResultToken	*IntegerOrString	`json:"partialResultToken,omitzero"`
+	PartialResultToken *IntegerOrString `json:"partialResultToken,omitzero"`
 
 	// A query string to filter symbols by. Clients may send an empty
 	// string here to request all symbols.
@@ -2994,10 +2994,10 @@ type WorkspaceSymbolParams struct {
 	// of thumb is to match case-insensitive and to simply check that the
 	// characters of *query* appear in their order in a candidate symbol.
 	// Servers shouldn't use prefix, substring, or similar strict matching.
-	Query	string	`json:"query" lsp:"required"`
+	Query string `json:"query" lsp:"required"`
 
 	// Scopes the workspace symbol search to projects containing this document.
-	TextDocument	*TextDocumentIdentifier	`json:"textDocument,omitzero"`
+	TextDocument *TextDocumentIdentifier `json:"textDocument,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*WorkspaceSymbolParams)(nil)
@@ -3013,32 +3013,32 @@ func (s *WorkspaceSymbolParams) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Since: 3.17.0
 type WorkspaceSymbol struct {
 	// The name of this symbol.
-	Name	string	`json:"name" lsp:"required"`
+	Name string `json:"name" lsp:"required"`
 
 	// The kind of this symbol.
-	Kind	SymbolKind	`json:"kind" lsp:"required"`
+	Kind SymbolKind `json:"kind" lsp:"required"`
 
 	// Tags for this symbol.
 	//
 	// Since: 3.16.0
-	Tags	*[]SymbolTag	`json:"tags,omitzero"`
+	Tags *[]SymbolTag `json:"tags,omitzero"`
 
 	// The name of the symbol containing this symbol. This information is for
 	// user interface purposes (e.g. to render a qualifier in the user interface
 	// if necessary). It can't be used to re-infer a hierarchy for the document
 	// symbols.
-	ContainerName	*string	`json:"containerName,omitzero"`
+	ContainerName *string `json:"containerName,omitzero"`
 
 	// The location of the symbol. Whether a server is allowed to
 	// return a location without a range depends on the client
 	// capability `workspace.symbol.resolveSupport`.
 	//
 	// See SymbolInformation#location for more details.
-	Location	LocationOrLocationUriOnly	`json:"location" lsp:"required"`
+	Location LocationOrLocationUriOnly `json:"location" lsp:"required"`
 
 	// A data entry field that is preserved on a workspace symbol between a
 	// workspace symbol request and a workspace symbol resolve request.
-	Data	*WorkspaceSymbolData	`json:"data,omitzero"`
+	Data *WorkspaceSymbolData `json:"data,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*WorkspaceSymbol)(nil)
@@ -3049,13 +3049,13 @@ func (s *WorkspaceSymbol) UnmarshalJSONFrom(dec *json.Decoder) error {
 
 // Registration options for a WorkspaceSymbolRequest.
 type WorkspaceSymbolRegistrationOptions struct {
-	WorkDoneProgress	*bool	`json:"workDoneProgress,omitzero"`
+	WorkDoneProgress *bool `json:"workDoneProgress,omitzero"`
 
 	// The server provides support to resolve additional
 	// information for a workspace symbol.
 	//
 	// Since: 3.17.0
-	ResolveProvider	*bool	`json:"resolveProvider,omitzero"`
+	ResolveProvider *bool `json:"resolveProvider,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*WorkspaceSymbolRegistrationOptions)(nil)
@@ -3067,14 +3067,14 @@ func (s *WorkspaceSymbolRegistrationOptions) UnmarshalJSONFrom(dec *json.Decoder
 // The parameters of a CodeLensRequest.
 type CodeLensParams struct {
 	// An optional token that a server can use to report work done progress.
-	WorkDoneToken	*IntegerOrString	`json:"workDoneToken,omitzero"`
+	WorkDoneToken *IntegerOrString `json:"workDoneToken,omitzero"`
 
 	// An optional token that a server can use to report partial results (e.g. streaming) to
 	// the client.
-	PartialResultToken	*IntegerOrString	`json:"partialResultToken,omitzero"`
+	PartialResultToken *IntegerOrString `json:"partialResultToken,omitzero"`
 
 	// The document to request code lens for.
-	TextDocument	TextDocumentIdentifier	`json:"textDocument" lsp:"required"`
+	TextDocument TextDocumentIdentifier `json:"textDocument" lsp:"required"`
 }
 
 func (s *CodeLensParams) TextDocumentURI() DocumentUri {
@@ -3094,14 +3094,14 @@ func (s *CodeLensParams) UnmarshalJSONFrom(dec *json.Decoder) error {
 // reasons the creation of a code lens and resolving should be done in two stages.
 type CodeLens struct {
 	// The range in which this code lens is valid. Should only span a single line.
-	Range	Range	`json:"range" lsp:"required"`
+	Range Range `json:"range" lsp:"required"`
 
 	// The command this code lens represents.
-	Command	*Command	`json:"command,omitzero"`
+	Command *Command `json:"command,omitzero"`
 
 	// A data entry field that is preserved on a code lens item between
 	// a CodeLensRequest and a CodeLensResolveRequest
-	Data	*CodeLensData	`json:"data,omitzero"`
+	Data *CodeLensData `json:"data,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*CodeLens)(nil)
@@ -3114,12 +3114,12 @@ func (s *CodeLens) UnmarshalJSONFrom(dec *json.Decoder) error {
 type CodeLensRegistrationOptions struct {
 	// A document selector to identify the scope of the registration. If set to null
 	// the document selector provided on the client side will be used.
-	DocumentSelector	DocumentSelectorOrNull	`json:"documentSelector" lsp:"required"`
+	DocumentSelector DocumentSelectorOrNull `json:"documentSelector" lsp:"required"`
 
-	WorkDoneProgress	*bool	`json:"workDoneProgress,omitzero"`
+	WorkDoneProgress *bool `json:"workDoneProgress,omitzero"`
 
 	// Code lens has a resolve provider as well.
-	ResolveProvider	*bool	`json:"resolveProvider,omitzero"`
+	ResolveProvider *bool `json:"resolveProvider,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*CodeLensRegistrationOptions)(nil)
@@ -3131,14 +3131,14 @@ func (s *CodeLensRegistrationOptions) UnmarshalJSONFrom(dec *json.Decoder) error
 // The parameters of a DocumentLinkRequest.
 type DocumentLinkParams struct {
 	// An optional token that a server can use to report work done progress.
-	WorkDoneToken	*IntegerOrString	`json:"workDoneToken,omitzero"`
+	WorkDoneToken *IntegerOrString `json:"workDoneToken,omitzero"`
 
 	// An optional token that a server can use to report partial results (e.g. streaming) to
 	// the client.
-	PartialResultToken	*IntegerOrString	`json:"partialResultToken,omitzero"`
+	PartialResultToken *IntegerOrString `json:"partialResultToken,omitzero"`
 
 	// The document to provide document links for.
-	TextDocument	TextDocumentIdentifier	`json:"textDocument" lsp:"required"`
+	TextDocument TextDocumentIdentifier `json:"textDocument" lsp:"required"`
 }
 
 func (s *DocumentLinkParams) TextDocumentURI() DocumentUri {
@@ -3155,10 +3155,10 @@ func (s *DocumentLinkParams) UnmarshalJSONFrom(dec *json.Decoder) error {
 // text document or a web site.
 type DocumentLink struct {
 	// The range this link applies to.
-	Range	Range	`json:"range" lsp:"required"`
+	Range Range `json:"range" lsp:"required"`
 
 	// The uri this link points to. If missing a resolve request is sent later.
-	Target	*URI	`json:"target,omitzero"`
+	Target *URI `json:"target,omitzero"`
 
 	// The tooltip text when you hover over this link.
 	//
@@ -3167,11 +3167,11 @@ type DocumentLink struct {
 	// user settings, and localization.
 	//
 	// Since: 3.15.0
-	Tooltip	*string	`json:"tooltip,omitzero"`
+	Tooltip *string `json:"tooltip,omitzero"`
 
 	// A data entry field that is preserved on a document link between a
 	// DocumentLinkRequest and a DocumentLinkResolveRequest.
-	Data	*DocumentLinkData	`json:"data,omitzero"`
+	Data *DocumentLinkData `json:"data,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*DocumentLink)(nil)
@@ -3184,12 +3184,12 @@ func (s *DocumentLink) UnmarshalJSONFrom(dec *json.Decoder) error {
 type DocumentLinkRegistrationOptions struct {
 	// A document selector to identify the scope of the registration. If set to null
 	// the document selector provided on the client side will be used.
-	DocumentSelector	DocumentSelectorOrNull	`json:"documentSelector" lsp:"required"`
+	DocumentSelector DocumentSelectorOrNull `json:"documentSelector" lsp:"required"`
 
-	WorkDoneProgress	*bool	`json:"workDoneProgress,omitzero"`
+	WorkDoneProgress *bool `json:"workDoneProgress,omitzero"`
 
 	// Document links have a resolve provider as well.
-	ResolveProvider	*bool	`json:"resolveProvider,omitzero"`
+	ResolveProvider *bool `json:"resolveProvider,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*DocumentLinkRegistrationOptions)(nil)
@@ -3201,13 +3201,13 @@ func (s *DocumentLinkRegistrationOptions) UnmarshalJSONFrom(dec *json.Decoder) e
 // The parameters of a DocumentFormattingRequest.
 type DocumentFormattingParams struct {
 	// An optional token that a server can use to report work done progress.
-	WorkDoneToken	*IntegerOrString	`json:"workDoneToken,omitzero"`
+	WorkDoneToken *IntegerOrString `json:"workDoneToken,omitzero"`
 
 	// The document to format.
-	TextDocument	TextDocumentIdentifier	`json:"textDocument" lsp:"required"`
+	TextDocument TextDocumentIdentifier `json:"textDocument" lsp:"required"`
 
 	// The format options.
-	Options	*FormattingOptions	`json:"options" lsp:"required"`
+	Options *FormattingOptions `json:"options" lsp:"required"`
 }
 
 func (s *DocumentFormattingParams) TextDocumentURI() DocumentUri {
@@ -3224,9 +3224,9 @@ func (s *DocumentFormattingParams) UnmarshalJSONFrom(dec *json.Decoder) error {
 type DocumentFormattingRegistrationOptions struct {
 	// A document selector to identify the scope of the registration. If set to null
 	// the document selector provided on the client side will be used.
-	DocumentSelector	DocumentSelectorOrNull	`json:"documentSelector" lsp:"required"`
+	DocumentSelector DocumentSelectorOrNull `json:"documentSelector" lsp:"required"`
 
-	WorkDoneProgress	*bool	`json:"workDoneProgress,omitzero"`
+	WorkDoneProgress *bool `json:"workDoneProgress,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*DocumentFormattingRegistrationOptions)(nil)
@@ -3238,16 +3238,16 @@ func (s *DocumentFormattingRegistrationOptions) UnmarshalJSONFrom(dec *json.Deco
 // The parameters of a DocumentRangeFormattingRequest.
 type DocumentRangeFormattingParams struct {
 	// An optional token that a server can use to report work done progress.
-	WorkDoneToken	*IntegerOrString	`json:"workDoneToken,omitzero"`
+	WorkDoneToken *IntegerOrString `json:"workDoneToken,omitzero"`
 
 	// The document to format.
-	TextDocument	TextDocumentIdentifier	`json:"textDocument" lsp:"required"`
+	TextDocument TextDocumentIdentifier `json:"textDocument" lsp:"required"`
 
 	// The range to format
-	Range	Range	`json:"range" lsp:"required"`
+	Range Range `json:"range" lsp:"required"`
 
 	// The format options
-	Options	*FormattingOptions	`json:"options" lsp:"required"`
+	Options *FormattingOptions `json:"options" lsp:"required"`
 }
 
 func (s *DocumentRangeFormattingParams) TextDocumentURI() DocumentUri {
@@ -3264,14 +3264,14 @@ func (s *DocumentRangeFormattingParams) UnmarshalJSONFrom(dec *json.Decoder) err
 type DocumentRangeFormattingRegistrationOptions struct {
 	// A document selector to identify the scope of the registration. If set to null
 	// the document selector provided on the client side will be used.
-	DocumentSelector	DocumentSelectorOrNull	`json:"documentSelector" lsp:"required"`
+	DocumentSelector DocumentSelectorOrNull `json:"documentSelector" lsp:"required"`
 
-	WorkDoneProgress	*bool	`json:"workDoneProgress,omitzero"`
+	WorkDoneProgress *bool `json:"workDoneProgress,omitzero"`
 
 	// Whether the server supports formatting multiple ranges at once.
 	//
 	// Since: 3.18.0
-	RangesSupport	*bool	`json:"rangesSupport,omitzero"`
+	RangesSupport *bool `json:"rangesSupport,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*DocumentRangeFormattingRegistrationOptions)(nil)
@@ -3285,16 +3285,16 @@ func (s *DocumentRangeFormattingRegistrationOptions) UnmarshalJSONFrom(dec *json
 // Since: 3.18.0
 type DocumentRangesFormattingParams struct {
 	// An optional token that a server can use to report work done progress.
-	WorkDoneToken	*IntegerOrString	`json:"workDoneToken,omitzero"`
+	WorkDoneToken *IntegerOrString `json:"workDoneToken,omitzero"`
 
 	// The document to format.
-	TextDocument	TextDocumentIdentifier	`json:"textDocument" lsp:"required"`
+	TextDocument TextDocumentIdentifier `json:"textDocument" lsp:"required"`
 
 	// The ranges to format
-	Ranges	[]Range	`json:"ranges" lsp:"required"`
+	Ranges []Range `json:"ranges" lsp:"required"`
 
 	// The format options
-	Options	*FormattingOptions	`json:"options" lsp:"required"`
+	Options *FormattingOptions `json:"options" lsp:"required"`
 }
 
 func (s *DocumentRangesFormattingParams) TextDocumentURI() DocumentUri {
@@ -3310,21 +3310,21 @@ func (s *DocumentRangesFormattingParams) UnmarshalJSONFrom(dec *json.Decoder) er
 // The parameters of a DocumentOnTypeFormattingRequest.
 type DocumentOnTypeFormattingParams struct {
 	// The document to format.
-	TextDocument	TextDocumentIdentifier	`json:"textDocument" lsp:"required"`
+	TextDocument TextDocumentIdentifier `json:"textDocument" lsp:"required"`
 
 	// The position around which the on type formatting should happen.
 	// This is not necessarily the exact position where the character denoted
 	// by the property `ch` got typed.
-	Position	Position	`json:"position" lsp:"required"`
+	Position Position `json:"position" lsp:"required"`
 
 	// The character that has been typed that triggered the formatting
 	// on type request. That is not necessarily the last character that
 	// got inserted into the document since the client could auto insert
 	// characters as well (e.g. like automatic brace completion).
-	Ch	string	`json:"ch" lsp:"required"`
+	Ch string `json:"ch" lsp:"required"`
 
 	// The formatting options.
-	Options	*FormattingOptions	`json:"options" lsp:"required"`
+	Options *FormattingOptions `json:"options" lsp:"required"`
 }
 
 func (s *DocumentOnTypeFormattingParams) TextDocumentURI() DocumentUri {
@@ -3345,13 +3345,13 @@ func (s *DocumentOnTypeFormattingParams) UnmarshalJSONFrom(dec *json.Decoder) er
 type DocumentOnTypeFormattingRegistrationOptions struct {
 	// A document selector to identify the scope of the registration. If set to null
 	// the document selector provided on the client side will be used.
-	DocumentSelector	DocumentSelectorOrNull	`json:"documentSelector" lsp:"required"`
+	DocumentSelector DocumentSelectorOrNull `json:"documentSelector" lsp:"required"`
 
 	// A character on which formatting should be triggered, like `{`.
-	FirstTriggerCharacter	string	`json:"firstTriggerCharacter" lsp:"required"`
+	FirstTriggerCharacter string `json:"firstTriggerCharacter" lsp:"required"`
 
 	// More trigger characters.
-	MoreTriggerCharacter	*[]string	`json:"moreTriggerCharacter,omitzero"`
+	MoreTriggerCharacter *[]string `json:"moreTriggerCharacter,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*DocumentOnTypeFormattingRegistrationOptions)(nil)
@@ -3363,18 +3363,18 @@ func (s *DocumentOnTypeFormattingRegistrationOptions) UnmarshalJSONFrom(dec *jso
 // The parameters of a RenameRequest.
 type RenameParams struct {
 	// The text document.
-	TextDocument	TextDocumentIdentifier	`json:"textDocument" lsp:"required"`
+	TextDocument TextDocumentIdentifier `json:"textDocument" lsp:"required"`
 
 	// The position inside the text document.
-	Position	Position	`json:"position" lsp:"required"`
+	Position Position `json:"position" lsp:"required"`
 
 	// An optional token that a server can use to report work done progress.
-	WorkDoneToken	*IntegerOrString	`json:"workDoneToken,omitzero"`
+	WorkDoneToken *IntegerOrString `json:"workDoneToken,omitzero"`
 
 	// The new name of the symbol. If the given name is not valid the
 	// request must return a ResponseError with an
 	// appropriate message set.
-	NewName	string	`json:"newName" lsp:"required"`
+	NewName string `json:"newName" lsp:"required"`
 }
 
 func (s *RenameParams) TextDocumentURI() DocumentUri {
@@ -3395,14 +3395,14 @@ func (s *RenameParams) UnmarshalJSONFrom(dec *json.Decoder) error {
 type RenameRegistrationOptions struct {
 	// A document selector to identify the scope of the registration. If set to null
 	// the document selector provided on the client side will be used.
-	DocumentSelector	DocumentSelectorOrNull	`json:"documentSelector" lsp:"required"`
+	DocumentSelector DocumentSelectorOrNull `json:"documentSelector" lsp:"required"`
 
-	WorkDoneProgress	*bool	`json:"workDoneProgress,omitzero"`
+	WorkDoneProgress *bool `json:"workDoneProgress,omitzero"`
 
 	// Renames should be checked and tested before being executed.
 	//
 	// Since: version 3.12.0
-	PrepareProvider	*bool	`json:"prepareProvider,omitzero"`
+	PrepareProvider *bool `json:"prepareProvider,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*RenameRegistrationOptions)(nil)
@@ -3413,13 +3413,13 @@ func (s *RenameRegistrationOptions) UnmarshalJSONFrom(dec *json.Decoder) error {
 
 type PrepareRenameParams struct {
 	// The text document.
-	TextDocument	TextDocumentIdentifier	`json:"textDocument" lsp:"required"`
+	TextDocument TextDocumentIdentifier `json:"textDocument" lsp:"required"`
 
 	// The position inside the text document.
-	Position	Position	`json:"position" lsp:"required"`
+	Position Position `json:"position" lsp:"required"`
 
 	// An optional token that a server can use to report work done progress.
-	WorkDoneToken	*IntegerOrString	`json:"workDoneToken,omitzero"`
+	WorkDoneToken *IntegerOrString `json:"workDoneToken,omitzero"`
 }
 
 func (s *PrepareRenameParams) TextDocumentURI() DocumentUri {
@@ -3439,13 +3439,13 @@ func (s *PrepareRenameParams) UnmarshalJSONFrom(dec *json.Decoder) error {
 // The parameters of a ExecuteCommandRequest.
 type ExecuteCommandParams struct {
 	// An optional token that a server can use to report work done progress.
-	WorkDoneToken	*IntegerOrString	`json:"workDoneToken,omitzero"`
+	WorkDoneToken *IntegerOrString `json:"workDoneToken,omitzero"`
 
 	// The identifier of the actual command handler.
-	Command	string	`json:"command" lsp:"required"`
+	Command string `json:"command" lsp:"required"`
 
 	// Arguments that the command should be invoked with.
-	Arguments	*[]any	`json:"arguments,omitzero"`
+	Arguments *[]any `json:"arguments,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*ExecuteCommandParams)(nil)
@@ -3456,10 +3456,10 @@ func (s *ExecuteCommandParams) UnmarshalJSONFrom(dec *json.Decoder) error {
 
 // Registration options for a ExecuteCommandRequest.
 type ExecuteCommandRegistrationOptions struct {
-	WorkDoneProgress	*bool	`json:"workDoneProgress,omitzero"`
+	WorkDoneProgress *bool `json:"workDoneProgress,omitzero"`
 
 	// The commands to be executed on the server
-	Commands	[]string	`json:"commands" lsp:"required"`
+	Commands []string `json:"commands" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*ExecuteCommandRegistrationOptions)(nil)
@@ -3473,15 +3473,15 @@ type ApplyWorkspaceEditParams struct {
 	// An optional label of the workspace edit. This label is
 	// presented in the user interface for example on an undo
 	// stack to undo the workspace edit.
-	Label	*string	`json:"label,omitzero"`
+	Label *string `json:"label,omitzero"`
 
 	// The edits to apply.
-	Edit	*WorkspaceEdit	`json:"edit" lsp:"required"`
+	Edit *WorkspaceEdit `json:"edit" lsp:"required"`
 
 	// Additional data about the edit.
 	//
 	// Since: 3.18.0
-	Metadata	*WorkspaceEditMetadata	`json:"metadata,omitzero"`
+	Metadata *WorkspaceEditMetadata `json:"metadata,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*ApplyWorkspaceEditParams)(nil)
@@ -3495,17 +3495,17 @@ func (s *ApplyWorkspaceEditParams) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Since: 3.17 renamed from ApplyWorkspaceEditResponse
 type ApplyWorkspaceEditResult struct {
 	// Indicates whether the edit was applied or not.
-	Applied	bool	`json:"applied" lsp:"required"`
+	Applied bool `json:"applied" lsp:"required"`
 
 	// An optional textual description for why the edit was not applied.
 	// This may be used by the server for diagnostic logging or to provide
 	// a suitable error for a request that triggered the edit.
-	FailureReason	*string	`json:"failureReason,omitzero"`
+	FailureReason *string `json:"failureReason,omitzero"`
 
 	// Depending on the client's failure handling strategy `failedChange` might
 	// contain the index of the change that failed. This property is only available
 	// if the client signals a `failureHandlingStrategy` in its client capabilities.
-	FailedChange	*uint32	`json:"failedChange,omitzero"`
+	FailedChange *uint32 `json:"failedChange,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*ApplyWorkspaceEditResult)(nil)
@@ -3515,25 +3515,25 @@ func (s *ApplyWorkspaceEditResult) UnmarshalJSONFrom(dec *json.Decoder) error {
 }
 
 type WorkDoneProgressBegin struct {
-	Kind	StringLiteralBegin	`json:"kind" lsp:"required"`
+	Kind StringLiteralBegin `json:"kind" lsp:"required"`
 
 	// Mandatory title of the progress operation. Used to briefly inform about
 	// the kind of operation being performed.
 	//
 	// Examples: "Indexing" or "Linking dependencies".
-	Title	string	`json:"title" lsp:"required"`
+	Title string `json:"title" lsp:"required"`
 
 	// Controls if a cancel button should show to allow the user to cancel the
 	// long running operation. Clients that don't support cancellation are allowed
 	// to ignore the setting.
-	Cancellable	*bool	`json:"cancellable,omitzero"`
+	Cancellable *bool `json:"cancellable,omitzero"`
 
 	// Optional, more detailed associated progress message. Contains
 	// complementary information to the `title`.
 	//
 	// Examples: "3/25 files", "project/src/module2", "node_modules/some_dep".
 	// If unset, the previous progress message (if any) is still valid.
-	Message	*string	`json:"message,omitzero"`
+	Message *string `json:"message,omitzero"`
 
 	// Optional progress percentage to display (value 100 is considered 100%).
 	// If not provided infinite progress is assumed and clients are allowed
@@ -3541,7 +3541,7 @@ type WorkDoneProgressBegin struct {
 	//
 	// The value should be steadily rising. Clients are free to ignore values
 	// that are not following this rule. The value range is [0, 100].
-	Percentage	*uint32	`json:"percentage,omitzero"`
+	Percentage *uint32 `json:"percentage,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*WorkDoneProgressBegin)(nil)
@@ -3551,20 +3551,20 @@ func (s *WorkDoneProgressBegin) UnmarshalJSONFrom(dec *json.Decoder) error {
 }
 
 type WorkDoneProgressReport struct {
-	Kind	StringLiteralReport	`json:"kind" lsp:"required"`
+	Kind StringLiteralReport `json:"kind" lsp:"required"`
 
 	// Controls enablement state of a cancel button.
 	//
 	// Clients that don't support cancellation or don't support controlling the button's
 	// enablement state are allowed to ignore the property.
-	Cancellable	*bool	`json:"cancellable,omitzero"`
+	Cancellable *bool `json:"cancellable,omitzero"`
 
 	// Optional, more detailed associated progress message. Contains
 	// complementary information to the `title`.
 	//
 	// Examples: "3/25 files", "project/src/module2", "node_modules/some_dep".
 	// If unset, the previous progress message (if any) is still valid.
-	Message	*string	`json:"message,omitzero"`
+	Message *string `json:"message,omitzero"`
 
 	// Optional progress percentage to display (value 100 is considered 100%).
 	// If not provided infinite progress is assumed and clients are allowed
@@ -3572,7 +3572,7 @@ type WorkDoneProgressReport struct {
 	//
 	// The value should be steadily rising. Clients are free to ignore values
 	// that are not following this rule. The value range is [0, 100]
-	Percentage	*uint32	`json:"percentage,omitzero"`
+	Percentage *uint32 `json:"percentage,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*WorkDoneProgressReport)(nil)
@@ -3582,11 +3582,11 @@ func (s *WorkDoneProgressReport) UnmarshalJSONFrom(dec *json.Decoder) error {
 }
 
 type WorkDoneProgressEnd struct {
-	Kind	StringLiteralEnd	`json:"kind" lsp:"required"`
+	Kind StringLiteralEnd `json:"kind" lsp:"required"`
 
 	// Optional, a final message indicating to for example indicate the outcome
 	// of the operation.
-	Message	*string	`json:"message,omitzero"`
+	Message *string `json:"message,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*WorkDoneProgressEnd)(nil)
@@ -3606,9 +3606,9 @@ func (s *SetTraceParams) UnmarshalJSONFrom(dec *json.Decoder) error {
 }
 
 type LogTraceParams struct {
-	Message	string	`json:"message" lsp:"required"`
+	Message string `json:"message" lsp:"required"`
 
-	Verbose	*string	`json:"verbose,omitzero"`
+	Verbose *string `json:"verbose,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*LogTraceParams)(nil)
@@ -3630,10 +3630,10 @@ func (s *CancelParams) UnmarshalJSONFrom(dec *json.Decoder) error {
 
 type ProgressParams struct {
 	// The progress token provided by the client or server.
-	Token	IntegerOrString	`json:"token" lsp:"required"`
+	Token IntegerOrString `json:"token" lsp:"required"`
 
 	// The progress data.
-	Value	WorkDoneProgressBeginOrReportOrEnd	`json:"value" lsp:"required"`
+	Value WorkDoneProgressBeginOrReportOrEnd `json:"value" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*ProgressParams)(nil)
@@ -3646,10 +3646,10 @@ func (s *ProgressParams) UnmarshalJSONFrom(dec *json.Decoder) error {
 // document.
 type TextDocumentPositionParams struct {
 	// The text document.
-	TextDocument	TextDocumentIdentifier	`json:"textDocument" lsp:"required"`
+	TextDocument TextDocumentIdentifier `json:"textDocument" lsp:"required"`
 
 	// The position inside the text document.
-	Position	Position	`json:"position" lsp:"required"`
+	Position Position `json:"position" lsp:"required"`
 }
 
 func (s *TextDocumentPositionParams) TextDocumentURI() DocumentUri {
@@ -3696,25 +3696,25 @@ type LocationLink struct {
 	//
 	// Used as the underlined span for mouse interaction. Defaults to the word range at
 	// the definition position.
-	OriginSelectionRange	*Range	`json:"originSelectionRange,omitzero"`
+	OriginSelectionRange *Range `json:"originSelectionRange,omitzero"`
 
 	// The target resource identifier of this link.
-	TargetUri	DocumentUri	`json:"targetUri" lsp:"required"`
+	TargetUri DocumentUri `json:"targetUri" lsp:"required"`
 
 	// The full target range of this link. If the target for example is a symbol then target range is the
 	// range enclosing this symbol not including leading/trailing whitespace but everything else
 	// like comments. This information is typically used to highlight the range in the editor.
-	TargetRange	Range	`json:"targetRange" lsp:"required"`
+	TargetRange Range `json:"targetRange" lsp:"required"`
 
 	// The range that should be selected and revealed when this link is being followed, e.g the name of a function.
 	// Must be contained by the `targetRange`. See also `DocumentSymbol#range`
-	TargetSelectionRange	Range	`json:"targetSelectionRange" lsp:"required"`
+	TargetSelectionRange Range `json:"targetSelectionRange" lsp:"required"`
 }
 
 func (s LocationLink) GetLocation() Location {
 	return Location{
-		Uri:	s.TargetUri,
-		Range:	s.TargetRange,
+		Uri:   s.TargetUri,
+		Range: s.TargetRange,
 	}
 }
 
@@ -3739,10 +3739,10 @@ func (s *LocationLink) UnmarshalJSONFrom(dec *json.Decoder) error {
 // ```
 type Range struct {
 	// The range's start position.
-	Start	Position	`json:"start" lsp:"required"`
+	Start Position `json:"start" lsp:"required"`
 
 	// The range's end position.
-	End	Position	`json:"end" lsp:"required"`
+	End Position `json:"end" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*Range)(nil)
@@ -3795,10 +3795,10 @@ func (s *TypeDefinitionOptions) UnmarshalJSONFrom(dec *json.Decoder) error {
 // The workspace folder change event.
 type WorkspaceFoldersChangeEvent struct {
 	// The array of added workspace folders
-	Added	[]*WorkspaceFolder	`json:"added" lsp:"required"`
+	Added []*WorkspaceFolder `json:"added" lsp:"required"`
 
 	// The array of the removed workspace folders
-	Removed	[]*WorkspaceFolder	`json:"removed" lsp:"required"`
+	Removed []*WorkspaceFolder `json:"removed" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*WorkspaceFoldersChangeEvent)(nil)
@@ -3809,10 +3809,10 @@ func (s *WorkspaceFoldersChangeEvent) UnmarshalJSONFrom(dec *json.Decoder) error
 
 type ConfigurationItem struct {
 	// The scope to get the configuration section for.
-	ScopeUri	*URI	`json:"scopeUri,omitzero"`
+	ScopeUri *URI `json:"scopeUri,omitzero"`
 
 	// The configuration section asked for.
-	Section	*string	`json:"section,omitzero"`
+	Section *string `json:"section,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*ConfigurationItem)(nil)
@@ -3836,16 +3836,16 @@ func (s *TextDocumentIdentifier) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Represents a color in RGBA space.
 type Color struct {
 	// The red component of this color in the range [0-1].
-	Red	float64	`json:"red" lsp:"required"`
+	Red float64 `json:"red" lsp:"required"`
 
 	// The green component of this color in the range [0-1].
-	Green	float64	`json:"green" lsp:"required"`
+	Green float64 `json:"green" lsp:"required"`
 
 	// The blue component of this color in the range [0-1].
-	Blue	float64	`json:"blue" lsp:"required"`
+	Blue float64 `json:"blue" lsp:"required"`
 
 	// The alpha component of this color in the range [0-1].
-	Alpha	float64	`json:"alpha" lsp:"required"`
+	Alpha float64 `json:"alpha" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*Color)(nil)
@@ -3913,13 +3913,13 @@ func (s *DeclarationOptions) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Since: 3.17.0 - support for negotiated position encoding.
 type Position struct {
 	// Line position in a document (zero-based).
-	Line	uint32	`json:"line" lsp:"required"`
+	Line uint32 `json:"line" lsp:"required"`
 
 	// Character offset on a line in a document (zero-based).
 	//
 	// The meaning of this offset is determined by the negotiated
 	// `PositionEncodingKind`.
-	Character	uint32	`json:"character" lsp:"required"`
+	Character uint32 `json:"character" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*Position)(nil)
@@ -3960,17 +3960,17 @@ func (s *CallHierarchyOptions) UnmarshalJSONFrom(dec *json.Decoder) error {
 
 // Since: 3.16.0
 type SemanticTokensOptions struct {
-	WorkDoneProgress	*bool	`json:"workDoneProgress,omitzero"`
+	WorkDoneProgress *bool `json:"workDoneProgress,omitzero"`
 
 	// The legend used by the server
-	Legend	*SemanticTokensLegend	`json:"legend" lsp:"required"`
+	Legend *SemanticTokensLegend `json:"legend" lsp:"required"`
 
 	// Server supports providing semantic tokens for a specific range
 	// of a document.
-	Range	*BooleanOrEmptyObject	`json:"range,omitzero"`
+	Range *BooleanOrEmptyObject `json:"range,omitzero"`
 
 	// Server supports providing semantic tokens for a full document.
-	Full	*BooleanOrSemanticTokensFullDelta	`json:"full,omitzero"`
+	Full *BooleanOrSemanticTokensFullDelta `json:"full,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*SemanticTokensOptions)(nil)
@@ -3982,13 +3982,13 @@ func (s *SemanticTokensOptions) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Since: 3.16.0
 type SemanticTokensEdit struct {
 	// The start offset of the edit.
-	Start	uint32	`json:"start" lsp:"required"`
+	Start uint32 `json:"start" lsp:"required"`
 
 	// The count of elements to remove.
-	DeleteCount	uint32	`json:"deleteCount" lsp:"required"`
+	DeleteCount uint32 `json:"deleteCount" lsp:"required"`
 
 	// The elements to insert.
-	Data	*[]uint32	`json:"data,omitzero"`
+	Data *[]uint32 `json:"data,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*SemanticTokensEdit)(nil)
@@ -4027,7 +4027,7 @@ func (s *FileCreate) UnmarshalJSONFrom(dec *json.Decoder) error {
 // kind of ordering. However the edits must be non overlapping.
 type TextDocumentEdit struct {
 	// The text document to change.
-	TextDocument	OptionalVersionedTextDocumentIdentifier	`json:"textDocument" lsp:"required"`
+	TextDocument OptionalVersionedTextDocumentIdentifier `json:"textDocument" lsp:"required"`
 
 	// The edits to be applied.
 	//
@@ -4036,7 +4036,7 @@ type TextDocumentEdit struct {
 	//
 	// Since: 3.18.0 - support for SnippetTextEdit. This is guarded using a
 	// client capability.
-	Edits	[]TextEditOrAnnotatedTextEditOrSnippetTextEdit	`json:"edits" lsp:"required"`
+	Edits []TextEditOrAnnotatedTextEditOrSnippetTextEdit `json:"edits" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*TextDocumentEdit)(nil)
@@ -4048,18 +4048,18 @@ func (s *TextDocumentEdit) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Create file operation.
 type CreateFile struct {
 	// A create
-	Kind	StringLiteralCreate	`json:"kind" lsp:"required"`
+	Kind StringLiteralCreate `json:"kind" lsp:"required"`
 
 	// An optional annotation identifier describing the operation.
 	//
 	// Since: 3.16.0
-	AnnotationId	*string	`json:"annotationId,omitzero"`
+	AnnotationId *string `json:"annotationId,omitzero"`
 
 	// The resource to create.
-	Uri	DocumentUri	`json:"uri" lsp:"required"`
+	Uri DocumentUri `json:"uri" lsp:"required"`
 
 	// Additional options
-	Options	*CreateFileOptions	`json:"options,omitzero"`
+	Options *CreateFileOptions `json:"options,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*CreateFile)(nil)
@@ -4071,21 +4071,21 @@ func (s *CreateFile) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Rename file operation
 type RenameFile struct {
 	// A rename
-	Kind	StringLiteralRename	`json:"kind" lsp:"required"`
+	Kind StringLiteralRename `json:"kind" lsp:"required"`
 
 	// An optional annotation identifier describing the operation.
 	//
 	// Since: 3.16.0
-	AnnotationId	*string	`json:"annotationId,omitzero"`
+	AnnotationId *string `json:"annotationId,omitzero"`
 
 	// The old (existing) location.
-	OldUri	DocumentUri	`json:"oldUri" lsp:"required"`
+	OldUri DocumentUri `json:"oldUri" lsp:"required"`
 
 	// The new location.
-	NewUri	DocumentUri	`json:"newUri" lsp:"required"`
+	NewUri DocumentUri `json:"newUri" lsp:"required"`
 
 	// Rename options.
-	Options	*RenameFileOptions	`json:"options,omitzero"`
+	Options *RenameFileOptions `json:"options,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*RenameFile)(nil)
@@ -4097,18 +4097,18 @@ func (s *RenameFile) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Delete file operation
 type DeleteFile struct {
 	// A delete
-	Kind	StringLiteralDelete	`json:"kind" lsp:"required"`
+	Kind StringLiteralDelete `json:"kind" lsp:"required"`
 
 	// An optional annotation identifier describing the operation.
 	//
 	// Since: 3.16.0
-	AnnotationId	*string	`json:"annotationId,omitzero"`
+	AnnotationId *string `json:"annotationId,omitzero"`
 
 	// The file to delete.
-	Uri	DocumentUri	`json:"uri" lsp:"required"`
+	Uri DocumentUri `json:"uri" lsp:"required"`
 
 	// Delete options.
-	Options	*DeleteFileOptions	`json:"options,omitzero"`
+	Options *DeleteFileOptions `json:"options,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*DeleteFile)(nil)
@@ -4123,15 +4123,15 @@ func (s *DeleteFile) UnmarshalJSONFrom(dec *json.Decoder) error {
 type ChangeAnnotation struct {
 	// A human-readable string describing the actual change. The string
 	// is rendered prominent in the user interface.
-	Label	string	`json:"label" lsp:"required"`
+	Label string `json:"label" lsp:"required"`
 
 	// A flag which indicates that user confirmation is needed
 	// before applying the change.
-	NeedsConfirmation	*bool	`json:"needsConfirmation,omitzero"`
+	NeedsConfirmation *bool `json:"needsConfirmation,omitzero"`
 
 	// A human-readable string which is rendered less prominent in
 	// the user interface.
-	Description	*string	`json:"description,omitzero"`
+	Description *string `json:"description,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*ChangeAnnotation)(nil)
@@ -4146,10 +4146,10 @@ func (s *ChangeAnnotation) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Since: 3.16.0
 type FileOperationFilter struct {
 	// A Uri scheme like `file` or `untitled`.
-	Scheme	*string	`json:"scheme,omitzero"`
+	Scheme *string `json:"scheme,omitzero"`
 
 	// The actual file operation pattern.
-	Pattern	*FileOperationPattern	`json:"pattern" lsp:"required"`
+	Pattern *FileOperationPattern `json:"pattern" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*FileOperationFilter)(nil)
@@ -4163,10 +4163,10 @@ func (s *FileOperationFilter) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Since: 3.16.0
 type FileRename struct {
 	// A URI for the original location of the file/folder being renamed.
-	OldUri	DocumentUri	`json:"oldUri" lsp:"required"`
+	OldUri DocumentUri `json:"oldUri" lsp:"required"`
 
 	// A URI for the new location of the file/folder being renamed.
-	NewUri	DocumentUri	`json:"newUri" lsp:"required"`
+	NewUri DocumentUri `json:"newUri" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*FileRename)(nil)
@@ -4215,11 +4215,11 @@ func (s *TypeHierarchyOptions) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Since: 3.17.0
 type InlineValueContext struct {
 	// The stack frame (as a DAP Id) where the execution has stopped.
-	FrameId	int32	`json:"frameId" lsp:"required"`
+	FrameId int32 `json:"frameId" lsp:"required"`
 
 	// The document range where execution has stopped.
 	// Typically the end position of the range denotes the line where the inline values are shown.
-	StoppedLocation	Range	`json:"stoppedLocation" lsp:"required"`
+	StoppedLocation Range `json:"stoppedLocation" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*InlineValueContext)(nil)
@@ -4233,10 +4233,10 @@ func (s *InlineValueContext) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Since: 3.17.0
 type InlineValueText struct {
 	// The document range for which the inline value applies.
-	Range	Range	`json:"range" lsp:"required"`
+	Range Range `json:"range" lsp:"required"`
 
 	// The text of the inline value.
-	Text	string	`json:"text" lsp:"required"`
+	Text string `json:"text" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*InlineValueText)(nil)
@@ -4259,13 +4259,13 @@ type InlineValueVariableLookup struct {
 	//
 	// The range could be used to extract the variable name
 	// from the underlying document.
-	Range	Range	`json:"range" lsp:"required"`
+	Range Range `json:"range" lsp:"required"`
 
 	// If specified the name of the variable to look up.
-	VariableName	*string	`json:"variableName,omitzero"`
+	VariableName *string `json:"variableName,omitzero"`
 
 	// How to perform the lookup.
-	CaseSensitiveLookup	bool	`json:"caseSensitiveLookup" lsp:"required"`
+	CaseSensitiveLookup bool `json:"caseSensitiveLookup" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*InlineValueVariableLookup)(nil)
@@ -4288,10 +4288,10 @@ type InlineValueEvaluatableExpression struct {
 	//
 	// The range could be used to extract the evaluatable expression
 	// from the underlying document.
-	Range	Range	`json:"range" lsp:"required"`
+	Range Range `json:"range" lsp:"required"`
 
 	// If specified the expression could be evaluated instead.
-	Expression	*string	`json:"expression,omitzero"`
+	Expression *string `json:"expression,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*InlineValueEvaluatableExpression)(nil)
@@ -4319,12 +4319,12 @@ func (s *InlineValueOptions) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Since: 3.17.0
 type InlayHintLabelPart struct {
 	// The value of this label part.
-	Value	string	`json:"value" lsp:"required"`
+	Value string `json:"value" lsp:"required"`
 
 	// The tooltip text when you hover over this label part. Depending on
 	// the client capability `inlayHint.resolveSupport` clients might resolve
 	// this property late using the resolve request.
-	Tooltip	*StringOrMarkupContent	`json:"tooltip,omitzero"`
+	Tooltip *StringOrMarkupContent `json:"tooltip,omitzero"`
 
 	// An optional source code location that represents this
 	// label part.
@@ -4337,13 +4337,13 @@ type InlayHintLabelPart struct {
 	//
 	// Depending on the client capability `inlayHint.resolveSupport` clients
 	// might resolve this property late using the resolve request.
-	Location	*Location	`json:"location,omitzero"`
+	Location *Location `json:"location,omitzero"`
 
 	// An optional command for this label part.
 	//
 	// Depending on the client capability `inlayHint.resolveSupport` clients
 	// might resolve this property late using the resolve request.
-	Command	*Command	`json:"command,omitzero"`
+	Command *Command `json:"command,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*InlayHintLabelPart)(nil)
@@ -4378,10 +4378,10 @@ func (s *InlayHintLabelPart) UnmarshalJSONFrom(dec *json.Decoder) error {
 // remove HTML from the markdown to avoid script execution.
 type MarkupContent struct {
 	// The type of the Markup
-	Kind	MarkupKind	`json:"kind" lsp:"required"`
+	Kind MarkupKind `json:"kind" lsp:"required"`
 
 	// The content itself
-	Value	string	`json:"value" lsp:"required"`
+	Value string `json:"value" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*MarkupContent)(nil)
@@ -4394,11 +4394,11 @@ func (s *MarkupContent) UnmarshalJSONFrom(dec *json.Decoder) error {
 //
 // Since: 3.17.0
 type InlayHintOptions struct {
-	WorkDoneProgress	*bool	`json:"workDoneProgress,omitzero"`
+	WorkDoneProgress *bool `json:"workDoneProgress,omitzero"`
 
 	// The server provides support to resolve additional
 	// information for an inlay hint item.
-	ResolveProvider	*bool	`json:"resolveProvider,omitzero"`
+	ResolveProvider *bool `json:"resolveProvider,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*InlayHintOptions)(nil)
@@ -4412,15 +4412,15 @@ func (s *InlayHintOptions) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Since: 3.17.0
 type RelatedFullDocumentDiagnosticReport struct {
 	// A full document diagnostic report.
-	Kind	StringLiteralFull	`json:"kind" lsp:"required"`
+	Kind StringLiteralFull `json:"kind" lsp:"required"`
 
 	// An optional result id. If provided it will
 	// be sent on the next diagnostic request for the
 	// same document.
-	ResultId	*string	`json:"resultId,omitzero"`
+	ResultId *string `json:"resultId,omitzero"`
 
 	// The actual items.
-	Items	[]*Diagnostic	`json:"items" lsp:"required"`
+	Items []*Diagnostic `json:"items" lsp:"required"`
 
 	// Diagnostics of related documents. This information is useful
 	// in programming languages where code in a file A can generate
@@ -4429,7 +4429,7 @@ type RelatedFullDocumentDiagnosticReport struct {
 	// a.cpp and result in errors in a header file b.hpp.
 	//
 	// Since: 3.17.0
-	RelatedDocuments	*map[DocumentUri]FullDocumentDiagnosticReportOrUnchangedDocumentDiagnosticReport	`json:"relatedDocuments,omitzero"`
+	RelatedDocuments *map[DocumentUri]FullDocumentDiagnosticReportOrUnchangedDocumentDiagnosticReport `json:"relatedDocuments,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*RelatedFullDocumentDiagnosticReport)(nil)
@@ -4446,11 +4446,11 @@ type RelatedUnchangedDocumentDiagnosticReport struct {
 	// no changes to the last result. A server can
 	// only return `unchanged` if result ids are
 	// provided.
-	Kind	StringLiteralUnchanged	`json:"kind" lsp:"required"`
+	Kind StringLiteralUnchanged `json:"kind" lsp:"required"`
 
 	// A result id which will be sent on the next
 	// diagnostic request for the same document.
-	ResultId	string	`json:"resultId" lsp:"required"`
+	ResultId string `json:"resultId" lsp:"required"`
 
 	// Diagnostics of related documents. This information is useful
 	// in programming languages where code in a file A can generate
@@ -4459,7 +4459,7 @@ type RelatedUnchangedDocumentDiagnosticReport struct {
 	// a.cpp and result in errors in a header file b.hpp.
 	//
 	// Since: 3.17.0
-	RelatedDocuments	*map[DocumentUri]FullDocumentDiagnosticReportOrUnchangedDocumentDiagnosticReport	`json:"relatedDocuments,omitzero"`
+	RelatedDocuments *map[DocumentUri]FullDocumentDiagnosticReportOrUnchangedDocumentDiagnosticReport `json:"relatedDocuments,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*RelatedUnchangedDocumentDiagnosticReport)(nil)
@@ -4485,20 +4485,20 @@ func (s *DocumentDiagnosticReportPartialResult) UnmarshalJSONFrom(dec *json.Deco
 //
 // Since: 3.17.0
 type DiagnosticOptions struct {
-	WorkDoneProgress	*bool	`json:"workDoneProgress,omitzero"`
+	WorkDoneProgress *bool `json:"workDoneProgress,omitzero"`
 
 	// An optional identifier under which the diagnostics are
 	// managed by the client.
-	Identifier	*string	`json:"identifier,omitzero"`
+	Identifier *string `json:"identifier,omitzero"`
 
 	// Whether the language has inter file dependencies meaning that
 	// editing code in one file can result in a different diagnostic
 	// set in another file. Inter file dependencies are common for
 	// most programming languages and typically uncommon for linters.
-	InterFileDependencies	bool	`json:"interFileDependencies" lsp:"required"`
+	InterFileDependencies bool `json:"interFileDependencies" lsp:"required"`
 
 	// The server provides support for workspace diagnostics as well.
-	WorkspaceDiagnostics	bool	`json:"workspaceDiagnostics" lsp:"required"`
+	WorkspaceDiagnostics bool `json:"workspaceDiagnostics" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*DiagnosticOptions)(nil)
@@ -4513,10 +4513,10 @@ func (s *DiagnosticOptions) UnmarshalJSONFrom(dec *json.Decoder) error {
 type PreviousResultId struct {
 	// The URI for which the client knowns a
 	// result id.
-	Uri	DocumentUri	`json:"uri" lsp:"required"`
+	Uri DocumentUri `json:"uri" lsp:"required"`
 
 	// The value of the previous result id.
-	Value	string	`json:"value" lsp:"required"`
+	Value string `json:"value" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*PreviousResultId)(nil)
@@ -4529,17 +4529,17 @@ func (s *PreviousResultId) UnmarshalJSONFrom(dec *json.Decoder) error {
 // server.
 type TextDocumentItem struct {
 	// The text document's uri.
-	Uri	DocumentUri	`json:"uri" lsp:"required"`
+	Uri DocumentUri `json:"uri" lsp:"required"`
 
 	// The text document's language identifier.
-	LanguageId	LanguageKind	`json:"languageId" lsp:"required"`
+	LanguageId LanguageKind `json:"languageId" lsp:"required"`
 
 	// The version number of this document (it will increase after each
 	// change, including undo/redo).
-	Version	int32	`json:"version" lsp:"required"`
+	Version int32 `json:"version" lsp:"required"`
 
 	// The content of the opened text document.
-	Text	string	`json:"text" lsp:"required"`
+	Text string `json:"text" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*TextDocumentItem)(nil)
@@ -4553,10 +4553,10 @@ func (s *TextDocumentItem) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Since: 3.18.0
 type InlineCompletionContext struct {
 	// Describes how the inline completion was triggered.
-	TriggerKind	InlineCompletionTriggerKind	`json:"triggerKind" lsp:"required"`
+	TriggerKind InlineCompletionTriggerKind `json:"triggerKind" lsp:"required"`
 
 	// Provides information about the currently selected item in the autocomplete widget if it is visible.
-	SelectedCompletionInfo	*SelectedCompletionInfo	`json:"selectedCompletionInfo,omitzero"`
+	SelectedCompletionInfo *SelectedCompletionInfo `json:"selectedCompletionInfo,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*InlineCompletionContext)(nil)
@@ -4576,10 +4576,10 @@ func (s *InlineCompletionContext) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Since: 3.18.0
 type StringValue struct {
 	// The kind of string value.
-	Kind	StringLiteralSnippet	`json:"kind" lsp:"required"`
+	Kind StringLiteralSnippet `json:"kind" lsp:"required"`
 
 	// The snippet string.
-	Value	string	`json:"value" lsp:"required"`
+	Value string `json:"value" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*StringValue)(nil)
@@ -4619,63 +4619,63 @@ func (s *TextDocumentContentOptions) UnmarshalJSONFrom(dec *json.Decoder) error 
 type Registration struct {
 	// The id used to register the request. The id can be used to deregister
 	// the request again.
-	Id	string	`json:"id" lsp:"required"`
+	Id string `json:"id" lsp:"required"`
 
 	// Options necessary for the registration. Determines the method.
-	RegisterOptions	*RegisterOptions	`json:"-"`
+	RegisterOptions *RegisterOptions `json:"-"`
 }
 
 // RegisterOptions is an externally-tagged union representing the options for a capability registration.
 // Exactly one field should be set. The set field determines the method for the registration.
 type RegisterOptions struct {
-	TextDocumentImplementation		*ImplementationRegistrationOptions
-	TextDocumentTypeDefinition		*TypeDefinitionRegistrationOptions
-	TextDocumentDocumentColor		*DocumentColorRegistrationOptions
-	TextDocumentColorPresentation		*DocumentColorRegistrationOptions
-	TextDocumentFoldingRange		*FoldingRangeRegistrationOptions
-	TextDocumentDeclaration			*DeclarationRegistrationOptions
-	TextDocumentSelectionRange		*SelectionRangeRegistrationOptions
-	TextDocumentPrepareCallHierarchy	*CallHierarchyRegistrationOptions
-	TextDocumentSemanticTokens		*SemanticTokensRegistrationOptions
-	TextDocumentLinkedEditingRange		*LinkedEditingRangeRegistrationOptions
-	WorkspaceWillCreateFiles		*FileOperationRegistrationOptions
-	WorkspaceWillRenameFiles		*FileOperationRegistrationOptions
-	WorkspaceWillDeleteFiles		*FileOperationRegistrationOptions
-	TextDocumentMoniker			*MonikerRegistrationOptions
-	TextDocumentPrepareTypeHierarchy	*TypeHierarchyRegistrationOptions
-	TextDocumentInlineValue			*InlineValueRegistrationOptions
-	TextDocumentInlayHint			*InlayHintRegistrationOptions
-	TextDocumentDiagnostic			*DiagnosticRegistrationOptions
-	TextDocumentInlineCompletion		*InlineCompletionRegistrationOptions
-	WorkspaceTextDocumentContent		*TextDocumentContentRegistrationOptions
-	TextDocumentWillSaveWaitUntil		*TextDocumentRegistrationOptions
-	TextDocumentCompletion			*CompletionRegistrationOptions
-	TextDocumentHover			*HoverRegistrationOptions
-	TextDocumentSignatureHelp		*SignatureHelpRegistrationOptions
-	TextDocumentDefinition			*DefinitionRegistrationOptions
-	TextDocumentReferences			*ReferenceRegistrationOptions
-	TextDocumentDocumentHighlight		*DocumentHighlightRegistrationOptions
-	TextDocumentDocumentSymbol		*DocumentSymbolRegistrationOptions
-	TextDocumentCodeAction			*CodeActionRegistrationOptions
-	WorkspaceSymbol				*WorkspaceSymbolRegistrationOptions
-	TextDocumentCodeLens			*CodeLensRegistrationOptions
-	TextDocumentDocumentLink		*DocumentLinkRegistrationOptions
-	TextDocumentFormatting			*DocumentFormattingRegistrationOptions
-	TextDocumentRangeFormatting		*DocumentRangeFormattingRegistrationOptions
-	TextDocumentRangesFormatting		*DocumentRangeFormattingRegistrationOptions
-	TextDocumentOnTypeFormatting		*DocumentOnTypeFormattingRegistrationOptions
-	TextDocumentRename			*RenameRegistrationOptions
-	WorkspaceExecuteCommand			*ExecuteCommandRegistrationOptions
-	WorkspaceDidCreateFiles			*FileOperationRegistrationOptions
-	WorkspaceDidRenameFiles			*FileOperationRegistrationOptions
-	WorkspaceDidDeleteFiles			*FileOperationRegistrationOptions
-	WorkspaceDidChangeConfiguration		*DidChangeConfigurationRegistrationOptions
-	TextDocumentDidOpen			*TextDocumentRegistrationOptions
-	TextDocumentDidChange			*TextDocumentChangeRegistrationOptions
-	TextDocumentDidClose			*TextDocumentRegistrationOptions
-	TextDocumentDidSave			*TextDocumentSaveRegistrationOptions
-	TextDocumentWillSave			*TextDocumentRegistrationOptions
-	WorkspaceDidChangeWatchedFiles		*DidChangeWatchedFilesRegistrationOptions
+	TextDocumentImplementation       *ImplementationRegistrationOptions
+	TextDocumentTypeDefinition       *TypeDefinitionRegistrationOptions
+	TextDocumentDocumentColor        *DocumentColorRegistrationOptions
+	TextDocumentColorPresentation    *DocumentColorRegistrationOptions
+	TextDocumentFoldingRange         *FoldingRangeRegistrationOptions
+	TextDocumentDeclaration          *DeclarationRegistrationOptions
+	TextDocumentSelectionRange       *SelectionRangeRegistrationOptions
+	TextDocumentPrepareCallHierarchy *CallHierarchyRegistrationOptions
+	TextDocumentSemanticTokens       *SemanticTokensRegistrationOptions
+	TextDocumentLinkedEditingRange   *LinkedEditingRangeRegistrationOptions
+	WorkspaceWillCreateFiles         *FileOperationRegistrationOptions
+	WorkspaceWillRenameFiles         *FileOperationRegistrationOptions
+	WorkspaceWillDeleteFiles         *FileOperationRegistrationOptions
+	TextDocumentMoniker              *MonikerRegistrationOptions
+	TextDocumentPrepareTypeHierarchy *TypeHierarchyRegistrationOptions
+	TextDocumentInlineValue          *InlineValueRegistrationOptions
+	TextDocumentInlayHint            *InlayHintRegistrationOptions
+	TextDocumentDiagnostic           *DiagnosticRegistrationOptions
+	TextDocumentInlineCompletion     *InlineCompletionRegistrationOptions
+	WorkspaceTextDocumentContent     *TextDocumentContentRegistrationOptions
+	TextDocumentWillSaveWaitUntil    *TextDocumentRegistrationOptions
+	TextDocumentCompletion           *CompletionRegistrationOptions
+	TextDocumentHover                *HoverRegistrationOptions
+	TextDocumentSignatureHelp        *SignatureHelpRegistrationOptions
+	TextDocumentDefinition           *DefinitionRegistrationOptions
+	TextDocumentReferences           *ReferenceRegistrationOptions
+	TextDocumentDocumentHighlight    *DocumentHighlightRegistrationOptions
+	TextDocumentDocumentSymbol       *DocumentSymbolRegistrationOptions
+	TextDocumentCodeAction           *CodeActionRegistrationOptions
+	WorkspaceSymbol                  *WorkspaceSymbolRegistrationOptions
+	TextDocumentCodeLens             *CodeLensRegistrationOptions
+	TextDocumentDocumentLink         *DocumentLinkRegistrationOptions
+	TextDocumentFormatting           *DocumentFormattingRegistrationOptions
+	TextDocumentRangeFormatting      *DocumentRangeFormattingRegistrationOptions
+	TextDocumentRangesFormatting     *DocumentRangeFormattingRegistrationOptions
+	TextDocumentOnTypeFormatting     *DocumentOnTypeFormattingRegistrationOptions
+	TextDocumentRename               *RenameRegistrationOptions
+	WorkspaceExecuteCommand          *ExecuteCommandRegistrationOptions
+	WorkspaceDidCreateFiles          *FileOperationRegistrationOptions
+	WorkspaceDidRenameFiles          *FileOperationRegistrationOptions
+	WorkspaceDidDeleteFiles          *FileOperationRegistrationOptions
+	WorkspaceDidChangeConfiguration  *DidChangeConfigurationRegistrationOptions
+	TextDocumentDidOpen              *TextDocumentRegistrationOptions
+	TextDocumentDidChange            *TextDocumentChangeRegistrationOptions
+	TextDocumentDidClose             *TextDocumentRegistrationOptions
+	TextDocumentDidSave              *TextDocumentSaveRegistrationOptions
+	TextDocumentWillSave             *TextDocumentRegistrationOptions
+	WorkspaceDidChangeWatchedFiles   *DidChangeWatchedFilesRegistrationOptions
 }
 
 var _ json.MarshalerTo = (*Registration)(nil)
@@ -4863,7 +4863,7 @@ var _ json.UnmarshalerFrom = (*Registration)(nil)
 func (s *Registration) UnmarshalJSONFrom(dec *json.Decoder) error {
 	*s = Registration{}
 	const (
-		missingId	uint	= 1 << iota
+		missingId uint = 1 << iota
 		missingMethod
 		_missingLast
 	)
@@ -5228,10 +5228,10 @@ func (s *Registration) UnmarshalJSONFrom(dec *json.Decoder) error {
 type Unregistration struct {
 	// The id used to unregister the request or notification. Usually an id
 	// provided during the register request.
-	Id	string	`json:"id" lsp:"required"`
+	Id string `json:"id" lsp:"required"`
 
 	// The method to unregister for.
-	Method	string	`json:"method" lsp:"required"`
+	Method string `json:"method" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*Unregistration)(nil)
@@ -5263,139 +5263,139 @@ type ServerCapabilities struct {
 	// If omitted it defaults to 'utf-16'.
 	//
 	// Since: 3.17.0
-	PositionEncoding	*PositionEncodingKind	`json:"positionEncoding,omitzero"`
+	PositionEncoding *PositionEncodingKind `json:"positionEncoding,omitzero"`
 
 	// Defines how text documents are synced. Is either a detailed structure
 	// defining each notification or for backwards compatibility the
 	// TextDocumentSyncKind number.
-	TextDocumentSync	*TextDocumentSyncOptionsOrKind	`json:"textDocumentSync,omitzero"`
+	TextDocumentSync *TextDocumentSyncOptionsOrKind `json:"textDocumentSync,omitzero"`
 
 	// The server provides completion support.
-	CompletionProvider	*CompletionOptions	`json:"completionProvider,omitzero"`
+	CompletionProvider *CompletionOptions `json:"completionProvider,omitzero"`
 
 	// The server provides hover support.
-	HoverProvider	*BooleanOrHoverOptions	`json:"hoverProvider,omitzero"`
+	HoverProvider *BooleanOrHoverOptions `json:"hoverProvider,omitzero"`
 
 	// The server provides signature help support.
-	SignatureHelpProvider	*SignatureHelpOptions	`json:"signatureHelpProvider,omitzero"`
+	SignatureHelpProvider *SignatureHelpOptions `json:"signatureHelpProvider,omitzero"`
 
 	// The server provides Goto Declaration support.
-	DeclarationProvider	*BooleanOrDeclarationOptionsOrDeclarationRegistrationOptions	`json:"declarationProvider,omitzero"`
+	DeclarationProvider *BooleanOrDeclarationOptionsOrDeclarationRegistrationOptions `json:"declarationProvider,omitzero"`
 
 	// The server provides goto definition support.
-	DefinitionProvider	*BooleanOrDefinitionOptions	`json:"definitionProvider,omitzero"`
+	DefinitionProvider *BooleanOrDefinitionOptions `json:"definitionProvider,omitzero"`
 
 	// The server provides Goto Type Definition support.
-	TypeDefinitionProvider	*BooleanOrTypeDefinitionOptionsOrTypeDefinitionRegistrationOptions	`json:"typeDefinitionProvider,omitzero"`
+	TypeDefinitionProvider *BooleanOrTypeDefinitionOptionsOrTypeDefinitionRegistrationOptions `json:"typeDefinitionProvider,omitzero"`
 
 	// The server provides Goto Implementation support.
-	ImplementationProvider	*BooleanOrImplementationOptionsOrImplementationRegistrationOptions	`json:"implementationProvider,omitzero"`
+	ImplementationProvider *BooleanOrImplementationOptionsOrImplementationRegistrationOptions `json:"implementationProvider,omitzero"`
 
 	// The server provides find references support.
-	ReferencesProvider	*BooleanOrReferenceOptions	`json:"referencesProvider,omitzero"`
+	ReferencesProvider *BooleanOrReferenceOptions `json:"referencesProvider,omitzero"`
 
 	// The server provides document highlight support.
-	DocumentHighlightProvider	*BooleanOrDocumentHighlightOptions	`json:"documentHighlightProvider,omitzero"`
+	DocumentHighlightProvider *BooleanOrDocumentHighlightOptions `json:"documentHighlightProvider,omitzero"`
 
 	// The server provides document symbol support.
-	DocumentSymbolProvider	*BooleanOrDocumentSymbolOptions	`json:"documentSymbolProvider,omitzero"`
+	DocumentSymbolProvider *BooleanOrDocumentSymbolOptions `json:"documentSymbolProvider,omitzero"`
 
 	// The server provides code actions. CodeActionOptions may only be
 	// specified if the client states that it supports
 	// `codeActionLiteralSupport` in its initial `initialize` request.
-	CodeActionProvider	*BooleanOrCodeActionOptions	`json:"codeActionProvider,omitzero"`
+	CodeActionProvider *BooleanOrCodeActionOptions `json:"codeActionProvider,omitzero"`
 
 	// The server provides code lens.
-	CodeLensProvider	*CodeLensOptions	`json:"codeLensProvider,omitzero"`
+	CodeLensProvider *CodeLensOptions `json:"codeLensProvider,omitzero"`
 
 	// The server provides document link support.
-	DocumentLinkProvider	*DocumentLinkOptions	`json:"documentLinkProvider,omitzero"`
+	DocumentLinkProvider *DocumentLinkOptions `json:"documentLinkProvider,omitzero"`
 
 	// The server provides color provider support.
-	ColorProvider	*BooleanOrDocumentColorOptionsOrDocumentColorRegistrationOptions	`json:"colorProvider,omitzero"`
+	ColorProvider *BooleanOrDocumentColorOptionsOrDocumentColorRegistrationOptions `json:"colorProvider,omitzero"`
 
 	// The server provides workspace symbol support.
-	WorkspaceSymbolProvider	*BooleanOrWorkspaceSymbolOptions	`json:"workspaceSymbolProvider,omitzero"`
+	WorkspaceSymbolProvider *BooleanOrWorkspaceSymbolOptions `json:"workspaceSymbolProvider,omitzero"`
 
 	// The server provides document formatting.
-	DocumentFormattingProvider	*BooleanOrDocumentFormattingOptions	`json:"documentFormattingProvider,omitzero"`
+	DocumentFormattingProvider *BooleanOrDocumentFormattingOptions `json:"documentFormattingProvider,omitzero"`
 
 	// The server provides document range formatting.
-	DocumentRangeFormattingProvider	*BooleanOrDocumentRangeFormattingOptions	`json:"documentRangeFormattingProvider,omitzero"`
+	DocumentRangeFormattingProvider *BooleanOrDocumentRangeFormattingOptions `json:"documentRangeFormattingProvider,omitzero"`
 
 	// The server provides document formatting on typing.
-	DocumentOnTypeFormattingProvider	*DocumentOnTypeFormattingOptions	`json:"documentOnTypeFormattingProvider,omitzero"`
+	DocumentOnTypeFormattingProvider *DocumentOnTypeFormattingOptions `json:"documentOnTypeFormattingProvider,omitzero"`
 
 	// The server provides rename support. RenameOptions may only be
 	// specified if the client states that it supports
 	// `prepareSupport` in its initial `initialize` request.
-	RenameProvider	*BooleanOrRenameOptions	`json:"renameProvider,omitzero"`
+	RenameProvider *BooleanOrRenameOptions `json:"renameProvider,omitzero"`
 
 	// The server provides folding provider support.
-	FoldingRangeProvider	*BooleanOrFoldingRangeOptionsOrFoldingRangeRegistrationOptions	`json:"foldingRangeProvider,omitzero"`
+	FoldingRangeProvider *BooleanOrFoldingRangeOptionsOrFoldingRangeRegistrationOptions `json:"foldingRangeProvider,omitzero"`
 
 	// The server provides selection range support.
-	SelectionRangeProvider	*BooleanOrSelectionRangeOptionsOrSelectionRangeRegistrationOptions	`json:"selectionRangeProvider,omitzero"`
+	SelectionRangeProvider *BooleanOrSelectionRangeOptionsOrSelectionRangeRegistrationOptions `json:"selectionRangeProvider,omitzero"`
 
 	// The server provides execute command support.
-	ExecuteCommandProvider	*ExecuteCommandOptions	`json:"executeCommandProvider,omitzero"`
+	ExecuteCommandProvider *ExecuteCommandOptions `json:"executeCommandProvider,omitzero"`
 
 	// The server provides call hierarchy support.
 	//
 	// Since: 3.16.0
-	CallHierarchyProvider	*BooleanOrCallHierarchyOptionsOrCallHierarchyRegistrationOptions	`json:"callHierarchyProvider,omitzero"`
+	CallHierarchyProvider *BooleanOrCallHierarchyOptionsOrCallHierarchyRegistrationOptions `json:"callHierarchyProvider,omitzero"`
 
 	// The server provides linked editing range support.
 	//
 	// Since: 3.16.0
-	LinkedEditingRangeProvider	*BooleanOrLinkedEditingRangeOptionsOrLinkedEditingRangeRegistrationOptions	`json:"linkedEditingRangeProvider,omitzero"`
+	LinkedEditingRangeProvider *BooleanOrLinkedEditingRangeOptionsOrLinkedEditingRangeRegistrationOptions `json:"linkedEditingRangeProvider,omitzero"`
 
 	// The server provides semantic tokens support.
 	//
 	// Since: 3.16.0
-	SemanticTokensProvider	*SemanticTokensOptionsOrRegistrationOptions	`json:"semanticTokensProvider,omitzero"`
+	SemanticTokensProvider *SemanticTokensOptionsOrRegistrationOptions `json:"semanticTokensProvider,omitzero"`
 
 	// The server provides moniker support.
 	//
 	// Since: 3.16.0
-	MonikerProvider	*BooleanOrMonikerOptionsOrMonikerRegistrationOptions	`json:"monikerProvider,omitzero"`
+	MonikerProvider *BooleanOrMonikerOptionsOrMonikerRegistrationOptions `json:"monikerProvider,omitzero"`
 
 	// The server provides type hierarchy support.
 	//
 	// Since: 3.17.0
-	TypeHierarchyProvider	*BooleanOrTypeHierarchyOptionsOrTypeHierarchyRegistrationOptions	`json:"typeHierarchyProvider,omitzero"`
+	TypeHierarchyProvider *BooleanOrTypeHierarchyOptionsOrTypeHierarchyRegistrationOptions `json:"typeHierarchyProvider,omitzero"`
 
 	// The server provides inline values.
 	//
 	// Since: 3.17.0
-	InlineValueProvider	*BooleanOrInlineValueOptionsOrInlineValueRegistrationOptions	`json:"inlineValueProvider,omitzero"`
+	InlineValueProvider *BooleanOrInlineValueOptionsOrInlineValueRegistrationOptions `json:"inlineValueProvider,omitzero"`
 
 	// The server provides inlay hints.
 	//
 	// Since: 3.17.0
-	InlayHintProvider	*BooleanOrInlayHintOptionsOrInlayHintRegistrationOptions	`json:"inlayHintProvider,omitzero"`
+	InlayHintProvider *BooleanOrInlayHintOptionsOrInlayHintRegistrationOptions `json:"inlayHintProvider,omitzero"`
 
 	// The server has support for pull model diagnostics.
 	//
 	// Since: 3.17.0
-	DiagnosticProvider	*DiagnosticOptionsOrRegistrationOptions	`json:"diagnosticProvider,omitzero"`
+	DiagnosticProvider *DiagnosticOptionsOrRegistrationOptions `json:"diagnosticProvider,omitzero"`
 
 	// Inline completion options used during static registration.
 	//
 	// Since: 3.18.0
-	InlineCompletionProvider	*BooleanOrInlineCompletionOptions	`json:"inlineCompletionProvider,omitzero"`
+	InlineCompletionProvider *BooleanOrInlineCompletionOptions `json:"inlineCompletionProvider,omitzero"`
 
 	// Workspace specific server capabilities.
-	Workspace	*WorkspaceOptions	`json:"workspace,omitzero"`
+	Workspace *WorkspaceOptions `json:"workspace,omitzero"`
 
 	// Experimental server capabilities.
-	Experimental	*ExperimentalServerCapabilities	`json:"experimental,omitzero"`
+	Experimental *ExperimentalServerCapabilities `json:"experimental,omitzero"`
 
 	// Provider options for the VS auto-insert feature via textDocument/_vs_onAutoInsert.
-	VSOnAutoInsertProvider	*VSOnAutoInsertOptions	`json:"_vs_onAutoInsertProvider,omitzero"`
+	VSOnAutoInsertProvider *VSOnAutoInsertOptions `json:"_vs_onAutoInsertProvider,omitzero"`
 
 	// The server provides VS-specific grouped references via textDocument/_vs_references.
-	VSReferencesProvider	*bool	`json:"_vs_referencesProvider,omitzero"`
+	VSReferencesProvider *bool `json:"_vs_referencesProvider,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*ServerCapabilities)(nil)
@@ -5411,10 +5411,10 @@ func (s *ServerCapabilities) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Since: 3.18.0 ServerInfo type name added.
 type ServerInfo struct {
 	// The name of the server as defined by the server.
-	Name	string	`json:"name" lsp:"required"`
+	Name string `json:"name" lsp:"required"`
 
 	// The server's version as defined by the server.
-	Version	*string	`json:"version,omitzero"`
+	Version *string `json:"version,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*ServerInfo)(nil)
@@ -5426,10 +5426,10 @@ func (s *ServerInfo) UnmarshalJSONFrom(dec *json.Decoder) error {
 // A text document identifier to denote a specific version of a text document.
 type VersionedTextDocumentIdentifier struct {
 	// The text document's uri.
-	Uri	DocumentUri	`json:"uri" lsp:"required"`
+	Uri DocumentUri `json:"uri" lsp:"required"`
 
 	// The version number of this document.
-	Version	int32	`json:"version" lsp:"required"`
+	Version int32 `json:"version" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*VersionedTextDocumentIdentifier)(nil)
@@ -5453,10 +5453,10 @@ func (s *SaveOptions) UnmarshalJSONFrom(dec *json.Decoder) error {
 // An event describing a file change.
 type FileEvent struct {
 	// The file's uri.
-	Uri	DocumentUri	`json:"uri" lsp:"required"`
+	Uri DocumentUri `json:"uri" lsp:"required"`
 
 	// The change type.
-	Type	FileChangeType	`json:"type" lsp:"required"`
+	Type FileChangeType `json:"type" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*FileEvent)(nil)
@@ -5469,12 +5469,12 @@ type FileSystemWatcher struct {
 	// The glob pattern to watch. See pattern for more detail.
 	//
 	// Since: 3.17.0 support for relative patterns.
-	GlobPattern	PatternOrRelativePattern	`json:"globPattern" lsp:"required"`
+	GlobPattern PatternOrRelativePattern `json:"globPattern" lsp:"required"`
 
 	// The kind of events of interest. If omitted it defaults
 	// to WatchKind.Create | WatchKind.Change | WatchKind.Delete
 	// which is 7.
-	Kind	*WatchKind	`json:"kind,omitzero"`
+	Kind *WatchKind `json:"kind,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*FileSystemWatcher)(nil)
@@ -5487,47 +5487,47 @@ func (s *FileSystemWatcher) UnmarshalJSONFrom(dec *json.Decoder) error {
 // are only valid in the scope of a resource.
 type Diagnostic struct {
 	// The range at which the message applies
-	Range	Range	`json:"range" lsp:"required"`
+	Range Range `json:"range" lsp:"required"`
 
 	// The diagnostic's severity. To avoid interpretation mismatches when a
 	// server is used with different clients it is highly recommended that servers
 	// always provide a severity value.
-	Severity	*DiagnosticSeverity	`json:"severity,omitzero"`
+	Severity *DiagnosticSeverity `json:"severity,omitzero"`
 
 	// The diagnostic's code, which usually appear in the user interface.
-	Code	*IntegerOrString	`json:"code,omitzero"`
+	Code *IntegerOrString `json:"code,omitzero"`
 
 	// An optional property to describe the error code.
 	// Requires the code field (above) to be present/not null.
 	//
 	// Since: 3.16.0
-	CodeDescription	*CodeDescription	`json:"codeDescription,omitzero"`
+	CodeDescription *CodeDescription `json:"codeDescription,omitzero"`
 
 	// A human-readable string describing the source of this
 	// diagnostic, e.g. 'typescript' or 'super lint'. It usually
 	// appears in the user interface.
-	Source	*string	`json:"source,omitzero"`
+	Source *string `json:"source,omitzero"`
 
 	// The diagnostic's message. It usually appears in the user interface.
 	//
 	// Since: 3.18.0 - support for MarkupContent. This is guarded by the client
 	// capability `textDocument.diagnostic.markupMessageSupport`.
-	Message	StringOrMarkupContent	`json:"message" lsp:"required"`
+	Message StringOrMarkupContent `json:"message" lsp:"required"`
 
 	// Additional metadata about the diagnostic.
 	//
 	// Since: 3.15.0
-	Tags	*[]DiagnosticTag	`json:"tags,omitzero"`
+	Tags *[]DiagnosticTag `json:"tags,omitzero"`
 
 	// An array of related diagnostic information, e.g. when symbol-names within
 	// a scope collide all definitions can be marked via this property.
-	RelatedInformation	*[]*DiagnosticRelatedInformation	`json:"relatedInformation,omitzero"`
+	RelatedInformation *[]*DiagnosticRelatedInformation `json:"relatedInformation,omitzero"`
 
 	// A data entry field that is preserved between a `textDocument/publishDiagnostics`
 	// notification and `textDocument/codeAction` request.
 	//
 	// Since: 3.16.0
-	Data	*DiagnosticData	`json:"data,omitzero"`
+	Data *DiagnosticData `json:"data,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*Diagnostic)(nil)
@@ -5539,11 +5539,11 @@ func (s *Diagnostic) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Contains additional information about the context in which a completion request is triggered.
 type CompletionContext struct {
 	// How the completion was triggered.
-	TriggerKind	CompletionTriggerKind	`json:"triggerKind" lsp:"required"`
+	TriggerKind CompletionTriggerKind `json:"triggerKind" lsp:"required"`
 
 	// The trigger character (a single character) that has trigger code complete.
 	// Is undefined if `triggerKind !== CompletionTriggerKind.TriggerCharacter`
-	TriggerCharacter	*string	`json:"triggerCharacter,omitzero"`
+	TriggerCharacter *string `json:"triggerCharacter,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*CompletionContext)(nil)
@@ -5558,11 +5558,11 @@ func (s *CompletionContext) UnmarshalJSONFrom(dec *json.Decoder) error {
 type CompletionItemLabelDetails struct {
 	// An optional string which is rendered less prominently directly after label,
 	// without any spacing. Should be used for function signatures and type annotations.
-	Detail	*string	`json:"detail,omitzero"`
+	Detail *string `json:"detail,omitzero"`
 
 	// An optional string which is rendered less prominently after CompletionItem.detail. Should be used
 	// for fully qualified names and file paths.
-	Description	*string	`json:"description,omitzero"`
+	Description *string `json:"description,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*CompletionItemLabelDetails)(nil)
@@ -5576,13 +5576,13 @@ func (s *CompletionItemLabelDetails) UnmarshalJSONFrom(dec *json.Decoder) error 
 // Since: 3.16.0
 type InsertReplaceEdit struct {
 	// The string to be inserted.
-	NewText	string	`json:"newText" lsp:"required"`
+	NewText string `json:"newText" lsp:"required"`
 
 	// The range if the insert is requested
-	Insert	Range	`json:"insert" lsp:"required"`
+	Insert Range `json:"insert" lsp:"required"`
 
 	// The range if the replace is requested.
-	Replace	Range	`json:"replace" lsp:"required"`
+	Replace Range `json:"replace" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*InsertReplaceEdit)(nil)
@@ -5610,27 +5610,27 @@ type CompletionItemDefaults struct {
 	// A default commit character set.
 	//
 	// Since: 3.17.0
-	CommitCharacters	*[]string	`json:"commitCharacters,omitzero"`
+	CommitCharacters *[]string `json:"commitCharacters,omitzero"`
 
 	// A default edit range.
 	//
 	// Since: 3.17.0
-	EditRange	*RangeOrEditRangeWithInsertReplace	`json:"editRange,omitzero"`
+	EditRange *RangeOrEditRangeWithInsertReplace `json:"editRange,omitzero"`
 
 	// A default insert text format.
 	//
 	// Since: 3.17.0
-	InsertTextFormat	*InsertTextFormat	`json:"insertTextFormat,omitzero"`
+	InsertTextFormat *InsertTextFormat `json:"insertTextFormat,omitzero"`
 
 	// A default insert text mode.
 	//
 	// Since: 3.17.0
-	InsertTextMode	*InsertTextMode	`json:"insertTextMode,omitzero"`
+	InsertTextMode *InsertTextMode `json:"insertTextMode,omitzero"`
 
 	// A default data value.
 	//
 	// Since: 3.17.0
-	Data	*CompletionItemDefaultsData	`json:"data,omitzero"`
+	Data *CompletionItemDefaultsData `json:"data,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*CompletionItemDefaults)(nil)
@@ -5672,7 +5672,7 @@ type CompletionItemApplyKinds struct {
 	// and the completion's own `commitCharacters`.
 	//
 	// Since: 3.18.0
-	CommitCharacters	*ApplyKind	`json:"commitCharacters,omitzero"`
+	CommitCharacters *ApplyKind `json:"commitCharacters,omitzero"`
 
 	// Specifies whether the `data` field on a completion will replace or
 	// be merged with data from `completionList.itemDefaults.data`.
@@ -5696,7 +5696,7 @@ type CompletionItemApplyKinds struct {
 	//  within that value will occur.
 	//
 	// Since: 3.18.0
-	Data	*ApplyKind	`json:"data,omitzero"`
+	Data *ApplyKind `json:"data,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*CompletionItemApplyKinds)(nil)
@@ -5707,7 +5707,7 @@ func (s *CompletionItemApplyKinds) UnmarshalJSONFrom(dec *json.Decoder) error {
 
 // Completion options.
 type CompletionOptions struct {
-	WorkDoneProgress	*bool	`json:"workDoneProgress,omitzero"`
+	WorkDoneProgress *bool `json:"workDoneProgress,omitzero"`
 
 	// Most tools trigger completion request automatically without explicitly requesting
 	// it using a keyboard shortcut (e.g. Ctrl+Space). Typically they do so when the user
@@ -5717,7 +5717,7 @@ type CompletionOptions struct {
 	//
 	// If code complete should automatically be trigger on characters not being valid inside
 	// an identifier (for example `.` in JavaScript) list them in `triggerCharacters`.
-	TriggerCharacters	*[]string	`json:"triggerCharacters,omitzero"`
+	TriggerCharacters *[]string `json:"triggerCharacters,omitzero"`
 
 	// The list of all possible characters that commit a completion. This field can be used
 	// if clients don't support individual commit characters per completion item. See
@@ -5727,17 +5727,17 @@ type CompletionOptions struct {
 	// completion item the ones on the completion item win.
 	//
 	// Since: 3.2.0
-	AllCommitCharacters	*[]string	`json:"allCommitCharacters,omitzero"`
+	AllCommitCharacters *[]string `json:"allCommitCharacters,omitzero"`
 
 	// The server provides support to resolve additional
 	// information for a completion item.
-	ResolveProvider	*bool	`json:"resolveProvider,omitzero"`
+	ResolveProvider *bool `json:"resolveProvider,omitzero"`
 
 	// The server supports the following `CompletionItem` specific
 	// capabilities.
 	//
 	// Since: 3.17.0
-	CompletionItem	*ServerCompletionItemOptions	`json:"completionItem,omitzero"`
+	CompletionItem *ServerCompletionItemOptions `json:"completionItem,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*CompletionOptions)(nil)
@@ -5762,24 +5762,24 @@ func (s *HoverOptions) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Since: 3.15.0
 type SignatureHelpContext struct {
 	// Action that caused signature help to be triggered.
-	TriggerKind	SignatureHelpTriggerKind	`json:"triggerKind" lsp:"required"`
+	TriggerKind SignatureHelpTriggerKind `json:"triggerKind" lsp:"required"`
 
 	// Character that caused signature help to be triggered.
 	//
 	// This is undefined when `triggerKind !== SignatureHelpTriggerKind.TriggerCharacter`
-	TriggerCharacter	*string	`json:"triggerCharacter,omitzero"`
+	TriggerCharacter *string `json:"triggerCharacter,omitzero"`
 
 	// `true` if signature help was already showing when it was triggered.
 	//
 	// Retriggers occurs when the signature help is already active and can be caused by actions such as
 	// typing a trigger character, a cursor move, or document content changes.
-	IsRetrigger	bool	`json:"isRetrigger" lsp:"required"`
+	IsRetrigger bool `json:"isRetrigger" lsp:"required"`
 
 	// The currently active `SignatureHelp`.
 	//
 	// The `activeSignatureHelp` has its `SignatureHelp.activeSignature` field updated based on
 	// the user navigating through available signatures.
-	ActiveSignatureHelp	*SignatureHelp	`json:"activeSignatureHelp,omitzero"`
+	ActiveSignatureHelp *SignatureHelp `json:"activeSignatureHelp,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*SignatureHelpContext)(nil)
@@ -5794,14 +5794,14 @@ func (s *SignatureHelpContext) UnmarshalJSONFrom(dec *json.Decoder) error {
 type SignatureInformation struct {
 	// The label of this signature. Will be shown in
 	// the UI.
-	Label	string	`json:"label" lsp:"required"`
+	Label string `json:"label" lsp:"required"`
 
 	// The human-readable doc-comment of this signature. Will be shown
 	// in the UI but can be omitted.
-	Documentation	*StringOrMarkupContent	`json:"documentation,omitzero"`
+	Documentation *StringOrMarkupContent `json:"documentation,omitzero"`
 
 	// The parameters of this signature.
-	Parameters	*[]*ParameterInformation	`json:"parameters,omitzero"`
+	Parameters *[]*ParameterInformation `json:"parameters,omitzero"`
 
 	// The index of the active parameter.
 	//
@@ -5814,10 +5814,10 @@ type SignatureInformation struct {
 	// `SignatureHelp.activeParameter`.
 	//
 	// Since: 3.16.0
-	ActiveParameter	*UintegerOrNull	`json:"activeParameter,omitzero" lsp:"nullable"`
+	ActiveParameter *UintegerOrNull `json:"activeParameter,omitzero" lsp:"nullable"`
 
 	// A colorized label for the signature, providing classified text runs for VS syntax coloring.
-	VSColorizedLabel	*VSClassifiedTextElement	`json:"_vs_colorizedLabel,omitzero"`
+	VSColorizedLabel *VSClassifiedTextElement `json:"_vs_colorizedLabel,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*SignatureInformation)(nil)
@@ -5828,10 +5828,10 @@ func (s *SignatureInformation) UnmarshalJSONFrom(dec *json.Decoder) error {
 
 // Server Capabilities for a SignatureHelpRequest.
 type SignatureHelpOptions struct {
-	WorkDoneProgress	*bool	`json:"workDoneProgress,omitzero"`
+	WorkDoneProgress *bool `json:"workDoneProgress,omitzero"`
 
 	// List of characters that trigger signature help automatically.
-	TriggerCharacters	*[]string	`json:"triggerCharacters,omitzero"`
+	TriggerCharacters *[]string `json:"triggerCharacters,omitzero"`
 
 	// List of characters that re-trigger signature help.
 	//
@@ -5839,7 +5839,7 @@ type SignatureHelpOptions struct {
 	// are also counted as re-trigger characters.
 	//
 	// Since: 3.15.0
-	RetriggerCharacters	*[]string	`json:"retriggerCharacters,omitzero"`
+	RetriggerCharacters *[]string `json:"retriggerCharacters,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*SignatureHelpOptions)(nil)
@@ -5897,21 +5897,21 @@ func (s *DocumentHighlightOptions) UnmarshalJSONFrom(dec *json.Decoder) error {
 // A base for all symbol information.
 type BaseSymbolInformation struct {
 	// The name of this symbol.
-	Name	string	`json:"name" lsp:"required"`
+	Name string `json:"name" lsp:"required"`
 
 	// The kind of this symbol.
-	Kind	SymbolKind	`json:"kind" lsp:"required"`
+	Kind SymbolKind `json:"kind" lsp:"required"`
 
 	// Tags for this symbol.
 	//
 	// Since: 3.16.0
-	Tags	*[]SymbolTag	`json:"tags,omitzero"`
+	Tags *[]SymbolTag `json:"tags,omitzero"`
 
 	// The name of the symbol containing this symbol. This information is for
 	// user interface purposes (e.g. to render a qualifier in the user interface
 	// if necessary). It can't be used to re-infer a hierarchy for the document
 	// symbols.
-	ContainerName	*string	`json:"containerName,omitzero"`
+	ContainerName *string `json:"containerName,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*BaseSymbolInformation)(nil)
@@ -5922,13 +5922,13 @@ func (s *BaseSymbolInformation) UnmarshalJSONFrom(dec *json.Decoder) error {
 
 // Provider options for a DocumentSymbolRequest.
 type DocumentSymbolOptions struct {
-	WorkDoneProgress	*bool	`json:"workDoneProgress,omitzero"`
+	WorkDoneProgress *bool `json:"workDoneProgress,omitzero"`
 
 	// A human-readable string that is shown when multiple outlines trees
 	// are shown for the same document.
 	//
 	// Since: 3.16.0
-	Label	*string	`json:"label,omitzero"`
+	Label *string `json:"label,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*DocumentSymbolOptions)(nil)
@@ -5945,18 +5945,18 @@ type CodeActionContext struct {
 	// errors are currently presented to the user for the given range. There is no guarantee
 	// that these accurately reflect the error state of the resource. The primary parameter
 	// to compute code actions is the provided range.
-	Diagnostics	[]*Diagnostic	`json:"diagnostics" lsp:"required"`
+	Diagnostics []*Diagnostic `json:"diagnostics" lsp:"required"`
 
 	// Requested kind of actions to return.
 	//
 	// Actions not of this kind are filtered out by the client before being shown. So servers
 	// can omit computing them.
-	Only	*[]CodeActionKind	`json:"only,omitzero"`
+	Only *[]CodeActionKind `json:"only,omitzero"`
 
 	// The reason why code actions were requested.
 	//
 	// Since: 3.17.0
-	TriggerKind	*CodeActionTriggerKind	`json:"triggerKind,omitzero"`
+	TriggerKind *CodeActionTriggerKind `json:"triggerKind,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*CodeActionContext)(nil)
@@ -5983,13 +5983,13 @@ func (s *CodeActionDisabled) UnmarshalJSONFrom(dec *json.Decoder) error {
 
 // Provider options for a CodeActionRequest.
 type CodeActionOptions struct {
-	WorkDoneProgress	*bool	`json:"workDoneProgress,omitzero"`
+	WorkDoneProgress *bool `json:"workDoneProgress,omitzero"`
 
 	// CodeActionKinds that this server may return.
 	//
 	// The list of kinds may be generic, such as `CodeActionKind.Refactor`, or the server
 	// may list out every specific kind they provide.
-	CodeActionKinds	*[]CodeActionKind	`json:"codeActionKinds,omitzero"`
+	CodeActionKinds *[]CodeActionKind `json:"codeActionKinds,omitzero"`
 
 	// Static documentation for a class of code actions.
 	//
@@ -6005,13 +6005,13 @@ type CodeActionOptions struct {
 	// At most one documentation entry should be shown per provider.
 	//
 	// Since: 3.18.0
-	Documentation	*[]*CodeActionKindDocumentation	`json:"documentation,omitzero"`
+	Documentation *[]*CodeActionKindDocumentation `json:"documentation,omitzero"`
 
 	// The server provides support to resolve additional
 	// information for a code action.
 	//
 	// Since: 3.16.0
-	ResolveProvider	*bool	`json:"resolveProvider,omitzero"`
+	ResolveProvider *bool `json:"resolveProvider,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*CodeActionOptions)(nil)
@@ -6035,13 +6035,13 @@ func (s *LocationUriOnly) UnmarshalJSONFrom(dec *json.Decoder) error {
 
 // Server capabilities for a WorkspaceSymbolRequest.
 type WorkspaceSymbolOptions struct {
-	WorkDoneProgress	*bool	`json:"workDoneProgress,omitzero"`
+	WorkDoneProgress *bool `json:"workDoneProgress,omitzero"`
 
 	// The server provides support to resolve additional
 	// information for a workspace symbol.
 	//
 	// Since: 3.17.0
-	ResolveProvider	*bool	`json:"resolveProvider,omitzero"`
+	ResolveProvider *bool `json:"resolveProvider,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*WorkspaceSymbolOptions)(nil)
@@ -6052,10 +6052,10 @@ func (s *WorkspaceSymbolOptions) UnmarshalJSONFrom(dec *json.Decoder) error {
 
 // Code Lens provider options of a CodeLensRequest.
 type CodeLensOptions struct {
-	WorkDoneProgress	*bool	`json:"workDoneProgress,omitzero"`
+	WorkDoneProgress *bool `json:"workDoneProgress,omitzero"`
 
 	// Code lens has a resolve provider as well.
-	ResolveProvider	*bool	`json:"resolveProvider,omitzero"`
+	ResolveProvider *bool `json:"resolveProvider,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*CodeLensOptions)(nil)
@@ -6066,10 +6066,10 @@ func (s *CodeLensOptions) UnmarshalJSONFrom(dec *json.Decoder) error {
 
 // Provider options for a DocumentLinkRequest.
 type DocumentLinkOptions struct {
-	WorkDoneProgress	*bool	`json:"workDoneProgress,omitzero"`
+	WorkDoneProgress *bool `json:"workDoneProgress,omitzero"`
 
 	// Document links have a resolve provider as well.
-	ResolveProvider	*bool	`json:"resolveProvider,omitzero"`
+	ResolveProvider *bool `json:"resolveProvider,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*DocumentLinkOptions)(nil)
@@ -6081,25 +6081,25 @@ func (s *DocumentLinkOptions) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Value-object describing what options formatting should use.
 type FormattingOptions struct {
 	// Size of a tab in spaces.
-	TabSize	uint32	`json:"tabSize" lsp:"required"`
+	TabSize uint32 `json:"tabSize" lsp:"required"`
 
 	// Prefer spaces over tabs.
-	InsertSpaces	bool	`json:"insertSpaces" lsp:"required"`
+	InsertSpaces bool `json:"insertSpaces" lsp:"required"`
 
 	// Trim trailing whitespace on a line.
 	//
 	// Since: 3.15.0
-	TrimTrailingWhitespace	*bool	`json:"trimTrailingWhitespace,omitzero"`
+	TrimTrailingWhitespace *bool `json:"trimTrailingWhitespace,omitzero"`
 
 	// Insert a newline character at the end of the file if one does not exist.
 	//
 	// Since: 3.15.0
-	InsertFinalNewline	*bool	`json:"insertFinalNewline,omitzero"`
+	InsertFinalNewline *bool `json:"insertFinalNewline,omitzero"`
 
 	// Trim all newlines after the final newline at the end of the file.
 	//
 	// Since: 3.15.0
-	TrimFinalNewlines	*bool	`json:"trimFinalNewlines,omitzero"`
+	TrimFinalNewlines *bool `json:"trimFinalNewlines,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*FormattingOptions)(nil)
@@ -6121,12 +6121,12 @@ func (s *DocumentFormattingOptions) UnmarshalJSONFrom(dec *json.Decoder) error {
 
 // Provider options for a DocumentRangeFormattingRequest.
 type DocumentRangeFormattingOptions struct {
-	WorkDoneProgress	*bool	`json:"workDoneProgress,omitzero"`
+	WorkDoneProgress *bool `json:"workDoneProgress,omitzero"`
 
 	// Whether the server supports formatting multiple ranges at once.
 	//
 	// Since: 3.18.0
-	RangesSupport	*bool	`json:"rangesSupport,omitzero"`
+	RangesSupport *bool `json:"rangesSupport,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*DocumentRangeFormattingOptions)(nil)
@@ -6138,10 +6138,10 @@ func (s *DocumentRangeFormattingOptions) UnmarshalJSONFrom(dec *json.Decoder) er
 // Provider options for a DocumentOnTypeFormattingRequest.
 type DocumentOnTypeFormattingOptions struct {
 	// A character on which formatting should be triggered, like `{`.
-	FirstTriggerCharacter	string	`json:"firstTriggerCharacter" lsp:"required"`
+	FirstTriggerCharacter string `json:"firstTriggerCharacter" lsp:"required"`
 
 	// More trigger characters.
-	MoreTriggerCharacter	*[]string	`json:"moreTriggerCharacter,omitzero"`
+	MoreTriggerCharacter *[]string `json:"moreTriggerCharacter,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*DocumentOnTypeFormattingOptions)(nil)
@@ -6152,12 +6152,12 @@ func (s *DocumentOnTypeFormattingOptions) UnmarshalJSONFrom(dec *json.Decoder) e
 
 // Provider options for a RenameRequest.
 type RenameOptions struct {
-	WorkDoneProgress	*bool	`json:"workDoneProgress,omitzero"`
+	WorkDoneProgress *bool `json:"workDoneProgress,omitzero"`
 
 	// Renames should be checked and tested before being executed.
 	//
 	// Since: version 3.12.0
-	PrepareProvider	*bool	`json:"prepareProvider,omitzero"`
+	PrepareProvider *bool `json:"prepareProvider,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*RenameOptions)(nil)
@@ -6168,9 +6168,9 @@ func (s *RenameOptions) UnmarshalJSONFrom(dec *json.Decoder) error {
 
 // Since: 3.18.0
 type PrepareRenamePlaceholder struct {
-	Range	Range	`json:"range" lsp:"required"`
+	Range Range `json:"range" lsp:"required"`
 
-	Placeholder	string	`json:"placeholder" lsp:"required"`
+	Placeholder string `json:"placeholder" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*PrepareRenamePlaceholder)(nil)
@@ -6192,10 +6192,10 @@ func (s *PrepareRenameDefaultBehavior) UnmarshalJSONFrom(dec *json.Decoder) erro
 
 // The server capabilities of a ExecuteCommandRequest.
 type ExecuteCommandOptions struct {
-	WorkDoneProgress	*bool	`json:"workDoneProgress,omitzero"`
+	WorkDoneProgress *bool `json:"workDoneProgress,omitzero"`
 
 	// The commands to be executed on the server
-	Commands	[]string	`json:"commands" lsp:"required"`
+	Commands []string `json:"commands" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*ExecuteCommandOptions)(nil)
@@ -6231,10 +6231,10 @@ func (s *WorkDoneProgressOptions) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Since: 3.16.0
 type SemanticTokensLegend struct {
 	// The token types a server uses.
-	TokenTypes	[]string	`json:"tokenTypes" lsp:"required"`
+	TokenTypes []string `json:"tokenTypes" lsp:"required"`
 
 	// The token modifiers a server uses.
-	TokenModifiers	[]string	`json:"tokenModifiers" lsp:"required"`
+	TokenModifiers []string `json:"tokenModifiers" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*SemanticTokensLegend)(nil)
@@ -6260,14 +6260,14 @@ func (s *SemanticTokensFullDelta) UnmarshalJSONFrom(dec *json.Decoder) error {
 // A text document identifier to optionally denote a specific version of a text document.
 type OptionalVersionedTextDocumentIdentifier struct {
 	// The text document's uri.
-	Uri	DocumentUri	`json:"uri" lsp:"required"`
+	Uri DocumentUri `json:"uri" lsp:"required"`
 
 	// The version number of this document. If a versioned text document identifier
 	// is sent from the server to the client and the file is not open in the editor
 	// (the server has not received an open notification before) the server can send
 	// `null` to indicate that the version is unknown and the content on disk is the
 	// truth (as specified with document content ownership).
-	Version	IntegerOrNull	`json:"version" lsp:"required"`
+	Version IntegerOrNull `json:"version" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*OptionalVersionedTextDocumentIdentifier)(nil)
@@ -6282,14 +6282,14 @@ func (s *OptionalVersionedTextDocumentIdentifier) UnmarshalJSONFrom(dec *json.De
 type AnnotatedTextEdit struct {
 	// The range of the text document to be manipulated. To insert
 	// text into a document create a range where start === end.
-	Range	Range	`json:"range" lsp:"required"`
+	Range Range `json:"range" lsp:"required"`
 
 	// The string to be inserted. For delete operations use an
 	// empty string.
-	NewText	string	`json:"newText" lsp:"required"`
+	NewText string `json:"newText" lsp:"required"`
 
 	// The actual identifier of the change annotation
-	AnnotationId	string	`json:"annotationId" lsp:"required"`
+	AnnotationId string `json:"annotationId" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*AnnotatedTextEdit)(nil)
@@ -6303,13 +6303,13 @@ func (s *AnnotatedTextEdit) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Since: 3.18.0
 type SnippetTextEdit struct {
 	// The range of the text document to be manipulated.
-	Range	Range	`json:"range" lsp:"required"`
+	Range Range `json:"range" lsp:"required"`
 
 	// The snippet to be inserted.
-	Snippet	*StringValue	`json:"snippet" lsp:"required"`
+	Snippet *StringValue `json:"snippet" lsp:"required"`
 
 	// The actual identifier of the snippet edit.
-	AnnotationId	*string	`json:"annotationId,omitzero"`
+	AnnotationId *string `json:"annotationId,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*SnippetTextEdit)(nil)
@@ -6321,12 +6321,12 @@ func (s *SnippetTextEdit) UnmarshalJSONFrom(dec *json.Decoder) error {
 // A generic resource operation.
 type ResourceOperation struct {
 	// The resource operation kind.
-	Kind	string	`json:"kind" lsp:"required"`
+	Kind string `json:"kind" lsp:"required"`
 
 	// An optional annotation identifier describing the operation.
 	//
 	// Since: 3.16.0
-	AnnotationId	*string	`json:"annotationId,omitzero"`
+	AnnotationId *string `json:"annotationId,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*ResourceOperation)(nil)
@@ -6338,10 +6338,10 @@ func (s *ResourceOperation) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Options to create a file.
 type CreateFileOptions struct {
 	// Overwrite existing file. Overwrite wins over `ignoreIfExists`
-	Overwrite	*bool	`json:"overwrite,omitzero"`
+	Overwrite *bool `json:"overwrite,omitzero"`
 
 	// Ignore if exists.
-	IgnoreIfExists	*bool	`json:"ignoreIfExists,omitzero"`
+	IgnoreIfExists *bool `json:"ignoreIfExists,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*CreateFileOptions)(nil)
@@ -6353,10 +6353,10 @@ func (s *CreateFileOptions) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Rename file options
 type RenameFileOptions struct {
 	// Overwrite target if existing. Overwrite wins over `ignoreIfExists`
-	Overwrite	*bool	`json:"overwrite,omitzero"`
+	Overwrite *bool `json:"overwrite,omitzero"`
 
 	// Ignores if target exists.
-	IgnoreIfExists	*bool	`json:"ignoreIfExists,omitzero"`
+	IgnoreIfExists *bool `json:"ignoreIfExists,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*RenameFileOptions)(nil)
@@ -6368,10 +6368,10 @@ func (s *RenameFileOptions) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Delete file options
 type DeleteFileOptions struct {
 	// Delete the content recursively if a folder is denoted.
-	Recursive	*bool	`json:"recursive,omitzero"`
+	Recursive *bool `json:"recursive,omitzero"`
 
 	// Ignore the operation if the file doesn't exist.
-	IgnoreIfNotExists	*bool	`json:"ignoreIfNotExists,omitzero"`
+	IgnoreIfNotExists *bool `json:"ignoreIfNotExists,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*DeleteFileOptions)(nil)
@@ -6392,15 +6392,15 @@ type FileOperationPattern struct {
 	// - `{}` to group sub patterns into an OR expression. (e.g. `**​ .{ts,js}` matches all TypeScript and JavaScript files)
 	// - `[]` to declare a range of characters to match in a path segment (e.g., `example.[0-9]` to match on `example.0`, `example.1`, …)
 	// - `[!...]` to negate a range of characters to match in a path segment (e.g., `example.[!0-9]` to match on `example.a`, `example.b`, but not `example.0`)
-	Glob	string	`json:"glob" lsp:"required"`
+	Glob string `json:"glob" lsp:"required"`
 
 	// Whether to match files or folders with this pattern.
 	//
 	// Matches both if undefined.
-	Matches	*FileOperationPatternKind	`json:"matches,omitzero"`
+	Matches *FileOperationPatternKind `json:"matches,omitzero"`
 
 	// Additional options used during matching.
-	Options	*FileOperationPatternOptions	`json:"options,omitzero"`
+	Options *FileOperationPatternOptions `json:"options,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*FileOperationPattern)(nil)
@@ -6414,15 +6414,15 @@ func (s *FileOperationPattern) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Since: 3.17.0
 type FullDocumentDiagnosticReport struct {
 	// A full document diagnostic report.
-	Kind	StringLiteralFull	`json:"kind" lsp:"required"`
+	Kind StringLiteralFull `json:"kind" lsp:"required"`
 
 	// An optional result id. If provided it will
 	// be sent on the next diagnostic request for the
 	// same document.
-	ResultId	*string	`json:"resultId,omitzero"`
+	ResultId *string `json:"resultId,omitzero"`
 
 	// The actual items.
-	Items	[]*Diagnostic	`json:"items" lsp:"required"`
+	Items []*Diagnostic `json:"items" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*FullDocumentDiagnosticReport)(nil)
@@ -6440,11 +6440,11 @@ type UnchangedDocumentDiagnosticReport struct {
 	// no changes to the last result. A server can
 	// only return `unchanged` if result ids are
 	// provided.
-	Kind	StringLiteralUnchanged	`json:"kind" lsp:"required"`
+	Kind StringLiteralUnchanged `json:"kind" lsp:"required"`
 
 	// A result id which will be sent on the next
 	// diagnostic request for the same document.
-	ResultId	string	`json:"resultId" lsp:"required"`
+	ResultId string `json:"resultId" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*UnchangedDocumentDiagnosticReport)(nil)
@@ -6458,22 +6458,22 @@ func (s *UnchangedDocumentDiagnosticReport) UnmarshalJSONFrom(dec *json.Decoder)
 // Since: 3.17.0
 type WorkspaceFullDocumentDiagnosticReport struct {
 	// A full document diagnostic report.
-	Kind	StringLiteralFull	`json:"kind" lsp:"required"`
+	Kind StringLiteralFull `json:"kind" lsp:"required"`
 
 	// An optional result id. If provided it will
 	// be sent on the next diagnostic request for the
 	// same document.
-	ResultId	*string	`json:"resultId,omitzero"`
+	ResultId *string `json:"resultId,omitzero"`
 
 	// The actual items.
-	Items	[]*Diagnostic	`json:"items" lsp:"required"`
+	Items []*Diagnostic `json:"items" lsp:"required"`
 
 	// The URI for which diagnostic information is reported.
-	Uri	DocumentUri	`json:"uri" lsp:"required"`
+	Uri DocumentUri `json:"uri" lsp:"required"`
 
 	// The version number for which the diagnostics are reported.
 	// If the document is not marked as open `null` can be provided.
-	Version	IntegerOrNull	`json:"version" lsp:"required"`
+	Version IntegerOrNull `json:"version" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*WorkspaceFullDocumentDiagnosticReport)(nil)
@@ -6490,18 +6490,18 @@ type WorkspaceUnchangedDocumentDiagnosticReport struct {
 	// no changes to the last result. A server can
 	// only return `unchanged` if result ids are
 	// provided.
-	Kind	StringLiteralUnchanged	`json:"kind" lsp:"required"`
+	Kind StringLiteralUnchanged `json:"kind" lsp:"required"`
 
 	// A result id which will be sent on the next
 	// diagnostic request for the same document.
-	ResultId	string	`json:"resultId" lsp:"required"`
+	ResultId string `json:"resultId" lsp:"required"`
 
 	// The URI for which diagnostic information is reported.
-	Uri	DocumentUri	`json:"uri" lsp:"required"`
+	Uri DocumentUri `json:"uri" lsp:"required"`
 
 	// The version number for which the diagnostics are reported.
 	// If the document is not marked as open `null` can be provided.
-	Version	IntegerOrNull	`json:"version" lsp:"required"`
+	Version IntegerOrNull `json:"version" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*WorkspaceUnchangedDocumentDiagnosticReport)(nil)
@@ -6515,10 +6515,10 @@ func (s *WorkspaceUnchangedDocumentDiagnosticReport) UnmarshalJSONFrom(dec *json
 // Since: 3.18.0
 type SelectedCompletionInfo struct {
 	// The range that will be replaced if this completion item is accepted.
-	Range	Range	`json:"range" lsp:"required"`
+	Range Range `json:"range" lsp:"required"`
 
 	// The text the range will be replaced with if this completion is accepted.
-	Text	string	`json:"text" lsp:"required"`
+	Text string `json:"text" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*SelectedCompletionInfo)(nil)
@@ -6534,10 +6534,10 @@ func (s *SelectedCompletionInfo) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Since: 3.18.0 ClientInfo type name added.
 type ClientInfo struct {
 	// The name of the client as defined by the client.
-	Name	string	`json:"name" lsp:"required"`
+	Name string `json:"name" lsp:"required"`
 
 	// The client's version as defined by the client.
-	Version	*string	`json:"version,omitzero"`
+	Version *string `json:"version,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*ClientInfo)(nil)
@@ -6549,36 +6549,36 @@ func (s *ClientInfo) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Defines the capabilities provided by the client.
 type ClientCapabilities struct {
 	// Workspace specific client capabilities.
-	Workspace	*WorkspaceClientCapabilities	`json:"workspace,omitzero"`
+	Workspace *WorkspaceClientCapabilities `json:"workspace,omitzero"`
 
 	// Text document specific client capabilities.
-	TextDocument	*TextDocumentClientCapabilities	`json:"textDocument,omitzero"`
+	TextDocument *TextDocumentClientCapabilities `json:"textDocument,omitzero"`
 
 	// Window specific client capabilities.
-	Window	*WindowClientCapabilities	`json:"window,omitzero"`
+	Window *WindowClientCapabilities `json:"window,omitzero"`
 
 	// General client capabilities.
 	//
 	// Since: 3.16.0
-	General	*GeneralClientCapabilities	`json:"general,omitzero"`
+	General *GeneralClientCapabilities `json:"general,omitzero"`
 
 	// Experimental client capabilities.
-	Experimental	*ExperimentalClientCapabilities	`json:"experimental,omitzero"`
+	Experimental *ExperimentalClientCapabilities `json:"experimental,omitzero"`
 
 	// Whether the client supports Visual Studio extensions.
-	VSSupportsVisualStudioExtensions	*bool	`json:"_vs_supportsVisualStudioExtensions,omitzero"`
+	VSSupportsVisualStudioExtensions *bool `json:"_vs_supportsVisualStudioExtensions,omitzero"`
 
 	// The snippet version supported by the client.
-	VSSupportedSnippetVersion	*int32	`json:"_vs_supportedSnippetVersion,omitzero"`
+	VSSupportedSnippetVersion *int32 `json:"_vs_supportedSnippetVersion,omitzero"`
 
 	// Whether the client supports not including text in textDocument/didOpen notifications.
-	VSSupportsNotIncludingTextInTextDocumentDidOpen	*bool	`json:"_vs_supportsNotIncludingTextInTextDocumentDidOpen,omitzero"`
+	VSSupportsNotIncludingTextInTextDocumentDidOpen *bool `json:"_vs_supportsNotIncludingTextInTextDocumentDidOpen,omitzero"`
 
 	// Whether the client supports icon extensions.
-	VSSupportsIconExtensions	*bool	`json:"_vs_supportsIconExtensions,omitzero"`
+	VSSupportsIconExtensions *bool `json:"_vs_supportsIconExtensions,omitzero"`
 
 	// Whether the client supports diagnostic requests.
-	VSSupportsDiagnosticRequests	*bool	`json:"_vs_supportsDiagnosticRequests,omitzero"`
+	VSSupportsDiagnosticRequests *bool `json:"_vs_supportsDiagnosticRequests,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*ClientCapabilities)(nil)
@@ -6590,23 +6590,23 @@ func (s *ClientCapabilities) UnmarshalJSONFrom(dec *json.Decoder) error {
 type TextDocumentSyncOptions struct {
 	// Open and close notifications are sent to the server. If omitted open close notification should not
 	// be sent.
-	OpenClose	*bool	`json:"openClose,omitzero"`
+	OpenClose *bool `json:"openClose,omitzero"`
 
 	// Change notifications are sent to the server. See TextDocumentSyncKind.None, TextDocumentSyncKind.Full
 	// and TextDocumentSyncKind.Incremental. If omitted it defaults to TextDocumentSyncKind.None.
-	Change	*TextDocumentSyncKind	`json:"change,omitzero"`
+	Change *TextDocumentSyncKind `json:"change,omitzero"`
 
 	// If present will save notifications are sent to the server. If omitted the notification should not be
 	// sent.
-	WillSave	*bool	`json:"willSave,omitzero"`
+	WillSave *bool `json:"willSave,omitzero"`
 
 	// If present will save wait until requests are sent to the server. If omitted the request should not be
 	// sent.
-	WillSaveWaitUntil	*bool	`json:"willSaveWaitUntil,omitzero"`
+	WillSaveWaitUntil *bool `json:"willSaveWaitUntil,omitzero"`
 
 	// If present save notifications are sent to the server. If omitted the notification should not be
 	// sent.
-	Save	*BooleanOrSaveOptions	`json:"save,omitzero"`
+	Save *BooleanOrSaveOptions `json:"save,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*TextDocumentSyncOptions)(nil)
@@ -6622,17 +6622,17 @@ type WorkspaceOptions struct {
 	// The server supports workspace folder.
 	//
 	// Since: 3.6.0
-	WorkspaceFolders	*WorkspaceFoldersServerCapabilities	`json:"workspaceFolders,omitzero"`
+	WorkspaceFolders *WorkspaceFoldersServerCapabilities `json:"workspaceFolders,omitzero"`
 
 	// The server is interested in notifications/requests for operations on files.
 	//
 	// Since: 3.16.0
-	FileOperations	*FileOperationOptions	`json:"fileOperations,omitzero"`
+	FileOperations *FileOperationOptions `json:"fileOperations,omitzero"`
 
 	// The server supports the `workspace/textDocumentContent` request.
 	//
 	// Since: 3.18.0
-	TextDocumentContent	*TextDocumentContentOptionsOrRegistrationOptions	`json:"textDocumentContent,omitzero"`
+	TextDocumentContent *TextDocumentContentOptionsOrRegistrationOptions `json:"textDocumentContent,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*WorkspaceOptions)(nil)
@@ -6644,15 +6644,15 @@ func (s *WorkspaceOptions) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Since: 3.18.0
 type TextDocumentContentChangePartial struct {
 	// The range of the document that changed.
-	Range	Range	`json:"range" lsp:"required"`
+	Range Range `json:"range" lsp:"required"`
 
 	// The optional length of the range that got replaced.
 	//
 	// Deprecated: use range instead.
-	RangeLength	*uint32	`json:"rangeLength,omitzero"`
+	RangeLength *uint32 `json:"rangeLength,omitzero"`
 
 	// The new text for the provided range.
-	Text	string	`json:"text" lsp:"required"`
+	Text string `json:"text" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*TextDocumentContentChangePartial)(nil)
@@ -6692,10 +6692,10 @@ func (s *CodeDescription) UnmarshalJSONFrom(dec *json.Decoder) error {
 // a symbol in a scope.
 type DiagnosticRelatedInformation struct {
 	// The location of this related diagnostic information.
-	Location	Location	`json:"location" lsp:"required"`
+	Location Location `json:"location" lsp:"required"`
 
 	// The message of this related diagnostic information.
-	Message	string	`json:"message" lsp:"required"`
+	Message string `json:"message" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*DiagnosticRelatedInformation)(nil)
@@ -6708,9 +6708,9 @@ func (s *DiagnosticRelatedInformation) UnmarshalJSONFrom(dec *json.Decoder) erro
 //
 // Since: 3.18.0
 type EditRangeWithInsertReplace struct {
-	Insert	Range	`json:"insert" lsp:"required"`
+	Insert Range `json:"insert" lsp:"required"`
 
-	Replace	Range	`json:"replace" lsp:"required"`
+	Replace Range `json:"replace" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*EditRangeWithInsertReplace)(nil)
@@ -6739,9 +6739,9 @@ func (s *ServerCompletionItemOptions) UnmarshalJSONFrom(dec *json.Decoder) error
 //
 // Deprecated: use MarkupContent instead.
 type MarkedStringWithLanguage struct {
-	Language	string	`json:"language" lsp:"required"`
+	Language string `json:"language" lsp:"required"`
 
-	Value	string	`json:"value" lsp:"required"`
+	Value string `json:"value" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*MarkedStringWithLanguage)(nil)
@@ -6765,11 +6765,11 @@ type ParameterInformation struct {
 	//
 	// *Note*: a label of type string should be a substring of its containing signature label.
 	// Its intended use case is to highlight the parameter label part in the `SignatureInformation.label`.
-	Label	StringOrTuple	`json:"label" lsp:"required"`
+	Label StringOrTuple `json:"label" lsp:"required"`
 
 	// The human-readable doc-comment of this parameter. Will be shown
 	// in the UI but can be omitted.
-	Documentation	*StringOrMarkupContent	`json:"documentation,omitzero"`
+	Documentation *StringOrMarkupContent `json:"documentation,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*ParameterInformation)(nil)
@@ -6787,12 +6787,12 @@ type CodeActionKindDocumentation struct {
 	// If the kind is generic, such as `CodeActionKind.Refactor`, the documentation will be shown whenever any
 	// refactorings are returned. If the kind if more specific, such as `CodeActionKind.RefactorExtract`, the
 	// documentation will only be shown when extract refactoring code actions are returned.
-	Kind	CodeActionKind	`json:"kind" lsp:"required"`
+	Kind CodeActionKind `json:"kind" lsp:"required"`
 
 	// Command that is ued to display the documentation to the user.
 	//
 	// The title of this documentation code action is taken from Command.title
-	Command	*Command	`json:"command" lsp:"required"`
+	Command *Command `json:"command" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*CodeActionKindDocumentation)(nil)
@@ -6820,77 +6820,77 @@ type WorkspaceClientCapabilities struct {
 	// The client supports applying batch edits
 	// to the workspace by supporting the request
 	// 'workspace/applyEdit'
-	ApplyEdit	*bool	`json:"applyEdit,omitzero"`
+	ApplyEdit *bool `json:"applyEdit,omitzero"`
 
 	// Capabilities specific to `WorkspaceEdit`s.
-	WorkspaceEdit	*WorkspaceEditClientCapabilities	`json:"workspaceEdit,omitzero"`
+	WorkspaceEdit *WorkspaceEditClientCapabilities `json:"workspaceEdit,omitzero"`
 
 	// Capabilities specific to the `workspace/didChangeConfiguration` notification.
-	DidChangeConfiguration	*DidChangeConfigurationClientCapabilities	`json:"didChangeConfiguration,omitzero"`
+	DidChangeConfiguration *DidChangeConfigurationClientCapabilities `json:"didChangeConfiguration,omitzero"`
 
 	// Capabilities specific to the `workspace/didChangeWatchedFiles` notification.
-	DidChangeWatchedFiles	*DidChangeWatchedFilesClientCapabilities	`json:"didChangeWatchedFiles,omitzero"`
+	DidChangeWatchedFiles *DidChangeWatchedFilesClientCapabilities `json:"didChangeWatchedFiles,omitzero"`
 
 	// Capabilities specific to the `workspace/symbol` request.
-	Symbol	*WorkspaceSymbolClientCapabilities	`json:"symbol,omitzero"`
+	Symbol *WorkspaceSymbolClientCapabilities `json:"symbol,omitzero"`
 
 	// Capabilities specific to the `workspace/executeCommand` request.
-	ExecuteCommand	*ExecuteCommandClientCapabilities	`json:"executeCommand,omitzero"`
+	ExecuteCommand *ExecuteCommandClientCapabilities `json:"executeCommand,omitzero"`
 
 	// The client has support for workspace folders.
 	//
 	// Since: 3.6.0
-	WorkspaceFolders	*bool	`json:"workspaceFolders,omitzero"`
+	WorkspaceFolders *bool `json:"workspaceFolders,omitzero"`
 
 	// The client supports `workspace/configuration` requests.
 	//
 	// Since: 3.6.0
-	Configuration	*bool	`json:"configuration,omitzero"`
+	Configuration *bool `json:"configuration,omitzero"`
 
 	// Capabilities specific to the semantic token requests scoped to the
 	// workspace.
 	//
 	// Since: 3.16.0.
-	SemanticTokens	*SemanticTokensWorkspaceClientCapabilities	`json:"semanticTokens,omitzero"`
+	SemanticTokens *SemanticTokensWorkspaceClientCapabilities `json:"semanticTokens,omitzero"`
 
 	// Capabilities specific to the code lens requests scoped to the
 	// workspace.
 	//
 	// Since: 3.16.0.
-	CodeLens	*CodeLensWorkspaceClientCapabilities	`json:"codeLens,omitzero"`
+	CodeLens *CodeLensWorkspaceClientCapabilities `json:"codeLens,omitzero"`
 
 	// The client has support for file notifications/requests for user operations on files.
 	//
 	// Since 3.16.0
-	FileOperations	*FileOperationClientCapabilities	`json:"fileOperations,omitzero"`
+	FileOperations *FileOperationClientCapabilities `json:"fileOperations,omitzero"`
 
 	// Capabilities specific to the inline values requests scoped to the
 	// workspace.
 	//
 	// Since: 3.17.0.
-	InlineValue	*InlineValueWorkspaceClientCapabilities	`json:"inlineValue,omitzero"`
+	InlineValue *InlineValueWorkspaceClientCapabilities `json:"inlineValue,omitzero"`
 
 	// Capabilities specific to the inlay hint requests scoped to the
 	// workspace.
 	//
 	// Since: 3.17.0.
-	InlayHint	*InlayHintWorkspaceClientCapabilities	`json:"inlayHint,omitzero"`
+	InlayHint *InlayHintWorkspaceClientCapabilities `json:"inlayHint,omitzero"`
 
 	// Capabilities specific to the diagnostic requests scoped to the
 	// workspace.
 	//
 	// Since: 3.17.0.
-	Diagnostics	*DiagnosticWorkspaceClientCapabilities	`json:"diagnostics,omitzero"`
+	Diagnostics *DiagnosticWorkspaceClientCapabilities `json:"diagnostics,omitzero"`
 
 	// Capabilities specific to the folding range requests scoped to the workspace.
 	//
 	// Since: 3.18.0
-	FoldingRange	*FoldingRangeWorkspaceClientCapabilities	`json:"foldingRange,omitzero"`
+	FoldingRange *FoldingRangeWorkspaceClientCapabilities `json:"foldingRange,omitzero"`
 
 	// Capabilities specific to the `workspace/textDocumentContent` request.
 	//
 	// Since: 3.18.0
-	TextDocumentContent	*TextDocumentContentClientCapabilities	`json:"textDocumentContent,omitzero"`
+	TextDocumentContent *TextDocumentContentClientCapabilities `json:"textDocumentContent,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*WorkspaceClientCapabilities)(nil)
@@ -6902,133 +6902,133 @@ func (s *WorkspaceClientCapabilities) UnmarshalJSONFrom(dec *json.Decoder) error
 // Text document specific client capabilities.
 type TextDocumentClientCapabilities struct {
 	// Defines which synchronization capabilities the client supports.
-	Synchronization	*TextDocumentSyncClientCapabilities	`json:"synchronization,omitzero"`
+	Synchronization *TextDocumentSyncClientCapabilities `json:"synchronization,omitzero"`
 
 	// Defines which filters the client supports.
 	//
 	// Since: 3.18.0
-	Filters	*TextDocumentFilterClientCapabilities	`json:"filters,omitzero"`
+	Filters *TextDocumentFilterClientCapabilities `json:"filters,omitzero"`
 
 	// Capabilities specific to the `textDocument/completion` request.
-	Completion	*CompletionClientCapabilities	`json:"completion,omitzero"`
+	Completion *CompletionClientCapabilities `json:"completion,omitzero"`
 
 	// Capabilities specific to the `textDocument/hover` request.
-	Hover	*HoverClientCapabilities	`json:"hover,omitzero"`
+	Hover *HoverClientCapabilities `json:"hover,omitzero"`
 
 	// Capabilities specific to the `textDocument/signatureHelp` request.
-	SignatureHelp	*SignatureHelpClientCapabilities	`json:"signatureHelp,omitzero"`
+	SignatureHelp *SignatureHelpClientCapabilities `json:"signatureHelp,omitzero"`
 
 	// Capabilities specific to the `textDocument/declaration` request.
 	//
 	// Since: 3.14.0
-	Declaration	*DeclarationClientCapabilities	`json:"declaration,omitzero"`
+	Declaration *DeclarationClientCapabilities `json:"declaration,omitzero"`
 
 	// Capabilities specific to the `textDocument/definition` request.
-	Definition	*DefinitionClientCapabilities	`json:"definition,omitzero"`
+	Definition *DefinitionClientCapabilities `json:"definition,omitzero"`
 
 	// Capabilities specific to the `textDocument/typeDefinition` request.
 	//
 	// Since: 3.6.0
-	TypeDefinition	*TypeDefinitionClientCapabilities	`json:"typeDefinition,omitzero"`
+	TypeDefinition *TypeDefinitionClientCapabilities `json:"typeDefinition,omitzero"`
 
 	// Capabilities specific to the `textDocument/implementation` request.
 	//
 	// Since: 3.6.0
-	Implementation	*ImplementationClientCapabilities	`json:"implementation,omitzero"`
+	Implementation *ImplementationClientCapabilities `json:"implementation,omitzero"`
 
 	// Capabilities specific to the `textDocument/references` request.
-	References	*ReferenceClientCapabilities	`json:"references,omitzero"`
+	References *ReferenceClientCapabilities `json:"references,omitzero"`
 
 	// Capabilities specific to the `textDocument/documentHighlight` request.
-	DocumentHighlight	*DocumentHighlightClientCapabilities	`json:"documentHighlight,omitzero"`
+	DocumentHighlight *DocumentHighlightClientCapabilities `json:"documentHighlight,omitzero"`
 
 	// Capabilities specific to the `textDocument/documentSymbol` request.
-	DocumentSymbol	*DocumentSymbolClientCapabilities	`json:"documentSymbol,omitzero"`
+	DocumentSymbol *DocumentSymbolClientCapabilities `json:"documentSymbol,omitzero"`
 
 	// Capabilities specific to the `textDocument/codeAction` request.
-	CodeAction	*CodeActionClientCapabilities	`json:"codeAction,omitzero"`
+	CodeAction *CodeActionClientCapabilities `json:"codeAction,omitzero"`
 
 	// Capabilities specific to the `textDocument/codeLens` request.
-	CodeLens	*CodeLensClientCapabilities	`json:"codeLens,omitzero"`
+	CodeLens *CodeLensClientCapabilities `json:"codeLens,omitzero"`
 
 	// Capabilities specific to the `textDocument/documentLink` request.
-	DocumentLink	*DocumentLinkClientCapabilities	`json:"documentLink,omitzero"`
+	DocumentLink *DocumentLinkClientCapabilities `json:"documentLink,omitzero"`
 
 	// Capabilities specific to the `textDocument/documentColor` and the
 	// `textDocument/colorPresentation` request.
 	//
 	// Since: 3.6.0
-	ColorProvider	*DocumentColorClientCapabilities	`json:"colorProvider,omitzero"`
+	ColorProvider *DocumentColorClientCapabilities `json:"colorProvider,omitzero"`
 
 	// Capabilities specific to the `textDocument/formatting` request.
-	Formatting	*DocumentFormattingClientCapabilities	`json:"formatting,omitzero"`
+	Formatting *DocumentFormattingClientCapabilities `json:"formatting,omitzero"`
 
 	// Capabilities specific to the `textDocument/rangeFormatting` request.
-	RangeFormatting	*DocumentRangeFormattingClientCapabilities	`json:"rangeFormatting,omitzero"`
+	RangeFormatting *DocumentRangeFormattingClientCapabilities `json:"rangeFormatting,omitzero"`
 
 	// Capabilities specific to the `textDocument/onTypeFormatting` request.
-	OnTypeFormatting	*DocumentOnTypeFormattingClientCapabilities	`json:"onTypeFormatting,omitzero"`
+	OnTypeFormatting *DocumentOnTypeFormattingClientCapabilities `json:"onTypeFormatting,omitzero"`
 
 	// Capabilities specific to the `textDocument/rename` request.
-	Rename	*RenameClientCapabilities	`json:"rename,omitzero"`
+	Rename *RenameClientCapabilities `json:"rename,omitzero"`
 
 	// Capabilities specific to the `textDocument/foldingRange` request.
 	//
 	// Since: 3.10.0
-	FoldingRange	*FoldingRangeClientCapabilities	`json:"foldingRange,omitzero"`
+	FoldingRange *FoldingRangeClientCapabilities `json:"foldingRange,omitzero"`
 
 	// Capabilities specific to the `textDocument/selectionRange` request.
 	//
 	// Since: 3.15.0
-	SelectionRange	*SelectionRangeClientCapabilities	`json:"selectionRange,omitzero"`
+	SelectionRange *SelectionRangeClientCapabilities `json:"selectionRange,omitzero"`
 
 	// Capabilities specific to the `textDocument/publishDiagnostics` notification.
-	PublishDiagnostics	*PublishDiagnosticsClientCapabilities	`json:"publishDiagnostics,omitzero"`
+	PublishDiagnostics *PublishDiagnosticsClientCapabilities `json:"publishDiagnostics,omitzero"`
 
 	// Capabilities specific to the various call hierarchy requests.
 	//
 	// Since: 3.16.0
-	CallHierarchy	*CallHierarchyClientCapabilities	`json:"callHierarchy,omitzero"`
+	CallHierarchy *CallHierarchyClientCapabilities `json:"callHierarchy,omitzero"`
 
 	// Capabilities specific to the various semantic token request.
 	//
 	// Since: 3.16.0
-	SemanticTokens	*SemanticTokensClientCapabilities	`json:"semanticTokens,omitzero"`
+	SemanticTokens *SemanticTokensClientCapabilities `json:"semanticTokens,omitzero"`
 
 	// Capabilities specific to the `textDocument/linkedEditingRange` request.
 	//
 	// Since: 3.16.0
-	LinkedEditingRange	*LinkedEditingRangeClientCapabilities	`json:"linkedEditingRange,omitzero"`
+	LinkedEditingRange *LinkedEditingRangeClientCapabilities `json:"linkedEditingRange,omitzero"`
 
 	// Client capabilities specific to the `textDocument/moniker` request.
 	//
 	// Since: 3.16.0
-	Moniker	*MonikerClientCapabilities	`json:"moniker,omitzero"`
+	Moniker *MonikerClientCapabilities `json:"moniker,omitzero"`
 
 	// Capabilities specific to the various type hierarchy requests.
 	//
 	// Since: 3.17.0
-	TypeHierarchy	*TypeHierarchyClientCapabilities	`json:"typeHierarchy,omitzero"`
+	TypeHierarchy *TypeHierarchyClientCapabilities `json:"typeHierarchy,omitzero"`
 
 	// Capabilities specific to the `textDocument/inlineValue` request.
 	//
 	// Since: 3.17.0
-	InlineValue	*InlineValueClientCapabilities	`json:"inlineValue,omitzero"`
+	InlineValue *InlineValueClientCapabilities `json:"inlineValue,omitzero"`
 
 	// Capabilities specific to the `textDocument/inlayHint` request.
 	//
 	// Since: 3.17.0
-	InlayHint	*InlayHintClientCapabilities	`json:"inlayHint,omitzero"`
+	InlayHint *InlayHintClientCapabilities `json:"inlayHint,omitzero"`
 
 	// Capabilities specific to the diagnostic pull model.
 	//
 	// Since: 3.17.0
-	Diagnostic	*DiagnosticClientCapabilities	`json:"diagnostic,omitzero"`
+	Diagnostic *DiagnosticClientCapabilities `json:"diagnostic,omitzero"`
 
 	// Client capabilities specific to inline completions.
 	//
 	// Since: 3.18.0
-	InlineCompletion	*InlineCompletionClientCapabilities	`json:"inlineCompletion,omitzero"`
+	InlineCompletion *InlineCompletionClientCapabilities `json:"inlineCompletion,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*TextDocumentClientCapabilities)(nil)
@@ -7047,17 +7047,17 @@ type WindowClientCapabilities struct {
 	// capabilities.
 	//
 	// Since: 3.15.0
-	WorkDoneProgress	*bool	`json:"workDoneProgress,omitzero"`
+	WorkDoneProgress *bool `json:"workDoneProgress,omitzero"`
 
 	// Capabilities specific to the showMessage request.
 	//
 	// Since: 3.16.0
-	ShowMessage	*ShowMessageRequestClientCapabilities	`json:"showMessage,omitzero"`
+	ShowMessage *ShowMessageRequestClientCapabilities `json:"showMessage,omitzero"`
 
 	// Capabilities specific to the showDocument request.
 	//
 	// Since: 3.16.0
-	ShowDocument	*ShowDocumentClientCapabilities	`json:"showDocument,omitzero"`
+	ShowDocument *ShowDocumentClientCapabilities `json:"showDocument,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*WindowClientCapabilities)(nil)
@@ -7076,17 +7076,17 @@ type GeneralClientCapabilities struct {
 	// anymore since the information is outdated).
 	//
 	// Since: 3.17.0
-	StaleRequestSupport	*StaleRequestSupportOptions	`json:"staleRequestSupport,omitzero"`
+	StaleRequestSupport *StaleRequestSupportOptions `json:"staleRequestSupport,omitzero"`
 
 	// Client capabilities specific to regular expressions.
 	//
 	// Since: 3.16.0
-	RegularExpressions	*RegularExpressionsClientCapabilities	`json:"regularExpressions,omitzero"`
+	RegularExpressions *RegularExpressionsClientCapabilities `json:"regularExpressions,omitzero"`
 
 	// Client capabilities specific to the client's markdown parser.
 	//
 	// Since: 3.16.0
-	Markdown	*MarkdownClientCapabilities	`json:"markdown,omitzero"`
+	Markdown *MarkdownClientCapabilities `json:"markdown,omitzero"`
 
 	// The position encodings supported by the client. Client and server
 	// have to agree on the same position encoding to ensure that offsets
@@ -7106,7 +7106,7 @@ type GeneralClientCapabilities struct {
 	// side.
 	//
 	// Since: 3.17.0
-	PositionEncodings	*[]PositionEncodingKind	`json:"positionEncodings,omitzero"`
+	PositionEncodings *[]PositionEncodingKind `json:"positionEncodings,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*GeneralClientCapabilities)(nil)
@@ -7117,7 +7117,7 @@ func (s *GeneralClientCapabilities) UnmarshalJSONFrom(dec *json.Decoder) error {
 
 type WorkspaceFoldersServerCapabilities struct {
 	// The server has support for workspace folders
-	Supported	*bool	`json:"supported,omitzero"`
+	Supported *bool `json:"supported,omitzero"`
 
 	// Whether the server wants to receive workspace folder
 	// change notifications.
@@ -7126,7 +7126,7 @@ type WorkspaceFoldersServerCapabilities struct {
 	// under which the notification is registered on the client
 	// side. The ID can be used to unregister for these events
 	// using the `client/unregisterCapability` request.
-	ChangeNotifications	*StringOrBoolean	`json:"changeNotifications,omitzero"`
+	ChangeNotifications *StringOrBoolean `json:"changeNotifications,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*WorkspaceFoldersServerCapabilities)(nil)
@@ -7140,22 +7140,22 @@ func (s *WorkspaceFoldersServerCapabilities) UnmarshalJSONFrom(dec *json.Decoder
 // Since: 3.16.0
 type FileOperationOptions struct {
 	// The server is interested in receiving didCreateFiles notifications.
-	DidCreate	*FileOperationRegistrationOptions	`json:"didCreate,omitzero"`
+	DidCreate *FileOperationRegistrationOptions `json:"didCreate,omitzero"`
 
 	// The server is interested in receiving willCreateFiles requests.
-	WillCreate	*FileOperationRegistrationOptions	`json:"willCreate,omitzero"`
+	WillCreate *FileOperationRegistrationOptions `json:"willCreate,omitzero"`
 
 	// The server is interested in receiving didRenameFiles notifications.
-	DidRename	*FileOperationRegistrationOptions	`json:"didRename,omitzero"`
+	DidRename *FileOperationRegistrationOptions `json:"didRename,omitzero"`
 
 	// The server is interested in receiving willRenameFiles requests.
-	WillRename	*FileOperationRegistrationOptions	`json:"willRename,omitzero"`
+	WillRename *FileOperationRegistrationOptions `json:"willRename,omitzero"`
 
 	// The server is interested in receiving didDeleteFiles file notifications.
-	DidDelete	*FileOperationRegistrationOptions	`json:"didDelete,omitzero"`
+	DidDelete *FileOperationRegistrationOptions `json:"didDelete,omitzero"`
 
 	// The server is interested in receiving willDeleteFiles file requests.
-	WillDelete	*FileOperationRegistrationOptions	`json:"willDelete,omitzero"`
+	WillDelete *FileOperationRegistrationOptions `json:"willDelete,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*FileOperationOptions)(nil)
@@ -7172,10 +7172,10 @@ func (s *FileOperationOptions) UnmarshalJSONFrom(dec *json.Decoder) error {
 type RelativePattern struct {
 	// A workspace folder or a base URI to which this pattern will be matched
 	// against relatively.
-	BaseUri	WorkspaceFolderOrURI	`json:"baseUri" lsp:"required"`
+	BaseUri WorkspaceFolderOrURI `json:"baseUri" lsp:"required"`
 
 	// The actual glob pattern;
-	Pattern	string	`json:"pattern" lsp:"required"`
+	Pattern string `json:"pattern" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*RelativePattern)(nil)
@@ -7186,19 +7186,19 @@ func (s *RelativePattern) UnmarshalJSONFrom(dec *json.Decoder) error {
 
 type WorkspaceEditClientCapabilities struct {
 	// The client supports versioned document changes in `WorkspaceEdit`s
-	DocumentChanges	*bool	`json:"documentChanges,omitzero"`
+	DocumentChanges *bool `json:"documentChanges,omitzero"`
 
 	// The resource operations the client supports. Clients should at least
 	// support 'create', 'rename' and 'delete' files and folders.
 	//
 	// Since: 3.13.0
-	ResourceOperations	*[]ResourceOperationKind	`json:"resourceOperations,omitzero"`
+	ResourceOperations *[]ResourceOperationKind `json:"resourceOperations,omitzero"`
 
 	// The failure handling strategy of a client if applying the workspace edit
 	// fails.
 	//
 	// Since: 3.13.0
-	FailureHandling	*FailureHandlingKind	`json:"failureHandling,omitzero"`
+	FailureHandling *FailureHandlingKind `json:"failureHandling,omitzero"`
 
 	// Whether the client normalizes line endings to the client specific
 	// setting.
@@ -7207,23 +7207,23 @@ type WorkspaceEditClientCapabilities struct {
 	// character.
 	//
 	// Since: 3.16.0
-	NormalizesLineEndings	*bool	`json:"normalizesLineEndings,omitzero"`
+	NormalizesLineEndings *bool `json:"normalizesLineEndings,omitzero"`
 
 	// Whether the client in general supports change annotations on text edits,
 	// create file, rename file and delete file changes.
 	//
 	// Since: 3.16.0
-	ChangeAnnotationSupport	*ChangeAnnotationsSupportOptions	`json:"changeAnnotationSupport,omitzero"`
+	ChangeAnnotationSupport *ChangeAnnotationsSupportOptions `json:"changeAnnotationSupport,omitzero"`
 
 	// Whether the client supports `WorkspaceEditMetadata` in `WorkspaceEdit`s.
 	//
 	// Since: 3.18.0
-	MetadataSupport	*bool	`json:"metadataSupport,omitzero"`
+	MetadataSupport *bool `json:"metadataSupport,omitzero"`
 
 	// Whether the client supports snippets as text edits.
 	//
 	// Since: 3.18.0
-	SnippetEditSupport	*bool	`json:"snippetEditSupport,omitzero"`
+	SnippetEditSupport *bool `json:"snippetEditSupport,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*WorkspaceEditClientCapabilities)(nil)
@@ -7247,13 +7247,13 @@ type DidChangeWatchedFilesClientCapabilities struct {
 	// Did change watched files notification supports dynamic registration. Please note
 	// that the current protocol doesn't support static configuration for file changes
 	// from the server side.
-	DynamicRegistration	*bool	`json:"dynamicRegistration,omitzero"`
+	DynamicRegistration *bool `json:"dynamicRegistration,omitzero"`
 
 	// Whether the client has support for pattern
 	// or not.
 	//
 	// Since: 3.17.0
-	RelativePatternSupport	*bool	`json:"relativePatternSupport,omitzero"`
+	RelativePatternSupport *bool `json:"relativePatternSupport,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*DidChangeWatchedFilesClientCapabilities)(nil)
@@ -7265,23 +7265,23 @@ func (s *DidChangeWatchedFilesClientCapabilities) UnmarshalJSONFrom(dec *json.De
 // Client capabilities for a WorkspaceSymbolRequest.
 type WorkspaceSymbolClientCapabilities struct {
 	// Symbol request supports dynamic registration.
-	DynamicRegistration	*bool	`json:"dynamicRegistration,omitzero"`
+	DynamicRegistration *bool `json:"dynamicRegistration,omitzero"`
 
 	// Specific capabilities for the `SymbolKind` in the `workspace/symbol` request.
-	SymbolKind	*ClientSymbolKindOptions	`json:"symbolKind,omitzero"`
+	SymbolKind *ClientSymbolKindOptions `json:"symbolKind,omitzero"`
 
 	// The client supports tags on `SymbolInformation`.
 	// Clients supporting tags have to handle unknown tags gracefully.
 	//
 	// Since: 3.16.0
-	TagSupport	*ClientSymbolTagOptions	`json:"tagSupport,omitzero"`
+	TagSupport *ClientSymbolTagOptions `json:"tagSupport,omitzero"`
 
 	// The client support partial workspace symbols. The client will send the
 	// request `workspaceSymbol/resolve` to the server to resolve additional
 	// properties.
 	//
 	// Since: 3.17.0
-	ResolveSupport	*ClientSymbolResolveOptions	`json:"resolveSupport,omitzero"`
+	ResolveSupport *ClientSymbolResolveOptions `json:"resolveSupport,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*WorkspaceSymbolClientCapabilities)(nil)
@@ -7346,25 +7346,25 @@ func (s *CodeLensWorkspaceClientCapabilities) UnmarshalJSONFrom(dec *json.Decode
 // Since: 3.16.0
 type FileOperationClientCapabilities struct {
 	// Whether the client supports dynamic registration for file requests/notifications.
-	DynamicRegistration	*bool	`json:"dynamicRegistration,omitzero"`
+	DynamicRegistration *bool `json:"dynamicRegistration,omitzero"`
 
 	// The client has support for sending didCreateFiles notifications.
-	DidCreate	*bool	`json:"didCreate,omitzero"`
+	DidCreate *bool `json:"didCreate,omitzero"`
 
 	// The client has support for sending willCreateFiles requests.
-	WillCreate	*bool	`json:"willCreate,omitzero"`
+	WillCreate *bool `json:"willCreate,omitzero"`
 
 	// The client has support for sending didRenameFiles notifications.
-	DidRename	*bool	`json:"didRename,omitzero"`
+	DidRename *bool `json:"didRename,omitzero"`
 
 	// The client has support for sending willRenameFiles requests.
-	WillRename	*bool	`json:"willRename,omitzero"`
+	WillRename *bool `json:"willRename,omitzero"`
 
 	// The client has support for sending didDeleteFiles notifications.
-	DidDelete	*bool	`json:"didDelete,omitzero"`
+	DidDelete *bool `json:"didDelete,omitzero"`
 
 	// The client has support for sending willDeleteFiles requests.
-	WillDelete	*bool	`json:"willDelete,omitzero"`
+	WillDelete *bool `json:"willDelete,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*FileOperationClientCapabilities)(nil)
@@ -7471,18 +7471,18 @@ func (s *TextDocumentContentClientCapabilities) UnmarshalJSONFrom(dec *json.Deco
 
 type TextDocumentSyncClientCapabilities struct {
 	// Whether text document synchronization supports dynamic registration.
-	DynamicRegistration	*bool	`json:"dynamicRegistration,omitzero"`
+	DynamicRegistration *bool `json:"dynamicRegistration,omitzero"`
 
 	// The client supports sending will save notifications.
-	WillSave	*bool	`json:"willSave,omitzero"`
+	WillSave *bool `json:"willSave,omitzero"`
 
 	// The client supports sending a will save request and
 	// waits for a response providing text edits which will
 	// be applied to the document before it is saved.
-	WillSaveWaitUntil	*bool	`json:"willSaveWaitUntil,omitzero"`
+	WillSaveWaitUntil *bool `json:"willSaveWaitUntil,omitzero"`
 
 	// The client supports did save notifications.
-	DidSave	*bool	`json:"didSave,omitzero"`
+	DidSave *bool `json:"didSave,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*TextDocumentSyncClientCapabilities)(nil)
@@ -7507,31 +7507,31 @@ func (s *TextDocumentFilterClientCapabilities) UnmarshalJSONFrom(dec *json.Decod
 // Completion client capabilities
 type CompletionClientCapabilities struct {
 	// Whether completion supports dynamic registration.
-	DynamicRegistration	*bool	`json:"dynamicRegistration,omitzero"`
+	DynamicRegistration *bool `json:"dynamicRegistration,omitzero"`
 
 	// The client supports the following `CompletionItem` specific
 	// capabilities.
-	CompletionItem	*ClientCompletionItemOptions	`json:"completionItem,omitzero"`
+	CompletionItem *ClientCompletionItemOptions `json:"completionItem,omitzero"`
 
 	// The client supports the following completion item kinds.
-	CompletionItemKind	*ClientCompletionItemOptionsKind	`json:"completionItemKind,omitzero"`
+	CompletionItemKind *ClientCompletionItemOptionsKind `json:"completionItemKind,omitzero"`
 
 	// Defines how the client handles whitespace and indentation
 	// when accepting a completion item that uses multi line
 	// text in either `insertText` or `textEdit`.
 	//
 	// Since: 3.17.0
-	InsertTextMode	*InsertTextMode	`json:"insertTextMode,omitzero"`
+	InsertTextMode *InsertTextMode `json:"insertTextMode,omitzero"`
 
 	// The client supports to send additional context information for a
 	// `textDocument/completion` request.
-	ContextSupport	*bool	`json:"contextSupport,omitzero"`
+	ContextSupport *bool `json:"contextSupport,omitzero"`
 
 	// The client supports the following `CompletionList` specific
 	// capabilities.
 	//
 	// Since: 3.17.0
-	CompletionList	*CompletionListCapabilities	`json:"completionList,omitzero"`
+	CompletionList *CompletionListCapabilities `json:"completionList,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*CompletionClientCapabilities)(nil)
@@ -7542,11 +7542,11 @@ func (s *CompletionClientCapabilities) UnmarshalJSONFrom(dec *json.Decoder) erro
 
 type HoverClientCapabilities struct {
 	// Whether hover supports dynamic registration.
-	DynamicRegistration	*bool	`json:"dynamicRegistration,omitzero"`
+	DynamicRegistration *bool `json:"dynamicRegistration,omitzero"`
 
 	// Client supports the following content formats for the content
 	// property. The order describes the preferred format of the client.
-	ContentFormat	*[]MarkupKind	`json:"contentFormat,omitzero"`
+	ContentFormat *[]MarkupKind `json:"contentFormat,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*HoverClientCapabilities)(nil)
@@ -7558,11 +7558,11 @@ func (s *HoverClientCapabilities) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Client Capabilities for a SignatureHelpRequest.
 type SignatureHelpClientCapabilities struct {
 	// Whether signature help supports dynamic registration.
-	DynamicRegistration	*bool	`json:"dynamicRegistration,omitzero"`
+	DynamicRegistration *bool `json:"dynamicRegistration,omitzero"`
 
 	// The client supports the following `SignatureInformation`
 	// specific properties.
-	SignatureInformation	*ClientSignatureInformationOptions	`json:"signatureInformation,omitzero"`
+	SignatureInformation *ClientSignatureInformationOptions `json:"signatureInformation,omitzero"`
 
 	// The client supports to send additional context information for a
 	// `textDocument/signatureHelp` request. A client that opts into
@@ -7570,7 +7570,7 @@ type SignatureHelpClientCapabilities struct {
 	// `SignatureHelpOptions`.
 	//
 	// Since: 3.15.0
-	ContextSupport	*bool	`json:"contextSupport,omitzero"`
+	ContextSupport *bool `json:"contextSupport,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*SignatureHelpClientCapabilities)(nil)
@@ -7584,10 +7584,10 @@ type DeclarationClientCapabilities struct {
 	// Whether declaration supports dynamic registration. If this is set to `true`
 	// the client supports the new `DeclarationRegistrationOptions` return value
 	// for the corresponding server capability as well.
-	DynamicRegistration	*bool	`json:"dynamicRegistration,omitzero"`
+	DynamicRegistration *bool `json:"dynamicRegistration,omitzero"`
 
 	// The client supports additional metadata in the form of declaration links.
-	LinkSupport	*bool	`json:"linkSupport,omitzero"`
+	LinkSupport *bool `json:"linkSupport,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*DeclarationClientCapabilities)(nil)
@@ -7599,12 +7599,12 @@ func (s *DeclarationClientCapabilities) UnmarshalJSONFrom(dec *json.Decoder) err
 // Client Capabilities for a DefinitionRequest.
 type DefinitionClientCapabilities struct {
 	// Whether definition supports dynamic registration.
-	DynamicRegistration	*bool	`json:"dynamicRegistration,omitzero"`
+	DynamicRegistration *bool `json:"dynamicRegistration,omitzero"`
 
 	// The client supports additional metadata in the form of definition links.
 	//
 	// Since: 3.14.0
-	LinkSupport	*bool	`json:"linkSupport,omitzero"`
+	LinkSupport *bool `json:"linkSupport,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*DefinitionClientCapabilities)(nil)
@@ -7618,12 +7618,12 @@ type TypeDefinitionClientCapabilities struct {
 	// Whether implementation supports dynamic registration. If this is set to `true`
 	// the client supports the new `TypeDefinitionRegistrationOptions` return value
 	// for the corresponding server capability as well.
-	DynamicRegistration	*bool	`json:"dynamicRegistration,omitzero"`
+	DynamicRegistration *bool `json:"dynamicRegistration,omitzero"`
 
 	// The client supports additional metadata in the form of definition links.
 	//
 	// Since 3.14.0
-	LinkSupport	*bool	`json:"linkSupport,omitzero"`
+	LinkSupport *bool `json:"linkSupport,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*TypeDefinitionClientCapabilities)(nil)
@@ -7637,12 +7637,12 @@ type ImplementationClientCapabilities struct {
 	// Whether implementation supports dynamic registration. If this is set to `true`
 	// the client supports the new `ImplementationRegistrationOptions` return value
 	// for the corresponding server capability as well.
-	DynamicRegistration	*bool	`json:"dynamicRegistration,omitzero"`
+	DynamicRegistration *bool `json:"dynamicRegistration,omitzero"`
 
 	// The client supports additional metadata in the form of definition links.
 	//
 	// Since: 3.14.0
-	LinkSupport	*bool	`json:"linkSupport,omitzero"`
+	LinkSupport *bool `json:"linkSupport,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*ImplementationClientCapabilities)(nil)
@@ -7678,27 +7678,27 @@ func (s *DocumentHighlightClientCapabilities) UnmarshalJSONFrom(dec *json.Decode
 // Client Capabilities for a DocumentSymbolRequest.
 type DocumentSymbolClientCapabilities struct {
 	// Whether document symbol supports dynamic registration.
-	DynamicRegistration	*bool	`json:"dynamicRegistration,omitzero"`
+	DynamicRegistration *bool `json:"dynamicRegistration,omitzero"`
 
 	// Specific capabilities for the `SymbolKind` in the
 	// `textDocument/documentSymbol` request.
-	SymbolKind	*ClientSymbolKindOptions	`json:"symbolKind,omitzero"`
+	SymbolKind *ClientSymbolKindOptions `json:"symbolKind,omitzero"`
 
 	// The client supports hierarchical document symbols.
-	HierarchicalDocumentSymbolSupport	*bool	`json:"hierarchicalDocumentSymbolSupport,omitzero"`
+	HierarchicalDocumentSymbolSupport *bool `json:"hierarchicalDocumentSymbolSupport,omitzero"`
 
 	// The client supports tags on `SymbolInformation`. Tags are supported on
 	// `DocumentSymbol` if `hierarchicalDocumentSymbolSupport` is set to true.
 	// Clients supporting tags have to handle unknown tags gracefully.
 	//
 	// Since: 3.16.0
-	TagSupport	*ClientSymbolTagOptions	`json:"tagSupport,omitzero"`
+	TagSupport *ClientSymbolTagOptions `json:"tagSupport,omitzero"`
 
 	// The client supports an additional label presented in the UI when
 	// registering a document symbol provider.
 	//
 	// Since: 3.16.0
-	LabelSupport	*bool	`json:"labelSupport,omitzero"`
+	LabelSupport *bool `json:"labelSupport,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*DocumentSymbolClientCapabilities)(nil)
@@ -7710,37 +7710,37 @@ func (s *DocumentSymbolClientCapabilities) UnmarshalJSONFrom(dec *json.Decoder) 
 // The Client Capabilities of a CodeActionRequest.
 type CodeActionClientCapabilities struct {
 	// Whether code action supports dynamic registration.
-	DynamicRegistration	*bool	`json:"dynamicRegistration,omitzero"`
+	DynamicRegistration *bool `json:"dynamicRegistration,omitzero"`
 
 	// The client support code action literals of type `CodeAction` as a valid
 	// response of the `textDocument/codeAction` request. If the property is not
 	// set the request can only return `Command` literals.
 	//
 	// Since: 3.8.0
-	CodeActionLiteralSupport	*ClientCodeActionLiteralOptions	`json:"codeActionLiteralSupport,omitzero"`
+	CodeActionLiteralSupport *ClientCodeActionLiteralOptions `json:"codeActionLiteralSupport,omitzero"`
 
 	// Whether code action supports the `isPreferred` property.
 	//
 	// Since: 3.15.0
-	IsPreferredSupport	*bool	`json:"isPreferredSupport,omitzero"`
+	IsPreferredSupport *bool `json:"isPreferredSupport,omitzero"`
 
 	// Whether code action supports the `disabled` property.
 	//
 	// Since: 3.16.0
-	DisabledSupport	*bool	`json:"disabledSupport,omitzero"`
+	DisabledSupport *bool `json:"disabledSupport,omitzero"`
 
 	// Whether code action supports the `data` property which is
 	// preserved between a `textDocument/codeAction` and a
 	// `codeAction/resolve` request.
 	//
 	// Since: 3.16.0
-	DataSupport	*bool	`json:"dataSupport,omitzero"`
+	DataSupport *bool `json:"dataSupport,omitzero"`
 
 	// Whether the client supports resolving additional code action
 	// properties via a separate `codeAction/resolve` request.
 	//
 	// Since: 3.16.0
-	ResolveSupport	*ClientCodeActionResolveOptions	`json:"resolveSupport,omitzero"`
+	ResolveSupport *ClientCodeActionResolveOptions `json:"resolveSupport,omitzero"`
 
 	// Whether the client honors the change annotations in
 	// text edits and resource operations returned via the
@@ -7749,19 +7749,19 @@ type CodeActionClientCapabilities struct {
 	// for confirmation.
 	//
 	// Since: 3.16.0
-	HonorsChangeAnnotations	*bool	`json:"honorsChangeAnnotations,omitzero"`
+	HonorsChangeAnnotations *bool `json:"honorsChangeAnnotations,omitzero"`
 
 	// Whether the client supports documentation for a class of
 	// code actions.
 	//
 	// Since: 3.18.0
-	DocumentationSupport	*bool	`json:"documentationSupport,omitzero"`
+	DocumentationSupport *bool `json:"documentationSupport,omitzero"`
 
 	// Client supports the tag property on a code action. Clients
 	// supporting tags have to handle unknown tags gracefully.
 	//
 	// Since: 3.18.0
-	TagSupport	*CodeActionTagOptions	`json:"tagSupport,omitzero"`
+	TagSupport *CodeActionTagOptions `json:"tagSupport,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*CodeActionClientCapabilities)(nil)
@@ -7773,13 +7773,13 @@ func (s *CodeActionClientCapabilities) UnmarshalJSONFrom(dec *json.Decoder) erro
 // The client capabilities of a CodeLensRequest.
 type CodeLensClientCapabilities struct {
 	// Whether code lens supports dynamic registration.
-	DynamicRegistration	*bool	`json:"dynamicRegistration,omitzero"`
+	DynamicRegistration *bool `json:"dynamicRegistration,omitzero"`
 
 	// Whether the client supports resolving additional code lens
 	// properties via a separate `codeLens/resolve` request.
 	//
 	// Since: 3.18.0
-	ResolveSupport	*ClientCodeLensResolveOptions	`json:"resolveSupport,omitzero"`
+	ResolveSupport *ClientCodeLensResolveOptions `json:"resolveSupport,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*CodeLensClientCapabilities)(nil)
@@ -7791,12 +7791,12 @@ func (s *CodeLensClientCapabilities) UnmarshalJSONFrom(dec *json.Decoder) error 
 // The client capabilities of a DocumentLinkRequest.
 type DocumentLinkClientCapabilities struct {
 	// Whether document link supports dynamic registration.
-	DynamicRegistration	*bool	`json:"dynamicRegistration,omitzero"`
+	DynamicRegistration *bool `json:"dynamicRegistration,omitzero"`
 
 	// Whether the client supports the `tooltip` property on `DocumentLink`.
 	//
 	// Since: 3.15.0
-	TooltipSupport	*bool	`json:"tooltipSupport,omitzero"`
+	TooltipSupport *bool `json:"tooltipSupport,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*DocumentLinkClientCapabilities)(nil)
@@ -7833,12 +7833,12 @@ func (s *DocumentFormattingClientCapabilities) UnmarshalJSONFrom(dec *json.Decod
 // Client capabilities of a DocumentRangeFormattingRequest.
 type DocumentRangeFormattingClientCapabilities struct {
 	// Whether range formatting supports dynamic registration.
-	DynamicRegistration	*bool	`json:"dynamicRegistration,omitzero"`
+	DynamicRegistration *bool `json:"dynamicRegistration,omitzero"`
 
 	// Whether the client supports formatting multiple ranges at once.
 	//
 	// Since: 3.18.0
-	RangesSupport	*bool	`json:"rangesSupport,omitzero"`
+	RangesSupport *bool `json:"rangesSupport,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*DocumentRangeFormattingClientCapabilities)(nil)
@@ -7861,13 +7861,13 @@ func (s *DocumentOnTypeFormattingClientCapabilities) UnmarshalJSONFrom(dec *json
 
 type RenameClientCapabilities struct {
 	// Whether rename supports dynamic registration.
-	DynamicRegistration	*bool	`json:"dynamicRegistration,omitzero"`
+	DynamicRegistration *bool `json:"dynamicRegistration,omitzero"`
 
 	// Client supports testing for validity of rename operations
 	// before execution.
 	//
 	// Since: 3.12.0
-	PrepareSupport	*bool	`json:"prepareSupport,omitzero"`
+	PrepareSupport *bool `json:"prepareSupport,omitzero"`
 
 	// Client supports the default behavior result.
 	//
@@ -7875,7 +7875,7 @@ type RenameClientCapabilities struct {
 	// client.
 	//
 	// Since: 3.16.0
-	PrepareSupportDefaultBehavior	*PrepareSupportDefaultBehavior	`json:"prepareSupportDefaultBehavior,omitzero"`
+	PrepareSupportDefaultBehavior *PrepareSupportDefaultBehavior `json:"prepareSupportDefaultBehavior,omitzero"`
 
 	// Whether the client honors the change annotations in
 	// text edits and resource operations returned via the
@@ -7884,7 +7884,7 @@ type RenameClientCapabilities struct {
 	// for confirmation.
 	//
 	// Since: 3.16.0
-	HonorsChangeAnnotations	*bool	`json:"honorsChangeAnnotations,omitzero"`
+	HonorsChangeAnnotations *bool `json:"honorsChangeAnnotations,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*RenameClientCapabilities)(nil)
@@ -7898,27 +7898,27 @@ type FoldingRangeClientCapabilities struct {
 	// providers. If this is set to `true` the client supports the new
 	// `FoldingRangeRegistrationOptions` return value for the corresponding
 	// server capability as well.
-	DynamicRegistration	*bool	`json:"dynamicRegistration,omitzero"`
+	DynamicRegistration *bool `json:"dynamicRegistration,omitzero"`
 
 	// The maximum number of folding ranges that the client prefers to receive
 	// per document. The value serves as a hint, servers are free to follow the
 	// limit.
-	RangeLimit	*uint32	`json:"rangeLimit,omitzero"`
+	RangeLimit *uint32 `json:"rangeLimit,omitzero"`
 
 	// If set, the client signals that it only supports folding complete lines.
 	// If set, client will ignore specified `startCharacter` and `endCharacter`
 	// properties in a FoldingRange.
-	LineFoldingOnly	*bool	`json:"lineFoldingOnly,omitzero"`
+	LineFoldingOnly *bool `json:"lineFoldingOnly,omitzero"`
 
 	// Specific options for the folding range kind.
 	//
 	// Since: 3.17.0
-	FoldingRangeKind	*ClientFoldingRangeKindOptions	`json:"foldingRangeKind,omitzero"`
+	FoldingRangeKind *ClientFoldingRangeKindOptions `json:"foldingRangeKind,omitzero"`
 
 	// Specific options for the folding range.
 	//
 	// Since: 3.17.0
-	FoldingRange	*ClientFoldingRangeOptions	`json:"foldingRange,omitzero"`
+	FoldingRange *ClientFoldingRangeOptions `json:"foldingRange,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*FoldingRangeClientCapabilities)(nil)
@@ -7943,31 +7943,31 @@ func (s *SelectionRangeClientCapabilities) UnmarshalJSONFrom(dec *json.Decoder) 
 // The publish diagnostic client capabilities.
 type PublishDiagnosticsClientCapabilities struct {
 	// Whether the clients accepts diagnostics with related information.
-	RelatedInformation	*bool	`json:"relatedInformation,omitzero"`
+	RelatedInformation *bool `json:"relatedInformation,omitzero"`
 
 	// Client supports the tag property to provide meta data about a diagnostic.
 	// Clients supporting tags have to handle unknown tags gracefully.
 	//
 	// Since: 3.15.0
-	TagSupport	*ClientDiagnosticsTagOptions	`json:"tagSupport,omitzero"`
+	TagSupport *ClientDiagnosticsTagOptions `json:"tagSupport,omitzero"`
 
 	// Client supports a codeDescription property
 	//
 	// Since: 3.16.0
-	CodeDescriptionSupport	*bool	`json:"codeDescriptionSupport,omitzero"`
+	CodeDescriptionSupport *bool `json:"codeDescriptionSupport,omitzero"`
 
 	// Whether code action supports the `data` property which is
 	// preserved between a `textDocument/publishDiagnostics` and
 	// `textDocument/codeAction` request.
 	//
 	// Since: 3.16.0
-	DataSupport	*bool	`json:"dataSupport,omitzero"`
+	DataSupport *bool `json:"dataSupport,omitzero"`
 
 	// Whether the client interprets the version property of the
 	// `textDocument/publishDiagnostics` notification's parameter.
 	//
 	// Since: 3.15.0
-	VersionSupport	*bool	`json:"versionSupport,omitzero"`
+	VersionSupport *bool `json:"versionSupport,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*PublishDiagnosticsClientCapabilities)(nil)
@@ -7995,7 +7995,7 @@ type SemanticTokensClientCapabilities struct {
 	// Whether implementation supports dynamic registration. If this is set to `true`
 	// the client supports the new `(TextDocumentRegistrationOptions & StaticRegistrationOptions)`
 	// return value for the corresponding server capability as well.
-	DynamicRegistration	*bool	`json:"dynamicRegistration,omitzero"`
+	DynamicRegistration *bool `json:"dynamicRegistration,omitzero"`
 
 	// Which requests the client supports and might send to the server
 	// depending on the server's capability. Please note that clients might not
@@ -8005,22 +8005,22 @@ type SemanticTokensClientCapabilities struct {
 	// `request.range` are both set to true but the server only provides a
 	// range provider the client might not render a minimap correctly or might
 	// even decide to not show any semantic tokens at all.
-	Requests	*ClientSemanticTokensRequestOptions	`json:"requests" lsp:"required"`
+	Requests *ClientSemanticTokensRequestOptions `json:"requests" lsp:"required"`
 
 	// The token types that the client supports.
-	TokenTypes	[]string	`json:"tokenTypes" lsp:"required"`
+	TokenTypes []string `json:"tokenTypes" lsp:"required"`
 
 	// The token modifiers that the client supports.
-	TokenModifiers	[]string	`json:"tokenModifiers" lsp:"required"`
+	TokenModifiers []string `json:"tokenModifiers" lsp:"required"`
 
 	// The token formats the clients supports.
-	Formats	[]TokenFormat	`json:"formats" lsp:"required"`
+	Formats []TokenFormat `json:"formats" lsp:"required"`
 
 	// Whether the client supports tokens that can overlap each other.
-	OverlappingTokenSupport	*bool	`json:"overlappingTokenSupport,omitzero"`
+	OverlappingTokenSupport *bool `json:"overlappingTokenSupport,omitzero"`
 
 	// Whether the client supports tokens that can span multiple lines.
-	MultilineTokenSupport	*bool	`json:"multilineTokenSupport,omitzero"`
+	MultilineTokenSupport *bool `json:"multilineTokenSupport,omitzero"`
 
 	// Whether the client allows the server to actively cancel a
 	// semantic token request, e.g. supports returning
@@ -8028,7 +8028,7 @@ type SemanticTokensClientCapabilities struct {
 	// needs to retrigger the request.
 	//
 	// Since: 3.17.0
-	ServerCancelSupport	*bool	`json:"serverCancelSupport,omitzero"`
+	ServerCancelSupport *bool `json:"serverCancelSupport,omitzero"`
 
 	// Whether the client uses semantic tokens to augment existing
 	// syntax tokens. If set to `true` client side created syntax
@@ -8040,7 +8040,7 @@ type SemanticTokensClientCapabilities struct {
 	// specified.
 	//
 	// Since: 3.17.0
-	AugmentsSyntaxTokens	*bool	`json:"augmentsSyntaxTokens,omitzero"`
+	AugmentsSyntaxTokens *bool `json:"augmentsSyntaxTokens,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*SemanticTokensClientCapabilities)(nil)
@@ -8114,11 +8114,11 @@ func (s *InlineValueClientCapabilities) UnmarshalJSONFrom(dec *json.Decoder) err
 // Since: 3.17.0
 type InlayHintClientCapabilities struct {
 	// Whether inlay hints support dynamic registration.
-	DynamicRegistration	*bool	`json:"dynamicRegistration,omitzero"`
+	DynamicRegistration *bool `json:"dynamicRegistration,omitzero"`
 
 	// Indicates which properties a client can resolve lazily on an inlay
 	// hint.
-	ResolveSupport	*ClientInlayHintResolveOptions	`json:"resolveSupport,omitzero"`
+	ResolveSupport *ClientInlayHintResolveOptions `json:"resolveSupport,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*InlayHintClientCapabilities)(nil)
@@ -8132,38 +8132,38 @@ func (s *InlayHintClientCapabilities) UnmarshalJSONFrom(dec *json.Decoder) error
 // Since: 3.17.0
 type DiagnosticClientCapabilities struct {
 	// Whether the clients accepts diagnostics with related information.
-	RelatedInformation	*bool	`json:"relatedInformation,omitzero"`
+	RelatedInformation *bool `json:"relatedInformation,omitzero"`
 
 	// Client supports the tag property to provide meta data about a diagnostic.
 	// Clients supporting tags have to handle unknown tags gracefully.
 	//
 	// Since: 3.15.0
-	TagSupport	*ClientDiagnosticsTagOptions	`json:"tagSupport,omitzero"`
+	TagSupport *ClientDiagnosticsTagOptions `json:"tagSupport,omitzero"`
 
 	// Client supports a codeDescription property
 	//
 	// Since: 3.16.0
-	CodeDescriptionSupport	*bool	`json:"codeDescriptionSupport,omitzero"`
+	CodeDescriptionSupport *bool `json:"codeDescriptionSupport,omitzero"`
 
 	// Whether code action supports the `data` property which is
 	// preserved between a `textDocument/publishDiagnostics` and
 	// `textDocument/codeAction` request.
 	//
 	// Since: 3.16.0
-	DataSupport	*bool	`json:"dataSupport,omitzero"`
+	DataSupport *bool `json:"dataSupport,omitzero"`
 
 	// Whether implementation supports dynamic registration. If this is set to `true`
 	// the client supports the new `(TextDocumentRegistrationOptions & StaticRegistrationOptions)`
 	// return value for the corresponding server capability as well.
-	DynamicRegistration	*bool	`json:"dynamicRegistration,omitzero"`
+	DynamicRegistration *bool `json:"dynamicRegistration,omitzero"`
 
 	// Whether the clients supports related documents for document diagnostic pulls.
-	RelatedDocumentSupport	*bool	`json:"relatedDocumentSupport,omitzero"`
+	RelatedDocumentSupport *bool `json:"relatedDocumentSupport,omitzero"`
 
 	// Whether the client supports `MarkupContent` in diagnostic messages.
 	//
 	// Since: 3.18.0
-	MarkupMessageSupport	*bool	`json:"markupMessageSupport,omitzero"`
+	MarkupMessageSupport *bool `json:"markupMessageSupport,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*DiagnosticClientCapabilities)(nil)
@@ -8216,12 +8216,12 @@ func (s *ShowDocumentClientCapabilities) UnmarshalJSONFrom(dec *json.Decoder) er
 // Since: 3.18.0
 type StaleRequestSupportOptions struct {
 	// The client will actively cancel the request.
-	Cancel	bool	`json:"cancel" lsp:"required"`
+	Cancel bool `json:"cancel" lsp:"required"`
 
 	// The list of requests for which the client
 	// will retry the request if it receives a
 	// response with error code `ContentModified`
-	RetryOnContentModified	[]string	`json:"retryOnContentModified" lsp:"required"`
+	RetryOnContentModified []string `json:"retryOnContentModified" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*StaleRequestSupportOptions)(nil)
@@ -8235,10 +8235,10 @@ func (s *StaleRequestSupportOptions) UnmarshalJSONFrom(dec *json.Decoder) error 
 // Since: 3.16.0
 type RegularExpressionsClientCapabilities struct {
 	// The engine's name.
-	Engine	string	`json:"engine" lsp:"required"`
+	Engine string `json:"engine" lsp:"required"`
 
 	// The engine's version.
-	Version	*string	`json:"version,omitzero"`
+	Version *string `json:"version,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*RegularExpressionsClientCapabilities)(nil)
@@ -8252,16 +8252,16 @@ func (s *RegularExpressionsClientCapabilities) UnmarshalJSONFrom(dec *json.Decod
 // Since: 3.16.0
 type MarkdownClientCapabilities struct {
 	// The name of the parser.
-	Parser	string	`json:"parser" lsp:"required"`
+	Parser string `json:"parser" lsp:"required"`
 
 	// The version of the parser.
-	Version	*string	`json:"version,omitzero"`
+	Version *string `json:"version,omitzero"`
 
 	// A list of HTML tags that the client allows / supports in
 	// Markdown.
 	//
 	// Since: 3.17.0
-	AllowedTags	*[]string	`json:"allowedTags,omitzero"`
+	AllowedTags *[]string `json:"allowedTags,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*MarkdownClientCapabilities)(nil)
@@ -8275,17 +8275,17 @@ func (s *MarkdownClientCapabilities) UnmarshalJSONFrom(dec *json.Decoder) error 
 // Since: 3.18.0
 type TextDocumentFilterLanguage struct {
 	// A language id, like `typescript`.
-	Language	string	`json:"language" lsp:"required"`
+	Language string `json:"language" lsp:"required"`
 
 	// A Uri scheme, like `file` or `untitled`.
-	Scheme	*string	`json:"scheme,omitzero"`
+	Scheme *string `json:"scheme,omitzero"`
 
 	// A glob pattern, like **​ .{ts,js}. See TextDocumentFilter for examples.
 	//
 	// Since: 3.18.0 - support for relative patterns. Whether clients support
 	// relative patterns depends on the client capability
 	// `textDocuments.filters.relativePatternSupport`.
-	Pattern	*PatternOrRelativePattern	`json:"pattern,omitzero"`
+	Pattern *PatternOrRelativePattern `json:"pattern,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*TextDocumentFilterLanguage)(nil)
@@ -8299,17 +8299,17 @@ func (s *TextDocumentFilterLanguage) UnmarshalJSONFrom(dec *json.Decoder) error 
 // Since: 3.18.0
 type TextDocumentFilterScheme struct {
 	// A language id, like `typescript`.
-	Language	*string	`json:"language,omitzero"`
+	Language *string `json:"language,omitzero"`
 
 	// A Uri scheme, like `file` or `untitled`.
-	Scheme	string	`json:"scheme" lsp:"required"`
+	Scheme string `json:"scheme" lsp:"required"`
 
 	// A glob pattern, like **​ .{ts,js}. See TextDocumentFilter for examples.
 	//
 	// Since: 3.18.0 - support for relative patterns. Whether clients support
 	// relative patterns depends on the client capability
 	// `textDocuments.filters.relativePatternSupport`.
-	Pattern	*PatternOrRelativePattern	`json:"pattern,omitzero"`
+	Pattern *PatternOrRelativePattern `json:"pattern,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*TextDocumentFilterScheme)(nil)
@@ -8323,17 +8323,17 @@ func (s *TextDocumentFilterScheme) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Since: 3.18.0
 type TextDocumentFilterPattern struct {
 	// A language id, like `typescript`.
-	Language	*string	`json:"language,omitzero"`
+	Language *string `json:"language,omitzero"`
 
 	// A Uri scheme, like `file` or `untitled`.
-	Scheme	*string	`json:"scheme,omitzero"`
+	Scheme *string `json:"scheme,omitzero"`
 
 	// A glob pattern, like **​ .{ts,js}. See TextDocumentFilter for examples.
 	//
 	// Since: 3.18.0 - support for relative patterns. Whether clients support
 	// relative patterns depends on the client capability
 	// `textDocuments.filters.relativePatternSupport`.
-	Pattern	PatternOrRelativePattern	`json:"pattern" lsp:"required"`
+	Pattern PatternOrRelativePattern `json:"pattern" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*TextDocumentFilterPattern)(nil)
@@ -8408,20 +8408,20 @@ type ClientCompletionItemOptions struct {
 	// and `${3:foo}`. `$0` defines the final tab stop, it defaults to
 	// the end of the snippet. Placeholders with equal identifiers are linked,
 	// that is typing in one will update others too.
-	SnippetSupport	*bool	`json:"snippetSupport,omitzero"`
+	SnippetSupport *bool `json:"snippetSupport,omitzero"`
 
 	// Client supports commit characters on a completion item.
-	CommitCharactersSupport	*bool	`json:"commitCharactersSupport,omitzero"`
+	CommitCharactersSupport *bool `json:"commitCharactersSupport,omitzero"`
 
 	// Client supports the following content formats for the documentation
 	// property. The order describes the preferred format of the client.
-	DocumentationFormat	*[]MarkupKind	`json:"documentationFormat,omitzero"`
+	DocumentationFormat *[]MarkupKind `json:"documentationFormat,omitzero"`
 
 	// Client supports the deprecated property on a completion item.
-	DeprecatedSupport	*bool	`json:"deprecatedSupport,omitzero"`
+	DeprecatedSupport *bool `json:"deprecatedSupport,omitzero"`
 
 	// Client supports the preselect property on a completion item.
-	PreselectSupport	*bool	`json:"preselectSupport,omitzero"`
+	PreselectSupport *bool `json:"preselectSupport,omitzero"`
 
 	// Client supports the tag property on a completion item. Clients supporting
 	// tags have to handle unknown tags gracefully. Clients especially need to
@@ -8429,33 +8429,33 @@ type ClientCompletionItemOptions struct {
 	// a resolve call.
 	//
 	// Since: 3.15.0
-	TagSupport	*CompletionItemTagOptions	`json:"tagSupport,omitzero"`
+	TagSupport *CompletionItemTagOptions `json:"tagSupport,omitzero"`
 
 	// Client support insert replace edit to control different behavior if a
 	// completion item is inserted in the text or should replace text.
 	//
 	// Since: 3.16.0
-	InsertReplaceSupport	*bool	`json:"insertReplaceSupport,omitzero"`
+	InsertReplaceSupport *bool `json:"insertReplaceSupport,omitzero"`
 
 	// Indicates which properties a client can resolve lazily on a completion
 	// item. Before version 3.16.0 only the predefined properties `documentation`
 	// and `details` could be resolved lazily.
 	//
 	// Since: 3.16.0
-	ResolveSupport	*ClientCompletionItemResolveOptions	`json:"resolveSupport,omitzero"`
+	ResolveSupport *ClientCompletionItemResolveOptions `json:"resolveSupport,omitzero"`
 
 	// The client supports the `insertTextMode` property on
 	// a completion item to override the whitespace handling mode
 	// as defined by the client (see `insertTextMode`).
 	//
 	// Since: 3.16.0
-	InsertTextModeSupport	*ClientCompletionItemInsertTextModeOptions	`json:"insertTextModeSupport,omitzero"`
+	InsertTextModeSupport *ClientCompletionItemInsertTextModeOptions `json:"insertTextModeSupport,omitzero"`
 
 	// The client has support for completion item label
 	// details (see also `CompletionItemLabelDetails`).
 	//
 	// Since: 3.17.0
-	LabelDetailsSupport	*bool	`json:"labelDetailsSupport,omitzero"`
+	LabelDetailsSupport *bool `json:"labelDetailsSupport,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*ClientCompletionItemOptions)(nil)
@@ -8496,7 +8496,7 @@ type CompletionListCapabilities struct {
 	// no properties are supported.
 	//
 	// Since: 3.17.0
-	ItemDefaults	*[]string	`json:"itemDefaults,omitzero"`
+	ItemDefaults *[]string `json:"itemDefaults,omitzero"`
 
 	// Specifies whether the client supports `CompletionList.applyKind` to
 	// indicate how supported values from `completionList.itemDefaults`
@@ -8509,7 +8509,7 @@ type CompletionListCapabilities struct {
 	// defined in `CompletionList.applyKind`.
 	//
 	// Since: 3.18.0
-	ApplyKindSupport	*bool	`json:"applyKindSupport,omitzero"`
+	ApplyKindSupport *bool `json:"applyKindSupport,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*CompletionListCapabilities)(nil)
@@ -8522,23 +8522,23 @@ func (s *CompletionListCapabilities) UnmarshalJSONFrom(dec *json.Decoder) error 
 type ClientSignatureInformationOptions struct {
 	// Client supports the following content formats for the documentation
 	// property. The order describes the preferred format of the client.
-	DocumentationFormat	*[]MarkupKind	`json:"documentationFormat,omitzero"`
+	DocumentationFormat *[]MarkupKind `json:"documentationFormat,omitzero"`
 
 	// Client capabilities specific to parameter information.
-	ParameterInformation	*ClientSignatureParameterInformationOptions	`json:"parameterInformation,omitzero"`
+	ParameterInformation *ClientSignatureParameterInformationOptions `json:"parameterInformation,omitzero"`
 
 	// The client supports the `activeParameter` property on `SignatureInformation`
 	// literal.
 	//
 	// Since: 3.16.0
-	ActiveParameterSupport	*bool	`json:"activeParameterSupport,omitzero"`
+	ActiveParameterSupport *bool `json:"activeParameterSupport,omitzero"`
 
 	// The client supports the `activeParameter` property on
 	// `SignatureHelp`/`SignatureInformation` being set to `null` to
 	// indicate that no parameter should be active.
 	//
 	// Since: 3.18.0
-	NoActiveParameterSupport	*bool	`json:"noActiveParameterSupport,omitzero"`
+	NoActiveParameterSupport *bool `json:"noActiveParameterSupport,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*ClientSignatureInformationOptions)(nil)
@@ -8629,25 +8629,25 @@ func (s *ClientFoldingRangeOptions) UnmarshalJSONFrom(dec *json.Decoder) error {
 // General diagnostics capabilities for pull and push model.
 type DiagnosticsCapabilities struct {
 	// Whether the clients accepts diagnostics with related information.
-	RelatedInformation	*bool	`json:"relatedInformation,omitzero"`
+	RelatedInformation *bool `json:"relatedInformation,omitzero"`
 
 	// Client supports the tag property to provide meta data about a diagnostic.
 	// Clients supporting tags have to handle unknown tags gracefully.
 	//
 	// Since: 3.15.0
-	TagSupport	*ClientDiagnosticsTagOptions	`json:"tagSupport,omitzero"`
+	TagSupport *ClientDiagnosticsTagOptions `json:"tagSupport,omitzero"`
 
 	// Client supports a codeDescription property
 	//
 	// Since: 3.16.0
-	CodeDescriptionSupport	*bool	`json:"codeDescriptionSupport,omitzero"`
+	CodeDescriptionSupport *bool `json:"codeDescriptionSupport,omitzero"`
 
 	// Whether code action supports the `data` property which is
 	// preserved between a `textDocument/publishDiagnostics` and
 	// `textDocument/codeAction` request.
 	//
 	// Since: 3.16.0
-	DataSupport	*bool	`json:"dataSupport,omitzero"`
+	DataSupport *bool `json:"dataSupport,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*DiagnosticsCapabilities)(nil)
@@ -8660,11 +8660,11 @@ func (s *DiagnosticsCapabilities) UnmarshalJSONFrom(dec *json.Decoder) error {
 type ClientSemanticTokensRequestOptions struct {
 	// The client will send the `textDocument/semanticTokens/range` request if
 	// the server provides a corresponding handler.
-	Range	*BooleanOrEmptyObject	`json:"range,omitzero"`
+	Range *BooleanOrEmptyObject `json:"range,omitzero"`
 
 	// The client will send the `textDocument/semanticTokens/full` request if
 	// the server provides a corresponding handler.
-	Full	*BooleanOrClientSemanticTokensRequestFullDelta	`json:"full,omitzero"`
+	Full *BooleanOrClientSemanticTokensRequestFullDelta `json:"full,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*ClientSemanticTokensRequestOptions)(nil)
@@ -8792,25 +8792,25 @@ func (s *ClientSemanticTokensRequestFullDelta) UnmarshalJSONFrom(dec *json.Decod
 // InitializationOptions contains user-provided initialization options.
 type InitializationOptions struct {
 	// DisablePushDiagnostics disables automatic pushing of diagnostics to the client.
-	DisablePushDiagnostics	*bool	`json:"disablePushDiagnostics,omitzero"`
+	DisablePushDiagnostics *bool `json:"disablePushDiagnostics,omitzero"`
 
 	// The client-side command name that resolved references/implementations `CodeLens` should trigger. Arguments passed will be `(DocumentUri, Position, Location[])`.
-	CodeLensShowLocationsCommandName	*string	`json:"codeLensShowLocationsCommandName,omitzero"`
+	CodeLensShowLocationsCommandName *string `json:"codeLensShowLocationsCommandName,omitzero"`
 
 	// userPreferences and/or formatting options if provided at initialization.
-	UserPreferences	*any	`json:"userPreferences,omitzero" lsp:"nullable"`
+	UserPreferences *any `json:"userPreferences,omitzero" lsp:"nullable"`
 
 	// EnableTelemetry enables sending telemetry events from the server to the client.
-	EnableTelemetry	*bool	`json:"enableTelemetry,omitzero"`
+	EnableTelemetry *bool `json:"enableTelemetry,omitzero"`
 
 	// The initial log verbosity level, matching the client's output channel log level at startup. Subsequent changes are sent via custom/setLogVerbosity.
-	LogVerbosity	*LogVerbosity	`json:"logVerbosity,omitzero"`
+	LogVerbosity *LogVerbosity `json:"logVerbosity,omitzero"`
 
 	// RunExternalCode allows configured content mappers to launch external plugin processes. The client should set this only for trusted workspaces. It mirrors the --runExternalCode CLI flag.
-	RunExternalCode	*bool	`json:"runExternalCode,omitzero"`
+	RunExternalCode *bool `json:"runExternalCode,omitzero"`
 
 	// The level at which we track flaky diagnostics, if at all.
-	TrackFlakyDiagnostics	*DiagnosticFlakeLogLevel	`json:"trackFlakyDiagnostics,omitzero"`
+	TrackFlakyDiagnostics *DiagnosticFlakeLogLevel `json:"trackFlakyDiagnostics,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*InitializationOptions)(nil)
@@ -8821,25 +8821,25 @@ func (s *InitializationOptions) UnmarshalJSONFrom(dec *json.Decoder) error {
 
 // AutoImportFix contains information about an auto-import suggestion.
 type AutoImportFix struct {
-	Kind	AutoImportFixKind	`json:"kind,omitzero" lsp:"nullable"`
+	Kind AutoImportFixKind `json:"kind,omitzero" lsp:"nullable"`
 
-	Name	string	`json:"name,omitzero" lsp:"nullable"`
+	Name string `json:"name,omitzero" lsp:"nullable"`
 
-	ImportKind	ImportKind	`json:"importKind" lsp:"required"`
+	ImportKind ImportKind `json:"importKind" lsp:"required"`
 
-	UseRequire	bool	`json:"useRequire,omitzero" lsp:"nullable"`
+	UseRequire bool `json:"useRequire,omitzero" lsp:"nullable"`
 
-	AddAsTypeOnly	AddAsTypeOnly	`json:"addAsTypeOnly" lsp:"required"`
+	AddAsTypeOnly AddAsTypeOnly `json:"addAsTypeOnly" lsp:"required"`
 
 	// The module specifier for this auto-import.
-	ModuleSpecifier	string	`json:"moduleSpecifier,omitzero" lsp:"nullable"`
+	ModuleSpecifier string `json:"moduleSpecifier,omitzero" lsp:"nullable"`
 
 	// Index of the import to modify when adding to an existing import declaration.
-	ImportIndex	int32	`json:"importIndex" lsp:"required"`
+	ImportIndex int32 `json:"importIndex" lsp:"required"`
 
-	UsagePosition	*Position	`json:"usagePosition,omitzero"`
+	UsagePosition *Position `json:"usagePosition,omitzero"`
 
-	NamespacePrefix	string	`json:"namespacePrefix,omitzero" lsp:"nullable"`
+	NamespacePrefix string `json:"namespacePrefix,omitzero" lsp:"nullable"`
 }
 
 var _ json.UnmarshalerFrom = (*AutoImportFix)(nil)
@@ -8851,24 +8851,24 @@ func (s *AutoImportFix) UnmarshalJSONFrom(dec *json.Decoder) error {
 // CompletionItemData is preserved on a CompletionItem between CompletionRequest and CompletionResolveRequest.
 type CompletionItemData struct {
 	// The file name where the completion was requested.
-	FileName	string	`json:"fileName,omitzero" lsp:"nullable"`
+	FileName string `json:"fileName,omitzero" lsp:"nullable"`
 
 	// The position where the completion was requested.
-	Position	int32	`json:"position,omitzero" lsp:"nullable"`
+	Position int32 `json:"position,omitzero" lsp:"nullable"`
 
 	// Zero-based index into the canonical file's supplemental source files. Absent when the completion was requested in the canonical file.
-	SupplementalFileIndex	*int32	`json:"supplementalFileIndex,omitzero"`
+	SupplementalFileIndex *int32 `json:"supplementalFileIndex,omitzero"`
 
 	// Special source value for disambiguation.
-	Source	string	`json:"source,omitzero" lsp:"nullable"`
+	Source string `json:"source,omitzero" lsp:"nullable"`
 
 	// The name of the completion item.
-	Name	string	`json:"name,omitzero" lsp:"nullable"`
+	Name string `json:"name,omitzero" lsp:"nullable"`
 
 	// Auto-import data for this completion item.
-	AutoImport	*AutoImportFix	`json:"autoImport,omitzero"`
+	AutoImport *AutoImportFix `json:"autoImport,omitzero"`
 
-	IsImportStatementCompletion	bool	`json:"isImportStatementCompletion,omitzero" lsp:"nullable"`
+	IsImportStatementCompletion bool `json:"isImportStatementCompletion,omitzero" lsp:"nullable"`
 }
 
 var _ json.UnmarshalerFrom = (*CompletionItemData)(nil)
@@ -8879,16 +8879,16 @@ func (s *CompletionItemData) UnmarshalJSONFrom(dec *json.Decoder) error {
 
 type CodeLensData struct {
 	// The kind of the code lens ("references" or "implementations").
-	Kind	CodeLensKind	`json:"kind" lsp:"required"`
+	Kind CodeLensKind `json:"kind" lsp:"required"`
 
 	// The document in which the code lens and its range are located.
-	Uri	DocumentUri	`json:"uri" lsp:"required"`
+	Uri DocumentUri `json:"uri" lsp:"required"`
 
 	// The position of the code lens declaration in its virtual source file.
-	Position	int32	`json:"position" lsp:"required"`
+	Position int32 `json:"position" lsp:"required"`
 
 	// Zero-based index into the canonical file's supplemental source files. Absent for the canonical source file.
-	SupplementalFileIndex	*int32	`json:"supplementalFileIndex,omitzero"`
+	SupplementalFileIndex *int32 `json:"supplementalFileIndex,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*CodeLensData)(nil)
@@ -8900,10 +8900,10 @@ func (s *CodeLensData) UnmarshalJSONFrom(dec *json.Decoder) error {
 // ExperimentalServerCapabilities contains experimental capabilities under development.
 type ExperimentalServerCapabilities struct {
 	// The server provides source definition support via custom/textDocument/sourceDefinition.
-	CustomSourceDefinitionProvider	*bool	`json:"customSourceDefinitionProvider,omitzero"`
+	CustomSourceDefinitionProvider *bool `json:"customSourceDefinitionProvider,omitzero"`
 
 	// The server provides multi-document highlight support via custom/textDocument/multiDocumentHighlight.
-	CustomMultiDocumentHighlightProvider	*bool	`json:"customMultiDocumentHighlightProvider,omitzero"`
+	CustomMultiDocumentHighlightProvider *bool `json:"customMultiDocumentHighlightProvider,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*ExperimentalServerCapabilities)(nil)
@@ -8939,25 +8939,25 @@ func (s *VSOnAutoInsertOptions) UnmarshalJSONFrom(dec *json.Decoder) error {
 // A VS-specific reference item with grouping support for Find All References.
 type VSReferenceItem struct {
 	// Unique identifier for this reference item.
-	VSId	int32	`json:"_vs_id" lsp:"required"`
+	VSId int32 `json:"_vs_id" lsp:"required"`
 
 	// The ID of the definition item this reference belongs to. Absent for definition items themselves.
-	VSDefinitionId	*int32	`json:"_vs_definitionId,omitzero"`
+	VSDefinitionId *int32 `json:"_vs_definitionId,omitzero"`
 
 	// The kind(s) of this reference (read, write, etc.).
-	VSKind	*[]VSReferenceKind	`json:"_vs_kind,omitzero"`
+	VSKind *[]VSReferenceKind `json:"_vs_kind,omitzero"`
 
 	// The location of this reference.
-	VSLocation	Location	`json:"_vs_location" lsp:"required"`
+	VSLocation Location `json:"_vs_location" lsp:"required"`
 
 	// Classified display text for the definition (used for grouping headers in the UI).
-	VSDefinitionText	*VSClassifiedTextElement	`json:"_vs_definitionText,omitzero"`
+	VSDefinitionText *VSClassifiedTextElement `json:"_vs_definitionText,omitzero"`
 
 	// The project name for this reference.
-	VSProjectName	*string	`json:"_vs_projectName,omitzero"`
+	VSProjectName *string `json:"_vs_projectName,omitzero"`
 
 	// The containing type for this reference.
-	VSContainingType	*string	`json:"_vs_containingType,omitzero"`
+	VSContainingType *string `json:"_vs_containingType,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*VSReferenceItem)(nil)
@@ -8969,13 +8969,13 @@ func (s *VSReferenceItem) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Parameters for the textDocument/_vs_onAutoInsert request.
 type VSOnAutoInsertParams struct {
 	// The text document.
-	VSTextDocument	TextDocumentIdentifier	`json:"_vs_textDocument" lsp:"required"`
+	VSTextDocument TextDocumentIdentifier `json:"_vs_textDocument" lsp:"required"`
 
 	// The position inside the text document.
-	VSPosition	Position	`json:"_vs_position" lsp:"required"`
+	VSPosition Position `json:"_vs_position" lsp:"required"`
 
 	// The character that triggered the auto-insert.
-	VSCh	string	`json:"_vs_ch" lsp:"required"`
+	VSCh string `json:"_vs_ch" lsp:"required"`
 }
 
 func (s *VSOnAutoInsertParams) TextDocumentURI() DocumentUri {
@@ -8995,10 +8995,10 @@ func (s *VSOnAutoInsertParams) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Response item for the textDocument/_vs_onAutoInsert request.
 type VSOnAutoInsertResponseItem struct {
 	// The format of the text edit (plaintext or snippet).
-	VSTextEditFormat	InsertTextFormat	`json:"_vs_textEditFormat" lsp:"required"`
+	VSTextEditFormat InsertTextFormat `json:"_vs_textEditFormat" lsp:"required"`
 
 	// The text edit to apply for the auto-insertion.
-	VSTextEdit	*TextEdit	`json:"_vs_textEdit" lsp:"required"`
+	VSTextEdit *TextEdit `json:"_vs_textEdit" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*VSOnAutoInsertResponseItem)(nil)
@@ -9010,13 +9010,13 @@ func (s *VSOnAutoInsertResponseItem) UnmarshalJSONFrom(dec *json.Decoder) error 
 // A RequestFailureTelemetryEvent is sent when a request fails and the server recovers.
 type RequestFailureTelemetryEvent struct {
 	// The name of the telemetry event.
-	EventName	StringLiteralLanguageServerErrorResponse	`json:"eventName" lsp:"required"`
+	EventName StringLiteralLanguageServerErrorResponse `json:"eventName" lsp:"required"`
 
 	// Indicates whether the reason for generating the event (e.g. general usage telemetry or errors).
-	TelemetryPurpose	StringLiteralError	`json:"telemetryPurpose" lsp:"required"`
+	TelemetryPurpose StringLiteralError `json:"telemetryPurpose" lsp:"required"`
 
 	// The properties associated with the event.
-	Properties	*RequestFailureTelemetryProperties	`json:"properties" lsp:"required"`
+	Properties *RequestFailureTelemetryProperties `json:"properties" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*RequestFailureTelemetryEvent)(nil)
@@ -9028,13 +9028,13 @@ func (s *RequestFailureTelemetryEvent) UnmarshalJSONFrom(dec *json.Decoder) erro
 // RequestFailureTelemetryProperties contains failure information when an LSP request manages to recover.
 type RequestFailureTelemetryProperties struct {
 	// The error code associated with the event.
-	ErrorCode	string	`json:"errorCode" lsp:"required"`
+	ErrorCode string `json:"errorCode" lsp:"required"`
 
 	// The method of the request that caused the event.
-	RequestMethod	string	`json:"requestMethod" lsp:"required"`
+	RequestMethod string `json:"requestMethod" lsp:"required"`
 
 	// The stack trace associated with the event.
-	Stack	string	`json:"stack" lsp:"required"`
+	Stack string `json:"stack" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*RequestFailureTelemetryProperties)(nil)
@@ -9082,10 +9082,10 @@ func (s *InitializeAPISessionParams) UnmarshalJSONFrom(dec *json.Decoder) error 
 // Result for the initializeAPISession request.
 type InitializeAPISessionResult struct {
 	// The unique identifier for this API session.
-	SessionId	string	`json:"sessionId" lsp:"required"`
+	SessionId string `json:"sessionId" lsp:"required"`
 
 	// The path to the named pipe or Unix domain socket for API communication.
-	Pipe	string	`json:"pipe" lsp:"required"`
+	Pipe string `json:"pipe" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*InitializeAPISessionResult)(nil)
@@ -9125,28 +9125,28 @@ func (s *ProjectInfoResult) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Inline content mapper manifest supplied by a contributing extension.
 type ContentMapperManifest struct {
 	// Human-readable mapper name.
-	Name	string	`json:"name" lsp:"required"`
+	Name string `json:"name" lsp:"required"`
 
 	// Mapper version.
-	Version	*string	`json:"version,omitzero"`
+	Version *string `json:"version,omitzero"`
 
 	// Executable and arguments used to start the mapper.
-	Exec	[]string	`json:"exec" lsp:"required"`
+	Exec []string `json:"exec" lsp:"required"`
 
 	// Absolute working directory for the mapper process.
-	Cwd	*string	`json:"cwd,omitzero"`
+	Cwd *string `json:"cwd,omitzero"`
 
 	// Compiler option names forwarded to the mapper.
-	CompilerOptions	*[]string	`json:"compilerOptions,omitzero"`
+	CompilerOptions *[]string `json:"compilerOptions,omitzero"`
 
 	// Whether the mapper uses project-scoped dynamic configuration.
-	DynamicConfig	*bool	`json:"dynamicConfig,omitzero"`
+	DynamicConfig *bool `json:"dynamicConfig,omitzero"`
 
 	// Default source-to-runtime output extension mappings.
-	OutputExtensions	*map[string]string	`json:"outputExtensions,omitzero"`
+	OutputExtensions *map[string]string `json:"outputExtensions,omitzero"`
 
 	// Default source extensions handled by the mapper.
-	Extensions	*[]string	`json:"extensions,omitzero"`
+	Extensions *[]string `json:"extensions,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*ContentMapperManifest)(nil)
@@ -9158,10 +9158,10 @@ func (s *ContentMapperManifest) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Content mapper configuration contributed to inferred projects.
 type InferredProjectContentMapperContribution struct {
 	// Options supplied to transforms in inferred projects.
-	Options	*map[string]any	`json:"options,omitzero"`
+	Options *map[string]any `json:"options,omitzero"`
 
 	// Inline manifest for the mapper contributed to inferred projects.
-	Manifest	*ContentMapperManifest	`json:"manifest" lsp:"required"`
+	Manifest *ContentMapperManifest `json:"manifest" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*InferredProjectContentMapperContribution)(nil)
@@ -9173,13 +9173,13 @@ func (s *InferredProjectContentMapperContribution) UnmarshalJSONFrom(dec *json.D
 // One extension-provided content mapper contribution.
 type ContentMapperContribution struct {
 	// Unique identifier of the contributor extension.
-	ContributorId	string	`json:"contributorId" lsp:"required"`
+	ContributorId string `json:"contributorId" lsp:"required"`
 
 	// File extensions handled by this content mapper.
-	Extensions	*[]string	`json:"extensions,omitzero"`
+	Extensions *[]string `json:"extensions,omitzero"`
 
 	// When present, contributes this mapper to inferred projects.
-	InferredProjectContribution	*InferredProjectContentMapperContribution	`json:"inferredProjectContribution,omitzero"`
+	InferredProjectContribution *InferredProjectContentMapperContribution `json:"inferredProjectContribution,omitzero"`
 }
 
 var _ json.UnmarshalerFrom = (*ContentMapperContribution)(nil)
@@ -9191,10 +9191,10 @@ func (s *ContentMapperContribution) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Parameters for the custom/setContentMapperContributions request.
 type SetContentMapperContributionsParams struct {
 	// Complete replacement set of active extension contributions.
-	Contributions	[]*ContentMapperContribution	`json:"contributions" lsp:"required"`
+	Contributions []*ContentMapperContribution `json:"contributions" lsp:"required"`
 
 	// Currently open documents matching contributed extensions.
-	OpenDocuments	[]TextDocumentIdentifier	`json:"openDocuments" lsp:"required"`
+	OpenDocuments []TextDocumentIdentifier `json:"openDocuments" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*SetContentMapperContributionsParams)(nil)
@@ -9218,13 +9218,13 @@ func (s *SetLogVerbosityParams) UnmarshalJSONFrom(dec *json.Decoder) error {
 // A PerformanceStatsTelemetryEvent is sent periodically with performance and resource usage statistics.
 type PerformanceStatsTelemetryEvent struct {
 	// The name of the telemetry event.
-	EventName	StringLiteralLanguageServerPerformanceStats	`json:"eventName" lsp:"required"`
+	EventName StringLiteralLanguageServerPerformanceStats `json:"eventName" lsp:"required"`
 
 	// Indicates this is a usage telemetry event.
-	TelemetryPurpose	StringLiteralUsage	`json:"telemetryPurpose" lsp:"required"`
+	TelemetryPurpose StringLiteralUsage `json:"telemetryPurpose" lsp:"required"`
 
 	// Numeric measurements for this telemetry event.
-	Measurements	*PerformanceStatsTelemetryMeasurements	`json:"measurements" lsp:"required"`
+	Measurements *PerformanceStatsTelemetryMeasurements `json:"measurements" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*PerformanceStatsTelemetryEvent)(nil)
@@ -9236,109 +9236,109 @@ func (s *PerformanceStatsTelemetryEvent) UnmarshalJSONFrom(dec *json.Decoder) er
 // Numeric measurements for PerformanceStatsTelemetryEvent.
 type PerformanceStatsTelemetryMeasurements struct {
 	// Number of files currently open in the editor.
-	OpenFileCount	float64	`json:"openFileCount,omitzero" lsp:"nullable"`
+	OpenFileCount float64 `json:"openFileCount,omitzero" lsp:"nullable"`
 
 	// Seconds since the session was initialized.
-	UptimeSeconds	float64	`json:"uptimeSeconds,omitzero" lsp:"nullable"`
+	UptimeSeconds float64 `json:"uptimeSeconds,omitzero" lsp:"nullable"`
 
 	// Number of loaded projects.
-	ProjectCount	float64	`json:"projectCount,omitzero" lsp:"nullable"`
+	ProjectCount float64 `json:"projectCount,omitzero" lsp:"nullable"`
 
 	// Number of loaded config files.
-	ConfigCount	float64	`json:"configCount,omitzero" lsp:"nullable"`
+	ConfigCount float64 `json:"configCount,omitzero" lsp:"nullable"`
 
 	// Number of files cached from disk.
-	CachedDiskFileCount	float64	`json:"cachedDiskFileCount,omitzero" lsp:"nullable"`
+	CachedDiskFileCount float64 `json:"cachedDiskFileCount,omitzero" lsp:"nullable"`
 
 	// Total memory mapped by the Go runtime in bytes.
-	MemoryUsedBytes	float64	`json:"memoryUsedBytes,omitzero" lsp:"nullable"`
+	MemoryUsedBytes float64 `json:"memoryUsedBytes,omitzero" lsp:"nullable"`
 
 	// GOMEMLIMIT value in bytes, or 0 if not set.
-	GoMemLimit	float64	`json:"goMemLimit,omitzero" lsp:"nullable"`
+	GoMemLimit float64 `json:"goMemLimit,omitzero" lsp:"nullable"`
 
 	// GOGC percentage value configured for the GC.
-	GoGCPercent	float64	`json:"goGCPercent,omitzero" lsp:"nullable"`
+	GoGCPercent float64 `json:"goGCPercent,omitzero" lsp:"nullable"`
 
 	// Heap size target the GC is working toward in bytes.
-	HeapGoalBytes	float64	`json:"heapGoalBytes,omitzero" lsp:"nullable"`
+	HeapGoalBytes float64 `json:"heapGoalBytes,omitzero" lsp:"nullable"`
 
 	// Bytes of live (reachable) heap objects.
-	HeapLiveBytes	float64	`json:"heapLiveBytes,omitzero" lsp:"nullable"`
+	HeapLiveBytes float64 `json:"heapLiveBytes,omitzero" lsp:"nullable"`
 
 	// Number of live or unswept objects occupying heap memory.
-	HeapObjectCount	float64	`json:"heapObjectCount,omitzero" lsp:"nullable"`
+	HeapObjectCount float64 `json:"heapObjectCount,omitzero" lsp:"nullable"`
 
 	// Heap memory reserved for goroutine stacks.
-	HeapStackBytes	float64	`json:"heapStackBytes,omitzero" lsp:"nullable"`
+	HeapStackBytes float64 `json:"heapStackBytes,omitzero" lsp:"nullable"`
 
 	// Heap memory returned to the OS.
-	HeapReleasedBytes	float64	`json:"heapReleasedBytes,omitzero" lsp:"nullable"`
+	HeapReleasedBytes float64 `json:"heapReleasedBytes,omitzero" lsp:"nullable"`
 
 	// Heap memory that is free and eligible to be returned to the OS.
-	HeapFreeBytes	float64	`json:"heapFreeBytes,omitzero" lsp:"nullable"`
+	HeapFreeBytes float64 `json:"heapFreeBytes,omitzero" lsp:"nullable"`
 
 	// Total scannable heap bytes — how much the GC must traverse.
-	GcScanHeapBytes	float64	`json:"gcScanHeapBytes,omitzero" lsp:"nullable"`
+	GcScanHeapBytes float64 `json:"gcScanHeapBytes,omitzero" lsp:"nullable"`
 
 	// The current GOMAXPROCS value.
-	GoMaxProcs	float64	`json:"goMaxProcs,omitzero" lsp:"nullable"`
+	GoMaxProcs float64 `json:"goMaxProcs,omitzero" lsp:"nullable"`
 
 	// Current number of goroutines.
-	GoroutineCount	float64	`json:"goroutineCount,omitzero" lsp:"nullable"`
+	GoroutineCount float64 `json:"goroutineCount,omitzero" lsp:"nullable"`
 
 	// Total completed GC cycles.
-	GcCyclesTotal	float64	`json:"gcCyclesTotal,omitzero" lsp:"nullable"`
+	GcCyclesTotal float64 `json:"gcCyclesTotal,omitzero" lsp:"nullable"`
 
 	// Cumulative CPU time spent in GC in seconds.
-	GcCPUSeconds	float64	`json:"gcCPUSeconds,omitzero" lsp:"nullable"`
+	GcCPUSeconds float64 `json:"gcCPUSeconds,omitzero" lsp:"nullable"`
 
 	// Cumulative CPU time spent in user Go code in seconds.
-	UserCPUSeconds	float64	`json:"userCPUSeconds,omitzero" lsp:"nullable"`
+	UserCPUSeconds float64 `json:"userCPUSeconds,omitzero" lsp:"nullable"`
 
 	// Total physical memory on the system in bytes.
-	SystemMemTotal	float64	`json:"systemMemTotal,omitzero" lsp:"nullable"`
+	SystemMemTotal float64 `json:"systemMemTotal,omitzero" lsp:"nullable"`
 
 	// Used physical memory on the system in bytes.
-	SystemMemUsed	float64	`json:"systemMemUsed,omitzero" lsp:"nullable"`
+	SystemMemUsed float64 `json:"systemMemUsed,omitzero" lsp:"nullable"`
 
 	// Number of auto-import project buckets.
-	AutoImportProjectBucketCount	float64	`json:"autoImportProjectBucketCount,omitzero" lsp:"nullable"`
+	AutoImportProjectBucketCount float64 `json:"autoImportProjectBucketCount,omitzero" lsp:"nullable"`
 
 	// Number of auto-import node_modules buckets.
-	AutoImportNodeModulesBucketCount	float64	`json:"autoImportNodeModulesBucketCount,omitzero" lsp:"nullable"`
+	AutoImportNodeModulesBucketCount float64 `json:"autoImportNodeModulesBucketCount,omitzero" lsp:"nullable"`
 
 	// Unique packages across all node_modules buckets.
-	AutoImportUniquePackageCount	float64	`json:"autoImportUniquePackageCount,omitzero" lsp:"nullable"`
+	AutoImportUniquePackageCount float64 `json:"autoImportUniquePackageCount,omitzero" lsp:"nullable"`
 
 	// Total indexed exports from project files.
-	AutoImportProjectExportCount	float64	`json:"autoImportProjectExportCount,omitzero" lsp:"nullable"`
+	AutoImportProjectExportCount float64 `json:"autoImportProjectExportCount,omitzero" lsp:"nullable"`
 
 	// Total indexed exports from node_modules.
-	AutoImportNodeModulesExportCount	float64	`json:"autoImportNodeModulesExportCount,omitzero" lsp:"nullable"`
+	AutoImportNodeModulesExportCount float64 `json:"autoImportNodeModulesExportCount,omitzero" lsp:"nullable"`
 
 	// Total files tracked across project buckets.
-	AutoImportProjectFileCount	float64	`json:"autoImportProjectFileCount,omitzero" lsp:"nullable"`
+	AutoImportProjectFileCount float64 `json:"autoImportProjectFileCount,omitzero" lsp:"nullable"`
 
 	// Total files tracked across node_modules buckets.
-	AutoImportNodeModulesFileCount	float64	`json:"autoImportNodeModulesFileCount,omitzero" lsp:"nullable"`
+	AutoImportNodeModulesFileCount float64 `json:"autoImportNodeModulesFileCount,omitzero" lsp:"nullable"`
 
 	// Number of node_modules buckets with no package.json filter.
-	AutoImportNodeModulesUnfilteredBucketCount	float64	`json:"autoImportNodeModulesUnfilteredBucketCount,omitzero" lsp:"nullable"`
+	AutoImportNodeModulesUnfilteredBucketCount float64 `json:"autoImportNodeModulesUnfilteredBucketCount,omitzero" lsp:"nullable"`
 }
 
 // A ProjectInfoTelemetryEvent is sent once per project when it is first loaded.
 type ProjectInfoTelemetryEvent struct {
 	// The name of the telemetry event.
-	EventName	StringLiteralLanguageServerProjectInfo	`json:"eventName" lsp:"required"`
+	EventName StringLiteralLanguageServerProjectInfo `json:"eventName" lsp:"required"`
 
 	// Indicates this is a usage telemetry event.
-	TelemetryPurpose	StringLiteralUsage	`json:"telemetryPurpose" lsp:"required"`
+	TelemetryPurpose StringLiteralUsage `json:"telemetryPurpose" lsp:"required"`
 
 	// String properties for this telemetry event. Complex values (compilerOptions, fileStats) are JSON-stringified.
-	Properties	map[string]string	`json:"properties" lsp:"required"`
+	Properties map[string]string `json:"properties" lsp:"required"`
 
 	// Numeric measurements for this telemetry event.
-	Measurements	*ProjectInfoTelemetryMeasurements	`json:"measurements" lsp:"required"`
+	Measurements *ProjectInfoTelemetryMeasurements `json:"measurements" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*ProjectInfoTelemetryEvent)(nil)
@@ -9349,34 +9349,34 @@ func (s *ProjectInfoTelemetryEvent) UnmarshalJSONFrom(dec *json.Decoder) error {
 
 // Numeric measurements for ProjectInfoTelemetryEvent.
 type ProjectInfoTelemetryMeasurements struct {
-	JsFileCount	float64	`json:"jsFileCount,omitzero" lsp:"nullable"`
+	JsFileCount float64 `json:"jsFileCount,omitzero" lsp:"nullable"`
 
-	JsFileSize	float64	`json:"jsFileSize,omitzero" lsp:"nullable"`
+	JsFileSize float64 `json:"jsFileSize,omitzero" lsp:"nullable"`
 
-	JsxFileCount	float64	`json:"jsxFileCount,omitzero" lsp:"nullable"`
+	JsxFileCount float64 `json:"jsxFileCount,omitzero" lsp:"nullable"`
 
-	JsxFileSize	float64	`json:"jsxFileSize,omitzero" lsp:"nullable"`
+	JsxFileSize float64 `json:"jsxFileSize,omitzero" lsp:"nullable"`
 
-	TsFileCount	float64	`json:"tsFileCount,omitzero" lsp:"nullable"`
+	TsFileCount float64 `json:"tsFileCount,omitzero" lsp:"nullable"`
 
-	TsFileSize	float64	`json:"tsFileSize,omitzero" lsp:"nullable"`
+	TsFileSize float64 `json:"tsFileSize,omitzero" lsp:"nullable"`
 
-	TsxFileCount	float64	`json:"tsxFileCount,omitzero" lsp:"nullable"`
+	TsxFileCount float64 `json:"tsxFileCount,omitzero" lsp:"nullable"`
 
-	TsxFileSize	float64	`json:"tsxFileSize,omitzero" lsp:"nullable"`
+	TsxFileSize float64 `json:"tsxFileSize,omitzero" lsp:"nullable"`
 
-	DtsFileCount	float64	`json:"dtsFileCount,omitzero" lsp:"nullable"`
+	DtsFileCount float64 `json:"dtsFileCount,omitzero" lsp:"nullable"`
 
-	DtsFileSize	float64	`json:"dtsFileSize,omitzero" lsp:"nullable"`
+	DtsFileSize float64 `json:"dtsFileSize,omitzero" lsp:"nullable"`
 }
 
 // Represents a collection of document highlights from a single document, used in multi-document highlight responses.
 type MultiDocumentHighlight struct {
 	// The URI of the document containing the highlights.
-	Uri	DocumentUri	`json:"uri" lsp:"required"`
+	Uri DocumentUri `json:"uri" lsp:"required"`
 
 	// The highlights for the document.
-	Highlights	[]*DocumentHighlight	`json:"highlights" lsp:"required"`
+	Highlights []*DocumentHighlight `json:"highlights" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*MultiDocumentHighlight)(nil)
@@ -9388,13 +9388,13 @@ func (s *MultiDocumentHighlight) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Parameters for the custom/textDocument/multiDocumentHighlight request.
 type MultiDocumentHighlightParams struct {
 	// The text document.
-	TextDocument	TextDocumentIdentifier	`json:"textDocument" lsp:"required"`
+	TextDocument TextDocumentIdentifier `json:"textDocument" lsp:"required"`
 
 	// The position inside the text document.
-	Position	Position	`json:"position" lsp:"required"`
+	Position Position `json:"position" lsp:"required"`
 
 	// The list of file URIs to search for highlights across.
-	FilesToSearch	[]DocumentUri	`json:"filesToSearch" lsp:"required"`
+	FilesToSearch []DocumentUri `json:"filesToSearch" lsp:"required"`
 }
 
 func (s *MultiDocumentHighlightParams) TextDocumentURI() DocumentUri {
@@ -9414,19 +9414,19 @@ func (s *MultiDocumentHighlightParams) UnmarshalJSONFrom(dec *json.Decoder) erro
 // A classified text run with text and classification type, used for colorized display in VS.
 type VSClassifiedTextRun struct {
 	// The classification type name (e.g. 'keyword', 'class name', 'parameter name').
-	ClassificationTypeName	string	`json:"ClassificationTypeName" lsp:"required"`
+	ClassificationTypeName string `json:"ClassificationTypeName" lsp:"required"`
 
 	// The text content of this run.
-	Text	string	`json:"Text" lsp:"required"`
+	Text string `json:"Text" lsp:"required"`
 
 	// Optional marker tag type.
-	MarkerTagType	*string	`json:"MarkerTagType,omitzero"`
+	MarkerTagType *string `json:"MarkerTagType,omitzero"`
 
 	// The style of this text run.
-	Style	int32	`json:"Style,omitzero" lsp:"nullable"`
+	Style int32 `json:"Style,omitzero" lsp:"nullable"`
 
 	// VS type discriminator required by ObjectContentConverter for deserialization.
-	VSType	StringLiteralClassifiedTextRun	`json:"_vs_type" lsp:"required"`
+	VSType StringLiteralClassifiedTextRun `json:"_vs_type" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*VSClassifiedTextRun)(nil)
@@ -9438,10 +9438,10 @@ func (s *VSClassifiedTextRun) UnmarshalJSONFrom(dec *json.Decoder) error {
 // A classified text element containing an array of classified text runs, used for colorized labels in VS.
 type VSClassifiedTextElement struct {
 	// The classified text runs that make up this element.
-	Runs	[]*VSClassifiedTextRun	`json:"Runs" lsp:"required"`
+	Runs []*VSClassifiedTextRun `json:"Runs" lsp:"required"`
 
 	// VS type discriminator required by ObjectContentConverter for deserialization.
-	VSType	StringLiteralClassifiedTextElement	`json:"_vs_type" lsp:"required"`
+	VSType StringLiteralClassifiedTextElement `json:"_vs_type" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*VSClassifiedTextElement)(nil)
@@ -9453,13 +9453,13 @@ func (s *VSClassifiedTextElement) UnmarshalJSONFrom(dec *json.Decoder) error {
 // Identifies an image in a VS image catalog. Used to render symbol-kind icons (e.g. in hover tooltips).
 type VSImageId struct {
 	// The GUID of the image catalog containing this image.
-	Guid	string	`json:"Guid" lsp:"required"`
+	Guid string `json:"Guid" lsp:"required"`
 
 	// The numeric identifier of the image within its catalog.
-	Id	int32	`json:"Id" lsp:"required"`
+	Id int32 `json:"Id" lsp:"required"`
 
 	// VS type discriminator required by ObjectContentConverter for deserialization.
-	VSType	StringLiteralImageId	`json:"_vs_type" lsp:"required"`
+	VSType StringLiteralImageId `json:"_vs_type" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*VSImageId)(nil)
@@ -9471,10 +9471,10 @@ func (s *VSImageId) UnmarshalJSONFrom(dec *json.Decoder) error {
 // An image element (e.g. a symbol-kind icon) for use in VS rich content such as hover tooltips.
 type VSImageElement struct {
 	// The image to display.
-	ImageId	*VSImageId	`json:"ImageId" lsp:"required"`
+	ImageId *VSImageId `json:"ImageId" lsp:"required"`
 
 	// VS type discriminator required by ObjectContentConverter for deserialization.
-	VSType	StringLiteralImageElement	`json:"_vs_type" lsp:"required"`
+	VSType StringLiteralImageElement `json:"_vs_type" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*VSImageElement)(nil)
@@ -9486,13 +9486,13 @@ func (s *VSImageElement) UnmarshalJSONFrom(dec *json.Decoder) error {
 // A container element that groups other VS rich-content elements (images, classified text, or nested containers). Used to build the VS hover raw content that combines a symbol icon with colorized text.
 type VSContainerElement struct {
 	// Layout style for the child elements.
-	Style	VSContainerElementStyle	`json:"Style" lsp:"required"`
+	Style VSContainerElementStyle `json:"Style" lsp:"required"`
 
 	// The child elements contained within this container.
-	Elements	[]VSImageElementOrClassifiedTextElementOrContainerElement	`json:"Elements" lsp:"required"`
+	Elements []VSImageElementOrClassifiedTextElementOrContainerElement `json:"Elements" lsp:"required"`
 
 	// VS type discriminator required by ObjectContentConverter for deserialization.
-	VSType	StringLiteralContainerElement	`json:"_vs_type" lsp:"required"`
+	VSType StringLiteralContainerElement `json:"_vs_type" lsp:"required"`
 }
 
 var _ json.UnmarshalerFrom = (*VSContainerElement)(nil)
@@ -9535,34 +9535,34 @@ type CompletionItemDefaultsData struct{}
 type SemanticTokenType string
 
 const (
-	SemanticTokenTypeNamespace	SemanticTokenType	= "namespace"
+	SemanticTokenTypeNamespace SemanticTokenType = "namespace"
 	// Represents a generic type. Acts as a fallback for types which can't be mapped to
 	// a specific type like class or enum.
-	SemanticTokenTypeType		SemanticTokenType	= "type"
-	SemanticTokenTypeClass		SemanticTokenType	= "class"
-	SemanticTokenTypeEnum		SemanticTokenType	= "enum"
-	SemanticTokenTypeInterface	SemanticTokenType	= "interface"
-	SemanticTokenTypeStruct		SemanticTokenType	= "struct"
-	SemanticTokenTypeTypeParameter	SemanticTokenType	= "typeParameter"
-	SemanticTokenTypeParameter	SemanticTokenType	= "parameter"
-	SemanticTokenTypeVariable	SemanticTokenType	= "variable"
-	SemanticTokenTypeProperty	SemanticTokenType	= "property"
-	SemanticTokenTypeEnumMember	SemanticTokenType	= "enumMember"
-	SemanticTokenTypeEvent		SemanticTokenType	= "event"
-	SemanticTokenTypeFunction	SemanticTokenType	= "function"
-	SemanticTokenTypeMethod		SemanticTokenType	= "method"
-	SemanticTokenTypeMacro		SemanticTokenType	= "macro"
-	SemanticTokenTypeKeyword	SemanticTokenType	= "keyword"
-	SemanticTokenTypeModifier	SemanticTokenType	= "modifier"
-	SemanticTokenTypeComment	SemanticTokenType	= "comment"
-	SemanticTokenTypeString		SemanticTokenType	= "string"
-	SemanticTokenTypeNumber		SemanticTokenType	= "number"
-	SemanticTokenTypeRegexp		SemanticTokenType	= "regexp"
-	SemanticTokenTypeOperator	SemanticTokenType	= "operator"
+	SemanticTokenTypeType          SemanticTokenType = "type"
+	SemanticTokenTypeClass         SemanticTokenType = "class"
+	SemanticTokenTypeEnum          SemanticTokenType = "enum"
+	SemanticTokenTypeInterface     SemanticTokenType = "interface"
+	SemanticTokenTypeStruct        SemanticTokenType = "struct"
+	SemanticTokenTypeTypeParameter SemanticTokenType = "typeParameter"
+	SemanticTokenTypeParameter     SemanticTokenType = "parameter"
+	SemanticTokenTypeVariable      SemanticTokenType = "variable"
+	SemanticTokenTypeProperty      SemanticTokenType = "property"
+	SemanticTokenTypeEnumMember    SemanticTokenType = "enumMember"
+	SemanticTokenTypeEvent         SemanticTokenType = "event"
+	SemanticTokenTypeFunction      SemanticTokenType = "function"
+	SemanticTokenTypeMethod        SemanticTokenType = "method"
+	SemanticTokenTypeMacro         SemanticTokenType = "macro"
+	SemanticTokenTypeKeyword       SemanticTokenType = "keyword"
+	SemanticTokenTypeModifier      SemanticTokenType = "modifier"
+	SemanticTokenTypeComment       SemanticTokenType = "comment"
+	SemanticTokenTypeString        SemanticTokenType = "string"
+	SemanticTokenTypeNumber        SemanticTokenType = "number"
+	SemanticTokenTypeRegexp        SemanticTokenType = "regexp"
+	SemanticTokenTypeOperator      SemanticTokenType = "operator"
 	// Since: 3.17.0
-	SemanticTokenTypeDecorator	SemanticTokenType	= "decorator"
+	SemanticTokenTypeDecorator SemanticTokenType = "decorator"
 	// Since: 3.18.0
-	SemanticTokenTypeLabel	SemanticTokenType	= "label"
+	SemanticTokenTypeLabel SemanticTokenType = "label"
 )
 
 // A set of predefined token modifiers. This set is not fixed
@@ -9573,16 +9573,16 @@ const (
 type SemanticTokenModifier string
 
 const (
-	SemanticTokenModifierDeclaration	SemanticTokenModifier	= "declaration"
-	SemanticTokenModifierDefinition		SemanticTokenModifier	= "definition"
-	SemanticTokenModifierReadonly		SemanticTokenModifier	= "readonly"
-	SemanticTokenModifierStatic		SemanticTokenModifier	= "static"
-	SemanticTokenModifierDeprecated		SemanticTokenModifier	= "deprecated"
-	SemanticTokenModifierAbstract		SemanticTokenModifier	= "abstract"
-	SemanticTokenModifierAsync		SemanticTokenModifier	= "async"
-	SemanticTokenModifierModification	SemanticTokenModifier	= "modification"
-	SemanticTokenModifierDocumentation	SemanticTokenModifier	= "documentation"
-	SemanticTokenModifierDefaultLibrary	SemanticTokenModifier	= "defaultLibrary"
+	SemanticTokenModifierDeclaration    SemanticTokenModifier = "declaration"
+	SemanticTokenModifierDefinition     SemanticTokenModifier = "definition"
+	SemanticTokenModifierReadonly       SemanticTokenModifier = "readonly"
+	SemanticTokenModifierStatic         SemanticTokenModifier = "static"
+	SemanticTokenModifierDeprecated     SemanticTokenModifier = "deprecated"
+	SemanticTokenModifierAbstract       SemanticTokenModifier = "abstract"
+	SemanticTokenModifierAsync          SemanticTokenModifier = "async"
+	SemanticTokenModifierModification   SemanticTokenModifier = "modification"
+	SemanticTokenModifierDocumentation  SemanticTokenModifier = "documentation"
+	SemanticTokenModifierDefaultLibrary SemanticTokenModifier = "defaultLibrary"
 )
 
 // The document diagnostic report kinds.
@@ -9593,38 +9593,38 @@ type DocumentDiagnosticReportKind string
 const (
 	// A diagnostic report with a full
 	// set of problems.
-	DocumentDiagnosticReportKindFull	DocumentDiagnosticReportKind	= "full"
+	DocumentDiagnosticReportKindFull DocumentDiagnosticReportKind = "full"
 	// A report indicating that the last
 	// returned report is still accurate.
-	DocumentDiagnosticReportKindUnchanged	DocumentDiagnosticReportKind	= "unchanged"
+	DocumentDiagnosticReportKindUnchanged DocumentDiagnosticReportKind = "unchanged"
 )
 
 // Predefined error codes.
 type ErrorCode int32
 
 const (
-	ErrorCodeParseError	ErrorCode	= -32700
-	ErrorCodeInvalidRequest	ErrorCode	= -32600
-	ErrorCodeMethodNotFound	ErrorCode	= -32601
-	ErrorCodeInvalidParams	ErrorCode	= -32602
-	ErrorCodeInternalError	ErrorCode	= -32603
+	ErrorCodeParseError     ErrorCode = -32700
+	ErrorCodeInvalidRequest ErrorCode = -32600
+	ErrorCodeMethodNotFound ErrorCode = -32601
+	ErrorCodeInvalidParams  ErrorCode = -32602
+	ErrorCodeInternalError  ErrorCode = -32603
 	// Error code indicating that a server received a notification or
 	// request before the server has received the `initialize` request.
-	ErrorCodeServerNotInitialized	ErrorCode	= -32002
-	ErrorCodeUnknownErrorCode	ErrorCode	= -32001
+	ErrorCodeServerNotInitialized ErrorCode = -32002
+	ErrorCodeUnknownErrorCode     ErrorCode = -32001
 	// A request failed but it was syntactically correct, e.g the
 	// method name was known and the parameters were valid. The error
 	// message should contain human readable information about why
 	// the request failed.
 	//
 	// Since: 3.17.0
-	ErrorCodeRequestFailed	ErrorCode	= -32803
+	ErrorCodeRequestFailed ErrorCode = -32803
 	// The server cancelled the request. This error code should
 	// only be used for requests that explicitly support being
 	// server cancellable.
 	//
 	// Since: 3.17.0
-	ErrorCodeServerCancelled	ErrorCode	= -32802
+	ErrorCodeServerCancelled ErrorCode = -32802
 	// The server detected that the content of a document got
 	// modified outside normal conditions. A server should
 	// NOT send this error code if it detects a content change
@@ -9633,19 +9633,19 @@ const (
 	//
 	// If a client decides that a result is not of any use anymore
 	// the client should cancel the request.
-	ErrorCodeContentModified	ErrorCode	= -32801
+	ErrorCodeContentModified ErrorCode = -32801
 	// The client has canceled a request and a server has detected
 	// the cancel.
-	ErrorCodeRequestCancelled	ErrorCode	= -32800
+	ErrorCodeRequestCancelled ErrorCode = -32800
 )
 
 const _ErrorCode_name = "RequestFailedServerCancelledContentModifiedRequestCancelledParseErrorInternalErrorInvalidParamsMethodNotFoundInvalidRequestServerNotInitializedUnknownErrorCode"
 
 var (
-	_ErrorCode_index_0	= [...]uint16{0, 13, 28, 43, 59}
-	_ErrorCode_index_1	= [...]uint16{0, 10}
-	_ErrorCode_index_2	= [...]uint16{0, 13, 26, 40, 54}
-	_ErrorCode_index_3	= [...]uint16{0, 20, 36}
+	_ErrorCode_index_0 = [...]uint16{0, 13, 28, 43, 59}
+	_ErrorCode_index_1 = [...]uint16{0, 10}
+	_ErrorCode_index_2 = [...]uint16{0, 13, 26, 40, 54}
+	_ErrorCode_index_3 = [...]uint16{0, 20, 36}
 )
 
 func (e ErrorCode) String() string {
@@ -9675,43 +9675,43 @@ type FoldingRangeKind string
 
 const (
 	// Folding range for a comment
-	FoldingRangeKindComment	FoldingRangeKind	= "comment"
+	FoldingRangeKindComment FoldingRangeKind = "comment"
 	// Folding range for an import or include
-	FoldingRangeKindImports	FoldingRangeKind	= "imports"
+	FoldingRangeKindImports FoldingRangeKind = "imports"
 	// Folding range for a region (e.g. `#region`)
-	FoldingRangeKindRegion	FoldingRangeKind	= "region"
+	FoldingRangeKindRegion FoldingRangeKind = "region"
 )
 
 // A symbol kind.
 type SymbolKind uint32
 
 const (
-	SymbolKindFile		SymbolKind	= 1
-	SymbolKindModule	SymbolKind	= 2
-	SymbolKindNamespace	SymbolKind	= 3
-	SymbolKindPackage	SymbolKind	= 4
-	SymbolKindClass		SymbolKind	= 5
-	SymbolKindMethod	SymbolKind	= 6
-	SymbolKindProperty	SymbolKind	= 7
-	SymbolKindField		SymbolKind	= 8
-	SymbolKindConstructor	SymbolKind	= 9
-	SymbolKindEnum		SymbolKind	= 10
-	SymbolKindInterface	SymbolKind	= 11
-	SymbolKindFunction	SymbolKind	= 12
-	SymbolKindVariable	SymbolKind	= 13
-	SymbolKindConstant	SymbolKind	= 14
-	SymbolKindString	SymbolKind	= 15
-	SymbolKindNumber	SymbolKind	= 16
-	SymbolKindBoolean	SymbolKind	= 17
-	SymbolKindArray		SymbolKind	= 18
-	SymbolKindObject	SymbolKind	= 19
-	SymbolKindKey		SymbolKind	= 20
-	SymbolKindNull		SymbolKind	= 21
-	SymbolKindEnumMember	SymbolKind	= 22
-	SymbolKindStruct	SymbolKind	= 23
-	SymbolKindEvent		SymbolKind	= 24
-	SymbolKindOperator	SymbolKind	= 25
-	SymbolKindTypeParameter	SymbolKind	= 26
+	SymbolKindFile          SymbolKind = 1
+	SymbolKindModule        SymbolKind = 2
+	SymbolKindNamespace     SymbolKind = 3
+	SymbolKindPackage       SymbolKind = 4
+	SymbolKindClass         SymbolKind = 5
+	SymbolKindMethod        SymbolKind = 6
+	SymbolKindProperty      SymbolKind = 7
+	SymbolKindField         SymbolKind = 8
+	SymbolKindConstructor   SymbolKind = 9
+	SymbolKindEnum          SymbolKind = 10
+	SymbolKindInterface     SymbolKind = 11
+	SymbolKindFunction      SymbolKind = 12
+	SymbolKindVariable      SymbolKind = 13
+	SymbolKindConstant      SymbolKind = 14
+	SymbolKindString        SymbolKind = 15
+	SymbolKindNumber        SymbolKind = 16
+	SymbolKindBoolean       SymbolKind = 17
+	SymbolKindArray         SymbolKind = 18
+	SymbolKindObject        SymbolKind = 19
+	SymbolKindKey           SymbolKind = 20
+	SymbolKindNull          SymbolKind = 21
+	SymbolKindEnumMember    SymbolKind = 22
+	SymbolKindStruct        SymbolKind = 23
+	SymbolKindEvent         SymbolKind = 24
+	SymbolKindOperator      SymbolKind = 25
+	SymbolKindTypeParameter SymbolKind = 26
 )
 
 const _SymbolKind_name = "FileModuleNamespacePackageClassMethodPropertyFieldConstructorEnumInterfaceFunctionVariableConstantStringNumberBooleanArrayObjectKeyNullEnumMemberStructEventOperatorTypeParameter"
@@ -9755,15 +9755,15 @@ type UniquenessLevel string
 
 const (
 	// The moniker is only unique inside a document
-	UniquenessLevelDocument	UniquenessLevel	= "document"
+	UniquenessLevelDocument UniquenessLevel = "document"
 	// The moniker is unique inside a project for which a dump got created
-	UniquenessLevelProject	UniquenessLevel	= "project"
+	UniquenessLevelProject UniquenessLevel = "project"
 	// The moniker is unique inside the group to which a project belongs
-	UniquenessLevelGroup	UniquenessLevel	= "group"
+	UniquenessLevelGroup UniquenessLevel = "group"
 	// The moniker is unique inside the moniker scheme.
-	UniquenessLevelScheme	UniquenessLevel	= "scheme"
+	UniquenessLevelScheme UniquenessLevel = "scheme"
 	// The moniker is globally unique
-	UniquenessLevelGlobal	UniquenessLevel	= "global"
+	UniquenessLevelGlobal UniquenessLevel = "global"
 )
 
 // The moniker kind.
@@ -9773,12 +9773,12 @@ type MonikerKind string
 
 const (
 	// The moniker represent a symbol that is imported into a project
-	MonikerKindImport	MonikerKind	= "import"
+	MonikerKindImport MonikerKind = "import"
 	// The moniker represents a symbol that is exported from a project
-	MonikerKindExport	MonikerKind	= "export"
+	MonikerKindExport MonikerKind = "export"
 	// The moniker represents a symbol that is local to a project (e.g. a local
 	// variable of a function, a class not visible outside the project, ...)
-	MonikerKindLocal	MonikerKind	= "local"
+	MonikerKindLocal MonikerKind = "local"
 )
 
 // Inlay hint kinds.
@@ -9788,9 +9788,9 @@ type InlayHintKind uint32
 
 const (
 	// An inlay hint that for a type annotation.
-	InlayHintKindType	InlayHintKind	= 1
+	InlayHintKindType InlayHintKind = 1
 	// An inlay hint that is for a parameter.
-	InlayHintKindParameter	InlayHintKind	= 2
+	InlayHintKindParameter InlayHintKind = 2
 )
 
 const _InlayHintKind_name = "TypeParameter"
@@ -9810,17 +9810,17 @@ type MessageType uint32
 
 const (
 	// An error message.
-	MessageTypeError	MessageType	= 1
+	MessageTypeError MessageType = 1
 	// A warning message.
-	MessageTypeWarning	MessageType	= 2
+	MessageTypeWarning MessageType = 2
 	// An information message.
-	MessageTypeInfo	MessageType	= 3
+	MessageTypeInfo MessageType = 3
 	// A log message.
-	MessageTypeLog	MessageType	= 4
+	MessageTypeLog MessageType = 4
 	// A debug message.
 	//
 	// Since: 3.18.0
-	MessageTypeDebug	MessageType	= 5
+	MessageTypeDebug MessageType = 5
 )
 
 const _MessageType_name = "ErrorWarningInfoLogDebug"
@@ -9841,14 +9841,14 @@ type TextDocumentSyncKind uint32
 
 const (
 	// Documents should not be synced at all.
-	TextDocumentSyncKindNone	TextDocumentSyncKind	= 0
+	TextDocumentSyncKindNone TextDocumentSyncKind = 0
 	// Documents are synced by always sending the full content
 	// of the document.
-	TextDocumentSyncKindFull	TextDocumentSyncKind	= 1
+	TextDocumentSyncKindFull TextDocumentSyncKind = 1
 	// Documents are synced by sending the full content on open.
 	// After that only incremental updates to the document are
 	// send.
-	TextDocumentSyncKindIncremental	TextDocumentSyncKind	= 2
+	TextDocumentSyncKindIncremental TextDocumentSyncKind = 2
 )
 
 const _TextDocumentSyncKind_name = "NoneFullIncremental"
@@ -9869,11 +9869,11 @@ type TextDocumentSaveReason uint32
 const (
 	// Manually triggered, e.g. by the user pressing save, by starting debugging,
 	// or by an API call.
-	TextDocumentSaveReasonManual	TextDocumentSaveReason	= 1
+	TextDocumentSaveReasonManual TextDocumentSaveReason = 1
 	// Automatic after a delay.
-	TextDocumentSaveReasonAfterDelay	TextDocumentSaveReason	= 2
+	TextDocumentSaveReasonAfterDelay TextDocumentSaveReason = 2
 	// When the editor lost focus.
-	TextDocumentSaveReasonFocusOut	TextDocumentSaveReason	= 3
+	TextDocumentSaveReasonFocusOut TextDocumentSaveReason = 3
 )
 
 const _TextDocumentSaveReason_name = "ManualAfterDelayFocusOut"
@@ -9892,31 +9892,31 @@ func (e TextDocumentSaveReason) String() string {
 type CompletionItemKind uint32
 
 const (
-	CompletionItemKindText		CompletionItemKind	= 1
-	CompletionItemKindMethod	CompletionItemKind	= 2
-	CompletionItemKindFunction	CompletionItemKind	= 3
-	CompletionItemKindConstructor	CompletionItemKind	= 4
-	CompletionItemKindField		CompletionItemKind	= 5
-	CompletionItemKindVariable	CompletionItemKind	= 6
-	CompletionItemKindClass		CompletionItemKind	= 7
-	CompletionItemKindInterface	CompletionItemKind	= 8
-	CompletionItemKindModule	CompletionItemKind	= 9
-	CompletionItemKindProperty	CompletionItemKind	= 10
-	CompletionItemKindUnit		CompletionItemKind	= 11
-	CompletionItemKindValue		CompletionItemKind	= 12
-	CompletionItemKindEnum		CompletionItemKind	= 13
-	CompletionItemKindKeyword	CompletionItemKind	= 14
-	CompletionItemKindSnippet	CompletionItemKind	= 15
-	CompletionItemKindColor		CompletionItemKind	= 16
-	CompletionItemKindFile		CompletionItemKind	= 17
-	CompletionItemKindReference	CompletionItemKind	= 18
-	CompletionItemKindFolder	CompletionItemKind	= 19
-	CompletionItemKindEnumMember	CompletionItemKind	= 20
-	CompletionItemKindConstant	CompletionItemKind	= 21
-	CompletionItemKindStruct	CompletionItemKind	= 22
-	CompletionItemKindEvent		CompletionItemKind	= 23
-	CompletionItemKindOperator	CompletionItemKind	= 24
-	CompletionItemKindTypeParameter	CompletionItemKind	= 25
+	CompletionItemKindText          CompletionItemKind = 1
+	CompletionItemKindMethod        CompletionItemKind = 2
+	CompletionItemKindFunction      CompletionItemKind = 3
+	CompletionItemKindConstructor   CompletionItemKind = 4
+	CompletionItemKindField         CompletionItemKind = 5
+	CompletionItemKindVariable      CompletionItemKind = 6
+	CompletionItemKindClass         CompletionItemKind = 7
+	CompletionItemKindInterface     CompletionItemKind = 8
+	CompletionItemKindModule        CompletionItemKind = 9
+	CompletionItemKindProperty      CompletionItemKind = 10
+	CompletionItemKindUnit          CompletionItemKind = 11
+	CompletionItemKindValue         CompletionItemKind = 12
+	CompletionItemKindEnum          CompletionItemKind = 13
+	CompletionItemKindKeyword       CompletionItemKind = 14
+	CompletionItemKindSnippet       CompletionItemKind = 15
+	CompletionItemKindColor         CompletionItemKind = 16
+	CompletionItemKindFile          CompletionItemKind = 17
+	CompletionItemKindReference     CompletionItemKind = 18
+	CompletionItemKindFolder        CompletionItemKind = 19
+	CompletionItemKindEnumMember    CompletionItemKind = 20
+	CompletionItemKindConstant      CompletionItemKind = 21
+	CompletionItemKindStruct        CompletionItemKind = 22
+	CompletionItemKindEvent         CompletionItemKind = 23
+	CompletionItemKindOperator      CompletionItemKind = 24
+	CompletionItemKindTypeParameter CompletionItemKind = 25
 )
 
 const _CompletionItemKind_name = "TextMethodFunctionConstructorFieldVariableClassInterfaceModulePropertyUnitValueEnumKeywordSnippetColorFileReferenceFolderEnumMemberConstantStructEventOperatorTypeParameter"
@@ -9960,7 +9960,7 @@ type InsertTextFormat uint32
 
 const (
 	// The primary text to be inserted is treated as a plain string.
-	InsertTextFormatPlainText	InsertTextFormat	= 1
+	InsertTextFormatPlainText InsertTextFormat = 1
 	// The primary text to be inserted is treated as a snippet.
 	//
 	// A snippet can define tab stops and placeholders with `$1`, `$2`
@@ -9969,7 +9969,7 @@ const (
 	// that is typing in one will update others too.
 	//
 	// See also: https://microsoft.github.io/language-server-protocol/specifications/specification-current/#snippet_syntax
-	InsertTextFormatSnippet	InsertTextFormat	= 2
+	InsertTextFormatSnippet InsertTextFormat = 2
 )
 
 const _InsertTextFormat_name = "PlainTextSnippet"
@@ -9996,7 +9996,7 @@ const (
 	// inserted using the indentation defined in the string value.
 	// The client will not apply any kind of adjustments to the
 	// string.
-	InsertTextModeAsIs	InsertTextMode	= 1
+	InsertTextModeAsIs InsertTextMode = 1
 	// The editor adjusts leading whitespace of new lines so that
 	// they match the indentation up to the cursor of the line for
 	// which the item is accepted.
@@ -10004,7 +10004,7 @@ const (
 	// Consider a line like this: <2tabs><cursor><3tabs>foo. Accepting a
 	// multi line completion item is indented using 2 tabs and all
 	// following lines inserted will be indented using 2 tabs as well.
-	InsertTextModeAdjustIndentation	InsertTextMode	= 2
+	InsertTextModeAdjustIndentation InsertTextMode = 2
 )
 
 const _InsertTextMode_name = "asIsadjustIndentation"
@@ -10024,11 +10024,11 @@ type DocumentHighlightKind uint32
 
 const (
 	// A textual occurrence.
-	DocumentHighlightKindText	DocumentHighlightKind	= 1
+	DocumentHighlightKindText DocumentHighlightKind = 1
 	// Read-access of a symbol, like reading a variable.
-	DocumentHighlightKindRead	DocumentHighlightKind	= 2
+	DocumentHighlightKindRead DocumentHighlightKind = 2
 	// Write-access of a symbol, like writing to a variable.
-	DocumentHighlightKindWrite	DocumentHighlightKind	= 3
+	DocumentHighlightKindWrite DocumentHighlightKind = 3
 )
 
 const _DocumentHighlightKind_name = "TextReadWrite"
@@ -10048,11 +10048,11 @@ type CodeActionKind string
 
 const (
 	// Empty kind.
-	CodeActionKindEmpty	CodeActionKind	= ""
+	CodeActionKindEmpty CodeActionKind = ""
 	// Base kind for quickfix actions: 'quickfix'
-	CodeActionKindQuickFix	CodeActionKind	= "quickfix"
+	CodeActionKindQuickFix CodeActionKind = "quickfix"
 	// Base kind for refactoring actions: 'refactor'
-	CodeActionKindRefactor	CodeActionKind	= "refactor"
+	CodeActionKindRefactor CodeActionKind = "refactor"
 	// Base kind for refactoring extraction actions: 'refactor.extract'
 	//
 	// Example extract actions:
@@ -10062,7 +10062,7 @@ const (
 	// - Extract variable
 	// - Extract interface from class
 	// - ...
-	CodeActionKindRefactorExtract	CodeActionKind	= "refactor.extract"
+	CodeActionKindRefactorExtract CodeActionKind = "refactor.extract"
 	// Base kind for refactoring inline actions: 'refactor.inline'
 	//
 	// Example inline actions:
@@ -10071,7 +10071,7 @@ const (
 	// - Inline variable
 	// - Inline constant
 	// - ...
-	CodeActionKindRefactorInline	CodeActionKind	= "refactor.inline"
+	CodeActionKindRefactorInline CodeActionKind = "refactor.inline"
 	// Base kind for refactoring move actions: `refactor.move`
 	//
 	// Example move actions:
@@ -10082,7 +10082,7 @@ const (
 	// - ...
 	//
 	// Since: 3.18.0
-	CodeActionKindRefactorMove	CodeActionKind	= "refactor.move"
+	CodeActionKindRefactorMove CodeActionKind = "refactor.move"
 	// Base kind for refactoring rewrite actions: 'refactor.rewrite'
 	//
 	// Example rewrite actions:
@@ -10093,20 +10093,20 @@ const (
 	// - Make method static
 	// - Move method to base class
 	// - ...
-	CodeActionKindRefactorRewrite	CodeActionKind	= "refactor.rewrite"
+	CodeActionKindRefactorRewrite CodeActionKind = "refactor.rewrite"
 	// Base kind for source actions: `source`
 	//
 	// Source code actions apply to the entire file.
-	CodeActionKindSource	CodeActionKind	= "source"
+	CodeActionKindSource CodeActionKind = "source"
 	// Base kind for an organize imports source action: `source.organizeImports`
-	CodeActionKindSourceOrganizeImports	CodeActionKind	= "source.organizeImports"
+	CodeActionKindSourceOrganizeImports CodeActionKind = "source.organizeImports"
 	// Base kind for auto-fix source actions: `source.fixAll`.
 	//
 	// Fix all actions automatically fix errors that have a clear fix that do not require user input.
 	// They should not suppress errors or perform unsafe fixes such as generating new types or classes.
 	//
 	// Since: 3.15.0
-	CodeActionKindSourceFixAll	CodeActionKind	= "source.fixAll"
+	CodeActionKindSourceFixAll CodeActionKind = "source.fixAll"
 )
 
 // Code action tags are extra annotations that tweak the behavior of a code action.
@@ -10135,11 +10135,11 @@ type TraceValue string
 
 const (
 	// Turn tracing off.
-	TraceValueOff	TraceValue	= "off"
+	TraceValueOff TraceValue = "off"
 	// Trace messages only.
-	TraceValueMessages	TraceValue	= "messages"
+	TraceValueMessages TraceValue = "messages"
 	// Verbose message tracing.
-	TraceValueVerbose	TraceValue	= "verbose"
+	TraceValueVerbose TraceValue = "verbose"
 )
 
 // Describes the content type that a client supports in various
@@ -10151,9 +10151,9 @@ type MarkupKind string
 
 const (
 	// Plain text is supported as a content format
-	MarkupKindPlainText	MarkupKind	= "plaintext"
+	MarkupKindPlainText MarkupKind = "plaintext"
 	// Markdown is supported as a content format
-	MarkupKindMarkdown	MarkupKind	= "markdown"
+	MarkupKindMarkdown MarkupKind = "markdown"
 )
 
 // Predefined Language kinds
@@ -10162,71 +10162,71 @@ const (
 type LanguageKind string
 
 const (
-	LanguageKindABAP		LanguageKind	= "abap"
-	LanguageKindWindowsBat		LanguageKind	= "bat"
-	LanguageKindBibTeX		LanguageKind	= "bibtex"
-	LanguageKindClojure		LanguageKind	= "clojure"
-	LanguageKindCoffeescript	LanguageKind	= "coffeescript"
-	LanguageKindC			LanguageKind	= "c"
-	LanguageKindCPP			LanguageKind	= "cpp"
-	LanguageKindCSharp		LanguageKind	= "csharp"
-	LanguageKindCSS			LanguageKind	= "css"
+	LanguageKindABAP         LanguageKind = "abap"
+	LanguageKindWindowsBat   LanguageKind = "bat"
+	LanguageKindBibTeX       LanguageKind = "bibtex"
+	LanguageKindClojure      LanguageKind = "clojure"
+	LanguageKindCoffeescript LanguageKind = "coffeescript"
+	LanguageKindC            LanguageKind = "c"
+	LanguageKindCPP          LanguageKind = "cpp"
+	LanguageKindCSharp       LanguageKind = "csharp"
+	LanguageKindCSS          LanguageKind = "css"
 	// Since: 3.18.0
-	LanguageKindD	LanguageKind	= "d"
+	LanguageKindD LanguageKind = "d"
 	// Since: 3.18.0
-	LanguageKindDelphi		LanguageKind	= "pascal"
-	LanguageKindDiff		LanguageKind	= "diff"
-	LanguageKindDart		LanguageKind	= "dart"
-	LanguageKindDockerfile		LanguageKind	= "dockerfile"
-	LanguageKindElixir		LanguageKind	= "elixir"
-	LanguageKindErlang		LanguageKind	= "erlang"
-	LanguageKindFSharp		LanguageKind	= "fsharp"
-	LanguageKindGitCommit		LanguageKind	= "git-commit"
-	LanguageKindGitRebase		LanguageKind	= "git-rebase"
-	LanguageKindGo			LanguageKind	= "go"
-	LanguageKindGroovy		LanguageKind	= "groovy"
-	LanguageKindHandlebars		LanguageKind	= "handlebars"
-	LanguageKindHaskell		LanguageKind	= "haskell"
-	LanguageKindHTML		LanguageKind	= "html"
-	LanguageKindIni			LanguageKind	= "ini"
-	LanguageKindJava		LanguageKind	= "java"
-	LanguageKindJavaScript		LanguageKind	= "javascript"
-	LanguageKindJavaScriptReact	LanguageKind	= "javascriptreact"
-	LanguageKindJSON		LanguageKind	= "json"
-	LanguageKindLaTeX		LanguageKind	= "latex"
-	LanguageKindLess		LanguageKind	= "less"
-	LanguageKindLua			LanguageKind	= "lua"
-	LanguageKindMakefile		LanguageKind	= "makefile"
-	LanguageKindMarkdown		LanguageKind	= "markdown"
-	LanguageKindObjectiveC		LanguageKind	= "objective-c"
-	LanguageKindObjectiveCPP	LanguageKind	= "objective-cpp"
+	LanguageKindDelphi          LanguageKind = "pascal"
+	LanguageKindDiff            LanguageKind = "diff"
+	LanguageKindDart            LanguageKind = "dart"
+	LanguageKindDockerfile      LanguageKind = "dockerfile"
+	LanguageKindElixir          LanguageKind = "elixir"
+	LanguageKindErlang          LanguageKind = "erlang"
+	LanguageKindFSharp          LanguageKind = "fsharp"
+	LanguageKindGitCommit       LanguageKind = "git-commit"
+	LanguageKindGitRebase       LanguageKind = "git-rebase"
+	LanguageKindGo              LanguageKind = "go"
+	LanguageKindGroovy          LanguageKind = "groovy"
+	LanguageKindHandlebars      LanguageKind = "handlebars"
+	LanguageKindHaskell         LanguageKind = "haskell"
+	LanguageKindHTML            LanguageKind = "html"
+	LanguageKindIni             LanguageKind = "ini"
+	LanguageKindJava            LanguageKind = "java"
+	LanguageKindJavaScript      LanguageKind = "javascript"
+	LanguageKindJavaScriptReact LanguageKind = "javascriptreact"
+	LanguageKindJSON            LanguageKind = "json"
+	LanguageKindLaTeX           LanguageKind = "latex"
+	LanguageKindLess            LanguageKind = "less"
+	LanguageKindLua             LanguageKind = "lua"
+	LanguageKindMakefile        LanguageKind = "makefile"
+	LanguageKindMarkdown        LanguageKind = "markdown"
+	LanguageKindObjectiveC      LanguageKind = "objective-c"
+	LanguageKindObjectiveCPP    LanguageKind = "objective-cpp"
 	// Since: 3.18.0
-	LanguageKindPascal		LanguageKind	= "pascal"
-	LanguageKindPerl		LanguageKind	= "perl"
-	LanguageKindPerl6		LanguageKind	= "perl6"
-	LanguageKindPHP			LanguageKind	= "php"
-	LanguageKindPlaintext		LanguageKind	= "plaintext"
-	LanguageKindPowershell		LanguageKind	= "powershell"
-	LanguageKindPug			LanguageKind	= "jade"
-	LanguageKindPython		LanguageKind	= "python"
-	LanguageKindR			LanguageKind	= "r"
-	LanguageKindRazor		LanguageKind	= "razor"
-	LanguageKindRuby		LanguageKind	= "ruby"
-	LanguageKindRust		LanguageKind	= "rust"
-	LanguageKindSCSS		LanguageKind	= "scss"
-	LanguageKindSASS		LanguageKind	= "sass"
-	LanguageKindScala		LanguageKind	= "scala"
-	LanguageKindShaderLab		LanguageKind	= "shaderlab"
-	LanguageKindShellScript		LanguageKind	= "shellscript"
-	LanguageKindSQL			LanguageKind	= "sql"
-	LanguageKindSwift		LanguageKind	= "swift"
-	LanguageKindTypeScript		LanguageKind	= "typescript"
-	LanguageKindTypeScriptReact	LanguageKind	= "typescriptreact"
-	LanguageKindTeX			LanguageKind	= "tex"
-	LanguageKindVisualBasic		LanguageKind	= "vb"
-	LanguageKindXML			LanguageKind	= "xml"
-	LanguageKindXSL			LanguageKind	= "xsl"
-	LanguageKindYAML		LanguageKind	= "yaml"
+	LanguageKindPascal          LanguageKind = "pascal"
+	LanguageKindPerl            LanguageKind = "perl"
+	LanguageKindPerl6           LanguageKind = "perl6"
+	LanguageKindPHP             LanguageKind = "php"
+	LanguageKindPlaintext       LanguageKind = "plaintext"
+	LanguageKindPowershell      LanguageKind = "powershell"
+	LanguageKindPug             LanguageKind = "jade"
+	LanguageKindPython          LanguageKind = "python"
+	LanguageKindR               LanguageKind = "r"
+	LanguageKindRazor           LanguageKind = "razor"
+	LanguageKindRuby            LanguageKind = "ruby"
+	LanguageKindRust            LanguageKind = "rust"
+	LanguageKindSCSS            LanguageKind = "scss"
+	LanguageKindSASS            LanguageKind = "sass"
+	LanguageKindScala           LanguageKind = "scala"
+	LanguageKindShaderLab       LanguageKind = "shaderlab"
+	LanguageKindShellScript     LanguageKind = "shellscript"
+	LanguageKindSQL             LanguageKind = "sql"
+	LanguageKindSwift           LanguageKind = "swift"
+	LanguageKindTypeScript      LanguageKind = "typescript"
+	LanguageKindTypeScriptReact LanguageKind = "typescriptreact"
+	LanguageKindTeX             LanguageKind = "tex"
+	LanguageKindVisualBasic     LanguageKind = "vb"
+	LanguageKindXML             LanguageKind = "xml"
+	LanguageKindXSL             LanguageKind = "xsl"
+	LanguageKindYAML            LanguageKind = "yaml"
 )
 
 // Describes how an provider was triggered.
@@ -10236,9 +10236,9 @@ type InlineCompletionTriggerKind uint32
 
 const (
 	// Completion was triggered explicitly by a user gesture.
-	InlineCompletionTriggerKindInvoked	InlineCompletionTriggerKind	= 1
+	InlineCompletionTriggerKindInvoked InlineCompletionTriggerKind = 1
 	// Completion was triggered automatically while editing.
-	InlineCompletionTriggerKindAutomatic	InlineCompletionTriggerKind	= 2
+	InlineCompletionTriggerKindAutomatic InlineCompletionTriggerKind = 2
 )
 
 const _InlineCompletionTriggerKind_name = "InvokedAutomatic"
@@ -10260,18 +10260,18 @@ type PositionEncodingKind string
 
 const (
 	// Character offsets count UTF-8 code units (e.g. bytes).
-	PositionEncodingKindUTF8	PositionEncodingKind	= "utf-8"
+	PositionEncodingKindUTF8 PositionEncodingKind = "utf-8"
 	// Character offsets count UTF-16 code units.
 	//
 	// This is the default and must always be supported
 	// by servers
-	PositionEncodingKindUTF16	PositionEncodingKind	= "utf-16"
+	PositionEncodingKindUTF16 PositionEncodingKind = "utf-16"
 	// Character offsets count UTF-32 code units.
 	//
 	// Implementation note: these are the same as Unicode codepoints,
 	// so this `PositionEncodingKind` may also be used for an
 	// encoding-agnostic representation of character offsets.
-	PositionEncodingKindUTF32	PositionEncodingKind	= "utf-32"
+	PositionEncodingKindUTF32 PositionEncodingKind = "utf-32"
 )
 
 // The file event type
@@ -10279,11 +10279,11 @@ type FileChangeType uint32
 
 const (
 	// The file got created.
-	FileChangeTypeCreated	FileChangeType	= 1
+	FileChangeTypeCreated FileChangeType = 1
 	// The file got changed.
-	FileChangeTypeChanged	FileChangeType	= 2
+	FileChangeTypeChanged FileChangeType = 2
 	// The file got deleted.
-	FileChangeTypeDeleted	FileChangeType	= 3
+	FileChangeTypeDeleted FileChangeType = 3
 )
 
 const _FileChangeType_name = "CreatedChangedDeleted"
@@ -10302,11 +10302,11 @@ type WatchKind uint32
 
 const (
 	// Interested in create events.
-	WatchKindCreate	WatchKind	= 1
+	WatchKindCreate WatchKind = 1
 	// Interested in change events
-	WatchKindChange	WatchKind	= 2
+	WatchKindChange WatchKind = 2
 	// Interested in delete events
-	WatchKindDelete	WatchKind	= 4
+	WatchKindDelete WatchKind = 4
 )
 
 const _WatchKind_name = "CreateChangeDelete"
@@ -10338,13 +10338,13 @@ type DiagnosticSeverity uint32
 
 const (
 	// Reports an error.
-	DiagnosticSeverityError	DiagnosticSeverity	= 1
+	DiagnosticSeverityError DiagnosticSeverity = 1
 	// Reports a warning.
-	DiagnosticSeverityWarning	DiagnosticSeverity	= 2
+	DiagnosticSeverityWarning DiagnosticSeverity = 2
 	// Reports an information.
-	DiagnosticSeverityInformation	DiagnosticSeverity	= 3
+	DiagnosticSeverityInformation DiagnosticSeverity = 3
 	// Reports a hint.
-	DiagnosticSeverityHint	DiagnosticSeverity	= 4
+	DiagnosticSeverityHint DiagnosticSeverity = 4
 )
 
 const _DiagnosticSeverity_name = "ErrorWarningInformationHint"
@@ -10369,11 +10369,11 @@ const (
 	//
 	// Clients are allowed to render diagnostics with this tag faded out instead of having
 	// an error squiggle.
-	DiagnosticTagUnnecessary	DiagnosticTag	= 1
+	DiagnosticTagUnnecessary DiagnosticTag = 1
 	// Deprecated or obsolete code.
 	//
 	// Clients are allowed to rendered diagnostics with this tag strike through.
-	DiagnosticTagDeprecated	DiagnosticTag	= 2
+	DiagnosticTagDeprecated DiagnosticTag = 2
 )
 
 const _DiagnosticTag_name = "UnnecessaryDeprecated"
@@ -10394,12 +10394,12 @@ type CompletionTriggerKind uint32
 const (
 	// Completion was triggered by typing an identifier (24x7 code
 	// complete), manual invocation (e.g Ctrl+Space) or via API.
-	CompletionTriggerKindInvoked	CompletionTriggerKind	= 1
+	CompletionTriggerKindInvoked CompletionTriggerKind = 1
 	// Completion was triggered by a trigger character specified by
 	// the `triggerCharacters` properties of the `CompletionRegistrationOptions`.
-	CompletionTriggerKindTriggerCharacter	CompletionTriggerKind	= 2
+	CompletionTriggerKindTriggerCharacter CompletionTriggerKind = 2
 	// Completion was re-triggered as current completion list is incomplete
-	CompletionTriggerKindTriggerForIncompleteCompletions	CompletionTriggerKind	= 3
+	CompletionTriggerKindTriggerForIncompleteCompletions CompletionTriggerKind = 3
 )
 
 const _CompletionTriggerKind_name = "InvokedTriggerCharacterTriggerForIncompleteCompletions"
@@ -10423,12 +10423,12 @@ type ApplyKind uint32
 const (
 	// The value from the individual item (if provided and not `null`) will be
 	// used instead of the default.
-	ApplyKindReplace	ApplyKind	= 1
+	ApplyKindReplace ApplyKind = 1
 	// The value from the item will be merged with the default.
 	//
 	// The specific rules for mergeing values are defined against each field
 	// that supports merging.
-	ApplyKindMerge	ApplyKind	= 2
+	ApplyKindMerge ApplyKind = 2
 )
 
 const _ApplyKind_name = "ReplaceMerge"
@@ -10450,11 +10450,11 @@ type SignatureHelpTriggerKind uint32
 
 const (
 	// Signature help was invoked manually by the user or by a command.
-	SignatureHelpTriggerKindInvoked	SignatureHelpTriggerKind	= 1
+	SignatureHelpTriggerKindInvoked SignatureHelpTriggerKind = 1
 	// Signature help was triggered by a trigger character.
-	SignatureHelpTriggerKindTriggerCharacter	SignatureHelpTriggerKind	= 2
+	SignatureHelpTriggerKindTriggerCharacter SignatureHelpTriggerKind = 2
 	// Signature help was triggered by the cursor moving or by the document content changing.
-	SignatureHelpTriggerKindContentChange	SignatureHelpTriggerKind	= 3
+	SignatureHelpTriggerKindContentChange SignatureHelpTriggerKind = 3
 )
 
 const _SignatureHelpTriggerKind_name = "InvokedTriggerCharacterContentChange"
@@ -10476,12 +10476,12 @@ type CodeActionTriggerKind uint32
 
 const (
 	// Code actions were explicitly requested by the user or by an extension.
-	CodeActionTriggerKindInvoked	CodeActionTriggerKind	= 1
+	CodeActionTriggerKindInvoked CodeActionTriggerKind = 1
 	// Code actions were requested automatically.
 	//
 	// This typically happens when current selection in a file changes, but can
 	// also be triggered when file content changes.
-	CodeActionTriggerKindAutomatic	CodeActionTriggerKind	= 2
+	CodeActionTriggerKindAutomatic CodeActionTriggerKind = 2
 )
 
 const _CodeActionTriggerKind_name = "InvokedAutomatic"
@@ -10504,20 +10504,20 @@ type FileOperationPatternKind string
 
 const (
 	// The pattern matches a file only.
-	FileOperationPatternKindFile	FileOperationPatternKind	= "file"
+	FileOperationPatternKindFile FileOperationPatternKind = "file"
 	// The pattern matches a folder only.
-	FileOperationPatternKindFolder	FileOperationPatternKind	= "folder"
+	FileOperationPatternKindFolder FileOperationPatternKind = "folder"
 )
 
 type ResourceOperationKind string
 
 const (
 	// Supports creating new files and folders.
-	ResourceOperationKindCreate	ResourceOperationKind	= "create"
+	ResourceOperationKindCreate ResourceOperationKind = "create"
 	// Supports renaming existing files and folders.
-	ResourceOperationKindRename	ResourceOperationKind	= "rename"
+	ResourceOperationKindRename ResourceOperationKind = "rename"
 	// Supports deleting existing files and folders.
-	ResourceOperationKindDelete	ResourceOperationKind	= "delete"
+	ResourceOperationKindDelete ResourceOperationKind = "delete"
 )
 
 type FailureHandlingKind string
@@ -10525,17 +10525,17 @@ type FailureHandlingKind string
 const (
 	// Applying the workspace change is simply aborted if one of the changes provided
 	// fails. All operations executed before the failing operation stay executed.
-	FailureHandlingKindAbort	FailureHandlingKind	= "abort"
+	FailureHandlingKindAbort FailureHandlingKind = "abort"
 	// All operations are executed transactional. That means they either all
 	// succeed or no changes at all are applied to the workspace.
-	FailureHandlingKindTransactional	FailureHandlingKind	= "transactional"
+	FailureHandlingKindTransactional FailureHandlingKind = "transactional"
 	// If the workspace edit contains only textual file changes they are executed transactional.
 	// If resource changes (create, rename or delete file) are part of the change the failure
 	// handling strategy is abort.
-	FailureHandlingKindTextOnlyTransactional	FailureHandlingKind	= "textOnlyTransactional"
+	FailureHandlingKindTextOnlyTransactional FailureHandlingKind = "textOnlyTransactional"
 	// The client tries to undo the operations already executed. But there is no
 	// guarantee that this is succeeding.
-	FailureHandlingKindUndo	FailureHandlingKind	= "undo"
+	FailureHandlingKindUndo FailureHandlingKind = "undo"
 )
 
 type PrepareSupportDefaultBehavior uint32
@@ -10569,9 +10569,9 @@ type VSContainerElementStyle int32
 
 const (
 	// Child elements are laid out inline, wrapping as needed (e.g. an icon next to a signature line).
-	VSContainerElementStyleWrapped	VSContainerElementStyle	= 0
+	VSContainerElementStyleWrapped VSContainerElementStyle = 0
 	// Child elements are stacked vertically, each on its own line (e.g. a signature line followed by documentation).
-	VSContainerElementStyleStacked	VSContainerElementStyle	= 1
+	VSContainerElementStyleStacked VSContainerElementStyle = 1
 )
 
 const _VSContainerElementStyle_name = "WrappedStacked"
@@ -10591,17 +10591,17 @@ type LogVerbosity int32
 
 const (
 	// All logging disabled.
-	LogVerbosityOff	LogVerbosity	= 0
+	LogVerbosityOff LogVerbosity = 0
 	// Most verbose; includes LSP request/response traces.
-	LogVerbosityTrace	LogVerbosity	= 1
+	LogVerbosityTrace LogVerbosity = 1
 	// Verbose server logs.
-	LogVerbosityDebug	LogVerbosity	= 2
+	LogVerbosityDebug LogVerbosity = 2
 	// Normal server logs.
-	LogVerbosityInfo	LogVerbosity	= 3
+	LogVerbosityInfo LogVerbosity = 3
 	// Warnings only.
-	LogVerbosityWarning	LogVerbosity	= 4
+	LogVerbosityWarning LogVerbosity = 4
 	// Errors only.
-	LogVerbosityError	LogVerbosity	= 5
+	LogVerbosityError LogVerbosity = 5
 )
 
 const _LogVerbosity_name = "OffTraceDebugInfoWarningError"
@@ -10621,11 +10621,11 @@ type DiagnosticFlakeLogLevel int32
 
 const (
 	// All flake logging disabled.
-	DiagnosticFlakeLogLevelOff	DiagnosticFlakeLogLevel	= 0
+	DiagnosticFlakeLogLevelOff DiagnosticFlakeLogLevel = 0
 	// Log flaky diagnostics to the error log.
-	DiagnosticFlakeLogLevelLog	DiagnosticFlakeLogLevel	= 1
+	DiagnosticFlakeLogLevelLog DiagnosticFlakeLogLevel = 1
 	// Panic on flaky diagnostics.
-	DiagnosticFlakeLogLevelPanic	DiagnosticFlakeLogLevel	= 2
+	DiagnosticFlakeLogLevelPanic DiagnosticFlakeLogLevel = 2
 )
 
 const _DiagnosticFlakeLogLevel_name = "OffLogPanic"
@@ -10643,24 +10643,24 @@ func (e DiagnosticFlakeLogLevel) String() string {
 type VSReferenceKind int32
 
 const (
-	VSReferenceKindInactive		VSReferenceKind	= 0
-	VSReferenceKindComment		VSReferenceKind	= 1
-	VSReferenceKindString		VSReferenceKind	= 2
-	VSReferenceKindRead		VSReferenceKind	= 3
-	VSReferenceKindWrite		VSReferenceKind	= 4
-	VSReferenceKindReference	VSReferenceKind	= 5
-	VSReferenceKindName		VSReferenceKind	= 6
-	VSReferenceKindQualified	VSReferenceKind	= 7
-	VSReferenceKindTypeArgument	VSReferenceKind	= 8
-	VSReferenceKindTypeConstraint	VSReferenceKind	= 9
-	VSReferenceKindBaseType		VSReferenceKind	= 10
-	VSReferenceKindConstructor	VSReferenceKind	= 11
-	VSReferenceKindDestructor	VSReferenceKind	= 12
-	VSReferenceKindImport		VSReferenceKind	= 13
-	VSReferenceKindDeclaration	VSReferenceKind	= 14
-	VSReferenceKindAddressOf	VSReferenceKind	= 15
-	VSReferenceKindNotReference	VSReferenceKind	= 16
-	VSReferenceKindUnknown		VSReferenceKind	= 17
+	VSReferenceKindInactive       VSReferenceKind = 0
+	VSReferenceKindComment        VSReferenceKind = 1
+	VSReferenceKindString         VSReferenceKind = 2
+	VSReferenceKindRead           VSReferenceKind = 3
+	VSReferenceKindWrite          VSReferenceKind = 4
+	VSReferenceKindReference      VSReferenceKind = 5
+	VSReferenceKindName           VSReferenceKind = 6
+	VSReferenceKindQualified      VSReferenceKind = 7
+	VSReferenceKindTypeArgument   VSReferenceKind = 8
+	VSReferenceKindTypeConstraint VSReferenceKind = 9
+	VSReferenceKindBaseType       VSReferenceKind = 10
+	VSReferenceKindConstructor    VSReferenceKind = 11
+	VSReferenceKindDestructor     VSReferenceKind = 12
+	VSReferenceKindImport         VSReferenceKind = 13
+	VSReferenceKindDeclaration    VSReferenceKind = 14
+	VSReferenceKindAddressOf      VSReferenceKind = 15
+	VSReferenceKindNotReference   VSReferenceKind = 16
+	VSReferenceKindUnknown        VSReferenceKind = 17
 )
 
 const _VSReferenceKind_name = "InactiveCommentStringReadWriteReferenceNameQualifiedTypeArgumentTypeConstraintBaseTypeConstructorDestructorImportDeclarationAddressOfNotReferenceUnknown"
@@ -10678,23 +10678,23 @@ func (e VSReferenceKind) String() string {
 type CodeLensKind string
 
 const (
-	CodeLensKindReferences		CodeLensKind	= "references"
-	CodeLensKindImplementations	CodeLensKind	= "implementations"
+	CodeLensKindReferences      CodeLensKind = "references"
+	CodeLensKindImplementations CodeLensKind = "implementations"
 )
 
 type AutoImportFixKind int32
 
 const (
 	// Augment an existing namespace import.
-	AutoImportFixKindUseNamespace	AutoImportFixKind	= 0
+	AutoImportFixKindUseNamespace AutoImportFixKind = 0
 	// Add a JSDoc-only type import.
-	AutoImportFixKindJsdocTypeImport	AutoImportFixKind	= 1
+	AutoImportFixKindJsdocTypeImport AutoImportFixKind = 1
 	// Insert into an existing import declaration.
-	AutoImportFixKindAddToExisting	AutoImportFixKind	= 2
+	AutoImportFixKindAddToExisting AutoImportFixKind = 2
 	// Create a fresh import statement.
-	AutoImportFixKindAddNew	AutoImportFixKind	= 3
+	AutoImportFixKindAddNew AutoImportFixKind = 3
 	// Promote a type-only import when necessary.
-	AutoImportFixKindPromoteTypeOnly	AutoImportFixKind	= 4
+	AutoImportFixKindPromoteTypeOnly AutoImportFixKind = 4
 )
 
 const _AutoImportFixKind_name = "UseNamespaceJsdocTypeImportAddToExistingAddNewPromoteTypeOnly"
@@ -10713,13 +10713,13 @@ type ImportKind int32
 
 const (
 	// Adds a named import.
-	ImportKindNamed	ImportKind	= 0
+	ImportKindNamed ImportKind = 0
 	// Adds a default import.
-	ImportKindDefault	ImportKind	= 1
+	ImportKindDefault ImportKind = 1
 	// Adds a namespace import.
-	ImportKindNamespace	ImportKind	= 2
+	ImportKindNamespace ImportKind = 2
 	// Adds a CommonJS import assignment.
-	ImportKindCommonJS	ImportKind	= 3
+	ImportKindCommonJS ImportKind = 3
 )
 
 const _ImportKind_name = "NamedDefaultNamespaceCommonJS"
@@ -10738,18 +10738,18 @@ type AddAsTypeOnly int32
 
 const (
 	// Import may be marked type-only if needed.
-	AddAsTypeOnlyAllowed	AddAsTypeOnly	= 1
+	AddAsTypeOnlyAllowed AddAsTypeOnly = 1
 	// Import must be marked type-only.
-	AddAsTypeOnlyRequired	AddAsTypeOnly	= 2
+	AddAsTypeOnlyRequired AddAsTypeOnly = 2
 	// Import cannot be marked type-only.
-	AddAsTypeOnlyNotAllowed	AddAsTypeOnly	= 4
+	AddAsTypeOnlyNotAllowed AddAsTypeOnly = 4
 )
 
 const _AddAsTypeOnly_name = "AllowedRequiredNotAllowed"
 
 var (
-	_AddAsTypeOnly_index_0	= [...]uint16{0, 7, 15}
-	_AddAsTypeOnly_index_1	= [...]uint16{0, 10}
+	_AddAsTypeOnly_index_0 = [...]uint16{0, 7, 15}
+	_AddAsTypeOnly_index_1 = [...]uint16{0, 10}
 )
 
 func (e AddAsTypeOnly) String() string {
@@ -10769,43 +10769,43 @@ type ClassificationTypeName string
 
 const (
 	// Language keyword (e.g., function, const, class).
-	ClassificationTypeNameKeyword	ClassificationTypeName	= "keyword"
+	ClassificationTypeNameKeyword ClassificationTypeName = "keyword"
 	// Punctuation characters (e.g., parentheses, commas, semicolons).
-	ClassificationTypeNamePunctuation	ClassificationTypeName	= "punctuation"
+	ClassificationTypeNamePunctuation ClassificationTypeName = "punctuation"
 	// Operators (e.g., =, +, ?).
-	ClassificationTypeNameOperator	ClassificationTypeName	= "operator"
+	ClassificationTypeNameOperator ClassificationTypeName = "operator"
 	// Whitespace including spaces and line breaks.
-	ClassificationTypeNameWhiteSpace	ClassificationTypeName	= "whitespace"
+	ClassificationTypeNameWhiteSpace ClassificationTypeName = "whitespace"
 	// Plain text with no special classification.
-	ClassificationTypeNameText	ClassificationTypeName	= "text"
+	ClassificationTypeNameText ClassificationTypeName = "text"
 	// String and literal values.
-	ClassificationTypeNameString	ClassificationTypeName	= "string"
+	ClassificationTypeNameString ClassificationTypeName = "string"
 	// Numeric literal values.
-	ClassificationTypeNameNumber	ClassificationTypeName	= "number"
+	ClassificationTypeNameNumber ClassificationTypeName = "number"
 	// Comment text.
-	ClassificationTypeNameComment	ClassificationTypeName	= "comment"
+	ClassificationTypeNameComment ClassificationTypeName = "comment"
 	// Class names.
-	ClassificationTypeNameClassName	ClassificationTypeName	= "class name"
+	ClassificationTypeNameClassName ClassificationTypeName = "class name"
 	// Interface names.
-	ClassificationTypeNameInterfaceName	ClassificationTypeName	= "interface name"
+	ClassificationTypeNameInterfaceName ClassificationTypeName = "interface name"
 	// Enum names.
-	ClassificationTypeNameEnumName	ClassificationTypeName	= "enum name"
+	ClassificationTypeNameEnumName ClassificationTypeName = "enum name"
 	// Module/namespace names.
-	ClassificationTypeNameModuleName	ClassificationTypeName	= "module name"
+	ClassificationTypeNameModuleName ClassificationTypeName = "module name"
 	// Method and function names.
-	ClassificationTypeNameMethodName	ClassificationTypeName	= "method name"
+	ClassificationTypeNameMethodName ClassificationTypeName = "method name"
 	// Parameter names.
-	ClassificationTypeNameParameterName	ClassificationTypeName	= "parameter name"
+	ClassificationTypeNameParameterName ClassificationTypeName = "parameter name"
 	// Property and accessor names.
-	ClassificationTypeNamePropertyName	ClassificationTypeName	= "property name"
+	ClassificationTypeNamePropertyName ClassificationTypeName = "property name"
 	// Field names (e.g., enum members).
-	ClassificationTypeNameFieldName	ClassificationTypeName	= "field name"
+	ClassificationTypeNameFieldName ClassificationTypeName = "field name"
 	// Local variable names.
-	ClassificationTypeNameLocalName	ClassificationTypeName	= "local name"
+	ClassificationTypeNameLocalName ClassificationTypeName = "local name"
 	// Type parameter names.
-	ClassificationTypeNameTypeParameterName	ClassificationTypeName	= "type parameter name"
+	ClassificationTypeNameTypeParameterName ClassificationTypeName = "type parameter name"
 	// General identifiers (e.g., type aliases, imports).
-	ClassificationTypeNameIdentifier	ClassificationTypeName	= "identifier"
+	ClassificationTypeNameIdentifier ClassificationTypeName = "identifier"
 )
 
 // Methods
@@ -10813,13 +10813,13 @@ const (
 	// A request to resolve the implementation locations of a symbol at a given text
 	// document position. The request's parameter is of type TextDocumentPositionParams
 	// the response is of type Definition or a Thenable that resolves to such.
-	MethodTextDocumentImplementation	Method	= "textDocument/implementation"
+	MethodTextDocumentImplementation Method = "textDocument/implementation"
 	// A request to resolve the type definition locations of a symbol at a given text
 	// document position. The request's parameter is of type TextDocumentPositionParams
 	// the response is of type Definition or a Thenable that resolves to such.
-	MethodTextDocumentTypeDefinition	Method	= "textDocument/typeDefinition"
+	MethodTextDocumentTypeDefinition Method = "textDocument/typeDefinition"
 	// The `workspace/workspaceFolders` is sent from the server to the client to fetch the open workspace folders.
-	MethodWorkspaceWorkspaceFolders	Method	= "workspace/workspaceFolders"
+	MethodWorkspaceWorkspaceFolders Method = "workspace/workspaceFolders"
 	// The 'workspace/configuration' request is sent from the server to the client to fetch a certain
 	// configuration setting.
 	//
@@ -10827,71 +10827,71 @@ const (
 	// event. If the server still needs to react to configuration changes (since the server caches the
 	// result of `workspace/configuration` requests) the server should register for an empty configuration
 	// change event and empty the cache if such an event is received.
-	MethodWorkspaceConfiguration	Method	= "workspace/configuration"
+	MethodWorkspaceConfiguration Method = "workspace/configuration"
 	// A request to list all color symbols found in a given text document. The request's
 	// parameter is of type DocumentColorParams the
 	// response is of type ColorInformation[] or a Thenable
 	// that resolves to such.
-	MethodTextDocumentDocumentColor	Method	= "textDocument/documentColor"
+	MethodTextDocumentDocumentColor Method = "textDocument/documentColor"
 	// A request to list all presentation for a color. The request's
 	// parameter is of type ColorPresentationParams the
 	// response is of type ColorPresentation[] or a Thenable
 	// that resolves to such.
-	MethodTextDocumentColorPresentation	Method	= "textDocument/colorPresentation"
+	MethodTextDocumentColorPresentation Method = "textDocument/colorPresentation"
 	// A request to provide folding ranges in a document. The request's
 	// parameter is of type FoldingRangeParams, the
 	// response is of type FoldingRangeList or a Thenable
 	// that resolves to such.
-	MethodTextDocumentFoldingRange	Method	= "textDocument/foldingRange"
+	MethodTextDocumentFoldingRange Method = "textDocument/foldingRange"
 	// A request to refresh the folding ranges in a document.
 	//
 	// Since: 3.18.0
-	MethodWorkspaceFoldingRangeRefresh	Method	= "workspace/foldingRange/refresh"
+	MethodWorkspaceFoldingRangeRefresh Method = "workspace/foldingRange/refresh"
 	// A request to resolve the type definition locations of a symbol at a given text
 	// document position. The request's parameter is of type TextDocumentPositionParams
 	// the response is of type Declaration or a typed array of DeclarationLink
 	// or a Thenable that resolves to such.
-	MethodTextDocumentDeclaration	Method	= "textDocument/declaration"
+	MethodTextDocumentDeclaration Method = "textDocument/declaration"
 	// A request to provide selection ranges in a document. The request's
 	// parameter is of type SelectionRangeParams, the
 	// response is of type SelectionRange[] or a Thenable
 	// that resolves to such.
-	MethodTextDocumentSelectionRange	Method	= "textDocument/selectionRange"
+	MethodTextDocumentSelectionRange Method = "textDocument/selectionRange"
 	// The `window/workDoneProgress/create` request is sent from the server to the client to initiate progress
 	// reporting from the server.
-	MethodWindowWorkDoneProgressCreate	Method	= "window/workDoneProgress/create"
+	MethodWindowWorkDoneProgressCreate Method = "window/workDoneProgress/create"
 	// A request to result a `CallHierarchyItem` in a document at a given position.
 	// Can be used as an input to an incoming or outgoing call hierarchy.
 	//
 	// Since: 3.16.0
-	MethodTextDocumentPrepareCallHierarchy	Method	= "textDocument/prepareCallHierarchy"
+	MethodTextDocumentPrepareCallHierarchy Method = "textDocument/prepareCallHierarchy"
 	// A request to resolve the incoming calls for a given `CallHierarchyItem`.
 	//
 	// Since: 3.16.0
-	MethodCallHierarchyIncomingCalls	Method	= "callHierarchy/incomingCalls"
+	MethodCallHierarchyIncomingCalls Method = "callHierarchy/incomingCalls"
 	// A request to resolve the outgoing calls for a given `CallHierarchyItem`.
 	//
 	// Since: 3.16.0
-	MethodCallHierarchyOutgoingCalls	Method	= "callHierarchy/outgoingCalls"
+	MethodCallHierarchyOutgoingCalls Method = "callHierarchy/outgoingCalls"
 	// Since: 3.16.0
-	MethodTextDocumentSemanticTokensFull	Method	= "textDocument/semanticTokens/full"
+	MethodTextDocumentSemanticTokensFull Method = "textDocument/semanticTokens/full"
 	// Since: 3.16.0
-	MethodTextDocumentSemanticTokensFullDelta	Method	= "textDocument/semanticTokens/full/delta"
+	MethodTextDocumentSemanticTokensFullDelta Method = "textDocument/semanticTokens/full/delta"
 	// Since: 3.16.0
-	MethodTextDocumentSemanticTokensRange	Method	= "textDocument/semanticTokens/range"
+	MethodTextDocumentSemanticTokensRange Method = "textDocument/semanticTokens/range"
 	// Since: 3.16.0
-	MethodWorkspaceSemanticTokensRefresh	Method	= "workspace/semanticTokens/refresh"
+	MethodWorkspaceSemanticTokensRefresh Method = "workspace/semanticTokens/refresh"
 	// A request to show a document. This request might open an
 	// external program depending on the value of the URI to open.
 	// For example a request to open `https://code.visualstudio.com/`
 	// will very likely open the URI in a WEB browser.
 	//
 	// Since: 3.16.0
-	MethodWindowShowDocument	Method	= "window/showDocument"
+	MethodWindowShowDocument Method = "window/showDocument"
 	// A request to provide ranges that can be edited together.
 	//
 	// Since: 3.16.0
-	MethodTextDocumentLinkedEditingRange	Method	= "textDocument/linkedEditingRange"
+	MethodTextDocumentLinkedEditingRange Method = "textDocument/linkedEditingRange"
 	// The will create files request is sent from the client to the server before files are actually
 	// created as long as the creation is triggered from within the client.
 	//
@@ -10900,111 +10900,111 @@ const (
 	// to be created.
 	//
 	// Since: 3.16.0
-	MethodWorkspaceWillCreateFiles	Method	= "workspace/willCreateFiles"
+	MethodWorkspaceWillCreateFiles Method = "workspace/willCreateFiles"
 	// The will rename files request is sent from the client to the server before files are actually
 	// renamed as long as the rename is triggered from within the client.
 	//
 	// Since: 3.16.0
-	MethodWorkspaceWillRenameFiles	Method	= "workspace/willRenameFiles"
+	MethodWorkspaceWillRenameFiles Method = "workspace/willRenameFiles"
 	// The did delete files notification is sent from the client to the server when
 	// files were deleted from within the client.
 	//
 	// Since: 3.16.0
-	MethodWorkspaceWillDeleteFiles	Method	= "workspace/willDeleteFiles"
+	MethodWorkspaceWillDeleteFiles Method = "workspace/willDeleteFiles"
 	// A request to get the moniker of a symbol at a given text document position.
 	// The request parameter is of type TextDocumentPositionParams.
 	// The response is of type Moniker[] or `null`.
-	MethodTextDocumentMoniker	Method	= "textDocument/moniker"
+	MethodTextDocumentMoniker Method = "textDocument/moniker"
 	// A request to result a `TypeHierarchyItem` in a document at a given position.
 	// Can be used as an input to a subtypes or supertypes type hierarchy.
 	//
 	// Since: 3.17.0
-	MethodTextDocumentPrepareTypeHierarchy	Method	= "textDocument/prepareTypeHierarchy"
+	MethodTextDocumentPrepareTypeHierarchy Method = "textDocument/prepareTypeHierarchy"
 	// A request to resolve the supertypes for a given `TypeHierarchyItem`.
 	//
 	// Since: 3.17.0
-	MethodTypeHierarchySupertypes	Method	= "typeHierarchy/supertypes"
+	MethodTypeHierarchySupertypes Method = "typeHierarchy/supertypes"
 	// A request to resolve the subtypes for a given `TypeHierarchyItem`.
 	//
 	// Since: 3.17.0
-	MethodTypeHierarchySubtypes	Method	= "typeHierarchy/subtypes"
+	MethodTypeHierarchySubtypes Method = "typeHierarchy/subtypes"
 	// A request to provide inline values in a document. The request's parameter is of
 	// type InlineValueParams, the response is of type
 	// InlineValue[] or a Thenable that resolves to such.
 	//
 	// Since: 3.17.0
-	MethodTextDocumentInlineValue	Method	= "textDocument/inlineValue"
+	MethodTextDocumentInlineValue Method = "textDocument/inlineValue"
 	// Since: 3.17.0
-	MethodWorkspaceInlineValueRefresh	Method	= "workspace/inlineValue/refresh"
+	MethodWorkspaceInlineValueRefresh Method = "workspace/inlineValue/refresh"
 	// A request to provide inlay hints in a document. The request's parameter is of
 	// type InlayHintsParams, the response is of type
 	// InlayHint[] or a Thenable that resolves to such.
 	//
 	// Since: 3.17.0
-	MethodTextDocumentInlayHint	Method	= "textDocument/inlayHint"
+	MethodTextDocumentInlayHint Method = "textDocument/inlayHint"
 	// A request to resolve additional properties for an inlay hint.
 	// The request's parameter is of type InlayHint, the response is
 	// of type InlayHint or a Thenable that resolves to such.
 	//
 	// Since: 3.17.0
-	MethodInlayHintResolve	Method	= "inlayHint/resolve"
+	MethodInlayHintResolve Method = "inlayHint/resolve"
 	// Since: 3.17.0
-	MethodWorkspaceInlayHintRefresh	Method	= "workspace/inlayHint/refresh"
+	MethodWorkspaceInlayHintRefresh Method = "workspace/inlayHint/refresh"
 	// The document diagnostic request definition.
 	//
 	// Since: 3.17.0
-	MethodTextDocumentDiagnostic	Method	= "textDocument/diagnostic"
+	MethodTextDocumentDiagnostic Method = "textDocument/diagnostic"
 	// The workspace diagnostic request definition.
 	//
 	// Since: 3.17.0
-	MethodWorkspaceDiagnostic	Method	= "workspace/diagnostic"
+	MethodWorkspaceDiagnostic Method = "workspace/diagnostic"
 	// The diagnostic refresh request definition.
 	//
 	// Since: 3.17.0
-	MethodWorkspaceDiagnosticRefresh	Method	= "workspace/diagnostic/refresh"
+	MethodWorkspaceDiagnosticRefresh Method = "workspace/diagnostic/refresh"
 	// A request to provide inline completions in a document. The request's parameter is of
 	// type InlineCompletionParams, the response is of type
 	// InlineCompletion[] or a Thenable that resolves to such.
 	//
 	// Since: 3.18.0
-	MethodTextDocumentInlineCompletion	Method	= "textDocument/inlineCompletion"
+	MethodTextDocumentInlineCompletion Method = "textDocument/inlineCompletion"
 	// The `workspace/textDocumentContent` request is sent from the client to the
 	// server to request the content of a text document.
 	//
 	// Since: 3.18.0
-	MethodWorkspaceTextDocumentContent	Method	= "workspace/textDocumentContent"
+	MethodWorkspaceTextDocumentContent Method = "workspace/textDocumentContent"
 	// The `workspace/textDocumentContent` request is sent from the server to the client to refresh
 	// the content of a specific text document.
 	//
 	// Since: 3.18.0
-	MethodWorkspaceTextDocumentContentRefresh	Method	= "workspace/textDocumentContent/refresh"
+	MethodWorkspaceTextDocumentContentRefresh Method = "workspace/textDocumentContent/refresh"
 	// The `client/registerCapability` request is sent from the server to the client to register a new capability
 	// handler on the client side.
-	MethodClientRegisterCapability	Method	= "client/registerCapability"
+	MethodClientRegisterCapability Method = "client/registerCapability"
 	// The `client/unregisterCapability` request is sent from the server to the client to unregister a previously registered capability
 	// handler on the client side.
-	MethodClientUnregisterCapability	Method	= "client/unregisterCapability"
+	MethodClientUnregisterCapability Method = "client/unregisterCapability"
 	// The initialize request is sent from the client to the server.
 	// It is sent once as the request after starting up the server.
 	// The requests parameter is of type InitializeParams
 	// the response if of type InitializeResult of a Thenable that
 	// resolves to such.
-	MethodInitialize	Method	= "initialize"
+	MethodInitialize Method = "initialize"
 	// A shutdown request is sent from the client to the server.
 	// It is sent once when the client decides to shutdown the
 	// server. The only notification that is sent after a shutdown request
 	// is the exit event.
-	MethodShutdown	Method	= "shutdown"
+	MethodShutdown Method = "shutdown"
 	// The show message request is sent from the server to the client to show a message
 	// and a set of options actions to the user.
-	MethodWindowShowMessageRequest	Method	= "window/showMessageRequest"
+	MethodWindowShowMessageRequest Method = "window/showMessageRequest"
 	// A document will save request is sent from the client to the server before
 	// the document is actually saved. The request can return an array of TextEdits
 	// which will be applied to the text document before it is saved. Please note that
 	// clients might drop results if computing the text edits took too long or if a
 	// server constantly fails on this request. This is done to keep the save fast and
 	// reliable.
-	MethodTextDocumentWillSaveWaitUntil	Method	= "textDocument/willSaveWaitUntil"
+	MethodTextDocumentWillSaveWaitUntil Method = "textDocument/willSaveWaitUntil"
 	// Request to request completion at a given text document position. The request's
 	// parameter is of type TextDocumentPosition the response
 	// is of type CompletionItem[] or CompletionList
@@ -11014,42 +11014,42 @@ const (
 	// and `documentation` properties to the `completionItem/resolve`
 	// request. However, properties that are needed for the initial sorting and filtering, like `sortText`,
 	// `filterText`, `insertText`, and `textEdit`, must not be changed during resolve.
-	MethodTextDocumentCompletion	Method	= "textDocument/completion"
+	MethodTextDocumentCompletion Method = "textDocument/completion"
 	// Request to resolve additional information for a given completion item.The request's
 	// parameter is of type CompletionItem the response
 	// is of type CompletionItem or a Thenable that resolves to such.
-	MethodCompletionItemResolve	Method	= "completionItem/resolve"
+	MethodCompletionItemResolve Method = "completionItem/resolve"
 	// Request to request hover information at a given text document position. The request's
 	// parameter is of type TextDocumentPosition the response is of
 	// type Hover or a Thenable that resolves to such.
-	MethodTextDocumentHover		Method	= "textDocument/hover"
-	MethodTextDocumentSignatureHelp	Method	= "textDocument/signatureHelp"
+	MethodTextDocumentHover         Method = "textDocument/hover"
+	MethodTextDocumentSignatureHelp Method = "textDocument/signatureHelp"
 	// A request to resolve the definition location of a symbol at a given text
 	// document position. The request's parameter is of type TextDocumentPosition
 	// the response is of either type Definition or a typed array of
 	// DefinitionLink or a Thenable that resolves to such.
-	MethodTextDocumentDefinition	Method	= "textDocument/definition"
+	MethodTextDocumentDefinition Method = "textDocument/definition"
 	// A request to resolve project-wide references for the symbol denoted
 	// by the given text document position. The request's parameter is of
 	// type ReferenceParams the response is of type
 	// Location[] or a Thenable that resolves to such.
-	MethodTextDocumentReferences	Method	= "textDocument/references"
+	MethodTextDocumentReferences Method = "textDocument/references"
 	// Request to resolve a DocumentHighlight for a given
 	// text document position. The request's parameter is of type TextDocumentPosition
 	// the request response is an array of type DocumentHighlight
 	// or a Thenable that resolves to such.
-	MethodTextDocumentDocumentHighlight	Method	= "textDocument/documentHighlight"
+	MethodTextDocumentDocumentHighlight Method = "textDocument/documentHighlight"
 	// A request to list all symbols found in a given text document. The request's
 	// parameter is of type TextDocumentIdentifier the
 	// response is of type SymbolInformation[] or a Thenable
 	// that resolves to such.
-	MethodTextDocumentDocumentSymbol	Method	= "textDocument/documentSymbol"
+	MethodTextDocumentDocumentSymbol Method = "textDocument/documentSymbol"
 	// A request to provide commands for the given text document and range.
-	MethodTextDocumentCodeAction	Method	= "textDocument/codeAction"
+	MethodTextDocumentCodeAction Method = "textDocument/codeAction"
 	// Request to resolve additional information for a given code action.The request's
 	// parameter is of type CodeAction the response
 	// is of type CodeAction or a Thenable that resolves to such.
-	MethodCodeActionResolve	Method	= "codeAction/resolve"
+	MethodCodeActionResolve Method = "codeAction/resolve"
 	// A request to list project-wide symbols matching the query string given
 	// by the WorkspaceSymbolParams. The response is
 	// of type SymbolInformation[] or a Thenable that
@@ -11058,112 +11058,112 @@ const (
 	// Since: 3.17.0 - support for WorkspaceSymbol in the returned data. Clients
 	//  need to advertise support for WorkspaceSymbols via the client capability
 	//  `workspace.symbol.resolveSupport`.
-	MethodWorkspaceSymbol	Method	= "workspace/symbol"
+	MethodWorkspaceSymbol Method = "workspace/symbol"
 	// A request to resolve the range inside the workspace
 	// symbol's location.
 	//
 	// Since: 3.17.0
-	MethodWorkspaceSymbolResolve	Method	= "workspaceSymbol/resolve"
+	MethodWorkspaceSymbolResolve Method = "workspaceSymbol/resolve"
 	// A request to provide code lens for the given text document.
-	MethodTextDocumentCodeLens	Method	= "textDocument/codeLens"
+	MethodTextDocumentCodeLens Method = "textDocument/codeLens"
 	// A request to resolve a command for a given code lens.
-	MethodCodeLensResolve	Method	= "codeLens/resolve"
+	MethodCodeLensResolve Method = "codeLens/resolve"
 	// A request to refresh all code actions
 	//
 	// Since: 3.16.0
-	MethodWorkspaceCodeLensRefresh	Method	= "workspace/codeLens/refresh"
+	MethodWorkspaceCodeLensRefresh Method = "workspace/codeLens/refresh"
 	// A request to provide document links
-	MethodTextDocumentDocumentLink	Method	= "textDocument/documentLink"
+	MethodTextDocumentDocumentLink Method = "textDocument/documentLink"
 	// Request to resolve additional information for a given document link. The request's
 	// parameter is of type DocumentLink the response
 	// is of type DocumentLink or a Thenable that resolves to such.
-	MethodDocumentLinkResolve	Method	= "documentLink/resolve"
+	MethodDocumentLinkResolve Method = "documentLink/resolve"
 	// A request to format a whole document.
-	MethodTextDocumentFormatting	Method	= "textDocument/formatting"
+	MethodTextDocumentFormatting Method = "textDocument/formatting"
 	// A request to format a range in a document.
-	MethodTextDocumentRangeFormatting	Method	= "textDocument/rangeFormatting"
+	MethodTextDocumentRangeFormatting Method = "textDocument/rangeFormatting"
 	// A request to format ranges in a document.
 	//
 	// Since: 3.18.0
-	MethodTextDocumentRangesFormatting	Method	= "textDocument/rangesFormatting"
+	MethodTextDocumentRangesFormatting Method = "textDocument/rangesFormatting"
 	// A request to format a document on type.
-	MethodTextDocumentOnTypeFormatting	Method	= "textDocument/onTypeFormatting"
+	MethodTextDocumentOnTypeFormatting Method = "textDocument/onTypeFormatting"
 	// A request to rename a symbol.
-	MethodTextDocumentRename	Method	= "textDocument/rename"
+	MethodTextDocumentRename Method = "textDocument/rename"
 	// A request to test and perform the setup necessary for a rename.
 	//
 	// Since: 3.16 - support for default behavior
-	MethodTextDocumentPrepareRename	Method	= "textDocument/prepareRename"
+	MethodTextDocumentPrepareRename Method = "textDocument/prepareRename"
 	// A request send from the client to the server to execute a command. The request might return
 	// a workspace edit which the client will apply to the workspace.
-	MethodWorkspaceExecuteCommand	Method	= "workspace/executeCommand"
+	MethodWorkspaceExecuteCommand Method = "workspace/executeCommand"
 	// A request sent from the server to the client to modified certain resources.
-	MethodWorkspaceApplyEdit	Method	= "workspace/applyEdit"
+	MethodWorkspaceApplyEdit Method = "workspace/applyEdit"
 	// Triggers garbage collection in the language server.
-	MethodCustomRunGC	Method	= "custom/runGC"
+	MethodCustomRunGC Method = "custom/runGC"
 	// Saves a heap profile to the specified directory.
-	MethodCustomSaveHeapProfile	Method	= "custom/saveHeapProfile"
+	MethodCustomSaveHeapProfile Method = "custom/saveHeapProfile"
 	// Saves an allocation profile to the specified directory.
-	MethodCustomSaveAllocProfile	Method	= "custom/saveAllocProfile"
+	MethodCustomSaveAllocProfile Method = "custom/saveAllocProfile"
 	// Starts CPU profiling, writing to the specified directory when stopped.
-	MethodCustomStartCPUProfile	Method	= "custom/startCPUProfile"
+	MethodCustomStartCPUProfile Method = "custom/startCPUProfile"
 	// Stops CPU profiling and saves the profile.
-	MethodCustomStopCPUProfile	Method	= "custom/stopCPUProfile"
+	MethodCustomStopCPUProfile Method = "custom/stopCPUProfile"
 	// Custom request to initialize an API session.
-	MethodCustomInitializeAPISession	Method	= "custom/initializeAPISession"
+	MethodCustomInitializeAPISession Method = "custom/initializeAPISession"
 	// Returns project information (e.g. the tsconfig.json path) for a given text document.
-	MethodCustomProjectInfo	Method	= "custom/projectInfo"
+	MethodCustomProjectInfo Method = "custom/projectInfo"
 	// Replaces extension content mapper contributions and discovers configured mappers for matching open documents.
-	MethodCustomSetContentMapperContributions	Method	= "custom/setContentMapperContributions"
+	MethodCustomSetContentMapperContributions Method = "custom/setContentMapperContributions"
 	// Request to get source definitions for a position.
-	MethodCustomTextDocumentSourceDefinition	Method	= "custom/textDocument/sourceDefinition"
+	MethodCustomTextDocumentSourceDefinition Method = "custom/textDocument/sourceDefinition"
 	// Request to get document highlights across multiple files.
-	MethodCustomTextDocumentMultiDocumentHighlight	Method	= "custom/textDocument/multiDocumentHighlight"
+	MethodCustomTextDocumentMultiDocumentHighlight Method = "custom/textDocument/multiDocumentHighlight"
 	// Request for auto-insert when a trigger character is typed (VS-specific).
-	MethodTextDocumentVSOnAutoInsert	Method	= "textDocument/_vs_onAutoInsert"
+	MethodTextDocumentVSOnAutoInsert Method = "textDocument/_vs_onAutoInsert"
 	// VS-specific request for Find All References with grouped reference items.
-	MethodTextDocumentVSReferences	Method	= "textDocument/_vs_references"
+	MethodTextDocumentVSReferences Method = "textDocument/_vs_references"
 	// The `workspace/didChangeWorkspaceFolders` notification is sent from the client to the server when the workspace
 	// folder configuration changes.
-	MethodWorkspaceDidChangeWorkspaceFolders	Method	= "workspace/didChangeWorkspaceFolders"
+	MethodWorkspaceDidChangeWorkspaceFolders Method = "workspace/didChangeWorkspaceFolders"
 	// The `window/workDoneProgress/cancel` notification is sent from the client to the server to cancel a progress
 	// initiated on the server side.
-	MethodWindowWorkDoneProgressCancel	Method	= "window/workDoneProgress/cancel"
+	MethodWindowWorkDoneProgressCancel Method = "window/workDoneProgress/cancel"
 	// The did create files notification is sent from the client to the server when
 	// files were created from within the client.
 	//
 	// Since: 3.16.0
-	MethodWorkspaceDidCreateFiles	Method	= "workspace/didCreateFiles"
+	MethodWorkspaceDidCreateFiles Method = "workspace/didCreateFiles"
 	// The did rename files notification is sent from the client to the server when
 	// files were renamed from within the client.
 	//
 	// Since: 3.16.0
-	MethodWorkspaceDidRenameFiles	Method	= "workspace/didRenameFiles"
+	MethodWorkspaceDidRenameFiles Method = "workspace/didRenameFiles"
 	// The will delete files request is sent from the client to the server before files are actually
 	// deleted as long as the deletion is triggered from within the client.
 	//
 	// Since: 3.16.0
-	MethodWorkspaceDidDeleteFiles	Method	= "workspace/didDeleteFiles"
+	MethodWorkspaceDidDeleteFiles Method = "workspace/didDeleteFiles"
 	// The initialized notification is sent from the client to the
 	// server after the client is fully initialized and the server
 	// is allowed to send requests from the server to the client.
-	MethodInitialized	Method	= "initialized"
+	MethodInitialized Method = "initialized"
 	// The exit event is sent from the client to the server to
 	// ask the server to exit its process.
-	MethodExit	Method	= "exit"
+	MethodExit Method = "exit"
 	// The configuration change notification is sent from the client to the server
 	// when the client's configuration has changed. The notification contains
 	// the changed configuration as defined by the language client.
-	MethodWorkspaceDidChangeConfiguration	Method	= "workspace/didChangeConfiguration"
+	MethodWorkspaceDidChangeConfiguration Method = "workspace/didChangeConfiguration"
 	// The show message notification is sent from a server to a client to ask
 	// the client to display a particular message in the user interface.
-	MethodWindowShowMessage	Method	= "window/showMessage"
+	MethodWindowShowMessage Method = "window/showMessage"
 	// The log message notification is sent from the server to the client to ask
 	// the client to log a particular message.
-	MethodWindowLogMessage	Method	= "window/logMessage"
+	MethodWindowLogMessage Method = "window/logMessage"
 	// The telemetry event notification is sent from the server to the client to ask
 	// the client to log telemetry data.
-	MethodTelemetryEvent	Method	= "telemetry/event"
+	MethodTelemetryEvent Method = "telemetry/event"
 	// The document open notification is sent from the client to the server to signal
 	// newly opened text documents. The document's truth is now managed by the client
 	// and the server must not try to read the document's truth using the document's
@@ -11172,10 +11172,10 @@ const (
 	// be sent more than once without a corresponding close notification send before.
 	// This means open and close notification must be balanced and the max open count
 	// is one.
-	MethodTextDocumentDidOpen	Method	= "textDocument/didOpen"
+	MethodTextDocumentDidOpen Method = "textDocument/didOpen"
 	// The document change notification is sent from the client to the server to signal
 	// changes to a text document.
-	MethodTextDocumentDidChange	Method	= "textDocument/didChange"
+	MethodTextDocumentDidChange Method = "textDocument/didChange"
 	// The document close notification is sent from the client to the server when
 	// the document got closed in the client. The document's truth now exists where
 	// the document's uri points to (e.g. if the document's uri is a file uri the
@@ -11183,27 +11183,27 @@ const (
 	// is about managing the document's content. Receiving a close notification
 	// doesn't mean that the document was open in an editor before. A close
 	// notification requires a previous open notification to be sent.
-	MethodTextDocumentDidClose	Method	= "textDocument/didClose"
+	MethodTextDocumentDidClose Method = "textDocument/didClose"
 	// The document save notification is sent from the client to the server when
 	// the document got saved in the client.
-	MethodTextDocumentDidSave	Method	= "textDocument/didSave"
+	MethodTextDocumentDidSave Method = "textDocument/didSave"
 	// A document will save notification is sent from the client to the server before
 	// the document is actually saved.
-	MethodTextDocumentWillSave	Method	= "textDocument/willSave"
+	MethodTextDocumentWillSave Method = "textDocument/willSave"
 	// The watched files notification is sent from the client to the server when
 	// the client detects changes to file watched by the language client.
-	MethodWorkspaceDidChangeWatchedFiles	Method	= "workspace/didChangeWatchedFiles"
+	MethodWorkspaceDidChangeWatchedFiles Method = "workspace/didChangeWatchedFiles"
 	// Diagnostics notification are sent from the server to the client to signal
 	// results of validation runs.
-	MethodTextDocumentPublishDiagnostics	Method	= "textDocument/publishDiagnostics"
-	MethodSetTrace				Method	= "$/setTrace"
-	MethodLogTrace				Method	= "$/logTrace"
-	MethodCancelRequest			Method	= "$/cancelRequest"
-	MethodProgress				Method	= "$/progress"
+	MethodTextDocumentPublishDiagnostics Method = "textDocument/publishDiagnostics"
+	MethodSetTrace                       Method = "$/setTrace"
+	MethodLogTrace                       Method = "$/logTrace"
+	MethodCancelRequest                  Method = "$/cancelRequest"
+	MethodProgress                       Method = "$/progress"
 	// Notification to set the server's log verbosity level based on the output channel's log level.
-	MethodCustomSetLogVerbosity	Method	= "custom/setLogVerbosity"
+	MethodCustomSetLogVerbosity Method = "custom/setLogVerbosity"
 	// Registration-only method for textDocument/semanticTokens.
-	MethodTextDocumentSemanticTokens	Method	= "textDocument/semanticTokens"
+	MethodTextDocumentSemanticTokens Method = "textDocument/semanticTokens"
 )
 
 // Request response types
@@ -11770,8 +11770,8 @@ type TelemetryEvent = RequestFailureTelemetryEventOrPerformanceStatsTelemetryEve
 // Union types
 
 type IntegerOrString struct {
-	Integer	*int32
-	String	*string
+	Integer *int32
+	String  *string
 }
 
 var _ json.MarshalerTo = (*IntegerOrString)(nil)
@@ -11825,8 +11825,8 @@ func (o *DocumentSelectorOrNull) UnmarshalJSONFrom(dec *json.Decoder) error {
 }
 
 type BooleanOrEmptyObject struct {
-	Boolean		*bool
-	EmptyObject	*struct{}
+	Boolean     *bool
+	EmptyObject *struct{}
 }
 
 var _ json.MarshalerTo = (*BooleanOrEmptyObject)(nil)
@@ -11854,8 +11854,8 @@ func (o *BooleanOrEmptyObject) UnmarshalJSONFrom(dec *json.Decoder) error {
 }
 
 type BooleanOrSemanticTokensFullDelta struct {
-	Boolean			*bool
-	SemanticTokensFullDelta	*SemanticTokensFullDelta
+	Boolean                 *bool
+	SemanticTokensFullDelta *SemanticTokensFullDelta
 }
 
 var _ json.MarshalerTo = (*BooleanOrSemanticTokensFullDelta)(nil)
@@ -11883,10 +11883,10 @@ func (o *BooleanOrSemanticTokensFullDelta) UnmarshalJSONFrom(dec *json.Decoder) 
 }
 
 type TextDocumentEditOrCreateFileOrRenameFileOrDeleteFile struct {
-	TextDocumentEdit	*TextDocumentEdit
-	CreateFile		*CreateFile
-	RenameFile		*RenameFile
-	DeleteFile		*DeleteFile
+	TextDocumentEdit *TextDocumentEdit
+	CreateFile       *CreateFile
+	RenameFile       *RenameFile
+	DeleteFile       *DeleteFile
 }
 
 var _ json.MarshalerTo = (*TextDocumentEditOrCreateFileOrRenameFileOrDeleteFile)(nil)
@@ -11917,8 +11917,8 @@ func (o *TextDocumentEditOrCreateFileOrRenameFileOrDeleteFile) UnmarshalJSONFrom
 }
 
 type StringOrInlayHintLabelParts struct {
-	String			*string
-	InlayHintLabelParts	*[]*InlayHintLabelPart
+	String              *string
+	InlayHintLabelParts *[]*InlayHintLabelPart
 }
 
 var _ json.MarshalerTo = (*StringOrInlayHintLabelParts)(nil)
@@ -11945,8 +11945,8 @@ func (o *StringOrInlayHintLabelParts) UnmarshalJSONFrom(dec *json.Decoder) error
 }
 
 type StringOrMarkupContent struct {
-	String		*string
-	MarkupContent	*MarkupContent
+	String        *string
+	MarkupContent *MarkupContent
 }
 
 var _ json.MarshalerTo = (*StringOrMarkupContent)(nil)
@@ -11973,8 +11973,8 @@ func (o *StringOrMarkupContent) UnmarshalJSONFrom(dec *json.Decoder) error {
 }
 
 type WorkspaceFullDocumentDiagnosticReportOrUnchangedDocumentDiagnosticReport struct {
-	FullDocumentDiagnosticReport		*WorkspaceFullDocumentDiagnosticReport
-	UnchangedDocumentDiagnosticReport	*WorkspaceUnchangedDocumentDiagnosticReport
+	FullDocumentDiagnosticReport      *WorkspaceFullDocumentDiagnosticReport
+	UnchangedDocumentDiagnosticReport *WorkspaceUnchangedDocumentDiagnosticReport
 }
 
 var _ json.MarshalerTo = (*WorkspaceFullDocumentDiagnosticReportOrUnchangedDocumentDiagnosticReport)(nil)
@@ -12003,8 +12003,8 @@ func (o *WorkspaceFullDocumentDiagnosticReportOrUnchangedDocumentDiagnosticRepor
 }
 
 type StringOrStringValue struct {
-	String		*string
-	StringValue	*StringValue
+	String      *string
+	StringValue *StringValue
 }
 
 var _ json.MarshalerTo = (*StringOrStringValue)(nil)
@@ -12166,8 +12166,8 @@ func (o *WorkspaceFoldersOrNull) UnmarshalJSONFrom(dec *json.Decoder) error {
 }
 
 type StringOrStrings struct {
-	String	*string
-	Strings	*[]string
+	String  *string
+	Strings *[]string
 }
 
 var _ json.MarshalerTo = (*StringOrStrings)(nil)
@@ -12194,8 +12194,8 @@ func (o *StringOrStrings) UnmarshalJSONFrom(dec *json.Decoder) error {
 }
 
 type TextDocumentContentChangePartialOrWholeDocument struct {
-	Partial		*TextDocumentContentChangePartial
-	WholeDocument	*TextDocumentContentChangeWholeDocument
+	Partial       *TextDocumentContentChangePartial
+	WholeDocument *TextDocumentContentChangeWholeDocument
 }
 
 var _ json.MarshalerTo = (*TextDocumentContentChangePartialOrWholeDocument)(nil)
@@ -12214,7 +12214,7 @@ func (o *TextDocumentContentChangePartialOrWholeDocument) UnmarshalJSONFrom(dec 
 		return err
 	}
 	switch jsonObjectHasKey(data, "range") {
-	case 0:	// range
+	case 0: // range
 		o.Partial = new(TextDocumentContentChangePartial)
 		return json.Unmarshal(data, o.Partial)
 	default:
@@ -12224,8 +12224,8 @@ func (o *TextDocumentContentChangePartialOrWholeDocument) UnmarshalJSONFrom(dec 
 }
 
 type TextEditOrInsertReplaceEdit struct {
-	TextEdit		*TextEdit
-	InsertReplaceEdit	*InsertReplaceEdit
+	TextEdit          *TextEdit
+	InsertReplaceEdit *InsertReplaceEdit
 }
 
 var _ json.MarshalerTo = (*TextEditOrInsertReplaceEdit)(nil)
@@ -12244,10 +12244,10 @@ func (o *TextEditOrInsertReplaceEdit) UnmarshalJSONFrom(dec *json.Decoder) error
 		return err
 	}
 	switch jsonObjectHasKey(data, "insert", "range") {
-	case 0:	// insert
+	case 0: // insert
 		o.InsertReplaceEdit = new(InsertReplaceEdit)
 		return json.Unmarshal(data, o.InsertReplaceEdit)
-	case 1:	// range
+	case 1: // range
 		o.TextEdit = new(TextEdit)
 		return json.Unmarshal(data, o.TextEdit)
 	}
@@ -12255,10 +12255,10 @@ func (o *TextEditOrInsertReplaceEdit) UnmarshalJSONFrom(dec *json.Decoder) error
 }
 
 type MarkupContentOrStringOrMarkedStringWithLanguageOrMarkedStrings struct {
-	MarkupContent			*MarkupContent
-	String				*string
-	MarkedStringWithLanguage	*MarkedStringWithLanguage
-	MarkedStrings			*[]StringOrMarkedStringWithLanguage
+	MarkupContent            *MarkupContent
+	String                   *string
+	MarkedStringWithLanguage *MarkedStringWithLanguage
+	MarkedStrings            *[]StringOrMarkedStringWithLanguage
 }
 
 var _ json.MarshalerTo = (*MarkupContentOrStringOrMarkedStringWithLanguageOrMarkedStrings)(nil)
@@ -12279,10 +12279,10 @@ func (o *MarkupContentOrStringOrMarkedStringWithLanguageOrMarkedStrings) Unmarsh
 			return err
 		}
 		switch jsonObjectHasKey(data, "kind", "language") {
-		case 0:	// kind
+		case 0: // kind
 			o.MarkupContent = new(MarkupContent)
 			return json.Unmarshal(data, o.MarkupContent)
-		case 1:	// language
+		case 1: // language
 			o.MarkedStringWithLanguage = new(MarkedStringWithLanguage)
 			return json.Unmarshal(data, o.MarkedStringWithLanguage)
 		}
@@ -12326,8 +12326,8 @@ func (o *UintegerOrNull) UnmarshalJSONFrom(dec *json.Decoder) error {
 }
 
 type LocationOrLocationUriOnly struct {
-	Location	*Location
-	LocationUriOnly	*LocationUriOnly
+	Location        *Location
+	LocationUriOnly *LocationUriOnly
 }
 
 var _ json.MarshalerTo = (*LocationOrLocationUriOnly)(nil)
@@ -12346,7 +12346,7 @@ func (o *LocationOrLocationUriOnly) UnmarshalJSONFrom(dec *json.Decoder) error {
 		return err
 	}
 	switch jsonObjectHasKey(data, "range") {
-	case 0:	// range
+	case 0: // range
 		o.Location = new(Location)
 		return json.Unmarshal(data, o.Location)
 	default:
@@ -12356,9 +12356,9 @@ func (o *LocationOrLocationUriOnly) UnmarshalJSONFrom(dec *json.Decoder) error {
 }
 
 type WorkDoneProgressBeginOrReportOrEnd struct {
-	Begin	*WorkDoneProgressBegin
-	Report	*WorkDoneProgressReport
-	End	*WorkDoneProgressEnd
+	Begin  *WorkDoneProgressBegin
+	Report *WorkDoneProgressReport
+	End    *WorkDoneProgressEnd
 }
 
 var _ json.MarshalerTo = (*WorkDoneProgressBeginOrReportOrEnd)(nil)
@@ -12389,9 +12389,9 @@ func (o *WorkDoneProgressBeginOrReportOrEnd) UnmarshalJSONFrom(dec *json.Decoder
 }
 
 type TextEditOrAnnotatedTextEditOrSnippetTextEdit struct {
-	TextEdit		*TextEdit
-	AnnotatedTextEdit	*AnnotatedTextEdit
-	SnippetTextEdit		*SnippetTextEdit
+	TextEdit          *TextEdit
+	AnnotatedTextEdit *AnnotatedTextEdit
+	SnippetTextEdit   *SnippetTextEdit
 }
 
 var _ json.MarshalerTo = (*TextEditOrAnnotatedTextEditOrSnippetTextEdit)(nil)
@@ -12410,10 +12410,10 @@ func (o *TextEditOrAnnotatedTextEditOrSnippetTextEdit) UnmarshalJSONFrom(dec *js
 		return err
 	}
 	switch jsonObjectHasKey(data, "snippet", "annotationId") {
-	case 0:	// snippet
+	case 0: // snippet
 		o.SnippetTextEdit = new(SnippetTextEdit)
 		return json.Unmarshal(data, o.SnippetTextEdit)
-	case 1:	// annotationId
+	case 1: // annotationId
 		o.AnnotatedTextEdit = new(AnnotatedTextEdit)
 		return json.Unmarshal(data, o.AnnotatedTextEdit)
 	default:
@@ -12423,8 +12423,8 @@ func (o *TextEditOrAnnotatedTextEditOrSnippetTextEdit) UnmarshalJSONFrom(dec *js
 }
 
 type FullDocumentDiagnosticReportOrUnchangedDocumentDiagnosticReport struct {
-	FullDocumentDiagnosticReport		*FullDocumentDiagnosticReport
-	UnchangedDocumentDiagnosticReport	*UnchangedDocumentDiagnosticReport
+	FullDocumentDiagnosticReport      *FullDocumentDiagnosticReport
+	UnchangedDocumentDiagnosticReport *UnchangedDocumentDiagnosticReport
 }
 
 var _ json.MarshalerTo = (*FullDocumentDiagnosticReportOrUnchangedDocumentDiagnosticReport)(nil)
@@ -12453,8 +12453,8 @@ func (o *FullDocumentDiagnosticReportOrUnchangedDocumentDiagnosticReport) Unmars
 }
 
 type TextDocumentSyncOptionsOrKind struct {
-	Options	*TextDocumentSyncOptions
-	Kind	*TextDocumentSyncKind
+	Options *TextDocumentSyncOptions
+	Kind    *TextDocumentSyncKind
 }
 
 var _ json.MarshalerTo = (*TextDocumentSyncOptionsOrKind)(nil)
@@ -12481,8 +12481,8 @@ func (o *TextDocumentSyncOptionsOrKind) UnmarshalJSONFrom(dec *json.Decoder) err
 }
 
 type BooleanOrHoverOptions struct {
-	Boolean		*bool
-	HoverOptions	*HoverOptions
+	Boolean      *bool
+	HoverOptions *HoverOptions
 }
 
 var _ json.MarshalerTo = (*BooleanOrHoverOptions)(nil)
@@ -12510,9 +12510,9 @@ func (o *BooleanOrHoverOptions) UnmarshalJSONFrom(dec *json.Decoder) error {
 }
 
 type BooleanOrDeclarationOptionsOrDeclarationRegistrationOptions struct {
-	Boolean				*bool
-	DeclarationOptions		*DeclarationOptions
-	DeclarationRegistrationOptions	*DeclarationRegistrationOptions
+	Boolean                        *bool
+	DeclarationOptions             *DeclarationOptions
+	DeclarationRegistrationOptions *DeclarationRegistrationOptions
 }
 
 var _ json.MarshalerTo = (*BooleanOrDeclarationOptionsOrDeclarationRegistrationOptions)(nil)
@@ -12537,7 +12537,7 @@ func (o *BooleanOrDeclarationOptionsOrDeclarationRegistrationOptions) UnmarshalJ
 			return err
 		}
 		switch jsonObjectHasKey(data, "documentSelector") {
-		case 0:	// documentSelector
+		case 0: // documentSelector
 			o.DeclarationRegistrationOptions = new(DeclarationRegistrationOptions)
 			return json.Unmarshal(data, o.DeclarationRegistrationOptions)
 		default:
@@ -12550,8 +12550,8 @@ func (o *BooleanOrDeclarationOptionsOrDeclarationRegistrationOptions) UnmarshalJ
 }
 
 type BooleanOrDefinitionOptions struct {
-	Boolean			*bool
-	DefinitionOptions	*DefinitionOptions
+	Boolean           *bool
+	DefinitionOptions *DefinitionOptions
 }
 
 var _ json.MarshalerTo = (*BooleanOrDefinitionOptions)(nil)
@@ -12579,9 +12579,9 @@ func (o *BooleanOrDefinitionOptions) UnmarshalJSONFrom(dec *json.Decoder) error 
 }
 
 type BooleanOrTypeDefinitionOptionsOrTypeDefinitionRegistrationOptions struct {
-	Boolean					*bool
-	TypeDefinitionOptions			*TypeDefinitionOptions
-	TypeDefinitionRegistrationOptions	*TypeDefinitionRegistrationOptions
+	Boolean                           *bool
+	TypeDefinitionOptions             *TypeDefinitionOptions
+	TypeDefinitionRegistrationOptions *TypeDefinitionRegistrationOptions
 }
 
 var _ json.MarshalerTo = (*BooleanOrTypeDefinitionOptionsOrTypeDefinitionRegistrationOptions)(nil)
@@ -12606,7 +12606,7 @@ func (o *BooleanOrTypeDefinitionOptionsOrTypeDefinitionRegistrationOptions) Unma
 			return err
 		}
 		switch jsonObjectHasKey(data, "documentSelector") {
-		case 0:	// documentSelector
+		case 0: // documentSelector
 			o.TypeDefinitionRegistrationOptions = new(TypeDefinitionRegistrationOptions)
 			return json.Unmarshal(data, o.TypeDefinitionRegistrationOptions)
 		default:
@@ -12619,9 +12619,9 @@ func (o *BooleanOrTypeDefinitionOptionsOrTypeDefinitionRegistrationOptions) Unma
 }
 
 type BooleanOrImplementationOptionsOrImplementationRegistrationOptions struct {
-	Boolean					*bool
-	ImplementationOptions			*ImplementationOptions
-	ImplementationRegistrationOptions	*ImplementationRegistrationOptions
+	Boolean                           *bool
+	ImplementationOptions             *ImplementationOptions
+	ImplementationRegistrationOptions *ImplementationRegistrationOptions
 }
 
 var _ json.MarshalerTo = (*BooleanOrImplementationOptionsOrImplementationRegistrationOptions)(nil)
@@ -12646,7 +12646,7 @@ func (o *BooleanOrImplementationOptionsOrImplementationRegistrationOptions) Unma
 			return err
 		}
 		switch jsonObjectHasKey(data, "documentSelector") {
-		case 0:	// documentSelector
+		case 0: // documentSelector
 			o.ImplementationRegistrationOptions = new(ImplementationRegistrationOptions)
 			return json.Unmarshal(data, o.ImplementationRegistrationOptions)
 		default:
@@ -12659,8 +12659,8 @@ func (o *BooleanOrImplementationOptionsOrImplementationRegistrationOptions) Unma
 }
 
 type BooleanOrReferenceOptions struct {
-	Boolean			*bool
-	ReferenceOptions	*ReferenceOptions
+	Boolean          *bool
+	ReferenceOptions *ReferenceOptions
 }
 
 var _ json.MarshalerTo = (*BooleanOrReferenceOptions)(nil)
@@ -12688,8 +12688,8 @@ func (o *BooleanOrReferenceOptions) UnmarshalJSONFrom(dec *json.Decoder) error {
 }
 
 type BooleanOrDocumentHighlightOptions struct {
-	Boolean				*bool
-	DocumentHighlightOptions	*DocumentHighlightOptions
+	Boolean                  *bool
+	DocumentHighlightOptions *DocumentHighlightOptions
 }
 
 var _ json.MarshalerTo = (*BooleanOrDocumentHighlightOptions)(nil)
@@ -12717,8 +12717,8 @@ func (o *BooleanOrDocumentHighlightOptions) UnmarshalJSONFrom(dec *json.Decoder)
 }
 
 type BooleanOrDocumentSymbolOptions struct {
-	Boolean			*bool
-	DocumentSymbolOptions	*DocumentSymbolOptions
+	Boolean               *bool
+	DocumentSymbolOptions *DocumentSymbolOptions
 }
 
 var _ json.MarshalerTo = (*BooleanOrDocumentSymbolOptions)(nil)
@@ -12746,8 +12746,8 @@ func (o *BooleanOrDocumentSymbolOptions) UnmarshalJSONFrom(dec *json.Decoder) er
 }
 
 type BooleanOrCodeActionOptions struct {
-	Boolean			*bool
-	CodeActionOptions	*CodeActionOptions
+	Boolean           *bool
+	CodeActionOptions *CodeActionOptions
 }
 
 var _ json.MarshalerTo = (*BooleanOrCodeActionOptions)(nil)
@@ -12775,9 +12775,9 @@ func (o *BooleanOrCodeActionOptions) UnmarshalJSONFrom(dec *json.Decoder) error 
 }
 
 type BooleanOrDocumentColorOptionsOrDocumentColorRegistrationOptions struct {
-	Boolean					*bool
-	DocumentColorOptions			*DocumentColorOptions
-	DocumentColorRegistrationOptions	*DocumentColorRegistrationOptions
+	Boolean                          *bool
+	DocumentColorOptions             *DocumentColorOptions
+	DocumentColorRegistrationOptions *DocumentColorRegistrationOptions
 }
 
 var _ json.MarshalerTo = (*BooleanOrDocumentColorOptionsOrDocumentColorRegistrationOptions)(nil)
@@ -12802,7 +12802,7 @@ func (o *BooleanOrDocumentColorOptionsOrDocumentColorRegistrationOptions) Unmars
 			return err
 		}
 		switch jsonObjectHasKey(data, "documentSelector") {
-		case 0:	// documentSelector
+		case 0: // documentSelector
 			o.DocumentColorRegistrationOptions = new(DocumentColorRegistrationOptions)
 			return json.Unmarshal(data, o.DocumentColorRegistrationOptions)
 		default:
@@ -12815,8 +12815,8 @@ func (o *BooleanOrDocumentColorOptionsOrDocumentColorRegistrationOptions) Unmars
 }
 
 type BooleanOrWorkspaceSymbolOptions struct {
-	Boolean			*bool
-	WorkspaceSymbolOptions	*WorkspaceSymbolOptions
+	Boolean                *bool
+	WorkspaceSymbolOptions *WorkspaceSymbolOptions
 }
 
 var _ json.MarshalerTo = (*BooleanOrWorkspaceSymbolOptions)(nil)
@@ -12844,8 +12844,8 @@ func (o *BooleanOrWorkspaceSymbolOptions) UnmarshalJSONFrom(dec *json.Decoder) e
 }
 
 type BooleanOrDocumentFormattingOptions struct {
-	Boolean				*bool
-	DocumentFormattingOptions	*DocumentFormattingOptions
+	Boolean                   *bool
+	DocumentFormattingOptions *DocumentFormattingOptions
 }
 
 var _ json.MarshalerTo = (*BooleanOrDocumentFormattingOptions)(nil)
@@ -12873,8 +12873,8 @@ func (o *BooleanOrDocumentFormattingOptions) UnmarshalJSONFrom(dec *json.Decoder
 }
 
 type BooleanOrDocumentRangeFormattingOptions struct {
-	Boolean				*bool
-	DocumentRangeFormattingOptions	*DocumentRangeFormattingOptions
+	Boolean                        *bool
+	DocumentRangeFormattingOptions *DocumentRangeFormattingOptions
 }
 
 var _ json.MarshalerTo = (*BooleanOrDocumentRangeFormattingOptions)(nil)
@@ -12902,8 +12902,8 @@ func (o *BooleanOrDocumentRangeFormattingOptions) UnmarshalJSONFrom(dec *json.De
 }
 
 type BooleanOrRenameOptions struct {
-	Boolean		*bool
-	RenameOptions	*RenameOptions
+	Boolean       *bool
+	RenameOptions *RenameOptions
 }
 
 var _ json.MarshalerTo = (*BooleanOrRenameOptions)(nil)
@@ -12931,9 +12931,9 @@ func (o *BooleanOrRenameOptions) UnmarshalJSONFrom(dec *json.Decoder) error {
 }
 
 type BooleanOrFoldingRangeOptionsOrFoldingRangeRegistrationOptions struct {
-	Boolean				*bool
-	FoldingRangeOptions		*FoldingRangeOptions
-	FoldingRangeRegistrationOptions	*FoldingRangeRegistrationOptions
+	Boolean                         *bool
+	FoldingRangeOptions             *FoldingRangeOptions
+	FoldingRangeRegistrationOptions *FoldingRangeRegistrationOptions
 }
 
 var _ json.MarshalerTo = (*BooleanOrFoldingRangeOptionsOrFoldingRangeRegistrationOptions)(nil)
@@ -12958,7 +12958,7 @@ func (o *BooleanOrFoldingRangeOptionsOrFoldingRangeRegistrationOptions) Unmarsha
 			return err
 		}
 		switch jsonObjectHasKey(data, "documentSelector") {
-		case 0:	// documentSelector
+		case 0: // documentSelector
 			o.FoldingRangeRegistrationOptions = new(FoldingRangeRegistrationOptions)
 			return json.Unmarshal(data, o.FoldingRangeRegistrationOptions)
 		default:
@@ -12971,9 +12971,9 @@ func (o *BooleanOrFoldingRangeOptionsOrFoldingRangeRegistrationOptions) Unmarsha
 }
 
 type BooleanOrSelectionRangeOptionsOrSelectionRangeRegistrationOptions struct {
-	Boolean					*bool
-	SelectionRangeOptions			*SelectionRangeOptions
-	SelectionRangeRegistrationOptions	*SelectionRangeRegistrationOptions
+	Boolean                           *bool
+	SelectionRangeOptions             *SelectionRangeOptions
+	SelectionRangeRegistrationOptions *SelectionRangeRegistrationOptions
 }
 
 var _ json.MarshalerTo = (*BooleanOrSelectionRangeOptionsOrSelectionRangeRegistrationOptions)(nil)
@@ -12998,7 +12998,7 @@ func (o *BooleanOrSelectionRangeOptionsOrSelectionRangeRegistrationOptions) Unma
 			return err
 		}
 		switch jsonObjectHasKey(data, "documentSelector") {
-		case 0:	// documentSelector
+		case 0: // documentSelector
 			o.SelectionRangeRegistrationOptions = new(SelectionRangeRegistrationOptions)
 			return json.Unmarshal(data, o.SelectionRangeRegistrationOptions)
 		default:
@@ -13011,9 +13011,9 @@ func (o *BooleanOrSelectionRangeOptionsOrSelectionRangeRegistrationOptions) Unma
 }
 
 type BooleanOrCallHierarchyOptionsOrCallHierarchyRegistrationOptions struct {
-	Boolean					*bool
-	CallHierarchyOptions			*CallHierarchyOptions
-	CallHierarchyRegistrationOptions	*CallHierarchyRegistrationOptions
+	Boolean                          *bool
+	CallHierarchyOptions             *CallHierarchyOptions
+	CallHierarchyRegistrationOptions *CallHierarchyRegistrationOptions
 }
 
 var _ json.MarshalerTo = (*BooleanOrCallHierarchyOptionsOrCallHierarchyRegistrationOptions)(nil)
@@ -13038,7 +13038,7 @@ func (o *BooleanOrCallHierarchyOptionsOrCallHierarchyRegistrationOptions) Unmars
 			return err
 		}
 		switch jsonObjectHasKey(data, "documentSelector") {
-		case 0:	// documentSelector
+		case 0: // documentSelector
 			o.CallHierarchyRegistrationOptions = new(CallHierarchyRegistrationOptions)
 			return json.Unmarshal(data, o.CallHierarchyRegistrationOptions)
 		default:
@@ -13051,9 +13051,9 @@ func (o *BooleanOrCallHierarchyOptionsOrCallHierarchyRegistrationOptions) Unmars
 }
 
 type BooleanOrLinkedEditingRangeOptionsOrLinkedEditingRangeRegistrationOptions struct {
-	Boolean					*bool
-	LinkedEditingRangeOptions		*LinkedEditingRangeOptions
-	LinkedEditingRangeRegistrationOptions	*LinkedEditingRangeRegistrationOptions
+	Boolean                               *bool
+	LinkedEditingRangeOptions             *LinkedEditingRangeOptions
+	LinkedEditingRangeRegistrationOptions *LinkedEditingRangeRegistrationOptions
 }
 
 var _ json.MarshalerTo = (*BooleanOrLinkedEditingRangeOptionsOrLinkedEditingRangeRegistrationOptions)(nil)
@@ -13078,7 +13078,7 @@ func (o *BooleanOrLinkedEditingRangeOptionsOrLinkedEditingRangeRegistrationOptio
 			return err
 		}
 		switch jsonObjectHasKey(data, "documentSelector") {
-		case 0:	// documentSelector
+		case 0: // documentSelector
 			o.LinkedEditingRangeRegistrationOptions = new(LinkedEditingRangeRegistrationOptions)
 			return json.Unmarshal(data, o.LinkedEditingRangeRegistrationOptions)
 		default:
@@ -13091,8 +13091,8 @@ func (o *BooleanOrLinkedEditingRangeOptionsOrLinkedEditingRangeRegistrationOptio
 }
 
 type SemanticTokensOptionsOrRegistrationOptions struct {
-	Options			*SemanticTokensOptions
-	RegistrationOptions	*SemanticTokensRegistrationOptions
+	Options             *SemanticTokensOptions
+	RegistrationOptions *SemanticTokensRegistrationOptions
 }
 
 var _ json.MarshalerTo = (*SemanticTokensOptionsOrRegistrationOptions)(nil)
@@ -13111,7 +13111,7 @@ func (o *SemanticTokensOptionsOrRegistrationOptions) UnmarshalJSONFrom(dec *json
 		return err
 	}
 	switch jsonObjectHasKey(data, "documentSelector") {
-	case 0:	// documentSelector
+	case 0: // documentSelector
 		o.RegistrationOptions = new(SemanticTokensRegistrationOptions)
 		return json.Unmarshal(data, o.RegistrationOptions)
 	default:
@@ -13121,9 +13121,9 @@ func (o *SemanticTokensOptionsOrRegistrationOptions) UnmarshalJSONFrom(dec *json
 }
 
 type BooleanOrMonikerOptionsOrMonikerRegistrationOptions struct {
-	Boolean				*bool
-	MonikerOptions			*MonikerOptions
-	MonikerRegistrationOptions	*MonikerRegistrationOptions
+	Boolean                    *bool
+	MonikerOptions             *MonikerOptions
+	MonikerRegistrationOptions *MonikerRegistrationOptions
 }
 
 var _ json.MarshalerTo = (*BooleanOrMonikerOptionsOrMonikerRegistrationOptions)(nil)
@@ -13148,7 +13148,7 @@ func (o *BooleanOrMonikerOptionsOrMonikerRegistrationOptions) UnmarshalJSONFrom(
 			return err
 		}
 		switch jsonObjectHasKey(data, "documentSelector") {
-		case 0:	// documentSelector
+		case 0: // documentSelector
 			o.MonikerRegistrationOptions = new(MonikerRegistrationOptions)
 			return json.Unmarshal(data, o.MonikerRegistrationOptions)
 		default:
@@ -13161,9 +13161,9 @@ func (o *BooleanOrMonikerOptionsOrMonikerRegistrationOptions) UnmarshalJSONFrom(
 }
 
 type BooleanOrTypeHierarchyOptionsOrTypeHierarchyRegistrationOptions struct {
-	Boolean					*bool
-	TypeHierarchyOptions			*TypeHierarchyOptions
-	TypeHierarchyRegistrationOptions	*TypeHierarchyRegistrationOptions
+	Boolean                          *bool
+	TypeHierarchyOptions             *TypeHierarchyOptions
+	TypeHierarchyRegistrationOptions *TypeHierarchyRegistrationOptions
 }
 
 var _ json.MarshalerTo = (*BooleanOrTypeHierarchyOptionsOrTypeHierarchyRegistrationOptions)(nil)
@@ -13188,7 +13188,7 @@ func (o *BooleanOrTypeHierarchyOptionsOrTypeHierarchyRegistrationOptions) Unmars
 			return err
 		}
 		switch jsonObjectHasKey(data, "documentSelector") {
-		case 0:	// documentSelector
+		case 0: // documentSelector
 			o.TypeHierarchyRegistrationOptions = new(TypeHierarchyRegistrationOptions)
 			return json.Unmarshal(data, o.TypeHierarchyRegistrationOptions)
 		default:
@@ -13201,9 +13201,9 @@ func (o *BooleanOrTypeHierarchyOptionsOrTypeHierarchyRegistrationOptions) Unmars
 }
 
 type BooleanOrInlineValueOptionsOrInlineValueRegistrationOptions struct {
-	Boolean				*bool
-	InlineValueOptions		*InlineValueOptions
-	InlineValueRegistrationOptions	*InlineValueRegistrationOptions
+	Boolean                        *bool
+	InlineValueOptions             *InlineValueOptions
+	InlineValueRegistrationOptions *InlineValueRegistrationOptions
 }
 
 var _ json.MarshalerTo = (*BooleanOrInlineValueOptionsOrInlineValueRegistrationOptions)(nil)
@@ -13228,7 +13228,7 @@ func (o *BooleanOrInlineValueOptionsOrInlineValueRegistrationOptions) UnmarshalJ
 			return err
 		}
 		switch jsonObjectHasKey(data, "documentSelector") {
-		case 0:	// documentSelector
+		case 0: // documentSelector
 			o.InlineValueRegistrationOptions = new(InlineValueRegistrationOptions)
 			return json.Unmarshal(data, o.InlineValueRegistrationOptions)
 		default:
@@ -13241,9 +13241,9 @@ func (o *BooleanOrInlineValueOptionsOrInlineValueRegistrationOptions) UnmarshalJ
 }
 
 type BooleanOrInlayHintOptionsOrInlayHintRegistrationOptions struct {
-	Boolean				*bool
-	InlayHintOptions		*InlayHintOptions
-	InlayHintRegistrationOptions	*InlayHintRegistrationOptions
+	Boolean                      *bool
+	InlayHintOptions             *InlayHintOptions
+	InlayHintRegistrationOptions *InlayHintRegistrationOptions
 }
 
 var _ json.MarshalerTo = (*BooleanOrInlayHintOptionsOrInlayHintRegistrationOptions)(nil)
@@ -13268,7 +13268,7 @@ func (o *BooleanOrInlayHintOptionsOrInlayHintRegistrationOptions) UnmarshalJSONF
 			return err
 		}
 		switch jsonObjectHasKey(data, "documentSelector") {
-		case 0:	// documentSelector
+		case 0: // documentSelector
 			o.InlayHintRegistrationOptions = new(InlayHintRegistrationOptions)
 			return json.Unmarshal(data, o.InlayHintRegistrationOptions)
 		default:
@@ -13281,8 +13281,8 @@ func (o *BooleanOrInlayHintOptionsOrInlayHintRegistrationOptions) UnmarshalJSONF
 }
 
 type DiagnosticOptionsOrRegistrationOptions struct {
-	Options			*DiagnosticOptions
-	RegistrationOptions	*DiagnosticRegistrationOptions
+	Options             *DiagnosticOptions
+	RegistrationOptions *DiagnosticRegistrationOptions
 }
 
 var _ json.MarshalerTo = (*DiagnosticOptionsOrRegistrationOptions)(nil)
@@ -13301,7 +13301,7 @@ func (o *DiagnosticOptionsOrRegistrationOptions) UnmarshalJSONFrom(dec *json.Dec
 		return err
 	}
 	switch jsonObjectHasKey(data, "documentSelector") {
-	case 0:	// documentSelector
+	case 0: // documentSelector
 		o.RegistrationOptions = new(DiagnosticRegistrationOptions)
 		return json.Unmarshal(data, o.RegistrationOptions)
 	default:
@@ -13311,8 +13311,8 @@ func (o *DiagnosticOptionsOrRegistrationOptions) UnmarshalJSONFrom(dec *json.Dec
 }
 
 type BooleanOrInlineCompletionOptions struct {
-	Boolean			*bool
-	InlineCompletionOptions	*InlineCompletionOptions
+	Boolean                 *bool
+	InlineCompletionOptions *InlineCompletionOptions
 }
 
 var _ json.MarshalerTo = (*BooleanOrInlineCompletionOptions)(nil)
@@ -13340,8 +13340,8 @@ func (o *BooleanOrInlineCompletionOptions) UnmarshalJSONFrom(dec *json.Decoder) 
 }
 
 type PatternOrRelativePattern struct {
-	Pattern		*string
-	RelativePattern	*RelativePattern
+	Pattern         *string
+	RelativePattern *RelativePattern
 }
 
 var _ json.MarshalerTo = (*PatternOrRelativePattern)(nil)
@@ -13368,8 +13368,8 @@ func (o *PatternOrRelativePattern) UnmarshalJSONFrom(dec *json.Decoder) error {
 }
 
 type RangeOrEditRangeWithInsertReplace struct {
-	Range				*Range
-	EditRangeWithInsertReplace	*EditRangeWithInsertReplace
+	Range                      *Range
+	EditRangeWithInsertReplace *EditRangeWithInsertReplace
 }
 
 var _ json.MarshalerTo = (*RangeOrEditRangeWithInsertReplace)(nil)
@@ -13388,10 +13388,10 @@ func (o *RangeOrEditRangeWithInsertReplace) UnmarshalJSONFrom(dec *json.Decoder)
 		return err
 	}
 	switch jsonObjectHasKey(data, "start", "insert") {
-	case 0:	// start
+	case 0: // start
 		o.Range = new(Range)
 		return json.Unmarshal(data, o.Range)
-	case 1:	// insert
+	case 1: // insert
 		o.EditRangeWithInsertReplace = new(EditRangeWithInsertReplace)
 		return json.Unmarshal(data, o.EditRangeWithInsertReplace)
 	}
@@ -13399,8 +13399,8 @@ func (o *RangeOrEditRangeWithInsertReplace) UnmarshalJSONFrom(dec *json.Decoder)
 }
 
 type BooleanOrSaveOptions struct {
-	Boolean		*bool
-	SaveOptions	*SaveOptions
+	Boolean     *bool
+	SaveOptions *SaveOptions
 }
 
 var _ json.MarshalerTo = (*BooleanOrSaveOptions)(nil)
@@ -13428,8 +13428,8 @@ func (o *BooleanOrSaveOptions) UnmarshalJSONFrom(dec *json.Decoder) error {
 }
 
 type TextDocumentContentOptionsOrRegistrationOptions struct {
-	Options			*TextDocumentContentOptions
-	RegistrationOptions	*TextDocumentContentRegistrationOptions
+	Options             *TextDocumentContentOptions
+	RegistrationOptions *TextDocumentContentRegistrationOptions
 }
 
 var _ json.MarshalerTo = (*TextDocumentContentOptionsOrRegistrationOptions)(nil)
@@ -13461,8 +13461,8 @@ func (o *TextDocumentContentOptionsOrRegistrationOptions) UnmarshalJSONFrom(dec 
 }
 
 type StringOrTuple struct {
-	String	*string
-	Tuple	*[2]uint32
+	String *string
+	Tuple  *[2]uint32
 }
 
 var _ json.MarshalerTo = (*StringOrTuple)(nil)
@@ -13489,8 +13489,8 @@ func (o *StringOrTuple) UnmarshalJSONFrom(dec *json.Decoder) error {
 }
 
 type StringOrBoolean struct {
-	String	*string
-	Boolean	*bool
+	String  *string
+	Boolean *bool
 }
 
 var _ json.MarshalerTo = (*StringOrBoolean)(nil)
@@ -13518,8 +13518,8 @@ func (o *StringOrBoolean) UnmarshalJSONFrom(dec *json.Decoder) error {
 }
 
 type WorkspaceFolderOrURI struct {
-	WorkspaceFolder	*WorkspaceFolder
-	URI		*URI
+	WorkspaceFolder *WorkspaceFolder
+	URI             *URI
 }
 
 var _ json.MarshalerTo = (*WorkspaceFolderOrURI)(nil)
@@ -13546,8 +13546,8 @@ func (o *WorkspaceFolderOrURI) UnmarshalJSONFrom(dec *json.Decoder) error {
 }
 
 type BooleanOrClientSemanticTokensRequestFullDelta struct {
-	Boolean					*bool
-	ClientSemanticTokensRequestFullDelta	*ClientSemanticTokensRequestFullDelta
+	Boolean                              *bool
+	ClientSemanticTokensRequestFullDelta *ClientSemanticTokensRequestFullDelta
 }
 
 var _ json.MarshalerTo = (*BooleanOrClientSemanticTokensRequestFullDelta)(nil)
@@ -13575,9 +13575,9 @@ func (o *BooleanOrClientSemanticTokensRequestFullDelta) UnmarshalJSONFrom(dec *j
 }
 
 type VSImageElementOrClassifiedTextElementOrContainerElement struct {
-	ImageElement		*VSImageElement
-	ClassifiedTextElement	*VSClassifiedTextElement
-	ContainerElement	*VSContainerElement
+	ImageElement          *VSImageElement
+	ClassifiedTextElement *VSClassifiedTextElement
+	ContainerElement      *VSContainerElement
 }
 
 var _ json.MarshalerTo = (*VSImageElementOrClassifiedTextElementOrContainerElement)(nil)
@@ -13608,9 +13608,9 @@ func (o *VSImageElementOrClassifiedTextElementOrContainerElement) UnmarshalJSONF
 }
 
 type LocationOrLocationsOrDefinitionLinksOrNull struct {
-	Location	*Location
-	Locations	*[]Location
-	DefinitionLinks	*[]*LocationLink
+	Location        *Location
+	Locations       *[]Location
+	DefinitionLinks *[]*LocationLink
 }
 
 var _ json.MarshalerTo = (*LocationOrLocationsOrDefinitionLinksOrNull)(nil)
@@ -13684,9 +13684,9 @@ func (o *FoldingRangesOrNull) UnmarshalJSONFrom(dec *json.Decoder) error {
 }
 
 type LocationOrLocationsOrDeclarationLinksOrNull struct {
-	Location		*Location
-	Locations		*[]Location
-	DeclarationLinks	*[]*LocationLink
+	Location         *Location
+	Locations        *[]Location
+	DeclarationLinks *[]*LocationLink
 }
 
 var _ json.MarshalerTo = (*LocationOrLocationsOrDeclarationLinksOrNull)(nil)
@@ -13868,8 +13868,8 @@ func (o *SemanticTokensOrNull) UnmarshalJSONFrom(dec *json.Decoder) error {
 }
 
 type SemanticTokensOrSemanticTokensDeltaOrNull struct {
-	SemanticTokens		*SemanticTokens
-	SemanticTokensDelta	*SemanticTokensDelta
+	SemanticTokens      *SemanticTokens
+	SemanticTokensDelta *SemanticTokensDelta
 }
 
 var _ json.MarshalerTo = (*SemanticTokensOrSemanticTokensDeltaOrNull)(nil)
@@ -13893,10 +13893,10 @@ func (o *SemanticTokensOrSemanticTokensDeltaOrNull) UnmarshalJSONFrom(dec *json.
 			return err
 		}
 		switch jsonObjectHasKey(data, "data", "edits") {
-		case 0:	// data
+		case 0: // data
 			o.SemanticTokens = new(SemanticTokens)
 			return json.Unmarshal(data, o.SemanticTokens)
-		case 1:	// edits
+		case 1: // edits
 			o.SemanticTokensDelta = new(SemanticTokensDelta)
 			return json.Unmarshal(data, o.SemanticTokensDelta)
 		}
@@ -14069,8 +14069,8 @@ func (o *InlayHintsOrNull) UnmarshalJSONFrom(dec *json.Decoder) error {
 }
 
 type RelatedFullDocumentDiagnosticReportOrUnchangedDocumentDiagnosticReport struct {
-	FullDocumentDiagnosticReport		*RelatedFullDocumentDiagnosticReport
-	UnchangedDocumentDiagnosticReport	*RelatedUnchangedDocumentDiagnosticReport
+	FullDocumentDiagnosticReport      *RelatedFullDocumentDiagnosticReport
+	UnchangedDocumentDiagnosticReport *RelatedUnchangedDocumentDiagnosticReport
 }
 
 var _ json.MarshalerTo = (*RelatedFullDocumentDiagnosticReportOrUnchangedDocumentDiagnosticReport)(nil)
@@ -14099,8 +14099,8 @@ func (o *RelatedFullDocumentDiagnosticReportOrUnchangedDocumentDiagnosticReport)
 }
 
 type InlineCompletionListOrItemsOrNull struct {
-	List	*InlineCompletionList
-	Items	*[]*InlineCompletionItem
+	List  *InlineCompletionList
+	Items *[]*InlineCompletionItem
 }
 
 var _ json.MarshalerTo = (*InlineCompletionListOrItemsOrNull)(nil)
@@ -14184,8 +14184,8 @@ func (o *TextEditsOrNull) UnmarshalJSONFrom(dec *json.Decoder) error {
 }
 
 type CompletionItemsOrListOrNull struct {
-	Items	*[]*CompletionItem
-	List	*CompletionList
+	Items *[]*CompletionItem
+	List  *CompletionList
 }
 
 var _ json.MarshalerTo = (*CompletionItemsOrListOrNull)(nil)
@@ -14327,8 +14327,8 @@ func (o *DocumentHighlightsOrNull) UnmarshalJSONFrom(dec *json.Decoder) error {
 }
 
 type SymbolInformationsOrDocumentSymbolsOrNull struct {
-	SymbolInformations	*[]*SymbolInformation
-	DocumentSymbols		*[]*DocumentSymbol
+	SymbolInformations *[]*SymbolInformation
+	DocumentSymbols    *[]*DocumentSymbol
 }
 
 var _ json.MarshalerTo = (*SymbolInformationsOrDocumentSymbolsOrNull)(nil)
@@ -14368,8 +14368,8 @@ func (o *SymbolInformationsOrDocumentSymbolsOrNull) UnmarshalJSONFrom(dec *json.
 }
 
 type CommandOrCodeAction struct {
-	Command		*Command
-	CodeAction	*CodeAction
+	Command    *Command
+	CodeAction *CodeAction
 }
 
 var _ json.MarshalerTo = (*CommandOrCodeAction)(nil)
@@ -14428,8 +14428,8 @@ func (o *CommandOrCodeActionArrayOrNull) UnmarshalJSONFrom(dec *json.Decoder) er
 }
 
 type SymbolInformationsOrWorkspaceSymbolsOrNull struct {
-	SymbolInformations	*[]*SymbolInformation
-	WorkspaceSymbols	*[]*WorkspaceSymbol
+	SymbolInformations *[]*SymbolInformation
+	WorkspaceSymbols   *[]*WorkspaceSymbol
 }
 
 var _ json.MarshalerTo = (*SymbolInformationsOrWorkspaceSymbolsOrNull)(nil)
@@ -14523,9 +14523,9 @@ func (o *DocumentLinksOrNull) UnmarshalJSONFrom(dec *json.Decoder) error {
 }
 
 type RangeOrPrepareRenamePlaceholderOrPrepareRenameDefaultBehaviorOrNull struct {
-	Range				*Range
-	PrepareRenamePlaceholder	*PrepareRenamePlaceholder
-	PrepareRenameDefaultBehavior	*PrepareRenameDefaultBehavior
+	Range                        *Range
+	PrepareRenamePlaceholder     *PrepareRenamePlaceholder
+	PrepareRenameDefaultBehavior *PrepareRenameDefaultBehavior
 }
 
 var _ json.MarshalerTo = (*RangeOrPrepareRenamePlaceholderOrPrepareRenameDefaultBehaviorOrNull)(nil)
@@ -14549,13 +14549,13 @@ func (o *RangeOrPrepareRenamePlaceholderOrPrepareRenameDefaultBehaviorOrNull) Un
 			return err
 		}
 		switch jsonObjectHasKey(data, "start", "range", "defaultBehavior") {
-		case 0:	// start
+		case 0: // start
 			o.Range = new(Range)
 			return json.Unmarshal(data, o.Range)
-		case 1:	// range
+		case 1: // range
 			o.PrepareRenamePlaceholder = new(PrepareRenamePlaceholder)
 			return json.Unmarshal(data, o.PrepareRenamePlaceholder)
-		case 2:	// defaultBehavior
+		case 2: // defaultBehavior
 			o.PrepareRenameDefaultBehavior = new(PrepareRenameDefaultBehavior)
 			return json.Unmarshal(data, o.PrepareRenameDefaultBehavior)
 		}
@@ -14678,9 +14678,9 @@ func (o *VSReferenceItemsOrNull) UnmarshalJSONFrom(dec *json.Decoder) error {
 }
 
 type RequestFailureTelemetryEventOrPerformanceStatsTelemetryEventOrProjectInfoTelemetryEventOrNull struct {
-	RequestFailureTelemetryEvent	*RequestFailureTelemetryEvent
-	PerformanceStatsTelemetryEvent	*PerformanceStatsTelemetryEvent
-	ProjectInfoTelemetryEvent	*ProjectInfoTelemetryEvent
+	RequestFailureTelemetryEvent   *RequestFailureTelemetryEvent
+	PerformanceStatsTelemetryEvent *PerformanceStatsTelemetryEvent
+	ProjectInfoTelemetryEvent      *ProjectInfoTelemetryEvent
 }
 
 var _ json.MarshalerTo = (*RequestFailureTelemetryEventOrPerformanceStatsTelemetryEventOrProjectInfoTelemetryEventOrNull)(nil)
@@ -14719,9 +14719,9 @@ func (o *RequestFailureTelemetryEventOrPerformanceStatsTelemetryEventOrProjectIn
 }
 
 type TextDocumentFilterLanguageOrSchemeOrPattern struct {
-	Language	*TextDocumentFilterLanguage
-	Scheme		*TextDocumentFilterScheme
-	Pattern		*TextDocumentFilterPattern
+	Language *TextDocumentFilterLanguage
+	Scheme   *TextDocumentFilterScheme
+	Pattern  *TextDocumentFilterPattern
 }
 
 var _ json.MarshalerTo = (*TextDocumentFilterLanguageOrSchemeOrPattern)(nil)
@@ -14758,8 +14758,8 @@ func (o *TextDocumentFilterLanguageOrSchemeOrPattern) UnmarshalJSONFrom(dec *jso
 }
 
 type StringOrMarkedStringWithLanguage struct {
-	String				*string
-	MarkedStringWithLanguage	*MarkedStringWithLanguage
+	String                   *string
+	MarkedStringWithLanguage *MarkedStringWithLanguage
 }
 
 var _ json.MarshalerTo = (*StringOrMarkedStringWithLanguage)(nil)
@@ -14786,9 +14786,9 @@ func (o *StringOrMarkedStringWithLanguage) UnmarshalJSONFrom(dec *json.Decoder) 
 }
 
 type InlineValueTextOrVariableLookupOrEvaluatableExpression struct {
-	Text			*InlineValueText
-	VariableLookup		*InlineValueVariableLookup
-	EvaluatableExpression	*InlineValueEvaluatableExpression
+	Text                  *InlineValueText
+	VariableLookup        *InlineValueVariableLookup
+	EvaluatableExpression *InlineValueEvaluatableExpression
 }
 
 var _ json.MarshalerTo = (*InlineValueTextOrVariableLookupOrEvaluatableExpression)(nil)
@@ -14807,10 +14807,10 @@ func (o *InlineValueTextOrVariableLookupOrEvaluatableExpression) UnmarshalJSONFr
 		return err
 	}
 	switch jsonObjectHasKey(data, "text", "caseSensitiveLookup") {
-	case 0:	// text
+	case 0: // text
 		o.Text = new(InlineValueText)
 		return json.Unmarshal(data, o.Text)
-	case 1:	// caseSensitiveLookup
+	case 1: // caseSensitiveLookup
 		o.VariableLookup = new(InlineValueVariableLookup)
 		return json.Unmarshal(data, o.VariableLookup)
 	default:
@@ -15272,17 +15272,17 @@ func (v *ChangeAnnotationsSupportOptions) resolve() ResolvedChangeAnnotationsSup
 // converted to non-pointer values for easier access.
 type ResolvedWorkspaceEditClientCapabilities struct {
 	// The client supports versioned document changes in `WorkspaceEdit`s
-	DocumentChanges	bool	`json:"documentChanges,omitzero"`
+	DocumentChanges bool `json:"documentChanges,omitzero"`
 	// The resource operations the client supports. Clients should at least
 	// support 'create', 'rename' and 'delete' files and folders.
 	//
 	// Since: 3.13.0
-	ResourceOperations	[]ResourceOperationKind	`json:"resourceOperations,omitzero"`
+	ResourceOperations []ResourceOperationKind `json:"resourceOperations,omitzero"`
 	// The failure handling strategy of a client if applying the workspace edit
 	// fails.
 	//
 	// Since: 3.13.0
-	FailureHandling	FailureHandlingKind	`json:"failureHandling,omitzero"`
+	FailureHandling FailureHandlingKind `json:"failureHandling,omitzero"`
 	// Whether the client normalizes line endings to the client specific
 	// setting.
 	// If set to `true` the client will normalize line ending characters
@@ -15290,20 +15290,20 @@ type ResolvedWorkspaceEditClientCapabilities struct {
 	// character.
 	//
 	// Since: 3.16.0
-	NormalizesLineEndings	bool	`json:"normalizesLineEndings,omitzero"`
+	NormalizesLineEndings bool `json:"normalizesLineEndings,omitzero"`
 	// Whether the client in general supports change annotations on text edits,
 	// create file, rename file and delete file changes.
 	//
 	// Since: 3.16.0
-	ChangeAnnotationSupport	ResolvedChangeAnnotationsSupportOptions	`json:"changeAnnotationSupport,omitzero"`
+	ChangeAnnotationSupport ResolvedChangeAnnotationsSupportOptions `json:"changeAnnotationSupport,omitzero"`
 	// Whether the client supports `WorkspaceEditMetadata` in `WorkspaceEdit`s.
 	//
 	// Since: 3.18.0
-	MetadataSupport	bool	`json:"metadataSupport,omitzero"`
+	MetadataSupport bool `json:"metadataSupport,omitzero"`
 	// Whether the client supports snippets as text edits.
 	//
 	// Since: 3.18.0
-	SnippetEditSupport	bool	`json:"snippetEditSupport,omitzero"`
+	SnippetEditSupport bool `json:"snippetEditSupport,omitzero"`
 }
 
 func (v *WorkspaceEditClientCapabilities) resolve() ResolvedWorkspaceEditClientCapabilities {
@@ -15311,13 +15311,13 @@ func (v *WorkspaceEditClientCapabilities) resolve() ResolvedWorkspaceEditClientC
 		return ResolvedWorkspaceEditClientCapabilities{}
 	}
 	return ResolvedWorkspaceEditClientCapabilities{
-		DocumentChanges:		derefOr(v.DocumentChanges),
-		ResourceOperations:		derefOr(v.ResourceOperations),
-		FailureHandling:		derefOr(v.FailureHandling),
-		NormalizesLineEndings:		derefOr(v.NormalizesLineEndings),
-		ChangeAnnotationSupport:	v.ChangeAnnotationSupport.resolve(),
-		MetadataSupport:		derefOr(v.MetadataSupport),
-		SnippetEditSupport:		derefOr(v.SnippetEditSupport),
+		DocumentChanges:         derefOr(v.DocumentChanges),
+		ResourceOperations:      derefOr(v.ResourceOperations),
+		FailureHandling:         derefOr(v.FailureHandling),
+		NormalizesLineEndings:   derefOr(v.NormalizesLineEndings),
+		ChangeAnnotationSupport: v.ChangeAnnotationSupport.resolve(),
+		MetadataSupport:         derefOr(v.MetadataSupport),
+		SnippetEditSupport:      derefOr(v.SnippetEditSupport),
 	}
 }
 
@@ -15343,12 +15343,12 @@ type ResolvedDidChangeWatchedFilesClientCapabilities struct {
 	// Did change watched files notification supports dynamic registration. Please note
 	// that the current protocol doesn't support static configuration for file changes
 	// from the server side.
-	DynamicRegistration	bool	`json:"dynamicRegistration,omitzero"`
+	DynamicRegistration bool `json:"dynamicRegistration,omitzero"`
 	// Whether the client has support for pattern
 	// or not.
 	//
 	// Since: 3.17.0
-	RelativePatternSupport	bool	`json:"relativePatternSupport,omitzero"`
+	RelativePatternSupport bool `json:"relativePatternSupport,omitzero"`
 }
 
 func (v *DidChangeWatchedFilesClientCapabilities) resolve() ResolvedDidChangeWatchedFilesClientCapabilities {
@@ -15356,8 +15356,8 @@ func (v *DidChangeWatchedFilesClientCapabilities) resolve() ResolvedDidChangeWat
 		return ResolvedDidChangeWatchedFilesClientCapabilities{}
 	}
 	return ResolvedDidChangeWatchedFilesClientCapabilities{
-		DynamicRegistration:	derefOr(v.DynamicRegistration),
-		RelativePatternSupport:	derefOr(v.RelativePatternSupport),
+		DynamicRegistration:    derefOr(v.DynamicRegistration),
+		RelativePatternSupport: derefOr(v.RelativePatternSupport),
 	}
 }
 
@@ -15429,20 +15429,20 @@ func (v *ClientSymbolResolveOptions) resolve() ResolvedClientSymbolResolveOption
 // Client capabilities for a WorkspaceSymbolRequest.
 type ResolvedWorkspaceSymbolClientCapabilities struct {
 	// Symbol request supports dynamic registration.
-	DynamicRegistration	bool	`json:"dynamicRegistration,omitzero"`
+	DynamicRegistration bool `json:"dynamicRegistration,omitzero"`
 	// Specific capabilities for the `SymbolKind` in the `workspace/symbol` request.
-	SymbolKind	ResolvedClientSymbolKindOptions	`json:"symbolKind,omitzero"`
+	SymbolKind ResolvedClientSymbolKindOptions `json:"symbolKind,omitzero"`
 	// The client supports tags on `SymbolInformation`.
 	// Clients supporting tags have to handle unknown tags gracefully.
 	//
 	// Since: 3.16.0
-	TagSupport	ResolvedClientSymbolTagOptions	`json:"tagSupport,omitzero"`
+	TagSupport ResolvedClientSymbolTagOptions `json:"tagSupport,omitzero"`
 	// The client support partial workspace symbols. The client will send the
 	// request `workspaceSymbol/resolve` to the server to resolve additional
 	// properties.
 	//
 	// Since: 3.17.0
-	ResolveSupport	ResolvedClientSymbolResolveOptions	`json:"resolveSupport,omitzero"`
+	ResolveSupport ResolvedClientSymbolResolveOptions `json:"resolveSupport,omitzero"`
 }
 
 func (v *WorkspaceSymbolClientCapabilities) resolve() ResolvedWorkspaceSymbolClientCapabilities {
@@ -15450,10 +15450,10 @@ func (v *WorkspaceSymbolClientCapabilities) resolve() ResolvedWorkspaceSymbolCli
 		return ResolvedWorkspaceSymbolClientCapabilities{}
 	}
 	return ResolvedWorkspaceSymbolClientCapabilities{
-		DynamicRegistration:	derefOr(v.DynamicRegistration),
-		SymbolKind:		v.SymbolKind.resolve(),
-		TagSupport:		v.TagSupport.resolve(),
-		ResolveSupport:		v.ResolveSupport.resolve(),
+		DynamicRegistration: derefOr(v.DynamicRegistration),
+		SymbolKind:          v.SymbolKind.resolve(),
+		TagSupport:          v.TagSupport.resolve(),
+		ResolveSupport:      v.ResolveSupport.resolve(),
 	}
 }
 
@@ -15534,19 +15534,19 @@ func (v *CodeLensWorkspaceClientCapabilities) resolve() ResolvedCodeLensWorkspac
 // Since: 3.16.0
 type ResolvedFileOperationClientCapabilities struct {
 	// Whether the client supports dynamic registration for file requests/notifications.
-	DynamicRegistration	bool	`json:"dynamicRegistration,omitzero"`
+	DynamicRegistration bool `json:"dynamicRegistration,omitzero"`
 	// The client has support for sending didCreateFiles notifications.
-	DidCreate	bool	`json:"didCreate,omitzero"`
+	DidCreate bool `json:"didCreate,omitzero"`
 	// The client has support for sending willCreateFiles requests.
-	WillCreate	bool	`json:"willCreate,omitzero"`
+	WillCreate bool `json:"willCreate,omitzero"`
 	// The client has support for sending didRenameFiles notifications.
-	DidRename	bool	`json:"didRename,omitzero"`
+	DidRename bool `json:"didRename,omitzero"`
 	// The client has support for sending willRenameFiles requests.
-	WillRename	bool	`json:"willRename,omitzero"`
+	WillRename bool `json:"willRename,omitzero"`
 	// The client has support for sending didDeleteFiles notifications.
-	DidDelete	bool	`json:"didDelete,omitzero"`
+	DidDelete bool `json:"didDelete,omitzero"`
 	// The client has support for sending willDeleteFiles requests.
-	WillDelete	bool	`json:"willDelete,omitzero"`
+	WillDelete bool `json:"willDelete,omitzero"`
 }
 
 func (v *FileOperationClientCapabilities) resolve() ResolvedFileOperationClientCapabilities {
@@ -15554,13 +15554,13 @@ func (v *FileOperationClientCapabilities) resolve() ResolvedFileOperationClientC
 		return ResolvedFileOperationClientCapabilities{}
 	}
 	return ResolvedFileOperationClientCapabilities{
-		DynamicRegistration:	derefOr(v.DynamicRegistration),
-		DidCreate:		derefOr(v.DidCreate),
-		WillCreate:		derefOr(v.WillCreate),
-		DidRename:		derefOr(v.DidRename),
-		WillRename:		derefOr(v.WillRename),
-		DidDelete:		derefOr(v.DidDelete),
-		WillDelete:		derefOr(v.WillDelete),
+		DynamicRegistration: derefOr(v.DynamicRegistration),
+		DidCreate:           derefOr(v.DidCreate),
+		WillCreate:          derefOr(v.WillCreate),
+		DidRename:           derefOr(v.DidRename),
+		WillRename:          derefOr(v.WillRename),
+		DidDelete:           derefOr(v.DidDelete),
+		WillDelete:          derefOr(v.WillDelete),
 	}
 }
 
@@ -15698,62 +15698,62 @@ type ResolvedWorkspaceClientCapabilities struct {
 	// The client supports applying batch edits
 	// to the workspace by supporting the request
 	// 'workspace/applyEdit'
-	ApplyEdit	bool	`json:"applyEdit,omitzero"`
+	ApplyEdit bool `json:"applyEdit,omitzero"`
 	// Capabilities specific to `WorkspaceEdit`s.
-	WorkspaceEdit	ResolvedWorkspaceEditClientCapabilities	`json:"workspaceEdit,omitzero"`
+	WorkspaceEdit ResolvedWorkspaceEditClientCapabilities `json:"workspaceEdit,omitzero"`
 	// Capabilities specific to the `workspace/didChangeConfiguration` notification.
-	DidChangeConfiguration	ResolvedDidChangeConfigurationClientCapabilities	`json:"didChangeConfiguration,omitzero"`
+	DidChangeConfiguration ResolvedDidChangeConfigurationClientCapabilities `json:"didChangeConfiguration,omitzero"`
 	// Capabilities specific to the `workspace/didChangeWatchedFiles` notification.
-	DidChangeWatchedFiles	ResolvedDidChangeWatchedFilesClientCapabilities	`json:"didChangeWatchedFiles,omitzero"`
+	DidChangeWatchedFiles ResolvedDidChangeWatchedFilesClientCapabilities `json:"didChangeWatchedFiles,omitzero"`
 	// Capabilities specific to the `workspace/symbol` request.
-	Symbol	ResolvedWorkspaceSymbolClientCapabilities	`json:"symbol,omitzero"`
+	Symbol ResolvedWorkspaceSymbolClientCapabilities `json:"symbol,omitzero"`
 	// Capabilities specific to the `workspace/executeCommand` request.
-	ExecuteCommand	ResolvedExecuteCommandClientCapabilities	`json:"executeCommand,omitzero"`
+	ExecuteCommand ResolvedExecuteCommandClientCapabilities `json:"executeCommand,omitzero"`
 	// The client has support for workspace folders.
 	//
 	// Since: 3.6.0
-	WorkspaceFolders	bool	`json:"workspaceFolders,omitzero"`
+	WorkspaceFolders bool `json:"workspaceFolders,omitzero"`
 	// The client supports `workspace/configuration` requests.
 	//
 	// Since: 3.6.0
-	Configuration	bool	`json:"configuration,omitzero"`
+	Configuration bool `json:"configuration,omitzero"`
 	// Capabilities specific to the semantic token requests scoped to the
 	// workspace.
 	//
 	// Since: 3.16.0.
-	SemanticTokens	ResolvedSemanticTokensWorkspaceClientCapabilities	`json:"semanticTokens,omitzero"`
+	SemanticTokens ResolvedSemanticTokensWorkspaceClientCapabilities `json:"semanticTokens,omitzero"`
 	// Capabilities specific to the code lens requests scoped to the
 	// workspace.
 	//
 	// Since: 3.16.0.
-	CodeLens	ResolvedCodeLensWorkspaceClientCapabilities	`json:"codeLens,omitzero"`
+	CodeLens ResolvedCodeLensWorkspaceClientCapabilities `json:"codeLens,omitzero"`
 	// The client has support for file notifications/requests for user operations on files.
 	//
 	// Since 3.16.0
-	FileOperations	ResolvedFileOperationClientCapabilities	`json:"fileOperations,omitzero"`
+	FileOperations ResolvedFileOperationClientCapabilities `json:"fileOperations,omitzero"`
 	// Capabilities specific to the inline values requests scoped to the
 	// workspace.
 	//
 	// Since: 3.17.0.
-	InlineValue	ResolvedInlineValueWorkspaceClientCapabilities	`json:"inlineValue,omitzero"`
+	InlineValue ResolvedInlineValueWorkspaceClientCapabilities `json:"inlineValue,omitzero"`
 	// Capabilities specific to the inlay hint requests scoped to the
 	// workspace.
 	//
 	// Since: 3.17.0.
-	InlayHint	ResolvedInlayHintWorkspaceClientCapabilities	`json:"inlayHint,omitzero"`
+	InlayHint ResolvedInlayHintWorkspaceClientCapabilities `json:"inlayHint,omitzero"`
 	// Capabilities specific to the diagnostic requests scoped to the
 	// workspace.
 	//
 	// Since: 3.17.0.
-	Diagnostics	ResolvedDiagnosticWorkspaceClientCapabilities	`json:"diagnostics,omitzero"`
+	Diagnostics ResolvedDiagnosticWorkspaceClientCapabilities `json:"diagnostics,omitzero"`
 	// Capabilities specific to the folding range requests scoped to the workspace.
 	//
 	// Since: 3.18.0
-	FoldingRange	ResolvedFoldingRangeWorkspaceClientCapabilities	`json:"foldingRange,omitzero"`
+	FoldingRange ResolvedFoldingRangeWorkspaceClientCapabilities `json:"foldingRange,omitzero"`
 	// Capabilities specific to the `workspace/textDocumentContent` request.
 	//
 	// Since: 3.18.0
-	TextDocumentContent	ResolvedTextDocumentContentClientCapabilities	`json:"textDocumentContent,omitzero"`
+	TextDocumentContent ResolvedTextDocumentContentClientCapabilities `json:"textDocumentContent,omitzero"`
 }
 
 func (v *WorkspaceClientCapabilities) resolve() ResolvedWorkspaceClientCapabilities {
@@ -15761,22 +15761,22 @@ func (v *WorkspaceClientCapabilities) resolve() ResolvedWorkspaceClientCapabilit
 		return ResolvedWorkspaceClientCapabilities{}
 	}
 	return ResolvedWorkspaceClientCapabilities{
-		ApplyEdit:		derefOr(v.ApplyEdit),
-		WorkspaceEdit:		v.WorkspaceEdit.resolve(),
-		DidChangeConfiguration:	v.DidChangeConfiguration.resolve(),
-		DidChangeWatchedFiles:	v.DidChangeWatchedFiles.resolve(),
-		Symbol:			v.Symbol.resolve(),
-		ExecuteCommand:		v.ExecuteCommand.resolve(),
-		WorkspaceFolders:	derefOr(v.WorkspaceFolders),
-		Configuration:		derefOr(v.Configuration),
-		SemanticTokens:		v.SemanticTokens.resolve(),
-		CodeLens:		v.CodeLens.resolve(),
-		FileOperations:		v.FileOperations.resolve(),
-		InlineValue:		v.InlineValue.resolve(),
-		InlayHint:		v.InlayHint.resolve(),
-		Diagnostics:		v.Diagnostics.resolve(),
-		FoldingRange:		v.FoldingRange.resolve(),
-		TextDocumentContent:	v.TextDocumentContent.resolve(),
+		ApplyEdit:              derefOr(v.ApplyEdit),
+		WorkspaceEdit:          v.WorkspaceEdit.resolve(),
+		DidChangeConfiguration: v.DidChangeConfiguration.resolve(),
+		DidChangeWatchedFiles:  v.DidChangeWatchedFiles.resolve(),
+		Symbol:                 v.Symbol.resolve(),
+		ExecuteCommand:         v.ExecuteCommand.resolve(),
+		WorkspaceFolders:       derefOr(v.WorkspaceFolders),
+		Configuration:          derefOr(v.Configuration),
+		SemanticTokens:         v.SemanticTokens.resolve(),
+		CodeLens:               v.CodeLens.resolve(),
+		FileOperations:         v.FileOperations.resolve(),
+		InlineValue:            v.InlineValue.resolve(),
+		InlayHint:              v.InlayHint.resolve(),
+		Diagnostics:            v.Diagnostics.resolve(),
+		FoldingRange:           v.FoldingRange.resolve(),
+		TextDocumentContent:    v.TextDocumentContent.resolve(),
 	}
 }
 
@@ -15784,15 +15784,15 @@ func (v *WorkspaceClientCapabilities) resolve() ResolvedWorkspaceClientCapabilit
 // converted to non-pointer values for easier access.
 type ResolvedTextDocumentSyncClientCapabilities struct {
 	// Whether text document synchronization supports dynamic registration.
-	DynamicRegistration	bool	`json:"dynamicRegistration,omitzero"`
+	DynamicRegistration bool `json:"dynamicRegistration,omitzero"`
 	// The client supports sending will save notifications.
-	WillSave	bool	`json:"willSave,omitzero"`
+	WillSave bool `json:"willSave,omitzero"`
 	// The client supports sending a will save request and
 	// waits for a response providing text edits which will
 	// be applied to the document before it is saved.
-	WillSaveWaitUntil	bool	`json:"willSaveWaitUntil,omitzero"`
+	WillSaveWaitUntil bool `json:"willSaveWaitUntil,omitzero"`
 	// The client supports did save notifications.
-	DidSave	bool	`json:"didSave,omitzero"`
+	DidSave bool `json:"didSave,omitzero"`
 }
 
 func (v *TextDocumentSyncClientCapabilities) resolve() ResolvedTextDocumentSyncClientCapabilities {
@@ -15800,10 +15800,10 @@ func (v *TextDocumentSyncClientCapabilities) resolve() ResolvedTextDocumentSyncC
 		return ResolvedTextDocumentSyncClientCapabilities{}
 	}
 	return ResolvedTextDocumentSyncClientCapabilities{
-		DynamicRegistration:	derefOr(v.DynamicRegistration),
-		WillSave:		derefOr(v.WillSave),
-		WillSaveWaitUntil:	derefOr(v.WillSaveWaitUntil),
-		DidSave:		derefOr(v.DidSave),
+		DynamicRegistration: derefOr(v.DynamicRegistration),
+		WillSave:            derefOr(v.WillSave),
+		WillSaveWaitUntil:   derefOr(v.WillSaveWaitUntil),
+		DidSave:             derefOr(v.DidSave),
 	}
 }
 
@@ -15889,45 +15889,45 @@ type ResolvedClientCompletionItemOptions struct {
 	// and `${3:foo}`. `$0` defines the final tab stop, it defaults to
 	// the end of the snippet. Placeholders with equal identifiers are linked,
 	// that is typing in one will update others too.
-	SnippetSupport	bool	`json:"snippetSupport,omitzero"`
+	SnippetSupport bool `json:"snippetSupport,omitzero"`
 	// Client supports commit characters on a completion item.
-	CommitCharactersSupport	bool	`json:"commitCharactersSupport,omitzero"`
+	CommitCharactersSupport bool `json:"commitCharactersSupport,omitzero"`
 	// Client supports the following content formats for the documentation
 	// property. The order describes the preferred format of the client.
-	DocumentationFormat	[]MarkupKind	`json:"documentationFormat,omitzero"`
+	DocumentationFormat []MarkupKind `json:"documentationFormat,omitzero"`
 	// Client supports the deprecated property on a completion item.
-	DeprecatedSupport	bool	`json:"deprecatedSupport,omitzero"`
+	DeprecatedSupport bool `json:"deprecatedSupport,omitzero"`
 	// Client supports the preselect property on a completion item.
-	PreselectSupport	bool	`json:"preselectSupport,omitzero"`
+	PreselectSupport bool `json:"preselectSupport,omitzero"`
 	// Client supports the tag property on a completion item. Clients supporting
 	// tags have to handle unknown tags gracefully. Clients especially need to
 	// preserve unknown tags when sending a completion item back to the server in
 	// a resolve call.
 	//
 	// Since: 3.15.0
-	TagSupport	ResolvedCompletionItemTagOptions	`json:"tagSupport,omitzero"`
+	TagSupport ResolvedCompletionItemTagOptions `json:"tagSupport,omitzero"`
 	// Client support insert replace edit to control different behavior if a
 	// completion item is inserted in the text or should replace text.
 	//
 	// Since: 3.16.0
-	InsertReplaceSupport	bool	`json:"insertReplaceSupport,omitzero"`
+	InsertReplaceSupport bool `json:"insertReplaceSupport,omitzero"`
 	// Indicates which properties a client can resolve lazily on a completion
 	// item. Before version 3.16.0 only the predefined properties `documentation`
 	// and `details` could be resolved lazily.
 	//
 	// Since: 3.16.0
-	ResolveSupport	ResolvedClientCompletionItemResolveOptions	`json:"resolveSupport,omitzero"`
+	ResolveSupport ResolvedClientCompletionItemResolveOptions `json:"resolveSupport,omitzero"`
 	// The client supports the `insertTextMode` property on
 	// a completion item to override the whitespace handling mode
 	// as defined by the client (see `insertTextMode`).
 	//
 	// Since: 3.16.0
-	InsertTextModeSupport	ResolvedClientCompletionItemInsertTextModeOptions	`json:"insertTextModeSupport,omitzero"`
+	InsertTextModeSupport ResolvedClientCompletionItemInsertTextModeOptions `json:"insertTextModeSupport,omitzero"`
 	// The client has support for completion item label
 	// details (see also `CompletionItemLabelDetails`).
 	//
 	// Since: 3.17.0
-	LabelDetailsSupport	bool	`json:"labelDetailsSupport,omitzero"`
+	LabelDetailsSupport bool `json:"labelDetailsSupport,omitzero"`
 }
 
 func (v *ClientCompletionItemOptions) resolve() ResolvedClientCompletionItemOptions {
@@ -15935,16 +15935,16 @@ func (v *ClientCompletionItemOptions) resolve() ResolvedClientCompletionItemOpti
 		return ResolvedClientCompletionItemOptions{}
 	}
 	return ResolvedClientCompletionItemOptions{
-		SnippetSupport:			derefOr(v.SnippetSupport),
-		CommitCharactersSupport:	derefOr(v.CommitCharactersSupport),
-		DocumentationFormat:		derefOr(v.DocumentationFormat),
-		DeprecatedSupport:		derefOr(v.DeprecatedSupport),
-		PreselectSupport:		derefOr(v.PreselectSupport),
-		TagSupport:			v.TagSupport.resolve(),
-		InsertReplaceSupport:		derefOr(v.InsertReplaceSupport),
-		ResolveSupport:			v.ResolveSupport.resolve(),
-		InsertTextModeSupport:		v.InsertTextModeSupport.resolve(),
-		LabelDetailsSupport:		derefOr(v.LabelDetailsSupport),
+		SnippetSupport:          derefOr(v.SnippetSupport),
+		CommitCharactersSupport: derefOr(v.CommitCharactersSupport),
+		DocumentationFormat:     derefOr(v.DocumentationFormat),
+		DeprecatedSupport:       derefOr(v.DeprecatedSupport),
+		PreselectSupport:        derefOr(v.PreselectSupport),
+		TagSupport:              v.TagSupport.resolve(),
+		InsertReplaceSupport:    derefOr(v.InsertReplaceSupport),
+		ResolveSupport:          v.ResolveSupport.resolve(),
+		InsertTextModeSupport:   v.InsertTextModeSupport.resolve(),
+		LabelDetailsSupport:     derefOr(v.LabelDetailsSupport),
 	}
 }
 
@@ -15989,7 +15989,7 @@ type ResolvedCompletionListCapabilities struct {
 	// no properties are supported.
 	//
 	// Since: 3.17.0
-	ItemDefaults	[]string	`json:"itemDefaults,omitzero"`
+	ItemDefaults []string `json:"itemDefaults,omitzero"`
 	// Specifies whether the client supports `CompletionList.applyKind` to
 	// indicate how supported values from `completionList.itemDefaults`
 	// and `completion` will be combined.
@@ -16001,7 +16001,7 @@ type ResolvedCompletionListCapabilities struct {
 	// defined in `CompletionList.applyKind`.
 	//
 	// Since: 3.18.0
-	ApplyKindSupport	bool	`json:"applyKindSupport,omitzero"`
+	ApplyKindSupport bool `json:"applyKindSupport,omitzero"`
 }
 
 func (v *CompletionListCapabilities) resolve() ResolvedCompletionListCapabilities {
@@ -16009,8 +16009,8 @@ func (v *CompletionListCapabilities) resolve() ResolvedCompletionListCapabilitie
 		return ResolvedCompletionListCapabilities{}
 	}
 	return ResolvedCompletionListCapabilities{
-		ItemDefaults:		derefOr(v.ItemDefaults),
-		ApplyKindSupport:	derefOr(v.ApplyKindSupport),
+		ItemDefaults:     derefOr(v.ItemDefaults),
+		ApplyKindSupport: derefOr(v.ApplyKindSupport),
 	}
 }
 
@@ -16020,26 +16020,26 @@ func (v *CompletionListCapabilities) resolve() ResolvedCompletionListCapabilitie
 // Completion client capabilities
 type ResolvedCompletionClientCapabilities struct {
 	// Whether completion supports dynamic registration.
-	DynamicRegistration	bool	`json:"dynamicRegistration,omitzero"`
+	DynamicRegistration bool `json:"dynamicRegistration,omitzero"`
 	// The client supports the following `CompletionItem` specific
 	// capabilities.
-	CompletionItem	ResolvedClientCompletionItemOptions	`json:"completionItem,omitzero"`
+	CompletionItem ResolvedClientCompletionItemOptions `json:"completionItem,omitzero"`
 	// The client supports the following completion item kinds.
-	CompletionItemKind	ResolvedClientCompletionItemOptionsKind	`json:"completionItemKind,omitzero"`
+	CompletionItemKind ResolvedClientCompletionItemOptionsKind `json:"completionItemKind,omitzero"`
 	// Defines how the client handles whitespace and indentation
 	// when accepting a completion item that uses multi line
 	// text in either `insertText` or `textEdit`.
 	//
 	// Since: 3.17.0
-	InsertTextMode	InsertTextMode	`json:"insertTextMode,omitzero"`
+	InsertTextMode InsertTextMode `json:"insertTextMode,omitzero"`
 	// The client supports to send additional context information for a
 	// `textDocument/completion` request.
-	ContextSupport	bool	`json:"contextSupport,omitzero"`
+	ContextSupport bool `json:"contextSupport,omitzero"`
 	// The client supports the following `CompletionList` specific
 	// capabilities.
 	//
 	// Since: 3.17.0
-	CompletionList	ResolvedCompletionListCapabilities	`json:"completionList,omitzero"`
+	CompletionList ResolvedCompletionListCapabilities `json:"completionList,omitzero"`
 }
 
 func (v *CompletionClientCapabilities) resolve() ResolvedCompletionClientCapabilities {
@@ -16047,12 +16047,12 @@ func (v *CompletionClientCapabilities) resolve() ResolvedCompletionClientCapabil
 		return ResolvedCompletionClientCapabilities{}
 	}
 	return ResolvedCompletionClientCapabilities{
-		DynamicRegistration:	derefOr(v.DynamicRegistration),
-		CompletionItem:		v.CompletionItem.resolve(),
-		CompletionItemKind:	v.CompletionItemKind.resolve(),
-		InsertTextMode:		derefOr(v.InsertTextMode),
-		ContextSupport:		derefOr(v.ContextSupport),
-		CompletionList:		v.CompletionList.resolve(),
+		DynamicRegistration: derefOr(v.DynamicRegistration),
+		CompletionItem:      v.CompletionItem.resolve(),
+		CompletionItemKind:  v.CompletionItemKind.resolve(),
+		InsertTextMode:      derefOr(v.InsertTextMode),
+		ContextSupport:      derefOr(v.ContextSupport),
+		CompletionList:      v.CompletionList.resolve(),
 	}
 }
 
@@ -16060,10 +16060,10 @@ func (v *CompletionClientCapabilities) resolve() ResolvedCompletionClientCapabil
 // converted to non-pointer values for easier access.
 type ResolvedHoverClientCapabilities struct {
 	// Whether hover supports dynamic registration.
-	DynamicRegistration	bool	`json:"dynamicRegistration,omitzero"`
+	DynamicRegistration bool `json:"dynamicRegistration,omitzero"`
 	// Client supports the following content formats for the content
 	// property. The order describes the preferred format of the client.
-	ContentFormat	[]MarkupKind	`json:"contentFormat,omitzero"`
+	ContentFormat []MarkupKind `json:"contentFormat,omitzero"`
 }
 
 func (v *HoverClientCapabilities) resolve() ResolvedHoverClientCapabilities {
@@ -16071,8 +16071,8 @@ func (v *HoverClientCapabilities) resolve() ResolvedHoverClientCapabilities {
 		return ResolvedHoverClientCapabilities{}
 	}
 	return ResolvedHoverClientCapabilities{
-		DynamicRegistration:	derefOr(v.DynamicRegistration),
-		ContentFormat:		derefOr(v.ContentFormat),
+		DynamicRegistration: derefOr(v.DynamicRegistration),
+		ContentFormat:       derefOr(v.ContentFormat),
 	}
 }
 
@@ -16104,20 +16104,20 @@ func (v *ClientSignatureParameterInformationOptions) resolve() ResolvedClientSig
 type ResolvedClientSignatureInformationOptions struct {
 	// Client supports the following content formats for the documentation
 	// property. The order describes the preferred format of the client.
-	DocumentationFormat	[]MarkupKind	`json:"documentationFormat,omitzero"`
+	DocumentationFormat []MarkupKind `json:"documentationFormat,omitzero"`
 	// Client capabilities specific to parameter information.
-	ParameterInformation	ResolvedClientSignatureParameterInformationOptions	`json:"parameterInformation,omitzero"`
+	ParameterInformation ResolvedClientSignatureParameterInformationOptions `json:"parameterInformation,omitzero"`
 	// The client supports the `activeParameter` property on `SignatureInformation`
 	// literal.
 	//
 	// Since: 3.16.0
-	ActiveParameterSupport	bool	`json:"activeParameterSupport,omitzero"`
+	ActiveParameterSupport bool `json:"activeParameterSupport,omitzero"`
 	// The client supports the `activeParameter` property on
 	// `SignatureHelp`/`SignatureInformation` being set to `null` to
 	// indicate that no parameter should be active.
 	//
 	// Since: 3.18.0
-	NoActiveParameterSupport	bool	`json:"noActiveParameterSupport,omitzero"`
+	NoActiveParameterSupport bool `json:"noActiveParameterSupport,omitzero"`
 }
 
 func (v *ClientSignatureInformationOptions) resolve() ResolvedClientSignatureInformationOptions {
@@ -16125,10 +16125,10 @@ func (v *ClientSignatureInformationOptions) resolve() ResolvedClientSignatureInf
 		return ResolvedClientSignatureInformationOptions{}
 	}
 	return ResolvedClientSignatureInformationOptions{
-		DocumentationFormat:		derefOr(v.DocumentationFormat),
-		ParameterInformation:		v.ParameterInformation.resolve(),
-		ActiveParameterSupport:		derefOr(v.ActiveParameterSupport),
-		NoActiveParameterSupport:	derefOr(v.NoActiveParameterSupport),
+		DocumentationFormat:      derefOr(v.DocumentationFormat),
+		ParameterInformation:     v.ParameterInformation.resolve(),
+		ActiveParameterSupport:   derefOr(v.ActiveParameterSupport),
+		NoActiveParameterSupport: derefOr(v.NoActiveParameterSupport),
 	}
 }
 
@@ -16138,17 +16138,17 @@ func (v *ClientSignatureInformationOptions) resolve() ResolvedClientSignatureInf
 // Client Capabilities for a SignatureHelpRequest.
 type ResolvedSignatureHelpClientCapabilities struct {
 	// Whether signature help supports dynamic registration.
-	DynamicRegistration	bool	`json:"dynamicRegistration,omitzero"`
+	DynamicRegistration bool `json:"dynamicRegistration,omitzero"`
 	// The client supports the following `SignatureInformation`
 	// specific properties.
-	SignatureInformation	ResolvedClientSignatureInformationOptions	`json:"signatureInformation,omitzero"`
+	SignatureInformation ResolvedClientSignatureInformationOptions `json:"signatureInformation,omitzero"`
 	// The client supports to send additional context information for a
 	// `textDocument/signatureHelp` request. A client that opts into
 	// contextSupport will also support the `retriggerCharacters` on
 	// `SignatureHelpOptions`.
 	//
 	// Since: 3.15.0
-	ContextSupport	bool	`json:"contextSupport,omitzero"`
+	ContextSupport bool `json:"contextSupport,omitzero"`
 }
 
 func (v *SignatureHelpClientCapabilities) resolve() ResolvedSignatureHelpClientCapabilities {
@@ -16156,9 +16156,9 @@ func (v *SignatureHelpClientCapabilities) resolve() ResolvedSignatureHelpClientC
 		return ResolvedSignatureHelpClientCapabilities{}
 	}
 	return ResolvedSignatureHelpClientCapabilities{
-		DynamicRegistration:	derefOr(v.DynamicRegistration),
-		SignatureInformation:	v.SignatureInformation.resolve(),
-		ContextSupport:		derefOr(v.ContextSupport),
+		DynamicRegistration:  derefOr(v.DynamicRegistration),
+		SignatureInformation: v.SignatureInformation.resolve(),
+		ContextSupport:       derefOr(v.ContextSupport),
 	}
 }
 
@@ -16170,9 +16170,9 @@ type ResolvedDeclarationClientCapabilities struct {
 	// Whether declaration supports dynamic registration. If this is set to `true`
 	// the client supports the new `DeclarationRegistrationOptions` return value
 	// for the corresponding server capability as well.
-	DynamicRegistration	bool	`json:"dynamicRegistration,omitzero"`
+	DynamicRegistration bool `json:"dynamicRegistration,omitzero"`
 	// The client supports additional metadata in the form of declaration links.
-	LinkSupport	bool	`json:"linkSupport,omitzero"`
+	LinkSupport bool `json:"linkSupport,omitzero"`
 }
 
 func (v *DeclarationClientCapabilities) resolve() ResolvedDeclarationClientCapabilities {
@@ -16180,8 +16180,8 @@ func (v *DeclarationClientCapabilities) resolve() ResolvedDeclarationClientCapab
 		return ResolvedDeclarationClientCapabilities{}
 	}
 	return ResolvedDeclarationClientCapabilities{
-		DynamicRegistration:	derefOr(v.DynamicRegistration),
-		LinkSupport:		derefOr(v.LinkSupport),
+		DynamicRegistration: derefOr(v.DynamicRegistration),
+		LinkSupport:         derefOr(v.LinkSupport),
 	}
 }
 
@@ -16191,11 +16191,11 @@ func (v *DeclarationClientCapabilities) resolve() ResolvedDeclarationClientCapab
 // Client Capabilities for a DefinitionRequest.
 type ResolvedDefinitionClientCapabilities struct {
 	// Whether definition supports dynamic registration.
-	DynamicRegistration	bool	`json:"dynamicRegistration,omitzero"`
+	DynamicRegistration bool `json:"dynamicRegistration,omitzero"`
 	// The client supports additional metadata in the form of definition links.
 	//
 	// Since: 3.14.0
-	LinkSupport	bool	`json:"linkSupport,omitzero"`
+	LinkSupport bool `json:"linkSupport,omitzero"`
 }
 
 func (v *DefinitionClientCapabilities) resolve() ResolvedDefinitionClientCapabilities {
@@ -16203,8 +16203,8 @@ func (v *DefinitionClientCapabilities) resolve() ResolvedDefinitionClientCapabil
 		return ResolvedDefinitionClientCapabilities{}
 	}
 	return ResolvedDefinitionClientCapabilities{
-		DynamicRegistration:	derefOr(v.DynamicRegistration),
-		LinkSupport:		derefOr(v.LinkSupport),
+		DynamicRegistration: derefOr(v.DynamicRegistration),
+		LinkSupport:         derefOr(v.LinkSupport),
 	}
 }
 
@@ -16216,11 +16216,11 @@ type ResolvedTypeDefinitionClientCapabilities struct {
 	// Whether implementation supports dynamic registration. If this is set to `true`
 	// the client supports the new `TypeDefinitionRegistrationOptions` return value
 	// for the corresponding server capability as well.
-	DynamicRegistration	bool	`json:"dynamicRegistration,omitzero"`
+	DynamicRegistration bool `json:"dynamicRegistration,omitzero"`
 	// The client supports additional metadata in the form of definition links.
 	//
 	// Since 3.14.0
-	LinkSupport	bool	`json:"linkSupport,omitzero"`
+	LinkSupport bool `json:"linkSupport,omitzero"`
 }
 
 func (v *TypeDefinitionClientCapabilities) resolve() ResolvedTypeDefinitionClientCapabilities {
@@ -16228,8 +16228,8 @@ func (v *TypeDefinitionClientCapabilities) resolve() ResolvedTypeDefinitionClien
 		return ResolvedTypeDefinitionClientCapabilities{}
 	}
 	return ResolvedTypeDefinitionClientCapabilities{
-		DynamicRegistration:	derefOr(v.DynamicRegistration),
-		LinkSupport:		derefOr(v.LinkSupport),
+		DynamicRegistration: derefOr(v.DynamicRegistration),
+		LinkSupport:         derefOr(v.LinkSupport),
 	}
 }
 
@@ -16241,11 +16241,11 @@ type ResolvedImplementationClientCapabilities struct {
 	// Whether implementation supports dynamic registration. If this is set to `true`
 	// the client supports the new `ImplementationRegistrationOptions` return value
 	// for the corresponding server capability as well.
-	DynamicRegistration	bool	`json:"dynamicRegistration,omitzero"`
+	DynamicRegistration bool `json:"dynamicRegistration,omitzero"`
 	// The client supports additional metadata in the form of definition links.
 	//
 	// Since: 3.14.0
-	LinkSupport	bool	`json:"linkSupport,omitzero"`
+	LinkSupport bool `json:"linkSupport,omitzero"`
 }
 
 func (v *ImplementationClientCapabilities) resolve() ResolvedImplementationClientCapabilities {
@@ -16253,8 +16253,8 @@ func (v *ImplementationClientCapabilities) resolve() ResolvedImplementationClien
 		return ResolvedImplementationClientCapabilities{}
 	}
 	return ResolvedImplementationClientCapabilities{
-		DynamicRegistration:	derefOr(v.DynamicRegistration),
-		LinkSupport:		derefOr(v.LinkSupport),
+		DynamicRegistration: derefOr(v.DynamicRegistration),
+		LinkSupport:         derefOr(v.LinkSupport),
 	}
 }
 
@@ -16300,23 +16300,23 @@ func (v *DocumentHighlightClientCapabilities) resolve() ResolvedDocumentHighligh
 // Client Capabilities for a DocumentSymbolRequest.
 type ResolvedDocumentSymbolClientCapabilities struct {
 	// Whether document symbol supports dynamic registration.
-	DynamicRegistration	bool	`json:"dynamicRegistration,omitzero"`
+	DynamicRegistration bool `json:"dynamicRegistration,omitzero"`
 	// Specific capabilities for the `SymbolKind` in the
 	// `textDocument/documentSymbol` request.
-	SymbolKind	ResolvedClientSymbolKindOptions	`json:"symbolKind,omitzero"`
+	SymbolKind ResolvedClientSymbolKindOptions `json:"symbolKind,omitzero"`
 	// The client supports hierarchical document symbols.
-	HierarchicalDocumentSymbolSupport	bool	`json:"hierarchicalDocumentSymbolSupport,omitzero"`
+	HierarchicalDocumentSymbolSupport bool `json:"hierarchicalDocumentSymbolSupport,omitzero"`
 	// The client supports tags on `SymbolInformation`. Tags are supported on
 	// `DocumentSymbol` if `hierarchicalDocumentSymbolSupport` is set to true.
 	// Clients supporting tags have to handle unknown tags gracefully.
 	//
 	// Since: 3.16.0
-	TagSupport	ResolvedClientSymbolTagOptions	`json:"tagSupport,omitzero"`
+	TagSupport ResolvedClientSymbolTagOptions `json:"tagSupport,omitzero"`
 	// The client supports an additional label presented in the UI when
 	// registering a document symbol provider.
 	//
 	// Since: 3.16.0
-	LabelSupport	bool	`json:"labelSupport,omitzero"`
+	LabelSupport bool `json:"labelSupport,omitzero"`
 }
 
 func (v *DocumentSymbolClientCapabilities) resolve() ResolvedDocumentSymbolClientCapabilities {
@@ -16324,11 +16324,11 @@ func (v *DocumentSymbolClientCapabilities) resolve() ResolvedDocumentSymbolClien
 		return ResolvedDocumentSymbolClientCapabilities{}
 	}
 	return ResolvedDocumentSymbolClientCapabilities{
-		DynamicRegistration:			derefOr(v.DynamicRegistration),
-		SymbolKind:				v.SymbolKind.resolve(),
-		HierarchicalDocumentSymbolSupport:	derefOr(v.HierarchicalDocumentSymbolSupport),
-		TagSupport:				v.TagSupport.resolve(),
-		LabelSupport:				derefOr(v.LabelSupport),
+		DynamicRegistration:               derefOr(v.DynamicRegistration),
+		SymbolKind:                        v.SymbolKind.resolve(),
+		HierarchicalDocumentSymbolSupport: derefOr(v.HierarchicalDocumentSymbolSupport),
+		TagSupport:                        v.TagSupport.resolve(),
+		LabelSupport:                      derefOr(v.LabelSupport),
 	}
 }
 
@@ -16414,32 +16414,32 @@ func (v *CodeActionTagOptions) resolve() ResolvedCodeActionTagOptions {
 // The Client Capabilities of a CodeActionRequest.
 type ResolvedCodeActionClientCapabilities struct {
 	// Whether code action supports dynamic registration.
-	DynamicRegistration	bool	`json:"dynamicRegistration,omitzero"`
+	DynamicRegistration bool `json:"dynamicRegistration,omitzero"`
 	// The client support code action literals of type `CodeAction` as a valid
 	// response of the `textDocument/codeAction` request. If the property is not
 	// set the request can only return `Command` literals.
 	//
 	// Since: 3.8.0
-	CodeActionLiteralSupport	ResolvedClientCodeActionLiteralOptions	`json:"codeActionLiteralSupport,omitzero"`
+	CodeActionLiteralSupport ResolvedClientCodeActionLiteralOptions `json:"codeActionLiteralSupport,omitzero"`
 	// Whether code action supports the `isPreferred` property.
 	//
 	// Since: 3.15.0
-	IsPreferredSupport	bool	`json:"isPreferredSupport,omitzero"`
+	IsPreferredSupport bool `json:"isPreferredSupport,omitzero"`
 	// Whether code action supports the `disabled` property.
 	//
 	// Since: 3.16.0
-	DisabledSupport	bool	`json:"disabledSupport,omitzero"`
+	DisabledSupport bool `json:"disabledSupport,omitzero"`
 	// Whether code action supports the `data` property which is
 	// preserved between a `textDocument/codeAction` and a
 	// `codeAction/resolve` request.
 	//
 	// Since: 3.16.0
-	DataSupport	bool	`json:"dataSupport,omitzero"`
+	DataSupport bool `json:"dataSupport,omitzero"`
 	// Whether the client supports resolving additional code action
 	// properties via a separate `codeAction/resolve` request.
 	//
 	// Since: 3.16.0
-	ResolveSupport	ResolvedClientCodeActionResolveOptions	`json:"resolveSupport,omitzero"`
+	ResolveSupport ResolvedClientCodeActionResolveOptions `json:"resolveSupport,omitzero"`
 	// Whether the client honors the change annotations in
 	// text edits and resource operations returned via the
 	// `CodeAction#edit` property by for example presenting
@@ -16447,17 +16447,17 @@ type ResolvedCodeActionClientCapabilities struct {
 	// for confirmation.
 	//
 	// Since: 3.16.0
-	HonorsChangeAnnotations	bool	`json:"honorsChangeAnnotations,omitzero"`
+	HonorsChangeAnnotations bool `json:"honorsChangeAnnotations,omitzero"`
 	// Whether the client supports documentation for a class of
 	// code actions.
 	//
 	// Since: 3.18.0
-	DocumentationSupport	bool	`json:"documentationSupport,omitzero"`
+	DocumentationSupport bool `json:"documentationSupport,omitzero"`
 	// Client supports the tag property on a code action. Clients
 	// supporting tags have to handle unknown tags gracefully.
 	//
 	// Since: 3.18.0
-	TagSupport	ResolvedCodeActionTagOptions	`json:"tagSupport,omitzero"`
+	TagSupport ResolvedCodeActionTagOptions `json:"tagSupport,omitzero"`
 }
 
 func (v *CodeActionClientCapabilities) resolve() ResolvedCodeActionClientCapabilities {
@@ -16465,15 +16465,15 @@ func (v *CodeActionClientCapabilities) resolve() ResolvedCodeActionClientCapabil
 		return ResolvedCodeActionClientCapabilities{}
 	}
 	return ResolvedCodeActionClientCapabilities{
-		DynamicRegistration:		derefOr(v.DynamicRegistration),
-		CodeActionLiteralSupport:	v.CodeActionLiteralSupport.resolve(),
-		IsPreferredSupport:		derefOr(v.IsPreferredSupport),
-		DisabledSupport:		derefOr(v.DisabledSupport),
-		DataSupport:			derefOr(v.DataSupport),
-		ResolveSupport:			v.ResolveSupport.resolve(),
-		HonorsChangeAnnotations:	derefOr(v.HonorsChangeAnnotations),
-		DocumentationSupport:		derefOr(v.DocumentationSupport),
-		TagSupport:			v.TagSupport.resolve(),
+		DynamicRegistration:      derefOr(v.DynamicRegistration),
+		CodeActionLiteralSupport: v.CodeActionLiteralSupport.resolve(),
+		IsPreferredSupport:       derefOr(v.IsPreferredSupport),
+		DisabledSupport:          derefOr(v.DisabledSupport),
+		DataSupport:              derefOr(v.DataSupport),
+		ResolveSupport:           v.ResolveSupport.resolve(),
+		HonorsChangeAnnotations:  derefOr(v.HonorsChangeAnnotations),
+		DocumentationSupport:     derefOr(v.DocumentationSupport),
+		TagSupport:               v.TagSupport.resolve(),
 	}
 }
 
@@ -16501,12 +16501,12 @@ func (v *ClientCodeLensResolveOptions) resolve() ResolvedClientCodeLensResolveOp
 // The client capabilities of a CodeLensRequest.
 type ResolvedCodeLensClientCapabilities struct {
 	// Whether code lens supports dynamic registration.
-	DynamicRegistration	bool	`json:"dynamicRegistration,omitzero"`
+	DynamicRegistration bool `json:"dynamicRegistration,omitzero"`
 	// Whether the client supports resolving additional code lens
 	// properties via a separate `codeLens/resolve` request.
 	//
 	// Since: 3.18.0
-	ResolveSupport	ResolvedClientCodeLensResolveOptions	`json:"resolveSupport,omitzero"`
+	ResolveSupport ResolvedClientCodeLensResolveOptions `json:"resolveSupport,omitzero"`
 }
 
 func (v *CodeLensClientCapabilities) resolve() ResolvedCodeLensClientCapabilities {
@@ -16514,8 +16514,8 @@ func (v *CodeLensClientCapabilities) resolve() ResolvedCodeLensClientCapabilitie
 		return ResolvedCodeLensClientCapabilities{}
 	}
 	return ResolvedCodeLensClientCapabilities{
-		DynamicRegistration:	derefOr(v.DynamicRegistration),
-		ResolveSupport:		v.ResolveSupport.resolve(),
+		DynamicRegistration: derefOr(v.DynamicRegistration),
+		ResolveSupport:      v.ResolveSupport.resolve(),
 	}
 }
 
@@ -16525,11 +16525,11 @@ func (v *CodeLensClientCapabilities) resolve() ResolvedCodeLensClientCapabilitie
 // The client capabilities of a DocumentLinkRequest.
 type ResolvedDocumentLinkClientCapabilities struct {
 	// Whether document link supports dynamic registration.
-	DynamicRegistration	bool	`json:"dynamicRegistration,omitzero"`
+	DynamicRegistration bool `json:"dynamicRegistration,omitzero"`
 	// Whether the client supports the `tooltip` property on `DocumentLink`.
 	//
 	// Since: 3.15.0
-	TooltipSupport	bool	`json:"tooltipSupport,omitzero"`
+	TooltipSupport bool `json:"tooltipSupport,omitzero"`
 }
 
 func (v *DocumentLinkClientCapabilities) resolve() ResolvedDocumentLinkClientCapabilities {
@@ -16537,8 +16537,8 @@ func (v *DocumentLinkClientCapabilities) resolve() ResolvedDocumentLinkClientCap
 		return ResolvedDocumentLinkClientCapabilities{}
 	}
 	return ResolvedDocumentLinkClientCapabilities{
-		DynamicRegistration:	derefOr(v.DynamicRegistration),
-		TooltipSupport:		derefOr(v.TooltipSupport),
+		DynamicRegistration: derefOr(v.DynamicRegistration),
+		TooltipSupport:      derefOr(v.TooltipSupport),
 	}
 }
 
@@ -16584,11 +16584,11 @@ func (v *DocumentFormattingClientCapabilities) resolve() ResolvedDocumentFormatt
 // Client capabilities of a DocumentRangeFormattingRequest.
 type ResolvedDocumentRangeFormattingClientCapabilities struct {
 	// Whether range formatting supports dynamic registration.
-	DynamicRegistration	bool	`json:"dynamicRegistration,omitzero"`
+	DynamicRegistration bool `json:"dynamicRegistration,omitzero"`
 	// Whether the client supports formatting multiple ranges at once.
 	//
 	// Since: 3.18.0
-	RangesSupport	bool	`json:"rangesSupport,omitzero"`
+	RangesSupport bool `json:"rangesSupport,omitzero"`
 }
 
 func (v *DocumentRangeFormattingClientCapabilities) resolve() ResolvedDocumentRangeFormattingClientCapabilities {
@@ -16596,8 +16596,8 @@ func (v *DocumentRangeFormattingClientCapabilities) resolve() ResolvedDocumentRa
 		return ResolvedDocumentRangeFormattingClientCapabilities{}
 	}
 	return ResolvedDocumentRangeFormattingClientCapabilities{
-		DynamicRegistration:	derefOr(v.DynamicRegistration),
-		RangesSupport:		derefOr(v.RangesSupport),
+		DynamicRegistration: derefOr(v.DynamicRegistration),
+		RangesSupport:       derefOr(v.RangesSupport),
 	}
 }
 
@@ -16623,19 +16623,19 @@ func (v *DocumentOnTypeFormattingClientCapabilities) resolve() ResolvedDocumentO
 // converted to non-pointer values for easier access.
 type ResolvedRenameClientCapabilities struct {
 	// Whether rename supports dynamic registration.
-	DynamicRegistration	bool	`json:"dynamicRegistration,omitzero"`
+	DynamicRegistration bool `json:"dynamicRegistration,omitzero"`
 	// Client supports testing for validity of rename operations
 	// before execution.
 	//
 	// Since: 3.12.0
-	PrepareSupport	bool	`json:"prepareSupport,omitzero"`
+	PrepareSupport bool `json:"prepareSupport,omitzero"`
 	// Client supports the default behavior result.
 	//
 	// The value indicates the default behavior used by the
 	// client.
 	//
 	// Since: 3.16.0
-	PrepareSupportDefaultBehavior	PrepareSupportDefaultBehavior	`json:"prepareSupportDefaultBehavior,omitzero"`
+	PrepareSupportDefaultBehavior PrepareSupportDefaultBehavior `json:"prepareSupportDefaultBehavior,omitzero"`
 	// Whether the client honors the change annotations in
 	// text edits and resource operations returned via the
 	// rename request's workspace edit by for example presenting
@@ -16643,7 +16643,7 @@ type ResolvedRenameClientCapabilities struct {
 	// for confirmation.
 	//
 	// Since: 3.16.0
-	HonorsChangeAnnotations	bool	`json:"honorsChangeAnnotations,omitzero"`
+	HonorsChangeAnnotations bool `json:"honorsChangeAnnotations,omitzero"`
 }
 
 func (v *RenameClientCapabilities) resolve() ResolvedRenameClientCapabilities {
@@ -16651,10 +16651,10 @@ func (v *RenameClientCapabilities) resolve() ResolvedRenameClientCapabilities {
 		return ResolvedRenameClientCapabilities{}
 	}
 	return ResolvedRenameClientCapabilities{
-		DynamicRegistration:		derefOr(v.DynamicRegistration),
-		PrepareSupport:			derefOr(v.PrepareSupport),
-		PrepareSupportDefaultBehavior:	derefOr(v.PrepareSupportDefaultBehavior),
-		HonorsChangeAnnotations:	derefOr(v.HonorsChangeAnnotations),
+		DynamicRegistration:           derefOr(v.DynamicRegistration),
+		PrepareSupport:                derefOr(v.PrepareSupport),
+		PrepareSupportDefaultBehavior: derefOr(v.PrepareSupportDefaultBehavior),
+		HonorsChangeAnnotations:       derefOr(v.HonorsChangeAnnotations),
 	}
 }
 
@@ -16707,23 +16707,23 @@ type ResolvedFoldingRangeClientCapabilities struct {
 	// providers. If this is set to `true` the client supports the new
 	// `FoldingRangeRegistrationOptions` return value for the corresponding
 	// server capability as well.
-	DynamicRegistration	bool	`json:"dynamicRegistration,omitzero"`
+	DynamicRegistration bool `json:"dynamicRegistration,omitzero"`
 	// The maximum number of folding ranges that the client prefers to receive
 	// per document. The value serves as a hint, servers are free to follow the
 	// limit.
-	RangeLimit	uint32	`json:"rangeLimit,omitzero"`
+	RangeLimit uint32 `json:"rangeLimit,omitzero"`
 	// If set, the client signals that it only supports folding complete lines.
 	// If set, client will ignore specified `startCharacter` and `endCharacter`
 	// properties in a FoldingRange.
-	LineFoldingOnly	bool	`json:"lineFoldingOnly,omitzero"`
+	LineFoldingOnly bool `json:"lineFoldingOnly,omitzero"`
 	// Specific options for the folding range kind.
 	//
 	// Since: 3.17.0
-	FoldingRangeKind	ResolvedClientFoldingRangeKindOptions	`json:"foldingRangeKind,omitzero"`
+	FoldingRangeKind ResolvedClientFoldingRangeKindOptions `json:"foldingRangeKind,omitzero"`
 	// Specific options for the folding range.
 	//
 	// Since: 3.17.0
-	FoldingRange	ResolvedClientFoldingRangeOptions	`json:"foldingRange,omitzero"`
+	FoldingRange ResolvedClientFoldingRangeOptions `json:"foldingRange,omitzero"`
 }
 
 func (v *FoldingRangeClientCapabilities) resolve() ResolvedFoldingRangeClientCapabilities {
@@ -16731,11 +16731,11 @@ func (v *FoldingRangeClientCapabilities) resolve() ResolvedFoldingRangeClientCap
 		return ResolvedFoldingRangeClientCapabilities{}
 	}
 	return ResolvedFoldingRangeClientCapabilities{
-		DynamicRegistration:	derefOr(v.DynamicRegistration),
-		RangeLimit:		derefOr(v.RangeLimit),
-		LineFoldingOnly:	derefOr(v.LineFoldingOnly),
-		FoldingRangeKind:	v.FoldingRangeKind.resolve(),
-		FoldingRange:		v.FoldingRange.resolve(),
+		DynamicRegistration: derefOr(v.DynamicRegistration),
+		RangeLimit:          derefOr(v.RangeLimit),
+		LineFoldingOnly:     derefOr(v.LineFoldingOnly),
+		FoldingRangeKind:    v.FoldingRangeKind.resolve(),
+		FoldingRange:        v.FoldingRange.resolve(),
 	}
 }
 
@@ -16781,27 +16781,27 @@ func (v *ClientDiagnosticsTagOptions) resolve() ResolvedClientDiagnosticsTagOpti
 // The publish diagnostic client capabilities.
 type ResolvedPublishDiagnosticsClientCapabilities struct {
 	// Whether the clients accepts diagnostics with related information.
-	RelatedInformation	bool	`json:"relatedInformation,omitzero"`
+	RelatedInformation bool `json:"relatedInformation,omitzero"`
 	// Client supports the tag property to provide meta data about a diagnostic.
 	// Clients supporting tags have to handle unknown tags gracefully.
 	//
 	// Since: 3.15.0
-	TagSupport	ResolvedClientDiagnosticsTagOptions	`json:"tagSupport,omitzero"`
+	TagSupport ResolvedClientDiagnosticsTagOptions `json:"tagSupport,omitzero"`
 	// Client supports a codeDescription property
 	//
 	// Since: 3.16.0
-	CodeDescriptionSupport	bool	`json:"codeDescriptionSupport,omitzero"`
+	CodeDescriptionSupport bool `json:"codeDescriptionSupport,omitzero"`
 	// Whether code action supports the `data` property which is
 	// preserved between a `textDocument/publishDiagnostics` and
 	// `textDocument/codeAction` request.
 	//
 	// Since: 3.16.0
-	DataSupport	bool	`json:"dataSupport,omitzero"`
+	DataSupport bool `json:"dataSupport,omitzero"`
 	// Whether the client interprets the version property of the
 	// `textDocument/publishDiagnostics` notification's parameter.
 	//
 	// Since: 3.15.0
-	VersionSupport	bool	`json:"versionSupport,omitzero"`
+	VersionSupport bool `json:"versionSupport,omitzero"`
 }
 
 func (v *PublishDiagnosticsClientCapabilities) resolve() ResolvedPublishDiagnosticsClientCapabilities {
@@ -16809,11 +16809,11 @@ func (v *PublishDiagnosticsClientCapabilities) resolve() ResolvedPublishDiagnost
 		return ResolvedPublishDiagnosticsClientCapabilities{}
 	}
 	return ResolvedPublishDiagnosticsClientCapabilities{
-		RelatedInformation:	derefOr(v.RelatedInformation),
-		TagSupport:		v.TagSupport.resolve(),
-		CodeDescriptionSupport:	derefOr(v.CodeDescriptionSupport),
-		DataSupport:		derefOr(v.DataSupport),
-		VersionSupport:		derefOr(v.VersionSupport),
+		RelatedInformation:     derefOr(v.RelatedInformation),
+		TagSupport:             v.TagSupport.resolve(),
+		CodeDescriptionSupport: derefOr(v.CodeDescriptionSupport),
+		DataSupport:            derefOr(v.DataSupport),
+		VersionSupport:         derefOr(v.VersionSupport),
 	}
 }
 
@@ -16844,10 +16844,10 @@ func (v *CallHierarchyClientCapabilities) resolve() ResolvedCallHierarchyClientC
 type ResolvedClientSemanticTokensRequestOptions struct {
 	// The client will send the `textDocument/semanticTokens/range` request if
 	// the server provides a corresponding handler.
-	Range	BooleanOrEmptyObject	`json:"range,omitzero"`
+	Range BooleanOrEmptyObject `json:"range,omitzero"`
 	// The client will send the `textDocument/semanticTokens/full` request if
 	// the server provides a corresponding handler.
-	Full	BooleanOrClientSemanticTokensRequestFullDelta	`json:"full,omitzero"`
+	Full BooleanOrClientSemanticTokensRequestFullDelta `json:"full,omitzero"`
 }
 
 func (v *ClientSemanticTokensRequestOptions) resolve() ResolvedClientSemanticTokensRequestOptions {
@@ -16855,8 +16855,8 @@ func (v *ClientSemanticTokensRequestOptions) resolve() ResolvedClientSemanticTok
 		return ResolvedClientSemanticTokensRequestOptions{}
 	}
 	return ResolvedClientSemanticTokensRequestOptions{
-		Range:	derefOr(v.Range),
-		Full:	derefOr(v.Full),
+		Range: derefOr(v.Range),
+		Full:  derefOr(v.Full),
 	}
 }
 
@@ -16868,7 +16868,7 @@ type ResolvedSemanticTokensClientCapabilities struct {
 	// Whether implementation supports dynamic registration. If this is set to `true`
 	// the client supports the new `(TextDocumentRegistrationOptions & StaticRegistrationOptions)`
 	// return value for the corresponding server capability as well.
-	DynamicRegistration	bool	`json:"dynamicRegistration,omitzero"`
+	DynamicRegistration bool `json:"dynamicRegistration,omitzero"`
 	// Which requests the client supports and might send to the server
 	// depending on the server's capability. Please note that clients might not
 	// show semantic tokens or degrade some of the user experience if a range
@@ -16877,24 +16877,24 @@ type ResolvedSemanticTokensClientCapabilities struct {
 	// `request.range` are both set to true but the server only provides a
 	// range provider the client might not render a minimap correctly or might
 	// even decide to not show any semantic tokens at all.
-	Requests	ResolvedClientSemanticTokensRequestOptions	`json:"requests,omitzero"`
+	Requests ResolvedClientSemanticTokensRequestOptions `json:"requests,omitzero"`
 	// The token types that the client supports.
-	TokenTypes	[]string	`json:"tokenTypes,omitzero"`
+	TokenTypes []string `json:"tokenTypes,omitzero"`
 	// The token modifiers that the client supports.
-	TokenModifiers	[]string	`json:"tokenModifiers,omitzero"`
+	TokenModifiers []string `json:"tokenModifiers,omitzero"`
 	// The token formats the clients supports.
-	Formats	[]TokenFormat	`json:"formats,omitzero"`
+	Formats []TokenFormat `json:"formats,omitzero"`
 	// Whether the client supports tokens that can overlap each other.
-	OverlappingTokenSupport	bool	`json:"overlappingTokenSupport,omitzero"`
+	OverlappingTokenSupport bool `json:"overlappingTokenSupport,omitzero"`
 	// Whether the client supports tokens that can span multiple lines.
-	MultilineTokenSupport	bool	`json:"multilineTokenSupport,omitzero"`
+	MultilineTokenSupport bool `json:"multilineTokenSupport,omitzero"`
 	// Whether the client allows the server to actively cancel a
 	// semantic token request, e.g. supports returning
 	// LSPErrorCodes.ServerCancelled. If a server does the client
 	// needs to retrigger the request.
 	//
 	// Since: 3.17.0
-	ServerCancelSupport	bool	`json:"serverCancelSupport,omitzero"`
+	ServerCancelSupport bool `json:"serverCancelSupport,omitzero"`
 	// Whether the client uses semantic tokens to augment existing
 	// syntax tokens. If set to `true` client side created syntax
 	// tokens and semantic tokens are both used for colorization. If
@@ -16905,7 +16905,7 @@ type ResolvedSemanticTokensClientCapabilities struct {
 	// specified.
 	//
 	// Since: 3.17.0
-	AugmentsSyntaxTokens	bool	`json:"augmentsSyntaxTokens,omitzero"`
+	AugmentsSyntaxTokens bool `json:"augmentsSyntaxTokens,omitzero"`
 }
 
 func (v *SemanticTokensClientCapabilities) resolve() ResolvedSemanticTokensClientCapabilities {
@@ -16913,15 +16913,15 @@ func (v *SemanticTokensClientCapabilities) resolve() ResolvedSemanticTokensClien
 		return ResolvedSemanticTokensClientCapabilities{}
 	}
 	return ResolvedSemanticTokensClientCapabilities{
-		DynamicRegistration:		derefOr(v.DynamicRegistration),
-		Requests:			v.Requests.resolve(),
-		TokenTypes:			v.TokenTypes,
-		TokenModifiers:			v.TokenModifiers,
-		Formats:			v.Formats,
-		OverlappingTokenSupport:	derefOr(v.OverlappingTokenSupport),
-		MultilineTokenSupport:		derefOr(v.MultilineTokenSupport),
-		ServerCancelSupport:		derefOr(v.ServerCancelSupport),
-		AugmentsSyntaxTokens:		derefOr(v.AugmentsSyntaxTokens),
+		DynamicRegistration:     derefOr(v.DynamicRegistration),
+		Requests:                v.Requests.resolve(),
+		TokenTypes:              v.TokenTypes,
+		TokenModifiers:          v.TokenModifiers,
+		Formats:                 v.Formats,
+		OverlappingTokenSupport: derefOr(v.OverlappingTokenSupport),
+		MultilineTokenSupport:   derefOr(v.MultilineTokenSupport),
+		ServerCancelSupport:     derefOr(v.ServerCancelSupport),
+		AugmentsSyntaxTokens:    derefOr(v.AugmentsSyntaxTokens),
 	}
 }
 
@@ -17035,10 +17035,10 @@ func (v *ClientInlayHintResolveOptions) resolve() ResolvedClientInlayHintResolve
 // Since: 3.17.0
 type ResolvedInlayHintClientCapabilities struct {
 	// Whether inlay hints support dynamic registration.
-	DynamicRegistration	bool	`json:"dynamicRegistration,omitzero"`
+	DynamicRegistration bool `json:"dynamicRegistration,omitzero"`
 	// Indicates which properties a client can resolve lazily on an inlay
 	// hint.
-	ResolveSupport	ResolvedClientInlayHintResolveOptions	`json:"resolveSupport,omitzero"`
+	ResolveSupport ResolvedClientInlayHintResolveOptions `json:"resolveSupport,omitzero"`
 }
 
 func (v *InlayHintClientCapabilities) resolve() ResolvedInlayHintClientCapabilities {
@@ -17046,8 +17046,8 @@ func (v *InlayHintClientCapabilities) resolve() ResolvedInlayHintClientCapabilit
 		return ResolvedInlayHintClientCapabilities{}
 	}
 	return ResolvedInlayHintClientCapabilities{
-		DynamicRegistration:	derefOr(v.DynamicRegistration),
-		ResolveSupport:		v.ResolveSupport.resolve(),
+		DynamicRegistration: derefOr(v.DynamicRegistration),
+		ResolveSupport:      v.ResolveSupport.resolve(),
 	}
 }
 
@@ -17059,32 +17059,32 @@ func (v *InlayHintClientCapabilities) resolve() ResolvedInlayHintClientCapabilit
 // Since: 3.17.0
 type ResolvedDiagnosticClientCapabilities struct {
 	// Whether the clients accepts diagnostics with related information.
-	RelatedInformation	bool	`json:"relatedInformation,omitzero"`
+	RelatedInformation bool `json:"relatedInformation,omitzero"`
 	// Client supports the tag property to provide meta data about a diagnostic.
 	// Clients supporting tags have to handle unknown tags gracefully.
 	//
 	// Since: 3.15.0
-	TagSupport	ResolvedClientDiagnosticsTagOptions	`json:"tagSupport,omitzero"`
+	TagSupport ResolvedClientDiagnosticsTagOptions `json:"tagSupport,omitzero"`
 	// Client supports a codeDescription property
 	//
 	// Since: 3.16.0
-	CodeDescriptionSupport	bool	`json:"codeDescriptionSupport,omitzero"`
+	CodeDescriptionSupport bool `json:"codeDescriptionSupport,omitzero"`
 	// Whether code action supports the `data` property which is
 	// preserved between a `textDocument/publishDiagnostics` and
 	// `textDocument/codeAction` request.
 	//
 	// Since: 3.16.0
-	DataSupport	bool	`json:"dataSupport,omitzero"`
+	DataSupport bool `json:"dataSupport,omitzero"`
 	// Whether implementation supports dynamic registration. If this is set to `true`
 	// the client supports the new `(TextDocumentRegistrationOptions & StaticRegistrationOptions)`
 	// return value for the corresponding server capability as well.
-	DynamicRegistration	bool	`json:"dynamicRegistration,omitzero"`
+	DynamicRegistration bool `json:"dynamicRegistration,omitzero"`
 	// Whether the clients supports related documents for document diagnostic pulls.
-	RelatedDocumentSupport	bool	`json:"relatedDocumentSupport,omitzero"`
+	RelatedDocumentSupport bool `json:"relatedDocumentSupport,omitzero"`
 	// Whether the client supports `MarkupContent` in diagnostic messages.
 	//
 	// Since: 3.18.0
-	MarkupMessageSupport	bool	`json:"markupMessageSupport,omitzero"`
+	MarkupMessageSupport bool `json:"markupMessageSupport,omitzero"`
 }
 
 func (v *DiagnosticClientCapabilities) resolve() ResolvedDiagnosticClientCapabilities {
@@ -17092,13 +17092,13 @@ func (v *DiagnosticClientCapabilities) resolve() ResolvedDiagnosticClientCapabil
 		return ResolvedDiagnosticClientCapabilities{}
 	}
 	return ResolvedDiagnosticClientCapabilities{
-		RelatedInformation:	derefOr(v.RelatedInformation),
-		TagSupport:		v.TagSupport.resolve(),
-		CodeDescriptionSupport:	derefOr(v.CodeDescriptionSupport),
-		DataSupport:		derefOr(v.DataSupport),
-		DynamicRegistration:	derefOr(v.DynamicRegistration),
-		RelatedDocumentSupport:	derefOr(v.RelatedDocumentSupport),
-		MarkupMessageSupport:	derefOr(v.MarkupMessageSupport),
+		RelatedInformation:     derefOr(v.RelatedInformation),
+		TagSupport:             v.TagSupport.resolve(),
+		CodeDescriptionSupport: derefOr(v.CodeDescriptionSupport),
+		DataSupport:            derefOr(v.DataSupport),
+		DynamicRegistration:    derefOr(v.DynamicRegistration),
+		RelatedDocumentSupport: derefOr(v.RelatedDocumentSupport),
+		MarkupMessageSupport:   derefOr(v.MarkupMessageSupport),
 	}
 }
 
@@ -17128,102 +17128,102 @@ func (v *InlineCompletionClientCapabilities) resolve() ResolvedInlineCompletionC
 // Text document specific client capabilities.
 type ResolvedTextDocumentClientCapabilities struct {
 	// Defines which synchronization capabilities the client supports.
-	Synchronization	ResolvedTextDocumentSyncClientCapabilities	`json:"synchronization,omitzero"`
+	Synchronization ResolvedTextDocumentSyncClientCapabilities `json:"synchronization,omitzero"`
 	// Defines which filters the client supports.
 	//
 	// Since: 3.18.0
-	Filters	ResolvedTextDocumentFilterClientCapabilities	`json:"filters,omitzero"`
+	Filters ResolvedTextDocumentFilterClientCapabilities `json:"filters,omitzero"`
 	// Capabilities specific to the `textDocument/completion` request.
-	Completion	ResolvedCompletionClientCapabilities	`json:"completion,omitzero"`
+	Completion ResolvedCompletionClientCapabilities `json:"completion,omitzero"`
 	// Capabilities specific to the `textDocument/hover` request.
-	Hover	ResolvedHoverClientCapabilities	`json:"hover,omitzero"`
+	Hover ResolvedHoverClientCapabilities `json:"hover,omitzero"`
 	// Capabilities specific to the `textDocument/signatureHelp` request.
-	SignatureHelp	ResolvedSignatureHelpClientCapabilities	`json:"signatureHelp,omitzero"`
+	SignatureHelp ResolvedSignatureHelpClientCapabilities `json:"signatureHelp,omitzero"`
 	// Capabilities specific to the `textDocument/declaration` request.
 	//
 	// Since: 3.14.0
-	Declaration	ResolvedDeclarationClientCapabilities	`json:"declaration,omitzero"`
+	Declaration ResolvedDeclarationClientCapabilities `json:"declaration,omitzero"`
 	// Capabilities specific to the `textDocument/definition` request.
-	Definition	ResolvedDefinitionClientCapabilities	`json:"definition,omitzero"`
+	Definition ResolvedDefinitionClientCapabilities `json:"definition,omitzero"`
 	// Capabilities specific to the `textDocument/typeDefinition` request.
 	//
 	// Since: 3.6.0
-	TypeDefinition	ResolvedTypeDefinitionClientCapabilities	`json:"typeDefinition,omitzero"`
+	TypeDefinition ResolvedTypeDefinitionClientCapabilities `json:"typeDefinition,omitzero"`
 	// Capabilities specific to the `textDocument/implementation` request.
 	//
 	// Since: 3.6.0
-	Implementation	ResolvedImplementationClientCapabilities	`json:"implementation,omitzero"`
+	Implementation ResolvedImplementationClientCapabilities `json:"implementation,omitzero"`
 	// Capabilities specific to the `textDocument/references` request.
-	References	ResolvedReferenceClientCapabilities	`json:"references,omitzero"`
+	References ResolvedReferenceClientCapabilities `json:"references,omitzero"`
 	// Capabilities specific to the `textDocument/documentHighlight` request.
-	DocumentHighlight	ResolvedDocumentHighlightClientCapabilities	`json:"documentHighlight,omitzero"`
+	DocumentHighlight ResolvedDocumentHighlightClientCapabilities `json:"documentHighlight,omitzero"`
 	// Capabilities specific to the `textDocument/documentSymbol` request.
-	DocumentSymbol	ResolvedDocumentSymbolClientCapabilities	`json:"documentSymbol,omitzero"`
+	DocumentSymbol ResolvedDocumentSymbolClientCapabilities `json:"documentSymbol,omitzero"`
 	// Capabilities specific to the `textDocument/codeAction` request.
-	CodeAction	ResolvedCodeActionClientCapabilities	`json:"codeAction,omitzero"`
+	CodeAction ResolvedCodeActionClientCapabilities `json:"codeAction,omitzero"`
 	// Capabilities specific to the `textDocument/codeLens` request.
-	CodeLens	ResolvedCodeLensClientCapabilities	`json:"codeLens,omitzero"`
+	CodeLens ResolvedCodeLensClientCapabilities `json:"codeLens,omitzero"`
 	// Capabilities specific to the `textDocument/documentLink` request.
-	DocumentLink	ResolvedDocumentLinkClientCapabilities	`json:"documentLink,omitzero"`
+	DocumentLink ResolvedDocumentLinkClientCapabilities `json:"documentLink,omitzero"`
 	// Capabilities specific to the `textDocument/documentColor` and the
 	// `textDocument/colorPresentation` request.
 	//
 	// Since: 3.6.0
-	ColorProvider	ResolvedDocumentColorClientCapabilities	`json:"colorProvider,omitzero"`
+	ColorProvider ResolvedDocumentColorClientCapabilities `json:"colorProvider,omitzero"`
 	// Capabilities specific to the `textDocument/formatting` request.
-	Formatting	ResolvedDocumentFormattingClientCapabilities	`json:"formatting,omitzero"`
+	Formatting ResolvedDocumentFormattingClientCapabilities `json:"formatting,omitzero"`
 	// Capabilities specific to the `textDocument/rangeFormatting` request.
-	RangeFormatting	ResolvedDocumentRangeFormattingClientCapabilities	`json:"rangeFormatting,omitzero"`
+	RangeFormatting ResolvedDocumentRangeFormattingClientCapabilities `json:"rangeFormatting,omitzero"`
 	// Capabilities specific to the `textDocument/onTypeFormatting` request.
-	OnTypeFormatting	ResolvedDocumentOnTypeFormattingClientCapabilities	`json:"onTypeFormatting,omitzero"`
+	OnTypeFormatting ResolvedDocumentOnTypeFormattingClientCapabilities `json:"onTypeFormatting,omitzero"`
 	// Capabilities specific to the `textDocument/rename` request.
-	Rename	ResolvedRenameClientCapabilities	`json:"rename,omitzero"`
+	Rename ResolvedRenameClientCapabilities `json:"rename,omitzero"`
 	// Capabilities specific to the `textDocument/foldingRange` request.
 	//
 	// Since: 3.10.0
-	FoldingRange	ResolvedFoldingRangeClientCapabilities	`json:"foldingRange,omitzero"`
+	FoldingRange ResolvedFoldingRangeClientCapabilities `json:"foldingRange,omitzero"`
 	// Capabilities specific to the `textDocument/selectionRange` request.
 	//
 	// Since: 3.15.0
-	SelectionRange	ResolvedSelectionRangeClientCapabilities	`json:"selectionRange,omitzero"`
+	SelectionRange ResolvedSelectionRangeClientCapabilities `json:"selectionRange,omitzero"`
 	// Capabilities specific to the `textDocument/publishDiagnostics` notification.
-	PublishDiagnostics	ResolvedPublishDiagnosticsClientCapabilities	`json:"publishDiagnostics,omitzero"`
+	PublishDiagnostics ResolvedPublishDiagnosticsClientCapabilities `json:"publishDiagnostics,omitzero"`
 	// Capabilities specific to the various call hierarchy requests.
 	//
 	// Since: 3.16.0
-	CallHierarchy	ResolvedCallHierarchyClientCapabilities	`json:"callHierarchy,omitzero"`
+	CallHierarchy ResolvedCallHierarchyClientCapabilities `json:"callHierarchy,omitzero"`
 	// Capabilities specific to the various semantic token request.
 	//
 	// Since: 3.16.0
-	SemanticTokens	ResolvedSemanticTokensClientCapabilities	`json:"semanticTokens,omitzero"`
+	SemanticTokens ResolvedSemanticTokensClientCapabilities `json:"semanticTokens,omitzero"`
 	// Capabilities specific to the `textDocument/linkedEditingRange` request.
 	//
 	// Since: 3.16.0
-	LinkedEditingRange	ResolvedLinkedEditingRangeClientCapabilities	`json:"linkedEditingRange,omitzero"`
+	LinkedEditingRange ResolvedLinkedEditingRangeClientCapabilities `json:"linkedEditingRange,omitzero"`
 	// Client capabilities specific to the `textDocument/moniker` request.
 	//
 	// Since: 3.16.0
-	Moniker	ResolvedMonikerClientCapabilities	`json:"moniker,omitzero"`
+	Moniker ResolvedMonikerClientCapabilities `json:"moniker,omitzero"`
 	// Capabilities specific to the various type hierarchy requests.
 	//
 	// Since: 3.17.0
-	TypeHierarchy	ResolvedTypeHierarchyClientCapabilities	`json:"typeHierarchy,omitzero"`
+	TypeHierarchy ResolvedTypeHierarchyClientCapabilities `json:"typeHierarchy,omitzero"`
 	// Capabilities specific to the `textDocument/inlineValue` request.
 	//
 	// Since: 3.17.0
-	InlineValue	ResolvedInlineValueClientCapabilities	`json:"inlineValue,omitzero"`
+	InlineValue ResolvedInlineValueClientCapabilities `json:"inlineValue,omitzero"`
 	// Capabilities specific to the `textDocument/inlayHint` request.
 	//
 	// Since: 3.17.0
-	InlayHint	ResolvedInlayHintClientCapabilities	`json:"inlayHint,omitzero"`
+	InlayHint ResolvedInlayHintClientCapabilities `json:"inlayHint,omitzero"`
 	// Capabilities specific to the diagnostic pull model.
 	//
 	// Since: 3.17.0
-	Diagnostic	ResolvedDiagnosticClientCapabilities	`json:"diagnostic,omitzero"`
+	Diagnostic ResolvedDiagnosticClientCapabilities `json:"diagnostic,omitzero"`
 	// Client capabilities specific to inline completions.
 	//
 	// Since: 3.18.0
-	InlineCompletion	ResolvedInlineCompletionClientCapabilities	`json:"inlineCompletion,omitzero"`
+	InlineCompletion ResolvedInlineCompletionClientCapabilities `json:"inlineCompletion,omitzero"`
 }
 
 func (v *TextDocumentClientCapabilities) resolve() ResolvedTextDocumentClientCapabilities {
@@ -17231,38 +17231,38 @@ func (v *TextDocumentClientCapabilities) resolve() ResolvedTextDocumentClientCap
 		return ResolvedTextDocumentClientCapabilities{}
 	}
 	return ResolvedTextDocumentClientCapabilities{
-		Synchronization:	v.Synchronization.resolve(),
-		Filters:		v.Filters.resolve(),
-		Completion:		v.Completion.resolve(),
-		Hover:			v.Hover.resolve(),
-		SignatureHelp:		v.SignatureHelp.resolve(),
-		Declaration:		v.Declaration.resolve(),
-		Definition:		v.Definition.resolve(),
-		TypeDefinition:		v.TypeDefinition.resolve(),
-		Implementation:		v.Implementation.resolve(),
-		References:		v.References.resolve(),
-		DocumentHighlight:	v.DocumentHighlight.resolve(),
-		DocumentSymbol:		v.DocumentSymbol.resolve(),
-		CodeAction:		v.CodeAction.resolve(),
-		CodeLens:		v.CodeLens.resolve(),
-		DocumentLink:		v.DocumentLink.resolve(),
-		ColorProvider:		v.ColorProvider.resolve(),
-		Formatting:		v.Formatting.resolve(),
-		RangeFormatting:	v.RangeFormatting.resolve(),
-		OnTypeFormatting:	v.OnTypeFormatting.resolve(),
-		Rename:			v.Rename.resolve(),
-		FoldingRange:		v.FoldingRange.resolve(),
-		SelectionRange:		v.SelectionRange.resolve(),
-		PublishDiagnostics:	v.PublishDiagnostics.resolve(),
-		CallHierarchy:		v.CallHierarchy.resolve(),
-		SemanticTokens:		v.SemanticTokens.resolve(),
-		LinkedEditingRange:	v.LinkedEditingRange.resolve(),
-		Moniker:		v.Moniker.resolve(),
-		TypeHierarchy:		v.TypeHierarchy.resolve(),
-		InlineValue:		v.InlineValue.resolve(),
-		InlayHint:		v.InlayHint.resolve(),
-		Diagnostic:		v.Diagnostic.resolve(),
-		InlineCompletion:	v.InlineCompletion.resolve(),
+		Synchronization:    v.Synchronization.resolve(),
+		Filters:            v.Filters.resolve(),
+		Completion:         v.Completion.resolve(),
+		Hover:              v.Hover.resolve(),
+		SignatureHelp:      v.SignatureHelp.resolve(),
+		Declaration:        v.Declaration.resolve(),
+		Definition:         v.Definition.resolve(),
+		TypeDefinition:     v.TypeDefinition.resolve(),
+		Implementation:     v.Implementation.resolve(),
+		References:         v.References.resolve(),
+		DocumentHighlight:  v.DocumentHighlight.resolve(),
+		DocumentSymbol:     v.DocumentSymbol.resolve(),
+		CodeAction:         v.CodeAction.resolve(),
+		CodeLens:           v.CodeLens.resolve(),
+		DocumentLink:       v.DocumentLink.resolve(),
+		ColorProvider:      v.ColorProvider.resolve(),
+		Formatting:         v.Formatting.resolve(),
+		RangeFormatting:    v.RangeFormatting.resolve(),
+		OnTypeFormatting:   v.OnTypeFormatting.resolve(),
+		Rename:             v.Rename.resolve(),
+		FoldingRange:       v.FoldingRange.resolve(),
+		SelectionRange:     v.SelectionRange.resolve(),
+		PublishDiagnostics: v.PublishDiagnostics.resolve(),
+		CallHierarchy:      v.CallHierarchy.resolve(),
+		SemanticTokens:     v.SemanticTokens.resolve(),
+		LinkedEditingRange: v.LinkedEditingRange.resolve(),
+		Moniker:            v.Moniker.resolve(),
+		TypeHierarchy:      v.TypeHierarchy.resolve(),
+		InlineValue:        v.InlineValue.resolve(),
+		InlayHint:          v.InlayHint.resolve(),
+		Diagnostic:         v.Diagnostic.resolve(),
+		InlineCompletion:   v.InlineCompletion.resolve(),
 	}
 }
 
@@ -17337,15 +17337,15 @@ type ResolvedWindowClientCapabilities struct {
 	// capabilities.
 	//
 	// Since: 3.15.0
-	WorkDoneProgress	bool	`json:"workDoneProgress,omitzero"`
+	WorkDoneProgress bool `json:"workDoneProgress,omitzero"`
 	// Capabilities specific to the showMessage request.
 	//
 	// Since: 3.16.0
-	ShowMessage	ResolvedShowMessageRequestClientCapabilities	`json:"showMessage,omitzero"`
+	ShowMessage ResolvedShowMessageRequestClientCapabilities `json:"showMessage,omitzero"`
 	// Capabilities specific to the showDocument request.
 	//
 	// Since: 3.16.0
-	ShowDocument	ResolvedShowDocumentClientCapabilities	`json:"showDocument,omitzero"`
+	ShowDocument ResolvedShowDocumentClientCapabilities `json:"showDocument,omitzero"`
 }
 
 func (v *WindowClientCapabilities) resolve() ResolvedWindowClientCapabilities {
@@ -17353,9 +17353,9 @@ func (v *WindowClientCapabilities) resolve() ResolvedWindowClientCapabilities {
 		return ResolvedWindowClientCapabilities{}
 	}
 	return ResolvedWindowClientCapabilities{
-		WorkDoneProgress:	derefOr(v.WorkDoneProgress),
-		ShowMessage:		v.ShowMessage.resolve(),
-		ShowDocument:		v.ShowDocument.resolve(),
+		WorkDoneProgress: derefOr(v.WorkDoneProgress),
+		ShowMessage:      v.ShowMessage.resolve(),
+		ShowDocument:     v.ShowDocument.resolve(),
 	}
 }
 
@@ -17365,11 +17365,11 @@ func (v *WindowClientCapabilities) resolve() ResolvedWindowClientCapabilities {
 // Since: 3.18.0
 type ResolvedStaleRequestSupportOptions struct {
 	// The client will actively cancel the request.
-	Cancel	bool	`json:"cancel,omitzero"`
+	Cancel bool `json:"cancel,omitzero"`
 	// The list of requests for which the client
 	// will retry the request if it receives a
 	// response with error code `ContentModified`
-	RetryOnContentModified	[]string	`json:"retryOnContentModified,omitzero"`
+	RetryOnContentModified []string `json:"retryOnContentModified,omitzero"`
 }
 
 func (v *StaleRequestSupportOptions) resolve() ResolvedStaleRequestSupportOptions {
@@ -17377,8 +17377,8 @@ func (v *StaleRequestSupportOptions) resolve() ResolvedStaleRequestSupportOption
 		return ResolvedStaleRequestSupportOptions{}
 	}
 	return ResolvedStaleRequestSupportOptions{
-		Cancel:			v.Cancel,
-		RetryOnContentModified:	v.RetryOnContentModified,
+		Cancel:                 v.Cancel,
+		RetryOnContentModified: v.RetryOnContentModified,
 	}
 }
 
@@ -17390,9 +17390,9 @@ func (v *StaleRequestSupportOptions) resolve() ResolvedStaleRequestSupportOption
 // Since: 3.16.0
 type ResolvedRegularExpressionsClientCapabilities struct {
 	// The engine's name.
-	Engine	string	`json:"engine,omitzero"`
+	Engine string `json:"engine,omitzero"`
 	// The engine's version.
-	Version	string	`json:"version,omitzero"`
+	Version string `json:"version,omitzero"`
 }
 
 func (v *RegularExpressionsClientCapabilities) resolve() ResolvedRegularExpressionsClientCapabilities {
@@ -17400,8 +17400,8 @@ func (v *RegularExpressionsClientCapabilities) resolve() ResolvedRegularExpressi
 		return ResolvedRegularExpressionsClientCapabilities{}
 	}
 	return ResolvedRegularExpressionsClientCapabilities{
-		Engine:		v.Engine,
-		Version:	derefOr(v.Version),
+		Engine:  v.Engine,
+		Version: derefOr(v.Version),
 	}
 }
 
@@ -17413,14 +17413,14 @@ func (v *RegularExpressionsClientCapabilities) resolve() ResolvedRegularExpressi
 // Since: 3.16.0
 type ResolvedMarkdownClientCapabilities struct {
 	// The name of the parser.
-	Parser	string	`json:"parser,omitzero"`
+	Parser string `json:"parser,omitzero"`
 	// The version of the parser.
-	Version	string	`json:"version,omitzero"`
+	Version string `json:"version,omitzero"`
 	// A list of HTML tags that the client allows / supports in
 	// Markdown.
 	//
 	// Since: 3.17.0
-	AllowedTags	[]string	`json:"allowedTags,omitzero"`
+	AllowedTags []string `json:"allowedTags,omitzero"`
 }
 
 func (v *MarkdownClientCapabilities) resolve() ResolvedMarkdownClientCapabilities {
@@ -17428,9 +17428,9 @@ func (v *MarkdownClientCapabilities) resolve() ResolvedMarkdownClientCapabilitie
 		return ResolvedMarkdownClientCapabilities{}
 	}
 	return ResolvedMarkdownClientCapabilities{
-		Parser:		v.Parser,
-		Version:	derefOr(v.Version),
-		AllowedTags:	derefOr(v.AllowedTags),
+		Parser:      v.Parser,
+		Version:     derefOr(v.Version),
+		AllowedTags: derefOr(v.AllowedTags),
 	}
 }
 
@@ -17447,15 +17447,15 @@ type ResolvedGeneralClientCapabilities struct {
 	// anymore since the information is outdated).
 	//
 	// Since: 3.17.0
-	StaleRequestSupport	ResolvedStaleRequestSupportOptions	`json:"staleRequestSupport,omitzero"`
+	StaleRequestSupport ResolvedStaleRequestSupportOptions `json:"staleRequestSupport,omitzero"`
 	// Client capabilities specific to regular expressions.
 	//
 	// Since: 3.16.0
-	RegularExpressions	ResolvedRegularExpressionsClientCapabilities	`json:"regularExpressions,omitzero"`
+	RegularExpressions ResolvedRegularExpressionsClientCapabilities `json:"regularExpressions,omitzero"`
 	// Client capabilities specific to the client's markdown parser.
 	//
 	// Since: 3.16.0
-	Markdown	ResolvedMarkdownClientCapabilities	`json:"markdown,omitzero"`
+	Markdown ResolvedMarkdownClientCapabilities `json:"markdown,omitzero"`
 	// The position encodings supported by the client. Client and server
 	// have to agree on the same position encoding to ensure that offsets
 	// (e.g. character position in a line) are interpreted the same on both
@@ -17474,7 +17474,7 @@ type ResolvedGeneralClientCapabilities struct {
 	// side.
 	//
 	// Since: 3.17.0
-	PositionEncodings	[]PositionEncodingKind	`json:"positionEncodings,omitzero"`
+	PositionEncodings []PositionEncodingKind `json:"positionEncodings,omitzero"`
 }
 
 func (v *GeneralClientCapabilities) resolve() ResolvedGeneralClientCapabilities {
@@ -17482,10 +17482,10 @@ func (v *GeneralClientCapabilities) resolve() ResolvedGeneralClientCapabilities 
 		return ResolvedGeneralClientCapabilities{}
 	}
 	return ResolvedGeneralClientCapabilities{
-		StaleRequestSupport:	v.StaleRequestSupport.resolve(),
-		RegularExpressions:	v.RegularExpressions.resolve(),
-		Markdown:		v.Markdown.resolve(),
-		PositionEncodings:	derefOr(v.PositionEncodings),
+		StaleRequestSupport: v.StaleRequestSupport.resolve(),
+		RegularExpressions:  v.RegularExpressions.resolve(),
+		Markdown:            v.Markdown.resolve(),
+		PositionEncodings:   derefOr(v.PositionEncodings),
 	}
 }
 
@@ -17514,27 +17514,27 @@ func (v *ExperimentalClientCapabilities) resolve() ResolvedExperimentalClientCap
 // Defines the capabilities provided by the client.
 type ResolvedClientCapabilities struct {
 	// Workspace specific client capabilities.
-	Workspace	ResolvedWorkspaceClientCapabilities	`json:"workspace,omitzero"`
+	Workspace ResolvedWorkspaceClientCapabilities `json:"workspace,omitzero"`
 	// Text document specific client capabilities.
-	TextDocument	ResolvedTextDocumentClientCapabilities	`json:"textDocument,omitzero"`
+	TextDocument ResolvedTextDocumentClientCapabilities `json:"textDocument,omitzero"`
 	// Window specific client capabilities.
-	Window	ResolvedWindowClientCapabilities	`json:"window,omitzero"`
+	Window ResolvedWindowClientCapabilities `json:"window,omitzero"`
 	// General client capabilities.
 	//
 	// Since: 3.16.0
-	General	ResolvedGeneralClientCapabilities	`json:"general,omitzero"`
+	General ResolvedGeneralClientCapabilities `json:"general,omitzero"`
 	// Experimental client capabilities.
-	Experimental	ResolvedExperimentalClientCapabilities	`json:"experimental,omitzero"`
+	Experimental ResolvedExperimentalClientCapabilities `json:"experimental,omitzero"`
 	// Whether the client supports Visual Studio extensions.
-	VSSupportsVisualStudioExtensions	bool	`json:"_vs_supportsVisualStudioExtensions,omitzero"`
+	VSSupportsVisualStudioExtensions bool `json:"_vs_supportsVisualStudioExtensions,omitzero"`
 	// The snippet version supported by the client.
-	VSSupportedSnippetVersion	int32	`json:"_vs_supportedSnippetVersion,omitzero"`
+	VSSupportedSnippetVersion int32 `json:"_vs_supportedSnippetVersion,omitzero"`
 	// Whether the client supports not including text in textDocument/didOpen notifications.
-	VSSupportsNotIncludingTextInTextDocumentDidOpen	bool	`json:"_vs_supportsNotIncludingTextInTextDocumentDidOpen,omitzero"`
+	VSSupportsNotIncludingTextInTextDocumentDidOpen bool `json:"_vs_supportsNotIncludingTextInTextDocumentDidOpen,omitzero"`
 	// Whether the client supports icon extensions.
-	VSSupportsIconExtensions	bool	`json:"_vs_supportsIconExtensions,omitzero"`
+	VSSupportsIconExtensions bool `json:"_vs_supportsIconExtensions,omitzero"`
 	// Whether the client supports diagnostic requests.
-	VSSupportsDiagnosticRequests	bool	`json:"_vs_supportsDiagnosticRequests,omitzero"`
+	VSSupportsDiagnosticRequests bool `json:"_vs_supportsDiagnosticRequests,omitzero"`
 }
 
 func (v *ClientCapabilities) Resolve() ResolvedClientCapabilities {
@@ -17542,15 +17542,15 @@ func (v *ClientCapabilities) Resolve() ResolvedClientCapabilities {
 		return ResolvedClientCapabilities{}
 	}
 	return ResolvedClientCapabilities{
-		Workspace:				v.Workspace.resolve(),
-		TextDocument:				v.TextDocument.resolve(),
-		Window:					v.Window.resolve(),
-		General:				v.General.resolve(),
-		Experimental:				v.Experimental.resolve(),
-		VSSupportsVisualStudioExtensions:	derefOr(v.VSSupportsVisualStudioExtensions),
-		VSSupportedSnippetVersion:		derefOr(v.VSSupportedSnippetVersion),
-		VSSupportsNotIncludingTextInTextDocumentDidOpen:	derefOr(v.VSSupportsNotIncludingTextInTextDocumentDidOpen),
-		VSSupportsIconExtensions:				derefOr(v.VSSupportsIconExtensions),
-		VSSupportsDiagnosticRequests:				derefOr(v.VSSupportsDiagnosticRequests),
+		Workspace:                        v.Workspace.resolve(),
+		TextDocument:                     v.TextDocument.resolve(),
+		Window:                           v.Window.resolve(),
+		General:                          v.General.resolve(),
+		Experimental:                     v.Experimental.resolve(),
+		VSSupportsVisualStudioExtensions: derefOr(v.VSSupportsVisualStudioExtensions),
+		VSSupportedSnippetVersion:        derefOr(v.VSSupportedSnippetVersion),
+		VSSupportsNotIncludingTextInTextDocumentDidOpen: derefOr(v.VSSupportsNotIncludingTextInTextDocumentDidOpen),
+		VSSupportsIconExtensions:                        derefOr(v.VSSupportsIconExtensions),
+		VSSupportsDiagnosticRequests:                    derefOr(v.VSSupportsDiagnosticRequests),
 	}
 }

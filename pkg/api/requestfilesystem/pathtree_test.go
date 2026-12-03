@@ -77,15 +77,15 @@ func TestRequestPathTreeListingReplacementDoesNotRemoveFiles(t *testing.T) {
 	t.Parallel()
 	host := &trackingvfs.FS{Inner: vfstest.FromMap(map[string]string{}, tspath.CaseSensitive)}
 	base, err := newRequestFileSystem(&RequestFileSystem{
-		Kind:	KindLayer,
-		Files:	map[string]string{"/dir/retained.ts": "retained"},
+		Kind:  KindLayer,
+		Files: map[string]string{"/dir/retained.ts": "retained"},
 		Directories: map[string]RequestDirectoryEntries{
 			"/dir": {Files: []string{"retained.ts"}},
 		},
 	}, host, "/")
 	assert.NilError(t, err)
 	compacted, err := newLayeredRequestFileSystem(&RequestFileSystem{
-		Kind:	KindLayer,
+		Kind: KindLayer,
 		Directories: map[string]RequestDirectoryEntries{
 			"/dir": {Files: []string{}, Directories: []string{}},
 		},
@@ -124,12 +124,12 @@ func TestRequestPathTreeCompositionPreservesListingSnapshots(t *testing.T) {
 func TestRequestPathTreeFileTakesPrecedenceOverSameLayerSymlink(t *testing.T) {
 	t.Parallel()
 	fileSystem, err := newRequestFileSystem(&RequestFileSystem{
-		Kind:	KindFull,
+		Kind: KindFull,
 		Files: map[string]string{
-			"/item":		"file",
-			"/target/file.ts":	"target",
+			"/item":           "file",
+			"/target/file.ts": "target",
 		},
-		Symlinks:	map[string]RequestSymlink{"/item": {Target: "/target"}},
+		Symlinks: map[string]RequestSymlink{"/item": {Target: "/target"}},
 	}, vfstest.FromMap(map[string]string{}, tspath.CaseSensitive), "/")
 	assert.NilError(t, err)
 	content, ok := fileSystem.ReadFile("/item")
@@ -147,13 +147,13 @@ func TestRequestPathTreeFileTakesPrecedenceOverSameLayerSymlink(t *testing.T) {
 func TestRequestPathTreeDirectoryTakesPrecedenceOverSameLayerSymlink(t *testing.T) {
 	t.Parallel()
 	fileSystem, err := newRequestFileSystem(&RequestFileSystem{
-		Kind:	KindFull,
+		Kind: KindFull,
 		Files: map[string]string{
-			"/item/child.ts":	"child",
-			"/target.ts":		"target",
+			"/item/child.ts": "child",
+			"/target.ts":     "target",
 		},
-		Directories:	map[string]RequestDirectoryEntries{"/item": {Files: []string{"child.ts"}}},
-		Symlinks:	map[string]RequestSymlink{"/item": {Target: "/target.ts"}},
+		Directories: map[string]RequestDirectoryEntries{"/item": {Files: []string{"child.ts"}}},
+		Symlinks:    map[string]RequestSymlink{"/item": {Target: "/target.ts"}},
 	}, vfstest.FromMap(map[string]string{}, tspath.CaseSensitive), "/")
 	assert.NilError(t, err)
 	assert.Assert(t, fileSystem.DirectoryExists("/item"))
@@ -172,10 +172,10 @@ func TestRequestPathTreeDirectoryTakesPrecedenceOverSameLayerSymlink(t *testing.
 func TestRequestPathTreeSymlinkTakesPrecedenceOverListingHint(t *testing.T) {
 	t.Parallel()
 	fileSystem, err := newRequestFileSystem(&RequestFileSystem{
-		Kind:		KindFull,
-		Files:		map[string]string{"/target/file.ts": "target"},
-		Directories:	map[string]RequestDirectoryEntries{"/links": {Directories: []string{"pkg"}}},
-		Symlinks:	map[string]RequestSymlink{"/links/pkg": {Target: "/target"}},
+		Kind:        KindFull,
+		Files:       map[string]string{"/target/file.ts": "target"},
+		Directories: map[string]RequestDirectoryEntries{"/links": {Directories: []string{"pkg"}}},
+		Symlinks:    map[string]RequestSymlink{"/links/pkg": {Target: "/target"}},
 	}, vfstest.FromMap(map[string]string{}, tspath.CaseSensitive), "/")
 	assert.NilError(t, err)
 	node, _ := fileSystem.paths.lookup("/links/pkg")
@@ -187,17 +187,17 @@ func TestRequestPathTreeSymlinkTakesPrecedenceOverListingHint(t *testing.T) {
 	assert.Equal(t, content, "target")
 	assert.Equal(t, fileSystem.Realpath("/links/pkg").AsString(), "/target")
 	assert.DeepEqual(t, fileSystem.GetAccessibleEntries("/links"), vfs.Entries{
-		Directories:	[]string{"pkg"},
-		Symlinks:	map[string]struct{}{"pkg": {}},
+		Directories: []string{"pkg"},
+		Symlinks:    map[string]struct{}{"pkg": {}},
 	})
 }
 
 func TestRequestPathTreeFileTakesPrecedenceOverSameLayerDirectory(t *testing.T) {
 	t.Parallel()
 	fileSystem, err := newRequestFileSystem(&RequestFileSystem{
-		Kind:		KindFull,
-		Files:		map[string]string{"/item": "file"},
-		Directories:	map[string]RequestDirectoryEntries{"/item": {Files: []string{"listed.ts"}}},
+		Kind:        KindFull,
+		Files:       map[string]string{"/item": "file"},
+		Directories: map[string]RequestDirectoryEntries{"/item": {Files: []string{"listed.ts"}}},
 	}, vfstest.FromMap(map[string]string{}, tspath.CaseSensitive), "/")
 	assert.NilError(t, err)
 	node, _ := fileSystem.paths.lookup("/item")
@@ -213,8 +213,8 @@ func TestRequestPathTreeFileTakesPrecedenceOverSameLayerDirectory(t *testing.T) 
 func TestRequestPathTreeFileProvidesStatAndDirEntry(t *testing.T) {
 	t.Parallel()
 	fileSystem, err := newRequestFileSystem(&RequestFileSystem{
-		Kind:	KindFull,
-		Files:	map[string]string{"/dir/file.ts": "file content"},
+		Kind:  KindFull,
+		Files: map[string]string{"/dir/file.ts": "file content"},
 	}, vfstest.FromMap(map[string]string{}, tspath.CaseSensitive), "/")
 	assert.NilError(t, err)
 	node, _ := fileSystem.paths.lookup("/dir/file.ts")
@@ -237,8 +237,8 @@ func TestRequestPathTreeFileProvidesStatAndDirEntry(t *testing.T) {
 func TestRequestPathTreeDirectoryProvidesStatAndDirEntry(t *testing.T) {
 	t.Parallel()
 	fileSystem, err := newRequestFileSystem(&RequestFileSystem{
-		Kind:		KindFull,
-		Directories:	map[string]RequestDirectoryEntries{"/dir": {}},
+		Kind:        KindFull,
+		Directories: map[string]RequestDirectoryEntries{"/dir": {}},
 	}, vfstest.FromMap(map[string]string{}, tspath.CaseSensitive), "/")
 	assert.NilError(t, err)
 	node, _ := fileSystem.paths.lookup("/dir")
@@ -261,9 +261,9 @@ func TestRequestPathTreeDirectoryProvidesStatAndDirEntry(t *testing.T) {
 func TestRequestPathTreeSymlinkReportsTargetMetadata(t *testing.T) {
 	t.Parallel()
 	fileSystem, err := newRequestFileSystem(&RequestFileSystem{
-		Kind:		KindFull,
-		Files:		map[string]string{"/target/file.ts": "target content"},
-		Symlinks:	map[string]RequestSymlink{"/link.ts": {Target: "/target/file.ts"}},
+		Kind:     KindFull,
+		Files:    map[string]string{"/target/file.ts": "target content"},
+		Symlinks: map[string]RequestSymlink{"/link.ts": {Target: "/target/file.ts"}},
 	}, vfstest.FromMap(map[string]string{}, tspath.CaseSensitive), "/")
 	assert.NilError(t, err)
 	info := fileSystem.Stat("/target/file.ts")
@@ -272,10 +272,10 @@ func TestRequestPathTreeSymlinkReportsTargetMetadata(t *testing.T) {
 
 type requestTestHostMetadata struct {
 	vfs.FS
-	info	vfs.FileInfo
+	info vfs.FileInfo
 }
 
-func (host requestTestHostMetadata) Stat(tspath.RootedPath) vfs.FileInfo	{ return host.info }
+func (host requestTestHostMetadata) Stat(tspath.RootedPath) vfs.FileInfo { return host.info }
 
 func TestRequestPathTreeStatPreservesHostMetadata(t *testing.T) {
 	t.Parallel()

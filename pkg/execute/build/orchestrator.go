@@ -25,15 +25,15 @@ import (
 )
 
 type Options struct {
-	Sys	tsc.System
-	Command	*tsoptions.ParsedBuildCommandLine
-	Testing	tsc.CommandLineTesting
+	Sys     tsc.System
+	Command *tsoptions.ParsedBuildCommandLine
+	Testing tsc.CommandLineTesting
 }
 type OrchestratorResult struct {
-	Result		tsc.CommandLineResult
-	Errors		[]*ast.Diagnostic
-	Statistics	tsc.Statistics
-	FilesToDelete	[]tspath.RootedFilePath
+	Result        tsc.CommandLineResult
+	Errors        []*ast.Diagnostic
+	Statistics    tsc.Statistics
+	FilesToDelete []tspath.RootedFilePath
 }
 
 func (b *OrchestratorResult) report(o *Orchestrator) {
@@ -64,29 +64,29 @@ func (b *OrchestratorResult) reportWithFilesToDelete(o *Orchestrator, reportFile
 }
 
 type Orchestrator struct {
-	opts			Options
-	currentDirectory	tspath.RootedDirectoryPath
-	caseSensitivity		tspath.CaseSensitivity
-	host			*host
+	opts             Options
+	currentDirectory tspath.RootedDirectoryPath
+	caseSensitivity  tspath.CaseSensitivity
+	host             *host
 
 	// contentMapperHost transforms content-mapped files; it is created once per build session (when
 	// enabled) and shared across all projects so mapper processes are consolidated. It closes itself when
 	// the session context is cancelled (see contentmapper.New).
-	contentMapperHost	contentmapper.Host
+	contentMapperHost contentmapper.Host
 
 	// order generation result
-	tasks		*collections.SyncMap[tspath.PathKey, *BuildTask]
-	order		[]*BuildTask
-	errors		[]*ast.Diagnostic
-	graphGenerated	bool
+	tasks          *collections.SyncMap[tspath.PathKey, *BuildTask]
+	order          []*BuildTask
+	errors         []*ast.Diagnostic
+	graphGenerated bool
 
-	errorSummaryReporter	tsc.DiagnosticsReporter
-	watchStatusReporter	tsc.DiagnosticReporter
+	errorSummaryReporter tsc.DiagnosticsReporter
+	watchStatusReporter  tsc.DiagnosticReporter
 
 	// fswatch event-based watching
-	wm	*watchmanager.WatchManager
+	wm *watchmanager.WatchManager
 	// order sorted by dependency depth, to reduce how often builders block on upstream projects
-	scheduleOrder	[]*BuildTask
+	scheduleOrder []*BuildTask
 }
 
 var _ tsc.Watcher = (*Orchestrator)(nil)
@@ -126,8 +126,8 @@ func (o *Orchestrator) ScheduleOrder() []string {
 // sort preserves the original order within a depth, and reporting still follows Order().
 func (o *Orchestrator) computeScheduleOrder(ctx context.Context, order []*BuildTask) []*BuildTask {
 	type scheduleEntry struct {
-		task	*BuildTask
-		depth	int
+		task  *BuildTask
+		depth int
 	}
 	entries := make([]scheduleEntry, len(order))
 	depths := make(map[*BuildTask]int, len(order))
@@ -434,8 +434,8 @@ func (o *Orchestrator) clean(ctx context.Context, project string, onlyReferences
 	}
 	if len(o.errors) != 0 {
 		result := &OrchestratorResult{
-			Result:	tsc.CommandLineResult{Status: tsc.ExitStatusProjectReferenceCycle_OutputsSkipped},
-			Errors:	o.errors,
+			Result: tsc.CommandLineResult{Status: tsc.ExitStatusProjectReferenceCycle_OutputsSkipped},
+			Errors: o.errors,
 		}
 		result.reportWithFilesToDelete(o, true)
 		return result
@@ -1095,14 +1095,14 @@ func NewOrchestrator(opts Options) *Orchestrator {
 	caseSensitivity := opts.Sys.FS().CaseSensitivity()
 	wm := watchmanager.NewWatchManager(opts.Sys.Writer(), opts.Sys.FS().DirectoryExists, caseSensitivity)
 	orchestrator := &Orchestrator{
-		opts:			opts,
-		currentDirectory:	currentDirectory,
-		caseSensitivity:	caseSensitivity,
-		tasks:			&collections.SyncMap[tspath.PathKey, *BuildTask]{},
-		wm:			wm,
+		opts:             opts,
+		currentDirectory: currentDirectory,
+		caseSensitivity:  caseSensitivity,
+		tasks:            &collections.SyncMap[tspath.PathKey, *BuildTask]{},
+		wm:               wm,
 	}
 	orchestrator.host = &host{
-		orchestrator:	orchestrator,
+		orchestrator: orchestrator,
 		host: compiler.NewCachedFSCompilerHost(
 			orchestrator.opts.Sys.FS(),
 			orchestrator.opts.Sys.DefaultLibraryPath(),
@@ -1110,7 +1110,7 @@ func NewOrchestrator(opts Options) *Orchestrator {
 			nil,
 			nil,
 		),
-		mTimes:	&collections.SyncMap[tspath.PathKey, time.Time]{},
+		mTimes: &collections.SyncMap[tspath.PathKey, time.Time]{},
 	}
 	if opts.Command.CompilerOptions.Watch.IsTrue() {
 		orchestrator.watchStatusReporter = tsc.CreateWatchStatusReporter(opts.Sys, opts.Command.Locale(), opts.Command.CompilerOptions, opts.Testing)

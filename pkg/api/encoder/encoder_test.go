@@ -22,8 +22,8 @@ func TestEncodeSourceFile(t *testing.T) {
 	assert.Equal(t, encoder.HeaderSize, 64)
 	assert.Equal(t, encoder.NodeSize, 28)
 	sourceFile := parser.ParseSourceFile(ast.SourceFileParseOptions{
-		FileName:	"/test.ts",
-		PathKey:	"/test.ts",
+		FileName: "/test.ts",
+		PathKey:  "/test.ts",
 	}, "import { bar } from \"bar\";\nexport function foo<T, U>(a: string, b: string): any {}\nfoo();", core.ScriptKindTS)
 	t.Run("baseline", func(t *testing.T) {
 		t.Parallel()
@@ -43,20 +43,20 @@ func TestEncodeContentMapperSourceFileMetadata(t *testing.T) {
 		t.Fatalf("protocol version = %d, want 9", encoder.ProtocolVersion)
 	}
 	sourceFile := parser.ParseSourceFile(ast.SourceFileParseOptions{
-		FileName:	"/component.vue",
-		PathKey:	"/component.vue",
+		FileName: "/component.vue",
+		PathKey:  "/component.vue",
 	}, "😀virtual", core.ScriptKindTS)
 	sourceFile.SetContentMapperInfo(ast.ContentMapperSourceFileInfo{
-		OriginalText:		"😀original",
-		ContentMapper:		"mapper@1.0.0",
-		VirtualFileName:	"/component.vue.ts",
+		OriginalText:    "😀original",
+		ContentMapper:   "mapper@1.0.0",
+		VirtualFileName: "/component.vue.ts",
 		DiagnosticDirectives: []ast.MappedDiagnosticDirective{{
-			OriginalRange:		core.NewTextRange(4, 5),
-			VirtualRange:		core.NewTextRange(4, 11),
-			Policy:			ast.MappedDiagnosticDirectivePolicyExpect,
-			UnusedCode:		2578,
-			UnusedMessageText:	"Unused framework directive.",
-			Source:			"mapper",
+			OriginalRange:     core.NewTextRange(4, 5),
+			VirtualRange:      core.NewTextRange(4, 11),
+			Policy:            ast.MappedDiagnosticDirectivePolicyExpect,
+			UnusedCode:        2578,
+			UnusedMessageText: "Unused framework directive.",
+			Source:            "mapper",
 		}},
 	})
 
@@ -76,12 +76,12 @@ func TestEncodeContentMapperSourceFileMetadata(t *testing.T) {
 	structuredDataOffset := readUint32(buf, encoder.HeaderOffsetStructuredData)
 	directiveOffset := structuredDataOffset + diagnosticDirectivesOffset
 	assert.DeepEqual(t, buf[directiveOffset:directiveOffset+10], []byte{
-		0x91,	// one directive
-		0x96,	// six-element tuple
-		2, 1,	// original range [2, 3) in UTF-16
-		2, 7,	// virtual range [2, 9) in UTF-16
-		1,		// expect policy
-		0xcd, 10, 18,	// unused diagnostic code 2578
+		0x91, // one directive
+		0x96, // six-element tuple
+		2, 1, // original range [2, 3) in UTF-16
+		2, 7, // virtual range [2, 9) in UTF-16
+		1,            // expect policy
+		0xcd, 10, 18, // unused diagnostic code 2578
 	})
 }
 
@@ -96,8 +96,8 @@ func encodedString(buf []byte, index uint32) string {
 func TestEncodeSourceFileWithUnicodeEscapes(t *testing.T) {
 	t.Parallel()
 	sourceFile := parser.ParseSourceFile(ast.SourceFileParseOptions{
-		FileName:	"/test.ts",
-		PathKey:	"/test.ts",
+		FileName: "/test.ts",
+		PathKey:  "/test.ts",
 	}, `let a = "😃"; let b = "\ud83d\ude03"; let c = "\udc00\ud83d\ude03"; let d = "\ud83d\ud83d\ude03"`, core.ScriptKindTS)
 	t.Run("baseline", func(t *testing.T) {
 		t.Parallel()
@@ -114,8 +114,8 @@ func TestEncodeSourceFileWithUnicodeEscapes(t *testing.T) {
 func TestBuildNodeIndexTableMatchesEncode(t *testing.T) {
 	t.Parallel()
 	sourceFile := parser.ParseSourceFile(ast.SourceFileParseOptions{
-		FileName:	"/test.ts",
-		PathKey:	"/test.ts",
+		FileName: "/test.ts",
+		PathKey:  "/test.ts",
 	}, "import { bar } from \"bar\";\nexport function foo<T, U>(a: string, b: string): any {}\nfoo();", core.ScriptKindTS)
 
 	_, encodeTable, err := encoder.EncodeSourceFile(sourceFile)
@@ -148,8 +148,8 @@ func BenchmarkEncodeSourceFile(b *testing.B) {
 	fileContent, err := os.ReadFile(filePath)
 	assert.NilError(b, err)
 	sourceFile := parser.ParseSourceFile(ast.SourceFileParseOptions{
-		FileName:	"/checker.ts",
-		PathKey:	"/checker.ts",
+		FileName: "/checker.ts",
+		PathKey:  "/checker.ts",
 	}, string(fileContent), core.ScriptKindTS)
 
 	for b.Loop() {
@@ -163,8 +163,8 @@ func BenchmarkBuildNodeIndexTable(b *testing.B) {
 	fileContent, err := os.ReadFile(filePath)
 	assert.NilError(b, err)
 	sourceFile := parser.ParseSourceFile(ast.SourceFileParseOptions{
-		FileName:	"/checker.ts",
-		PathKey:	"/checker.ts",
+		FileName: "/checker.ts",
+		PathKey:  "/checker.ts",
 	}, string(fileContent), core.ScriptKindTS)
 
 	for b.Loop() {

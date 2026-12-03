@@ -22,8 +22,8 @@ module.exports.f = function (x) { return x }`
 	f.VerifyNonSuggestionDiagnostics(t, nil)
 	f.VerifySuggestionDiagnostics(t, []*lsproto.Diagnostic{
 		{
-			Code:		&lsproto.IntegerOrString{Integer: new(int32(7016))},
-			Message:	lsproto.StringOrMarkupContent{String: new("Could not find a declaration file for module 'm'. '/node_modules/m/index.js' implicitly has an 'any' type.")},
+			Code:    &lsproto.IntegerOrString{Integer: new(int32(7016))},
+			Message: lsproto.StringOrMarkupContent{String: new("Could not find a declaration file for module 'm'. '/node_modules/m/index.js' implicitly has an 'any' type.")},
 		},
 	})
 }

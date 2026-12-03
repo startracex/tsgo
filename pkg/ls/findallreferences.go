@@ -28,40 +28,40 @@ import (
 type referenceUse int
 
 const (
-	referenceUseNone	referenceUse	= 0
-	referenceUseOther	referenceUse	= 1
-	referenceUseReferences	referenceUse	= 2
-	referenceUseRename	referenceUse	= 3
+	referenceUseNone       referenceUse = 0
+	referenceUseOther      referenceUse = 1
+	referenceUseReferences referenceUse = 2
+	referenceUseRename     referenceUse = 3
 )
 
 type refOptions struct {
-	findInStrings		bool
-	findInComments		bool
-	use			referenceUse	// other, references, rename
-	implementations		bool
-	useAliasesForRename	bool	// renamed from providePrefixAndSuffixTextForRename. default: true
+	findInStrings       bool
+	findInComments      bool
+	use                 referenceUse // other, references, rename
+	implementations     bool
+	useAliasesForRename bool // renamed from providePrefixAndSuffixTextForRename. default: true
 }
 
 // === types for results ===
 
 type refInfo struct {
-	file		*ast.SourceFile
-	fileName	tspath.RootedFilePath
-	reference	*ast.FileReference
-	unverified	bool
+	file       *ast.SourceFile
+	fileName   tspath.RootedFilePath
+	reference  *ast.FileReference
+	unverified bool
 }
 
 type SymbolAndEntries struct {
-	definition	*Definition
-	references	[]*ReferenceEntry
+	definition *Definition
+	references []*ReferenceEntry
 }
 
 func NewSymbolAndEntries(kind DefinitionKind, node *ast.Node, symbol *ast.Symbol, references []*ReferenceEntry) *SymbolAndEntries {
 	return &SymbolAndEntries{
 		&Definition{
-			Kind:	kind,
-			node:	node,
-			symbol:	symbol,
+			Kind:   kind,
+			node:   node,
+			symbol: symbol,
 		},
 		references,
 	}
@@ -70,44 +70,44 @@ func NewSymbolAndEntries(kind DefinitionKind, node *ast.Node, symbol *ast.Symbol
 type DefinitionKind int
 
 const (
-	definitionKindSymbol			DefinitionKind	= 0
-	definitionKindLabel			DefinitionKind	= 1
-	definitionKindKeyword			DefinitionKind	= 2
-	definitionKindThis			DefinitionKind	= 3
-	definitionKindString			DefinitionKind	= 4
-	definitionKindTripleSlashReference	DefinitionKind	= 5
+	definitionKindSymbol               DefinitionKind = 0
+	definitionKindLabel                DefinitionKind = 1
+	definitionKindKeyword              DefinitionKind = 2
+	definitionKindThis                 DefinitionKind = 3
+	definitionKindString               DefinitionKind = 4
+	definitionKindTripleSlashReference DefinitionKind = 5
 )
 
 type Definition struct {
-	Kind			DefinitionKind
-	symbol			*ast.Symbol
-	node			*ast.Node
-	tripleSlashFileRef	*tripleSlashDefinition
+	Kind               DefinitionKind
+	symbol             *ast.Symbol
+	node               *ast.Node
+	tripleSlashFileRef *tripleSlashDefinition
 }
 type tripleSlashDefinition struct {
-	reference	*ast.FileReference
-	file		*ast.SourceFile
+	reference *ast.FileReference
+	file      *ast.SourceFile
 }
 
 type entryKind int
 
 const (
-	entryKindNone				entryKind	= 0
-	entryKindRange				entryKind	= 1
-	entryKindNode				entryKind	= 2
-	entryKindStringLiteral			entryKind	= 3
-	entryKindSearchedLocalFoundProperty	entryKind	= 4
-	entryKindSearchedPropertyFoundLocal	entryKind	= 5
+	entryKindNone                       entryKind = 0
+	entryKindRange                      entryKind = 1
+	entryKindNode                       entryKind = 2
+	entryKindStringLiteral              entryKind = 3
+	entryKindSearchedLocalFoundProperty entryKind = 4
+	entryKindSearchedPropertyFoundLocal entryKind = 5
 )
 
 type ReferenceEntry struct {
-	kind		entryKind
-	node		*ast.Node
-	context		*ast.Node	// !!! ContextWithStartAndEndNode, optional
-	sourceFile	*ast.SourceFile
-	textRange	*core.TextRange
-	lspRange	*lsproto.Location
-	unmappable	bool
+	kind       entryKind
+	node       *ast.Node
+	context    *ast.Node // !!! ContextWithStartAndEndNode, optional
+	sourceFile *ast.SourceFile
+	textRange  *core.TextRange
+	lspRange   *lsproto.Location
+	unmappable bool
 }
 
 // Node returns the AST node for this reference entry.
@@ -213,9 +213,9 @@ func newNodeEntryWithKind(node *ast.Node, kind entryKind) *ReferenceEntry {
 func newNodeEntry(node *ast.Node) *ReferenceEntry {
 	// creates nodeEntry with `kind == entryKindNode`
 	return &ReferenceEntry{
-		kind:		entryKindNode,
-		node:		core.OrElse(node.Name(), node),
-		context:	getContextNodeForNodeEntry(node),
+		kind:    entryKindNode,
+		node:    core.OrElse(node.Name(), node),
+		context: getContextNodeForNodeEntry(node),
 	}
 }
 
@@ -269,7 +269,7 @@ func getContextNodeForNodeEntry(node *ast.Node) *ast.Node {
 		return nil
 	}
 
-	if node.Parent.Name() == node ||	// node is name of declaration, use parent
+	if node.Parent.Name() == node || // node is name of declaration, use parent
 		node.Parent.Kind == ast.KindConstructor ||
 		node.Parent.Kind == ast.KindExportAssignment ||
 		// Property name of the import export specifier or binding pattern, use parent
@@ -471,25 +471,25 @@ func getSymbolScope(symbol *ast.Symbol) *ast.Node {
 	if exposedByParent {
 		return ast.GetSourceFileOfNode(scope).AsNode()
 	}
-	return scope	// TODO: GH#18217
+	return scope // TODO: GH#18217
 }
 
 // === functions on (*ls) ===
 
 type position struct {
-	uri	lsproto.DocumentUri
-	pos	lsproto.Position
+	uri lsproto.DocumentUri
+	pos lsproto.Position
 }
 
 var _ lsproto.HasTextDocumentPosition = (*position)(nil)
 
-func (nld *position) TextDocumentURI() lsproto.DocumentUri	{ return nld.uri }
-func (nld *position) TextDocumentPosition() lsproto.Position	{ return nld.pos }
+func (nld *position) TextDocumentURI() lsproto.DocumentUri   { return nld.uri }
+func (nld *position) TextDocumentPosition() lsproto.Position { return nld.pos }
 
 type nonLocalDefinition struct {
 	position
-	GetSourcePosition	func() lsproto.HasTextDocumentPosition
-	GetGeneratedPosition	func() lsproto.HasTextDocumentPosition
+	GetSourcePosition    func() lsproto.HasTextDocumentPosition
+	GetGeneratedPosition func() lsproto.HasTextDocumentPosition
 }
 
 func getFileAndStartPosFromDeclaration(declaration *ast.Node) (*ast.SourceFile, core.TextPos) {
@@ -518,8 +518,8 @@ func (l *LanguageService) getNonLocalDefinition(ctx context.Context, entry *Symb
 				continue
 			}
 			return &nonLocalDefinition{
-				uri:	lsconv.FileNameToDocumentURI(fileName),
-				pos:	lspPosition,
+				uri: lsconv.FileNameToDocumentURI(fileName),
+				pos: lspPosition,
 				GetSourcePosition: sync.OnceValue(func() lsproto.HasTextDocumentPosition {
 					mapped := l.tryGetSourcePosition(fileName, startPos)
 					if mapped != nil {
@@ -528,8 +528,8 @@ func (l *LanguageService) getNonLocalDefinition(ctx context.Context, entry *Symb
 							return nil
 						}
 						return &position{
-							uri:	lsconv.FileNameToDocumentURI(mapped.FileName),
-							pos:	mappedPosition,
+							uri: lsconv.FileNameToDocumentURI(mapped.FileName),
+							pos: mappedPosition,
 						}
 					}
 					return nil
@@ -542,8 +542,8 @@ func (l *LanguageService) getNonLocalDefinition(ctx context.Context, entry *Symb
 							return nil
 						}
 						return &position{
-							uri:	lsconv.FileNameToDocumentURI(mapped.FileName),
-							pos:	mappedPosition,
+							uri: lsconv.FileNameToDocumentURI(mapped.FileName),
+							pos: mappedPosition,
 						}
 					}
 					return nil
@@ -629,15 +629,15 @@ func (l *LanguageService) forEachOriginalDefinitionLocation(
 
 type symbolEntryTransformOptions struct {
 	// Force the result to be Location objects.
-	requireLocationsResult	bool
+	requireLocationsResult bool
 	// Omit node(s) containing the original position.
-	dropOriginNodes	bool
+	dropOriginNodes bool
 }
 
 type SymbolAndEntriesData struct {
-	OriginalNode		*ast.Node
-	SymbolsAndEntries	[]*SymbolAndEntries
-	Position		int
+	OriginalNode      *ast.Node
+	SymbolsAndEntries []*SymbolAndEntries
+	Position          int
 }
 
 func (l *LanguageService) provideSymbolsAndEntries(ctx context.Context, uri lsproto.DocumentUri, documentPosition lsproto.Position, isRename bool, implementations bool) (SymbolAndEntriesData, bool) {
@@ -750,10 +750,10 @@ func (l *LanguageService) ProvideReferences(ctx context.Context, params *lsproto
 		orchestrator,
 		(*LanguageService).symbolAndEntriesToReferences,
 		combineReferences,
-		false,	/*isRename*/
-		false,	/*implementations*/
+		false, /*isRename*/
+		false, /*implementations*/
 		symbolEntryTransformOptions{},
-		nil,	/*defaultProjectData*/
+		nil, /*defaultProjectData*/
 	)
 }
 
@@ -764,8 +764,8 @@ func (l *LanguageService) provideReferencesFromData(ctx context.Context, params 
 		orchestrator,
 		(*LanguageService).symbolAndEntriesToReferences,
 		combineReferences,
-		false,	/*isRename*/
-		false,	/*implementations*/
+		false, /*isRename*/
+		false, /*implementations*/
 		symbolEntryTransformOptions{},
 		&data,
 	)
@@ -778,10 +778,10 @@ func (l *LanguageService) ProvideVSReferences(ctx context.Context, params *lspro
 		orchestrator,
 		(*LanguageService).symbolAndEntriesToVSReferences,
 		combineVSReferences,
-		false,	/*isRename*/
-		false,	/*implementations*/
+		false, /*isRename*/
+		false, /*implementations*/
 		symbolEntryTransformOptions{},
-		nil,	/*defaultProjectData*/
+		nil, /*defaultProjectData*/
 	)
 }
 
@@ -818,12 +818,12 @@ func (l *LanguageService) symbolAndEntriesToVSReferences(ctx context.Context, pa
 		definitionId := id
 		emptyStr := ""
 		defItem := &lsproto.VSReferenceItem{
-			VSId:			definitionId,
-			VSLocation:		defInfo.location,
-			VSDefinitionText:	defInfo.displayText,
-			VSKind:			&[]lsproto.VSReferenceKind{lsproto.VSReferenceKindUnknown},
-			VSProjectName:		&projectName,
-			VSContainingType:	&emptyStr,
+			VSId:             definitionId,
+			VSLocation:       defInfo.location,
+			VSDefinitionText: defInfo.displayText,
+			VSKind:           &[]lsproto.VSReferenceKind{lsproto.VSReferenceKindUnknown},
+			VSProjectName:    &projectName,
+			VSContainingType: &emptyStr,
 		}
 		items = append(items, defItem)
 		id++
@@ -847,11 +847,11 @@ func (l *LanguageService) symbolAndEntriesToVSReferences(ctx context.Context, pa
 			}
 
 			refItem := &lsproto.VSReferenceItem{
-				VSId:		id,
-				VSDefinitionId:	&definitionId,
-				VSLocation:	refLocation,
-				VSKind:		&[]lsproto.VSReferenceKind{kind},
-				VSProjectName:	&projectName,
+				VSId:           id,
+				VSDefinitionId: &definitionId,
+				VSLocation:     refLocation,
+				VSKind:         &[]lsproto.VSReferenceKind{kind},
+				VSProjectName:  &projectName,
 			}
 			items = append(items, refItem)
 			id++
@@ -863,9 +863,9 @@ func (l *LanguageService) symbolAndEntriesToVSReferences(ctx context.Context, pa
 
 // referencedSymbolDefinitionInfo holds the computed info for a definition
 type referencedSymbolDefinitionInfo struct {
-	node		*ast.Node
-	location	lsproto.Location
-	displayText	*lsproto.VSClassifiedTextElement
+	node        *ast.Node
+	location    lsproto.Location
+	displayText *lsproto.VSClassifiedTextElement
 }
 
 // definitionToReferencedSymbolDefinitionInfo converts a Definition to display info
@@ -893,9 +893,9 @@ func (l *LanguageService) definitionToReferencedSymbolDefinitionInfo(ctx context
 			return nil
 		}
 		return &referencedSymbolDefinitionInfo{
-			node:		node,
-			location:	loc,
-			displayText:	element,
+			node:        node,
+			location:    loc,
+			displayText: element,
 		}
 
 	case definitionKindLabel:
@@ -908,8 +908,8 @@ func (l *LanguageService) definitionToReferencedSymbolDefinitionInfo(ctx context
 			return nil
 		}
 		return &referencedSymbolDefinitionInfo{
-			node:		node,
-			location:	loc,
+			node:     node,
+			location: loc,
 			displayText: &lsproto.VSClassifiedTextElement{
 				Runs: []*lsproto.VSClassifiedTextRun{{Text: node.Text(), ClassificationTypeName: string(lsproto.ClassificationTypeNameText)}},
 			},
@@ -926,8 +926,8 @@ func (l *LanguageService) definitionToReferencedSymbolDefinitionInfo(ctx context
 			return nil
 		}
 		return &referencedSymbolDefinitionInfo{
-			node:		node,
-			location:	loc,
+			node:     node,
+			location: loc,
 			displayText: &lsproto.VSClassifiedTextElement{
 				Runs: []*lsproto.VSClassifiedTextRun{{Text: name, ClassificationTypeName: string(lsproto.ClassificationTypeNameKeyword)}},
 			},
@@ -948,9 +948,9 @@ func (l *LanguageService) definitionToReferencedSymbolDefinitionInfo(ctx context
 			return nil
 		}
 		return &referencedSymbolDefinitionInfo{
-			node:		node,
-			location:	loc,
-			displayText:	element,
+			node:        node,
+			location:    loc,
+			displayText: element,
 		}
 
 	case definitionKindString:
@@ -963,8 +963,8 @@ func (l *LanguageService) definitionToReferencedSymbolDefinitionInfo(ctx context
 			return nil
 		}
 		return &referencedSymbolDefinitionInfo{
-			node:		node,
-			location:	loc,
+			node:     node,
+			location: loc,
 			displayText: &lsproto.VSClassifiedTextElement{
 				Runs: []*lsproto.VSClassifiedTextRun{{Text: node.Text(), ClassificationTypeName: string(lsproto.ClassificationTypeNameString)}},
 			},
@@ -980,8 +980,8 @@ func (l *LanguageService) definitionToReferencedSymbolDefinitionInfo(ctx context
 			return nil
 		}
 		return &referencedSymbolDefinitionInfo{
-			node:		node,
-			location:	loc,
+			node:     node,
+			location: loc,
 			displayText: &lsproto.VSClassifiedTextElement{
 				Runs: []*lsproto.VSClassifiedTextRun{{Text: `"` + def.tripleSlashFileRef.reference.FileName + `"`, ClassificationTypeName: string(lsproto.ClassificationTypeNameString)}},
 			},
@@ -1023,10 +1023,10 @@ func (l *LanguageService) provideImplementationsEx(ctx context.Context, params *
 		orchestrator,
 		(*LanguageService).symbolAndEntriesToImplementations,
 		combineImplementations,
-		false,	/*isRename*/
-		true,	/*implementations*/
+		false, /*isRename*/
+		true,  /*implementations*/
 		options,
-		nil,	/*defaultProjectData*/
+		nil, /*defaultProjectData*/
 	)
 }
 
@@ -1037,8 +1037,8 @@ func (l *LanguageService) provideImplementationsFromData(ctx context.Context, pa
 		orchestrator,
 		(*LanguageService).symbolAndEntriesToImplementations,
 		combineImplementations,
-		false,	/*isRename*/
-		true,	/*implementations*/
+		false, /*isRename*/
+		true,  /*implementations*/
 		options,
 		&data,
 	)
@@ -1137,9 +1137,9 @@ func (l *LanguageService) convertEntriesToLocationLinks(entries []*ReferenceEntr
 		}
 
 		links = append(links, &lsproto.LocationLink{
-			TargetUri:		lsconv.FileNameToDocumentURI(entry.sourceFile.OriginalFileName()),
-			TargetRange:		targetRange,
-			TargetSelectionRange:	targetSelectionRange,
+			TargetUri:            lsconv.FileNameToDocumentURI(entry.sourceFile.OriginalFileName()),
+			TargetRange:          targetRange,
+			TargetSelectionRange: targetSelectionRange,
 		})
 	}
 	return links
@@ -1188,8 +1188,8 @@ func (l *LanguageService) mergeReferences(program *compiler.Program, referencesT
 				return lsproto.CompareRanges(l.getRangeOfEntry(entry1), l.getRangeOfEntry(entry2))
 			})
 			result[refIndex] = &SymbolAndEntries{
-				definition:	reference.definition,
-				references:	sortedRefs,
+				definition: reference.definition,
+				references: sortedRefs,
 			}
 		}
 	}
@@ -1207,8 +1207,8 @@ func (l *LanguageService) GetReferencedSymbolsForNode(ctx context.Context, posit
 // SignatureUsage represents a single usage of a signature declaration,
 // pairing the reference name node with its containing call expression (if any).
 type SignatureUsage struct {
-	Name	*ast.Node	// The identifier reference node
-	Call	*ast.Node	// The containing call expression, or nil if not a call usage
+	Name *ast.Node // The identifier reference node
+	Call *ast.Node // The containing call expression, or nil if not a call usage
 }
 
 // GetSignatureUsages returns all usages of a signature declaration as name-call pairs.
@@ -1255,8 +1255,8 @@ func (l *LanguageService) GetSignatureUsages(ctx context.Context, signatureDecl 
 			}
 
 			result = append(result, SignatureUsage{
-				Name:	node,
-				Call:	callExpr,
+				Name: node,
+				Call: callExpr,
 			})
 		}
 	}
@@ -1295,8 +1295,8 @@ func (l *LanguageService) getReferencedSymbolsForNode(ctx context.Context, posit
 		// 	return nil
 		// }
 		return []*SymbolAndEntries{{
-			definition:	&Definition{Kind: definitionKindTripleSlashReference, tripleSlashFileRef: &tripleSlashDefinition{reference: resolvedRef.reference}},
-			references:	getReferencesForNonModule(resolvedRef.file, program /*fileIncludeReasons,*/),
+			definition: &Definition{Kind: definitionKindTripleSlashReference, tripleSlashFileRef: &tripleSlashDefinition{reference: resolvedRef.reference}},
+			references: getReferencesForNonModule(resolvedRef.file, program /*fileIncludeReasons,*/),
 		}}
 	}
 
@@ -1384,8 +1384,8 @@ func (l *LanguageService) getReferencesForStringLiteral(
 
 	return []*SymbolAndEntries{
 		{
-			definition:	&Definition{Kind: definitionKindString, node: node},
-			references:	references,
+			definition: &Definition{Kind: definitionKindString, node: node},
+			references: references,
 		},
 	}
 }
@@ -1500,11 +1500,11 @@ func getReferencesForThisKeyword(thisOrSuperKeyword *ast.Node, sourceFiles []*as
 		ast.KindPropertyDeclaration, ast.KindPropertySignature, ast.KindConstructor, ast.KindGetAccessor, ast.KindSetAccessor:
 		if (searchSpaceNode.Kind == ast.KindMethodDeclaration || searchSpaceNode.Kind == ast.KindMethodSignature) && ast.IsObjectLiteralMethod(searchSpaceNode) {
 			staticFlag &= searchSpaceNode.ModifierFlags()
-			searchSpaceNode = searchSpaceNode.Parent	// re-assign to be the owning object literals
+			searchSpaceNode = searchSpaceNode.Parent // re-assign to be the owning object literals
 			break
 		}
 		staticFlag &= searchSpaceNode.ModifierFlags()
-		searchSpaceNode = searchSpaceNode.Parent	// re-assign to be the owning class
+		searchSpaceNode = searchSpaceNode.Parent // re-assign to be the owning class
 	case ast.KindSourceFile:
 		if ast.IsExternalModule(searchSpaceNode.AsSourceFile()) || isParameterName(thisOrSuperKeyword) {
 			return nil
@@ -1575,7 +1575,7 @@ func getReferencesForSuperKeyword(superKeyword *ast.Node) []*SymbolAndEntries {
 	switch searchSpaceNode.Kind {
 	case ast.KindPropertyDeclaration, ast.KindPropertySignature, ast.KindMethodDeclaration, ast.KindMethodSignature, ast.KindConstructor, ast.KindGetAccessor, ast.KindSetAccessor:
 		staticFlag &= searchSpaceNode.ModifierFlags()
-		searchSpaceNode = searchSpaceNode.Parent	// re-assign to be the owning class
+		searchSpaceNode = searchSpaceNode.Parent // re-assign to be the owning class
 	default:
 		return nil
 	}
@@ -1652,7 +1652,7 @@ func findFirstJsxNode(root *ast.Node) *ast.Node {
 		var result *ast.Node
 		node.ForEachChild(func(child *ast.Node) bool {
 			result = visit(child)
-			return result != nil	// Stop if found
+			return result != nil // Stop if found
 		})
 		return result
 	}
@@ -1716,9 +1716,9 @@ func (l *LanguageService) getReferencedSymbolsForModule(checker *checker.Checker
 			return newNodeEntry(rangeNode)
 		case ModuleReferenceKindReference:
 			return &ReferenceEntry{
-				kind:		entryKindRange,
-				sourceFile:	reference.referencingFile,
-				textRange:	&reference.ref.TextRange,
+				kind:       entryKindRange,
+				sourceFile: reference.referencingFile,
+				textRange:  &reference.ref.TextRange,
 			}
 		}
 		return nil
@@ -1769,8 +1769,8 @@ func (l *LanguageService) getReferencedSymbolsForModule(checker *checker.Checker
 
 	if len(references) > 0 {
 		return []*SymbolAndEntries{{
-			definition:	&Definition{Kind: definitionKindSymbol, symbol: symbol},
-			references:	references,
+			definition: &Definition{Kind: definitionKindSymbol, symbol: symbol},
+			references: references,
 		}}
 	}
 	return []*SymbolAndEntries{}
@@ -1829,58 +1829,58 @@ func getReferencedSymbolsForSymbol(ctx context.Context, program *compiler.Progra
 // This will be replaced if we find an alias for the symbol.
 type refSearch struct {
 	// If coming from an export, we will not recursively search for the imported symbol (since that's where we came from).
-	comingFrom	ImpExpKind	// import, export
+	comingFrom ImpExpKind // import, export
 
-	symbol		*ast.Symbol
-	text		string
-	escapedText	string
+	symbol      *ast.Symbol
+	text        string
+	escapedText string
 
 	// Only set if `options.implementations` is true. These are the symbols checked to get the implementations of a property access.
-	parents	[]*ast.Symbol
+	parents []*ast.Symbol
 
-	allSearchSymbols	[]*ast.Symbol
+	allSearchSymbols []*ast.Symbol
 
 	// Whether a symbol is in the search set.
 	// Do not compare directly to `symbol` because there may be related symbols to search for. See `populateSearchSymbolSet`.
-	includes	func(symbol *ast.Symbol) bool
+	includes func(symbol *ast.Symbol) bool
 }
 
 type inheritKey struct {
-	symbol	*ast.Symbol
-	parent	*ast.Symbol
+	symbol *ast.Symbol
+	parent *ast.Symbol
 }
 
 type refState struct {
-	sourceFiles			[]*ast.SourceFile
-	sourceFilesSet			*collections.Set[tspath.RootedFilePath]
-	specialSearchKind		string	// "none", "constructor", or "class"
-	checker				*checker.Checker
-	ctx				context.Context
-	program				*compiler.Program
-	searchMeaning			ast.SemanticMeaning
-	options				refOptions
-	result				[]*SymbolAndEntries
-	inheritsFromCache		map[inheritKey]bool
-	seenContainingTypeReferences	collections.Set[*ast.Node]	// node seen tracker
-	seenReExportRHS			collections.Set[*ast.Node]	// node seen tracker
-	importTracker			ImportTracker
-	symbolToReferences		map[*ast.Symbol]*SymbolAndEntries
-	sourceFileToSeenSymbols		map[*ast.SourceFile]*collections.Set[*ast.Symbol]
+	sourceFiles                  []*ast.SourceFile
+	sourceFilesSet               *collections.Set[tspath.RootedFilePath]
+	specialSearchKind            string // "none", "constructor", or "class"
+	checker                      *checker.Checker
+	ctx                          context.Context
+	program                      *compiler.Program
+	searchMeaning                ast.SemanticMeaning
+	options                      refOptions
+	result                       []*SymbolAndEntries
+	inheritsFromCache            map[inheritKey]bool
+	seenContainingTypeReferences collections.Set[*ast.Node] // node seen tracker
+	seenReExportRHS              collections.Set[*ast.Node] // node seen tracker
+	importTracker                ImportTracker
+	symbolToReferences           map[*ast.Symbol]*SymbolAndEntries
+	sourceFileToSeenSymbols      map[*ast.SourceFile]*collections.Set[*ast.Symbol]
 }
 
 func newState(ctx context.Context, program *compiler.Program, sourceFiles []*ast.SourceFile, sourceFilesSet *collections.Set[tspath.RootedFilePath], node *ast.Node, checker *checker.Checker, searchMeaning ast.SemanticMeaning, options refOptions) *refState {
 	return &refState{
-		sourceFiles:			sourceFiles,
-		sourceFilesSet:			sourceFilesSet,
-		specialSearchKind:		getSpecialSearchKind(node),
-		checker:			checker,
-		ctx:				ctx,
-		program:			program,
-		searchMeaning:			searchMeaning,
-		options:			options,
-		inheritsFromCache:		map[inheritKey]bool{},
-		symbolToReferences:		map[*ast.Symbol]*SymbolAndEntries{},
-		sourceFileToSeenSymbols:	map[*ast.SourceFile]*collections.Set[*ast.Symbol]{},
+		sourceFiles:             sourceFiles,
+		sourceFilesSet:          sourceFilesSet,
+		specialSearchKind:       getSpecialSearchKind(node),
+		checker:                 checker,
+		ctx:                     ctx,
+		program:                 program,
+		searchMeaning:           searchMeaning,
+		options:                 options,
+		inheritsFromCache:       map[inheritKey]bool{},
+		symbolToReferences:      map[*ast.Symbol]*SymbolAndEntries{},
+		sourceFileToSeenSymbols: map[*ast.SourceFile]*collections.Set[*ast.Symbol]{},
 	}
 }
 
@@ -1920,12 +1920,12 @@ func (state *refState) createSearch(location *ast.Node, symbol *ast.Symbol, comi
 		allSearchSymbols = []*ast.Symbol{symbol}
 	}
 	search := &refSearch{
-		symbol:			symbol,
-		comingFrom:		comingFrom,
-		text:			text,
-		escapedText:		text,
-		allSearchSymbols:	allSearchSymbols,
-		includes:		func(sym *ast.Symbol) bool { return slices.Contains(allSearchSymbols, sym) },
+		symbol:           symbol,
+		comingFrom:       comingFrom,
+		text:             text,
+		escapedText:      text,
+		allSearchSymbols: allSearchSymbols,
+		includes:         func(sym *ast.Symbol) bool { return slices.Contains(allSearchSymbols, sym) },
 	}
 	if state.options.implementations && location != nil {
 		search.parents = getParentSymbolsOfPropertyAccess(location, symbol, state.checker)
@@ -2496,7 +2496,7 @@ func (state *refState) populateSearchSymbolSet(symbol *ast.Symbol, location *ast
 			}
 			result = append(result, core.OrElse(base, core.OrElse(root, sym)))
 			return nil
-		},	// when try to find implementation, implementations is true, and not allowed to find base class
+		}, // when try to find implementation, implementations is true, and not allowed to find base class
 		/*allowBaseTypes*/ func(_ *ast.Symbol) bool { return !implementations },
 	)
 	return result
@@ -2506,8 +2506,8 @@ func (state *refState) getRelatedSymbol(search *refSearch, referenceSymbol *ast.
 	return state.forEachRelatedSymbol(
 		referenceSymbol,
 		referenceLocation,
-		false,	/*isForRenamePopulateSearchSymbolSet*/
-		state.options.use != referenceUseRename || state.options.useAliasesForRename,	/*onlyIncludeBindingElementAtReferenceLocation*/
+		false, /*isForRenamePopulateSearchSymbolSet*/
+		state.options.use != referenceUseRename || state.options.useAliasesForRename, /*onlyIncludeBindingElementAtReferenceLocation*/
 		func(sym *ast.Symbol, rootSymbol *ast.Symbol, baseSymbol *ast.Symbol) *ast.Symbol {
 			// check whether the symbol used to search itself is just the searched one.
 			if baseSymbol != nil {

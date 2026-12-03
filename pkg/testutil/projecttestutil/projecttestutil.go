@@ -30,18 +30,18 @@ const TestTypingsLocation = "/home/src/Library/Caches/typescript"
 var TestTypingsDirectory = tspath.RootedDirectoryPathFromNormalized(TestTypingsLocation)
 
 type TypingsInstallerOptions struct {
-	TypesRegistry	[]string
-	PackageToFile	map[string]string
+	TypesRegistry []string
+	PackageToFile map[string]string
 }
 
 type SessionUtils struct {
-	currentDirectory	tspath.RootedDirectoryPath
-	fsFromFileMap		iovfs.FsWithSys
-	fs			vfs.FS
-	client			*ClientMock
-	npmExecutor		*NpmExecutorMock
-	tiOptions		*TypingsInstallerOptions
-	logger			logging.LogCollector
+	currentDirectory tspath.RootedDirectoryPath
+	fsFromFileMap    iovfs.FsWithSys
+	fs               vfs.FS
+	client           *ClientMock
+	npmExecutor      *NpmExecutorMock
+	tiOptions        *TypingsInstallerOptions
+	logger           logging.LogCollector
 }
 
 func (h *SessionUtils) FsFromFileMap() iovfs.FsWithSys {
@@ -88,11 +88,11 @@ func (h *SessionUtils) SetupNpmExecutorForTypingsInstaller() {
 			// @types/packageName@TsVersionToUse
 			atTypesPackage := atTypesPackageTs
 			// Remove version suffix
-			if versionIndex := strings.LastIndex(atTypesPackage, "@"); versionIndex > 6 {	// "@types/".length is 7, so version @ must be after
+			if versionIndex := strings.LastIndex(atTypesPackage, "@"); versionIndex > 6 { // "@types/".length is 7, so version @ must be after
 				atTypesPackage = atTypesPackage[:versionIndex]
 			}
 			// Extract package name from @types/packageName
-			packageBaseName := atTypesPackage[7:]	// Remove "@types/" prefix
+			packageBaseName := atTypesPackage[7:] // Remove "@types/" prefix
 			content, ok := h.tiOptions.PackageToFile[packageBaseName]
 			if !ok {
 				return nil, fmt.Errorf("content not provided for %s", packageBaseName)
@@ -166,8 +166,8 @@ func (h *SessionUtils) BaselineLogs(t *testing.T) {
 }
 
 var (
-	typesRegistryConfigTextOnce	sync.Once
-	typesRegistryConfigText		string
+	typesRegistryConfigTextOnce sync.Once
+	typesRegistryConfigText     string
 )
 
 func TypesRegistryConfigText() string {
@@ -186,22 +186,22 @@ func TypesRegistryConfigText() string {
 }
 
 var (
-	typesRegistryConfigOnce	sync.Once
-	typesRegistryConfig	map[string]string
+	typesRegistryConfigOnce sync.Once
+	typesRegistryConfig     map[string]string
 )
 
 func TypesRegistryConfig() map[string]string {
 	typesRegistryConfigOnce.Do(func() {
 		typesRegistryConfig = map[string]string{
-			"latest":	"1.3.0",
-			"ts2.0":	"1.0.0",
-			"ts2.1":	"1.0.0",
-			"ts2.2":	"1.2.0",
-			"ts2.3":	"1.3.0",
-			"ts2.4":	"1.3.0",
-			"ts2.5":	"1.3.0",
-			"ts2.6":	"1.3.0",
-			"ts2.7":	"1.3.0",
+			"latest": "1.3.0",
+			"ts2.0":  "1.0.0",
+			"ts2.1":  "1.0.0",
+			"ts2.2":  "1.2.0",
+			"ts2.3":  "1.3.0",
+			"ts2.4":  "1.3.0",
+			"ts2.5":  "1.3.0",
+			"ts2.6":  "1.3.0",
+			"ts2.7":  "1.3.0",
 		}
 	})
 	return typesRegistryConfig
@@ -245,26 +245,26 @@ func SetupWithRealFS() (*project.Session, *SessionUtils) {
 	}
 
 	sessionUtils := &SessionUtils{
-		currentDirectory:	tspath.RootedDirectoryPathFromAbsolute(wd),
-		fs:			fs,
-		client:			clientMock,
-		npmExecutor:		npmExecutorMock,
-		logger:			logging.NewTestLogger(),
+		currentDirectory: tspath.RootedDirectoryPathFromAbsolute(wd),
+		fs:               fs,
+		client:           clientMock,
+		npmExecutor:      npmExecutorMock,
+		logger:           logging.NewTestLogger(),
 	}
 
 	return project.NewSession(&project.SessionInit{
-		BackgroundCtx:	context.Background(),
-		FS:		fs,
-		Client:		clientMock,
-		NpmExecutor:	npmExecutorMock,
-		Logger:		sessionUtils.logger,
+		BackgroundCtx: context.Background(),
+		FS:            fs,
+		Client:        clientMock,
+		NpmExecutor:   npmExecutorMock,
+		Logger:        sessionUtils.logger,
 		Options: &project.SessionOptions{
-			CurrentDirectory:	tspath.RootedDirectoryPathFromAbsolute(wd),
-			DefaultLibraryPath:	bundled.LibPath(),
-			PositionEncoding:	lsproto.PositionEncodingKindUTF8,
-			WatchEnabled:		true,
-			LoggingEnabled:		true,
-			PushDiagnosticsEnabled:	true,
+			CurrentDirectory:       tspath.RootedDirectoryPathFromAbsolute(wd),
+			DefaultLibraryPath:     bundled.LibPath(),
+			PositionEncoding:       lsproto.PositionEncodingKindUTF8,
+			WatchEnabled:           true,
+			LoggingEnabled:         true,
+			PushDiagnosticsEnabled: true,
 		},
 	}), sessionUtils
 }
@@ -294,13 +294,13 @@ func GetSessionInitOptions(files map[string]any, options *project.SessionOptions
 	clientMock := &ClientMock{}
 	npmExecutorMock := &NpmExecutorMock{}
 	sessionUtils := &SessionUtils{
-		currentDirectory:	tspath.RootedDirectoryPathFromNormalized("/"),
-		fsFromFileMap:		fsFromFileMap.(iovfs.FsWithSys),
-		fs:			fs,
-		client:			clientMock,
-		npmExecutor:		npmExecutorMock,
-		tiOptions:		tiOptions,
-		logger:			logging.NewTestLogger(),
+		currentDirectory: tspath.RootedDirectoryPathFromNormalized("/"),
+		fsFromFileMap:    fsFromFileMap.(iovfs.FsWithSys),
+		fs:               fs,
+		client:           clientMock,
+		npmExecutor:      npmExecutorMock,
+		tiOptions:        tiOptions,
+		logger:           logging.NewTestLogger(),
 	}
 
 	// Configure the npm executor mock to handle typings installation
@@ -309,22 +309,22 @@ func GetSessionInitOptions(files map[string]any, options *project.SessionOptions
 	// Use provided options or create default ones
 	if options == nil {
 		options = &project.SessionOptions{
-			CurrentDirectory:	tspath.RootedDirectoryPathFromNormalized("/"),
-			DefaultLibraryPath:	bundled.LibPath(),
-			TypingsLocation:	TestTypingsDirectory,
-			PositionEncoding:	lsproto.PositionEncodingKindUTF8,
-			WatchEnabled:		true,
-			LoggingEnabled:		true,
-			PushDiagnosticsEnabled:	true,
+			CurrentDirectory:       tspath.RootedDirectoryPathFromNormalized("/"),
+			DefaultLibraryPath:     bundled.LibPath(),
+			TypingsLocation:        TestTypingsDirectory,
+			PositionEncoding:       lsproto.PositionEncodingKindUTF8,
+			WatchEnabled:           true,
+			LoggingEnabled:         true,
+			PushDiagnosticsEnabled: true,
 		}
 	}
 
 	return &project.SessionInit{
-		BackgroundCtx:	context.Background(),
-		Options:	options,
-		FS:		fs,
-		Client:		clientMock,
-		NpmExecutor:	npmExecutorMock,
-		Logger:		sessionUtils.logger,
+		BackgroundCtx: context.Background(),
+		Options:       options,
+		FS:            fs,
+		Client:        clientMock,
+		NpmExecutor:   npmExecutorMock,
+		Logger:        sessionUtils.logger,
 	}, sessionUtils
 }

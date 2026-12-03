@@ -33,9 +33,9 @@ func TestSemanticTokensCRLF(t *testing.T) {
 	fileFromEditor := strings.ReplaceAll(fileOnDisk, "\n", "\r\n")
 
 	files := map[string]string{
-		"/home/projects/tsconfig.json":	`{}`,
-		"/home/projects/test.ts":	fileOnDisk,
-		"/home/projects/other.ts":	"export {}",
+		"/home/projects/tsconfig.json": `{}`,
+		"/home/projects/test.ts":       fileOnDisk,
+		"/home/projects/other.ts":      "export {}",
 	}
 	fs := bundled.WrapFS(vfstest.FromMap(files, tspath.CaseInsensitive))
 
@@ -47,7 +47,7 @@ func TestSemanticTokensCRLF(t *testing.T) {
 	}
 
 	client, closeClient := lsptestutil.NewLSPClient(t, lsp.ServerOptions{
-		Err:	io.Discard, Cwd: "/home/projects", FS: fs, DefaultLibraryPath: bundled.LibPath(),
+		Err: io.Discard, Cwd: "/home/projects", FS: fs, DefaultLibraryPath: bundled.LibPath(),
 	}, onServerRequest)
 	t.Cleanup(func() { _ = closeClient() })
 
@@ -58,8 +58,8 @@ func TestSemanticTokensCRLF(t *testing.T) {
 					Requests: &lsproto.ClientSemanticTokensRequestOptions{
 						Full: &lsproto.BooleanOrClientSemanticTokensRequestFullDelta{Boolean: new(true)},
 					},
-					TokenTypes:	[]string{"namespace", "type", "class", "enum", "interface", "struct", "typeParameter", "parameter", "variable", "property", "enumMember", "event", "function", "method", "macro", "keyword", "modifier", "comment", "string", "number", "regexp", "operator", "decorator"},
-					TokenModifiers:	[]string{"declaration", "definition", "readonly", "static", "deprecated", "abstract", "async", "modification", "documentation", "defaultLibrary", "local"},
+					TokenTypes:     []string{"namespace", "type", "class", "enum", "interface", "struct", "typeParameter", "parameter", "variable", "property", "enumMember", "event", "function", "method", "macro", "keyword", "modifier", "comment", "string", "number", "regexp", "operator", "decorator"},
+					TokenModifiers: []string{"declaration", "definition", "readonly", "static", "deprecated", "abstract", "async", "modification", "documentation", "defaultLibrary", "local"},
 				},
 			},
 		},
@@ -118,9 +118,9 @@ declare const console: { log(msg: any): void; };
 `
 
 	files := map[string]string{
-		"/home/projects/tsconfig.json":	`{"compilerOptions": {"lib": ["es5"]}}`,
-		"/home/projects/test.ts":	`console.log("hi");`,
-		"/TSLib/lib.es5.d.ts":		libContent,
+		"/home/projects/tsconfig.json": `{"compilerOptions": {"lib": ["es5"]}}`,
+		"/home/projects/test.ts":       `console.log("hi");`,
+		"/TSLib/lib.es5.d.ts":          libContent,
 	}
 	// Case-insensitive VFS: canonical paths are lowercased, so the lib's
 	// canonical path (/tslib/lib.es5.d.ts) differs from its file name.
@@ -134,7 +134,7 @@ declare const console: { log(msg: any): void; };
 	}
 
 	client, closeClient := lsptestutil.NewLSPClient(t, lsp.ServerOptions{
-		Err:	io.Discard, Cwd: "/home/projects", FS: fs, DefaultLibraryPath: "/TSLib",
+		Err: io.Discard, Cwd: "/home/projects", FS: fs, DefaultLibraryPath: "/TSLib",
 	}, onServerRequest)
 	t.Cleanup(func() { _ = closeClient() })
 
@@ -145,8 +145,8 @@ declare const console: { log(msg: any): void; };
 					Requests: &lsproto.ClientSemanticTokensRequestOptions{
 						Full: &lsproto.BooleanOrClientSemanticTokensRequestFullDelta{Boolean: new(true)},
 					},
-					TokenTypes:	[]string{"namespace", "type", "class", "enum", "interface", "struct", "typeParameter", "parameter", "variable", "property", "enumMember", "event", "function", "method", "macro", "keyword", "modifier", "comment", "string", "number", "regexp", "operator", "decorator"},
-					TokenModifiers:	[]string{"declaration", "definition", "readonly", "static", "deprecated", "abstract", "async", "modification", "documentation", "defaultLibrary", "local"},
+					TokenTypes:     []string{"namespace", "type", "class", "enum", "interface", "struct", "typeParameter", "parameter", "variable", "property", "enumMember", "event", "function", "method", "macro", "keyword", "modifier", "comment", "string", "number", "regexp", "operator", "decorator"},
+					TokenModifiers: []string{"declaration", "definition", "readonly", "static", "deprecated", "abstract", "async", "modification", "documentation", "defaultLibrary", "local"},
 				},
 			},
 		},

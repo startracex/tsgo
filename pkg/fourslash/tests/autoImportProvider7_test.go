@@ -41,32 +41,32 @@ const b = new MyClass2/*2*/();`
 	opts1196.FormatCodeSettings.NewLineCharacter = "\n"
 	f.Configure(t, opts1196)
 	f.VerifyCompletions(t, "1", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"MyClass",
+					Label: "MyClass",
 					Data: &lsproto.CompletionItemData{
 						AutoImport: &lsproto.AutoImportFix{
 							ModuleSpecifier: "mylib",
 						},
 					},
-					AdditionalTextEdits:	fourslash.AnyTextEdits,
-					SortText:		new(string(ls.SortTextAutoImportSuggestions)),
+					AdditionalTextEdits: fourslash.AnyTextEdits,
+					SortText:            new(string(ls.SortTextAutoImportSuggestions)),
 				},
 			},
 		},
 	})
 	f.VerifyApplyCodeActionFromCompletion(t, new("1"), &fourslash.ApplyCodeActionFromCompletionOptions{
-		Name:			"MyClass",
-		Source:			"mylib",
-		Description:		"Add import from \"mylib\"",
-		AutoImportFix:		&lsproto.AutoImportFix{},
-		UserPreferences:	nil,	/*preferences*/
+		Name:            "MyClass",
+		Source:          "mylib",
+		Description:     "Add import from \"mylib\"",
+		AutoImportFix:   &lsproto.AutoImportFix{},
+		UserPreferences: nil, /*preferences*/
 		NewFileContent: new(`import { MyClass } from "mylib";
 
 const a = new MyClass();

@@ -24,7 +24,7 @@ const x = 0;`
 	defer done()
 	f.GoToFile(t, "/b.js")
 	f.VerifyCodeFixAll(t, fourslash.VerifyCodeFixAllOptions{
-		FixID:	"fixMissingImport",
+		FixID: "fixMissingImport",
 		NewFileContent: `import { C } from "./a";
 
 C;

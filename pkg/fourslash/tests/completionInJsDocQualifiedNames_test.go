@@ -23,23 +23,23 @@ const x = 0;`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"T",
-					Detail:	new("type T = number"),
+					Label:  "T",
+					Detail: new("type T = number"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"tee",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "tee",
 						},
 					},
-					Kind:	new(lsproto.CompletionItemKindClass),
+					Kind: new(lsproto.CompletionItemKindClass),
 				},
 			},
 		},

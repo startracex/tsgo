@@ -13,7 +13,7 @@ import (
 	"gotest.tools/v3/assert"
 )
 
-func TestProfileSessionStop(t *testing.T) {	//nolint:paralleltest // CPU profiling is process-global.
+func TestProfileSessionStop(t *testing.T) { //nolint:paralleltest // CPU profiling is process-global.
 	var output bytes.Buffer
 	profileDir := t.TempDir()
 	session := BeginProfiling(profileDir, &output)

@@ -21,9 +21,9 @@ func TestString(t *testing.T) {
 func TestMatch(t *testing.T) {
 	t.Parallel()
 	for _, tt := range []struct {
-		pattern	string
-		input	string
-		want	bool
+		pattern string
+		input   string
+		want    bool
 	}{
 		{"[!0-9]", "a", true},
 		{"[!0-9]", "0", false},

@@ -21,24 +21,24 @@ import (
 // cached, so the only per-call work is the object scan.
 
 type structFieldSpec struct {
-	index		int
-	requiredID	int	// bit position among required fields, or -1
-	rejectNull	bool
+	index      int
+	requiredID int // bit position among required fields, or -1
+	rejectNull bool
 }
 
 type structSpec struct {
-	byName		map[string]structFieldSpec
-	requiredNames	[]string
-	requiredMask	uint64
+	byName        map[string]structFieldSpec
+	requiredNames []string
+	requiredMask  uint64
 }
 
 type structDecoder struct {
-	rv	reflect.Value
-	spec	*structSpec
-	seen	uint64
+	rv   reflect.Value
+	spec *structSpec
+	seen uint64
 }
 
-var structSpecCache sync.Map	// reflect.Type -> *structSpec
+var structSpecCache sync.Map // reflect.Type -> *structSpec
 
 func specFor(t reflect.Type) *structSpec {
 	if cached, ok := structSpecCache.Load(t); ok {
@@ -78,8 +78,8 @@ func specFor(t reflect.Type) *structSpec {
 func newStructDecoder(v any) *structDecoder {
 	rv := reflect.ValueOf(v).Elem()
 	return &structDecoder{
-		rv:	rv,
-		spec:	specFor(rv.Type()),
+		rv:   rv,
+		spec: specFor(rv.Type()),
 	}
 }
 
@@ -165,18 +165,18 @@ func unmarshalStruct(v any, dec *json.Decoder) error {
 }
 
 type deferredStructField struct {
-	name	string
-	value	json.Value
+	name  string
+	value json.Value
 }
 
 type discriminatedStructDecoder struct {
-	dec			*json.Decoder
-	typeName		string
-	discriminator		string
-	discriminatorValue	json.Value
-	hasDiscriminator	bool
-	deferred		[]deferredStructField
-	closed			bool
+	dec                *json.Decoder
+	typeName           string
+	discriminator      string
+	discriminatorValue json.Value
+	hasDiscriminator   bool
+	deferred           []deferredStructField
+	closed             bool
 }
 
 // scanDiscriminatedStruct advances through an object until it finds the
@@ -190,9 +190,9 @@ func scanDiscriminatedStruct(dec *json.Decoder, typeName string, discriminator s
 	}
 
 	state := discriminatedStructDecoder{
-		dec:		dec,
-		typeName:	typeName,
-		discriminator:	discriminator,
+		dec:           dec,
+		typeName:      typeName,
+		discriminator: discriminator,
 	}
 	for dec.PeekKind() != '}' {
 		rawName, err := dec.ReadValue()

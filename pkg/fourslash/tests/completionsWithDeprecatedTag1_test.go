@@ -36,86 +36,86 @@ fooba/*5*/;`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "1", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"Foo",
-					Kind:		new(lsproto.CompletionItemKindInterface),
-					SortText:	new(string(ls.DeprecateSortText(ls.SortTextLocationPriority))),
-					Tags:		&[]lsproto.CompletionItemTag{lsproto.CompletionItemTagDeprecated},
+					Label:    "Foo",
+					Kind:     new(lsproto.CompletionItemKindInterface),
+					SortText: new(string(ls.DeprecateSortText(ls.SortTextLocationPriority))),
+					Tags:     &[]lsproto.CompletionItemTag{lsproto.CompletionItemTagDeprecated},
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, "2", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"bar",
-					Kind:		new(lsproto.CompletionItemKindMethod),
-					SortText:	new(string(ls.DeprecateSortText(ls.SortTextLocationPriority))),
-					Tags:		&[]lsproto.CompletionItemTag{lsproto.CompletionItemTagDeprecated},
+					Label:    "bar",
+					Kind:     new(lsproto.CompletionItemKindMethod),
+					SortText: new(string(ls.DeprecateSortText(ls.SortTextLocationPriority))),
+					Tags:     &[]lsproto.CompletionItemTag{lsproto.CompletionItemTagDeprecated},
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, "3", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"prop",
-					Kind:		new(lsproto.CompletionItemKindField),
-					SortText:	new(string(ls.DeprecateSortText(ls.SortTextLocationPriority))),
-					Tags:		&[]lsproto.CompletionItemTag{lsproto.CompletionItemTagDeprecated},
+					Label:    "prop",
+					Kind:     new(lsproto.CompletionItemKindField),
+					SortText: new(string(ls.DeprecateSortText(ls.SortTextLocationPriority))),
+					Tags:     &[]lsproto.CompletionItemTag{lsproto.CompletionItemTagDeprecated},
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, "4", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"foobar",
-					Kind:		new(lsproto.CompletionItemKindFunction),
-					SortText:	new(string(ls.DeprecateSortText(ls.SortTextLocationPriority))),
-					Tags:		&[]lsproto.CompletionItemTag{lsproto.CompletionItemTagDeprecated},
+					Label:    "foobar",
+					Kind:     new(lsproto.CompletionItemKindFunction),
+					SortText: new(string(ls.DeprecateSortText(ls.SortTextLocationPriority))),
+					Tags:     &[]lsproto.CompletionItemTag{lsproto.CompletionItemTagDeprecated},
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, "5", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"foobar",
-					Kind:		new(lsproto.CompletionItemKindVariable),
-					SortText:	new(string(ls.DeprecateSortText(ls.SortTextLocationPriority))),
-					Tags:		&[]lsproto.CompletionItemTag{lsproto.CompletionItemTagDeprecated},
+					Label:    "foobar",
+					Kind:     new(lsproto.CompletionItemKindVariable),
+					SortText: new(string(ls.DeprecateSortText(ls.SortTextLocationPriority))),
+					Tags:     &[]lsproto.CompletionItemTag{lsproto.CompletionItemTagDeprecated},
 				},
 			},
 		},

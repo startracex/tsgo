@@ -10,8 +10,8 @@ import (
 // JSONRPCProtocol implements the Protocol interface using JSON-RPC 2.0
 // with the LSP base protocol framing (Content-Length headers).
 type JSONRPCProtocol struct {
-	reader	*jsonrpc.Reader
-	writer	*jsonrpc.Writer
+	reader *jsonrpc.Reader
+	writer *jsonrpc.Writer
 }
 
 var _ Protocol = (*JSONRPCProtocol)(nil)
@@ -19,8 +19,8 @@ var _ Protocol = (*JSONRPCProtocol)(nil)
 // NewJSONRPCProtocol creates a new JSON-RPC protocol handler.
 func NewJSONRPCProtocol(rw io.ReadWriter) *JSONRPCProtocol {
 	return &JSONRPCProtocol{
-		reader:	jsonrpc.NewReader(rw),
-		writer:	jsonrpc.NewWriter(rw),
+		reader: jsonrpc.NewReader(rw),
+		writer: jsonrpc.NewWriter(rw),
 	}
 }
 
@@ -42,9 +42,9 @@ func (p *JSONRPCProtocol) ReadMessage() (*Message, error) {
 // WriteRequest implements Protocol.
 func (p *JSONRPCProtocol) WriteRequest(id *jsonrpc.ID, method string, params any) error {
 	msg := jsonrpc.RequestMessage{
-		ID:	id,
-		Method:	method,
-		Params:	params,
+		ID:     id,
+		Method: method,
+		Params: params,
 	}
 	data, err := json.Marshal(msg)
 	if err != nil {
@@ -56,8 +56,8 @@ func (p *JSONRPCProtocol) WriteRequest(id *jsonrpc.ID, method string, params any
 // WriteNotification implements Protocol.
 func (p *JSONRPCProtocol) WriteNotification(method string, params any) error {
 	msg := jsonrpc.RequestMessage{
-		Method:	method,
-		Params:	params,
+		Method: method,
+		Params: params,
 	}
 	data, err := json.Marshal(msg)
 	if err != nil {
@@ -72,8 +72,8 @@ func (p *JSONRPCProtocol) WriteResponse(id *jsonrpc.ID, result any) error {
 		result = json.Value("null")
 	}
 	msg := jsonrpc.ResponseMessage{
-		ID:	id,
-		Result:	result,
+		ID:     id,
+		Result: result,
 	}
 	data, err := json.Marshal(msg)
 	if err != nil {
@@ -85,8 +85,8 @@ func (p *JSONRPCProtocol) WriteResponse(id *jsonrpc.ID, result any) error {
 // WriteError implements Protocol.
 func (p *JSONRPCProtocol) WriteError(id *jsonrpc.ID, respErr *jsonrpc.ResponseError) error {
 	msg := jsonrpc.ResponseMessage{
-		ID:	id,
-		Error:	respErr,
+		ID:    id,
+		Error: respErr,
 	}
 	data, err := json.Marshal(msg)
 	if err != nil {

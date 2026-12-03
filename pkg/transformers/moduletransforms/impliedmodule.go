@@ -9,11 +9,11 @@ import (
 
 type ImpliedModuleTransformer struct {
 	transformers.Transformer
-	opts				*transformers.TransformOptions
-	resolver			binder.ReferenceResolver
-	getEmitModuleFormatOfFile	func(file ast.HasFileName) core.ModuleKind
-	cjsTransformer			*transformers.Transformer
-	esmTransformer			*transformers.Transformer
+	opts                      *transformers.TransformOptions
+	resolver                  binder.ReferenceResolver
+	getEmitModuleFormatOfFile func(file ast.HasFileName) core.ModuleKind
+	cjsTransformer            *transformers.Transformer
+	esmTransformer            *transformers.Transformer
 }
 
 func NewImpliedModuleTransformer(opts *transformers.TransformOptions) *transformers.Transformer {

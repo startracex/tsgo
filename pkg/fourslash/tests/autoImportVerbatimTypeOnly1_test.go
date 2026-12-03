@@ -23,9 +23,9 @@ const x: /**/`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyApplyCodeActionFromCompletion(t, new(""), &fourslash.ApplyCodeActionFromCompletionOptions{
-		Name:		"I",
-		Source:		"./mod",
-		Description:	"Add import from \"./mod.js\"",
+		Name:        "I",
+		Source:      "./mod",
+		Description: "Add import from \"./mod.js\"",
 		AutoImportFix: &lsproto.AutoImportFix{
 			ModuleSpecifier: "./mod.js",
 		},
@@ -35,9 +35,9 @@ const x: `),
 	})
 	f.Insert(t, "I = new C")
 	f.VerifyApplyCodeActionFromCompletion(t, nil, &fourslash.ApplyCodeActionFromCompletionOptions{
-		Name:		"C",
-		Source:		"./mod",
-		Description:	"Update import from \"./mod.js\"",
+		Name:        "C",
+		Source:      "./mod",
+		Description: "Update import from \"./mod.js\"",
 		AutoImportFix: &lsproto.AutoImportFix{
 			ModuleSpecifier: "./mod.js",
 		},

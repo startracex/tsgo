@@ -9,25 +9,25 @@ import (
 )
 
 type StaticResolutionEntry struct {
-	ModuleName		string
-	ContainingDirectory	tspath.RootedDirectoryPath
-	ResolutionMode		*core.ResolutionMode
-	Result			*ResolvedModule
+	ModuleName          string
+	ContainingDirectory tspath.RootedDirectoryPath
+	ResolutionMode      *core.ResolutionMode
+	Result              *ResolvedModule
 }
 
 type staticResolutionKey struct {
-	moduleName	string
-	directory	tspath.PathKey
-	mode		core.ResolutionMode
-	hasDirectory	bool
-	hasMode		bool
+	moduleName   string
+	directory    tspath.PathKey
+	mode         core.ResolutionMode
+	hasDirectory bool
+	hasMode      bool
 }
 
 type StaticResolutions struct {
-	fallbackToResolver	bool
-	entries			map[staticResolutionKey]*ResolvedModule
-	currentDirectory	tspath.RootedDirectoryPath
-	caseSensitivity		tspath.CaseSensitivity
+	fallbackToResolver bool
+	entries            map[staticResolutionKey]*ResolvedModule
+	currentDirectory   tspath.RootedDirectoryPath
+	caseSensitivity    tspath.CaseSensitivity
 }
 
 func NewStaticResolutions(
@@ -37,10 +37,10 @@ func NewStaticResolutions(
 	caseSensitivity tspath.CaseSensitivity,
 ) (*StaticResolutions, error) {
 	resolutions := &StaticResolutions{
-		fallbackToResolver:	fallbackToResolver,
-		entries:		make(map[staticResolutionKey]*ResolvedModule, len(entries)),
-		currentDirectory:	currentDirectory,
-		caseSensitivity:	caseSensitivity,
+		fallbackToResolver: fallbackToResolver,
+		entries:            make(map[staticResolutionKey]*ResolvedModule, len(entries)),
+		currentDirectory:   currentDirectory,
+		caseSensitivity:    caseSensitivity,
 	}
 	for _, entry := range entries {
 		if entry.ModuleName == "" {
@@ -80,8 +80,8 @@ func (r *StaticResolutions) lookup(moduleName string, containingDirectory tspath
 }
 
 type StaticResolver struct {
-	fallback	Resolver
-	resolutions	*StaticResolutions
+	fallback    Resolver
+	resolutions *StaticResolutions
 }
 
 func NewStaticResolver(fallback Resolver, resolutions *StaticResolutions) *StaticResolver {

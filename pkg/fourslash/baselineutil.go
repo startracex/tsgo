@@ -22,26 +22,26 @@ import (
 )
 
 const (
-	autoImportsCmd			baselineCommand	= "Auto Imports"
-	callHierarchyCmd		baselineCommand	= "Call Hierarchy"
-	closingTagCmd			baselineCommand	= "Closing Tag"
-	documentHighlightsCmd		baselineCommand	= "documentHighlights"
-	findAllReferencesCmd		baselineCommand	= "findAllReferences"
-	vsFindAllReferencesCmd		baselineCommand	= "vsFindAllReferences"
-	goToDefinitionCmd		baselineCommand	= "goToDefinition"
-	goToImplementationCmd		baselineCommand	= "goToImplementation"
-	goToSourceDefinitionCmd		baselineCommand	= "goToSourceDefinition"
-	goToTypeDefinitionCmd		baselineCommand	= "goToType"
-	inlayHintsCmd			baselineCommand	= "Inlay Hints"
-	nonSuggestionDiagnosticsCmd	baselineCommand	= "Syntax and Semantic Diagnostics"
-	quickInfoCmd			baselineCommand	= "QuickInfo"
-	vsQuickInfoCmd			baselineCommand	= "VSQuickInfo"
-	linkedEditingCmd		baselineCommand	= "linkedEditing"
-	renameCmd			baselineCommand	= "findRenameLocations"
-	signatureHelpCmd		baselineCommand	= "SignatureHelp"
-	smartSelectionCmd		baselineCommand	= "Smart Selection"
-	codeLensesCmd			baselineCommand	= "Code Lenses"
-	documentSymbolsCmd		baselineCommand	= "Document Symbols"
+	autoImportsCmd              baselineCommand = "Auto Imports"
+	callHierarchyCmd            baselineCommand = "Call Hierarchy"
+	closingTagCmd               baselineCommand = "Closing Tag"
+	documentHighlightsCmd       baselineCommand = "documentHighlights"
+	findAllReferencesCmd        baselineCommand = "findAllReferences"
+	vsFindAllReferencesCmd      baselineCommand = "vsFindAllReferences"
+	goToDefinitionCmd           baselineCommand = "goToDefinition"
+	goToImplementationCmd       baselineCommand = "goToImplementation"
+	goToSourceDefinitionCmd     baselineCommand = "goToSourceDefinition"
+	goToTypeDefinitionCmd       baselineCommand = "goToType"
+	inlayHintsCmd               baselineCommand = "Inlay Hints"
+	nonSuggestionDiagnosticsCmd baselineCommand = "Syntax and Semantic Diagnostics"
+	quickInfoCmd                baselineCommand = "QuickInfo"
+	vsQuickInfoCmd              baselineCommand = "VSQuickInfo"
+	linkedEditingCmd            baselineCommand = "linkedEditing"
+	renameCmd                   baselineCommand = "findRenameLocations"
+	signatureHelpCmd            baselineCommand = "SignatureHelp"
+	smartSelectionCmd           baselineCommand = "Smart Selection"
+	codeLensesCmd               baselineCommand = "Code Lenses"
+	documentSymbolsCmd          baselineCommand = "Document Symbols"
 )
 
 type baselineCommand string
@@ -111,31 +111,31 @@ func normalizeCommandName(command string) string {
 }
 
 type documentSpan struct {
-	uri		lsproto.DocumentUri
-	textSpan	lsproto.Range
-	contextSpan	*lsproto.Range
+	uri         lsproto.DocumentUri
+	textSpan    lsproto.Range
+	contextSpan *lsproto.Range
 }
 
 type baselineFourslashLocationsOptions struct {
 	// markerInfo
-	marker		MarkerOrRange	// location
-	markerName	string		// name of the marker to be printed in baseline
+	marker     MarkerOrRange // location
+	markerName string        // name of the marker to be printed in baseline
 
-	endMarker	string
+	endMarker string
 
-	startMarkerPrefix	func(span documentSpan) *string
-	endMarkerSuffix		func(span documentSpan) *string
-	getLocationData		func(span documentSpan) string
+	startMarkerPrefix func(span documentSpan) *string
+	endMarkerSuffix   func(span documentSpan) *string
+	getLocationData   func(span documentSpan) string
 
-	additionalSpan		*documentSpan
-	preserveResultOrder	bool
-	orderedFiles		[]lsproto.DocumentUri
+	additionalSpan      *documentSpan
+	preserveResultOrder bool
+	orderedFiles        []lsproto.DocumentUri
 }
 
 func locationToSpan(loc lsproto.Location) documentSpan {
 	return documentSpan{
-		uri:		loc.Uri,
-		textSpan:	loc.Range,
+		uri:      loc.Uri,
+		textSpan: loc.Range,
 	}
 }
 
@@ -275,11 +275,11 @@ func (f *FourslashTest) textOfFile(fileName tspath.RootedFilePath) (string, bool
 type detailKind int
 
 const (
-	detailKindMarker	detailKind	= iota	// /*MARKER*/
-	detailKindContextStart				// <|
-	detailKindTextStart				// [|
-	detailKindTextEnd				// |]
-	detailKindContextEnd				// |>
+	detailKindMarker       detailKind = iota // /*MARKER*/
+	detailKindContextStart                   // <|
+	detailKindTextStart                      // [|
+	detailKindTextEnd                        // |]
+	detailKindContextEnd                     // |>
 )
 
 func (k detailKind) isEnd() bool {
@@ -291,10 +291,10 @@ func (k detailKind) isStart() bool {
 }
 
 type baselineDetail struct {
-	pos		lsproto.Position
-	positionMarker	string
-	span		*documentSpan
-	kind		detailKind
+	pos            lsproto.Position
+	positionMarker string
+	span           *documentSpan
+	kind           detailKind
 }
 
 func (d *baselineDetail) getRange() lsproto.Range {
@@ -309,8 +309,8 @@ func (d *baselineDetail) getRange() lsproto.Range {
 		return d.span.textSpan
 	case detailKindMarker:
 		return lsproto.Range{
-			Start:	d.pos,
-			End:	d.pos,
+			Start: d.pos,
+			End:   d.pos,
 		}
 	default:
 		panic("unknown detail kind")
@@ -339,10 +339,10 @@ func (f *FourslashTest) getBaselineContentForFile(
 		// Add context span markers if present
 		if span.contextSpan != nil {
 			details = append(details, &baselineDetail{
-				pos:		span.contextSpan.Start,
-				positionMarker:	"<|",
-				span:		&span,
-				kind:		detailKindContextStart,
+				pos:            span.contextSpan.Start,
+				positionMarker: "<|",
+				span:           &span,
+				kind:           detailKindContextStart,
 			})
 
 			// Check if context span starts after text span
@@ -364,10 +364,10 @@ func (f *FourslashTest) getBaselineContentForFile(
 
 		if span.contextSpan != nil {
 			details = append(details, &baselineDetail{
-				pos:		span.contextSpan.End,
-				positionMarker:	"|>",
-				span:		&span,
-				kind:		detailKindContextEnd,
+				pos:            span.contextSpan.End,
+				positionMarker: "|>",
+				span:           &span,
+				kind:           detailKindContextEnd,
 			})
 		}
 
@@ -528,21 +528,21 @@ func (f *FourslashTest) getBaselineContentForFile(
 var lineSplitter = regexp.MustCompile(`\r?\n`)
 
 type textWithContext struct {
-	nLinesContext	int	// number of context lines to write to baseline
+	nLinesContext int // number of context lines to write to baseline
 
-	readableContents	*strings.Builder	// builds what will be returned to be written to baseline
+	readableContents *strings.Builder // builds what will be returned to be written to baseline
 
-	newContent	*strings.Builder	// helper; the part of the original file content to write between details
-	pos		lsproto.Position
-	isLibFile	bool
-	fileName	tspath.RootedFilePath
-	content		string	// content of the original file
-	lineStarts	*lsconv.LSPLineMap
-	converters	*testConverters
+	newContent *strings.Builder // helper; the part of the original file content to write between details
+	pos        lsproto.Position
+	isLibFile  bool
+	fileName   tspath.RootedFilePath
+	content    string // content of the original file
+	lineStarts *lsconv.LSPLineMap
+	converters *testConverters
 
 	// posLineInfo
-	posInfo		*lsproto.Position
-	lineInfo	int
+	posInfo  *lsproto.Position
+	lineInfo int
 }
 
 // implements lsconv.Script
@@ -561,23 +561,23 @@ func (t *textWithContext) Text() string {
 }
 
 // implements lsconv.Script
-func (t *textWithContext) OriginalText() string	{ return t.content }
+func (t *textWithContext) OriginalText() string { return t.content }
 
 // implements lsconv.Script
-func (t *textWithContext) SpanMap() *spanmap.SpanMap	{ return nil }
+func (t *textWithContext) SpanMap() *spanmap.SpanMap { return nil }
 
 func newTextWithContextFromFileName(fileName tspath.RootedFilePath, content string) *textWithContext {
 	t := &textWithContext{
-		nLinesContext:	4,
+		nLinesContext: 4,
 
-		readableContents:	&strings.Builder{},
+		readableContents: &strings.Builder{},
 
-		isLibFile:	isLibFile(fileName.AsString()),
-		newContent:	&strings.Builder{},
-		pos:		lsproto.Position{Line: 0, Character: 0},
-		fileName:	fileName,
-		content:	content,
-		lineStarts:	lsconv.ComputeLSPLineStarts(content),
+		isLibFile:  isLibFile(fileName.AsString()),
+		newContent: &strings.Builder{},
+		pos:        lsproto.Position{Line: 0, Character: 0},
+		fileName:   fileName,
+		content:    content,
+		lineStarts: lsconv.ComputeLSPLineStarts(content),
 	}
 
 	t.converters = newTestConverters(lsconv.NewConverters(lsproto.PositionEncodingKindUTF8, func(_ tspath.RootedFilePath) *lsconv.LSPLineMap {
@@ -667,8 +667,8 @@ func (t *textWithContext) readableJsoncBaseline(text string) {
 }
 
 type markerAndItem[T any] struct {
-	Marker	*Marker	`json:"marker"`
-	Item	T	`json:"item"`
+	Marker *Marker `json:"marker"`
+	Item   T       `json:"item"`
 }
 
 func (f *FourslashTest) annotateContentWithTooltips[T comparable](

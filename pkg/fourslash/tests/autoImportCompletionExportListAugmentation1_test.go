@@ -40,34 +40,34 @@ class FullPiece extends Piece {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "1", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:			"container",
-					InsertText:		new("container: Container;"),
-					FilterText:		new("container"),
-					AdditionalTextEdits:	fourslash.AnyTextEdits,
+					Label:               "container",
+					InsertText:          new("container: Container;"),
+					FilterText:          new("container"),
+					AdditionalTextEdits: fourslash.AnyTextEdits,
 					Data: &lsproto.CompletionItemData{
 						Source: "ClassMemberSnippet/",
 					},
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
+		UserPreferences: &lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
 	})
 	f.VerifyApplyCodeActionFromCompletion(t, new("1"), &fourslash.ApplyCodeActionFromCompletionOptions{
-		Name:		"container",
-		Source:		"ClassMemberSnippet/",
-		Description:	"Includes imports of types referenced by 'container'",
+		Name:        "container",
+		Source:      "ClassMemberSnippet/",
+		Description: "Includes imports of types referenced by 'container'",
 		NewFileContent: new(`import { Container, Piece } from "@sapphire/pieces";
 class FullPiece extends Piece {
   
 }`),
-		UserPreferences:	&lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
+		UserPreferences: &lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
 	})
 }

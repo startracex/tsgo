@@ -20,39 +20,39 @@ f({ /*f*/ });`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "x", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"a",
-					Detail:	new("(property) a: string | number"),
+					Label:  "a",
+					Detail: new("(property) a: string | number"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"b",
-					Detail:	new("(property) b: number | boolean"),
+					Label:  "b",
+					Detail: new("(property) b: number | boolean"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"c",
-					Detail:	new("(property) c: string"),
+					Label:  "c",
+					Detail: new("(property) c: string"),
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, "f", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"a",
-					Detail:	new("(property) I.a: number"),
+					Label:  "a",
+					Detail: new("(property) I.a: number"),
 				},
 			},
 		},

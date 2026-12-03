@@ -19,10 +19,10 @@ let v = 100;
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Unsorted: []fourslash.CompletionsExpectedItem{
@@ -34,9 +34,9 @@ let v = 100;
 				"multiline",
 				"lastIndex",
 				&lsproto.CompletionItem{
-					Label:		"compile",
-					SortText:	new(string(ls.DeprecateSortText(ls.SortTextLocationPriority))),
-					Tags:		&[]lsproto.CompletionItemTag{lsproto.CompletionItemTagDeprecated},
+					Label:    "compile",
+					SortText: new(string(ls.DeprecateSortText(ls.SortTextLocationPriority))),
+					Tags:     &[]lsproto.CompletionItemTag{lsproto.CompletionItemTagDeprecated},
 				},
 			},
 		},

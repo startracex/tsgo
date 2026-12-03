@@ -20,8 +20,8 @@ func TestSelectionRangeDepthIsLimited(t *testing.T) {
 	const nestingDepth = 12000
 	text := "const x = " + strings.Repeat("(", nestingDepth) + "1" + strings.Repeat(")", nestingDepth) + ";"
 	sourceFile := parser.ParseSourceFile(ast.SourceFileParseOptions{
-		FileName:	"/index.ts",
-		PathKey:	"/index.ts",
+		FileName: "/index.ts",
+		PathKey:  "/index.ts",
 	}, text, core.ScriptKindTS)
 	lineMap := lsconv.ComputeLSPLineStarts(text)
 	languageService := &LanguageService{

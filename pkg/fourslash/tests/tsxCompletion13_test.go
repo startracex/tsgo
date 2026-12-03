@@ -44,73 +44,73 @@ let opt = <MainButton wrong /*6*/ />;`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, []string{"1", "6"}, &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				"goTo",
 				"onClick",
 				&lsproto.CompletionItem{
-					Label:		"children?",
-					InsertText:	new("children"),
-					FilterText:	new("children"),
-					Kind:		new(lsproto.CompletionItemKindField),
-					SortText:	new(string(ls.SortTextOptionalMember)),
+					Label:      "children?",
+					InsertText: new("children"),
+					FilterText: new("children"),
+					Kind:       new(lsproto.CompletionItemKindField),
+					SortText:   new(string(ls.SortTextOptionalMember)),
 				},
 				&lsproto.CompletionItem{
-					Label:		"className?",
-					InsertText:	new("className"),
-					FilterText:	new("className"),
-					Kind:		new(lsproto.CompletionItemKindField),
-					SortText:	new(string(ls.SortTextOptionalMember)),
+					Label:      "className?",
+					InsertText: new("className"),
+					FilterText: new("className"),
+					Kind:       new(lsproto.CompletionItemKindField),
+					SortText:   new(string(ls.SortTextOptionalMember)),
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, "2", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				"goTo",
 				"onClick",
 				&lsproto.CompletionItem{
-					Label:		"className?",
-					InsertText:	new("className"),
-					FilterText:	new("className"),
-					Kind:		new(lsproto.CompletionItemKindField),
-					SortText:	new(string(ls.SortTextOptionalMember)),
+					Label:      "className?",
+					InsertText: new("className"),
+					FilterText: new("className"),
+					Kind:       new(lsproto.CompletionItemKindField),
+					SortText:   new(string(ls.SortTextOptionalMember)),
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, []string{"3", "4", "5"}, &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"children?",
-					InsertText:	new("children"),
-					FilterText:	new("children"),
-					Kind:		new(lsproto.CompletionItemKindField),
-					SortText:	new(string(ls.SortTextOptionalMember)),
+					Label:      "children?",
+					InsertText: new("children"),
+					FilterText: new("children"),
+					Kind:       new(lsproto.CompletionItemKindField),
+					SortText:   new(string(ls.SortTextOptionalMember)),
 				},
 				&lsproto.CompletionItem{
-					Label:		"className?",
-					InsertText:	new("className"),
-					FilterText:	new("className"),
-					Kind:		new(lsproto.CompletionItemKindField),
-					SortText:	new(string(ls.SortTextOptionalMember)),
+					Label:      "className?",
+					InsertText: new("className"),
+					FilterText: new("className"),
+					Kind:       new(lsproto.CompletionItemKindField),
+					SortText:   new(string(ls.SortTextOptionalMember)),
 				},
 			},
 		},

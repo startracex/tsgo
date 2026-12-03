@@ -39,10 +39,10 @@ class f extends Base {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "a", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Excludes: []string{
@@ -50,118 +50,118 @@ class f extends Base {
 				"prop",
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
+		UserPreferences: &lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
 	})
 	f.VerifyCompletions(t, "b", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:			"method",
-					InsertText:		new("public abstract method(): void;"),
-					FilterText:		new("method"),
-					SortText:		new(string(ls.SortTextLocationPriority)),
-					AdditionalTextEdits:	fourslash.AnyTextEdits,
+					Label:               "method",
+					InsertText:          new("public abstract method(): void;"),
+					FilterText:          new("method"),
+					SortText:            new(string(ls.SortTextLocationPriority)),
+					AdditionalTextEdits: fourslash.AnyTextEdits,
 					Data: &lsproto.CompletionItemData{
 						Source: "ClassMemberSnippet/",
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:			"prop",
-					InsertText:		new("public abstract prop: number;"),
-					FilterText:		new("prop"),
-					SortText:		new(string(ls.SortTextLocationPriority)),
-					AdditionalTextEdits:	fourslash.AnyTextEdits,
+					Label:               "prop",
+					InsertText:          new("public abstract prop: number;"),
+					FilterText:          new("prop"),
+					SortText:            new(string(ls.SortTextLocationPriority)),
+					AdditionalTextEdits: fourslash.AnyTextEdits,
 					Data: &lsproto.CompletionItemData{
 						Source: "ClassMemberSnippet/",
 					},
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
+		UserPreferences: &lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
 	})
 	f.VerifyCompletions(t, "c", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:			"method",
-					TextEdit:		InsertReplaceTextEdit("public override method(): void {\n}", f.Ranges()[0].LSRange),
-					FilterText:		new("method"),
-					SortText:		new(string(ls.SortTextLocationPriority)),
-					AdditionalTextEdits:	fourslash.AnyTextEdits,
+					Label:               "method",
+					TextEdit:            InsertReplaceTextEdit("public override method(): void {\n}", f.Ranges()[0].LSRange),
+					FilterText:          new("method"),
+					SortText:            new(string(ls.SortTextLocationPriority)),
+					AdditionalTextEdits: fourslash.AnyTextEdits,
 					Data: &lsproto.CompletionItemData{
 						Source: "ClassMemberSnippet/",
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:			"prop",
-					TextEdit:		InsertReplaceTextEdit("public override prop: number;", f.Ranges()[0].LSRange),
-					FilterText:		new("prop"),
-					SortText:		new(string(ls.SortTextLocationPriority)),
-					AdditionalTextEdits:	fourslash.AnyTextEdits,
+					Label:               "prop",
+					TextEdit:            InsertReplaceTextEdit("public override prop: number;", f.Ranges()[0].LSRange),
+					FilterText:          new("prop"),
+					SortText:            new(string(ls.SortTextLocationPriority)),
+					AdditionalTextEdits: fourslash.AnyTextEdits,
 					Data: &lsproto.CompletionItemData{
 						Source: "ClassMemberSnippet/",
 					},
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
+		UserPreferences: &lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
 	})
 	f.VerifyCompletions(t, "d", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:			"method",
-					InsertText:		new("override method(): void {\n}"),
-					FilterText:		new("method"),
-					SortText:		new(string(ls.SortTextLocationPriority)),
-					AdditionalTextEdits:	fourslash.AnyTextEdits,
+					Label:               "method",
+					InsertText:          new("override method(): void {\n}"),
+					FilterText:          new("method"),
+					SortText:            new(string(ls.SortTextLocationPriority)),
+					AdditionalTextEdits: fourslash.AnyTextEdits,
 					Data: &lsproto.CompletionItemData{
 						Source: "ClassMemberSnippet/",
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:			"prop",
-					InsertText:		new("protected override prop: number;"),
-					FilterText:		new("prop"),
-					SortText:		new(string(ls.SortTextLocationPriority)),
-					AdditionalTextEdits:	fourslash.AnyTextEdits,
+					Label:               "prop",
+					InsertText:          new("protected override prop: number;"),
+					FilterText:          new("prop"),
+					SortText:            new(string(ls.SortTextLocationPriority)),
+					AdditionalTextEdits: fourslash.AnyTextEdits,
 					Data: &lsproto.CompletionItemData{
 						Source: "ClassMemberSnippet/",
 					},
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
+		UserPreferences: &lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
 	})
 	f.VerifyCompletions(t, "f", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:			"prop",
-					InsertText:		new("protected prop: number;"),
-					FilterText:		new("prop"),
-					SortText:		new(string(ls.SortTextLocationPriority)),
-					AdditionalTextEdits:	fourslash.AnyTextEdits,
+					Label:               "prop",
+					InsertText:          new("protected prop: number;"),
+					FilterText:          new("prop"),
+					SortText:            new(string(ls.SortTextLocationPriority)),
+					AdditionalTextEdits: fourslash.AnyTextEdits,
 					Data: &lsproto.CompletionItemData{
 						Source: "ClassMemberSnippet/",
 					},
@@ -171,6 +171,6 @@ class f extends Base {
 				"method",
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
+		UserPreferences: &lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
 	})
 }

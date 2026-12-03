@@ -20,10 +20,10 @@ import (
 // SendEvents, which routes them only through watches whose paths
 // match, enforcing that tests fail if the wrong watches are set up.
 type MockWatchBackend struct {
-	mu		sync.Mutex
-	Dirs		map[tspath.RootedDirectoryPath]*MockWatch
-	DirectoryExists	func(tspath.RootedDirectoryPath) bool	// if set, WatchDirectory fails for non-existent dirs
-	CaseSensitivity	tspath.CaseSensitivity
+	mu              sync.Mutex
+	Dirs            map[tspath.RootedDirectoryPath]*MockWatch
+	DirectoryExists func(tspath.RootedDirectoryPath) bool // if set, WatchDirectory fails for non-existent dirs
+	CaseSensitivity tspath.CaseSensitivity
 }
 
 var _ watchmanager.WatchBackend = (*MockWatchBackend)(nil)
@@ -44,11 +44,11 @@ func (m *MockWatchBackend) HasWatches() bool {
 
 // MockWatch records a single registered watch.
 type MockWatch struct {
-	Path		tspath.RootedDirectoryPath
-	Callback	watchmanager.WatchCallback
-	Recursive	bool
-	Ignore		func(tspath.RootedPath) bool
-	Closed		bool
+	Path      tspath.RootedDirectoryPath
+	Callback  watchmanager.WatchCallback
+	Recursive bool
+	Ignore    func(tspath.RootedPath) bool
+	Closed    bool
 }
 
 func (w *MockWatch) Close() error {
@@ -84,8 +84,8 @@ func (m *MockWatchBackend) SendEvents(events []fswatch.Event) {
 	// to avoid deadlock if the callback re-enters the mock.
 	m.mu.Lock()
 	type target struct {
-		cb	watchmanager.WatchCallback
-		events	[]watchmanager.WatchEvent
+		cb     watchmanager.WatchCallback
+		events []watchmanager.WatchEvent
 	}
 	targets := make(map[*MockWatch]*target)
 

@@ -31,26 +31,26 @@ type A = { name: string/**/ }`
 	f.MarkTestAsStradaServer()
 	f.GoToMarker(t, "")
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"string",
-					SortText:	new(string(ls.SortTextGlobalsOrKeywords)),
+					Label:    "string",
+					SortText: new(string(ls.SortTextGlobalsOrKeywords)),
 				},
 				&lsproto.CompletionItem{
-					Label:		"string",
-					SortText:	new(string(ls.SortTextAutoImportSuggestions)),
+					Label:    "string",
+					SortText: new(string(ls.SortTextAutoImportSuggestions)),
 					Data: &lsproto.CompletionItemData{
 						AutoImport: &lsproto.AutoImportFix{
 							ModuleSpecifier: "fp-ts",
 						},
 					},
-					AdditionalTextEdits:	fourslash.AnyTextEdits,
+					AdditionalTextEdits: fourslash.AnyTextEdits,
 				},
 			},
 		},

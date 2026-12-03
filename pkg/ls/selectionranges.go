@@ -14,8 +14,8 @@ import (
 const maxSelectionRangeDepth = 1000
 
 type selectionRangeBuilder struct {
-	ranges		[]lsproto.Range
-	oldestIndex	int
+	ranges      []lsproto.Range
+	oldestIndex int
 }
 
 func newSelectionRangeBuilder(capacity int) *selectionRangeBuilder {
@@ -38,8 +38,8 @@ func (b *selectionRangeBuilder) build(result *lsproto.SelectionRange) *lsproto.S
 	for i := range b.ranges {
 		index := (b.oldestIndex + i) % len(b.ranges)
 		result = &lsproto.SelectionRange{
-			Range:	b.ranges[index],
-			Parent:	result,
+			Range:  b.ranges[index],
+			Parent: result,
 		}
 	}
 	return result

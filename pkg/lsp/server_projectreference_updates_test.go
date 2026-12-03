@@ -28,15 +28,15 @@ func initMutableLSPClient(t *testing.T, files map[string]string, prefs *lsutil.U
 		switch req.Method {
 		case lsproto.MethodWorkspaceConfiguration:
 			return &lsproto.ResponseMessage{
-				ID:		req.ID,
-				JSONRPC:	req.JSONRPC,
-				Result:		[]any{prefs},
+				ID:      req.ID,
+				JSONRPC: req.JSONRPC,
+				Result:  []any{prefs},
 			}
 		case lsproto.MethodClientRegisterCapability, lsproto.MethodClientUnregisterCapability:
 			return &lsproto.ResponseMessage{
-				ID:		req.ID,
-				JSONRPC:	req.JSONRPC,
-				Result:		lsproto.Null{},
+				ID:      req.ID,
+				JSONRPC: req.JSONRPC,
+				Result:  lsproto.Null{},
 			}
 		default:
 			return nil
@@ -44,10 +44,10 @@ func initMutableLSPClient(t *testing.T, files map[string]string, prefs *lsutil.U
 	}
 
 	client, closeClient := lsptestutil.NewLSPClient(t, lsp.ServerOptions{
-		Err:			io.Discard,
-		Cwd:			"/root",
-		FS:			fs,
-		DefaultLibraryPath:	bundled.LibPath(),
+		Err:                io.Discard,
+		Cwd:                "/root",
+		FS:                 fs,
+		DefaultLibraryPath: bundled.LibPath(),
 	}, onServerRequest)
 	t.Cleanup(func() { _ = closeClient() })
 
@@ -81,7 +81,7 @@ func TestReferencesAfterAncestorProjectConfigDeletion1(t *testing.T) {
 			"compilerOptions": { "composite": true },
 			"include": ["src/**/*.ts"]
 		}`,
-		"/root/project/src/main.ts":	"export function helloWorld() {}\nhelloWorld()\n",
+		"/root/project/src/main.ts": "export function helloWorld() {}\nhelloWorld()\n",
 	}, &lsutil.UserPreferences{})
 
 	mainURI := lsconv.FileNameToDocumentURI("/root/project/src/main.ts")
@@ -99,15 +99,15 @@ func TestReferencesAfterAncestorProjectConfigDeletion1(t *testing.T) {
 	assert.NilError(t, fs.Remove("root/tsconfig.json"))
 	client.SendNotification(t, lsproto.WorkspaceDidChangeWatchedFilesInfo, &lsproto.DidChangeWatchedFilesParams{
 		Changes: []*lsproto.FileEvent{{
-			Uri:	lsconv.FileNameToDocumentURI("/root/tsconfig.json"),
-			Type:	lsproto.FileChangeTypeDeleted,
+			Uri:  lsconv.FileNameToDocumentURI("/root/tsconfig.json"),
+			Type: lsproto.FileChangeTypeDeleted,
 		}},
 	})
 
 	msg, resp, ok := client.SendRequest(t, lsproto.TextDocumentReferencesInfo, &lsproto.ReferenceParams{
-		TextDocument:	lsproto.TextDocumentIdentifier{Uri: mainURI},
-		Position:	lsproto.Position{Line: 1, Character: 3},
-		Context:	&lsproto.ReferenceContext{IncludeDeclaration: true},
+		TextDocument: lsproto.TextDocumentIdentifier{Uri: mainURI},
+		Position:     lsproto.Position{Line: 1, Character: 3},
+		Context:      &lsproto.ReferenceContext{IncludeDeclaration: true},
 	})
 	assert.Assert(t, ok, "expected response")
 	assert.Assert(t, msg.AsResponse().Error == nil)
@@ -115,17 +115,17 @@ func TestReferencesAfterAncestorProjectConfigDeletion1(t *testing.T) {
 	assert.Equal(t, len(*resp.Locations), 2)
 	assert.DeepEqual(t, []lsproto.Location{
 		{
-			Uri:	mainURI,
+			Uri: mainURI,
 			Range: lsproto.Range{
-				Start:	lsproto.Position{Line: 0, Character: 16},
-				End:	lsproto.Position{Line: 0, Character: 26},
+				Start: lsproto.Position{Line: 0, Character: 16},
+				End:   lsproto.Position{Line: 0, Character: 26},
 			},
 		},
 		{
-			Uri:	mainURI,
+			Uri: mainURI,
 			Range: lsproto.Range{
-				Start:	lsproto.Position{Line: 1, Character: 0},
-				End:	lsproto.Position{Line: 1, Character: 10},
+				Start: lsproto.Position{Line: 1, Character: 0},
+				End:   lsproto.Position{Line: 1, Character: 10},
 			},
 		},
 	}, *resp.Locations)

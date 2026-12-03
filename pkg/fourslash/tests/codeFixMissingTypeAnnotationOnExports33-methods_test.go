@@ -21,11 +21,11 @@ export class Foo {
 	defer done()
 	f.VerifyCodeFixAvailable(t, []string{"Add return type 'void'"})
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Add return type 'void'",
+		Description: "Add return type 'void'",
 		NewFileContent: `export class Foo {
   m(): void {
   }
 }`,
-		Index:	0,
+		Index: 0,
 	})
 }

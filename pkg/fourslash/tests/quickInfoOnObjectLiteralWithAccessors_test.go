@@ -30,20 +30,20 @@ point./*3*/x = 30;`
 	f.VerifyQuickInfoAt(t, "3", "(property) x: number", "")
 	f.VerifyQuickInfoAt(t, "4", "var point: {\n    b: number;\n    x: number;\n}", "")
 	f.VerifyCompletions(t, "3", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"b",
-					Detail:	new("(property) b: number"),
+					Label:  "b",
+					Detail: new("(property) b: number"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"x",
-					Detail:	new("(property) x: number"),
+					Label:  "x",
+					Detail: new("(property) x: number"),
 				},
 			},
 		},

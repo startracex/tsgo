@@ -20,7 +20,7 @@ import (
 type Usage int8
 
 const (
-	UsageFiles	Usage	= iota
+	UsageFiles Usage = iota
 	UsageDirectories
 	UsageExclude
 	// UsageContentMapperInclude matches include specs without discovery's hidden/package-folder exclusions.
@@ -110,44 +110,44 @@ func getBasePaths[T PathPatternInput](path tspath.RootedDirectoryPath, includes 
 
 // globPattern is a compiled glob pattern for matching file paths without regex.
 type globPattern struct {
-	components	[]component	// path segments to match (e.g., ["src", "**", "*.ts"])
-	isExclude	bool		// exclude patterns have different matching rules
-	caseSensitivity	tspath.CaseSensitivity
-	excludeMinJs	bool	// for "files" patterns, exclude .min.js by default
-	matchAllNames	bool
+	components      []component // path segments to match (e.g., ["src", "**", "*.ts"])
+	isExclude       bool        // exclude patterns have different matching rules
+	caseSensitivity tspath.CaseSensitivity
+	excludeMinJs    bool // for "files" patterns, exclude .min.js by default
+	matchAllNames   bool
 }
 
 // component is a single path segment in a glob pattern.
 // Examples: "src" (literal), "*" (wildcard), "*.ts" (wildcard), "**" (recursive)
 type component struct {
-	kind		componentKind
-	literal		string		// for kindLiteral: the exact string to match
-	segments	[]segment	// for kindWildcard: parsed wildcard pattern
+	kind     componentKind
+	literal  string    // for kindLiteral: the exact string to match
+	segments []segment // for kindWildcard: parsed wildcard pattern
 	// Include patterns with wildcards skip common package folders (node_modules, etc.)
-	skipPackageFolders	bool
+	skipPackageFolders bool
 }
 
 type componentKind int
 
 const (
-	kindLiteral		componentKind	= iota	// exact match (e.g., "src")
-	kindWildcard					// contains * or ? (e.g., "*.ts")
-	kindDoubleAsterisk				// ** matches zero or more directories
+	kindLiteral        componentKind = iota // exact match (e.g., "src")
+	kindWildcard                            // contains * or ? (e.g., "*.ts")
+	kindDoubleAsterisk                      // ** matches zero or more directories
 )
 
 // segment is a piece of a wildcard component.
 // Example: "*.ts" becomes [segStar, segLiteral(".ts")]
 type segment struct {
-	kind	segmentKind
-	literal	string	// only for segLiteral
+	kind    segmentKind
+	literal string // only for segLiteral
 }
 
 type segmentKind int
 
 const (
-	segLiteral	segmentKind	= iota	// exact text
-	segStar					// * matches any chars except /
-	segQuestion				// ? matches single char except /
+	segLiteral  segmentKind = iota // exact text
+	segStar                        // * matches any chars except /
+	segQuestion                    // ? matches single char except /
 )
 
 // compileGlobPattern compiles a glob spec (e.g., "src/**/*.ts") into a pattern.
@@ -176,12 +176,12 @@ func compileGlobPattern(spec string, basePath tspath.RootedDirectoryPath, usage 
 	}
 
 	p := globPattern{
-		isExclude:		usage == UsageExclude,
-		caseSensitivity:	caseSensitivity,
-		excludeMinJs:		usage == UsageFiles,
-		matchAllNames:		usage == UsageContentMapperInclude,
+		isExclude:       usage == UsageExclude,
+		caseSensitivity: caseSensitivity,
+		excludeMinJs:    usage == UsageFiles,
+		matchAllNames:   usage == UsageContentMapperInclude,
 		// Avoid slice growth during compilation.
-		components:	make([]component, 0, len(parts)),
+		components: make([]component, 0, len(parts)),
 	}
 
 	for _, part := range parts {
@@ -199,9 +199,9 @@ func parseComponent(s string, isInclude bool) component {
 		return component{kind: kindLiteral, literal: s}
 	}
 	return component{
-		kind:			kindWildcard,
-		segments:		parseSegments(s),
-		skipPackageFolders:	isInclude,
+		kind:               kindWildcard,
+		segments:           parseSegments(s),
+		skipPackageFolders: isInclude,
 	}
 }
 
@@ -526,16 +526,16 @@ func isPackageFolder(name string) bool {
 
 // globMatcher combines include and exclude patterns for file matching.
 type globMatcher struct {
-	includes	[]globPattern
-	excludes	[]globPattern
-	hadIncludes	bool	// true if include specs were provided (even if none compiled)
+	includes    []globPattern
+	excludes    []globPattern
+	hadIncludes bool // true if include specs were provided (even if none compiled)
 }
 
 func newGlobMatcher[T PathPatternInput](includeSpecs, excludeSpecs []T, basePath tspath.RootedDirectoryPath, caseSensitivity tspath.CaseSensitivity, usage Usage) *globMatcher {
 	m := &globMatcher{
-		hadIncludes:	len(includeSpecs) > 0,
-		includes:	make([]globPattern, 0, len(includeSpecs)),
-		excludes:	make([]globPattern, 0, len(excludeSpecs)),
+		hadIncludes: len(includeSpecs) > 0,
+		includes:    make([]globPattern, 0, len(includeSpecs)),
+		excludes:    make([]globPattern, 0, len(excludeSpecs)),
 	}
 
 	for _, spec := range includeSpecs {
@@ -593,14 +593,14 @@ func (m *globMatcher) matchesDirectoryParts(prefix, suffix string) bool {
 
 // globVisitor traverses directories matching files against glob patterns.
 type globVisitor struct {
-	host			vfs.FS
-	fileMatcher		*globMatcher
-	directoryMatcher	*globMatcher
-	extensions		[]string
-	caseSensitivity		tspath.CaseSensitivity
-	visited			collections.Set[tspath.PathKey]
-	results			[][]tspath.RootedFilePath
-	prefetched		map[tspath.RootedDirectoryPath]prefetchedDirectory
+	host             vfs.FS
+	fileMatcher      *globMatcher
+	directoryMatcher *globMatcher
+	extensions       []string
+	caseSensitivity  tspath.CaseSensitivity
+	visited          collections.Set[tspath.PathKey]
+	results          [][]tspath.RootedFilePath
+	prefetched       map[tspath.RootedDirectoryPath]prefetchedDirectory
 }
 
 // visit walks a directory tree, collecting files that match the glob patterns.
@@ -681,12 +681,12 @@ func matchFileNamesWithPrefetch[T PathPatternInput](path tspath.RootedDirectoryP
 	directoryMatcher := newGlobMatcher(includes, excludes, path, caseSensitivity, UsageDirectories)
 
 	v := globVisitor{
-		host:			host,
-		fileMatcher:		fileMatcher,
-		directoryMatcher:	directoryMatcher,
-		extensions:		extensions,
-		caseSensitivity:	caseSensitivity,
-		results:		make([][]tspath.RootedFilePath, max(len(fileMatcher.includes), 1)),
+		host:             host,
+		fileMatcher:      fileMatcher,
+		directoryMatcher: directoryMatcher,
+		extensions:       extensions,
+		caseSensitivity:  caseSensitivity,
+		results:          make([][]tspath.RootedFilePath, max(len(fileMatcher.includes), 1)),
 	}
 
 	basePaths := getBasePaths(path, includes, caseSensitivity)

@@ -23,16 +23,16 @@ o2./*2*/`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "1", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"__proto__",
-					Detail:	new("(property) \"__proto__\": number"),
+					Label:  "__proto__",
+					Detail: new("(property) \"__proto__\": number"),
 				},
 			},
 		},
@@ -40,16 +40,16 @@ o2./*2*/`
 	f.Insert(t, "__proto__ = 10;")
 	f.VerifyQuickInfoAt(t, "1", "(property) \"__proto__\": number", "")
 	f.VerifyCompletions(t, "2", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"__proto__",
-					Detail:	new("(property) __proto__: number"),
+					Label:  "__proto__",
+					Detail: new("(property) __proto__: number"),
 				},
 			},
 		},

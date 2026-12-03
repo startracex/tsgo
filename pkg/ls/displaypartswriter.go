@@ -17,10 +17,10 @@ var _ printer.EmitTextWriter = &displayPartsWriter{}
 // for VS colorized labels, while also building a plain string.
 // When vsCapability is false, only the plain string is built; runs are skipped.
 type displayPartsWriter struct {
-	builder		strings.Builder
-	runs		[]*lsproto.VSClassifiedTextRun
-	vsCapability	bool
-	lastWritten	string
+	builder      strings.Builder
+	runs         []*lsproto.VSClassifiedTextRun
+	vsCapability bool
+	lastWritten  string
 }
 
 func newDisplayPartsWriter(vsCapability bool) *displayPartsWriter {
@@ -33,8 +33,8 @@ func (w *displayPartsWriter) addRun(classification lsproto.ClassificationTypeNam
 	}
 	if w.vsCapability {
 		w.runs = append(w.runs, &lsproto.VSClassifiedTextRun{
-			ClassificationTypeName:	string(classification),
-			Text:			text,
+			ClassificationTypeName: string(classification),
+			Text:                   text,
 		})
 	}
 	w.lastWritten = text
@@ -71,19 +71,19 @@ func (w *displayPartsWriter) Clear() {
 	w.runs = nil
 }
 
-func (w displayPartsWriter) DecreaseIndent()	{}
+func (w displayPartsWriter) DecreaseIndent() {}
 
-func (w displayPartsWriter) GetColumn() core.UTF16Offset	{ return 0 }
+func (w displayPartsWriter) GetColumn() core.UTF16Offset { return 0 }
 
-func (w displayPartsWriter) GetIndent() int	{ return 0 }
+func (w displayPartsWriter) GetIndent() int { return 0 }
 
-func (w displayPartsWriter) GetLine() int	{ return 0 }
+func (w displayPartsWriter) GetLine() int { return 0 }
 
 func (w displayPartsWriter) GetTextPos() int {
 	return w.builder.Len()
 }
 
-func (w displayPartsWriter) HasTrailingComment() bool	{ return false }
+func (w displayPartsWriter) HasTrailingComment() bool { return false }
 
 func (w displayPartsWriter) HasTrailingWhitespace() bool {
 	if w.builder.Len() == 0 {
@@ -96,9 +96,9 @@ func (w displayPartsWriter) HasTrailingWhitespace() bool {
 	return stringutil.IsWhiteSpaceLike(ch)
 }
 
-func (w displayPartsWriter) IncreaseIndent()	{}
+func (w displayPartsWriter) IncreaseIndent() {}
 
-func (w displayPartsWriter) IsAtStartOfLine() bool	{ return false }
+func (w displayPartsWriter) IsAtStartOfLine() bool { return false }
 
 func (w *displayPartsWriter) RawWrite(s string) {
 	w.addRun(lsproto.ClassificationTypeNameText, s)

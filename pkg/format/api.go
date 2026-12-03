@@ -14,7 +14,7 @@ import (
 type FormatRequestKind int
 
 const (
-	FormatRequestKindFormatDocument	FormatRequestKind	= iota
+	FormatRequestKindFormatDocument FormatRequestKind = iota
 	FormatRequestKindFormatSelection
 	FormatRequestKindFormatOnEnter
 	FormatRequestKindFormatOnSemicolon
@@ -25,7 +25,7 @@ const (
 type formatContextKey int
 
 const (
-	formatOptionsKey	formatContextKey	= iota
+	formatOptionsKey formatContextKey = iota
 	formatNewlineKey
 )
 
@@ -43,7 +43,7 @@ func GetFormatCodeSettingsFromContext(ctx context.Context) lsutil.FormatCodeSett
 	return lsutil.GetDefaultFormatCodeSettings()
 }
 
-func GetNewLineOrDefaultFromContext(ctx context.Context) string {	// TODO: Move into broader LS - more than just the formatter uses the newline editor setting/host new line
+func GetNewLineOrDefaultFromContext(ctx context.Context) string { // TODO: Move into broader LS - more than just the formatter uses the newline editor setting/host new line
 	opt := GetFormatCodeSettingsFromContext(ctx)
 	if len(opt.NewLineCharacter) > 0 {
 		return opt.NewLineCharacter
@@ -94,7 +94,7 @@ func FormatNodeGivenIndentation(ctx context.Context, node *ast.Node, file *ast.S
 			initialIndentation,
 			delta,
 			FormatRequestKindFormatSelection,
-			func(core.TextRange) bool { return false },	// assume that node does not have any errors
+			func(core.TextRange) bool { return false }, // assume that node does not have any errors
 			file,
 		),
 	)
@@ -166,7 +166,7 @@ func FormatOnEnter(ctx context.Context, sourceFile *ast.SourceFile, position int
 	endOfFormatSpan := scanner.GetECMAEndLinePosition(sourceFile, line)
 	for endOfFormatSpan > startPos {
 		ch, s := utf8.DecodeRuneInString(sourceFile.Text()[endOfFormatSpan:])
-		if s == 0 || stringutil.IsWhiteSpaceSingleLine(ch) {	// on multibyte character keep backing up
+		if s == 0 || stringutil.IsWhiteSpaceSingleLine(ch) { // on multibyte character keep backing up
 			endOfFormatSpan--
 			continue
 		}

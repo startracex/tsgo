@@ -8,8 +8,8 @@ import "maps"
 //
 // The zero value is an empty map ready to use.
 type CopyOnWriteMap[K comparable, V any] struct {
-	m	map[K]V
-	owned	bool
+	m     map[K]V
+	owned bool
 }
 
 // Get returns the value for k and whether it was present.

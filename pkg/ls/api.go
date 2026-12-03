@@ -12,8 +12,8 @@ import (
 )
 
 var (
-	ErrNoSourceFile		= errors.New("source file not found")
-	ErrNoTokenAtPosition	= errors.New("no token found at position")
+	ErrNoSourceFile      = errors.New("source file not found")
+	ErrNoTokenAtPosition = errors.New("no token found at position")
 )
 
 func (l *LanguageService) GetSymbolAtPosition(ctx context.Context, fileName tspath.RootedFilePath, position int) (*ast.Symbol, error) {

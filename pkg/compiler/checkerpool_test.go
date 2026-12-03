@@ -18,14 +18,14 @@ import (
 func TestCheckerGroupStopsOnCancellation(t *testing.T) {
 	t.Parallel()
 	fs := vfstest.FromMap(map[string]any{
-		"/src/a.ts":	"export const a = 1;",
-		"/src/b.ts":	"export const b = 2;",
+		"/src/a.ts": "export const a = 1;",
+		"/src/b.ts": "export const b = 2;",
 	}, tspath.CaseSensitive)
 	config := tsoptions.NewParsedCommandLine(&core.CompilerOptions{NoLib: core.TSTrue}, []tspath.RootedFilePath{"/src/a.ts", "/src/b.ts"}, nil, "/src", tspath.CaseSensitive)
 	program, err := NewProgram(t.Context(), ProgramOptions{
-		Config:		config,
-		SingleThreaded:	core.TSTrue,
-		Host:		NewCompilerHost(fs, "/", nil, nil, nil),
+		Config:         config,
+		SingleThreaded: core.TSTrue,
+		Host:           NewCompilerHost(fs, "/", nil, nil, nil),
 	})
 	assert.NilError(t, err)
 	ctx, cancel := context.WithCancel(t.Context())
@@ -45,14 +45,14 @@ func TestSemanticDiagnosticsWithCancelledContext(t *testing.T) {
 		t.Run(singleThreaded.String(), func(t *testing.T) {
 			t.Parallel()
 			fs := vfstest.FromMap(map[string]any{
-				"/src/a.ts":	"export const a: string = 1;",
-				"/src/b.ts":	"export const b: string = 2;",
+				"/src/a.ts": "export const a: string = 1;",
+				"/src/b.ts": "export const b: string = 2;",
 			}, tspath.CaseSensitive)
 			config := tsoptions.NewParsedCommandLine(&core.CompilerOptions{NoLib: core.TSTrue}, []tspath.RootedFilePath{"/src/a.ts", "/src/b.ts"}, nil, "/src", tspath.CaseSensitive)
 			program, err := NewProgram(t.Context(), ProgramOptions{
-				Config:		config,
-				SingleThreaded:	singleThreaded,
-				Host:		NewCompilerHost(fs, "/", nil, nil, nil),
+				Config:         config,
+				SingleThreaded: singleThreaded,
+				Host:           NewCompilerHost(fs, "/", nil, nil, nil),
 			})
 			assert.NilError(t, err)
 			ctx, cancel := context.WithCancel(t.Context())
@@ -74,8 +74,8 @@ func TestGetSourceFileForResolvedModuleUsesResolvedPath(t *testing.T) {
 	}
 
 	resolved := &module.ResolvedModule{
-		ResolvedFileName:	tspath.RootedFilePath("/different.ts"),
-		ResolvedPath:		path,
+		ResolvedFileName: tspath.RootedFilePath("/different.ts"),
+		ResolvedPath:     path,
 	}
 	if got := program.GetSourceFileForResolvedModule(resolved); got != file {
 		t.Fatalf("GetSourceFileForResolvedModule() = %p, want %p", got, file)
@@ -105,52 +105,52 @@ func TestShouldPrioritizeSourceFiles(t *testing.T) {
 func TestGetCheckerAssociationPolicy(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
-		name			string
-		totalWeight		int
-		declarationWeight	int
-		checkerCount		int
-		want			checkerAssociationPolicy
+		name              string
+		totalWeight       int
+		declarationWeight int
+		checkerCount      int
+		want              checkerAssociationPolicy
 	}{
 		{
-			name:			"source dominated at any checker count",
-			totalWeight:		1000,
-			declarationWeight:	100,
-			checkerCount:		2,
+			name:              "source dominated at any checker count",
+			totalWeight:       1000,
+			declarationWeight: 100,
+			checkerCount:      2,
 			want: checkerAssociationPolicy{
-				prioritizeSourceFiles:		true,
-				sourceFileWeightMultiplier:	1,
-				balancePenaltyMultiplier:	checkerAssociationPrioritizedSourcePenalty,
+				prioritizeSourceFiles:      true,
+				sourceFileWeightMultiplier: 1,
+				balancePenaltyMultiplier:   checkerAssociationPrioritizedSourcePenalty,
 			},
 		},
 		{
-			name:			"declaration heavy with few checkers",
-			totalWeight:		1000,
-			declarationWeight:	400,
-			checkerCount:		2,
+			name:              "declaration heavy with few checkers",
+			totalWeight:       1000,
+			declarationWeight: 400,
+			checkerCount:      2,
 			want: checkerAssociationPolicy{
-				sourceFileWeightMultiplier:	1,
-				balancePenaltyMultiplier:	1,
+				sourceFileWeightMultiplier: 1,
+				balancePenaltyMultiplier:   1,
 			},
 		},
 		{
-			name:			"source dominated with many checkers",
-			totalWeight:		1000,
-			declarationWeight:	50,
-			checkerCount:		8,
+			name:              "source dominated with many checkers",
+			totalWeight:       1000,
+			declarationWeight: 50,
+			checkerCount:      8,
 			want: checkerAssociationPolicy{
-				prioritizeSourceFiles:		true,
-				sourceFileWeightMultiplier:	1,
-				balancePenaltyMultiplier:	checkerAssociationPrioritizedSourcePenalty,
+				prioritizeSourceFiles:      true,
+				sourceFileWeightMultiplier: 1,
+				balancePenaltyMultiplier:   checkerAssociationPrioritizedSourcePenalty,
 			},
 		},
 		{
-			name:			"declaration heavy with many checkers",
-			totalWeight:		1000,
-			declarationWeight:	400,
-			checkerCount:		4,
+			name:              "declaration heavy with many checkers",
+			totalWeight:       1000,
+			declarationWeight: 400,
+			checkerCount:      4,
 			want: checkerAssociationPolicy{
-				sourceFileWeightMultiplier:	checkerAssociationSourceFileWeightMultiplier,
-				balancePenaltyMultiplier:	checkerAssociationBalancePenaltyMultiplier,
+				sourceFileWeightMultiplier: checkerAssociationSourceFileWeightMultiplier,
+				balancePenaltyMultiplier:   checkerAssociationBalancePenaltyMultiplier,
 			},
 		},
 	}
@@ -178,22 +178,22 @@ func TestGetCheckerAssociationWeights(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		name		string
-		baseWeights	[]int
-		importCounts	[]int
-		want		[]int
+		name         string
+		baseWeights  []int
+		importCounts []int
+		want         []int
 	}{
 		{
-			name:		"normalizes import work to syntax work",
-			baseWeights:	[]int{100, 50, 25},
-			importCounts:	[]int{0, 1, 3},
-			want:		[]int{100, 93, 154},
+			name:         "normalizes import work to syntax work",
+			baseWeights:  []int{100, 50, 25},
+			importCounts: []int{0, 1, 3},
+			want:         []int{100, 93, 154},
 		},
 		{
-			name:		"no imports preserves base weights",
-			baseWeights:	[]int{100, 50, 25},
-			importCounts:	[]int{0, 0, 0},
-			want:		[]int{100, 50, 25},
+			name:         "no imports preserves base weights",
+			baseWeights:  []int{100, 50, 25},
+			importCounts: []int{0, 0, 0},
+			want:         []int{100, 50, 25},
 		},
 	}
 

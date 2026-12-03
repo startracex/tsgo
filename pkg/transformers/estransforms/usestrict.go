@@ -8,16 +8,16 @@ import (
 
 func NewUseStrictTransformer(opts *transformers.TransformOptions) *transformers.Transformer {
 	tx := &useStrictTransformer{
-		compilerOptions:		opts.CompilerOptions,
-		getEmitModuleFormatOfFile:	opts.GetEmitModuleFormatOfFile,
+		compilerOptions:           opts.CompilerOptions,
+		getEmitModuleFormatOfFile: opts.GetEmitModuleFormatOfFile,
 	}
 	return tx.NewTransformer(tx.visit, opts.Context)
 }
 
 type useStrictTransformer struct {
 	transformers.Transformer
-	compilerOptions			*core.CompilerOptions
-	getEmitModuleFormatOfFile	func(file ast.HasFileName) core.ModuleKind
+	compilerOptions           *core.CompilerOptions
+	getEmitModuleFormatOfFile func(file ast.HasFileName) core.ModuleKind
 }
 
 func (tx *useStrictTransformer) visit(node *ast.Node) *ast.Node {

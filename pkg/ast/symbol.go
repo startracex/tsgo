@@ -16,25 +16,25 @@ import (
 // all share the same underlying symbolData. Every Symbol needs its data field initialized either
 // through SymbolWithData.Initialize or by explicitly setting it with Symbol.SetSymbolData.
 type Symbol struct {
-	flags		SymbolFlags
-	checkFlags	CheckFlags	// Non-zero only in transient symbols created by Checker
-	id		atomic.Uint64
-	data		*symbolData
+	flags      SymbolFlags
+	checkFlags CheckFlags // Non-zero only in transient symbols created by Checker
+	id         atomic.Uint64
+	data       *symbolData
 }
 
 // Every symbol references a symbolData structure that may be shared with other symbols.
 type symbolData struct {
-	name			string
-	declarations		[]*Node
-	valueDeclaration	*Node
-	parent			*Symbol
-	extra			*symbolExtra
+	name             string
+	declarations     []*Node
+	valueDeclaration *Node
+	parent           *Symbol
+	extra            *symbolExtra
 }
 
 type symbolExtra struct {
-	members		SymbolTable
-	exports		SymbolTable
-	exportSymbol	*Symbol
+	members      SymbolTable
+	exports      SymbolTable
+	exportSymbol *Symbol
 }
 
 // SymbolExtraArena batches optional symbol metadata without adding an allocator
@@ -43,12 +43,12 @@ type SymbolExtraArena struct {
 	arena core.Arena[symbolExtra]
 }
 
-func (s *Symbol) Flags() SymbolFlags		{ return s.flags }
-func (s *Symbol) CheckFlags() CheckFlags	{ return s.checkFlags }
-func (s *Symbol) Name() string			{ return s.data.name }
-func (s *Symbol) Declarations() []*Node		{ return s.data.declarations }
-func (s *Symbol) ValueDeclaration() *Node	{ return s.data.valueDeclaration }
-func (s *Symbol) Parent() *Symbol		{ return s.data.parent }
+func (s *Symbol) Flags() SymbolFlags      { return s.flags }
+func (s *Symbol) CheckFlags() CheckFlags  { return s.checkFlags }
+func (s *Symbol) Name() string            { return s.data.name }
+func (s *Symbol) Declarations() []*Node   { return s.data.declarations }
+func (s *Symbol) ValueDeclaration() *Node { return s.data.valueDeclaration }
+func (s *Symbol) Parent() *Symbol         { return s.data.parent }
 
 func (s *Symbol) Members() SymbolTable {
 	if s.data.extra == nil {
@@ -71,12 +71,12 @@ func (s *Symbol) ExportSymbol() *Symbol {
 	return s.data.extra.exportSymbol
 }
 
-func (s *Symbol) SetFlags(value SymbolFlags)		{ s.flags = value }
-func (s *Symbol) SetCheckFlags(value CheckFlags)	{ s.checkFlags = value }
-func (s *Symbol) SetName(value string)			{ s.data.name = value }
-func (s *Symbol) SetDeclarations(value []*Node)		{ s.data.declarations = value }
-func (s *Symbol) SetValueDeclaration(value *Node)	{ s.data.valueDeclaration = value }
-func (s *Symbol) SetParent(value *Symbol)		{ s.data.parent = value }
+func (s *Symbol) SetFlags(value SymbolFlags)      { s.flags = value }
+func (s *Symbol) SetCheckFlags(value CheckFlags)  { s.checkFlags = value }
+func (s *Symbol) SetName(value string)            { s.data.name = value }
+func (s *Symbol) SetDeclarations(value []*Node)   { s.data.declarations = value }
+func (s *Symbol) SetValueDeclaration(value *Node) { s.data.valueDeclaration = value }
+func (s *Symbol) SetParent(value *Symbol)         { s.data.parent = value }
 
 func (s *Symbol) ensureExtra(arena *SymbolExtraArena) *symbolExtra {
 	if s.data.extra == nil {
@@ -105,8 +105,8 @@ func (s *Symbol) SetExportSymbol(value *Symbol, arena *SymbolExtraArena) {
 
 // SymbolWithData is a helper structure that contains both a Symbol and its associated symbolData.
 type SymbolWithData struct {
-	s	Symbol
-	d	symbolData
+	s Symbol
+	d symbolData
 }
 
 // Initializes a SymbolWithData instance and returns the embedded Symbol.
@@ -183,8 +183,8 @@ type SymbolTable = *SymbolMap
 const symbolTableLinearMax = 16
 
 type SymbolMap struct {
-	entries	[]*Symbol
-	index	[]int32	// open addressing table of entry positions plus one (0 is empty), only past symbolTableLinearMax
+	entries []*Symbol
+	index   []int32 // open addressing table of entry positions plus one (0 is empty), only past symbolTableLinearMax
 }
 
 var symbolTableSeed = maphash.MakeSeed()
@@ -412,29 +412,29 @@ func (m *SymbolMap) Clear() {
 	}
 }
 
-const InternalSymbolNamePrefix = "\xFE"	// Invalid UTF8 sequence, will never occur as IdentifierName
+const InternalSymbolNamePrefix = "\xFE" // Invalid UTF8 sequence, will never occur as IdentifierName
 
 const (
-	InternalSymbolNameCall				= InternalSymbolNamePrefix + "call"			// Call signatures
-	InternalSymbolNameConstructor			= InternalSymbolNamePrefix + "constructor"		// Constructor implementations
-	InternalSymbolNameNew				= InternalSymbolNamePrefix + "new"			// Constructor signatures
-	InternalSymbolNameIndex				= InternalSymbolNamePrefix + "index"			// Index signatures
-	InternalSymbolNameExportStar			= InternalSymbolNamePrefix + "export"			// Module export * declarations
-	InternalSymbolNameGlobal			= InternalSymbolNamePrefix + "global"			// Global self-reference
-	InternalSymbolNameMissing			= InternalSymbolNamePrefix + "missing"			// Indicates missing symbol
-	InternalSymbolNameType				= InternalSymbolNamePrefix + "type"			// Anonymous type literal symbol
-	InternalSymbolNameObject			= InternalSymbolNamePrefix + "object"			// Anonymous object literal declaration
-	InternalSymbolNameJSXAttributes			= InternalSymbolNamePrefix + "jsxAttributes"		// Anonymous JSX attributes object literal declaration
-	InternalSymbolNameClass				= InternalSymbolNamePrefix + "class"			// Unnamed class expression
-	InternalSymbolNameFunction			= InternalSymbolNamePrefix + "function"			// Unnamed function expression
-	InternalSymbolNameComputed			= InternalSymbolNamePrefix + "computed"			// Computed property name declaration with dynamic name
-	InternalSymbolNameAssignmentDeclaration		= InternalSymbolNamePrefix + "assignment"		// Assignment declarations
-	InternalSymbolNameInstantiationExpression	= InternalSymbolNamePrefix + "instantiationExpression"	// Instantiation expressions
-	InternalSymbolNameImportAttributes		= InternalSymbolNamePrefix + "importAttributes"
-	InternalSymbolNameExportEquals			= "export="	// Export assignment symbol
-	InternalSymbolNameDefault			= "default"	// Default export symbol (technically not wholly internal, but included here for usability)
-	InternalSymbolNameThis				= "this"
-	InternalSymbolNameModuleExports			= "module.exports"
+	InternalSymbolNameCall                    = InternalSymbolNamePrefix + "call"                    // Call signatures
+	InternalSymbolNameConstructor             = InternalSymbolNamePrefix + "constructor"             // Constructor implementations
+	InternalSymbolNameNew                     = InternalSymbolNamePrefix + "new"                     // Constructor signatures
+	InternalSymbolNameIndex                   = InternalSymbolNamePrefix + "index"                   // Index signatures
+	InternalSymbolNameExportStar              = InternalSymbolNamePrefix + "export"                  // Module export * declarations
+	InternalSymbolNameGlobal                  = InternalSymbolNamePrefix + "global"                  // Global self-reference
+	InternalSymbolNameMissing                 = InternalSymbolNamePrefix + "missing"                 // Indicates missing symbol
+	InternalSymbolNameType                    = InternalSymbolNamePrefix + "type"                    // Anonymous type literal symbol
+	InternalSymbolNameObject                  = InternalSymbolNamePrefix + "object"                  // Anonymous object literal declaration
+	InternalSymbolNameJSXAttributes           = InternalSymbolNamePrefix + "jsxAttributes"           // Anonymous JSX attributes object literal declaration
+	InternalSymbolNameClass                   = InternalSymbolNamePrefix + "class"                   // Unnamed class expression
+	InternalSymbolNameFunction                = InternalSymbolNamePrefix + "function"                // Unnamed function expression
+	InternalSymbolNameComputed                = InternalSymbolNamePrefix + "computed"                // Computed property name declaration with dynamic name
+	InternalSymbolNameAssignmentDeclaration   = InternalSymbolNamePrefix + "assignment"              // Assignment declarations
+	InternalSymbolNameInstantiationExpression = InternalSymbolNamePrefix + "instantiationExpression" // Instantiation expressions
+	InternalSymbolNameImportAttributes        = InternalSymbolNamePrefix + "importAttributes"
+	InternalSymbolNameExportEquals            = "export=" // Export assignment symbol
+	InternalSymbolNameDefault                 = "default" // Default export symbol (technically not wholly internal, but included here for usability)
+	InternalSymbolNameThis                    = "this"
+	InternalSymbolNameModuleExports           = "module.exports"
 )
 
 func SymbolName(symbol *Symbol) string {

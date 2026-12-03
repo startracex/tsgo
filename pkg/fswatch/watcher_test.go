@@ -218,12 +218,12 @@ func subscribeForOpts(t testingT, dir string, watcherImpl Watcher, opts ...Watch
 // ----- recordingWatcher --------------------------------------------------
 
 type recordingWatcher struct {
-	t	testingT
-	watcher	Watcher	// bound at subscribe time so expect* helpers can choose timeouts
-	mu	sync.Mutex
-	cond	*sync.Cond
-	buf	[]Event
-	errs	[]error
+	t       testingT
+	watcher Watcher // bound at subscribe time so expect* helpers can choose timeouts
+	mu      sync.Mutex
+	cond    *sync.Cond
+	buf     []Event
+	errs    []error
 }
 
 func newRecorder(t testingT) *recordingWatcher {
@@ -496,8 +496,8 @@ func assertNoEventsForPath(t testingT, got []Event, path, msg string) {
 // ----- assertion helpers -------------------------------------------------
 
 type wantEvent struct {
-	Kind	EventKind
-	Path	string
+	Kind EventKind
+	Path string
 }
 
 func toWantEvents(events []Event) []wantEvent {
@@ -578,11 +578,11 @@ func containsEvent(got []Event, typ EventKind, path string) bool {
 func TestPathComparer(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
-		root		string
-		path		string
-		suffix		string
-		exact		bool
-		ignoreCase	bool
+		root       string
+		path       string
+		suffix     string
+		exact      bool
+		ignoreCase bool
 	}{
 		{"/root", "/root", "", true, true},
 		{"/root", "/root/file.ts", "/file.ts", true, true},
@@ -708,46 +708,46 @@ func TestRebasePath(t *testing.T) {
 	to := filepath.Join(root, "to")
 
 	tests := []struct {
-		name	string
-		path	string
-		from	string
-		to	string
-		want	string
+		name string
+		path string
+		from string
+		to   string
+		want string
 	}{
 		{
-			name:	"exact root",
-			path:	from,
-			from:	from,
-			to:	to,
-			want:	to,
+			name: "exact root",
+			path: from,
+			from: from,
+			to:   to,
+			want: to,
 		},
 		{
-			name:	"child",
-			path:	filepath.Join(from, "child"),
-			from:	from,
-			to:	to,
-			want:	filepath.Join(to, "child"),
+			name: "child",
+			path: filepath.Join(from, "child"),
+			from: from,
+			to:   to,
+			want: filepath.Join(to, "child"),
 		},
 		{
-			name:	"sibling",
-			path:	filepath.Join(root, "from-sibling", "child"),
-			from:	from,
-			to:	to,
-			want:	filepath.Join(root, "from-sibling", "child"),
+			name: "sibling",
+			path: filepath.Join(root, "from-sibling", "child"),
+			from: from,
+			to:   to,
+			want: filepath.Join(root, "from-sibling", "child"),
 		},
 		{
-			name:	"from root",
-			path:	filepath.Join(root, "child"),
-			from:	root,
-			to:	to,
-			want:	filepath.Join(to, "child"),
+			name: "from root",
+			path: filepath.Join(root, "child"),
+			from: root,
+			to:   to,
+			want: filepath.Join(to, "child"),
 		},
 		{
-			name:	"to root",
-			path:	filepath.Join(from, "child"),
-			from:	from,
-			to:	root,
-			want:	filepath.Join(root, "child"),
+			name: "to root",
+			path: filepath.Join(from, "child"),
+			from: from,
+			to:   root,
+			want: filepath.Join(root, "child"),
 		},
 	}
 
@@ -790,10 +790,10 @@ func TestIsInDirectoryOrSelf(t *testing.T) {
 	siblingPrefix := filepath.Join(root, "parent-sibling")
 
 	tests := []struct {
-		name	string
-		dir	string
-		path	string
-		want	bool
+		name string
+		dir  string
+		path string
+		want bool
 	}{
 		{name: "exact", dir: parent, path: parent, want: true},
 		{name: "child", dir: parent, path: child, want: true},
@@ -876,7 +876,7 @@ func TestWatchFileUpdate(t *testing.T) {
 		if err := os.WriteFile(f, []byte("v1"), 0o644); err != nil {
 			t.Fatal(err)
 		}
-		_ = r.waitForEvent(r.deadline(), func(Event) bool { return true })	// consume the create event
+		_ = r.waitForEvent(r.deadline(), func(Event) bool { return true }) // consume the create event
 		if err := os.WriteFile(f, []byte("v2-longer"), 0o644); err != nil {
 			t.Fatal(err)
 		}
@@ -1395,7 +1395,7 @@ func TestSubscribeCoalesceMultipleUpdates(t *testing.T) {
 		if err := os.WriteFile(f, []byte("v1"), 0o644); err != nil {
 			t.Fatal(err)
 		}
-		_ = r.waitForEvent(r.deadline(), func(Event) bool { return true })	// consume initial update
+		_ = r.waitForEvent(r.deadline(), func(Event) bool { return true }) // consume initial update
 		for _, v := range []string{"v2", "v3", "v4"} {
 			if err := os.WriteFile(f, []byte(v), 0o644); err != nil {
 				t.Fatal(err)
@@ -1558,8 +1558,8 @@ func TestWatchRejectsNetworkPaths(t *testing.T) {
 
 type countingWatcherImpl struct {
 	watcherBase
-	subscribed	[]*dirWatch
-	closed		[]*dirWatch
+	subscribed []*dirWatch
+	closed     []*dirWatch
 }
 
 func newCountingWatcherImpl() *countingWatcherImpl {
@@ -1594,7 +1594,7 @@ func TestFastRecursiveWatcherConsolidatesSiblingDirectories(t *testing.T) {
 
 	var impl *countingWatcherImpl
 	watcherImpl := &watcher{
-		name:	"fsevents",
+		name: "fsevents",
 		factory: func() watcherImpl {
 			impl = newCountingWatcherImpl()
 			return impl
@@ -1646,7 +1646,7 @@ func TestFastRecursiveWatcherDoesNotConsolidateSymlinkOutsideRoot(t *testing.T) 
 
 	var impl *countingWatcherImpl
 	watcherImpl := &watcher{
-		name:	"fsevents",
+		name: "fsevents",
 		factory: func() watcherImpl {
 			impl = newCountingWatcherImpl()
 			return impl
@@ -1712,10 +1712,10 @@ func TestConsolidatedSymlinkChildMapsSharedLogicalPath(t *testing.T) {
 	makeDirSymlink(t, filepath.Join(physicalParent, "target"), link)
 
 	cb := callback{
-		dir:			link,
-		physicalDir:		physicalDirFor(link),
-		watchDir:		logicalParent,
-		watchPhysicalDir:	physicalDirFor(logicalParent),
+		dir:              link,
+		physicalDir:      physicalDirFor(link),
+		watchDir:         logicalParent,
+		watchPhysicalDir: physicalDirFor(logicalParent),
 	}
 	event := Event{Kind: EventUpdate, Path: filepath.Join(logicalParent, "target", "file.ts")}
 	got := cb.mapEvent(event)
@@ -1960,9 +1960,9 @@ func TestSubscribeCloseThenReSubscribe(t *testing.T) {
 	})
 }
 
-func TestSubscribeNoGoroutineLeak(t *testing.T) {	//nolint:paralleltest // goroutine counting requires sequential execution
+func TestSubscribeNoGoroutineLeak(t *testing.T) { //nolint:paralleltest // goroutine counting requires sequential execution
 	// No t.Parallel(): goroutine counting requires sequential execution.
-	for _, b := range availableWatchers {	//nolint:paralleltest // goroutine counting requires sequential execution
+	for _, b := range availableWatchers { //nolint:paralleltest // goroutine counting requires sequential execution
 		t.Run(b.Name(), func(t *testing.T) {
 			dir := newTmpDir(t)
 			// Warm up: trigger any lazy singleton init (backend,
@@ -2213,7 +2213,7 @@ func TestSubscribeNoEventsAfterUnsubscribe(t *testing.T) {
 
 type failingBackend struct {
 	watcherBase
-	err	error
+	err error
 }
 
 func newFailingBackend(err error) *failingBackend {
@@ -2222,7 +2222,7 @@ func newFailingBackend(err error) *failingBackend {
 	return b
 }
 
-func (b *failingBackend) start() error	{ return b.err }
+func (b *failingBackend) start() error { return b.err }
 
 func (b *failingBackend) subscribe(*dirWatch) error {
 	return nil
@@ -2256,8 +2256,8 @@ func TestFileCallbackForwardsErrAlongsideEvents(t *testing.T) {
 	overflow := errors.New("overflow")
 
 	type call struct {
-		events	[]Event
-		err	error
+		events []Event
+		err    error
 	}
 	var got []call
 	dw := newDirectWatcher(t, "/abs/dir")
@@ -2321,7 +2321,7 @@ func TestRenameDirOutOfTreeNoStaleEvents(t *testing.T) {
 	t.Parallel()
 	runForEachWatcher(t, func(t testingT, watcherImpl Watcher) {
 		watched := newTmpDir(t)
-		outside := newTmpDir(t)	// separate watch root, NOT watched.
+		outside := newTmpDir(t) // separate watch root, NOT watched.
 
 		// Build a nested subtree under sub/. The descendant subdirs are
 		// the ones that exercise the bug: with the broken fanotify
@@ -2470,7 +2470,7 @@ func TestNonRecursiveFileUpdate(t *testing.T) {
 		if err := os.WriteFile(f, []byte("v1"), 0o644); err != nil {
 			t.Fatal(err)
 		}
-		_ = r.waitForEvent(r.deadline(), func(Event) bool { return true })	// consume create
+		_ = r.waitForEvent(r.deadline(), func(Event) bool { return true }) // consume create
 		if err := os.WriteFile(f, []byte("v2-longer"), 0o644); err != nil {
 			t.Fatal(err)
 		}
@@ -2708,7 +2708,7 @@ func TestFileWatchIgnoresSiblings(t *testing.T) {
 // twice to files in the same directory via WatchFile) intermittently
 // stalls for the full FSEvents-timeout window. Running serially keeps
 // the multi-WatchFile-share path predictable.
-func TestFileWatchMultipleSameDir(t *testing.T) {	//nolint:tparallel,paralleltest // see comment
+func TestFileWatchMultipleSameDir(t *testing.T) { //nolint:tparallel,paralleltest // see comment
 	runForEachWatcher(t, func(t testingT, watcherImpl Watcher) {
 		dir := newTmpDir(t)
 		f1 := filepath.Join(dir, "a.txt")
@@ -2740,7 +2740,7 @@ func TestFileWatchMultipleSameDir(t *testing.T) {	//nolint:tparallel,paralleltes
 // Not parallel: under load on macOS, this test (delete then recreate
 // a file inside a WatchFile target) intermittently stalls for the full
 // FSEvents-timeout window. Running serially eliminates the flake.
-func TestFileWatchDeleteAndRecreate(t *testing.T) {	//nolint:tparallel,paralleltest // see comment
+func TestFileWatchDeleteAndRecreate(t *testing.T) { //nolint:tparallel,paralleltest // see comment
 	runForEachWatcher(t, func(t testingT, watcherImpl Watcher) {
 		dir := newTmpDir(t)
 		f := filepath.Join(dir, "config.json")

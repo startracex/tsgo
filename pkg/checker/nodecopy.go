@@ -97,14 +97,14 @@ func (b *NodeBuilderImpl) walkNodeForExpandability(node *ast.Node) {
 }
 
 type recoveryBoundary struct {
-	ctx			*NodeBuilderContext
-	hadError		bool
-	deferredReports		[]func()
-	oldTracker		nodebuilder.SymbolTracker
-	oldTrackedSymbols	[]*TrackedSymbolArgs
-	trackedSymbols		[]*TrackedSymbolArgs
-	oldEncounteredError	bool
-	oldApproximateLength	int
+	ctx                  *NodeBuilderContext
+	hadError             bool
+	deferredReports      []func()
+	oldTracker           nodebuilder.SymbolTracker
+	oldTrackedSymbols    []*TrackedSymbolArgs
+	trackedSymbols       []*TrackedSymbolArgs
+	oldEncounteredError  bool
+	oldApproximateLength int
 }
 
 func (b *recoveryBoundary) markError(f func()) {
@@ -115,9 +115,9 @@ func (b *recoveryBoundary) markError(f func()) {
 }
 
 type originalRecoveryScopeState struct {
-	trackedSymbolsTop	int
-	unreportedErrorsTop	int
-	hadError		bool
+	trackedSymbolsTop   int
+	unreportedErrorsTop int
+	hadError            bool
 }
 
 func (b *recoveryBoundary) startRecoveryScope() originalRecoveryScopeState {
@@ -133,8 +133,8 @@ func (b *recoveryBoundary) endRecoveryScope(state originalRecoveryScopeState) {
 }
 
 type wrappingTracker struct {
-	wrapped	nodebuilder.SymbolTracker
-	bound	*recoveryBoundary
+	wrapped nodebuilder.SymbolTracker
+	bound   *recoveryBoundary
 }
 
 func (w *wrappingTracker) PopErrorFallbackNode() {
@@ -158,7 +158,7 @@ func (w *wrappingTracker) ReportInaccessibleUniqueSymbolError() {
 }
 
 func (w *wrappingTracker) ReportInferenceFallback(node *ast.Node) {
-	w.wrapped.ReportInferenceFallback(node)	// Should this also be deferred?
+	w.wrapped.ReportInferenceFallback(node) // Should this also be deferred?
 }
 
 func (w *wrappingTracker) ReportLikelyUnsafeImportRequiredError(specifier string, symbolName string) {
@@ -170,7 +170,7 @@ func (w *wrappingTracker) ReportNonSerializableProperty(propertyName string) {
 }
 
 func (w *wrappingTracker) ReportNonlocalAugmentation(containingFile *ast.SourceFile, parentSymbol *ast.Symbol, augmentingSymbol *ast.Symbol) {
-	w.wrapped.ReportNonlocalAugmentation(containingFile, parentSymbol, augmentingSymbol)	// Should this also be deferred?
+	w.wrapped.ReportNonlocalAugmentation(containingFile, parentSymbol, augmentingSymbol) // Should this also be deferred?
 }
 
 func (w *wrappingTracker) ReportPrivateInBaseOfClassExpression(propertyName string) {
@@ -178,7 +178,7 @@ func (w *wrappingTracker) ReportPrivateInBaseOfClassExpression(propertyName stri
 }
 
 func (w *wrappingTracker) ReportTruncationError() {
-	w.wrapped.ReportTruncationError()	// Should this also be deferred?
+	w.wrapped.ReportTruncationError() // Should this also be deferred?
 }
 
 func (w *wrappingTracker) TrackSymbol(symbol *ast.Symbol, enclosingDeclaration *ast.Node, meaning ast.SymbolFlags) bool {
@@ -188,8 +188,8 @@ func (w *wrappingTracker) TrackSymbol(symbol *ast.Symbol, enclosingDeclaration *
 
 func newWrappingTracker(inner nodebuilder.SymbolTracker, bound *recoveryBoundary) *wrappingTracker {
 	return &wrappingTracker{
-		wrapped:	inner,
-		bound:		bound,
+		wrapped: inner,
+		bound:   bound,
 	}
 }
 
@@ -223,7 +223,7 @@ func (b *NodeBuilderImpl) finalizeBoundary(bound *recoveryBoundary) bool {
 func (b *NodeBuilderImpl) tryReuseExistingNodeHelper(existing *ast.Node) *ast.Node {
 	bound := b.createRecoveryBoundary()
 	var transformed *ast.Node
-	v := getExistingNodeTreeVisitor(b, bound)	// !!! TODO: Cache visitor and just reset bound+host builder? We try this for a *lot* of nodes.
+	v := getExistingNodeTreeVisitor(b, bound) // !!! TODO: Cache visitor and just reset bound+host builder? We try this for a *lot* of nodes.
 	transformed = v.VisitNode(existing)
 	if !b.finalizeBoundary(bound) {
 		return nil
@@ -423,12 +423,12 @@ func getExistingNodeTreeVisitor(b *NodeBuilderImpl, bound *recoveryBoundary) *as
 		}
 		s := b.tryGetResolvedSymbolFromTypeNode(node)
 		if s == nil {
-			return nil	// ???
+			return nil // ???
 		}
 		if s.Flags()&ast.SymbolFlagsTypeParameter != 0 {
 			declaredType := b.ch.getDeclaredTypeOfSymbol(s)
 			if b.ctx.mapper != nil && getMappedType(declaredType, b.ctx.mapper) != declaredType {
-				return nil	// refers to type parameter remapped by context (TODO improvement: just return the remapped param name?)
+				return nil // refers to type parameter remapped by context (TODO improvement: just return the remapped param name?)
 			}
 		}
 		if !b.canReuseExistingJSTypeNode(node, b.getTypeFromTypeNode(node, false)) {
@@ -506,7 +506,7 @@ func getExistingNodeTreeVisitor(b *NodeBuilderImpl, bound *recoveryBoundary) *as
 			// Unwrap
 			return visitor.VisitNode(node.AsJSDocNonNullableType().Type)
 		}
-		if node.Kind == ast.KindJSDocVariadicType {	// !!! TODO: verify this matches how jsdoc variadics are actually handled now?
+		if node.Kind == ast.KindJSDocVariadicType { // !!! TODO: verify this matches how jsdoc variadics are actually handled now?
 			return factory.NewArrayTypeNode(visitor.VisitNode(node.AsJSDocVariadicType().Type))
 		}
 		if node.Kind == ast.KindJSDocTypeLiteral {
@@ -520,7 +520,7 @@ func getExistingNodeTreeVisitor(b *NodeBuilderImpl, bound *recoveryBoundary) *as
 				if ast.IsIdentifier(n) {
 					targetName = n
 				} else {
-					targetName = n.AsQualifiedName().Right	// !!! TODO: without typesystem backup, doing this cast unguarded seems really suspect, even though it is what strada does
+					targetName = n.AsQualifiedName().Right // !!! TODO: without typesystem backup, doing this cast unguarded seems really suspect, even though it is what strada does
 				}
 				name := visitor.VisitNode(targetName)
 				shouldBeOptional := t.AsJSDocParameterOrPropertyTag().IsBracketed || (t.TypeExpression() != nil && t.TypeExpression().Kind == ast.KindJSDocOptionalType)
@@ -528,7 +528,7 @@ func getExistingNodeTreeVisitor(b *NodeBuilderImpl, bound *recoveryBoundary) *as
 				if shouldBeOptional {
 					question = factory.NewToken(ast.KindQuestionToken)
 				}
-				ty := visitor.VisitNode(t.TypeExpression())	// !!! TODO: alternate lookup locations for the type? serialize on demand if it doesn't serialze? strada does something funky here.
+				ty := visitor.VisitNode(t.TypeExpression()) // !!! TODO: alternate lookup locations for the type? serialize on demand if it doesn't serialze? strada does something funky here.
 
 				members = append(members, factory.NewPropertySignatureDeclaration(nil, name, question, ty, nil))
 			}
@@ -634,7 +634,7 @@ func getExistingNodeTreeVisitor(b *NodeBuilderImpl, bound *recoveryBoundary) *as
 			originalSpec := node.AsImportTypeNode().Argument.AsLiteralTypeNode().Literal
 			specifier := b.rewriteModuleSpecifier(node, originalSpec)
 			if originalSpec == specifier {
-				specifier = visitor.VisitNode(specifier)	// visit node if not replaced
+				specifier = visitor.VisitNode(specifier) // visit node if not replaced
 			}
 			arg := node.AsImportTypeNode().Argument
 			if specifier != originalSpec {
@@ -843,7 +843,7 @@ func getExistingNodeTreeVisitor(b *NodeBuilderImpl, bound *recoveryBoundary) *as
 				sig := b.ch.getSignatureFromDeclaration(node)
 				params = sig.parameters
 				typeParams = sig.TypeParameters()
-			} else if ast.IsConditionalTypeNode(node) {	// !!! TODO: impossible in combination with the scope start check???
+			} else if ast.IsConditionalTypeNode(node) { // !!! TODO: impossible in combination with the scope start check???
 				typeParams = b.ch.getInferTypeParameters(node)
 			} else if ast.IsMappedTypeNode(node) {
 				typeParams = []*Type{b.ch.getDeclaredTypeOfTypeParameter(b.ch.getSymbolOfDeclaration(node.AsMappedTypeNode().TypeParameter))}
@@ -856,7 +856,7 @@ func getExistingNodeTreeVisitor(b *NodeBuilderImpl, bound *recoveryBoundary) *as
 		}
 
 		if result == node && !ast.NodeIsSynthesized(node) {
-			result = b.f.DeepCloneNode(node)	// always clone a new node
+			result = b.f.DeepCloneNode(node) // always clone a new node
 		}
 
 		// We want to clone the subtree, so when we mark it up with __pos and __end in quickfixes,

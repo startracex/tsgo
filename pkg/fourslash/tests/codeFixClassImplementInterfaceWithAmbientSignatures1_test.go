@@ -30,12 +30,12 @@ class Foo implements Disposable {}`
 	defer done()
 	f.GoToFile(t, "a.ts")
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Implement interface 'Disposable'",
+		Description: "Implement interface 'Disposable'",
 		NewFileContent: `class Foo implements Disposable {
     [Symbol.dispose](): void {
         throw new Error("Method not implemented.");
     }
 }`,
-		Index:	0,
+		Index: 0,
 	})
 }

@@ -30,17 +30,17 @@ foo();
 function /**/foo() {
 }`
 	for _, test := range []struct {
-		name	string
-		params	*lsproto.InitializeParams
+		name   string
+		params *lsproto.InitializeParams
 	}{
 		{
-			name:	"callHierarchyFileWorkspaceRootUri",
+			name: "callHierarchyFileWorkspaceRootUri",
 			params: &lsproto.InitializeParams{
 				RootUri: lsproto.DocumentUriOrNull{DocumentUri: new(lsproto.DocumentUri("file:///workspace"))},
 			},
 		},
 		{
-			name:	"callHierarchyFileWorkspaceFolderRoot",
+			name: "callHierarchyFileWorkspaceFolderRoot",
 			params: &lsproto.InitializeParams{
 				WorkspaceFolders: &lsproto.WorkspaceFoldersOrNull{WorkspaceFolders: new([]*lsproto.WorkspaceFolder{
 					{Uri: "file:///workspace/project/src", Name: "source"},
@@ -48,9 +48,9 @@ function /**/foo() {
 			},
 		},
 		{
-			name:	"callHierarchyFileWorkspaceFolders",
+			name: "callHierarchyFileWorkspaceFolders",
 			params: &lsproto.InitializeParams{
-				RootUri:	lsproto.DocumentUriOrNull{DocumentUri: new(lsproto.DocumentUri("file:///wrong"))},
+				RootUri: lsproto.DocumentUriOrNull{DocumentUri: new(lsproto.DocumentUri("file:///wrong"))},
 				WorkspaceFolders: &lsproto.WorkspaceFoldersOrNull{WorkspaceFolders: new([]*lsproto.WorkspaceFolder{
 					{Uri: "file:///workspace", Name: "outer"},
 					{Uri: "file:///workspace/project", Name: "inner"},
@@ -58,7 +58,7 @@ function /**/foo() {
 			},
 		},
 		{
-			name:	"callHierarchyFileNestedWorkspaceRoot",
+			name: "callHierarchyFileNestedWorkspaceRoot",
 			params: &lsproto.InitializeParams{
 				WorkspaceFolders: &lsproto.WorkspaceFoldersOrNull{WorkspaceFolders: new([]*lsproto.WorkspaceFolder{
 					{Uri: "file:///workspace", Name: "outer"},
@@ -67,7 +67,7 @@ function /**/foo() {
 			},
 		},
 		{
-			name:	"callHierarchyFileOutsideWorkspace",
+			name: "callHierarchyFileOutsideWorkspace",
 			params: &lsproto.InitializeParams{
 				RootUri: lsproto.DocumentUriOrNull{DocumentUri: new(lsproto.DocumentUri("file:///work"))},
 			},

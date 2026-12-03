@@ -99,10 +99,10 @@ func WalkDir(fileSystem FS, root tspath.RootedPath, walkFn WalkDirFunc) error {
 				mode = fs.ModeSymlink
 			}
 			childEntry := &walkDirEntry{
-				fileSystem:	fileSystem,
-				path:		childPath,
-				name:		name,
-				mode:		mode,
+				fileSystem: fileSystem,
+				path:       childPath,
+				name:       name,
+				mode:       mode,
 			}
 			if !mode.IsDir() {
 				if err := visit(childPath, childEntry, ""); err != nil {
@@ -134,10 +134,10 @@ func WalkDir(fileSystem FS, root tspath.RootedPath, walkFn WalkDirFunc) error {
 		expectedRealpath := tspath.RootedDirectoryPathFromPath(fileSystem.Realpath(parent.AsPath())).ResolveDirectory(rootPath.BaseName()).AsPath()
 		if !equivalent(rootRealpath, expectedRealpath) {
 			rootEntry = &walkDirEntry{
-				fileSystem:	fileSystem,
-				path:		rootPath,
-				name:		rootPath.BaseName(),
-				mode:		fs.ModeSymlink,
+				fileSystem: fileSystem,
+				path:       rootPath,
+				name:       rootPath.BaseName(),
+				mode:       fs.ModeSymlink,
 			}
 		}
 	}
@@ -152,17 +152,17 @@ func normalizeWalkDirError(err error) error {
 }
 
 type walkDirEntry struct {
-	fileSystem	FS
-	path		tspath.RootedPath
-	name		string
-	mode		fs.FileMode
+	fileSystem FS
+	path       tspath.RootedPath
+	name       string
+	mode       fs.FileMode
 }
 
-func (e *walkDirEntry) Name() string	{ return e.name }
+func (e *walkDirEntry) Name() string { return e.name }
 
-func (e *walkDirEntry) IsDir() bool	{ return e.mode.IsDir() }
+func (e *walkDirEntry) IsDir() bool { return e.mode.IsDir() }
 
-func (e *walkDirEntry) Type() fs.FileMode	{ return e.mode.Type() }
+func (e *walkDirEntry) Type() fs.FileMode { return e.mode.Type() }
 
 func (e *walkDirEntry) Info() (fs.FileInfo, error) {
 	if e.mode&fs.ModeSymlink != 0 {
@@ -176,13 +176,13 @@ func (e *walkDirEntry) Info() (fs.FileInfo, error) {
 }
 
 type walkDirFileInfo struct {
-	name	string
-	mode	fs.FileMode
+	name string
+	mode fs.FileMode
 }
 
-func (i *walkDirFileInfo) Name() string		{ return i.name }
-func (i *walkDirFileInfo) Size() int64		{ return 0 }
-func (i *walkDirFileInfo) Mode() fs.FileMode	{ return i.mode }
-func (i *walkDirFileInfo) ModTime() time.Time	{ return time.Time{} }
-func (i *walkDirFileInfo) IsDir() bool		{ return i.mode.IsDir() }
-func (i *walkDirFileInfo) Sys() any		{ return nil }
+func (i *walkDirFileInfo) Name() string       { return i.name }
+func (i *walkDirFileInfo) Size() int64        { return 0 }
+func (i *walkDirFileInfo) Mode() fs.FileMode  { return i.mode }
+func (i *walkDirFileInfo) ModTime() time.Time { return time.Time{} }
+func (i *walkDirFileInfo) IsDir() bool        { return i.mode.IsDir() }
+func (i *walkDirFileInfo) Sys() any           { return nil }

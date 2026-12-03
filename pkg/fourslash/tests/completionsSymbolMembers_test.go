@@ -26,21 +26,21 @@ j[|./*j*/|];`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "i", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"s",
-					InsertText:	new("[s]"),
-					SortText:	new(string(ls.SortTextGlobalsOrKeywords)),
+					Label:      "s",
+					InsertText: new("[s]"),
+					SortText:   new(string(ls.SortTextGlobalsOrKeywords)),
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"[s]",
-							Range:		f.Ranges()[0].LSRange,
+							NewText: "[s]",
+							Range:   f.Ranges()[0].LSRange,
 						},
 					},
 				},
@@ -48,21 +48,21 @@ j[|./*j*/|];`
 		},
 	})
 	f.VerifyCompletions(t, "j", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"N",
-					InsertText:	new("[N]"),
-					SortText:	new(string(ls.SortTextGlobalsOrKeywords)),
+					Label:      "N",
+					InsertText: new("[N]"),
+					SortText:   new(string(ls.SortTextGlobalsOrKeywords)),
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"[N]",
-							Range:		f.Ranges()[1].LSRange,
+							NewText: "[N]",
+							Range:   f.Ranges()[1].LSRange,
 						},
 					},
 				},

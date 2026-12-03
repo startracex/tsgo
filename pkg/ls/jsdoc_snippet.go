@@ -21,9 +21,9 @@ type docCommentTemplate struct {
 }
 
 type commentOwnerInfo struct {
-	commentOwner	*ast.Node
-	parameters	[]*ast.ParameterDeclarationNode
-	hasReturn	bool
+	commentOwner *ast.Node
+	parameters   []*ast.ParameterDeclarationNode
+	hasReturn    bool
 }
 
 func (l *LanguageService) getJSDocSnippetCompletion(ctx context.Context, file *ast.SourceFile, position int) *CompletionList {
@@ -56,18 +56,18 @@ func (l *LanguageService) getJSDocSnippetCompletion(ctx context.Context, file *a
 	}
 	item := &CompletionItem{
 		CompletionItem: &lsproto.CompletionItem{
-			Label:			"/** */",
-			Kind:			new(lsproto.CompletionItemKindText),
-			Detail:			new(diagnostics.JSDoc_comment.Localize(locale.FromContext(ctx))),
-			SortText:		new("\x00"),
-			InsertTextFormat:	insertTextFormat,
-			TextEdit:		editRange,
-			CommitCharacters:	commitCharacters,
+			Label:            "/** */",
+			Kind:             new(lsproto.CompletionItemKindText),
+			Detail:           new(diagnostics.JSDoc_comment.Localize(locale.FromContext(ctx))),
+			SortText:         new("\x00"),
+			InsertTextFormat: insertTextFormat,
+			TextEdit:         editRange,
+			CommitCharacters: commitCharacters,
 		},
 	}
 	return &CompletionList{
-		IsIncomplete:	false,
-		Items:		[]*CompletionItem{item},
+		IsIncomplete: false,
+		Items:        []*CompletionItem{item},
 	}
 }
 
@@ -107,16 +107,16 @@ func (l *LanguageService) getJSDocSnippetCompletionRange(ctx context.Context, fi
 	if clientSupportsItemInsertReplace(ctx) {
 		return &lsproto.TextEditOrInsertReplaceEdit{
 			InsertReplaceEdit: &lsproto.InsertReplaceEdit{
-				NewText:	newText,
-				Insert:		replacementRange,
-				Replace:	replacementRange,
+				NewText: newText,
+				Insert:  replacementRange,
+				Replace: replacementRange,
 			},
 		}
 	}
 	return &lsproto.TextEditOrInsertReplaceEdit{
 		TextEdit: &lsproto.TextEdit{
-			NewText:	newText,
-			Range:		replacementRange,
+			NewText: newText,
+			Range:   replacementRange,
 		},
 	}
 }

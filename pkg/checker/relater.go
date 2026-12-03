@@ -19,70 +19,70 @@ import (
 type SignatureCheckMode uint32
 
 const (
-	SignatureCheckModeNone			SignatureCheckMode	= 0
-	SignatureCheckModeBivariantCallback	SignatureCheckMode	= 1 << 0
-	SignatureCheckModeStrictCallback	SignatureCheckMode	= 1 << 1
-	SignatureCheckModeIgnoreReturnTypes	SignatureCheckMode	= 1 << 2
-	SignatureCheckModeStrictArity		SignatureCheckMode	= 1 << 3
-	SignatureCheckModeStrictTopSignature	SignatureCheckMode	= 1 << 4
-	SignatureCheckModeCallback		SignatureCheckMode	= SignatureCheckModeBivariantCallback | SignatureCheckModeStrictCallback
+	SignatureCheckModeNone               SignatureCheckMode = 0
+	SignatureCheckModeBivariantCallback  SignatureCheckMode = 1 << 0
+	SignatureCheckModeStrictCallback     SignatureCheckMode = 1 << 1
+	SignatureCheckModeIgnoreReturnTypes  SignatureCheckMode = 1 << 2
+	SignatureCheckModeStrictArity        SignatureCheckMode = 1 << 3
+	SignatureCheckModeStrictTopSignature SignatureCheckMode = 1 << 4
+	SignatureCheckModeCallback           SignatureCheckMode = SignatureCheckModeBivariantCallback | SignatureCheckModeStrictCallback
 )
 
 type MinArgumentCountFlags uint32
 
 const (
-	MinArgumentCountFlagsNone			MinArgumentCountFlags	= 0
-	MinArgumentCountFlagsStrongArityForUntypedJS	MinArgumentCountFlags	= 1 << 0
-	MinArgumentCountFlagsVoidIsNonOptional		MinArgumentCountFlags	= 1 << 1
+	MinArgumentCountFlagsNone                    MinArgumentCountFlags = 0
+	MinArgumentCountFlagsStrongArityForUntypedJS MinArgumentCountFlags = 1 << 0
+	MinArgumentCountFlagsVoidIsNonOptional       MinArgumentCountFlags = 1 << 1
 )
 
 type IntersectionState uint32
 
 const (
-	IntersectionStateNone	IntersectionState	= 0
-	IntersectionStateSource	IntersectionState	= 1 << 0	// Source type is a constituent of an outer intersection
-	IntersectionStateTarget	IntersectionState	= 1 << 1	// Target type is a constituent of an outer intersection
+	IntersectionStateNone   IntersectionState = 0
+	IntersectionStateSource IntersectionState = 1 << 0 // Source type is a constituent of an outer intersection
+	IntersectionStateTarget IntersectionState = 1 << 1 // Target type is a constituent of an outer intersection
 )
 
 type RecursionFlags uint32
 
 const (
-	RecursionFlagsNone	RecursionFlags	= 0
-	RecursionFlagsSource	RecursionFlags	= 1 << 0
-	RecursionFlagsTarget	RecursionFlags	= 1 << 1
-	RecursionFlagsBoth			= RecursionFlagsSource | RecursionFlagsTarget
+	RecursionFlagsNone   RecursionFlags = 0
+	RecursionFlagsSource RecursionFlags = 1 << 0
+	RecursionFlagsTarget RecursionFlags = 1 << 1
+	RecursionFlagsBoth                  = RecursionFlagsSource | RecursionFlagsTarget
 )
 
 type ExpandingFlags uint8
 
 const (
-	ExpandingFlagsNone	ExpandingFlags	= 0
-	ExpandingFlagsSource	ExpandingFlags	= 1 << 0
-	ExpandingFlagsTarget	ExpandingFlags	= 1 << 1
-	ExpandingFlagsBoth			= ExpandingFlagsSource | ExpandingFlagsTarget
+	ExpandingFlagsNone   ExpandingFlags = 0
+	ExpandingFlagsSource ExpandingFlags = 1 << 0
+	ExpandingFlagsTarget ExpandingFlags = 1 << 1
+	ExpandingFlagsBoth                  = ExpandingFlagsSource | ExpandingFlagsTarget
 )
 
 type RelationComparisonResult uint32
 
 const (
-	RelationComparisonResultNone			RelationComparisonResult	= 0
-	RelationComparisonResultSucceeded		RelationComparisonResult	= 1 << 0
-	RelationComparisonResultFailed			RelationComparisonResult	= 1 << 1
-	RelationComparisonResultReportsUnmeasurable	RelationComparisonResult	= 1 << 3
-	RelationComparisonResultReportsUnreliable	RelationComparisonResult	= 1 << 4
-	RelationComparisonResultComplexityOverflow	RelationComparisonResult	= 1 << 5
-	RelationComparisonResultReportsMask						= RelationComparisonResultReportsUnmeasurable | RelationComparisonResultReportsUnreliable
-	RelationComparisonResultOverflow						= RelationComparisonResultComplexityOverflow
+	RelationComparisonResultNone                RelationComparisonResult = 0
+	RelationComparisonResultSucceeded           RelationComparisonResult = 1 << 0
+	RelationComparisonResultFailed              RelationComparisonResult = 1 << 1
+	RelationComparisonResultReportsUnmeasurable RelationComparisonResult = 1 << 3
+	RelationComparisonResultReportsUnreliable   RelationComparisonResult = 1 << 4
+	RelationComparisonResultComplexityOverflow  RelationComparisonResult = 1 << 5
+	RelationComparisonResultReportsMask                                  = RelationComparisonResultReportsUnmeasurable | RelationComparisonResultReportsUnreliable
+	RelationComparisonResultOverflow                                     = RelationComparisonResultComplexityOverflow
 )
 
 type DiagnosticAndArguments struct {
-	message		*diagnostics.Message
-	arguments	[]any
+	message   *diagnostics.Message
+	arguments []any
 }
 
 type ErrorOutputContainer struct {
-	errors		[]*ast.Diagnostic
-	skipLogging	bool
+	errors      []*ast.Diagnostic
+	skipLogging bool
 }
 
 type ErrorReporter func(message *diagnostics.Message, args ...any)
@@ -206,9 +206,27 @@ func (c *Checker) isTypeRelatedTo(source *Type, target *Type, relation *Relation
 	return false
 }
 
+// isSimpleTypeRelatedTo is small enough to be inlined into callers, so relating two structured or instantiable
+// types when the target isn't a union, by far the most common case, fails without a function call.
 func (c *Checker) isSimpleTypeRelatedTo(source *Type, target *Type, relation *Relation, errorReporter ErrorReporter) bool {
+	if source.flags&^TypeFlagsStructuredOrInstantiable|target.flags&^(TypeFlagsStructuredOrInstantiable&^TypeFlagsUnion) == 0 {
+		return false
+	}
+	return c.isSimpleTypeRelatedToWorker(source, target, relation, errorReporter)
+}
+
+func (c *Checker) isSimpleTypeRelatedToWorker(source *Type, target *Type, relation *Relation, errorReporter ErrorReporter) bool {
 	s := source.flags
 	t := target.flags
+	// The following two shortcuts produce the same results as the full set of checks below.
+	// Two enum members of the same kind: only the matching value and enum check can apply.
+	if s == t && (s == TypeFlagsNumberLiteral|TypeFlagsEnumLiteral || s == TypeFlagsStringLiteral|TypeFlagsEnumLiteral) {
+		return source.AsLiteralType().value == target.AsLiteralType().value && c.isEnumTypeRelatedTo(source.symbol, target.symbol, errorReporter)
+	}
+	// Two structured or instantiable types: only the unknown-like union check can apply.
+	if (s|t)&^TypeFlagsStructuredOrInstantiable == 0 {
+		return t&TypeFlagsUnion != 0 && (relation == c.assignableRelation || relation == c.comparableRelation) && c.isUnknownLikeUnionType(target)
+	}
 	if t&TypeFlagsAny != 0 || s&TypeFlagsNever != 0 || source == c.wildcardType {
 		return true
 	}
@@ -1034,9 +1052,9 @@ func excludeProperties(properties []*ast.Symbol, excludedProperties collections.
 }
 
 type TypeDiscriminator struct {
-	c		*Checker
-	props		[]*ast.Symbol
-	isRelatedTo	func(*Type, *Type) Ternary
+	c           *Checker
+	props       []*ast.Symbol
+	isRelatedTo func(*Type, *Type) Ternary
 }
 
 func (d *TypeDiscriminator) len() int {
@@ -1203,9 +1221,9 @@ func (c *Checker) mapTypesByKeyProperty(types []*Type, keyPropertyName string) m
 }
 
 type Discriminator interface {
-	len() int				// Number of discriminant properties
-	name(index int) string			// Property name of index-th discriminator
-	matches(index int, t *Type) bool	// True if index-th discriminator matches the given type
+	len() int                        // Number of discriminant properties
+	name(index int) string           // Property name of index-th discriminator
+	matches(index int, t *Type) bool // True if index-th discriminator matches the given type
 }
 
 func (c *Checker) discriminateTypeByDiscriminableItems(target *Type, discriminator Discriminator) *Type {
@@ -2071,7 +2089,7 @@ func (c *Checker) getTypePredicateOfSignature(sig *Signature) *TypePredicate {
 						sig.setResolvedTypePredicate(c, c.createTypePredicateFromTypePredicateNode(typeNode, sig))
 					}
 				case ast.IsFunctionLikeDeclaration(sig.declaration) && (sig.resolvedReturnType == nil || sig.resolvedReturnType.flags&TypeFlagsBoolean != 0) && c.getParameterCount(sig) > 0:
-					sig.setResolvedTypePredicate(c, c.noTypePredicate)	// avoid infinite loop
+					sig.setResolvedTypePredicate(c, c.noTypePredicate) // avoid infinite loop
 					sig.setResolvedTypePredicate(c, c.getTypePredicateFromBody(sig.declaration))
 				}
 			}
@@ -2369,6 +2387,54 @@ func (c *Checker) templateLiteralTypesDefinitelyUnrelated(source *TemplateLitera
 	return sourceStart[:startLen] != targetStart[:startLen] || sourceEnd[len(sourceEnd)-endLen:] != targetEnd[len(targetEnd)-endLen:]
 }
 
+// isDefinitelyNotRelatedToTemplateLiteral reports whether source cannot be related to the
+// template literal type target, using only the literal text spans of both types. It must
+// return true only when isTypeMatchedByTemplateLiteralType(source, target) would return false
+// and no other branch of the relation could succeed.
+func (c *Checker) isDefinitelyNotRelatedToTemplateLiteral(source *Type, target *TemplateLiteralType, relation *Relation) bool {
+	targetTexts := target.texts
+	last := len(targetTexts) - 1
+	targetStart := targetTexts[0]
+	targetEnd := targetTexts[last]
+	switch {
+	case source.flags&TypeFlagsStringLiteral != 0:
+		value := getStringLiteralValue(source)
+		if len(value) < len(targetStart)+len(targetEnd) || !strings.HasPrefix(value, targetStart) || !strings.HasSuffix(value, targetEnd) {
+			return true
+		}
+		// Each non-empty middle text span of the target must occur, in order, in the
+		// remaining source text.
+		middle := value[len(targetStart) : len(value)-len(targetEnd)]
+		pos := 0
+		for _, delim := range targetTexts[1:last] {
+			if len(delim) > 0 {
+				d := strings.Index(middle[pos:], delim)
+				if d < 0 {
+					return true
+				}
+				pos += d + len(delim)
+			}
+		}
+		return false
+	case source.flags&TypeFlagsTemplateLiteral != 0:
+		s := source.AsTemplateLiteralType()
+		if relation == c.comparableRelation {
+			return c.templateLiteralTypesDefinitelyUnrelated(s, target)
+		}
+		sourceStart := s.texts[0]
+		sourceEnd := s.texts[len(s.texts)-1]
+		if strings.HasPrefix(sourceStart, targetStart) && strings.HasSuffix(sourceEnd, targetEnd) {
+			return false
+		}
+		// Only reject concrete sources; placeholders that are type variables or other
+		// instantiable types can relate through other paths.
+		return core.Every(s.types, func(t *Type) bool {
+			return t.flags&TypeFlagsPrimitive != 0 && t.flags&TypeFlagsInstantiable == 0
+		})
+	}
+	return false
+}
+
 func (c *Checker) isTypeMatchedByTemplateLiteralType(source *Type, target *TemplateLiteralType, compareTypes TypeComparer) bool {
 	inferences := c.inferTypesFromTemplateLiteralType(source, target, compareTypes)
 	if inferences != nil {
@@ -2574,33 +2640,33 @@ func visibilityToString(flags ast.ModifierFlags) string {
 }
 
 type errorState struct {
-	errorChain	*ErrorChain
-	relatedInfo	[]*ast.Diagnostic
+	errorChain  *ErrorChain
+	relatedInfo []*ast.Diagnostic
 }
 
 type ErrorChain struct {
-	next	*ErrorChain
-	message	*diagnostics.Message
-	args	[]any
+	next    *ErrorChain
+	message *diagnostics.Message
+	args    []any
 }
 
 type Relater struct {
-	c		*Checker
-	relation	*Relation
-	errorNode	*ast.Node
-	errorChain	*ErrorChain
-	relatedInfo	[]*ast.Diagnostic
-	maybeKeys	[]CacheHashKey
-	maybeKeysSet	collections.Set[CacheHashKey]
-	sourceStack	[]*Type
-	targetStack	[]*Type
-	maybeCount	int
-	sourceDepth	int
-	targetDepth	int
-	expandingFlags	ExpandingFlags
-	overflow	bool
-	relationCount	int
-	next		*Relater
+	c              *Checker
+	relation       *Relation
+	errorNode      *ast.Node
+	errorChain     *ErrorChain
+	relatedInfo    []*ast.Diagnostic
+	maybeKeys      []CacheHashKey
+	maybeKeysSet   collections.Set[CacheHashKey]
+	sourceStack    []*Type
+	targetStack    []*Type
+	maybeCount     int
+	sourceDepth    int
+	targetDepth    int
+	expandingFlags ExpandingFlags
+	overflow       bool
+	relationCount  int
+	next           *Relater
 }
 
 func (c *Checker) getRelater() *Relater {
@@ -2615,12 +2681,12 @@ func (c *Checker) getRelater() *Relater {
 func (c *Checker) putRelater(r *Relater) {
 	r.maybeKeysSet.Clear()
 	*r = Relater{
-		c:		c,
-		maybeKeys:	r.maybeKeys[:0],
-		maybeKeysSet:	r.maybeKeysSet,
-		sourceStack:	r.sourceStack[:0],
-		targetStack:	r.targetStack[:0],
-		next:		c.freeRelater,
+		c:            c,
+		maybeKeys:    r.maybeKeys[:0],
+		maybeKeysSet: r.maybeKeysSet,
+		sourceStack:  r.sourceStack[:0],
+		targetStack:  r.targetStack[:0],
+		next:         c.freeRelater,
 	}
 	c.freeRelater = r
 }
@@ -2650,6 +2716,14 @@ func (r *Relater) isRelatedToEx(originalSource *Type, originalTarget *Type, recu
 		}
 		if reportErrors {
 			r.reportErrorResults(originalSource, originalTarget, originalSource, originalTarget, headMessage)
+		}
+		return TernaryFalse
+	}
+	if originalTarget.flags&TypeFlagsTemplateLiteral != 0 && r.relation != r.c.identityRelation &&
+		r.c.isDefinitelyNotRelatedToTemplateLiteral(originalSource, originalTarget.AsTemplateLiteralType(), r.relation) {
+		if reportErrors {
+			source := r.c.getNormalizedType(originalSource, false /*writing*/)
+			r.reportErrorResults(originalSource, originalTarget, source, originalTarget, headMessage)
 		}
 		return TernaryFalse
 	}
@@ -3237,8 +3311,8 @@ func (r *Relater) resetMaybeStack(maybeStart int, propagatingVarianceFlags Relat
 
 func (r *Relater) getErrorState() errorState {
 	return errorState{
-		errorChain:	r.errorChain,
-		relatedInfo:	r.relatedInfo,
+		errorChain:  r.errorChain,
+		relatedInfo: r.relatedInfo,
 	}
 }
 
@@ -3388,13 +3462,15 @@ func (r *Relater) structuredTypeRelatedToWorker(source *Type, target *Type, repo
 			}
 		case source.flags&TypeFlagsConditional != 0:
 			if source.AsConditionalType().root.isDistributive == target.AsConditionalType().root.isDistributive {
-				result = r.isRelatedTo(source.AsConditionalType().checkType, target.AsConditionalType().checkType, RecursionFlagsBoth, false /*reportErrors*/)
+				s := r.c.getNonDistributedConditionalType(source)
+				t := r.c.getNonDistributedConditionalType(target)
+				result = r.isRelatedTo(s.AsConditionalType().checkType, t.AsConditionalType().checkType, RecursionFlagsBoth, false /*reportErrors*/)
 				if result != TernaryFalse {
-					result &= r.isRelatedTo(source.AsConditionalType().extendsType, target.AsConditionalType().extendsType, RecursionFlagsBoth, false /*reportErrors*/)
+					result &= r.isRelatedTo(s.AsConditionalType().extendsType, t.AsConditionalType().extendsType, RecursionFlagsBoth, false /*reportErrors*/)
 					if result != TernaryFalse {
-						result &= r.isRelatedTo(r.c.getTrueTypeFromConditionalType(source), r.c.getTrueTypeFromConditionalType(target), RecursionFlagsBoth, false /*reportErrors*/)
+						result &= r.isRelatedTo(r.c.getTrueTypeFromConditionalType(s), r.c.getTrueTypeFromConditionalType(t), RecursionFlagsBoth, false /*reportErrors*/)
 						if result != TernaryFalse {
-							result &= r.isRelatedTo(r.c.getFalseTypeFromConditionalType(source), r.c.getFalseTypeFromConditionalType(target), RecursionFlagsBoth, false /*reportErrors*/)
+							result &= r.isRelatedTo(r.c.getFalseTypeFromConditionalType(s), r.c.getFalseTypeFromConditionalType(t), RecursionFlagsBoth, false /*reportErrors*/)
 							if result != TernaryFalse {
 								return result
 							}
@@ -3786,23 +3862,28 @@ func (r *Relater) structuredTypeRelatedToWorker(source *Type, target *Type, repo
 			return TernaryMaybe
 		}
 		if target.flags&TypeFlagsConditional != 0 {
+			// The constituent types of an uninstantiated distributive conditional type reference the distributed
+			// form of the check type parameter. Normalize both sides to their non-distributed form such that the
+			// comparison doesn't depend on whether either side has been instantiated.
+			s := r.c.getNonDistributedConditionalType(source)
+			t := r.c.getNonDistributedConditionalType(target)
 			// Two conditional types 'T1 extends U1 ? X1 : Y1' and 'T2 extends U2 ? X2 : Y2' are related if
 			// one of T1 and T2 is related to the other, U1 and U2 are identical types, X1 is related to X2,
 			// and Y1 is related to Y2.
-			sourceParams := source.AsConditionalType().root.inferTypeParameters
-			sourceExtends := source.AsConditionalType().extendsType
+			sourceParams := s.AsConditionalType().root.inferTypeParameters
+			sourceExtends := s.AsConditionalType().extendsType
 			var mapper *TypeMapper
 			if len(sourceParams) != 0 {
 				// If the source has infer type parameters, we instantiate them in the context of the target
 				ctx := r.c.newInferenceContext(sourceParams, nil /*signature*/, InferenceFlagsNone, r.isRelatedToWorker)
-				r.c.inferTypes(ctx.inferences, target.AsConditionalType().extendsType, sourceExtends, InferencePriorityNoConstraints|InferencePriorityAlwaysStrict, false)
+				r.c.inferTypes(ctx.inferences, t.AsConditionalType().extendsType, sourceExtends, InferencePriorityNoConstraints|InferencePriorityAlwaysStrict, false)
 				sourceExtends = r.c.instantiateType(sourceExtends, ctx.mapper)
 				mapper = ctx.mapper
 			}
-			if r.c.isTypeIdenticalTo(sourceExtends, target.AsConditionalType().extendsType) && (r.isRelatedTo(source.AsConditionalType().checkType, target.AsConditionalType().checkType, RecursionFlagsBoth, false) != 0 || r.isRelatedTo(target.AsConditionalType().checkType, source.AsConditionalType().checkType, RecursionFlagsBoth, false) != 0) {
-				result = r.isRelatedTo(r.c.instantiateType(r.c.getTrueTypeFromConditionalType(source), mapper), r.c.getTrueTypeFromConditionalType(target), RecursionFlagsBoth, reportErrors)
+			if r.c.isTypeIdenticalTo(sourceExtends, t.AsConditionalType().extendsType) && (r.isRelatedTo(s.AsConditionalType().checkType, t.AsConditionalType().checkType, RecursionFlagsBoth, false) != 0 || r.isRelatedTo(t.AsConditionalType().checkType, s.AsConditionalType().checkType, RecursionFlagsBoth, false) != 0) {
+				result = r.isRelatedTo(r.c.instantiateType(r.c.getTrueTypeFromConditionalType(s), mapper), r.c.getTrueTypeFromConditionalType(t), RecursionFlagsBoth, reportErrors)
 				if result != TernaryFalse {
-					result &= r.isRelatedTo(r.c.getFalseTypeFromConditionalType(source), r.c.getFalseTypeFromConditionalType(target), RecursionFlagsBoth, reportErrors)
+					result &= r.isRelatedTo(r.c.getFalseTypeFromConditionalType(s), r.c.getFalseTypeFromConditionalType(t), RecursionFlagsBoth, reportErrors)
 				}
 				if result != TernaryFalse {
 					return result
@@ -4836,7 +4917,7 @@ func (r *Relater) reportRelationError(message *diagnostics.Message, source *Type
 		case constraint != nil && r.c.isTypeAssignableTo(source, constraint):
 			r.reportError(diagnostics.X_0_is_assignable_to_the_constraint_of_type_1_but_1_could_be_instantiated_with_a_different_subtype_of_constraint_2, sourceType, targetType, r.c.TypeToString(constraint))
 		default:
-			r.errorChain = nil	// Only report this error once
+			r.errorChain = nil // Only report this error once
 			r.reportError(diagnostics.X_0_could_be_instantiated_with_an_arbitrary_type_which_could_be_unrelated_to_1, targetType, generalizedSourceType)
 		}
 	}

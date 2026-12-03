@@ -11,10 +11,10 @@ import (
 )
 
 func isDeclarationNameOfEnumOrNamespace(emitContext *printer.EmitContext, node *ast.IdentifierNode) bool {
-	if original := emitContext.MostOriginal(node); original != nil && original.Parent != nil {	//nolint:customlint // MostOriginal yields parse-tree nodes and this helper intentionally inspects parse-tree parents.
-		switch original.Parent.Kind {	//nolint:customlint // MostOriginal yields parse-tree nodes and this helper intentionally inspects parse-tree parents.
+	if original := emitContext.MostOriginal(node); original != nil && original.Parent != nil { //nolint:customlint // MostOriginal yields parse-tree nodes and this helper intentionally inspects parse-tree parents.
+		switch original.Parent.Kind { //nolint:customlint // MostOriginal yields parse-tree nodes and this helper intentionally inspects parse-tree parents.
 		case ast.KindEnumDeclaration, ast.KindModuleDeclaration:
-			return original == original.Parent.Name()	//nolint:customlint // MostOriginal yields parse-tree nodes and this helper intentionally inspects parse-tree parents.
+			return original == original.Parent.Name() //nolint:customlint // MostOriginal yields parse-tree nodes and this helper intentionally inspects parse-tree parents.
 		}
 	}
 	return false
@@ -50,11 +50,11 @@ func rewriteModuleSpecifier(emitContext *printer.EmitContext, node *ast.Expressi
 
 func createEmptyImports(factory *printer.NodeFactory) *ast.Statement {
 	return factory.NewExportDeclaration(
-		nil,	/*modifiers*/
-		false,	/*isTypeOnly*/
+		nil,   /*modifiers*/
+		false, /*isTypeOnly*/
 		factory.NewNamedExports(factory.NewNodeList(nil)),
-		nil,	/*moduleSpecifier*/
-		nil,	/*attributes*/
+		nil, /*moduleSpecifier*/
+		nil, /*attributes*/
 	)
 }
 
@@ -72,7 +72,7 @@ func getExternalModuleNameLiteral(factory *printer.NodeFactory, importNode *ast.
 		if name == nil {
 			name = tryRenameExternalModule(factory, moduleName, sourceFile)
 		}
-		if name == nil {	// !!! propagate token flags (will produce new diffs)
+		if name == nil { // !!! propagate token flags (will produce new diffs)
 			name = factory.NewStringLiteral(moduleName.Text(), ast.TokenFlagsNone)
 		}
 		return name

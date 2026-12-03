@@ -9,10 +9,10 @@ import (
 	"gotest.tools/v3/assert"
 )
 
-func TestArenaBoundsSingleValueRetention(t *testing.T) {	//nolint:paralleltest
+func TestArenaBoundsSingleValueRetention(t *testing.T) { //nolint:paralleltest
 	type value struct {
-		pointer	*int
-		padding	[65528]byte
+		pointer *int
+		padding [65528]byte
 	}
 	runtime.GC()
 	var before runtime.MemStats
@@ -36,8 +36,8 @@ func TestArenaBoundsSingleValueRetention(t *testing.T) {	//nolint:paralleltest
 func TestArenaMixedSingleValuesAndSlices(t *testing.T) {
 	t.Parallel()
 	type value struct {
-		number	int
-		text	*string
+		number int
+		text   *string
 	}
 	var arena core.Arena[value]
 	assert.Assert(t, arena.NewSlice(0) == nil)

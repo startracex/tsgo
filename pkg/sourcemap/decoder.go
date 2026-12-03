@@ -8,12 +8,12 @@ import (
 )
 
 type Mapping struct {
-	GeneratedLine		int
-	GeneratedCharacter	core.UTF16Offset
-	SourceIndex		SourceIndex
-	SourceLine		int
-	SourceCharacter		core.UTF16Offset
-	NameIndex		NameIndex
+	GeneratedLine      int
+	GeneratedCharacter core.UTF16Offset
+	SourceIndex        SourceIndex
+	SourceLine         int
+	SourceCharacter    core.UTF16Offset
+	NameIndex          NameIndex
 }
 
 func (m *Mapping) Equals(other *Mapping) bool {
@@ -32,24 +32,24 @@ func (m *Mapping) IsSourceMapping() bool {
 }
 
 const (
-	MissingSource		SourceIndex		= -1
-	MissingName		NameIndex		= -1
-	MissingLineOrColumn	int			= -1
-	MissingUTF16Column	core.UTF16Offset	= -1
+	MissingSource       SourceIndex      = -1
+	MissingName         NameIndex        = -1
+	MissingLineOrColumn int              = -1
+	MissingUTF16Column  core.UTF16Offset = -1
 )
 
 type MappingsDecoder struct {
-	mappings		string
-	done			bool
-	pos			int
-	generatedLine		int
-	generatedCharacter	core.UTF16Offset
-	sourceIndex		SourceIndex
-	sourceLine		int
-	sourceCharacter		core.UTF16Offset
-	nameIndex		NameIndex
-	error			error
-	mappingArena		core.Arena[Mapping]
+	mappings           string
+	done               bool
+	pos                int
+	generatedLine      int
+	generatedCharacter core.UTF16Offset
+	sourceIndex        SourceIndex
+	sourceLine         int
+	sourceCharacter    core.UTF16Offset
+	nameIndex          NameIndex
+	error              error
+	mappingArena       core.Arena[Mapping]
 }
 
 func DecodeMappings(mappings string) *MappingsDecoder {

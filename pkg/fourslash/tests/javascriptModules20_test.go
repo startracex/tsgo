@@ -24,21 +24,21 @@ mod./**/`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"a",
-					Kind:	new(lsproto.CompletionItemKindField),
+					Label: "a",
+					Kind:  new(lsproto.CompletionItemKindField),
 				},
 				&lsproto.CompletionItem{
-					Label:		"mod",
-					Kind:		new(lsproto.CompletionItemKindText),
-					SortText:	new(string(ls.SortTextJavascriptIdentifiers)),
+					Label:    "mod",
+					Kind:     new(lsproto.CompletionItemKindText),
+					SortText: new(string(ls.SortTextJavascriptIdentifiers)),
 				},
 			},
 		},

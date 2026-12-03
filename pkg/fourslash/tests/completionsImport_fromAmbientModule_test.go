@@ -20,9 +20,9 @@ declare module "m" {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyApplyCodeActionFromCompletion(t, new(""), &fourslash.ApplyCodeActionFromCompletionOptions{
-		Name:		"x",
-		Source:		"m",
-		Description:	"Add import from \"m\"",
+		Name:        "x",
+		Source:      "m",
+		Description: "Add import from \"m\"",
 		NewFileContent: new(`import { x } from "m";
 
 `),

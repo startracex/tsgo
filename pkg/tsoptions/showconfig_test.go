@@ -167,9 +167,9 @@ func TestShowConfigSerialization(t *testing.T) {
 	paths.Set("@/*", []string{"./src/*", "../shared/*"})
 	paths.Set("empty", []string{})
 	check(t, &core.CompilerOptions{
-		Paths:			paths,
-		Plugins:		[]core.PluginImport{{Name: "plugin"}},
-		MaxNodeModuleJsDepth:	new(0),
+		Paths:                paths,
+		Plugins:              []core.PluginImport{{Name: "plugin"}},
+		MaxNodeModuleJsDepth: new(0),
 	})
 }
 

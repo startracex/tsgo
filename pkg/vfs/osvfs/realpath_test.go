@@ -102,7 +102,7 @@ func BenchmarkRealpath(b *testing.B) {
 		deepNative := filepath.FromSlash(normalizedDeepFile.AsString())
 
 		for b.Loop() {
-			filepath.EvalSymlinks(deepNative)	//nolint:errcheck
+			filepath.EvalSymlinks(deepNative) //nolint:errcheck
 		}
 	})
 }

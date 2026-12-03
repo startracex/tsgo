@@ -11,9 +11,9 @@ import (
 )
 
 type progressEvent struct {
-	message	*diagnostics.Message
-	args	[]any
-	finish	bool
+	message *diagnostics.Message
+	args    []any
+	finish  bool
 }
 
 // progressReporter abstracts the LSP transport operations needed by
@@ -51,8 +51,8 @@ func (r *serverProgressReporter) createWorkDoneProgress(token string) {
 
 func (r *serverProgressReporter) sendProgress(token string, value lsproto.WorkDoneProgressBeginOrReportOrEnd) {
 	_ = r.server.sendNotification(lsproto.ProgressInfo, &lsproto.ProgressParams{
-		Token:	lsproto.IntegerOrString{String: &token},
-		Value:	value,
+		Token: lsproto.IntegerOrString{String: &token},
+		Value: value,
 	})
 }
 
@@ -68,9 +68,9 @@ func (r *serverProgressReporter) sendProgress(token string, value lsproto.WorkDo
 // start/finish may block if the internal buffer (64 events) is full,
 // but will bail out if the server's background context is cancelled.
 type projectLoadingProgress struct {
-	reporter	progressReporter
-	ch		chan progressEvent
-	delay		time.Duration	// time to wait before showing progress UI
+	reporter progressReporter
+	ch       chan progressEvent
+	delay    time.Duration // time to wait before showing progress UI
 }
 
 func newProjectLoadingProgress(server *Server, delay time.Duration) *projectLoadingProgress {
@@ -79,9 +79,9 @@ func newProjectLoadingProgress(server *Server, delay time.Duration) *projectLoad
 
 func newProjectLoadingProgressFromReporter(reporter progressReporter, delay time.Duration) *projectLoadingProgress {
 	p := &projectLoadingProgress{
-		reporter:	reporter,
-		ch:		make(chan progressEvent, 64),
-		delay:		delay,
+		reporter: reporter,
+		ch:       make(chan progressEvent, 64),
+		delay:    delay,
 	}
 	go p.run()
 	return p
@@ -109,10 +109,10 @@ func (p *projectLoadingProgress) finish(message *diagnostics.Message, args ...an
 // It owns all mutable state: no external synchronization needed.
 func (p *projectLoadingProgress) run() {
 	var (
-		loading	collections.OrderedMap[string, int]
-		token	string	// current token; empty if no progress active
-		tokenID	int
-		begun	bool	// whether "begin" has been sent for the current token
+		loading collections.OrderedMap[string, int]
+		token   string // current token; empty if no progress active
+		tokenID int
+		begun   bool // whether "begin" has been sent for the current token
 	)
 
 	var delay *time.Timer
@@ -128,7 +128,7 @@ func (p *projectLoadingProgress) run() {
 			delay = nil
 		}
 	}
-	delayFired := false	// true after the delay timer fires
+	delayFired := false // true after the delay timer fires
 
 	for {
 		select {
@@ -202,8 +202,8 @@ func (p *projectLoadingProgress) beginOrReport(token, text string, begun bool) b
 		title := p.reporter.localize(diagnostics.Loading)
 		p.reporter.sendProgress(token, lsproto.WorkDoneProgressBeginOrReportOrEnd{
 			Begin: &lsproto.WorkDoneProgressBegin{
-				Title:		title,
-				Message:	&text,
+				Title:   title,
+				Message: &text,
 			},
 		})
 	} else {

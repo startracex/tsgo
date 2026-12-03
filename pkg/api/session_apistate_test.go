@@ -38,8 +38,8 @@ func TestGetCurrentLanguageServerSnapshotAdoptsChanges(t *testing.T) {
 	const configFileName = "/home/projects/p/tsconfig.json"
 	const fileName = "/home/projects/p/src/index.ts"
 	projectSession, utils := projecttestutil.Setup(map[string]any{
-		configFileName:	`{ "compilerOptions": { "strict": true } }`,
-		fileName:	`export const x = 1;`,
+		configFileName: `{ "compilerOptions": { "strict": true } }`,
+		fileName:       `export const x = 1;`,
 	})
 	defer projectSession.Close()
 
@@ -57,15 +57,15 @@ func TestGetCurrentLanguageServerSnapshotAdoptsChanges(t *testing.T) {
 	assert.Assert(t, projectSession.Snapshot().ProjectCollection.ConfiguredProject(tspath.PathKeyFromCanonical(configFileName)) != nil)
 	assert.NilError(t, utils.FS().WriteFile(fileName, `export const x = 2;`))
 	projectSession.DidChangeWatchedFiles(context.Background(), []*lsproto.FileEvent{{
-		Uri:	DocumentIdentifier{FileName: fileName}.ToURI(projectSession.GetCurrentDirectory()),
-		Type:	lsproto.FileChangeTypeChanged,
+		Uri:  DocumentIdentifier{FileName: fileName}.ToURI(projectSession.GetCurrentDirectory()),
+		Type: lsproto.FileChangeTypeChanged,
 	}})
 	dirty, err := session.handleGetCurrentLanguageServerSnapshot(context.Background(), &GetCurrentLanguageServerSnapshotParams{BaseSnapshot: response.Snapshot})
 	assert.NilError(t, err)
 	assert.Equal(t, projectSession.Snapshot().ProjectCollection.ConfiguredProject(tspath.PathKeyFromCanonical(configFileName)).IsDirty(), true)
 
 	unchanged, err := session.handleGetCurrentLanguageServerSnapshot(context.Background(), &GetCurrentLanguageServerSnapshotParams{
-		BaseSnapshot:	dirty.Snapshot,
+		BaseSnapshot: dirty.Snapshot,
 		Changes: &LanguageServerSnapshotChanges{
 			OpenProjects: []DocumentIdentifier{{FileName: configFileName}},
 		},
@@ -76,7 +76,7 @@ func TestGetCurrentLanguageServerSnapshotAdoptsChanges(t *testing.T) {
 	assert.Equal(t, session.openProjects.Len(), 1)
 
 	removed, err := session.handleGetCurrentLanguageServerSnapshot(context.Background(), &GetCurrentLanguageServerSnapshotParams{
-		BaseSnapshot:	unchanged.Snapshot,
+		BaseSnapshot: unchanged.Snapshot,
 		Changes: &LanguageServerSnapshotChanges{
 			CloseProjects: []DocumentIdentifier{{FileName: configFileName}},
 		},
@@ -138,8 +138,8 @@ func TestGetCurrentLanguageServerSnapshotCloseAndReopenProject(t *testing.T) {
 	assert.NilError(t, err)
 
 	_, err = session.handleGetCurrentLanguageServerSnapshot(ctx, &GetCurrentLanguageServerSnapshotParams{Changes: &LanguageServerSnapshotChanges{
-		CloseProjects:	[]DocumentIdentifier{open},
-		OpenProjects:	[]DocumentIdentifier{open},
+		CloseProjects: []DocumentIdentifier{open},
+		OpenProjects:  []DocumentIdentifier{open},
 	}})
 	assert.NilError(t, err)
 	assert.Equal(t, session.openProjects.Len(), 1)
@@ -157,8 +157,8 @@ func TestGetCurrentLanguageServerSnapshotCloseAndReopenFile(t *testing.T) {
 
 	const fileName = "/home/projects/p/index.ts"
 	projectSession, _ := projecttestutil.Setup(map[string]any{
-		"/home/projects/p/tsconfig.json":	`{}`,
-		fileName:				`export const value = 1;`,
+		"/home/projects/p/tsconfig.json": `{}`,
+		fileName:                         `export const value = 1;`,
 	})
 	defer projectSession.Close()
 	ctx := context.Background()
@@ -171,8 +171,8 @@ func TestGetCurrentLanguageServerSnapshotCloseAndReopenFile(t *testing.T) {
 	assert.NilError(t, err)
 
 	_, err = session.handleGetCurrentLanguageServerSnapshot(ctx, &GetCurrentLanguageServerSnapshotParams{Changes: &LanguageServerSnapshotChanges{
-		CloseFiles:	[]DocumentIdentifier{open},
-		OpenFiles:	[]DocumentIdentifier{open},
+		CloseFiles: []DocumentIdentifier{open},
+		OpenFiles:  []DocumentIdentifier{open},
 	}})
 	assert.NilError(t, err)
 	assert.Equal(t, session.openFiles.Len(), 1)
@@ -219,9 +219,9 @@ func TestGetCurrentLanguageServerSnapshotReportsOpenedFilesInRequestOrder(t *tes
 	const configuredFile = "/home/projects/p/index.ts"
 	const inferredFile = "/home/projects/loose.ts"
 	projectSession, utils := projecttestutil.Setup(map[string]any{
-		"/home/projects/p/tsconfig.json":	`{}`,
-		configuredFile:				`export const configured = 1;`,
-		inferredFile:				`export const inferred = 1;`,
+		"/home/projects/p/tsconfig.json": `{}`,
+		configuredFile:                   `export const configured = 1;`,
+		inferredFile:                     `export const inferred = 1;`,
 	})
 	defer projectSession.Close()
 	session := NewLSPSession(projectSession, nil)
@@ -237,16 +237,16 @@ func TestGetCurrentLanguageServerSnapshotReportsOpenedFilesInRequestOrder(t *tes
 	assert.Equal(t, (*first.Operation.OpenedFiles)[1].Project, configuredProjectID("/home/projects/p/tsconfig.json"))
 	assert.NilError(t, utils.FS().WriteFile(configuredFile, `export const configured = 2;`))
 	projectSession.DidChangeWatchedFiles(context.Background(), []*lsproto.FileEvent{{
-		Uri:	DocumentIdentifier{FileName: configuredFile}.ToURI(projectSession.GetCurrentDirectory()),
-		Type:	lsproto.FileChangeTypeChanged,
+		Uri:  DocumentIdentifier{FileName: configuredFile}.ToURI(projectSession.GetCurrentDirectory()),
+		Type: lsproto.FileChangeTypeChanged,
 	}})
 	dirty, err := session.handleGetCurrentLanguageServerSnapshot(context.Background(), &GetCurrentLanguageServerSnapshotParams{BaseSnapshot: first.Snapshot})
 	assert.NilError(t, err)
 	assert.Equal(t, projectSession.Snapshot().ProjectCollection.ConfiguredProject(tspath.PathKeyFromCanonical("/home/projects/p/tsconfig.json")).IsDirty(), true)
 
 	reopened, err := session.handleGetCurrentLanguageServerSnapshot(context.Background(), &GetCurrentLanguageServerSnapshotParams{
-		BaseSnapshot:	dirty.Snapshot,
-		Changes:	changes,
+		BaseSnapshot: dirty.Snapshot,
+		Changes:      changes,
 	})
 	assert.NilError(t, err)
 	assert.DeepEqual(t, *reopened.Operation.OpenedFiles, *first.Operation.OpenedFiles)
@@ -266,8 +266,8 @@ func TestGetCurrentLanguageServerSnapshotCreatesAndRemovesPrograms(t *testing.T)
 	created, err := session.handleGetCurrentLanguageServerSnapshot(context.Background(), &GetCurrentLanguageServerSnapshotParams{
 		Changes: &LanguageServerSnapshotChanges{
 			CreatePrograms: []*CreateSnapshotProgramParams{{
-				RootFiles:		[]DocumentIdentifier{{FileName: fileName}},
-				CompilerOptions:	core.CompilerOptions{NoLib: core.TSTrue},
+				RootFiles:       []DocumentIdentifier{{FileName: fileName}},
+				CompilerOptions: core.CompilerOptions{NoLib: core.TSTrue},
 			}},
 		},
 	})
@@ -290,8 +290,8 @@ func TestOpenFilePreservesWindowsDriveLetterCase(t *testing.T) {
 
 	const fileName = "D:/repo/index.ts"
 	init, _ := projecttestutil.GetSessionInitOptions(map[string]any{
-		"D:/repo/tsconfig.json":	"{}",
-		fileName:			"export const value = 1;",
+		"D:/repo/tsconfig.json": "{}",
+		fileName:                "export const value = 1;",
 	}, nil, &projecttestutil.TypingsInstallerOptions{})
 	init.Options.CurrentDirectory = "D:/repo"
 	projectSession := project.NewSession(init)
@@ -326,8 +326,8 @@ func TestClosingAPISessionRemovesCreatedLanguageServerPrograms(t *testing.T) {
 	_, err := session.handleGetCurrentLanguageServerSnapshot(context.Background(), &GetCurrentLanguageServerSnapshotParams{
 		Changes: &LanguageServerSnapshotChanges{
 			CreatePrograms: []*CreateSnapshotProgramParams{{
-				RootFiles:		[]DocumentIdentifier{{FileName: fileName}},
-				CompilerOptions:	core.CompilerOptions{NoLib: core.TSTrue},
+				RootFiles:       []DocumentIdentifier{{FileName: fileName}},
+				CompilerOptions: core.CompilerOptions{NoLib: core.TSTrue},
 			}},
 		},
 	})
@@ -349,8 +349,8 @@ func TestLanguageServerProgramOwnershipIsIsolatedByAPISession(t *testing.T) {
 	_, err := owner.handleGetCurrentLanguageServerSnapshot(context.Background(), &GetCurrentLanguageServerSnapshotParams{
 		Changes: &LanguageServerSnapshotChanges{
 			CreatePrograms: []*CreateSnapshotProgramParams{{
-				RootFiles:		[]DocumentIdentifier{{FileName: fileName}},
-				CompilerOptions:	core.CompilerOptions{NoLib: core.TSTrue},
+				RootFiles:       []DocumentIdentifier{{FileName: fileName}},
+				CompilerOptions: core.CompilerOptions{NoLib: core.TSTrue},
 			}},
 		},
 	})
@@ -383,8 +383,8 @@ func TestLanguageServerProgramReconfigurationIsIsolatedByAPISession(t *testing.T
 	created, err := owner.handleGetCurrentLanguageServerSnapshot(context.Background(), &GetCurrentLanguageServerSnapshotParams{
 		Changes: &LanguageServerSnapshotChanges{
 			CreatePrograms: []*CreateSnapshotProgramParams{{
-				RootFiles:		[]DocumentIdentifier{{FileName: fileName}},
-				CompilerOptions:	core.CompilerOptions{NoLib: core.TSTrue},
+				RootFiles:       []DocumentIdentifier{{FileName: fileName}},
+				CompilerOptions: core.CompilerOptions{NoLib: core.TSTrue},
 			}},
 		},
 	})
@@ -396,9 +396,9 @@ func TestLanguageServerProgramReconfigurationIsIsolatedByAPISession(t *testing.T
 	_, err = other.handleGetCurrentLanguageServerSnapshot(context.Background(), &GetCurrentLanguageServerSnapshotParams{
 		Changes: &LanguageServerSnapshotChanges{
 			ReconfigurePrograms: []*ReconfigureSnapshotProgramParams{{
-				Id:			programID,
-				RootFiles:		[]DocumentIdentifier{{FileName: fileName}},
-				CompilerOptions:	core.CompilerOptions{NoLib: core.TSTrue, Strict: core.TSTrue},
+				Id:              programID,
+				RootFiles:       []DocumentIdentifier{{FileName: fileName}},
+				CompilerOptions: core.CompilerOptions{NoLib: core.TSTrue, Strict: core.TSTrue},
 			}},
 		},
 	})
@@ -411,8 +411,8 @@ func TestOpeningProjectOwnedByAnotherAPISessionEnsuresProgram(t *testing.T) {
 	const configFileName = "/home/projects/p/tsconfig.json"
 	const fileName = "/home/projects/p/index.ts"
 	projectSession, utils := projecttestutil.Setup(map[string]any{
-		configFileName:	`{}`,
-		fileName:	`export const value = 1;`,
+		configFileName: `{}`,
+		fileName:       `export const value = 1;`,
 	})
 	defer projectSession.Close()
 	openProject := &LanguageServerSnapshotChanges{
@@ -424,8 +424,8 @@ func TestOpeningProjectOwnedByAnotherAPISessionEnsuresProgram(t *testing.T) {
 	assert.NilError(t, err)
 	assert.NilError(t, utils.FS().WriteFile(fileName, `export const value = 2;`))
 	projectSession.DidChangeWatchedFiles(context.Background(), []*lsproto.FileEvent{{
-		Uri:	DocumentIdentifier{FileName: fileName}.ToURI(projectSession.GetCurrentDirectory()),
-		Type:	lsproto.FileChangeTypeChanged,
+		Uri:  DocumentIdentifier{FileName: fileName}.ToURI(projectSession.GetCurrentDirectory()),
+		Type: lsproto.FileChangeTypeChanged,
 	}})
 	_, err = owner.handleGetCurrentLanguageServerSnapshot(context.Background(), &GetCurrentLanguageServerSnapshotParams{})
 	assert.NilError(t, err)
@@ -472,8 +472,8 @@ func TestGetCurrentLanguageServerSnapshotOpeningLSPFileEnsuresConfiguredProgram(
 	const configFileName = "/home/projects/p/tsconfig.json"
 	const fileName = "/home/projects/p/index.ts"
 	projectSession, _ := projecttestutil.Setup(map[string]any{
-		configFileName:	`{}`,
-		fileName:	`export const value = 1;`,
+		configFileName: `{}`,
+		fileName:       `export const value = 1;`,
 	})
 	defer projectSession.Close()
 	uri := DocumentIdentifier{FileName: fileName}.ToURI(projectSession.GetCurrentDirectory())
@@ -494,7 +494,7 @@ func TestGetCurrentLanguageServerSnapshotOpeningLSPFileEnsuresConfiguredProgram(
 	assert.Equal(t, dirty.Projects[0].Dirty, true)
 
 	ensured, err := session.handleGetCurrentLanguageServerSnapshot(context.Background(), &GetCurrentLanguageServerSnapshotParams{
-		BaseSnapshot:	dirty.Snapshot,
+		BaseSnapshot: dirty.Snapshot,
 		Changes: &LanguageServerSnapshotChanges{
 			OpenFiles: []DocumentIdentifier{{FileName: fileName}},
 		},
@@ -513,11 +513,11 @@ func TestOpenProjectsWithCircularExtendsReportCircularity(t *testing.T) {
 	const first = "/home/projects/p1/tsconfig.json"
 	const second = "/home/projects/p2/tsconfig.json"
 	projectSession, _ := projecttestutil.Setup(map[string]any{
-		first:					`{ "extends": "../shared/base.json" }`,
-		second:					`{ "extends": "../shared/base.json" }`,
-		"/home/projects/shared/base.json":	`{ "extends": "../p2/tsconfig.json" }`,
-		"/home/projects/p1/a.ts":		`export const a = 1;`,
-		"/home/projects/p2/b.ts":		`export const b = 1;`,
+		first:                             `{ "extends": "../shared/base.json" }`,
+		second:                            `{ "extends": "../shared/base.json" }`,
+		"/home/projects/shared/base.json": `{ "extends": "../p2/tsconfig.json" }`,
+		"/home/projects/p1/a.ts":          `export const a = 1;`,
+		"/home/projects/p2/b.ts":          `export const b = 1;`,
 	})
 	defer projectSession.Close()
 	session := NewLSPSession(projectSession, nil)
@@ -534,8 +534,8 @@ func TestOpenProjectsWithCircularExtendsReportCircularity(t *testing.T) {
 	secondProject := session.snapshots[response.Snapshot].snapshot.ProjectCollection.GetProject(configuredProjectID(second))
 	assert.Assert(t, secondProject != nil)
 	diagnostics, err := session.handleGetConfigFileParsingDiagnostics(context.Background(), &GetProjectDiagnosticsParams{
-		Snapshot:	response.Snapshot,
-		Project:	secondProject.Handle(),
+		Snapshot: response.Snapshot,
+		Project:  secondProject.Handle(),
 	})
 	assert.NilError(t, err)
 	codes := make([]int32, 0, len(diagnostics))
@@ -551,8 +551,8 @@ func TestGetCurrentLanguageServerSnapshotCloseProjectRetainsProjectForOpenFile(t
 	const configFileName = "/home/projects/p/tsconfig.json"
 	const fileName = "/home/projects/p/index.ts"
 	projectSession, _ := projecttestutil.Setup(map[string]any{
-		configFileName:	`{}`,
-		fileName:	`export const value = 1;`,
+		configFileName: `{}`,
+		fileName:       `export const value = 1;`,
 	})
 	defer projectSession.Close()
 	ctx := context.Background()
@@ -560,8 +560,8 @@ func TestGetCurrentLanguageServerSnapshotCloseProjectRetainsProjectForOpenFile(t
 	defer session.Close()
 	cfg := DocumentIdentifier{FileName: configFileName}
 	_, err := session.handleGetCurrentLanguageServerSnapshot(ctx, &GetCurrentLanguageServerSnapshotParams{Changes: &LanguageServerSnapshotChanges{
-		OpenProjects:	[]DocumentIdentifier{cfg},
-		OpenFiles:	[]DocumentIdentifier{{FileName: fileName}},
+		OpenProjects: []DocumentIdentifier{cfg},
+		OpenFiles:    []DocumentIdentifier{{FileName: fileName}},
 	}})
 	assert.NilError(t, err)
 

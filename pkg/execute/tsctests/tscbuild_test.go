@@ -30,12 +30,12 @@ import (
 
 type cancellingBuildFS struct {
 	vfs.FS
-	cancel				context.CancelFunc
-	cancelPath			tspath.RootedFilePath
-	once				sync.Once
-	cancelled			atomic.Bool
-	configReads			atomic.Int64
-	postCancelDirectoryReads	atomic.Int64
+	cancel                   context.CancelFunc
+	cancelPath               tspath.RootedFilePath
+	once                     sync.Once
+	cancelled                atomic.Bool
+	configReads              atomic.Int64
+	postCancelDirectoryReads atomic.Int64
 }
 
 func (f *cancellingBuildFS) ReadFile(path tspath.RootedFilePath) (string, bool) {
@@ -61,7 +61,7 @@ func (f *cancellingBuildFS) DirectoryExists(path tspath.RootedDirectoryPath) boo
 
 type cancellingBuildSystem struct {
 	*TestSys
-	fs	vfs.FS
+	fs vfs.FS
 }
 
 func (s *cancellingBuildSystem) FS() vfs.FS {
@@ -71,8 +71,8 @@ func (s *cancellingBuildSystem) FS() vfs.FS {
 func TestBuildCancellationAcrossReferencesAndRetry(t *testing.T) {
 	t.Parallel()
 	for _, test := range []struct {
-		cancelPath	tspath.RootedFilePath
-		configReads	int64
+		cancelPath  tspath.RootedFilePath
+		configReads int64
 	}{
 		{"", 0},
 		{"/home/src/workspaces/project/tsconfig.json", 1},
@@ -84,13 +84,13 @@ func TestBuildCancellationAcrossReferencesAndRetry(t *testing.T) {
 				t.Parallel()
 				sys := newTestSys(&tscInput{
 					files: FileMap{
-						"/home/src/workspaces/project/tsconfig.json":		`{"files":[],"references":[{"path":"./middle"}]}`,
-						"/home/src/workspaces/project/middle/tsconfig.json":	`{"compilerOptions":{"composite":true},"references":[{"path":"../leaf"}]}`,
-						"/home/src/workspaces/project/middle/b.ts":		`import { a } from "../leaf/a"; export const b = a;`,
-						"/home/src/workspaces/project/leaf/tsconfig.json":	`{"compilerOptions":{"composite":true}}`,
-						"/home/src/workspaces/project/leaf/a.ts":		`export const a = 1;`,
+						"/home/src/workspaces/project/tsconfig.json":        `{"files":[],"references":[{"path":"./middle"}]}`,
+						"/home/src/workspaces/project/middle/tsconfig.json": `{"compilerOptions":{"composite":true},"references":[{"path":"../leaf"}]}`,
+						"/home/src/workspaces/project/middle/b.ts":          `import { a } from "../leaf/a"; export const b = a;`,
+						"/home/src/workspaces/project/leaf/tsconfig.json":   `{"compilerOptions":{"composite":true}}`,
+						"/home/src/workspaces/project/leaf/a.ts":            `export const a = 1;`,
 					},
-					commandLineArgs:	[]string{"--build", "--extendedDiagnostics"},
+					commandLineArgs: []string{"--build", "--extendedDiagnostics"},
 				}, false)
 				ctx, cancel := context.WithCancel(t.Context())
 				defer cancel()
@@ -104,9 +104,9 @@ func TestBuildCancellationAcrossReferencesAndRetry(t *testing.T) {
 					args = append(args, "--singleThreaded")
 				}
 				orchestrator := build.NewOrchestrator(build.Options{
-					Sys:		wrapped,
-					Command:	tsoptions.ParseBuildCommandLine(args, wrapped.FS(), sys.GetCurrentDirectory()),
-					Testing:	sys,
+					Sys:     wrapped,
+					Command: tsoptions.ParseBuildCommandLine(args, wrapped.FS(), sys.GetCurrentDirectory()),
+					Testing: sys,
 				})
 				result := orchestrator.Build(ctx, "")
 				assert.Equal(t, result.Result.Status, tsc.ExitStatusCancelled)
@@ -131,11 +131,11 @@ func TestBuildCancellationAcrossReferencesAndRetry(t *testing.T) {
 
 type cancellingBuildStatusFS struct {
 	vfs.FS
-	cancel		context.CancelFunc
-	phase		string
-	sourceStats	int
-	sourceReads	int
-	timestamps	int
+	cancel      context.CancelFunc
+	phase       string
+	sourceStats int
+	sourceReads int
+	timestamps  int
 }
 
 func (f *cancellingBuildStatusFS) Stat(path tspath.RootedPath) vfs.FileInfo {
@@ -172,10 +172,10 @@ func TestBuildStatusStopsOnCancellation(t *testing.T) {
 			t.Parallel()
 			sys := newTestSys(&tscInput{
 				files: FileMap{
-					"/home/src/workspaces/project/tsconfig.json":	`{"compilerOptions":{"composite":true,"noCheck":true,"noLib":true},"files":["a.ts","b.ts","globals.d.ts"]}`,
-					"/home/src/workspaces/project/a.ts":		`export const a = 1;`,
-					"/home/src/workspaces/project/b.ts":		`export const b = 2;`,
-					"/home/src/workspaces/project/globals.d.ts":	tscDefaultLibContent,
+					"/home/src/workspaces/project/tsconfig.json": `{"compilerOptions":{"composite":true,"noCheck":true,"noLib":true},"files":["a.ts","b.ts","globals.d.ts"]}`,
+					"/home/src/workspaces/project/a.ts":          `export const a = 1;`,
+					"/home/src/workspaces/project/b.ts":          `export const b = 2;`,
+					"/home/src/workspaces/project/globals.d.ts":  tscDefaultLibContent,
 				},
 			}, false)
 			args := []string{"--build", "--singleThreaded", "--verbose", "--extendedDiagnostics"}
@@ -212,10 +212,10 @@ func TestBuildCommandLine(t *testing.T) {
 					"%s": true
 				}
 			}`, optionName)),
-			"/home/src/workspaces/project/a.ts":	`export const a = 10;const aLocal = 10;`,
-			"/home/src/workspaces/project/b.ts":	`export const b = 10;const bLocal = 10;`,
-			"/home/src/workspaces/project/c.ts":	`import { a } from "./a";export const c = a;`,
-			"/home/src/workspaces/project/d.ts":	`import { b } from "./b";export const d = b;`,
+			"/home/src/workspaces/project/a.ts": `export const a = 10;const aLocal = 10;`,
+			"/home/src/workspaces/project/b.ts": `export const b = 10;const bLocal = 10;`,
+			"/home/src/workspaces/project/c.ts": `import { a } from "./a";export const c = a;`,
+			"/home/src/workspaces/project/d.ts": `import { b } from "./b";export const d = b;`,
 		}
 	}
 	getBuildCommandLineEmitDeclarationOnlyMap := func(options []string) FileMap {
@@ -227,102 +227,102 @@ func TestBuildCommandLine(t *testing.T) {
 			{
 				"compilerOptions": { %s }
 			}`, compilerOptionsStr)),
-			"/home/src/workspaces/solution/project1/src/a.ts":	`export const a = 10;const aLocal = 10;`,
-			"/home/src/workspaces/solution/project1/src/b.ts":	`export const b = 10;const bLocal = 10;`,
-			"/home/src/workspaces/solution/project1/src/c.ts":	`import { a } from "./a";export const c = a;`,
-			"/home/src/workspaces/solution/project1/src/d.ts":	`import { b } from "./b";export const d = b;`,
+			"/home/src/workspaces/solution/project1/src/a.ts": `export const a = 10;const aLocal = 10;`,
+			"/home/src/workspaces/solution/project1/src/b.ts": `export const b = 10;const bLocal = 10;`,
+			"/home/src/workspaces/solution/project1/src/c.ts": `import { a } from "./a";export const c = a;`,
+			"/home/src/workspaces/solution/project1/src/d.ts": `import { b } from "./b";export const d = b;`,
 			"/home/src/workspaces/solution/project2/src/tsconfig.json": stringtestutil.Dedent(fmt.Sprintf(`
 			{
 				"compilerOptions": { %s },
 				"references": [{ "path": "../../project1/src" }]
 			}`, compilerOptionsStr)),
-			"/home/src/workspaces/solution/project2/src/e.ts":	`export const e = 10;`,
-			"/home/src/workspaces/solution/project2/src/f.ts":	`import { a } from "../../project1/src/a"; export const f = a;`,
-			"/home/src/workspaces/solution/project2/src/g.ts":	`import { b } from "../../project1/src/b"; export const g = b;`,
+			"/home/src/workspaces/solution/project2/src/e.ts": `export const e = 10;`,
+			"/home/src/workspaces/solution/project2/src/f.ts": `import { a } from "../../project1/src/a"; export const f = a;`,
+			"/home/src/workspaces/solution/project2/src/g.ts": `import { b } from "../../project1/src/b"; export const g = b;`,
 		}
 	}
 	getBuildCommandLineEmitDeclarationOnlyTestCases := func(options []string, suffix string) []*tscInput {
 		return []*tscInput{
 			{
-				subScenario:		"emitDeclarationOnly on commandline" + suffix,
-				files:			getBuildCommandLineEmitDeclarationOnlyMap(options),
-				cwd:			"/home/src/workspaces/solution",
-				commandLineArgs:	[]string{"--b", "project2/src", "--verbose", "--emitDeclarationOnly"},
+				subScenario:     "emitDeclarationOnly on commandline" + suffix,
+				files:           getBuildCommandLineEmitDeclarationOnlyMap(options),
+				cwd:             "/home/src/workspaces/solution",
+				commandLineArgs: []string{"--b", "project2/src", "--verbose", "--emitDeclarationOnly"},
 				edits: []*tscEdit{
 					noChange,
 					{
-						caption:	"local change",
+						caption: "local change",
 						edit: func(sys *TestSys) {
 							sys.appendFile("/home/src/workspaces/solution/project1/src/a.ts", "const aa = 10;")
 						},
 					},
 					{
-						caption:	"non local change",
+						caption: "non local change",
 						edit: func(sys *TestSys) {
 							sys.appendFile("/home/src/workspaces/solution/project1/src/a.ts", "export const aaa = 10;")
 						},
 					},
 					{
-						caption:		"emit js files",
-						commandLineArgs:	[]string{"--b", "project2/src", "--verbose"},
+						caption:         "emit js files",
+						commandLineArgs: []string{"--b", "project2/src", "--verbose"},
 					},
 					noChange,
 					{
-						caption:	"js emit with change without emitDeclarationOnly",
+						caption: "js emit with change without emitDeclarationOnly",
 						edit: func(sys *TestSys) {
 							sys.appendFile("/home/src/workspaces/solution/project1/src/b.ts", "const alocal = 10;")
 						},
-						commandLineArgs:	[]string{"--b", "project2/src", "--verbose"},
+						commandLineArgs: []string{"--b", "project2/src", "--verbose"},
 					},
 					{
-						caption:	"local change",
+						caption: "local change",
 						edit: func(sys *TestSys) {
 							sys.appendFile("/home/src/workspaces/solution/project1/src/b.ts", "const aaaa = 10;")
 						},
 					},
 					{
-						caption:	"non local change",
+						caption: "non local change",
 						edit: func(sys *TestSys) {
 							sys.appendFile("/home/src/workspaces/solution/project1/src/b.ts", "export const aaaaa = 10;")
 						},
 					},
 					{
-						caption:	"js emit with change without emitDeclarationOnly",
+						caption: "js emit with change without emitDeclarationOnly",
 						edit: func(sys *TestSys) {
 							sys.appendFile("/home/src/workspaces/solution/project1/src/b.ts", "export const a2 = 10;")
 						},
-						commandLineArgs:	[]string{"--b", "project2/src", "--verbose"},
+						commandLineArgs: []string{"--b", "project2/src", "--verbose"},
 					},
 				},
 			},
 			{
-				subScenario:		"emitDeclarationOnly false on commandline" + suffix,
-				files:			getBuildCommandLineEmitDeclarationOnlyMap(slices.Concat(options, []string{"emitDeclarationOnly"})),
-				cwd:			"/home/src/workspaces/solution",
-				commandLineArgs:	[]string{"--b", "project2/src", "--verbose"},
+				subScenario:     "emitDeclarationOnly false on commandline" + suffix,
+				files:           getBuildCommandLineEmitDeclarationOnlyMap(slices.Concat(options, []string{"emitDeclarationOnly"})),
+				cwd:             "/home/src/workspaces/solution",
+				commandLineArgs: []string{"--b", "project2/src", "--verbose"},
 				edits: []*tscEdit{
 					noChange,
 					{
-						caption:	"change",
+						caption: "change",
 						edit: func(sys *TestSys) {
 							sys.appendFile("/home/src/workspaces/solution/project1/src/a.ts", "const aa = 10;")
 						},
 					},
 					{
-						caption:		"emit js files",
-						commandLineArgs:	[]string{"--b", "project2/src", "--verbose", "--emitDeclarationOnly", "false"},
+						caption:         "emit js files",
+						commandLineArgs: []string{"--b", "project2/src", "--verbose", "--emitDeclarationOnly", "false"},
 					},
 					noChange,
 					{
-						caption:		"no change run with js emit",
-						commandLineArgs:	[]string{"--b", "project2/src", "--verbose", "--emitDeclarationOnly", "false"},
+						caption:         "no change run with js emit",
+						commandLineArgs: []string{"--b", "project2/src", "--verbose", "--emitDeclarationOnly", "false"},
 					},
 					{
-						caption:	"js emit with change",
+						caption: "js emit with change",
 						edit: func(sys *TestSys) {
 							sys.appendFile("/home/src/workspaces/solution/project1/src/b.ts", "const blocal = 10;")
 						},
-						commandLineArgs:	[]string{"--b", "project2/src", "--verbose", "--emitDeclarationOnly", "false"},
+						commandLineArgs: []string{"--b", "project2/src", "--verbose", "--emitDeclarationOnly", "false"},
 					},
 				},
 			},
@@ -331,7 +331,7 @@ func TestBuildCommandLine(t *testing.T) {
 	testCases := slices.Concat(
 		[]*tscInput{
 			{
-				subScenario:	"included tsconfig json can be imported as json input",
+				subScenario: "included tsconfig json can be imported as json input",
 				files: FileMap{
 					"/home/src/workspaces/project/index.ts": `import tsconfig from "./tsconfig.json" with { type: "json" };
 declare global {
@@ -353,122 +353,122 @@ console.log(tsconfig);`,
 						"include": ["index.ts", "tsconfig.json"]
 					}`),
 				},
-				commandLineArgs:	[]string{"--build"},
+				commandLineArgs: []string{"--build"},
 			},
 			{
-				subScenario:		"help",
-				files:			FileMap{},
-				commandLineArgs:	[]string{"--build", "--help"},
+				subScenario:     "help",
+				files:           FileMap{},
+				commandLineArgs: []string{"--build", "--help"},
 			},
 			{
-				subScenario:		"locale",
-				files:			FileMap{},
-				commandLineArgs:	[]string{"--build", "--help", "--locale", "en"},
+				subScenario:     "locale",
+				files:           FileMap{},
+				commandLineArgs: []string{"--build", "--help", "--locale", "en"},
 			},
 			{
-				subScenario:		"bad locale",
-				files:			FileMap{},
-				commandLineArgs:	[]string{"--build", "--help", "--locale", "whoops"},
+				subScenario:     "bad locale",
+				files:           FileMap{},
+				commandLineArgs: []string{"--build", "--help", "--locale", "whoops"},
 			},
 			{
-				subScenario:		"different options",
-				files:			getBuildCommandLineDifferentOptionsMap("composite"),
-				commandLineArgs:	[]string{"--build", "--verbose"},
+				subScenario:     "different options",
+				files:           getBuildCommandLineDifferentOptionsMap("composite"),
+				commandLineArgs: []string{"--build", "--verbose"},
 				edits: []*tscEdit{
 					{
-						caption:		"with sourceMap",
-						commandLineArgs:	[]string{"--build", "--verbose", "--sourceMap"},
+						caption:         "with sourceMap",
+						commandLineArgs: []string{"--build", "--verbose", "--sourceMap"},
 					},
 					{
 						caption: "should re-emit only js so they dont contain sourcemap",
 					},
 					{
-						caption:		"with declaration should not emit anything",
-						commandLineArgs:	[]string{"--build", "--verbose", "--declaration"},
+						caption:         "with declaration should not emit anything",
+						commandLineArgs: []string{"--build", "--verbose", "--declaration"},
 					},
 					noChange,
 					{
-						caption:		"with declaration and declarationMap",
-						commandLineArgs:	[]string{"--build", "--verbose", "--declaration", "--declarationMap"},
+						caption:         "with declaration and declarationMap",
+						commandLineArgs: []string{"--build", "--verbose", "--declaration", "--declarationMap"},
 					},
 					{
 						caption: "should re-emit only dts so they dont contain sourcemap",
 					},
 					{
-						caption:		"with emitDeclarationOnly should not emit anything",
-						commandLineArgs:	[]string{"--build", "--verbose", "--emitDeclarationOnly"},
+						caption:         "with emitDeclarationOnly should not emit anything",
+						commandLineArgs: []string{"--build", "--verbose", "--emitDeclarationOnly"},
 					},
 					noChange,
 					{
-						caption:	"local change",
+						caption: "local change",
 						edit: func(sys *TestSys) {
 							sys.replaceFileText("/home/src/workspaces/project/a.ts", "Local = 1", "Local = 10")
 						},
 					},
 					{
-						caption:		"with declaration should not emit anything",
-						commandLineArgs:	[]string{"--build", "--verbose", "--declaration"},
+						caption:         "with declaration should not emit anything",
+						commandLineArgs: []string{"--build", "--verbose", "--declaration"},
 					},
 					{
-						caption:		"with inlineSourceMap",
-						commandLineArgs:	[]string{"--build", "--verbose", "--inlineSourceMap"},
+						caption:         "with inlineSourceMap",
+						commandLineArgs: []string{"--build", "--verbose", "--inlineSourceMap"},
 					},
 					{
-						caption:		"with sourceMap",
-						commandLineArgs:	[]string{"--build", "--verbose", "--sourceMap"},
+						caption:         "with sourceMap",
+						commandLineArgs: []string{"--build", "--verbose", "--sourceMap"},
 					},
 				},
 			},
 			{
-				subScenario:		"different options with incremental",
-				files:			getBuildCommandLineDifferentOptionsMap("incremental"),
-				commandLineArgs:	[]string{"--build", "--verbose"},
+				subScenario:     "different options with incremental",
+				files:           getBuildCommandLineDifferentOptionsMap("incremental"),
+				commandLineArgs: []string{"--build", "--verbose"},
 				edits: []*tscEdit{
 					{
-						caption:		"with sourceMap",
-						commandLineArgs:	[]string{"--build", "--verbose", "--sourceMap"},
+						caption:         "with sourceMap",
+						commandLineArgs: []string{"--build", "--verbose", "--sourceMap"},
 					},
 					{
 						caption: "should re-emit only js so they dont contain sourcemap",
 					},
 					{
-						caption:		"with declaration, emit Dts and should not emit js",
-						commandLineArgs:	[]string{"--build", "--verbose", "--declaration"},
+						caption:         "with declaration, emit Dts and should not emit js",
+						commandLineArgs: []string{"--build", "--verbose", "--declaration"},
 					},
 					{
-						caption:		"with declaration and declarationMap",
-						commandLineArgs:	[]string{"--build", "--verbose", "--declaration", "--declarationMap"},
+						caption:         "with declaration and declarationMap",
+						commandLineArgs: []string{"--build", "--verbose", "--declaration", "--declarationMap"},
 					},
 					noChange,
 					{
-						caption:	"local change",
+						caption: "local change",
 						edit: func(sys *TestSys) {
 							sys.replaceFileText("/home/src/workspaces/project/a.ts", "Local = 1", "Local = 10")
 						},
 					},
 					{
-						caption:		"with declaration and declarationMap",
-						commandLineArgs:	[]string{"--build", "--verbose", "--declaration", "--declarationMap"},
+						caption:         "with declaration and declarationMap",
+						commandLineArgs: []string{"--build", "--verbose", "--declaration", "--declarationMap"},
 					},
 					noChange,
 					{
-						caption:		"with inlineSourceMap",
-						commandLineArgs:	[]string{"--build", "--verbose", "--inlineSourceMap"},
+						caption:         "with inlineSourceMap",
+						commandLineArgs: []string{"--build", "--verbose", "--inlineSourceMap"},
 					},
 					{
-						caption:		"with sourceMap",
-						commandLineArgs:	[]string{"--build", "--verbose", "--sourceMap"},
+						caption:         "with sourceMap",
+						commandLineArgs: []string{"--build", "--verbose", "--sourceMap"},
 					},
 					{
 						caption: "emit js files",
 					},
 					{
-						caption:		"with declaration and declarationMap",
-						commandLineArgs:	[]string{"--build", "--verbose", "--declaration", "--declarationMap"},
+						caption:         "with declaration and declarationMap",
+						commandLineArgs: []string{"--build", "--verbose", "--declaration", "--declarationMap"},
 					},
 					{
-						caption:		"with declaration and declarationMap, should not re-emit",
-						commandLineArgs:	[]string{"--build", "--verbose", "--declaration", "--declarationMap"},
+						caption:         "with declaration and declarationMap, should not re-emit",
+						commandLineArgs: []string{"--build", "--verbose", "--declaration", "--declarationMap"},
 					},
 				},
 			},
@@ -487,7 +487,7 @@ func TestBuildContentMapperIdentity(t *testing.T) {
 	t.Parallel()
 	testCases := []*tscInput{
 		{
-			subScenario:	"content mapper identity change forces rebuild",
+			subScenario: "content mapper identity change forces rebuild",
 			files: FileMap{
 				"/home/src/workspaces/project/tsconfig.json": stringtestutil.Dedent(`
 				{
@@ -498,8 +498,8 @@ func TestBuildContentMapperIdentity(t *testing.T) {
 						{ "package": "vue-ts-mapper", "extensions": [".vue"] }
 					]
 				}`),
-				"/home/src/workspaces/project/index.ts":	`export const local = 1;`,
-				"/home/src/workspaces/project/app.vue":		`export const app = 1;`,
+				"/home/src/workspaces/project/index.ts": `export const local = 1;`,
+				"/home/src/workspaces/project/app.vue":  `export const app = 1;`,
 				"/home/src/workspaces/project/node_modules/vue-ts-mapper/package.json": stringtestutil.Dedent(`
 				{
 					"name": "vue-ts-mapper",
@@ -507,11 +507,11 @@ func TestBuildContentMapperIdentity(t *testing.T) {
 					"typescript": { "contentMapper": { "exec": ["verbatim-mapper"] } }
 				}`),
 			},
-			commandLineArgs:	[]string{"--build", "--verbose", "--runExternalCode"},
+			commandLineArgs: []string{"--build", "--verbose", "--runExternalCode"},
 			edits: []*tscEdit{
 				noChange,
 				{
-					caption:	"upgrade the content mapper package to a new version",
+					caption: "upgrade the content mapper package to a new version",
 					edit: func(sys *TestSys) {
 						sys.replaceFileText(
 							"/home/src/workspaces/project/node_modules/vue-ts-mapper/package.json",
@@ -534,7 +534,7 @@ func TestBuildContentMapperOptionDiagnostics(t *testing.T) {
 	// Verify that mapper option diagnostics are represented by the standard build
 	// info errors flag and are reported again when that flag triggers a rebuild.
 	(&tscInput{
-		subScenario:	"rebuild to report mapper option diagnostics",
+		subScenario: "rebuild to report mapper option diagnostics",
 		files: FileMap{
 			"/home/src/workspaces/project/tsconfig.json": stringtestutil.Dedent(`
 			{
@@ -547,11 +547,11 @@ func TestBuildContentMapperOptionDiagnostics(t *testing.T) {
 					}
 				]
 			}`),
-			"/home/src/workspaces/project/app.vue":					`export const value = 1;`,
-			"/home/src/workspaces/project/node_modules/mapper/package.json":	contentmappertest.PackageJSON(contentmappertest.VerbatimMapper),
+			"/home/src/workspaces/project/app.vue":                          `export const value = 1;`,
+			"/home/src/workspaces/project/node_modules/mapper/package.json": contentmappertest.PackageJSON(contentmappertest.VerbatimMapper),
 		},
-		commandLineArgs:	[]string{"--build", "--verbose", "--runExternalCode", "--pretty", "false"},
-		edits:			[]*tscEdit{noChange},
+		commandLineArgs: []string{"--build", "--verbose", "--runExternalCode", "--pretty", "false"},
+		edits:           []*tscEdit{noChange},
 	}).run(t, "contentMapperOptionDiagnostics")
 }
 
@@ -559,35 +559,35 @@ func TestBuildClean(t *testing.T) {
 	t.Parallel()
 	testCases := []*tscInput{
 		{
-			subScenario:	"file name and output name clashing",
+			subScenario: "file name and output name clashing",
 			files: FileMap{
-				"/home/src/workspaces/solution/index.js":	"",
-				"/home/src/workspaces/solution/bar.ts":		"",
+				"/home/src/workspaces/solution/index.js": "",
+				"/home/src/workspaces/solution/bar.ts":   "",
 				"/home/src/workspaces/solution/tsconfig.json": stringtestutil.Dedent(`
 				{
 					"compilerOptions": { "allowJs": true }
 				}`),
 			},
-			cwd:			"/home/src/workspaces/solution",
-			commandLineArgs:	[]string{"--b", "--clean"},
+			cwd:             "/home/src/workspaces/solution",
+			commandLineArgs: []string{"--b", "--clean"},
 		},
 		{
-			subScenario:	"tsx with dts emit",
+			subScenario: "tsx with dts emit",
 			files: FileMap{
-				"/home/src/workspaces/solution/project/src/main.tsx":	"export const x = 10;",
+				"/home/src/workspaces/solution/project/src/main.tsx": "export const x = 10;",
 				"/home/src/workspaces/solution/project/tsconfig.json": stringtestutil.Dedent(`
 				{
 					"compilerOptions": { "declaration": true },
 					"include": ["src/**/*.tsx", "src/**/*.ts"]
 				}`),
 			},
-			cwd:			"/home/src/workspaces/solution",
-			commandLineArgs:	[]string{"--b", "project", "-v", "--explainFiles"},
+			cwd:             "/home/src/workspaces/solution",
+			commandLineArgs: []string{"--b", "project", "-v", "--explainFiles"},
 			edits: []*tscEdit{
 				noChange,
 				{
-					caption:		"clean build",
-					commandLineArgs:	[]string{"-b", "project", "--clean"},
+					caption:         "clean build",
+					commandLineArgs: []string{"-b", "project", "--clean"},
 				},
 			},
 		},
@@ -602,7 +602,7 @@ func TestBuildConfigFileErrors(t *testing.T) {
 	t.Parallel()
 	testCases := []*tscInput{
 		{
-			subScenario:	"when tsconfig extends the missing file",
+			subScenario: "when tsconfig extends the missing file",
 			files: FileMap{
 				"/home/src/workspaces/project/tsconfig.first.json": stringtestutil.Dedent(`
 					{
@@ -629,10 +629,10 @@ func TestBuildConfigFileErrors(t *testing.T) {
 						]
 					}`),
 			},
-			commandLineArgs:	[]string{"--b"},
+			commandLineArgs: []string{"--b"},
 		},
 		{
-			subScenario:	"reports invalid project reference fields",
+			subScenario: "reports invalid project reference fields",
 			files: FileMap{
 				"/home/src/workspaces/project/tsconfig.json": stringtestutil.Dedent(`
 					{
@@ -648,7 +648,7 @@ func TestBuildConfigFileErrors(t *testing.T) {
 							{ "path": "./valid", "circular": true }
 						]
 					}`),
-				"/home/src/workspaces/project/index.ts":	"export const x = 10;",
+				"/home/src/workspaces/project/index.ts": "export const x = 10;",
 				"/home/src/workspaces/project/utils/tsconfig.json": stringtestutil.Dedent(`
 					{
 						"compilerOptions": {
@@ -656,7 +656,7 @@ func TestBuildConfigFileErrors(t *testing.T) {
 						},
 						"files": ["index.ts"]
 					}`),
-				"/home/src/workspaces/project/utils/index.ts":	"export const y = 10;",
+				"/home/src/workspaces/project/utils/index.ts": "export const y = 10;",
 				"/home/src/workspaces/project/valid/tsconfig.json": stringtestutil.Dedent(`
 					{
 						"compilerOptions": {
@@ -664,15 +664,15 @@ func TestBuildConfigFileErrors(t *testing.T) {
 						},
 						"files": ["index.ts"]
 					}`),
-				"/home/src/workspaces/project/valid/index.ts":	"export const z = 10;",
+				"/home/src/workspaces/project/valid/index.ts": "export const z = 10;",
 			},
-			commandLineArgs:	[]string{"--b", "--dry"},
+			commandLineArgs: []string{"--b", "--dry"},
 		},
 		{
-			subScenario:	"reports syntax errors in config file",
+			subScenario: "reports syntax errors in config file",
 			files: FileMap{
-				"/home/src/workspaces/project/a.ts":	"export function foo() { }",
-				"/home/src/workspaces/project/b.ts":	"export function bar() { }",
+				"/home/src/workspaces/project/a.ts": "export function foo() { }",
+				"/home/src/workspaces/project/b.ts": "export function bar() { }",
 				"/home/src/workspaces/project/tsconfig.json": stringtestutil.Dedent(`
 					{
 						"compilerOptions": {
@@ -684,23 +684,23 @@ func TestBuildConfigFileErrors(t *testing.T) {
 						]
 					}`),
 			},
-			commandLineArgs:	[]string{"--b"},
+			commandLineArgs: []string{"--b"},
 			edits: []*tscEdit{
 				{
-					caption:	"reports syntax errors after change to config file",
+					caption: "reports syntax errors after change to config file",
 					edit: func(sys *TestSys) {
 						sys.replaceFileText("/home/src/workspaces/project/tsconfig.json", ",", `, "declaration": true`)
 					},
 				},
 				{
-					caption:	"reports syntax errors after change to ts file",
+					caption: "reports syntax errors after change to ts file",
 					edit: func(sys *TestSys) {
 						sys.appendFile("/home/src/workspaces/project/a.ts", "export function fooBar() { }")
 					},
 				},
 				noChange,
 				{
-					caption:	"builds after fixing config file errors",
+					caption: "builds after fixing config file errors",
 					edit: func(sys *TestSys) {
 						sys.writeFileNoError("/home/src/workspaces/project/tsconfig.json", stringtestutil.Dedent(`
 							{
@@ -717,15 +717,15 @@ func TestBuildConfigFileErrors(t *testing.T) {
 			},
 		},
 		{
-			subScenario:		"missing config file",
-			files:			FileMap{},
-			commandLineArgs:	[]string{"--b", "bogus.json"},
+			subScenario:     "missing config file",
+			files:           FileMap{},
+			commandLineArgs: []string{"--b", "bogus.json"},
 		},
 		{
-			subScenario:	"reports syntax errors in config file",
+			subScenario: "reports syntax errors in config file",
 			files: FileMap{
-				"/home/src/workspaces/project/a.ts":	"export function foo() { }",
-				"/home/src/workspaces/project/b.ts":	"export function bar() { }",
+				"/home/src/workspaces/project/a.ts": "export function foo() { }",
+				"/home/src/workspaces/project/b.ts": "export function bar() { }",
 				"/home/src/workspaces/project/tsconfig.json": stringtestutil.Dedent(`
 					{
 						"compilerOptions": {
@@ -737,28 +737,28 @@ func TestBuildConfigFileErrors(t *testing.T) {
 						]
 					}`),
 			},
-			commandLineArgs:	[]string{"--b", "-w"},
+			commandLineArgs: []string{"--b", "-w"},
 			edits: []*tscEdit{
 				{
-					caption:	"reports syntax errors after change to config file",
+					caption: "reports syntax errors after change to config file",
 					edit: func(sys *TestSys) {
 						sys.replaceFileText("/home/src/workspaces/project/tsconfig.json", ",", `, "declaration": true`)
 					},
 				},
 				{
-					caption:	"reports syntax errors after change to ts file",
+					caption: "reports syntax errors after change to ts file",
 					edit: func(sys *TestSys) {
 						sys.appendFile("/home/src/workspaces/project/a.ts", "export function fooBar() { }")
 					},
 				},
 				{
-					caption:	"reports error when there is no change to tsconfig file",
+					caption: "reports error when there is no change to tsconfig file",
 					edit: func(sys *TestSys) {
 						sys.replaceFileText("/home/src/workspaces/project/tsconfig.json", "", "")
 					},
 				},
 				{
-					caption:	"builds after fixing config file errors",
+					caption: "builds after fixing config file errors",
 					edit: func(sys *TestSys) {
 						sys.writeFileNoError("/home/src/workspaces/project/tsconfig.json", stringtestutil.Dedent(`
 							{
@@ -912,14 +912,14 @@ func TestBuildDemoProject(t *testing.T) {
 	}
 	testCases := []*tscInput{
 		{
-			subScenario:		"in master branch with everything setup correctly and reports no error",
-			files:			getBuildDemoFileMap(nil),
-			cwd:			"/user/username/projects/demo",
-			commandLineArgs:	[]string{"--b", "--verbose"},
-			edits:			noChangeOnlyEdit,
+			subScenario:     "in master branch with everything setup correctly and reports no error",
+			files:           getBuildDemoFileMap(nil),
+			cwd:             "/user/username/projects/demo",
+			commandLineArgs: []string{"--b", "--verbose"},
+			edits:           noChangeOnlyEdit,
 		},
 		{
-			subScenario:	"in circular branch reports the error about it by stopping build",
+			subScenario: "in circular branch reports the error about it by stopping build",
 			files: getBuildDemoFileMap(func(files FileMap) {
 				files["/user/username/projects/demo/core/tsconfig.json"] = stringtestutil.Dedent(`
 					{
@@ -936,21 +936,21 @@ func TestBuildDemoProject(t *testing.T) {
 					}
 				`)
 			}),
-			cwd:			"/user/username/projects/demo",
-			commandLineArgs:	[]string{"--b", "--verbose"},
+			cwd:             "/user/username/projects/demo",
+			commandLineArgs: []string{"--b", "--verbose"},
 		},
 		{
 			// !!! sheetal - this has missing errors from strada about files not in rootDir (3)
-			subScenario:	"in bad-ref branch reports the error about files not in rootDir at the import location",
+			subScenario: "in bad-ref branch reports the error about files not in rootDir at the import location",
 			files: getBuildDemoFileMap(func(files FileMap) {
 				files["/user/username/projects/demo/core/utilities.ts"] = `import * as A from '../animals'
 ` + files["/user/username/projects/demo/core/utilities.ts"].(string)
 			}),
-			cwd:			"/user/username/projects/demo",
-			commandLineArgs:	[]string{"--b", "--verbose"},
+			cwd:             "/user/username/projects/demo",
+			commandLineArgs: []string{"--b", "--verbose"},
 		},
 		{
-			subScenario:	"in circular is set in the reference",
+			subScenario: "in circular is set in the reference",
 			files: getBuildDemoFileMap(func(files FileMap) {
 				files["/user/username/projects/demo/a/tsconfig.json"] = stringtestutil.Dedent(`
 				{
@@ -1003,11 +1003,11 @@ func TestBuildDemoProject(t *testing.T) {
 					],
 				}`)
 			}),
-			cwd:			"/user/username/projects/demo",
-			commandLineArgs:	[]string{"--b", "--verbose"},
+			cwd:             "/user/username/projects/demo",
+			commandLineArgs: []string{"--b", "--verbose"},
 		},
 		{
-			subScenario:	"updates with circular reference",
+			subScenario: "updates with circular reference",
 			files: getBuildDemoFileMap(func(files FileMap) {
 				files["/user/username/projects/demo/core/tsconfig.json"] = stringtestutil.Dedent(`
 					{
@@ -1024,11 +1024,11 @@ func TestBuildDemoProject(t *testing.T) {
 					}
 				`)
 			}),
-			cwd:			"/user/username/projects/demo",
-			commandLineArgs:	[]string{"--b", "-w", "--verbose"},
+			cwd:             "/user/username/projects/demo",
+			commandLineArgs: []string{"--b", "-w", "--verbose"},
 			edits: []*tscEdit{
 				{
-					caption:	"Fix error",
+					caption: "Fix error",
 					edit: func(sys *TestSys) {
 						sys.writeFileNoError("/user/username/projects/demo/core/tsconfig.json", stringtestutil.Dedent(`
 							{
@@ -1045,16 +1045,16 @@ func TestBuildDemoProject(t *testing.T) {
 		},
 		{
 			// !!! sheetal - this has missing errors from strada about files not in rootDir (3)
-			subScenario:	"updates with bad reference",
+			subScenario: "updates with bad reference",
 			files: getBuildDemoFileMap(func(files FileMap) {
 				files["/user/username/projects/demo/core/utilities.ts"] = `import * as A from '../animals'
 ` + files["/user/username/projects/demo/core/utilities.ts"].(string)
 			}),
-			cwd:			"/user/username/projects/demo",
-			commandLineArgs:	[]string{"--b", "-w", "--verbose"},
+			cwd:             "/user/username/projects/demo",
+			commandLineArgs: []string{"--b", "-w", "--verbose"},
 			edits: []*tscEdit{
 				{
-					caption:	"Prepend a line",
+					caption: "Prepend a line",
 					edit: func(sys *TestSys) {
 						sys.prependFile("/user/username/projects/demo/core/utilities.ts", "\n")
 					},
@@ -1131,12 +1131,12 @@ func TestBuildEmitDeclarationOnly(t *testing.T) {
 	}
 	getBuildEmitDeclarationOnlyTestCase := func(declarationMap bool) *tscInput {
 		return &tscInput{
-			subScenario:		`only dts output in circular import project with emitDeclarationOnly` + core.IfElse(declarationMap, " and declarationMap", ""),
-			files:			getBuildEmitDeclarationOnlyImportFileMap(declarationMap, true),
-			commandLineArgs:	[]string{"--b", "--verbose"},
+			subScenario:     `only dts output in circular import project with emitDeclarationOnly` + core.IfElse(declarationMap, " and declarationMap", ""),
+			files:           getBuildEmitDeclarationOnlyImportFileMap(declarationMap, true),
+			commandLineArgs: []string{"--b", "--verbose"},
 			edits: []*tscEdit{
 				{
-					caption:	"incremental-declaration-changes",
+					caption: "incremental-declaration-changes",
 					edit: func(sys *TestSys) {
 						sys.replaceFileText("/home/src/workspaces/project/src/a.ts", "b: B;", "b: B; foo: any;")
 					},
@@ -1148,12 +1148,12 @@ func TestBuildEmitDeclarationOnly(t *testing.T) {
 		getBuildEmitDeclarationOnlyTestCase(false),
 		getBuildEmitDeclarationOnlyTestCase(true),
 		{
-			subScenario:		`only dts output in non circular imports project with emitDeclarationOnly`,
-			files:			getBuildEmitDeclarationOnlyImportFileMap(true, false),
-			commandLineArgs:	[]string{"--b", "--verbose"},
+			subScenario:     `only dts output in non circular imports project with emitDeclarationOnly`,
+			files:           getBuildEmitDeclarationOnlyImportFileMap(true, false),
+			commandLineArgs: []string{"--b", "--verbose"},
 			edits: []*tscEdit{
 				{
-					caption:	"incremental-declaration-doesnt-change",
+					caption: "incremental-declaration-doesnt-change",
 					edit: func(sys *TestSys) {
 						sys.replaceFileText(
 							"/home/src/workspaces/project/src/a.ts",
@@ -1165,7 +1165,7 @@ func TestBuildEmitDeclarationOnly(t *testing.T) {
 					},
 				},
 				{
-					caption:	"incremental-declaration-changes",
+					caption: "incremental-declaration-changes",
 					edit: func(sys *TestSys) {
 						sys.replaceFileText("/home/src/workspaces/project/src/a.ts", "b: B;", "b: B; foo: any;")
 					},
@@ -1183,7 +1183,7 @@ func TestBuildExactOptionalPropertyTypes(t *testing.T) {
 	t.Parallel()
 	for _, exactOptionalPropertyTypes := range []bool{false, true} {
 		test := &tscInput{
-			subScenario:	fmt.Sprintf("declaration emit when exactOptionalPropertyTypes changes from %t to %t", exactOptionalPropertyTypes, !exactOptionalPropertyTypes),
+			subScenario: fmt.Sprintf("declaration emit when exactOptionalPropertyTypes changes from %t to %t", exactOptionalPropertyTypes, !exactOptionalPropertyTypes),
 			files: FileMap{
 				"/home/src/workspaces/project/producer/tsconfig.json": stringtestutil.Dedent(fmt.Sprintf(`
 					{
@@ -1219,10 +1219,10 @@ func TestBuildExactOptionalPropertyTypes(t *testing.T) {
 					import { result } from "../producer";
 					export const value: typeof result = { value: undefined };`),
 			},
-			commandLineArgs:	[]string{"--build", "consumer", "--verbose"},
+			commandLineArgs: []string{"--build", "consumer", "--verbose"},
 			edits: []*tscEdit{
 				{
-					caption:	"toggle exactOptionalPropertyTypes without changing source files",
+					caption: "toggle exactOptionalPropertyTypes without changing source files",
 					edit: func(sys *TestSys) {
 						sys.replaceFileText(
 							"/home/src/workspaces/project/producer/tsconfig.json",
@@ -1233,8 +1233,8 @@ func TestBuildExactOptionalPropertyTypes(t *testing.T) {
 				},
 				noChange,
 				{
-					caption:		"force rebuild with the same compiler options",
-					commandLineArgs:	[]string{"--build", "consumer", "--verbose", "--force"},
+					caption:         "force rebuild with the same compiler options",
+					commandLineArgs: []string{"--build", "consumer", "--verbose", "--force"},
 				},
 				noChange,
 			},
@@ -1244,12 +1244,12 @@ func TestBuildExactOptionalPropertyTypes(t *testing.T) {
 }
 
 type compilerOptionChangeTest struct {
-	option	string
-	name	string
-	values	[2]any
-	options	map[string]any
-	files	FileMap
-	roots	[]string
+	option  string
+	name    string
+	values  [2]any
+	options map[string]any
+	files   FileMap
+	roots   []string
 }
 
 func TestBuildOptionChangeShapeSignature(t *testing.T) {
@@ -1260,8 +1260,8 @@ func TestBuildOptionChangeShapeSignature(t *testing.T) {
 			args = []string{"--build", "--verbose"}
 		}
 		test := &tscInput{
-			subScenario:	"source edit after changing stripInternal " + core.IfElse(build, "build", "incremental"),
-			cwd:		"/home/src/workspaces/project",
+			subScenario: "source edit after changing stripInternal " + core.IfElse(build, "build", "incremental"),
+			cwd:         "/home/src/workspaces/project",
 			files: FileMap{
 				"/home/src/workspaces/project/tsconfig.json": `{
 					"compilerOptions": {
@@ -1271,20 +1271,20 @@ func TestBuildOptionChangeShapeSignature(t *testing.T) {
 					},
 					"files": ["a.ts", "b.ts"]
 				}`,
-				"/home/src/workspaces/project/a.ts":	"export class Result {\n    /** @internal */\n    value = \"\";\n}\n",
-				"/home/src/workspaces/project/b.ts":	"import { Result } from './a';\nexport const forwarded = new Result().value;\n",
+				"/home/src/workspaces/project/a.ts": "export class Result {\n    /** @internal */\n    value = \"\";\n}\n",
+				"/home/src/workspaces/project/b.ts": "import { Result } from './a';\nexport const forwarded = new Result().value;\n",
 			},
-			commandLineArgs:	args,
+			commandLineArgs: args,
 			edits: []*tscEdit{
 				{
-					caption:	"disable stripInternal without changing source files",
+					caption: "disable stripInternal without changing source files",
 					edit: func(sys *TestSys) {
 						sys.replaceFileText("/home/src/workspaces/project/tsconfig.json", `"stripInternal": true`, `"stripInternal": false`)
 					},
 				},
 				noChange,
 				{
-					caption:	"restore the original declaration shape with a source edit",
+					caption: "restore the original declaration shape with a source edit",
 					edit: func(sys *TestSys) {
 						sys.replaceFileText("/home/src/workspaces/project/a.ts", "    /** @internal */\n    value = \"\";\n", "")
 					},
@@ -1326,9 +1326,9 @@ func testCompilerOptionChanges(t *testing.T, tests []compilerOptionChangeTest) {
 				}
 				config := func(value any) string {
 					options := map[string]any{
-						"strict":	true, "target": "es2020", "module": "esnext", "moduleResolution": "bundler",
-						"composite":	true, "declaration": true, "emitDeclarationOnly": true,
-						"lib":	[]string{"es2020"}, "rootDir": ".", "outDir": "dist",
+						"strict": true, "target": "es2020", "module": "esnext", "moduleResolution": "bundler",
+						"composite": true, "declaration": true, "emitDeclarationOnly": true,
+						"lib": []string{"es2020"}, "rootDir": ".", "outDir": "dist",
 					}
 					maps.Copy(options, test.options)
 					if value == nil {
@@ -1347,22 +1347,22 @@ func testCompilerOptionChanges(t *testing.T, tests []compilerOptionChangeTest) {
 					args = []string{"--build", "producer", "--verbose"}
 				}
 				input := &tscInput{
-					subScenario:		fmt.Sprintf("%s %s direction %d", name, mode, direction),
-					cwd:			project,
-					files:			files,
-					commandLineArgs:	args,
+					subScenario:     fmt.Sprintf("%s %s direction %d", name, mode, direction),
+					cwd:             project,
+					files:           files,
+					commandLineArgs: args,
 					edits: []*tscEdit{
 						noChange,
 						{
-							caption:	"change " + test.option + " without changing source files",
+							caption: "change " + test.option + " without changing source files",
 							edit: func(sys *TestSys) {
 								sys.writeFileNoError(configPath, config(test.values[1-direction]))
 							},
 						},
 						noChange,
 						{
-							caption:		"force rebuild with the same compiler options",
-							commandLineArgs:	[]string{"--build", "producer", "--verbose", "--force"},
+							caption:         "force rebuild with the same compiler options",
+							commandLineArgs: []string{"--build", "producer", "--verbose", "--force"},
 						},
 						noChange,
 					},
@@ -1380,9 +1380,9 @@ func TestBuildModuleDetectionOptionChanges(t *testing.T) {
 		{option: "moduleDetection", name: "moduleDetection comment", values: [2]any{"legacy", "force"}, files: FileMap{"index.ts": "// A file with no statements.\n"}},
 		{option: "moduleDetection", name: "moduleDetection ambient module", values: [2]any{"legacy", "force"}, files: FileMap{"index.ts": "declare module 'input' { export const value: number; }\n"}},
 		{
-			option:	"moduleDetection", name: "moduleDetection CommonJS", values: [2]any{"legacy", "force"},
-			options:	map[string]any{"allowJs": true, "emitDeclarationOnly": false},
-			files:		FileMap{"index.js": "exports.value = 1;\n"},
+			option: "moduleDetection", name: "moduleDetection CommonJS", values: [2]any{"legacy", "force"},
+			options: map[string]any{"allowJs": true, "emitDeclarationOnly": false},
+			files:   FileMap{"index.js": "exports.value = 1;\n"},
 		},
 	}
 	testCompilerOptionChanges(t, tests)
@@ -1398,9 +1398,9 @@ func TestBuildTypeCheckingOptionChanges(t *testing.T) {
 		{option: "strict", name: "strict overridden", values: [2]any{false, true}, files: nullable, options: map[string]any{"strictNullChecks": true}},
 		{option: "noUncheckedIndexedAccess", values: [2]any{false, true}, files: FileMap{"index.ts": "declare const input: { [key: string]: number };\nexport const result = input.value;\n"}},
 		{
-			option:	"strictBindCallApply", values: [2]any{false, true},
+			option: "strictBindCallApply", values: [2]any{false, true},
 			files: FileMap{
-				"index.ts":	"declare function input(value: string): number;\nexport const result = input.bind(null, 'hello');\n",
+				"index.ts": "declare function input(value: string): number;\nexport const result = input.bind(null, 'hello');\n",
 				getTestLibPathFor("es2020"): tscDefaultLibContent + stringtestutil.Dedent(`
 					interface Function { bind(thisArg: any, ...args: any[]): any; }
 					interface CallableFunction {
@@ -1409,9 +1409,9 @@ func TestBuildTypeCheckingOptionChanges(t *testing.T) {
 			},
 		},
 		{
-			option:	"strictBuiltinIteratorReturn", values: [2]any{false, true},
+			option: "strictBuiltinIteratorReturn", values: [2]any{false, true},
 			files: FileMap{
-				"index.ts":	"export const result = new Set<string>().values().next().value;\n",
+				"index.ts": "export const result = new Set<string>().values().next().value;\n",
 				getTestLibPathFor("es2020"): tscDefaultLibContent + stringtestutil.Dedent(`
 					type BuiltinIteratorReturn = intrinsic;
 					interface Set<T> {
@@ -1424,7 +1424,7 @@ func TestBuildTypeCheckingOptionChanges(t *testing.T) {
 		{option: "noImplicitAny", values: [2]any{false, true}, files: FileMap{"index.ts": "export function result() { let value; value = 1; return value; }\n"}},
 		{option: "noImplicitThis", values: [2]any{false, true}, files: FileMap{"index.ts": "export const result = { value: 1, get() { return this.value; } };\n"}},
 		{
-			option:	"strictFunctionTypes", values: [2]any{false, true},
+			option: "strictFunctionTypes", values: [2]any{false, true},
 			files: FileMap{"index.ts": stringtestutil.Dedent(`
 				interface Animal { name: string; }
 				interface Dog extends Animal { bark(): void; }
@@ -1434,9 +1434,9 @@ func TestBuildTypeCheckingOptionChanges(t *testing.T) {
 				export const result = infer(animal, dog);`)},
 		},
 		{
-			option:	"strictNullChecks", name: "decorator nullability", values: [2]any{false, true},
-			options:	map[string]any{"strictPropertyInitialization": false, "emitDeclarationOnly": false, "experimentalDecorators": true, "emitDecoratorMetadata": true},
-			files:		FileMap{"index.ts": "declare function decorate(value: any): any;\n@decorate\nexport class Result { constructor(value: string | null) {} }\n"},
+			option: "strictNullChecks", name: "decorator nullability", values: [2]any{false, true},
+			options: map[string]any{"strictPropertyInitialization": false, "emitDeclarationOnly": false, "experimentalDecorators": true, "emitDecoratorMetadata": true},
+			files:   FileMap{"index.ts": "declare function decorate(value: any): any;\n@decorate\nexport class Result { constructor(value: string | null) {} }\n"},
 		},
 	})
 }
@@ -1445,12 +1445,12 @@ func TestBuildModuleSuffixesOptionChanges(t *testing.T) {
 	t.Parallel()
 	testCompilerOptionChanges(t, []compilerOptionChangeTest{
 		{
-			option:	"moduleSuffixes", values: [2]any{[]string{"", ".native"}, []string{".native", ""}},
+			option: "moduleSuffixes", values: [2]any{[]string{"", ".native"}, []string{".native", ""}},
 			files: FileMap{
-				"index.ts":		"import { make } from './factory';\nexport const result = make();\n",
-				"factory.ts":		"import { Value } from './input';\nexport function make() { return new Value(); }\n",
-				"input.ts":		"export class Value { private field = 1; }\n",
-				"input.native.ts":	"export class Value { private field = 2; }\n",
+				"index.ts":        "import { make } from './factory';\nexport const result = make();\n",
+				"factory.ts":      "import { Value } from './input';\nexport function make() { return new Value(); }\n",
+				"input.ts":        "export class Value { private field = 1; }\n",
+				"input.native.ts": "export class Value { private field = 2; }\n",
 			},
 		},
 	})
@@ -1460,8 +1460,8 @@ func TestBuildTargetOptionDiagnostics(t *testing.T) {
 	t.Parallel()
 	testCompilerOptionChanges(t, []compilerOptionChangeTest{
 		{
-			option:	"target", values: [2]any{"es2015", "es2020"},
-			files:	FileMap{"index.ts": "export const result = 1n;\n"},
+			option: "target", values: [2]any{"es2015", "es2020"},
+			files: FileMap{"index.ts": "export const result = 1n;\n"},
 		},
 	})
 }
@@ -1470,15 +1470,15 @@ func TestBuildModuleOptionDiagnostics(t *testing.T) {
 	t.Parallel()
 	testCompilerOptionChanges(t, []compilerOptionChangeTest{
 		{
-			option:	"module", name: "module top-level await", values: [2]any{"esnext", "commonjs"},
-			files:	FileMap{"index.ts": "export const result = await 1;\n"},
+			option: "module", name: "module top-level await", values: [2]any{"esnext", "commonjs"},
+			files: FileMap{"index.ts": "export const result = await 1;\n"},
 		},
 		{
-			option:	"module", name: "module import attributes", values: [2]any{"esnext", "commonjs"},
-			roots:	[]string{"index.ts", "data.json"},
+			option: "module", name: "module import attributes", values: [2]any{"esnext", "commonjs"},
+			roots: []string{"index.ts", "data.json"},
 			files: FileMap{
-				"index.ts":	"import value from './data.json' with { type: 'json' };\nexport { value };\n",
-				"data.json":	`{"value":1}`,
+				"index.ts":  "import value from './data.json' with { type: 'json' };\nexport { value };\n",
+				"data.json": `{"value":1}`,
 			},
 		},
 	})
@@ -1488,11 +1488,11 @@ func TestBuildImportHelpersOptionDiagnostics(t *testing.T) {
 	t.Parallel()
 	testCompilerOptionChanges(t, []compilerOptionChangeTest{
 		{
-			option:	"importHelpers", values: [2]any{false, true},
-			options:	map[string]any{"target": "es2015", "emitDeclarationOnly": false},
+			option: "importHelpers", values: [2]any{false, true},
+			options: map[string]any{"target": "es2015", "emitDeclarationOnly": false},
 			files: FileMap{
-				"index.ts":			"export async function result() { return 1; }\n",
-				getTestLibPathFor("es2020"):	tscDefaultLibContent + "\ninterface Promise<T> { then<U>(callback: (value: T) => U): Promise<U>; }\n",
+				"index.ts":                  "export async function result() { return 1; }\n",
+				getTestLibPathFor("es2020"): tscDefaultLibContent + "\ninterface Promise<T> { then<U>(callback: (value: T) => U): Promise<U>; }\n",
 			},
 		},
 	})
@@ -1502,8 +1502,8 @@ func TestBuildReactNamespaceOptionDiagnostics(t *testing.T) {
 	t.Parallel()
 	testCompilerOptionChanges(t, []compilerOptionChangeTest{
 		{
-			option:	"reactNamespace", values: [2]any{"React", "Other"},
-			options:	map[string]any{"jsx": "react"},
+			option: "reactNamespace", values: [2]any{"React", "Other"},
+			options: map[string]any{"jsx": "react"},
 			files: FileMap{"index.tsx": stringtestutil.Dedent(`
 				declare namespace React {
 					function createElement(...args: any[]): any;
@@ -1518,15 +1518,15 @@ func TestBuildPreserveConstEnumsOptionDiagnostics(t *testing.T) {
 	t.Parallel()
 	testCompilerOptionChanges(t, []compilerOptionChangeTest{
 		{
-			option:	"preserveConstEnums", name: "preserveConstEnums namespace order", values: [2]any{false, true},
-			files:	FileMap{"index.ts": "export namespace Value { export const enum Field { One } }\nexport class Value {}\n"},
+			option: "preserveConstEnums", name: "preserveConstEnums namespace order", values: [2]any{false, true},
+			files: FileMap{"index.ts": "export namespace Value { export const enum Field { One } }\nexport class Value {}\n"},
 		},
 		{
-			option:	"preserveConstEnums", name: "preserveConstEnums namespace merge", values: [2]any{false, true},
-			options:	map[string]any{"moduleDetection": "legacy"},
+			option: "preserveConstEnums", name: "preserveConstEnums namespace merge", values: [2]any{false, true},
+			options: map[string]any{"moduleDetection": "legacy"},
 			files: FileMap{
-				"index.ts":	"namespace Value { export const enum Field { One } }\n",
-				"other.ts":	"class Value {}\n",
+				"index.ts": "namespace Value { export const enum Field { One } }\n",
+				"other.ts": "class Value {}\n",
 			},
 		},
 	})
@@ -1536,23 +1536,23 @@ func TestBuildLibOrderOptionChanges(t *testing.T) {
 	t.Parallel()
 	testCompilerOptionChanges(t, []compilerOptionChangeTest{
 		{
-			option:	"lib", values: [2]any{[]string{"es5", "es2015.symbol"}, []string{"es2015.symbol", "es5"}},
-			options:	map[string]any{"libReplacement": true},
-			roots:		[]string{"index.ts"},
+			option: "lib", values: [2]any{[]string{"es5", "es2015.symbol"}, []string{"es2015.symbol", "es5"}},
+			options: map[string]any{"libReplacement": true},
+			roots:   []string{"index.ts"},
 			files: FileMap{
-				"index.ts":	"export const result = input();\n",
-				"node_modules/@typescript/lib-es5/package.json":	`{"name":"@typescript/lib-es5","types":"index.d.ts"}`,
-				"node_modules/@typescript/lib-es5/index.d.ts":		tscDefaultLibContent + "\ndeclare function input(): 'first';\n",
-				"node_modules/@typescript/lib-es2015/package.json":	`{"name":"@typescript/lib-es2015"}`,
-				"node_modules/@typescript/lib-es2015/symbol.d.ts":	"/// <reference no-default-lib=\"true\" />\ndeclare function input(): 'second';\n",
+				"index.ts": "export const result = input();\n",
+				"node_modules/@typescript/lib-es5/package.json":    `{"name":"@typescript/lib-es5","types":"index.d.ts"}`,
+				"node_modules/@typescript/lib-es5/index.d.ts":      tscDefaultLibContent + "\ndeclare function input(): 'first';\n",
+				"node_modules/@typescript/lib-es2015/package.json": `{"name":"@typescript/lib-es2015"}`,
+				"node_modules/@typescript/lib-es2015/symbol.d.ts":  "/// <reference no-default-lib=\"true\" />\ndeclare function input(): 'second';\n",
 			},
 		},
 		{
-			option:	"lib", name: "bundled lib order", values: [2]any{[]string{"es5", "es2015.symbol"}, []string{"es2015.symbol", "es5"}},
+			option: "lib", name: "bundled lib order", values: [2]any{[]string{"es5", "es2015.symbol"}, []string{"es2015.symbol", "es5"}},
 			files: FileMap{
-				"index.ts":				"export const result = input();\n",
-				getTestLibPathFor("es5"):		tscDefaultLibContent + "\ndeclare function input(): 'first';\n",
-				getTestLibPathFor("es2015.symbol"):	"/// <reference no-default-lib=\"true\" />\ndeclare function input(): 'second';\n",
+				"index.ts":                         "export const result = input();\n",
+				getTestLibPathFor("es5"):           tscDefaultLibContent + "\ndeclare function input(): 'first';\n",
+				getTestLibPathFor("es2015.symbol"): "/// <reference no-default-lib=\"true\" />\ndeclare function input(): 'second';\n",
 			},
 		},
 	})
@@ -1562,12 +1562,12 @@ func TestBuildNoLibOptionChanges(t *testing.T) {
 	t.Parallel()
 	testCompilerOptionChanges(t, []compilerOptionChangeTest{
 		{
-			option:	"noLib", values: [2]any{false, true},
-			options:	map[string]any{"lib": nil},
+			option: "noLib", values: [2]any{false, true},
+			options: map[string]any{"lib": nil},
 			files: FileMap{
-				"index.ts":				"export const result = input();\n",
-				"globals.d.ts":				"interface Boolean {} interface Function {} interface CallableFunction {} interface NewableFunction {} interface IArguments {} interface Number {} interface Object {} interface RegExp {} interface String {} interface Array<T> {} interface ReadonlyArray<T> {}\n",
-				getTestLibPathFor("es2020.full"):	tscDefaultLibContent + "\ndeclare function input(): 'library';\n",
+				"index.ts":                       "export const result = input();\n",
+				"globals.d.ts":                   "interface Boolean {} interface Function {} interface CallableFunction {} interface NewableFunction {} interface IArguments {} interface Number {} interface Object {} interface RegExp {} interface String {} interface Array<T> {} interface ReadonlyArray<T> {}\n",
+				getTestLibPathFor("es2020.full"): tscDefaultLibContent + "\ndeclare function input(): 'library';\n",
 			},
 		},
 	})
@@ -1578,52 +1578,52 @@ func TestBuildEmitOptionChanges(t *testing.T) {
 	testCompilerOptionChanges(t, []compilerOptionChangeTest{
 		{option: "isolatedDeclarations", values: [2]any{false, true}, files: FileMap{"index.ts": "export const result = 1 + 2;\n"}},
 		{
-			option:	"jsxFactory", values: [2]any{"A.create", "B.create"}, options: map[string]any{"jsx": "react"},
+			option: "jsxFactory", values: [2]any{"A.create", "B.create"}, options: map[string]any{"jsx": "react"},
 			files: FileMap{"index.tsx": stringtestutil.Dedent(`
 				declare namespace A { function create(...args: any[]): any; namespace JSX { interface Element { a: string; } interface IntrinsicElements { div: {}; } } }
 				declare namespace B { function create(...args: any[]): any; namespace JSX { interface Element { b: number; } interface IntrinsicElements { div: {}; } } }
 				export const result = <div />;`)},
 		},
 		{
-			option:	"jsxFragmentFactory", values: [2]any{"A.Fragment", "B.Fragment"},
-			options:	map[string]any{"jsx": "react", "jsxFactory": "A.create", "emitDeclarationOnly": false},
+			option: "jsxFragmentFactory", values: [2]any{"A.Fragment", "B.Fragment"},
+			options: map[string]any{"jsx": "react", "jsxFactory": "A.create", "emitDeclarationOnly": false},
 			files: FileMap{"index.tsx": stringtestutil.Dedent(`
 				declare namespace A { function create(...args: any[]): any; const Fragment: any; namespace JSX { interface Element {} interface IntrinsicElements { div: {}; } } }
 				declare namespace B { const Fragment: any; }
 				export const result = <><div /></>;`)},
 		},
 		{
-			option:	"isolatedModules", values: [2]any{false, true}, options: map[string]any{"emitDeclarationOnly": false},
-			files:	FileMap{"index.ts": "const enum Value { Result = 1 }\nexport const result = Value.Result;\n"},
+			option: "isolatedModules", values: [2]any{false, true}, options: map[string]any{"emitDeclarationOnly": false},
+			files: FileMap{"index.ts": "const enum Value { Result = 1 }\nexport const result = Value.Result;\n"},
 		},
 		{
-			option:	"isolatedModules", name: "isolatedModules preserveConstEnums", values: [2]any{false, true},
-			options:	map[string]any{"emitDeclarationOnly": false, "preserveConstEnums": true},
-			files:		FileMap{"index.ts": "const enum Value { Result = 1 }\nexport const result = Value.Result;\n"},
+			option: "isolatedModules", name: "isolatedModules preserveConstEnums", values: [2]any{false, true},
+			options: map[string]any{"emitDeclarationOnly": false, "preserveConstEnums": true},
+			files:   FileMap{"index.ts": "const enum Value { Result = 1 }\nexport const result = Value.Result;\n"},
 		},
 		{
-			option:	"rewriteRelativeImportExtensions", values: [2]any{false, true},
-			options:	map[string]any{"emitDeclarationOnly": false, "allowImportingTsExtensions": true},
-			files:		FileMap{"index.ts": "export { result } from './other.ts';\n", "other.ts": "export const result = 1;\n"},
+			option: "rewriteRelativeImportExtensions", values: [2]any{false, true},
+			options: map[string]any{"emitDeclarationOnly": false, "allowImportingTsExtensions": true},
+			files:   FileMap{"index.ts": "export { result } from './other.ts';\n", "other.ts": "export const result = 1;\n"},
 		},
 		{
-			option:	"rewriteRelativeImportExtensions", name: "rewriteRelativeImportExtensions inferred imports", values: [2]any{false, true},
+			option: "rewriteRelativeImportExtensions", name: "rewriteRelativeImportExtensions inferred imports", values: [2]any{false, true},
 			files: FileMap{
-				"package.json":	`{"type":"module"}`,
-				"index.ts":	"import { make } from './factory.js';\nexport const result = make();\n",
-				"factory.ts":	"import { Thing } from './thing.js';\nexport function make() { return new Thing(); }\n",
-				"thing.ts":	"export class Thing { private field = 1; }\n",
+				"package.json": `{"type":"module"}`,
+				"index.ts":     "import { make } from './factory.js';\nexport const result = make();\n",
+				"factory.ts":   "import { Thing } from './thing.js';\nexport function make() { return new Thing(); }\n",
+				"thing.ts":     "export class Thing { private field = 1; }\n",
 			},
-			options:	map[string]any{"module": "nodenext", "moduleResolution": "nodenext"},
+			options: map[string]any{"module": "nodenext", "moduleResolution": "nodenext"},
 		},
 		{
-			option:	"allowImportingTsExtensions", values: [2]any{false, true},
-			options:	map[string]any{"module": "nodenext", "moduleResolution": "nodenext"},
+			option: "allowImportingTsExtensions", values: [2]any{false, true},
+			options: map[string]any{"module": "nodenext", "moduleResolution": "nodenext"},
 			files: FileMap{
-				"package.json":	`{"type":"module"}`,
-				"index.ts":	"import { make } from './factory.js';\nexport const result = make();\n",
-				"factory.ts":	"import { Thing } from './thing.js';\nexport function make() { return new Thing(); }\n",
-				"thing.ts":	"export class Thing { private field = 1; }\n",
+				"package.json": `{"type":"module"}`,
+				"index.ts":     "import { make } from './factory.js';\nexport const result = make();\n",
+				"factory.ts":   "import { Thing } from './thing.js';\nexport function make() { return new Thing(); }\n",
+				"thing.ts":     "export class Thing { private field = 1; }\n",
 			},
 		},
 	})
@@ -1633,97 +1633,97 @@ func TestBuildResolutionOptionChanges(t *testing.T) {
 	t.Parallel()
 	tests := []compilerOptionChangeTest{
 		{
-			option:	"paths", values: [2]any{map[string][]string{"short": {"../external/thing.ts"}}, map[string][]string{"renamed": {"../external/thing.ts"}}},
-			options:	map[string]any{"rootDir": ".."}, roots: []string{"index.ts"},
+			option: "paths", values: [2]any{map[string][]string{"short": {"../external/thing.ts"}}, map[string][]string{"renamed": {"../external/thing.ts"}}},
+			options: map[string]any{"rootDir": ".."}, roots: []string{"index.ts"},
 			files: FileMap{
-				"index.ts":			"import { make } from '../external/factory';\nexport const result = make();\n",
-				"../external/factory.ts":	"import { Thing } from './thing';\nexport function make() { return new Thing(); }\n",
-				"../external/thing.ts":		"export class Thing { private field = 1; }\n",
+				"index.ts":               "import { make } from '../external/factory';\nexport const result = make();\n",
+				"../external/factory.ts": "import { Thing } from './thing';\nexport function make() { return new Thing(); }\n",
+				"../external/thing.ts":   "export class Thing { private field = 1; }\n",
 			},
 		},
 		{
-			option:	"resolvePackageJsonImports", values: [2]any{false, true},
-			options:	map[string]any{"rootDir": ".."}, roots: []string{"index.ts"},
+			option: "resolvePackageJsonImports", values: [2]any{false, true},
+			options: map[string]any{"rootDir": ".."}, roots: []string{"index.ts"},
 			files: FileMap{
-				"../package.json":		`{"imports":{"#thing":"./external/thing.ts"}}`,
-				"index.ts":			"import { make } from '../external/factory';\nexport const result = make();\n",
-				"../external/factory.ts":	"import { Thing } from './thing';\nexport function make() { return new Thing(); }\n",
-				"../external/thing.ts":		"export class Thing { private field = 1; }\n",
+				"../package.json":        `{"imports":{"#thing":"./external/thing.ts"}}`,
+				"index.ts":               "import { make } from '../external/factory';\nexport const result = make();\n",
+				"../external/factory.ts": "import { Thing } from './thing';\nexport function make() { return new Thing(); }\n",
+				"../external/thing.ts":   "export class Thing { private field = 1; }\n",
 			},
 		},
 		{
-			option:	"customConditions", values: [2]any{[]string{}, []string{"custom"}}, roots: []string{"index.ts", "factory.ts"},
+			option: "customConditions", values: [2]any{[]string{}, []string{"custom"}}, roots: []string{"index.ts", "factory.ts"},
 			files: FileMap{
-				"index.ts":	"import { make } from './factory';\nexport const result = make();\n",
-				"factory.ts":	"import { Thing } from './node_modules/fixture/deep/nested/thing';\nexport function make() { return new Thing(); }\n",
-				"node_modules/fixture/deep/nested/thing.d.ts":	"export class Thing { private field; }\n",
-				"node_modules/fixture/unused.d.ts":		"export {};\n",
-				"node_modules/fixture/package.json":		`{"name":"fixture","version":"1.0.0","exports":{"./special":{"custom":"./deep/nested/thing.d.ts","default":"./unused.d.ts"},"./fallback":"./deep/nested/thing.d.ts"}}`,
+				"index.ts":   "import { make } from './factory';\nexport const result = make();\n",
+				"factory.ts": "import { Thing } from './node_modules/fixture/deep/nested/thing';\nexport function make() { return new Thing(); }\n",
+				"node_modules/fixture/deep/nested/thing.d.ts": "export class Thing { private field; }\n",
+				"node_modules/fixture/unused.d.ts":            "export {};\n",
+				"node_modules/fixture/package.json":           `{"name":"fixture","version":"1.0.0","exports":{"./special":{"custom":"./deep/nested/thing.d.ts","default":"./unused.d.ts"},"./fallback":"./deep/nested/thing.d.ts"}}`,
 			},
 		},
 		{
-			option:	"resolvePackageJsonExports", values: [2]any{false, true}, roots: []string{"index.ts", "factory.ts"},
+			option: "resolvePackageJsonExports", values: [2]any{false, true}, roots: []string{"index.ts", "factory.ts"},
 			files: FileMap{
-				"index.ts":	"import { make } from './factory';\nexport const result = make();\n",
-				"factory.ts":	"import { Thing } from './node_modules/fixture/deep/nested/thing';\nexport function make() { return new Thing(); }\n",
-				"node_modules/fixture/deep/nested/thing.d.ts":	"export class Thing { private field; }\n",
-				"node_modules/fixture/package.json":		`{"name":"fixture","version":"1.0.0","exports":{"./short":"./deep/nested/thing.d.ts"}}`,
+				"index.ts":   "import { make } from './factory';\nexport const result = make();\n",
+				"factory.ts": "import { Thing } from './node_modules/fixture/deep/nested/thing';\nexport function make() { return new Thing(); }\n",
+				"node_modules/fixture/deep/nested/thing.d.ts": "export class Thing { private field; }\n",
+				"node_modules/fixture/package.json":           `{"name":"fixture","version":"1.0.0","exports":{"./short":"./deep/nested/thing.d.ts"}}`,
 			},
 		},
 		{
-			option:	"rootDirs", values: [2]any{[]string{}, []string{"./src", "./generated"}},
+			option: "rootDirs", values: [2]any{[]string{}, []string{"./src", "./generated"}},
 			files: FileMap{
-				"src/index.ts":		"import { make } from '../generated/factory';\nexport const result = make();\n",
-				"generated/factory.ts":	"import { Thing } from './thing';\nexport function make() { return new Thing(); }\n",
-				"generated/thing.ts":	"export class Thing { private field = 1; }\n",
+				"src/index.ts":         "import { make } from '../generated/factory';\nexport const result = make();\n",
+				"generated/factory.ts": "import { Thing } from './thing';\nexport function make() { return new Thing(); }\n",
+				"generated/thing.ts":   "export class Thing { private field = 1; }\n",
 			},
 		},
 		{
-			option:	"moduleResolution", values: [2]any{"node16", "nodenext"},
-			options:	map[string]any{"module": "nodenext", "rootDir": ".."}, roots: []string{"index.ts"},
+			option: "moduleResolution", values: [2]any{"node16", "nodenext"},
+			options: map[string]any{"module": "nodenext", "rootDir": ".."}, roots: []string{"index.ts"},
 			files: FileMap{
-				"../package.json":		`{"imports":{"#/thing":"./external/thing.ts"}}`,
-				"index.ts":			"import { make } from '../external/factory';\nexport const result = make();\n",
-				"../external/factory.ts":	"import { Thing } from './thing';\nexport function make() { return new Thing(); }\n",
-				"../external/thing.ts":		"export class Thing { private field = 1; }\n",
+				"../package.json":        `{"imports":{"#/thing":"./external/thing.ts"}}`,
+				"index.ts":               "import { make } from '../external/factory';\nexport const result = make();\n",
+				"../external/factory.ts": "import { Thing } from './thing';\nexport function make() { return new Thing(); }\n",
+				"../external/thing.ts":   "export class Thing { private field = 1; }\n",
 			},
 		},
 		{
-			option:	"types", values: [2]any{[]string{"first", "second"}, []string{"second", "first"}}, roots: []string{"index.ts"},
+			option: "types", values: [2]any{[]string{"first", "second"}, []string{"second", "first"}}, roots: []string{"index.ts"},
 			files: FileMap{
-				"index.ts":					"export const result = input();\n",
-				"node_modules/@types/first/index.d.ts":		"declare function input(): 'first';\n",
-				"node_modules/@types/second/index.d.ts":	"declare function input(): 'second';\n",
+				"index.ts":                              "export const result = input();\n",
+				"node_modules/@types/first/index.d.ts":  "declare function input(): 'first';\n",
+				"node_modules/@types/second/index.d.ts": "declare function input(): 'second';\n",
 			},
 		},
 		{
-			option:	"typeRoots", values: [2]any{[]string{"./types-a", "./types-b"}, []string{"./types-b", "./types-a"}},
-			options:	map[string]any{"types": []string{"*"}}, roots: []string{"index.ts"},
+			option: "typeRoots", values: [2]any{[]string{"./types-a", "./types-b"}, []string{"./types-b", "./types-a"}},
+			options: map[string]any{"types": []string{"*"}}, roots: []string{"index.ts"},
 			files: FileMap{
-				"index.ts":			"export const result = input();\n",
-				"types-a/first/index.d.ts":	"declare function input(): 'first';\n",
-				"types-b/second/index.d.ts":	"declare function input(): 'second';\n",
+				"index.ts":                  "export const result = input();\n",
+				"types-a/first/index.d.ts":  "declare function input(): 'first';\n",
+				"types-b/second/index.d.ts": "declare function input(): 'second';\n",
 			},
 		},
 		{
-			option:	"allowArbitraryExtensions", values: [2]any{false, true},
+			option: "allowArbitraryExtensions", values: [2]any{false, true},
 			files: FileMap{
-				"index.ts":		"import { input } from './styles.css';\nexport const result = input;\n",
-				"styles.d.css.ts":	"export declare const input: { value: string };\n",
+				"index.ts":        "import { input } from './styles.css';\nexport const result = input;\n",
+				"styles.d.css.ts": "export declare const input: { value: string };\n",
 			},
 		},
 		{
-			option:	"deduplicatePackages", values: [2]any{false, true}, roots: []string{"index.ts"},
+			option: "deduplicatePackages", values: [2]any{false, true}, roots: []string{"index.ts"},
 			files: FileMap{
-				"index.ts":				"import { input as a } from 'first';\nimport { input as b } from 'second';\nexport const result = [a, b];\n",
-				"node_modules/first/package.json":	`{"name":"first","version":"1.0.0","types":"index.d.ts"}`,
-				"node_modules/first/index.d.ts":	"export { input } from 'dependency';\n",
-				"node_modules/first/node_modules/dependency/package.json":	`{"name":"dependency","version":"1.0.0","types":"index.d.ts"}`,
-				"node_modules/first/node_modules/dependency/index.d.ts":	"export const input: 'first';\n",
-				"node_modules/second/package.json":				`{"name":"second","version":"1.0.0","types":"index.d.ts"}`,
-				"node_modules/second/index.d.ts":				"export { input } from 'dependency';\n",
-				"node_modules/second/node_modules/dependency/package.json":	`{"name":"dependency","version":"1.0.0","types":"index.d.ts"}`,
-				"node_modules/second/node_modules/dependency/index.d.ts":	"export const input: 'second';\n",
+				"index.ts":                        "import { input as a } from 'first';\nimport { input as b } from 'second';\nexport const result = [a, b];\n",
+				"node_modules/first/package.json": `{"name":"first","version":"1.0.0","types":"index.d.ts"}`,
+				"node_modules/first/index.d.ts":   "export { input } from 'dependency';\n",
+				"node_modules/first/node_modules/dependency/package.json":  `{"name":"dependency","version":"1.0.0","types":"index.d.ts"}`,
+				"node_modules/first/node_modules/dependency/index.d.ts":    "export const input: 'first';\n",
+				"node_modules/second/package.json":                         `{"name":"second","version":"1.0.0","types":"index.d.ts"}`,
+				"node_modules/second/index.d.ts":                           "export { input } from 'dependency';\n",
+				"node_modules/second/node_modules/dependency/package.json": `{"name":"dependency","version":"1.0.0","types":"index.d.ts"}`,
+				"node_modules/second/node_modules/dependency/index.d.ts":   "export const input: 'second';\n",
 			},
 		},
 	}
@@ -1764,22 +1764,22 @@ func TestBuildInheritedPathsBasePath(t *testing.T) {
 				args = []string{"--build", "producer", "--verbose"}
 			}
 			test := &tscInput{
-				subScenario:	"inherited paths base " + initialBase + " to " + nextBase + " " + core.IfElse(build, "build", "incremental"),
-				cwd:		project,
+				subScenario: "inherited paths base " + initialBase + " to " + nextBase + " " + core.IfElse(build, "build", "incremental"),
+				cwd:         project,
 				files: FileMap{
-					project + "/producer/tsconfig.json":	config(initialBase),
-					project + "/configs/first/base.json":	`{"compilerOptions":{"paths":{"short":["./thing.ts"]}}}`,
-					project + "/configs/second/base.json":	`{"compilerOptions":{"paths":{"short":["./thing.ts"]}}}`,
-					project + "/configs/first/thing.ts":	"export class Thing { private field = 1; }\n",
-					project + "/configs/second/thing.ts":	"export class Thing { private field = 2; }\n",
-					project + "/producer/factory.ts":	"import { Thing } from '../configs/first/thing';\nexport function make() { return new Thing(); }\n",
-					project + "/producer/index.ts":		"import { make } from './factory';\nexport const result = make();\n",
+					project + "/producer/tsconfig.json":   config(initialBase),
+					project + "/configs/first/base.json":  `{"compilerOptions":{"paths":{"short":["./thing.ts"]}}}`,
+					project + "/configs/second/base.json": `{"compilerOptions":{"paths":{"short":["./thing.ts"]}}}`,
+					project + "/configs/first/thing.ts":   "export class Thing { private field = 1; }\n",
+					project + "/configs/second/thing.ts":  "export class Thing { private field = 2; }\n",
+					project + "/producer/factory.ts":      "import { Thing } from '../configs/first/thing';\nexport function make() { return new Thing(); }\n",
+					project + "/producer/index.ts":        "import { make } from './factory';\nexport const result = make();\n",
 				},
-				commandLineArgs:	args,
+				commandLineArgs: args,
 				edits: []*tscEdit{
 					noChange,
 					{
-						caption:	"change extends without changing paths or source files",
+						caption: "change extends without changing paths or source files",
 						edit: func(sys *TestSys) {
 							sys.writeFileNoError(project+"/producer/tsconfig.json", config(nextBase))
 						},
@@ -1798,7 +1798,7 @@ func TestBuildFileDelete(t *testing.T) {
 	t.Parallel()
 	testCases := []*tscInput{
 		{
-			subScenario:	"detects deleted file",
+			subScenario: "detects deleted file",
 			files: FileMap{
 				"/home/src/workspaces/solution/child/child.ts": stringtestutil.Dedent(`
 					import { child2 } from "../child/child2";
@@ -1828,11 +1828,11 @@ func TestBuildFileDelete(t *testing.T) {
 					}
 				`),
 			},
-			cwd:			"/home/src/workspaces/solution",
-			commandLineArgs:	[]string{"--b", "main/tsconfig.json", "-v", "--traceResolution", "--explainFiles"},
+			cwd:             "/home/src/workspaces/solution",
+			commandLineArgs: []string{"--b", "main/tsconfig.json", "-v", "--traceResolution", "--explainFiles"},
 			edits: []*tscEdit{
 				{
-					caption:	"delete child2 file",
+					caption: "delete child2 file",
 					edit: func(sys *TestSys) {
 						sys.removeNoError("/home/src/workspaces/solution/child/child2.ts")
 						sys.removeNoError("/home/src/workspaces/solution/child/child2.js")
@@ -1842,7 +1842,7 @@ func TestBuildFileDelete(t *testing.T) {
 			},
 		},
 		{
-			subScenario:	"deleted file without composite",
+			subScenario: "deleted file without composite",
 			files: FileMap{
 				"/home/src/workspaces/solution/child/child.ts": stringtestutil.Dedent(`
 					import { child2 } from "../child/child2";
@@ -1860,11 +1860,11 @@ func TestBuildFileDelete(t *testing.T) {
 					}
 				`),
 			},
-			cwd:			"/home/src/workspaces/solution",
-			commandLineArgs:	[]string{"--b", "child/tsconfig.json", "-v", "--traceResolution", "--explainFiles"},
+			cwd:             "/home/src/workspaces/solution",
+			commandLineArgs: []string{"--b", "child/tsconfig.json", "-v", "--traceResolution", "--explainFiles"},
 			edits: []*tscEdit{
 				{
-					caption:	"delete child2 file",
+					caption: "delete child2 file",
 					edit: func(sys *TestSys) {
 						sys.removeNoError("/home/src/workspaces/solution/child/child2.ts")
 						sys.removeNoError("/home/src/workspaces/solution/child/child2.js")
@@ -1908,8 +1908,8 @@ func TestBuildDependencyUpdate(t *testing.T) {
 					}
 				}
 			`),
-			"/home/src/workspaces/project/src/middle.ts":	`export type { Kind } from "dep-a";`,
-			"/home/src/workspaces/project/src/env.ts":	`import "dep-b";`,
+			"/home/src/workspaces/project/src/middle.ts": `export type { Kind } from "dep-a";`,
+			"/home/src/workspaces/project/src/env.ts":    `import "dep-b";`,
 			"/home/src/workspaces/project/node_modules/dep-a/package.json": stringtestutil.Dedent(`
 				{
 					"name": "dep-a",
@@ -1917,7 +1917,7 @@ func TestBuildDependencyUpdate(t *testing.T) {
 					"types": "index.d.ts"
 				}
 			`),
-			"/home/src/workspaces/project/node_modules/dep-a/index.d.ts":	`export type Kind = "a" | "b";`,
+			"/home/src/workspaces/project/node_modules/dep-a/index.d.ts": `export type Kind = "a" | "b";`,
 			"/home/src/workspaces/project/node_modules/dep-b/package.json": stringtestutil.Dedent(`
 				{
 					"name": "dep-b",
@@ -1941,7 +1941,7 @@ func TestBuildDependencyUpdate(t *testing.T) {
 	testCases := []*tscInput{
 		{
 			// https://github.com/microsoft/TypeScript/tsc/issues/2666
-			subScenario:	"rebuilds when dependency in node_modules is updated",
+			subScenario: "rebuilds when dependency in node_modules is updated",
 			files: FileMap{
 				"/home/src/workspaces/project/tsconfig.json": stringtestutil.Dedent(`
 					{
@@ -1964,33 +1964,33 @@ func TestBuildDependencyUpdate(t *testing.T) {
 						"types": "index.d.ts"
 					}
 				`),
-				"/home/src/workspaces/project/node_modules/my-dep/index.d.ts":	"export declare const myValue: string;",
+				"/home/src/workspaces/project/node_modules/my-dep/index.d.ts": "export declare const myValue: string;",
 			},
-			cwd:			"/home/src/workspaces/project",
-			commandLineArgs:	[]string{"--b", "--verbose"},
+			cwd:             "/home/src/workspaces/project",
+			commandLineArgs: []string{"--b", "--verbose"},
 			edits: []*tscEdit{
 				noChange,
 				{
-					caption:	"update dependency d.ts with breaking type change",
+					caption: "update dependency d.ts with breaking type change",
 					edit: func(sys *TestSys) {
 						sys.writeFileNoError("/home/src/workspaces/project/node_modules/my-dep/index.d.ts", "export declare const myValue: number;")
 					},
 				},
 				{
-					caption:	"restore dependency d.ts",
+					caption: "restore dependency d.ts",
 					edit: func(sys *TestSys) {
 						sys.writeFileNoError("/home/src/workspaces/project/node_modules/my-dep/index.d.ts", "export declare const myValue: string;")
 					},
 				},
 				{
-					caption:	"update dependency d.ts timestamp without changing text",
+					caption: "update dependency d.ts timestamp without changing text",
 					edit: func(sys *TestSys) {
 						sys.writeFileNoError("/home/src/workspaces/project/node_modules/my-dep/index.d.ts", "export declare const myValue: string;")
 					},
 				},
 				noChange,
 				{
-					caption:	"delete dependency d.ts",
+					caption: "delete dependency d.ts",
 					edit: func(sys *TestSys) {
 						sys.removeNoError("/home/src/workspaces/project/node_modules/my-dep/index.d.ts")
 					},
@@ -1998,7 +1998,7 @@ func TestBuildDependencyUpdate(t *testing.T) {
 			},
 		},
 		{
-			subScenario:	"rebuilds when missing dependency package json is added",
+			subScenario: "rebuilds when missing dependency package json is added",
 			files: FileMap{
 				"/home/src/workspaces/project/tsconfig.json": stringtestutil.Dedent(`
 					{
@@ -2014,14 +2014,14 @@ func TestBuildDependencyUpdate(t *testing.T) {
 					import { myValue } from "my-dep";
 					export const value: string = myValue;
 				`),
-				"/home/src/workspaces/project/node_modules/my-dep/index.d.ts":	"export declare const myValue: string;",
-				"/home/src/workspaces/project/node_modules/my-dep/alt.d.ts":	"export declare const myValue: number;",
+				"/home/src/workspaces/project/node_modules/my-dep/index.d.ts": "export declare const myValue: string;",
+				"/home/src/workspaces/project/node_modules/my-dep/alt.d.ts":   "export declare const myValue: number;",
 			},
-			cwd:			"/home/src/workspaces/project",
-			commandLineArgs:	[]string{"--b", "--verbose"},
+			cwd:             "/home/src/workspaces/project",
+			commandLineArgs: []string{"--b", "--verbose"},
 			edits: []*tscEdit{
 				{
-					caption:	"add package json redirecting types to a declaration file with a breaking type change",
+					caption: "add package json redirecting types to a declaration file with a breaking type change",
 					edit: func(sys *TestSys) {
 						sys.writeFileNoError("/home/src/workspaces/project/node_modules/my-dep/package.json", `{"types":"alt.d.ts"}`)
 					},
@@ -2029,7 +2029,7 @@ func TestBuildDependencyUpdate(t *testing.T) {
 			},
 		},
 		{
-			subScenario:	"rebuilds when dependency package json redirects to a different declaration file",
+			subScenario: "rebuilds when dependency package json redirects to a different declaration file",
 			files: FileMap{
 				"/home/src/workspaces/project/tsconfig.json": stringtestutil.Dedent(`
 					{
@@ -2052,14 +2052,14 @@ func TestBuildDependencyUpdate(t *testing.T) {
 						"types": "index.d.ts"
 					}
 				`),
-				"/home/src/workspaces/project/node_modules/my-dep/index.d.ts":	"export declare const myValue: string;",
-				"/home/src/workspaces/project/node_modules/my-dep/alt.d.ts":	"export declare const myValue: number;",
+				"/home/src/workspaces/project/node_modules/my-dep/index.d.ts": "export declare const myValue: string;",
+				"/home/src/workspaces/project/node_modules/my-dep/alt.d.ts":   "export declare const myValue: number;",
 			},
-			cwd:			"/home/src/workspaces/project",
-			commandLineArgs:	[]string{"--b", "--verbose"},
+			cwd:             "/home/src/workspaces/project",
+			commandLineArgs: []string{"--b", "--verbose"},
 			edits: []*tscEdit{
 				{
-					caption:	"redirect package types to a declaration file with a breaking type change",
+					caption: "redirect package types to a declaration file with a breaking type change",
 					edit: func(sys *TestSys) {
 						sys.replaceFileText("/home/src/workspaces/project/node_modules/my-dep/package.json", "index.d.ts", "alt.d.ts")
 					},
@@ -2067,7 +2067,7 @@ func TestBuildDependencyUpdate(t *testing.T) {
 			},
 		},
 		{
-			subScenario:	"rebuilds when absolute non-root dependency is updated",
+			subScenario: "rebuilds when absolute non-root dependency is updated",
 			files: FileMap{
 				"C:/work/project/tsconfig.json": stringtestutil.Dedent(`
 					{
@@ -2086,15 +2086,15 @@ func TestBuildDependencyUpdate(t *testing.T) {
 					import { myValue } from "abs-dep";
 					export const value: string = myValue;
 				`),
-				"D:/work/deps/dep.d.ts":	"export declare const myValue: string;",
+				"D:/work/deps/dep.d.ts": "export declare const myValue: string;",
 			},
-			cwd:			"C:/work/project",
-			windowsStyleRoot:	"C:/",
-			ignoreCase:		true,
-			commandLineArgs:	[]string{"--b", "--verbose"},
+			cwd:              "C:/work/project",
+			windowsStyleRoot: "C:/",
+			ignoreCase:       true,
+			commandLineArgs:  []string{"--b", "--verbose"},
 			edits: []*tscEdit{
 				{
-					caption:	"update absolute non-root dependency with breaking type change",
+					caption: "update absolute non-root dependency with breaking type change",
 					edit: func(sys *TestSys) {
 						sys.writeFileNoError("D:/work/deps/dep.d.ts", "export declare const myValue: number;")
 					},
@@ -2102,7 +2102,7 @@ func TestBuildDependencyUpdate(t *testing.T) {
 			},
 		},
 		{
-			subScenario:	"watches absolute non-root dependency updates",
+			subScenario: "watches absolute non-root dependency updates",
 			files: FileMap{
 				"C:/work/project/tsconfig.json": stringtestutil.Dedent(`
 					{
@@ -2121,15 +2121,15 @@ func TestBuildDependencyUpdate(t *testing.T) {
 					import { myValue } from "abs-dep";
 					export const value: string = myValue;
 				`),
-				"D:/work/deps/dep.d.ts":	"export declare const myValue: string;",
+				"D:/work/deps/dep.d.ts": "export declare const myValue: string;",
 			},
-			cwd:			"C:/work/project",
-			windowsStyleRoot:	"C:/",
-			ignoreCase:		true,
-			commandLineArgs:	[]string{"--b", "--verbose", "--watch"},
+			cwd:              "C:/work/project",
+			windowsStyleRoot: "C:/",
+			ignoreCase:       true,
+			commandLineArgs:  []string{"--b", "--verbose", "--watch"},
 			edits: []*tscEdit{
 				{
-					caption:	"update absolute non-root dependency with breaking type change",
+					caption: "update absolute non-root dependency with breaking type change",
 					edit: func(sys *TestSys) {
 						sys.writeFileNoError("D:/work/deps/dep.d.ts", "export declare const myValue: number;")
 					},
@@ -2137,13 +2137,13 @@ func TestBuildDependencyUpdate(t *testing.T) {
 			},
 		},
 		{
-			subScenario:		"rebuilds transitive dependents when dependency update batch includes a global scope change",
-			files:			getBatchDependencyUpdateFiles(),
-			cwd:			"/home/src/workspaces/project",
-			commandLineArgs:	[]string{"--b", "--verbose"},
+			subScenario:     "rebuilds transitive dependents when dependency update batch includes a global scope change",
+			files:           getBatchDependencyUpdateFiles(),
+			cwd:             "/home/src/workspaces/project",
+			commandLineArgs: []string{"--b", "--verbose"},
 			edits: []*tscEdit{
 				{
-					caption:	"update dep-a with a breaking type change and dep-b with a global scope change in one batch",
+					caption: "update dep-a with a breaking type change and dep-b with a global scope change in one batch",
 					edit: func(sys *TestSys) {
 						updateDepAWithBreakingTypeChange(sys)
 						sys.writeFileNoError("/home/src/workspaces/project/node_modules/dep-b/index.d.ts", stringtestutil.Dedent(`
@@ -2162,19 +2162,19 @@ func TestBuildDependencyUpdate(t *testing.T) {
 		},
 		{
 			// Control for the batched scenario: the same dep-a break without dep-b's global scope change.
-			subScenario:		"rebuilds transitive dependents when dependency update batch has no global scope change",
-			files:			getBatchDependencyUpdateFiles(),
-			cwd:			"/home/src/workspaces/project",
-			commandLineArgs:	[]string{"--b", "--verbose"},
+			subScenario:     "rebuilds transitive dependents when dependency update batch has no global scope change",
+			files:           getBatchDependencyUpdateFiles(),
+			cwd:             "/home/src/workspaces/project",
+			commandLineArgs: []string{"--b", "--verbose"},
 			edits: []*tscEdit{
 				{
-					caption:	"update dep-a with a breaking type change",
-					edit:		updateDepAWithBreakingTypeChange,
+					caption: "update dep-a with a breaking type change",
+					edit:    updateDepAWithBreakingTypeChange,
 				},
 			},
 		},
 		{
-			subScenario:	"rebuilds files using globals when global scope dependency is updated",
+			subScenario: "rebuilds files using globals when global scope dependency is updated",
 			files: FileMap{
 				"/home/src/workspaces/project/tsconfig.json": stringtestutil.Dedent(`
 					{
@@ -2186,8 +2186,8 @@ func TestBuildDependencyUpdate(t *testing.T) {
 						"include": ["src/**/*"]
 					}
 				`),
-				"/home/src/workspaces/project/src/env.ts":	`import "dep-b";`,
-				"/home/src/workspaces/project/src/user.ts":	`export const marker: string = globalMarker;`,
+				"/home/src/workspaces/project/src/env.ts":  `import "dep-b";`,
+				"/home/src/workspaces/project/src/user.ts": `export const marker: string = globalMarker;`,
 				"/home/src/workspaces/project/node_modules/dep-b/package.json": stringtestutil.Dedent(`
 					{
 						"name": "dep-b",
@@ -2202,11 +2202,11 @@ func TestBuildDependencyUpdate(t *testing.T) {
 					export {};
 				`),
 			},
-			cwd:			"/home/src/workspaces/project",
-			commandLineArgs:	[]string{"--b", "--verbose"},
+			cwd:             "/home/src/workspaces/project",
+			commandLineArgs: []string{"--b", "--verbose"},
 			edits: []*tscEdit{
 				{
-					caption:	"update dep-b changing the type of a global",
+					caption: "update dep-b changing the type of a global",
 					edit: func(sys *TestSys) {
 						sys.writeFileNoError("/home/src/workspaces/project/node_modules/dep-b/index.d.ts", stringtestutil.Dedent(`
 							declare global {
@@ -2285,18 +2285,18 @@ func TestBuildInferredTypeFromTransitiveModule(t *testing.T) {
 	}
 	testCases := []*tscInput{
 		{
-			subScenario:		"inferred type from transitive module",
-			files:			getBuildInferredTypeFromTransitiveModuleMap(false, ""),
-			commandLineArgs:	[]string{"--b", "--verbose"},
+			subScenario:     "inferred type from transitive module",
+			files:           getBuildInferredTypeFromTransitiveModuleMap(false, ""),
+			commandLineArgs: []string{"--b", "--verbose"},
 			edits: []*tscEdit{
 				{
-					caption:	"incremental-declaration-changes",
+					caption: "incremental-declaration-changes",
 					edit: func(sys *TestSys) {
 						sys.replaceFileText("/home/src/workspaces/project/bar.ts", "param: string", "")
 					},
 				},
 				{
-					caption:	"incremental-declaration-changes",
+					caption: "incremental-declaration-changes",
 					edit: func(sys *TestSys) {
 						sys.replaceFileText("/home/src/workspaces/project/bar.ts", "foobar()", "foobar(param: string)")
 					},
@@ -2304,18 +2304,18 @@ func TestBuildInferredTypeFromTransitiveModule(t *testing.T) {
 			},
 		},
 		{
-			subScenario:		"inferred type from transitive module with isolatedModules",
-			files:			getBuildInferredTypeFromTransitiveModuleMap(true, ""),
-			commandLineArgs:	[]string{"--b", "--verbose"},
+			subScenario:     "inferred type from transitive module with isolatedModules",
+			files:           getBuildInferredTypeFromTransitiveModuleMap(true, ""),
+			commandLineArgs: []string{"--b", "--verbose"},
 			edits: []*tscEdit{
 				{
-					caption:	"incremental-declaration-changes",
+					caption: "incremental-declaration-changes",
 					edit: func(sys *TestSys) {
 						sys.replaceFileText("/home/src/workspaces/project/bar.ts", "param: string", "")
 					},
 				},
 				{
-					caption:	"incremental-declaration-changes",
+					caption: "incremental-declaration-changes",
 					edit: func(sys *TestSys) {
 						sys.replaceFileText("/home/src/workspaces/project/bar.ts", "foobar()", "foobar(param: string)")
 					},
@@ -2323,33 +2323,33 @@ func TestBuildInferredTypeFromTransitiveModule(t *testing.T) {
 			},
 		},
 		{
-			subScenario:	"reports errors in files affected by change in signature with isolatedModules",
+			subScenario: "reports errors in files affected by change in signature with isolatedModules",
 			files: getBuildInferredTypeFromTransitiveModuleMap(true, stringtestutil.Dedent(`
 				import { default as bar } from './bar';
 				bar("hello");
 			`)),
-			commandLineArgs:	[]string{"--b", "--verbose"},
+			commandLineArgs: []string{"--b", "--verbose"},
 			edits: []*tscEdit{
 				{
-					caption:	"incremental-declaration-changes",
+					caption: "incremental-declaration-changes",
 					edit: func(sys *TestSys) {
 						sys.replaceFileText("/home/src/workspaces/project/bar.ts", "param: string", "")
 					},
 				},
 				{
-					caption:	"incremental-declaration-changes",
+					caption: "incremental-declaration-changes",
 					edit: func(sys *TestSys) {
 						sys.replaceFileText("/home/src/workspaces/project/bar.ts", "foobar()", "foobar(param: string)")
 					},
 				},
 				{
-					caption:	"incremental-declaration-changes",
+					caption: "incremental-declaration-changes",
 					edit: func(sys *TestSys) {
 						sys.replaceFileText("/home/src/workspaces/project/bar.ts", "param: string", "")
 					},
 				},
 				{
-					caption:	"Fix Error",
+					caption: "Fix Error",
 					edit: func(sys *TestSys) {
 						sys.replaceFileText("/home/src/workspaces/project/lazyIndex.ts", `bar("hello")`, "bar()")
 					},
@@ -2367,7 +2367,7 @@ func TestBuildInferredTypeFromMonorepoReference(t *testing.T) {
 	t.Parallel()
 	testCases := []*tscInput{
 		{
-			subScenario:	"inferred type from referenced project that references another project in monorepo",
+			subScenario: "inferred type from referenced project that references another project in monorepo",
 			files: FileMap{
 				// Root package.json and tsconfig.json
 				"/home/src/workspaces/solution/package.json": stringtestutil.Dedent(`
@@ -2496,12 +2496,12 @@ func TestBuildInferredTypeFromMonorepoReference(t *testing.T) {
 
 					export { MyClass };`),
 				// Symlinks for node_modules to simulate pnpm/yarn workspace hoisting
-				"/home/src/workspaces/solution/node_modules/package-a":	vfstest.Symlink("/home/src/workspaces/solution/packages/package-a"),
-				"/home/src/workspaces/solution/node_modules/package-b":	vfstest.Symlink("/home/src/workspaces/solution/packages/package-b"),
-				"/home/src/workspaces/solution/node_modules/package-c":	vfstest.Symlink("/home/src/workspaces/solution/packages/package-c"),
+				"/home/src/workspaces/solution/node_modules/package-a": vfstest.Symlink("/home/src/workspaces/solution/packages/package-a"),
+				"/home/src/workspaces/solution/node_modules/package-b": vfstest.Symlink("/home/src/workspaces/solution/packages/package-b"),
+				"/home/src/workspaces/solution/node_modules/package-c": vfstest.Symlink("/home/src/workspaces/solution/packages/package-c"),
 			},
-			cwd:			"/home/src/workspaces/solution",
-			commandLineArgs:	[]string{"--b", "--verbose"},
+			cwd:             "/home/src/workspaces/solution",
+			commandLineArgs: []string{"--b", "--verbose"},
 		},
 	}
 
@@ -2524,7 +2524,7 @@ func TestBuildDeclarationEmitForReferencedProjectTypesSubpath(t *testing.T) {
 			// `.d.ts`) sort ahead of non-redirect paths (the symlinked `./src` source).
 			// A regression in `comparePathsByRedirect` had inverted that ordering, causing
 			// the `./src/*` specifier to win instead.
-			subScenario:	"declaration emit names referenced project type via types subpath",
+			subScenario: "declaration emit names referenced project type via types subpath",
 			files: FileMap{
 				"/home/src/workspaces/solution/packages/dep/package.json": stringtestutil.Dedent(`
 					{
@@ -2590,11 +2590,11 @@ func TestBuildDeclarationEmitForReferencedProjectTypesSubpath(t *testing.T) {
 					import type { NewComponentTypes } from "@scope/dep"
 					declare const c: NewComponentTypes
 					export const style = c.formFieldLayout()`),
-				"/home/src/workspaces/solution/node_modules/@scope/dep":	vfstest.Symlink("/home/src/workspaces/solution/packages/dep"),
-				"/home/src/workspaces/solution/node_modules/@scope/consumer":	vfstest.Symlink("/home/src/workspaces/solution/packages/consumer"),
+				"/home/src/workspaces/solution/node_modules/@scope/dep":      vfstest.Symlink("/home/src/workspaces/solution/packages/dep"),
+				"/home/src/workspaces/solution/node_modules/@scope/consumer": vfstest.Symlink("/home/src/workspaces/solution/packages/consumer"),
 			},
-			cwd:			"/home/src/workspaces/solution",
-			commandLineArgs:	[]string{"--b", "packages/consumer", "--verbose"},
+			cwd:             "/home/src/workspaces/solution",
+			commandLineArgs: []string{"--b", "packages/consumer", "--verbose"},
 		},
 	}
 
@@ -2608,7 +2608,7 @@ func TestBuildJavascriptProjectEmit(t *testing.T) {
 	testCases := []*tscInput{
 		{
 			// !!! sheetal errors seem different
-			subScenario:	"loads js-based projects and emits them correctly",
+			subScenario: "loads js-based projects and emits them correctly",
 			files: FileMap{
 				"/home/src/workspaces/solution/common/nominal.js": stringtestutil.Dedent(`
                     /**
@@ -2691,13 +2691,13 @@ func TestBuildJavascriptProjectEmit(t *testing.T) {
                         "declaration": true,
                     },
                 }`),
-				tscLibPath + "/lib.d.ts":	strings.Replace(tscDefaultLibContent, "interface SymbolConstructor {", "interface SymbolConstructor {\n    readonly species: symbol;", 1),
+				tscLibPath + "/lib.d.ts": strings.Replace(tscDefaultLibContent, "interface SymbolConstructor {", "interface SymbolConstructor {\n    readonly species: symbol;", 1),
 			},
-			cwd:			"/home/src/workspaces/solution",
-			commandLineArgs:	[]string{"--b"},
+			cwd:             "/home/src/workspaces/solution",
+			commandLineArgs: []string{"--b"},
 		},
 		{
-			subScenario:	`loads js-based projects with non-moved json files and emits them correctly`,
+			subScenario: `loads js-based projects with non-moved json files and emits them correctly`,
 			files: FileMap{
 				"/home/src/workspaces/solution/common/obj.json": stringtestutil.Dedent(`
 				{
@@ -2779,8 +2779,8 @@ func TestBuildJavascriptProjectEmit(t *testing.T) {
 					},
                 }`),
 			},
-			cwd:			"/home/src/workspaces/solution",
-			commandLineArgs:	[]string{"-b"},
+			cwd:             "/home/src/workspaces/solution",
+			commandLineArgs: []string{"-b"},
 		},
 	}
 
@@ -2793,7 +2793,7 @@ func TestBuildLateBoundSymbol(t *testing.T) {
 	t.Parallel()
 	testCases := []*tscInput{
 		{
-			subScenario:	"interface is merged and contains late bound member",
+			subScenario: "interface is merged and contains late bound member",
 			files: FileMap{
 				"/home/src/workspaces/project/src/globals.d.ts": stringtestutil.Dedent(`
                     interface SymbolConstructor {
@@ -2801,7 +2801,7 @@ func TestBuildLateBoundSymbol(t *testing.T) {
                     }
                     declare var Symbol: SymbolConstructor;
                 `),
-				"/home/src/workspaces/project/src/hkt.ts":	`export interface HKT<T> { }`,
+				"/home/src/workspaces/project/src/hkt.ts": `export interface HKT<T> { }`,
 				"/home/src/workspaces/project/src/main.ts": stringtestutil.Dedent(`
                     import { HKT } from "./hkt";
 
@@ -2823,16 +2823,16 @@ func TestBuildLateBoundSymbol(t *testing.T) {
                     },
                 }`),
 			},
-			commandLineArgs:	[]string{"--b", "--verbose"},
+			commandLineArgs: []string{"--b", "--verbose"},
 			edits: []*tscEdit{
 				{
-					caption:	"incremental-declaration-doesnt-change",
+					caption: "incremental-declaration-doesnt-change",
 					edit: func(sys *TestSys) {
 						sys.replaceFileText("/home/src/workspaces/project/src/main.ts", "const x = 10;", "")
 					},
 				},
 				{
-					caption:	"incremental-declaration-doesnt-change",
+					caption: "incremental-declaration-doesnt-change",
 					edit: func(sys *TestSys) {
 						sys.appendFile("/home/src/workspaces/project/src/main.ts", "const x = 10;")
 					},
@@ -2850,7 +2850,7 @@ func TestBuildModuleSpecifiers(t *testing.T) {
 	t.Parallel()
 	testCases := []*tscInput{
 		{
-			subScenario:	`synthesized module specifiers resolve correctly`,
+			subScenario: `synthesized module specifiers resolve correctly`,
 			files: FileMap{
 				"/home/src/workspaces/packages/solution/common/nominal.ts": stringtestutil.Dedent(`
                     export declare type Nominal<T, Name extends string> = T & {
@@ -2938,13 +2938,13 @@ func TestBuildModuleSpecifiers(t *testing.T) {
                         "include": [],
                     }
                 `),
-				tscLibPath + "/lib.d.ts":	strings.Replace(tscDefaultLibContent, "interface SymbolConstructor {", "interface SymbolConstructor {\n    readonly species: symbol;", 1),
+				tscLibPath + "/lib.d.ts": strings.Replace(tscDefaultLibContent, "interface SymbolConstructor {", "interface SymbolConstructor {\n    readonly species: symbol;", 1),
 			},
-			cwd:			"/home/src/workspaces/packages",
-			commandLineArgs:	[]string{"-b", "--verbose"},
+			cwd:             "/home/src/workspaces/packages",
+			commandLineArgs: []string{"-b", "--verbose"},
 		},
 		{
-			subScenario:	`synthesized module specifiers across projects resolve correctly`,
+			subScenario: `synthesized module specifiers across projects resolve correctly`,
 			files: FileMap{
 				"/home/src/workspaces/packages/src-types/index.ts": stringtestutil.Dedent(`
                     export * from './dogconfig.js';`),
@@ -3029,11 +3029,11 @@ func TestBuildModuleSpecifiers(t *testing.T) {
                         "**/*",
                     ],
                 }`),
-				"/home/src/workspaces/packages/src-types/node_modules":	vfstest.Symlink("/home/src/workspaces/packages"),
-				"/home/src/workspaces/packages/src-dogs/node_modules":	vfstest.Symlink("/home/src/workspaces/packages"),
+				"/home/src/workspaces/packages/src-types/node_modules": vfstest.Symlink("/home/src/workspaces/packages"),
+				"/home/src/workspaces/packages/src-dogs/node_modules":  vfstest.Symlink("/home/src/workspaces/packages"),
 			},
-			cwd:			"/home/src/workspaces/packages",
-			commandLineArgs:	[]string{"-b", "src-types", "src-dogs", "--verbose"},
+			cwd:             "/home/src/workspaces/packages",
+			commandLineArgs: []string{"-b", "src-types", "src-dogs", "--verbose"},
 		},
 	}
 
@@ -3045,21 +3045,21 @@ func TestBuildModuleSpecifiers(t *testing.T) {
 func TestBuildOutputPaths(t *testing.T) {
 	t.Parallel()
 	type tscOutputPathScenario struct {
-		subScenario		string
-		files			FileMap
-		expectedDtsNames	[]tspath.RootedFilePath
+		subScenario      string
+		files            FileMap
+		expectedDtsNames []tspath.RootedFilePath
 	}
 	runOutputPaths := func(s *tscOutputPathScenario) {
 		t.Helper()
 		input := &tscInput{
-			subScenario:		s.subScenario,
-			files:			s.files,
-			commandLineArgs:	[]string{"-b", "-v"},
+			subScenario:     s.subScenario,
+			files:           s.files,
+			commandLineArgs: []string{"-b", "-v"},
 			edits: []*tscEdit{
 				noChange,
 				{
-					caption:		"Normal build without change, that does not block emit on error to show files that get emitted",
-					commandLineArgs:	[]string{"-p", "/home/src/workspaces/project/tsconfig.json"},
+					caption:         "Normal build without change, that does not block emit on error to show files that get emitted",
+					commandLineArgs: []string{"-p", "/home/src/workspaces/project/tsconfig.json"},
 				},
 			},
 		}
@@ -3073,9 +3073,9 @@ func TestBuildOutputPaths(t *testing.T) {
 	}
 	testCases := []*tscOutputPathScenario{
 		{
-			subScenario:	"when rootDir is not specified",
+			subScenario: "when rootDir is not specified",
 			files: FileMap{
-				"/home/src/workspaces/project/src/index.ts":	"export const x = 10;",
+				"/home/src/workspaces/project/src/index.ts": "export const x = 10;",
 				"/home/src/workspaces/project/tsconfig.json": stringtestutil.Dedent(`
 				{
                     "compilerOptions": {
@@ -3088,9 +3088,9 @@ func TestBuildOutputPaths(t *testing.T) {
 			},
 		},
 		{
-			subScenario:	"when rootDir is not specified and is composite",
+			subScenario: "when rootDir is not specified and is composite",
 			files: FileMap{
-				"/home/src/workspaces/project/src/index.ts":	"export const x = 10;",
+				"/home/src/workspaces/project/src/index.ts": "export const x = 10;",
 				"/home/src/workspaces/project/tsconfig.json": stringtestutil.Dedent(`
 				{
                     "compilerOptions": {
@@ -3105,9 +3105,9 @@ func TestBuildOutputPaths(t *testing.T) {
 			},
 		},
 		{
-			subScenario:	"when rootDir is specified",
+			subScenario: "when rootDir is specified",
 			files: FileMap{
-				"/home/src/workspaces/project/src/index.ts":	"export const x = 10;",
+				"/home/src/workspaces/project/src/index.ts": "export const x = 10;",
 				"/home/src/workspaces/project/tsconfig.json": stringtestutil.Dedent(`
 				{
                     "compilerOptions": {
@@ -3122,10 +3122,10 @@ func TestBuildOutputPaths(t *testing.T) {
 		},
 		{
 			// !!! sheetal error missing as not yet implemented
-			subScenario:	"when rootDir is specified but not all files belong to rootDir",
+			subScenario: "when rootDir is specified but not all files belong to rootDir",
 			files: FileMap{
-				"/home/src/workspaces/project/src/index.ts":	"export const x = 10;",
-				"/home/src/workspaces/project/types/type.ts":	"export type t = string;",
+				"/home/src/workspaces/project/src/index.ts":  "export const x = 10;",
+				"/home/src/workspaces/project/types/type.ts": "export type t = string;",
 				"/home/src/workspaces/project/tsconfig.json": stringtestutil.Dedent(`
 				{
                     "compilerOptions": {
@@ -3141,10 +3141,10 @@ func TestBuildOutputPaths(t *testing.T) {
 		},
 		{
 			// !!! sheetal error missing as not yet implemented
-			subScenario:	"when rootDir is specified but not all files belong to rootDir and is composite",
+			subScenario: "when rootDir is specified but not all files belong to rootDir and is composite",
 			files: FileMap{
-				"/home/src/workspaces/project/src/index.ts":	"export const x = 10;",
-				"/home/src/workspaces/project/types/type.ts":	"export type t = string;",
+				"/home/src/workspaces/project/src/index.ts":  "export const x = 10;",
+				"/home/src/workspaces/project/types/type.ts": "export type t = string;",
 				"/home/src/workspaces/project/tsconfig.json": stringtestutil.Dedent(`
 				{
                     "compilerOptions": {
@@ -3171,7 +3171,7 @@ func TestBuildProgramUpdates(t *testing.T) {
 	t.Parallel()
 	testCases := []*tscInput{
 		{
-			subScenario:	"when referenced project change introduces error in the down stream project and then fixes it",
+			subScenario: "when referenced project change introduces error in the down stream project and then fixes it",
 			files: FileMap{
 				"/user/username/projects/sample1/Library/tsconfig.json": stringtestutil.Dedent(`
 				{ 
@@ -3201,18 +3201,18 @@ func TestBuildProgramUpdates(t *testing.T) {
 					createSomeObject().message;
 				`),
 			},
-			cwd:			"/user/username/projects/sample1",
-			commandLineArgs:	[]string{"-b", "-w", "App"},
+			cwd:             "/user/username/projects/sample1",
+			commandLineArgs: []string{"-b", "-w", "App"},
 			edits: []*tscEdit{
 				{
-					caption:	"Introduce error",
+					caption: "Introduce error",
 					// Change message in library to message2
 					edit: func(sys *TestSys) {
 						sys.replaceFileTextAll("/user/username/projects/sample1/Library/library.ts", "message", "message2")
 					},
 				},
 				{
-					caption:	"Fix error",
+					caption: "Fix error",
 					// Revert library changes
 					edit: func(sys *TestSys) {
 						sys.replaceFileTextAll("/user/username/projects/sample1/Library/library.ts", "message2", "message")
@@ -3221,7 +3221,7 @@ func TestBuildProgramUpdates(t *testing.T) {
 			},
 		},
 		{
-			subScenario:	"declarationEmitErrors when fixing error files all files are emitted",
+			subScenario: "declarationEmitErrors when fixing error files all files are emitted",
 			files: FileMap{
 				"/user/username/projects/solution/app/fileWithError.ts": stringtestutil.Dedent(`
 					export var myClassWithError = class {
@@ -3229,7 +3229,7 @@ func TestBuildProgramUpdates(t *testing.T) {
 						private p = 12
 					};
 				`),
-				"/user/username/projects/solution/app/fileWithoutError.ts":	"export class myClass { }",
+				"/user/username/projects/solution/app/fileWithoutError.ts": "export class myClass { }",
 				"/user/username/projects/solution/app/tsconfig.json": stringtestutil.Dedent(`
 				{
 					"compilerOptions": {
@@ -3237,11 +3237,11 @@ func TestBuildProgramUpdates(t *testing.T) {
 					}
 				}`),
 			},
-			cwd:			"/user/username/projects/solution",
-			commandLineArgs:	[]string{"-b", "-w", "app"},
+			cwd:             "/user/username/projects/solution",
+			commandLineArgs: []string{"-b", "-w", "app"},
 			edits: []*tscEdit{
 				{
-					caption:	"Fix error",
+					caption: "Fix error",
 					edit: func(sys *TestSys) {
 						sys.replaceFileText("/user/username/projects/solution/app/fileWithError.ts", "private p = 12", "")
 					},
@@ -3249,7 +3249,7 @@ func TestBuildProgramUpdates(t *testing.T) {
 			},
 		},
 		{
-			subScenario:	"declarationEmitErrors when file with no error changes",
+			subScenario: "declarationEmitErrors when file with no error changes",
 			files: FileMap{
 				"/user/username/projects/solution/app/fileWithError.ts": stringtestutil.Dedent(`
 					export var myClassWithError = class {
@@ -3257,7 +3257,7 @@ func TestBuildProgramUpdates(t *testing.T) {
 						private p = 12
 					};
 				`),
-				"/user/username/projects/solution/app/fileWithoutError.ts":	"export class myClass { }",
+				"/user/username/projects/solution/app/fileWithoutError.ts": "export class myClass { }",
 				"/user/username/projects/solution/app/tsconfig.json": stringtestutil.Dedent(`
 				{
 					"compilerOptions": {
@@ -3265,11 +3265,11 @@ func TestBuildProgramUpdates(t *testing.T) {
 					}
 				}`),
 			},
-			cwd:			"/user/username/projects/solution",
-			commandLineArgs:	[]string{"-b", "-w", "app"},
+			cwd:             "/user/username/projects/solution",
+			commandLineArgs: []string{"-b", "-w", "app"},
 			edits: []*tscEdit{
 				{
-					caption:	"Change fileWithoutError",
+					caption: "Change fileWithoutError",
 					edit: func(sys *TestSys) {
 						sys.replaceFileTextAll("/user/username/projects/solution/app/fileWithoutError.ts", "myClass", "myClass2")
 					},
@@ -3277,7 +3277,7 @@ func TestBuildProgramUpdates(t *testing.T) {
 			},
 		},
 		{
-			subScenario:	"declarationEmitErrors introduceError when fixing errors only changed file is emitted",
+			subScenario: "declarationEmitErrors introduceError when fixing errors only changed file is emitted",
 			files: FileMap{
 				"/user/username/projects/solution/app/fileWithError.ts": stringtestutil.Dedent(`
 					export var myClassWithError = class {
@@ -3285,7 +3285,7 @@ func TestBuildProgramUpdates(t *testing.T) {
 						
 					};
 				`),
-				"/user/username/projects/solution/app/fileWithoutError.ts":	"export class myClass { }",
+				"/user/username/projects/solution/app/fileWithoutError.ts": "export class myClass { }",
 				"/user/username/projects/solution/app/tsconfig.json": stringtestutil.Dedent(`
 				{
 					"compilerOptions": {
@@ -3293,11 +3293,11 @@ func TestBuildProgramUpdates(t *testing.T) {
 					}
 				}`),
 			},
-			cwd:			"/user/username/projects/solution",
-			commandLineArgs:	[]string{"-b", "-w", "app"},
+			cwd:             "/user/username/projects/solution",
+			commandLineArgs: []string{"-b", "-w", "app"},
 			edits: []*tscEdit{
 				{
-					caption:	"Introduce error",
+					caption: "Introduce error",
 					edit: func(sys *TestSys) {
 						sys.writeFileNoError("/user/username/projects/solution/app/fileWithError.ts", stringtestutil.Dedent(`
 							export var myClassWithError = class {
@@ -3308,7 +3308,7 @@ func TestBuildProgramUpdates(t *testing.T) {
 					},
 				},
 				{
-					caption:	"Fix error",
+					caption: "Fix error",
 					edit: func(sys *TestSys) {
 						sys.replaceFileText("/user/username/projects/solution/app/fileWithError.ts", "private p = 12", "")
 					},
@@ -3316,7 +3316,7 @@ func TestBuildProgramUpdates(t *testing.T) {
 			},
 		},
 		{
-			subScenario:	"declarationEmitErrors introduceError when file with no error changes",
+			subScenario: "declarationEmitErrors introduceError when file with no error changes",
 			files: FileMap{
 				"/user/username/projects/solution/app/fileWithError.ts": stringtestutil.Dedent(`
 					export var myClassWithError = class {
@@ -3324,7 +3324,7 @@ func TestBuildProgramUpdates(t *testing.T) {
 						
 					};
 				`),
-				"/user/username/projects/solution/app/fileWithoutError.ts":	"export class myClass { }",
+				"/user/username/projects/solution/app/fileWithoutError.ts": "export class myClass { }",
 				"/user/username/projects/solution/app/tsconfig.json": stringtestutil.Dedent(`
 				{
 					"compilerOptions": {
@@ -3332,11 +3332,11 @@ func TestBuildProgramUpdates(t *testing.T) {
 					}
 				}`),
 			},
-			cwd:			"/user/username/projects/solution",
-			commandLineArgs:	[]string{"-b", "-w", "app"},
+			cwd:             "/user/username/projects/solution",
+			commandLineArgs: []string{"-b", "-w", "app"},
 			edits: []*tscEdit{
 				{
-					caption:	"Introduce error",
+					caption: "Introduce error",
 					edit: func(sys *TestSys) {
 						sys.writeFileNoError("/user/username/projects/solution/app/fileWithError.ts", stringtestutil.Dedent(`
 							export var myClassWithError = class {
@@ -3347,7 +3347,7 @@ func TestBuildProgramUpdates(t *testing.T) {
 					},
 				},
 				{
-					caption:	"Change fileWithoutError",
+					caption: "Change fileWithoutError",
 					edit: func(sys *TestSys) {
 						sys.replaceFileTextAll("/user/username/projects/solution/app/fileWithoutError.ts", "myClass", "myClass2")
 					},
@@ -3355,9 +3355,9 @@ func TestBuildProgramUpdates(t *testing.T) {
 			},
 		},
 		{
-			subScenario:	"works when noUnusedParameters changes to false",
+			subScenario: "works when noUnusedParameters changes to false",
 			files: FileMap{
-				"/user/username/projects/myproject/index.ts":	`const fn = (a: string, b: string) => b;`,
+				"/user/username/projects/myproject/index.ts": `const fn = (a: string, b: string) => b;`,
 				"/user/username/projects/myproject/tsconfig.json": stringtestutil.Dedent(`
 				{
 					"compilerOptions": {
@@ -3365,12 +3365,12 @@ func TestBuildProgramUpdates(t *testing.T) {
 					},
 				}`),
 			},
-			cwd:			"/user/username/projects/myproject",
-			commandLineArgs:	[]string{"-b", "-w"},
+			cwd:             "/user/username/projects/myproject",
+			commandLineArgs: []string{"-b", "-w"},
 
 			edits: []*tscEdit{
 				{
-					caption:	"Change tsconfig to set noUnusedParameters to false",
+					caption: "Change tsconfig to set noUnusedParameters to false",
 					edit: func(sys *TestSys) {
 						sys.writeFileNoError(
 							`/user/username/projects/myproject/tsconfig.json`,
@@ -3386,12 +3386,12 @@ func TestBuildProgramUpdates(t *testing.T) {
 			},
 		},
 		{
-			subScenario:	"works with extended source files",
-			cwd:		"/user/username/projects/project",
+			subScenario: "works with extended source files",
+			cwd:         "/user/username/projects/project",
 			files: FileMap{
-				"/user/username/projects/project/commonFile1.ts":	"let x = 1",
-				"/user/username/projects/project/commonFile2.ts":	"let y = 1",
-				"/user/username/projects/project/alpha.tsconfig.json":	"{}",
+				"/user/username/projects/project/commonFile1.ts":      "let x = 1",
+				"/user/username/projects/project/commonFile2.ts":      "let y = 1",
+				"/user/username/projects/project/alpha.tsconfig.json": "{}",
 				"/user/username/projects/project/project1.tsconfig.json": stringtestutil.Dedent(`
 					{
 						"extends": "./alpha.tsconfig.json",
@@ -3406,7 +3406,7 @@ func TestBuildProgramUpdates(t *testing.T) {
 						"extends": "./alpha.tsconfig.json",
 					}
 				`),
-				"/user/username/projects/project/other.ts":	"let z = 0;",
+				"/user/username/projects/project/other.ts": "let z = 0;",
 				"/user/username/projects/project/project2.tsconfig.json": stringtestutil.Dedent(`
 					{
 						"extends": "./bravo.tsconfig.json",
@@ -3416,7 +3416,7 @@ func TestBuildProgramUpdates(t *testing.T) {
 						"files": ["other.ts"],
 					}
 				`),
-				"/user/username/projects/project/other2.ts":	"let k = 0;",
+				"/user/username/projects/project/other2.ts": "let k = 0;",
 				"/user/username/projects/project/extendsConfig1.tsconfig.json": stringtestutil.Dedent(`
 					{
 						"compilerOptions": {
@@ -3451,10 +3451,10 @@ func TestBuildProgramUpdates(t *testing.T) {
                     "files": ["other2.ts"],
                 }`),
 			},
-			commandLineArgs:	[]string{"-b", "-w", "-v", "project1.tsconfig.json", "project2.tsconfig.json", "project3.tsconfig.json"},
+			commandLineArgs: []string{"-b", "-w", "-v", "project1.tsconfig.json", "project2.tsconfig.json", "project3.tsconfig.json"},
 			edits: []*tscEdit{
 				{
-					caption:	"Modify alpha config",
+					caption: "Modify alpha config",
 					edit: func(sys *TestSys) {
 						sys.writeFileNoError("/user/username/projects/project/alpha.tsconfig.json", stringtestutil.Dedent(`
 						{
@@ -3465,7 +3465,7 @@ func TestBuildProgramUpdates(t *testing.T) {
 					},
 				},
 				{
-					caption:	"change bravo config",
+					caption: "change bravo config",
 					edit: func(sys *TestSys) {
 						sys.writeFileNoError("/user/username/projects/project/bravo.tsconfig.json", stringtestutil.Dedent(`
 						{
@@ -3475,7 +3475,7 @@ func TestBuildProgramUpdates(t *testing.T) {
 					},
 				},
 				{
-					caption:	"project 2 extends alpha",
+					caption: "project 2 extends alpha",
 					edit: func(sys *TestSys) {
 						sys.writeFileNoError("/user/username/projects/project/project2.tsconfig.json", stringtestutil.Dedent(`
 						{
@@ -3485,13 +3485,13 @@ func TestBuildProgramUpdates(t *testing.T) {
 					},
 				},
 				{
-					caption:	"update aplha config",
+					caption: "update aplha config",
 					edit: func(sys *TestSys) {
 						sys.writeFileNoError("/user/username/projects/project/alpha.tsconfig.json", "{}")
 					},
 				},
 				{
-					caption:	"Modify extendsConfigFile2",
+					caption: "Modify extendsConfigFile2",
 					edit: func(sys *TestSys) {
 						sys.writeFileNoError("/user/username/projects/project/extendsConfig2.tsconfig.json", stringtestutil.Dedent(`
 						{
@@ -3500,7 +3500,7 @@ func TestBuildProgramUpdates(t *testing.T) {
 					},
 				},
 				{
-					caption:	"Modify project 3",
+					caption: "Modify project 3",
 					edit: func(sys *TestSys) {
 						sys.writeFileNoError("/user/username/projects/project/project3.tsconfig.json", stringtestutil.Dedent(`
 						{
@@ -3511,7 +3511,7 @@ func TestBuildProgramUpdates(t *testing.T) {
 					},
 				},
 				{
-					caption:	"Delete extendedConfigFile2 and report error",
+					caption: "Delete extendedConfigFile2 and report error",
 					edit: func(sys *TestSys) {
 						sys.removeNoError("/user/username/projects/project/extendsConfig2.tsconfig.json")
 					},
@@ -3519,10 +3519,10 @@ func TestBuildProgramUpdates(t *testing.T) {
 			},
 		},
 		{
-			subScenario:	"works correctly when project with extended config is removed",
+			subScenario: "works correctly when project with extended config is removed",
 			files: FileMap{
-				"/user/username/projects/project/commonFile1.ts":	"let x = 1",
-				"/user/username/projects/project/commonFile2.ts":	"let y = 1",
+				"/user/username/projects/project/commonFile1.ts": "let x = 1",
+				"/user/username/projects/project/commonFile2.ts": "let y = 1",
 				"/user/username/projects/project/alpha.tsconfig.json": stringtestutil.Dedent(`
 				{
                     "compilerOptions": {
@@ -3543,7 +3543,7 @@ func TestBuildProgramUpdates(t *testing.T) {
                         "strict": true,
                     },
                 }`),
-				"/user/username/projects/project/other.ts":	"let z = 0;",
+				"/user/username/projects/project/other.ts": "let z = 0;",
 				"/user/username/projects/project/project2.tsconfig.json": stringtestutil.Dedent(`
 				{
                     "extends": "./bravo.tsconfig.json",
@@ -3565,11 +3565,11 @@ func TestBuildProgramUpdates(t *testing.T) {
                     "files": [],
                 }`),
 			},
-			cwd:			"/user/username/projects/project",
-			commandLineArgs:	[]string{"-b", "-w", "-v"},
+			cwd:             "/user/username/projects/project",
+			commandLineArgs: []string{"-b", "-w", "-v"},
 			edits: []*tscEdit{
 				{
-					caption:	"Remove project2 from base config",
+					caption: "Remove project2 from base config",
 					edit: func(sys *TestSys) {
 						sys.writeFileNoError("/user/username/projects/project/tsconfig.json", stringtestutil.Dedent(`
 						{
@@ -3585,21 +3585,21 @@ func TestBuildProgramUpdates(t *testing.T) {
 			},
 		},
 		{
-			subScenario:	"tsbuildinfo has error",
+			subScenario: "tsbuildinfo has error",
 			files: FileMap{
-				"/user/username/projects/project/main.ts":		"export const x = 10;",
-				"/user/username/projects/project/tsconfig.json":	"{}",
-				"/user/username/projects/project/tsconfig.tsbuildinfo":	"Some random string",
+				"/user/username/projects/project/main.ts":              "export const x = 10;",
+				"/user/username/projects/project/tsconfig.json":        "{}",
+				"/user/username/projects/project/tsconfig.tsbuildinfo": "Some random string",
 			},
-			cwd:			"/user/username/projects/project",
-			commandLineArgs:	[]string{"--b", "-i", "-w"},
+			cwd:             "/user/username/projects/project",
+			commandLineArgs: []string{"--b", "-i", "-w"},
 		},
 		{
-			subScenario:	"tsbuildinfo has fewer fileInfos than fileNames",
+			subScenario: "tsbuildinfo has fewer fileInfos than fileNames",
 			files: FileMap{
-				"/user/username/projects/project/src/a.ts":		"export const a = 1;",
-				"/user/username/projects/project/src/b.ts":		"export const b = 2;",
-				"/user/username/projects/project/tsconfig.json":	`{"compilerOptions":{"composite":true,"outDir":"dist"},"files":["src/a.ts","src/b.ts"]}`,
+				"/user/username/projects/project/src/a.ts":      "export const a = 1;",
+				"/user/username/projects/project/src/b.ts":      "export const b = 2;",
+				"/user/username/projects/project/tsconfig.json": `{"compilerOptions":{"composite":true,"outDir":"dist"},"files":["src/a.ts","src/b.ts"]}`,
 				"/user/username/projects/project/dist/tsconfig.tsbuildinfo": `{
 					"version": "FakeTSVersion",
 					"fileNames": ["lib.es2025.full.d.ts", "../src/a.ts", "../src/b.ts"],
@@ -3608,11 +3608,11 @@ func TestBuildProgramUpdates(t *testing.T) {
 					"root": [2, 3]
 				}`,
 			},
-			cwd:			"/user/username/projects/project",
-			commandLineArgs:	[]string{"--b", "-v"},
+			cwd:             "/user/username/projects/project",
+			commandLineArgs: []string{"--b", "-v"},
 		},
 		{
-			subScenario:	"when root is source from project reference",
+			subScenario: "when root is source from project reference",
 			files: FileMap{
 				"/home/src/workspaces/project/lib/tsconfig.json": stringtestutil.Dedent(`
 					{
@@ -3621,26 +3621,26 @@ func TestBuildProgramUpdates(t *testing.T) {
 							"outDir": "./dist"
 						}
 					}`),
-				"/home/src/workspaces/project/lib/foo.ts":	`export const FOO: string = 'THEFOOEXPORT';`,
+				"/home/src/workspaces/project/lib/foo.ts": `export const FOO: string = 'THEFOOEXPORT';`,
 				"/home/src/workspaces/project/tsconfig.json": stringtestutil.Dedent(`
 					{
 						"references": [ { "path": "./lib" } ]
 					}`),
-				"/home/src/workspaces/project/index.ts":	`import { FOO } from "./lib/foo";`,
+				"/home/src/workspaces/project/index.ts": `import { FOO } from "./lib/foo";`,
 			},
-			commandLineArgs:	[]string{"--b"},
+			commandLineArgs: []string{"--b"},
 			edits: []*tscEdit{
 				{
-					caption:	"dts doesnt change",
+					caption: "dts doesnt change",
 					edit: func(sys *TestSys) {
 						sys.appendFile("/home/src/workspaces/project/lib/foo.ts", "const Bar = 10;")
 					},
 				},
 			},
-			cwd:	"/home/src/workspaces/project",
+			cwd: "/home/src/workspaces/project",
 		},
 		{
-			subScenario:	"when root is source from project reference with composite",
+			subScenario: "when root is source from project reference with composite",
 			files: FileMap{
 				"/home/src/workspaces/project/lib/tsconfig.json": stringtestutil.Dedent(`
 					{
@@ -3649,7 +3649,7 @@ func TestBuildProgramUpdates(t *testing.T) {
 							"outDir": "./dist"
 						}
 					}`),
-				"/home/src/workspaces/project/lib/foo.ts":	`export const FOO: string = 'THEFOOEXPORT';`,
+				"/home/src/workspaces/project/lib/foo.ts": `export const FOO: string = 'THEFOOEXPORT';`,
 				"/home/src/workspaces/project/tsconfig.json": stringtestutil.Dedent(`
 					{
 						"compilerOptions": {
@@ -3657,18 +3657,18 @@ func TestBuildProgramUpdates(t *testing.T) {
 						},
 						"references": [ { "path": "./lib" } ]
 					}`),
-				"/home/src/workspaces/project/index.ts":	`import { FOO } from "./lib/foo";`,
+				"/home/src/workspaces/project/index.ts": `import { FOO } from "./lib/foo";`,
 			},
-			commandLineArgs:	[]string{"--b"},
+			commandLineArgs: []string{"--b"},
 			edits: []*tscEdit{
 				{
-					caption:	"dts doesnt change",
+					caption: "dts doesnt change",
 					edit: func(sys *TestSys) {
 						sys.appendFile("/home/src/workspaces/project/lib/foo.ts", "const Bar = 10;")
 					},
 				},
 			},
-			cwd:	"/home/src/workspaces/project",
+			cwd: "/home/src/workspaces/project",
 		},
 	}
 	for _, test := range testCases {
@@ -3715,14 +3715,14 @@ func TestBuildProjectsBuilding(t *testing.T) {
 	getTestCases := func(pkgCount int, builders int) []*tscInput {
 		edits := []*tscEdit{
 			{
-				caption:	"dts doesn't change",
+				caption: "dts doesn't change",
 				edit: func(sys *TestSys) {
 					sys.appendFile(`/user/username/projects/myproject/pkg0/index.ts`, `const someConst2 = 10;`)
 				},
 			},
 			noChange,
 			{
-				caption:	"dts change",
+				caption: "dts change",
 				edit: func(sys *TestSys) {
 					sys.appendFile(`/user/username/projects/myproject/pkg0/index.ts`, `export const someConst = 10;`)
 				},
@@ -3731,32 +3731,32 @@ func TestBuildProjectsBuilding(t *testing.T) {
 		}
 		return []*tscInput{
 			{
-				subScenario:		fmt.Sprintf(`when there are %d projects in a solution`, pkgCount),
-				files:			files(pkgCount),
-				cwd:			"/user/username/projects/myproject",
-				commandLineArgs:	[]string{"-b", "-v"},
-				edits:			edits,
+				subScenario:     fmt.Sprintf(`when there are %d projects in a solution`, pkgCount),
+				files:           files(pkgCount),
+				cwd:             "/user/username/projects/myproject",
+				commandLineArgs: []string{"-b", "-v"},
+				edits:           edits,
 			},
 			{
-				subScenario:		fmt.Sprintf(`when there are %d projects in a solution with --builders %d`, pkgCount, builders),
-				files:			files(pkgCount),
-				cwd:			"/user/username/projects/myproject",
-				commandLineArgs:	[]string{"-b", "-v", "--builders", strconv.Itoa(builders)},
-				edits:			edits,
+				subScenario:     fmt.Sprintf(`when there are %d projects in a solution with --builders %d`, pkgCount, builders),
+				files:           files(pkgCount),
+				cwd:             "/user/username/projects/myproject",
+				commandLineArgs: []string{"-b", "-v", "--builders", strconv.Itoa(builders)},
+				edits:           edits,
 			},
 			{
-				subScenario:		fmt.Sprintf(`when there are %d projects in a solution`, pkgCount),
-				files:			files(pkgCount),
-				cwd:			"/user/username/projects/myproject",
-				commandLineArgs:	[]string{"-b", "-w", "-v"},
-				edits:			edits,
+				subScenario:     fmt.Sprintf(`when there are %d projects in a solution`, pkgCount),
+				files:           files(pkgCount),
+				cwd:             "/user/username/projects/myproject",
+				commandLineArgs: []string{"-b", "-w", "-v"},
+				edits:           edits,
 			},
 			{
-				subScenario:		fmt.Sprintf(`when there are %d projects in a solution with --builders %d`, pkgCount, builders),
-				files:			files(pkgCount),
-				cwd:			"/user/username/projects/myproject",
-				commandLineArgs:	[]string{"-b", "-w", "-v", "--builders", strconv.Itoa(builders)},
-				edits:			edits,
+				subScenario:     fmt.Sprintf(`when there are %d projects in a solution with --builders %d`, pkgCount, builders),
+				files:           files(pkgCount),
+				cwd:             "/user/username/projects/myproject",
+				commandLineArgs: []string{"-b", "-w", "-v", "--builders", strconv.Itoa(builders)},
+				edits:           edits,
 			},
 		}
 	}
@@ -3820,24 +3820,24 @@ func TestBuildProjectReferenceWithRootDirInParent(t *testing.T) {
 	}
 	testCases := []*tscInput{
 		{
-			subScenario:		"builds correctly",
-			files:			getBuildProjectReferenceWithRootDirInParentFileMap(nil),
-			cwd:			"/home/src/workspaces/solution",
-			commandLineArgs:	[]string{"--b", "src/main", "/home/src/workspaces/solution/src/other"},
+			subScenario:     "builds correctly",
+			files:           getBuildProjectReferenceWithRootDirInParentFileMap(nil),
+			cwd:             "/home/src/workspaces/solution",
+			commandLineArgs: []string{"--b", "src/main", "/home/src/workspaces/solution/src/other"},
 		},
 		{
-			subScenario:	"reports error for same tsbuildinfo file because no rootDir in the base",
+			subScenario: "reports error for same tsbuildinfo file because no rootDir in the base",
 			files: getBuildProjectReferenceWithRootDirInParentFileMap(
 				func(files FileMap) {
 					text, _ := files["/home/src/workspaces/solution/tsconfig.base.json"]
 					files["/home/src/workspaces/solution/tsconfig.base.json"] = strings.Replace(text.(string), `"rootDir": "./src/",`, "", 1)
 				},
 			),
-			cwd:			"/home/src/workspaces/solution",
-			commandLineArgs:	[]string{"--b", "src/main", "--verbose"},
+			cwd:             "/home/src/workspaces/solution",
+			commandLineArgs: []string{"--b", "src/main", "--verbose"},
 		},
 		{
-			subScenario:	"reports error for same tsbuildinfo file",
+			subScenario: "reports error for same tsbuildinfo file",
 			files: getBuildProjectReferenceWithRootDirInParentFileMap(
 				func(files FileMap) {
 					files["/home/src/workspaces/solution/src/main/tsconfig.json"] = stringtestutil.Dedent(`
@@ -3851,30 +3851,12 @@ func TestBuildProjectReferenceWithRootDirInParent(t *testing.T) {
                     }`)
 				},
 			),
-			cwd:			"/home/src/workspaces/solution",
-			commandLineArgs:	[]string{"--b", "src/main", "--verbose"},
-			edits:			noChangeOnlyEdit,
+			cwd:             "/home/src/workspaces/solution",
+			commandLineArgs: []string{"--b", "src/main", "--verbose"},
+			edits:           noChangeOnlyEdit,
 		},
 		{
-			subScenario:	"reports error for same tsbuildinfo file without incremental",
-			files: getBuildProjectReferenceWithRootDirInParentFileMap(
-				func(files FileMap) {
-					files["/home/src/workspaces/solution/src/main/tsconfig.json"] = stringtestutil.Dedent(`
-                    {
-                        "compilerOptions": { "outDir": "../../dist/" },
-                        "references": [{ "path": "../other" }]
-                    }`)
-					files["/home/src/workspaces/solution/src/other/tsconfig.json"] = stringtestutil.Dedent(`
-                    {
-                        "compilerOptions": { "composite": true, "outDir": "../../dist/" },
-                    }`)
-				},
-			),
-			cwd:			"/home/src/workspaces/solution",
-			commandLineArgs:	[]string{"--b", "src/main", "--verbose"},
-		},
-		{
-			subScenario:	"reports error for same tsbuildinfo file without incremental with tsc",
+			subScenario: "reports error for same tsbuildinfo file without incremental",
 			files: getBuildProjectReferenceWithRootDirInParentFileMap(
 				func(files FileMap) {
 					files["/home/src/workspaces/solution/src/main/tsconfig.json"] = stringtestutil.Dedent(`
@@ -3888,17 +3870,35 @@ func TestBuildProjectReferenceWithRootDirInParent(t *testing.T) {
                     }`)
 				},
 			),
-			cwd:			"/home/src/workspaces/solution",
-			commandLineArgs:	[]string{"--b", "src/other", "--verbose"},
+			cwd:             "/home/src/workspaces/solution",
+			commandLineArgs: []string{"--b", "src/main", "--verbose"},
+		},
+		{
+			subScenario: "reports error for same tsbuildinfo file without incremental with tsc",
+			files: getBuildProjectReferenceWithRootDirInParentFileMap(
+				func(files FileMap) {
+					files["/home/src/workspaces/solution/src/main/tsconfig.json"] = stringtestutil.Dedent(`
+                    {
+                        "compilerOptions": { "outDir": "../../dist/" },
+                        "references": [{ "path": "../other" }]
+                    }`)
+					files["/home/src/workspaces/solution/src/other/tsconfig.json"] = stringtestutil.Dedent(`
+                    {
+                        "compilerOptions": { "composite": true, "outDir": "../../dist/" },
+                    }`)
+				},
+			),
+			cwd:             "/home/src/workspaces/solution",
+			commandLineArgs: []string{"--b", "src/other", "--verbose"},
 			edits: []*tscEdit{
 				{
-					caption:		"Running tsc on main",
-					commandLineArgs:	[]string{"-p", "src/main"},
+					caption:         "Running tsc on main",
+					commandLineArgs: []string{"-p", "src/main"},
 				},
 			},
 		},
 		{
-			subScenario:	"reports no error when tsbuildinfo differ",
+			subScenario: "reports no error when tsbuildinfo differ",
 			files: getBuildProjectReferenceWithRootDirInParentFileMap(
 				func(files FileMap) {
 					delete(files, "/home/src/workspaces/solution/src/main/tsconfig.json")
@@ -3914,9 +3914,9 @@ func TestBuildProjectReferenceWithRootDirInParent(t *testing.T) {
                     }`)
 				},
 			),
-			cwd:			"/home/src/workspaces/solution",
-			commandLineArgs:	[]string{"--b", "src/main/tsconfig.main.json", "--verbose"},
-			edits:			noChangeOnlyEdit,
+			cwd:             "/home/src/workspaces/solution",
+			commandLineArgs: []string{"--b", "src/main/tsconfig.main.json", "--verbose"},
+			edits:           noChangeOnlyEdit,
 		},
 	}
 
@@ -3929,7 +3929,7 @@ func TestBuildReexport(t *testing.T) {
 	t.Parallel()
 	testCases := []*tscInput{
 		{
-			subScenario:	"Reports errors correctly",
+			subScenario: "Reports errors correctly",
 			files: FileMap{
 				"/user/username/projects/reexport/src/tsconfig.json": stringtestutil.Dedent(`
 				{
@@ -3962,7 +3962,7 @@ func TestBuildReexport(t *testing.T) {
                     },
                     "include": ["**/*.ts"],
                 }`),
-				"/user/username/projects/reexport/src/pure/index.ts":	`export * from "./session";`,
+				"/user/username/projects/reexport/src/pure/index.ts": `export * from "./session";`,
 				"/user/username/projects/reexport/src/pure/session.ts": stringtestutil.Dedent(`
                     export interface Session {
                         foo: number;
@@ -3970,17 +3970,17 @@ func TestBuildReexport(t *testing.T) {
                     }
                 `),
 			},
-			cwd:			`/user/username/projects/reexport`,
-			commandLineArgs:	[]string{"-b", "-w", "-verbose", "src"},
+			cwd:             `/user/username/projects/reexport`,
+			commandLineArgs: []string{"-b", "-w", "-verbose", "src"},
 			edits: []*tscEdit{
 				{
-					caption:	"Introduce error",
+					caption: "Introduce error",
 					edit: func(sys *TestSys) {
 						sys.replaceFileText(`/user/username/projects/reexport/src/pure/session.ts`, "// ", "")
 					},
 				},
 				{
-					caption:	"Fix error",
+					caption: "Fix error",
 					edit: func(sys *TestSys) {
 						sys.replaceFileText(`/user/username/projects/reexport/src/pure/session.ts`, "bar: ", "// bar: ")
 					},
@@ -3997,12 +3997,12 @@ func TestBuildReexport(t *testing.T) {
 func TestBuildResolveJsonModule(t *testing.T) {
 	t.Parallel()
 	type buildResolveJsonModuleScenario struct {
-		subScenario			string
-		tsconfigFiles			string
-		additionalCompilerOptions	string
-		skipOutdir			bool
-		modifyFiles			func(files FileMap)
-		edits				[]*tscEdit
+		subScenario               string
+		tsconfigFiles             string
+		additionalCompilerOptions string
+		skipOutdir                bool
+		modifyFiles               func(files FileMap)
+		edits                     []*tscEdit
 	}
 	getBuildResolveJsonModuleFileMap := func(composite bool, s *buildResolveJsonModuleScenario) FileMap {
 		var outDirStr string
@@ -4044,18 +4044,18 @@ func TestBuildResolveJsonModule(t *testing.T) {
 			testCases = append(
 				testCases,
 				&tscInput{
-					subScenario:		s.subScenario,
-					files:			getBuildResolveJsonModuleFileMap(true, s),
-					cwd:			"/home/src/workspaces/solution",
-					commandLineArgs:	[]string{"--b", "project", "--v", "--explainFiles", "--listEmittedFiles"},
-					edits:			s.edits,
+					subScenario:     s.subScenario,
+					files:           getBuildResolveJsonModuleFileMap(true, s),
+					cwd:             "/home/src/workspaces/solution",
+					commandLineArgs: []string{"--b", "project", "--v", "--explainFiles", "--listEmittedFiles"},
+					edits:           s.edits,
 				},
 				&tscInput{
-					subScenario:		s.subScenario + " non-composite",
-					files:			getBuildResolveJsonModuleFileMap(false, s),
-					cwd:			"/home/src/workspaces/solution",
-					commandLineArgs:	[]string{"--b", "project", "--v", "--explainFiles", "--listEmittedFiles"},
-					edits:			s.edits,
+					subScenario:     s.subScenario + " non-composite",
+					files:           getBuildResolveJsonModuleFileMap(false, s),
+					cwd:             "/home/src/workspaces/solution",
+					commandLineArgs: []string{"--b", "project", "--v", "--explainFiles", "--listEmittedFiles"},
+					edits:           s.edits,
 				},
 			)
 		}
@@ -4063,18 +4063,18 @@ func TestBuildResolveJsonModule(t *testing.T) {
 	}
 	scenarios := []*buildResolveJsonModuleScenario{
 		{
-			subScenario:	"include only",
-			tsconfigFiles:	`"include": [ "src/**/*" ],`,
+			subScenario:   "include only",
+			tsconfigFiles: `"include": [ "src/**/*" ],`,
 		},
 		{
-			subScenario:	"include only without outDir",
-			tsconfigFiles:	`"include": [ "src/**/*" ],`,
-			skipOutdir:	true,
+			subScenario:   "include only without outDir",
+			tsconfigFiles: `"include": [ "src/**/*" ],`,
+			skipOutdir:    true,
 		},
 		{
-			subScenario:			"include only with json not in rootDir",
-			tsconfigFiles:			`"include": [ "src/**/*" ],`,
-			additionalCompilerOptions:	`"rootDir": "src",`,
+			subScenario:               "include only with json not in rootDir",
+			tsconfigFiles:             `"include": [ "src/**/*" ],`,
+			additionalCompilerOptions: `"rootDir": "src",`,
 			modifyFiles: func(files FileMap) {
 				text, _ := files["/home/src/workspaces/solution/project/src/hello.json"]
 				delete(files, "/home/src/workspaces/solution/project/src/hello.json")
@@ -4084,8 +4084,8 @@ func TestBuildResolveJsonModule(t *testing.T) {
 			},
 		},
 		{
-			subScenario:	"include only with json without rootDir but outside configDirectory",
-			tsconfigFiles:	`"include": [ "src/**/*" ],`,
+			subScenario:   "include only with json without rootDir but outside configDirectory",
+			tsconfigFiles: `"include": [ "src/**/*" ],`,
 			modifyFiles: func(files FileMap) {
 				text, _ := files["/home/src/workspaces/solution/project/src/hello.json"]
 				delete(files, "/home/src/workspaces/solution/project/src/hello.json")
@@ -4095,12 +4095,12 @@ func TestBuildResolveJsonModule(t *testing.T) {
 			},
 		},
 		{
-			subScenario:	"include of json along with other include",
-			tsconfigFiles:	`"include": [ "src/**/*", "src/**/*.json" ],`,
+			subScenario:   "include of json along with other include",
+			tsconfigFiles: `"include": [ "src/**/*", "src/**/*.json" ],`,
 		},
 		{
-			subScenario:	"include of json along with other include and file name matches ts file",
-			tsconfigFiles:	`"include": [ "src/**/*", "src/**/*.json" ],`,
+			subScenario:   "include of json along with other include and file name matches ts file",
+			tsconfigFiles: `"include": [ "src/**/*", "src/**/*.json" ],`,
 			modifyFiles: func(files FileMap) {
 				text, _ := files["/home/src/workspaces/solution/project/src/hello.json"]
 				delete(files, "/home/src/workspaces/solution/project/src/hello.json")
@@ -4110,31 +4110,31 @@ func TestBuildResolveJsonModule(t *testing.T) {
 			},
 		},
 		{
-			subScenario:	"files containing json file",
-			tsconfigFiles:	`"files": [ "src/index.ts", "src/hello.json", ],`,
+			subScenario:   "files containing json file",
+			tsconfigFiles: `"files": [ "src/index.ts", "src/hello.json", ],`,
 		},
 		{
-			subScenario:	"include and files",
-			tsconfigFiles:	`"files": [ "src/hello.json" ], "include": [ "src/**/*" ],`,
+			subScenario:   "include and files",
+			tsconfigFiles: `"files": [ "src/hello.json" ], "include": [ "src/**/*" ],`,
 		},
 		{
-			subScenario:			"sourcemap",
-			tsconfigFiles:			`"files": [ "src/index.ts", "src/hello.json", ],`,
-			additionalCompilerOptions:	`"sourceMap": true,`,
-			edits:				noChangeOnlyEdit,
+			subScenario:               "sourcemap",
+			tsconfigFiles:             `"files": [ "src/index.ts", "src/hello.json", ],`,
+			additionalCompilerOptions: `"sourceMap": true,`,
+			edits:                     noChangeOnlyEdit,
 		},
 		{
-			subScenario:	"without outDir",
-			tsconfigFiles:	`"files": [ "src/index.ts", "src/hello.json", ],`,
-			skipOutdir:	true,
-			edits:		noChangeOnlyEdit,
+			subScenario:   "without outDir",
+			tsconfigFiles: `"files": [ "src/index.ts", "src/hello.json", ],`,
+			skipOutdir:    true,
+			edits:         noChangeOnlyEdit,
 		},
 	}
 	testCases := slices.Concat(
 		getBuildResolveJsonModuleTestCases(scenarios),
 		[]*tscInput{
 			{
-				subScenario:	"importing json module from project reference",
+				subScenario: "importing json module from project reference",
 				files: FileMap{
 					"/home/src/workspaces/solution/project/strings/foo.json": stringtestutil.Dedent(`
 						{
@@ -4182,9 +4182,9 @@ func TestBuildResolveJsonModule(t *testing.T) {
 						}
 					`),
 				},
-				cwd:			"/home/src/workspaces/solution",
-				commandLineArgs:	[]string{"--b", "project", "--verbose", "--explainFiles"},
-				edits:			noChangeOnlyEdit,
+				cwd:             "/home/src/workspaces/solution",
+				commandLineArgs: []string{"--b", "project", "--verbose", "--explainFiles"},
+				edits:           noChangeOnlyEdit,
 			},
 		},
 	)
@@ -4209,7 +4209,7 @@ func TestBuildRoots(t *testing.T) {
 					{ "path": "projects/shared" },
 				],
 			}`),
-			"/home/src/workspaces/solution/projects/shared/src/myClass.ts":	`export class MyClass { }`,
+			"/home/src/workspaces/solution/projects/shared/src/myClass.ts": `export class MyClass { }`,
 			"/home/src/workspaces/solution/projects/shared/src/logging.ts": stringtestutil.Dedent(`
 				export function log(str: string) {
 					console.log(str);
@@ -4253,14 +4253,14 @@ func TestBuildRoots(t *testing.T) {
 		return []*tscEdit{
 			noChange,
 			{
-				caption:	"edit logging file",
+				caption: "edit logging file",
 				edit: func(sys *TestSys) {
 					sys.appendFile("/home/src/workspaces/solution/projects/shared/src/logging.ts", "export const x = 10;")
 				},
 			},
 			noChange,
 			{
-				caption:	"delete random file",
+				caption: "delete random file",
 				edit: func(sys *TestSys) {
 					sys.removeNoError("/home/src/workspaces/solution/projects/shared/src/random.ts")
 				},
@@ -4270,20 +4270,20 @@ func TestBuildRoots(t *testing.T) {
 	}
 	testCases := []*tscInput{
 		{
-			subScenario:	`when two root files are consecutive`,
+			subScenario: `when two root files are consecutive`,
 			files: FileMap{
-				"/home/src/workspaces/project/file1.ts":	`export const x = "hello";`,
-				"/home/src/workspaces/project/file2.ts":	`export const y = "world";`,
+				"/home/src/workspaces/project/file1.ts": `export const x = "hello";`,
+				"/home/src/workspaces/project/file2.ts": `export const y = "world";`,
 				"/home/src/workspaces/project/tsconfig.json": stringtestutil.Dedent(`
 				{
                     "compilerOptions": { "composite": true },
                     "include": ["*.ts"],
                 }`),
 			},
-			commandLineArgs:	[]string{"--b", "-v"},
+			commandLineArgs: []string{"--b", "-v"},
 			edits: []*tscEdit{
 				{
-					caption:	"delete file1",
+					caption: "delete file1",
 					edit: func(sys *TestSys) {
 						sys.removeNoError("/home/src/workspaces/project/file1.ts")
 						sys.removeNoError("/home/src/workspaces/project/file1.js")
@@ -4293,22 +4293,22 @@ func TestBuildRoots(t *testing.T) {
 			},
 		},
 		{
-			subScenario:	`when multiple root files are consecutive`,
+			subScenario: `when multiple root files are consecutive`,
 			files: FileMap{
-				"/home/src/workspaces/project/file1.ts":	`export const x = "hello";`,
-				"/home/src/workspaces/project/file2.ts":	`export const y = "world";`,
-				"/home/src/workspaces/project/file3.ts":	`export const y = "world";`,
-				"/home/src/workspaces/project/file4.ts":	`export const y = "world";`,
+				"/home/src/workspaces/project/file1.ts": `export const x = "hello";`,
+				"/home/src/workspaces/project/file2.ts": `export const y = "world";`,
+				"/home/src/workspaces/project/file3.ts": `export const y = "world";`,
+				"/home/src/workspaces/project/file4.ts": `export const y = "world";`,
 				"/home/src/workspaces/project/tsconfig.json": stringtestutil.Dedent(`
 				{
                     "compilerOptions": { "composite": true },
                     "include": ["*.ts"],
                 }`),
 			},
-			commandLineArgs:	[]string{"--b", "-v"},
+			commandLineArgs: []string{"--b", "-v"},
 			edits: []*tscEdit{
 				{
-					caption:	"delete file1",
+					caption: "delete file1",
 					edit: func(sys *TestSys) {
 						sys.removeNoError("/home/src/workspaces/project/file1.ts")
 						sys.removeNoError("/home/src/workspaces/project/file1.js")
@@ -4318,10 +4318,10 @@ func TestBuildRoots(t *testing.T) {
 			},
 		},
 		{
-			subScenario:	`when files are not consecutive`,
+			subScenario: `when files are not consecutive`,
 			files: FileMap{
-				"/home/src/workspaces/project/file1.ts":	`export const x = "hello";`,
-				"/home/src/workspaces/project/random.d.ts":	`export const random = "world";`,
+				"/home/src/workspaces/project/file1.ts":    `export const x = "hello";`,
+				"/home/src/workspaces/project/random.d.ts": `export const random = "world";`,
 				"/home/src/workspaces/project/file2.ts": stringtestutil.Dedent(`
                     import { random } from "./random";
                     export const y = "world";
@@ -4332,10 +4332,10 @@ func TestBuildRoots(t *testing.T) {
                     "include": ["file*.ts"],
                 }`),
 			},
-			commandLineArgs:	[]string{"--b", "-v"},
+			commandLineArgs: []string{"--b", "-v"},
 			edits: []*tscEdit{
 				{
-					caption:	"delete file1",
+					caption: "delete file1",
 					edit: func(sys *TestSys) {
 						sys.removeNoError("/home/src/workspaces/project/file1.ts")
 						sys.removeNoError("/home/src/workspaces/project/file1.js")
@@ -4345,23 +4345,23 @@ func TestBuildRoots(t *testing.T) {
 			},
 		},
 		{
-			subScenario:	`when consecutive and non consecutive are mixed`,
+			subScenario: `when consecutive and non consecutive are mixed`,
 			files: FileMap{
-				"/home/src/workspaces/project/file1.ts":	`export const x = "hello";`,
-				"/home/src/workspaces/project/file2.ts":	`export const y = "world";`,
-				"/home/src/workspaces/project/random.d.ts":	`export const random = "hello";`,
+				"/home/src/workspaces/project/file1.ts":    `export const x = "hello";`,
+				"/home/src/workspaces/project/file2.ts":    `export const y = "world";`,
+				"/home/src/workspaces/project/random.d.ts": `export const random = "hello";`,
 				"/home/src/workspaces/project/nonconsecutive.ts": stringtestutil.Dedent(`
                 import { random } from "./random";
 					export const nonConsecutive = "hello";
 				`),
-				"/home/src/workspaces/project/random1.d.ts":	`export const random = "hello";`,
+				"/home/src/workspaces/project/random1.d.ts": `export const random = "hello";`,
 				"/home/src/workspaces/project/asArray1.ts": stringtestutil.Dedent(`
 					import { random } from "./random1";
 					export const x = "hello";
 				`),
-				"/home/src/workspaces/project/asArray2.ts":	`export const x = "hello";`,
-				"/home/src/workspaces/project/asArray3.ts":	`export const x = "hello";`,
-				"/home/src/workspaces/project/random2.d.ts":	`export const random = "hello";`,
+				"/home/src/workspaces/project/asArray2.ts":  `export const x = "hello";`,
+				"/home/src/workspaces/project/asArray3.ts":  `export const x = "hello";`,
+				"/home/src/workspaces/project/random2.d.ts": `export const random = "hello";`,
 				"/home/src/workspaces/project/anotherNonConsecutive.ts": stringtestutil.Dedent(`
 					import { random } from "./random2";
 					export const nonConsecutive = "hello";
@@ -4372,10 +4372,10 @@ func TestBuildRoots(t *testing.T) {
                     "include": ["file*.ts", "nonconsecutive*.ts", "asArray*.ts", "anotherNonConsecutive.ts"],
                 }`),
 			},
-			commandLineArgs:	[]string{"--b", "-v"},
+			commandLineArgs: []string{"--b", "-v"},
 			edits: []*tscEdit{
 				{
-					caption:	"delete file1",
+					caption: "delete file1",
 					edit: func(sys *TestSys) {
 						sys.removeNoError("/home/src/workspaces/project/file1.ts")
 						sys.removeNoError("/home/src/workspaces/project/file1.js")
@@ -4385,32 +4385,32 @@ func TestBuildRoots(t *testing.T) {
 			},
 		},
 		{
-			subScenario:		"when root file is from referenced project",
-			files:			getBuildRootsFromProjectReferencedProjectFileMap(true),
-			cwd:			"/home/src/workspaces/solution",
-			commandLineArgs:	[]string{"--b", "projects/server", "-v", "--traceResolution", "--explainFiles"},
-			edits:			getBuildRootsFromProjectReferencedProjectTestEdits(),
+			subScenario:     "when root file is from referenced project",
+			files:           getBuildRootsFromProjectReferencedProjectFileMap(true),
+			cwd:             "/home/src/workspaces/solution",
+			commandLineArgs: []string{"--b", "projects/server", "-v", "--traceResolution", "--explainFiles"},
+			edits:           getBuildRootsFromProjectReferencedProjectTestEdits(),
 		},
 		{
-			subScenario:		"when root file is from referenced project and shared is first",
-			files:			getBuildRootsFromProjectReferencedProjectFileMap(false),
-			cwd:			"/home/src/workspaces/solution",
-			commandLineArgs:	[]string{"--b", "projects/server", "-v", "--traceResolution", "--explainFiles"},
-			edits:			getBuildRootsFromProjectReferencedProjectTestEdits(),
+			subScenario:     "when root file is from referenced project and shared is first",
+			files:           getBuildRootsFromProjectReferencedProjectFileMap(false),
+			cwd:             "/home/src/workspaces/solution",
+			commandLineArgs: []string{"--b", "projects/server", "-v", "--traceResolution", "--explainFiles"},
+			edits:           getBuildRootsFromProjectReferencedProjectTestEdits(),
 		},
 		{
-			subScenario:		"when root file is from referenced project",
-			files:			getBuildRootsFromProjectReferencedProjectFileMap(true),
-			cwd:			"/home/src/workspaces/solution",
-			commandLineArgs:	[]string{"--b", "-w", "projects/server", "-v", "--traceResolution", "--explainFiles"},
-			edits:			getBuildRootsFromProjectReferencedProjectTestEdits(),
+			subScenario:     "when root file is from referenced project",
+			files:           getBuildRootsFromProjectReferencedProjectFileMap(true),
+			cwd:             "/home/src/workspaces/solution",
+			commandLineArgs: []string{"--b", "-w", "projects/server", "-v", "--traceResolution", "--explainFiles"},
+			edits:           getBuildRootsFromProjectReferencedProjectTestEdits(),
 		},
 		{
-			subScenario:		"when root file is from referenced project and shared is first",
-			files:			getBuildRootsFromProjectReferencedProjectFileMap(false),
-			cwd:			"/home/src/workspaces/solution",
-			commandLineArgs:	[]string{"--b", "-w", "projects/server", "-v", "--traceResolution", "--explainFiles"},
-			edits:			getBuildRootsFromProjectReferencedProjectTestEdits(),
+			subScenario:     "when root file is from referenced project and shared is first",
+			files:           getBuildRootsFromProjectReferencedProjectFileMap(false),
+			cwd:             "/home/src/workspaces/solution",
+			commandLineArgs: []string{"--b", "-w", "projects/server", "-v", "--traceResolution", "--explainFiles"},
+			edits:           getBuildRootsFromProjectReferencedProjectTestEdits(),
 		},
 	}
 
@@ -4453,9 +4453,9 @@ func TestBuildSample(t *testing.T) {
 				export function leftPad(s: string, n: number) { return s + n; }
 				export function multiply(a: number, b: number) { return a * b; }
 			`),
-			"/user/username/projects/sample1/core/some_decl.d.ts":		`declare const dts: any;`,
-			"/user/username/projects/sample1/core/anotherModule.ts":	`export const World = "hello";`,
-			"/user/username/projects/sample1/logic/tsconfig.json":		getLogicConfig(),
+			"/user/username/projects/sample1/core/some_decl.d.ts":   `declare const dts: any;`,
+			"/user/username/projects/sample1/core/anotherModule.ts": `export const World = "hello";`,
+			"/user/username/projects/sample1/logic/tsconfig.json":   getLogicConfig(),
 			"/user/username/projects/sample1/logic/index.ts": stringtestutil.Dedent(`
 				import * as c from '../core/index';
 				export function getSecondsInDay() {
@@ -4497,18 +4497,18 @@ func TestBuildSample(t *testing.T) {
 		noChange := core.IfElse(options == nil, noChangeOnlyEdit, nil)
 		return []*tscInput{
 			{
-				subScenario:	"skips builds downstream projects if upstream projects have errors with stopBuildOnErrors",
+				subScenario: "skips builds downstream projects if upstream projects have errors with stopBuildOnErrors",
 				files: getBuildSampleFileMap(func(files FileMap) {
 					text, _ := files["/user/username/projects/sample1/core/index.ts"]
 					files["/user/username/projects/sample1/core/index.ts"] = text.(string) + `multiply();`
 				}),
-				cwd:			"/user/username/projects/sample1",
-				commandLineArgs:	slices.Concat([]string{"--b", "tests", "--verbose", "--stopBuildOnErrors"}, options),
+				cwd:             "/user/username/projects/sample1",
+				commandLineArgs: slices.Concat([]string{"--b", "tests", "--verbose", "--stopBuildOnErrors"}, options),
 				edits: slices.Concat(
 					noChange,
 					[]*tscEdit{
 						{
-							caption:	"fix error",
+							caption: "fix error",
 							edit: func(sys *TestSys) {
 								sys.replaceFileText("/user/username/projects/sample1/core/index.ts", "multiply();", "")
 							},
@@ -4517,7 +4517,7 @@ func TestBuildSample(t *testing.T) {
 				),
 			},
 			{
-				subScenario:	"skips builds downstream projects if upstream projects have errors with stopBuildOnErrors when test does not reference core",
+				subScenario: "skips builds downstream projects if upstream projects have errors with stopBuildOnErrors when test does not reference core",
 				files: getBuildSampleFileMap(func(files FileMap) {
 					files["/user/username/projects/sample1/tests/tsconfig.json"] = stringtestutil.Dedent(`
 					{
@@ -4534,13 +4534,13 @@ func TestBuildSample(t *testing.T) {
 					text, _ := files["/user/username/projects/sample1/core/index.ts"]
 					files["/user/username/projects/sample1/core/index.ts"] = text.(string) + `multiply();`
 				}),
-				cwd:			"/user/username/projects/sample1",
-				commandLineArgs:	slices.Concat([]string{"--b", "tests", "--verbose", "--stopBuildOnErrors"}, options),
+				cwd:             "/user/username/projects/sample1",
+				commandLineArgs: slices.Concat([]string{"--b", "tests", "--verbose", "--stopBuildOnErrors"}, options),
 				edits: slices.Concat(
 					noChange,
 					[]*tscEdit{
 						{
-							caption:	"fix error",
+							caption: "fix error",
 							edit: func(sys *TestSys) {
 								sys.replaceFileText("/user/username/projects/sample1/core/index.ts", "multiply();", "")
 							},
@@ -4553,7 +4553,7 @@ func TestBuildSample(t *testing.T) {
 	getBuildSampleCoreChangeEdits := func() []*tscEdit {
 		return []*tscEdit{
 			{
-				caption:	"incremental-declaration-changes",
+				caption: "incremental-declaration-changes",
 				edit: func(sys *TestSys) {
 					sys.appendFile(
 						"/user/username/projects/sample1/core/index.ts",
@@ -4563,7 +4563,7 @@ export class someClass { }`,
 				},
 			},
 			{
-				caption:	"incremental-declaration-doesnt-change",
+				caption: "incremental-declaration-doesnt-change",
 				edit: func(sys *TestSys) {
 					sys.appendFile(
 						"/user/username/projects/sample1/core/index.ts",
@@ -4578,19 +4578,19 @@ class someClass2 { }`,
 	getBuildSampleWatchDtsChangingEdits := func() []*tscEdit {
 		return []*tscEdit{
 			{
-				caption:	"Make change to core",
+				caption: "Make change to core",
 				edit: func(sys *TestSys) {
 					sys.appendFile("/user/username/projects/sample1/core/index.ts", "\nexport class someClass { }")
 				},
 			},
 			{
-				caption:	"Revert core file",
+				caption: "Revert core file",
 				edit: func(sys *TestSys) {
 					sys.replaceFileText("/user/username/projects/sample1/core/index.ts", "\nexport class someClass { }", "")
 				},
 			},
 			{
-				caption:	"Make two changes",
+				caption: "Make two changes",
 				edit: func(sys *TestSys) {
 					sys.appendFile("/user/username/projects/sample1/core/index.ts", "\nexport class someClass { }")
 					sys.appendFile("/user/username/projects/sample1/core/index.ts", "\nexport class someClass2 { }")
@@ -4601,7 +4601,7 @@ class someClass2 { }`,
 	getBuildSampleWatchNonDtsChangingEdits := func() []*tscEdit {
 		return []*tscEdit{
 			{
-				caption:	"Make local change to core",
+				caption: "Make local change to core",
 				edit: func(sys *TestSys) {
 					sys.appendFile("/user/username/projects/sample1/core/index.ts", "\nfunction foo() { }")
 				},
@@ -4611,13 +4611,13 @@ class someClass2 { }`,
 	getBuildSampleWatchNewFileEdits := func() []*tscEdit {
 		return []*tscEdit{
 			{
-				caption:	"Change to new File and build core",
+				caption: "Change to new File and build core",
 				edit: func(sys *TestSys) {
 					sys.writeFileNoError("/user/username/projects/sample1/core/newfile.ts", `export const newFileConst = 30;`)
 				},
 			},
 			{
-				caption:	"Change to new File and build core",
+				caption: "Change to new File and build core",
 				edit: func(sys *TestSys) {
 					sys.writeFileNoError("/user/username/projects/sample1/core/newfile.ts", "\nexport class someClass2 { }")
 				},
@@ -4645,26 +4645,26 @@ class someClass2 { }`,
 			`)
 		}
 		return &tscInput{
-			subScenario:		"reportErrors " + subScenario,
-			files:			getBuildSampleFileMap(nil),
-			cwd:			"/user/username/projects/sample1",
-			commandLineArgs:	slices.Concat([]string{"-b", "-w", "tests"}, options),
+			subScenario:     "reportErrors " + subScenario,
+			files:           getBuildSampleFileMap(nil),
+			cwd:             "/user/username/projects/sample1",
+			commandLineArgs: slices.Concat([]string{"-b", "-w", "tests"}, options),
 			edits: []*tscEdit{
 				{
-					caption:	"change logic",
+					caption: "change logic",
 					edit: func(sys *TestSys) {
 						sys.appendFile("/user/username/projects/sample1/logic/index.ts", "\nlet y: string = 10;")
 					},
 				},
 				{
-					caption:	"change core",
+					caption: "change core",
 					edit: func(sys *TestSys) {
 						sys.appendFile("/user/username/projects/sample1/core/index.ts", "\nlet x: string = 10;")
 					},
-					expectedDiff:	expectedDiffWithLogicError,
+					expectedDiff: expectedDiffWithLogicError,
 				},
 				{
-					caption:	"fix error in logic",
+					caption: "fix error in logic",
 					edit: func(sys *TestSys) {
 						sys.replaceFileText("/user/username/projects/sample1/logic/index.ts", "\nlet y: string = 10;", "")
 					},
@@ -4674,7 +4674,7 @@ class someClass2 { }`,
 	}
 	testCases := slices.Concat([]*tscInput{
 		{
-			subScenario:	"builds correctly when outDir is specified",
+			subScenario: "builds correctly when outDir is specified",
 			files: getBuildSampleFileMap(func(files FileMap) {
 				files["/user/username/projects/sample1/logic/tsconfig.json"] = stringtestutil.Dedent(`
 				{
@@ -4689,11 +4689,11 @@ class someClass2 { }`,
 					],
 				}`)
 			}),
-			cwd:			"/user/username/projects/sample1",
-			commandLineArgs:	[]string{"--b", "tests"},
+			cwd:             "/user/username/projects/sample1",
+			commandLineArgs: []string{"--b", "tests"},
 		},
 		{
-			subScenario:	"builds correctly when declarationDir is specified",
+			subScenario: "builds correctly when declarationDir is specified",
 			files: getBuildSampleFileMap(func(files FileMap) {
 				files["/user/username/projects/sample1/logic/tsconfig.json"] = stringtestutil.Dedent(`
 				{
@@ -4708,76 +4708,76 @@ class someClass2 { }`,
 					],
 				}`)
 			}),
-			cwd:			"/user/username/projects/sample1",
-			commandLineArgs:	[]string{"--b", "tests"},
+			cwd:             "/user/username/projects/sample1",
+			commandLineArgs: []string{"--b", "tests"},
 		},
 		{
-			subScenario:	"builds correctly when project is not composite or doesnt have any references",
+			subScenario: "builds correctly when project is not composite or doesnt have any references",
 			files: getBuildSampleFileMap(func(files FileMap) {
 				text, _ := files["/user/username/projects/sample1/core/tsconfig.json"]
 				files["/user/username/projects/sample1/core/tsconfig.json"] = strings.Replace(text.(string), `"composite": true,`, "", 1)
 			}),
-			cwd:			"/user/username/projects/sample1",
-			commandLineArgs:	[]string{"--b", "core", "--verbose"},
+			cwd:             "/user/username/projects/sample1",
+			commandLineArgs: []string{"--b", "core", "--verbose"},
 		},
 		{
-			subScenario:		"does not write any files in a dry build",
-			files:			getBuildSampleFileMap(nil),
-			cwd:			"/user/username/projects/sample1",
-			commandLineArgs:	[]string{"--b", "tests", "--dry"},
+			subScenario:     "does not write any files in a dry build",
+			files:           getBuildSampleFileMap(nil),
+			cwd:             "/user/username/projects/sample1",
+			commandLineArgs: []string{"--b", "tests", "--dry"},
 		},
 		{
-			subScenario:		"removes all files it built",
-			files:			getBuildSampleFileMap(nil),
-			cwd:			"/user/username/projects/sample1",
-			commandLineArgs:	[]string{"--b", "tests"},
+			subScenario:     "removes all files it built",
+			files:           getBuildSampleFileMap(nil),
+			cwd:             "/user/username/projects/sample1",
+			commandLineArgs: []string{"--b", "tests"},
 			edits: []*tscEdit{
 				{
-					caption:		"removes all files it built",
-					commandLineArgs:	[]string{"--b", "tests", "--clean"},
+					caption:         "removes all files it built",
+					commandLineArgs: []string{"--b", "tests", "--clean"},
 				},
 				{
-					caption:		"no change --clean",
-					commandLineArgs:	[]string{"--b", "tests", "--clean"},
+					caption:         "no change --clean",
+					commandLineArgs: []string{"--b", "tests", "--clean"},
 				},
 			},
 		},
 		{
-			subScenario:		"cleaning project in not build order doesnt throw error",
-			files:			getBuildSampleFileMap(nil),
-			cwd:			"/user/username/projects/sample1",
-			commandLineArgs:	[]string{"--b", "logic2", "--clean"},
+			subScenario:     "cleaning project in not build order doesnt throw error",
+			files:           getBuildSampleFileMap(nil),
+			cwd:             "/user/username/projects/sample1",
+			commandLineArgs: []string{"--b", "logic2", "--clean"},
 		},
 		{
-			subScenario:		"always builds under with force option",
-			files:			getBuildSampleFileMap(nil),
-			cwd:			"/user/username/projects/sample1",
-			commandLineArgs:	[]string{"--b", "tests", "--force"},
-			edits:			noChangeOnlyEdit,
+			subScenario:     "always builds under with force option",
+			files:           getBuildSampleFileMap(nil),
+			cwd:             "/user/username/projects/sample1",
+			commandLineArgs: []string{"--b", "tests", "--force"},
+			edits:           noChangeOnlyEdit,
 		},
 		{
-			subScenario:		"can detect when and what to rebuild",
-			files:			getBuildSampleFileMap(nil),
-			cwd:			"/user/username/projects/sample1",
-			commandLineArgs:	[]string{"--b", "tests", "--verbose"},
+			subScenario:     "can detect when and what to rebuild",
+			files:           getBuildSampleFileMap(nil),
+			cwd:             "/user/username/projects/sample1",
+			commandLineArgs: []string{"--b", "tests", "--verbose"},
 			edits: []*tscEdit{
 				noChange,
 				{
 					// Update a file in the leaf node (tests), only it should rebuild the last one
-					caption:	"Only builds the leaf node project",
+					caption: "Only builds the leaf node project",
 					edit: func(sys *TestSys) {
 						sys.writeFileNoError("/user/username/projects/sample1/tests/index.ts", "const m = 10;")
 					},
 				},
 				{
 					// Update a file in the parent (without affecting types), should get fast downstream builds
-					caption:	"Detects type-only changes in upstream projects",
+					caption: "Detects type-only changes in upstream projects",
 					edit: func(sys *TestSys) {
 						sys.replaceFileText("/user/username/projects/sample1/core/index.ts", "HELLO WORLD", "WELCOME PLANET")
 					},
 				},
 				{
-					caption:	"rebuilds when tsconfig changes",
+					caption: "rebuilds when tsconfig changes",
 					edit: func(sys *TestSys) {
 						sys.replaceFileText("/user/username/projects/sample1/tests/tsconfig.json", `"composite": true`, `"composite": true, "target": "es2020"`)
 					},
@@ -4785,13 +4785,13 @@ class someClass2 { }`,
 			},
 		},
 		{
-			subScenario:		"when input file text does not change but its modified time changes",
-			files:			getBuildSampleFileMap(nil),
-			cwd:			"/user/username/projects/sample1",
-			commandLineArgs:	[]string{"--b", "tests", "--verbose"},
+			subScenario:     "when input file text does not change but its modified time changes",
+			files:           getBuildSampleFileMap(nil),
+			cwd:             "/user/username/projects/sample1",
+			commandLineArgs: []string{"--b", "tests", "--verbose"},
 			edits: []*tscEdit{
 				{
-					caption:	"upstream project changes without changing file text",
+					caption: "upstream project changes without changing file text",
 					edit: func(sys *TestSys) {
 						err := sys.FS().Chtimes("/user/username/projects/sample1/core/index.ts", time.Time{}, sys.Now())
 						if err != nil {
@@ -4802,19 +4802,19 @@ class someClass2 { }`,
 			},
 		},
 		{
-			subScenario:		"when declarationMap changes",
-			files:			getBuildSampleFileMap(nil),
-			cwd:			"/user/username/projects/sample1",
-			commandLineArgs:	[]string{"--b", "tests", "--verbose"},
+			subScenario:     "when declarationMap changes",
+			files:           getBuildSampleFileMap(nil),
+			cwd:             "/user/username/projects/sample1",
+			commandLineArgs: []string{"--b", "tests", "--verbose"},
 			edits: []*tscEdit{
 				{
-					caption:	"Disable declarationMap",
+					caption: "Disable declarationMap",
 					edit: func(sys *TestSys) {
 						sys.replaceFileText("/user/username/projects/sample1/core/tsconfig.json", `"declarationMap": true,`, `"declarationMap": false,`)
 					},
 				},
 				{
-					caption:	"Enable declarationMap",
+					caption: "Enable declarationMap",
 					edit: func(sys *TestSys) {
 						sys.replaceFileText("/user/username/projects/sample1/core/tsconfig.json", `"declarationMap": false,`, `"declarationMap": true,`)
 					},
@@ -4822,58 +4822,58 @@ class someClass2 { }`,
 			},
 		},
 		{
-			subScenario:		"indicates that it would skip builds during a dry build",
-			files:			getBuildSampleFileMap(nil),
-			cwd:			"/user/username/projects/sample1",
-			commandLineArgs:	[]string{"--b", "tests"},
+			subScenario:     "indicates that it would skip builds during a dry build",
+			files:           getBuildSampleFileMap(nil),
+			cwd:             "/user/username/projects/sample1",
+			commandLineArgs: []string{"--b", "tests"},
 			edits: []*tscEdit{
 				{
-					caption:		"--dry",
-					commandLineArgs:	[]string{"--b", "tests", "--dry"},
+					caption:         "--dry",
+					commandLineArgs: []string{"--b", "tests", "--dry"},
 				},
 			},
 		},
 		{
-			subScenario:		"rebuilds from start if force option is set",
-			files:			getBuildSampleFileMap(nil),
-			cwd:			"/user/username/projects/sample1",
-			commandLineArgs:	[]string{"--b", "tests"},
+			subScenario:     "rebuilds from start if force option is set",
+			files:           getBuildSampleFileMap(nil),
+			cwd:             "/user/username/projects/sample1",
+			commandLineArgs: []string{"--b", "tests"},
 			edits: []*tscEdit{
 				{
-					caption:		"--force build",
-					commandLineArgs:	[]string{"--b", "tests", "--verbose", "--force"},
+					caption:         "--force build",
+					commandLineArgs: []string{"--b", "tests", "--verbose", "--force"},
 				},
 			},
 		},
 		{
-			subScenario:	"tsbuildinfo has error",
+			subScenario: "tsbuildinfo has error",
 			files: FileMap{
-				"/home/src/workspaces/project/main.ts":			"export const x = 10;",
-				"/home/src/workspaces/project/tsconfig.json":		"{}",
-				"/home/src/workspaces/project/tsconfig.tsbuildinfo":	"Some random string",
+				"/home/src/workspaces/project/main.ts":              "export const x = 10;",
+				"/home/src/workspaces/project/tsconfig.json":        "{}",
+				"/home/src/workspaces/project/tsconfig.tsbuildinfo": "Some random string",
 			},
-			commandLineArgs:	[]string{"--b", "-i", "-v"},
+			commandLineArgs: []string{"--b", "-i", "-v"},
 			edits: []*tscEdit{
 				{
-					caption:	"tsbuildinfo written has error",
+					caption: "tsbuildinfo written has error",
 					edit: func(sys *TestSys) {
 						// This is to ensure the non incremental doesnt crash - as it wont have tsbuildInfo
 						if !sys.forIncrementalCorrectness {
 							sys.prependFile("/home/src/workspaces/project/tsconfig.tsbuildinfo", "Some random string")
-							sys.replaceFileText("/home/src/workspaces/project/tsconfig.tsbuildinfo", fmt.Sprintf(`"version":"%s"`, core.Version()), fmt.Sprintf(`"version":"%s"`, harnessutil.FakeTSVersion))	// build info won't parse, need to manually sterilize for baseline
+							sys.replaceFileText("/home/src/workspaces/project/tsconfig.tsbuildinfo", fmt.Sprintf(`"version":"%s"`, core.Version()), fmt.Sprintf(`"version":"%s"`, harnessutil.FakeTSVersion)) // build info won't parse, need to manually sterilize for baseline
 						}
 					},
 				},
 			},
 		},
 		{
-			subScenario:		"rebuilds completely when version in tsbuildinfo doesnt match ts version",
-			files:			getBuildSampleFileMap(nil),
-			cwd:			"/user/username/projects/sample1",
-			commandLineArgs:	[]string{"--b", "tests", "--verbose"},
+			subScenario:     "rebuilds completely when version in tsbuildinfo doesnt match ts version",
+			files:           getBuildSampleFileMap(nil),
+			cwd:             "/user/username/projects/sample1",
+			commandLineArgs: []string{"--b", "tests", "--verbose"},
 			edits: []*tscEdit{
 				{
-					caption:	"convert tsbuildInfo version to something that is say to previous version",
+					caption: "convert tsbuildInfo version to something that is say to previous version",
 					edit: func(sys *TestSys) {
 						// This is to ensure the non incremental doesnt crash - as it wont have tsbuildInfo
 						if !sys.forIncrementalCorrectness {
@@ -4886,7 +4886,7 @@ class someClass2 { }`,
 			},
 		},
 		{
-			subScenario:	"rebuilds when extended config file changes",
+			subScenario: "rebuilds when extended config file changes",
 			files: getBuildSampleFileMap(func(files FileMap) {
 				files["/user/username/projects/sample1/tests/tsconfig.base.json"] = stringtestutil.Dedent(`
 				{
@@ -4897,11 +4897,11 @@ class someClass2 { }`,
 				text, _ := files["/user/username/projects/sample1/tests/tsconfig.json"]
 				files["/user/username/projects/sample1/tests/tsconfig.json"] = strings.Replace(text.(string), `"references": [`, `"extends": "./tsconfig.base.json", "references": [`, 1)
 			}),
-			cwd:			"/user/username/projects/sample1",
-			commandLineArgs:	[]string{"--b", "tests", "--verbose"},
+			cwd:             "/user/username/projects/sample1",
+			commandLineArgs: []string{"--b", "tests", "--verbose"},
 			edits: []*tscEdit{
 				{
-					caption:	"change extended file",
+					caption: "change extended file",
 					edit: func(sys *TestSys) {
 						sys.writeFileNoError("/user/username/projects/sample1/tests/tsconfig.base.json", stringtestutil.Dedent(`
 						{
@@ -4912,52 +4912,52 @@ class someClass2 { }`,
 			},
 		},
 		{
-			subScenario:		"building project in not build order doesnt throw error",
-			files:			getBuildSampleFileMap(nil),
-			cwd:			"/user/username/projects/sample1",
-			commandLineArgs:	[]string{"--b", "logic2/tsconfig.json", "--verbose"},
+			subScenario:     "building project in not build order doesnt throw error",
+			files:           getBuildSampleFileMap(nil),
+			cwd:             "/user/username/projects/sample1",
+			commandLineArgs: []string{"--b", "logic2/tsconfig.json", "--verbose"},
 		},
 		{
-			subScenario:	"builds downstream projects even if upstream projects have errors",
+			subScenario: "builds downstream projects even if upstream projects have errors",
 			files: getBuildSampleFileMap(func(files FileMap) {
 				text, _ := files["/user/username/projects/sample1/logic/index.ts"]
 				files["/user/username/projects/sample1/logic/index.ts"] = strings.Replace(text.(string), "c.multiply(10, 15)", `c.muitply()`, 1)
 			}),
-			cwd:			"/user/username/projects/sample1",
-			commandLineArgs:	[]string{"--b", "tests", "--verbose"},
-			edits:			noChangeOnlyEdit,
+			cwd:             "/user/username/projects/sample1",
+			commandLineArgs: []string{"--b", "tests", "--verbose"},
+			edits:           noChangeOnlyEdit,
 		},
 		{
-			subScenario:		"listFiles",
-			files:			getBuildSampleFileMap(nil),
-			cwd:			"/user/username/projects/sample1",
-			commandLineArgs:	[]string{"--b", "tests", "--listFiles"},
-			edits:			getBuildSampleCoreChangeEdits(),
+			subScenario:     "listFiles",
+			files:           getBuildSampleFileMap(nil),
+			cwd:             "/user/username/projects/sample1",
+			commandLineArgs: []string{"--b", "tests", "--listFiles"},
+			edits:           getBuildSampleCoreChangeEdits(),
 		},
 		{
-			subScenario:		"listEmittedFiles",
-			files:			getBuildSampleFileMap(nil),
-			cwd:			"/user/username/projects/sample1",
-			commandLineArgs:	[]string{"--b", "tests", "--listEmittedFiles"},
-			edits:			getBuildSampleCoreChangeEdits(),
+			subScenario:     "listEmittedFiles",
+			files:           getBuildSampleFileMap(nil),
+			cwd:             "/user/username/projects/sample1",
+			commandLineArgs: []string{"--b", "tests", "--listEmittedFiles"},
+			edits:           getBuildSampleCoreChangeEdits(),
 		},
 		{
-			subScenario:		"explainFiles",
-			files:			getBuildSampleFileMap(nil),
-			cwd:			"/user/username/projects/sample1",
-			commandLineArgs:	[]string{"--b", "tests", "--explainFiles", "--v"},
-			edits:			getBuildSampleCoreChangeEdits(),
+			subScenario:     "explainFiles",
+			files:           getBuildSampleFileMap(nil),
+			cwd:             "/user/username/projects/sample1",
+			commandLineArgs: []string{"--b", "tests", "--explainFiles", "--v"},
+			edits:           getBuildSampleCoreChangeEdits(),
 		},
 		{
-			subScenario:		"sample",
-			files:			getBuildSampleFileMap(nil),
-			cwd:			"/user/username/projects/sample1",
-			commandLineArgs:	[]string{"--b", "tests", "--verbose"},
+			subScenario:     "sample",
+			files:           getBuildSampleFileMap(nil),
+			cwd:             "/user/username/projects/sample1",
+			commandLineArgs: []string{"--b", "tests", "--verbose"},
 			edits: slices.Concat(
 				getBuildSampleCoreChangeEdits(),
 				[]*tscEdit{
 					{
-						caption:	"when logic config changes declaration dir",
+						caption: "when logic config changes declaration dir",
 						edit: func(sys *TestSys) {
 							sys.replaceFileText(
 								"/user/username/projects/sample1/logic/tsconfig.json",
@@ -4972,7 +4972,7 @@ class someClass2 { }`,
 			),
 		},
 		{
-			subScenario:	"when logic specifies tsBuildInfoFile",
+			subScenario: "when logic specifies tsBuildInfoFile",
 			files: getBuildSampleFileMap(func(files FileMap) {
 				text, _ := files["/user/username/projects/sample1/logic/tsconfig.json"]
 				files["/user/username/projects/sample1/logic/tsconfig.json"] = strings.Replace(
@@ -4983,11 +4983,11 @@ class someClass2 { }`,
 					1,
 				)
 			}),
-			cwd:			"/user/username/projects/sample1",
-			commandLineArgs:	[]string{"--b", "tests", "--verbose"},
+			cwd:             "/user/username/projects/sample1",
+			commandLineArgs: []string{"--b", "tests", "--verbose"},
 		},
 		{
-			subScenario:	"when declaration option changes",
+			subScenario: "when declaration option changes",
 			files: getBuildSampleFileMap(func(files FileMap) {
 				files["/user/username/projects/sample1/core/tsconfig.json"] = stringtestutil.Dedent(`
 				{
@@ -4997,11 +4997,11 @@ class someClass2 { }`,
 					},
 				}`)
 			}),
-			cwd:			"/user/username/projects/sample1",
-			commandLineArgs:	[]string{"--b", "core", "--verbose"},
+			cwd:             "/user/username/projects/sample1",
+			commandLineArgs: []string{"--b", "core", "--verbose"},
 			edits: []*tscEdit{
 				{
-					caption:	"incremental-declaration-changes",
+					caption: "incremental-declaration-changes",
 					edit: func(sys *TestSys) {
 						sys.replaceFileText("/user/username/projects/sample1/core/tsconfig.json", `"incremental": true,`, `"incremental": true, "declaration": true,`)
 					},
@@ -5009,7 +5009,7 @@ class someClass2 { }`,
 			},
 		},
 		{
-			subScenario:	"when target option changes",
+			subScenario: "when target option changes",
 			files: getBuildSampleFileMap(func(files FileMap) {
 				files[getTestLibPathFor("esnext.full")] = `/// <reference no-default-lib="true"/>
 /// <reference lib="esnext" />`
@@ -5025,11 +5025,11 @@ class someClass2 { }`,
 					},
 				}`)
 			}),
-			cwd:			"/user/username/projects/sample1",
-			commandLineArgs:	[]string{"--b", "core", "--verbose"},
+			cwd:             "/user/username/projects/sample1",
+			commandLineArgs: []string{"--b", "core", "--verbose"},
 			edits: []*tscEdit{
 				{
-					caption:	"incremental-declaration-changes",
+					caption: "incremental-declaration-changes",
 					edit: func(sys *TestSys) {
 						sys.replaceFileText("/user/username/projects/sample1/core/tsconfig.json", `esnext`, `es5`)
 					},
@@ -5037,7 +5037,7 @@ class someClass2 { }`,
 			},
 		},
 		{
-			subScenario:	"when module option changes",
+			subScenario: "when module option changes",
 			files: getBuildSampleFileMap(func(files FileMap) {
 				files["/user/username/projects/sample1/core/tsconfig.json"] = stringtestutil.Dedent(`
 				{
@@ -5047,11 +5047,11 @@ class someClass2 { }`,
 					},
 				}`)
 			}),
-			cwd:			"/user/username/projects/sample1",
-			commandLineArgs:	[]string{"--b", "core", "--verbose"},
+			cwd:             "/user/username/projects/sample1",
+			commandLineArgs: []string{"--b", "core", "--verbose"},
 			edits: []*tscEdit{
 				{
-					caption:	"incremental-declaration-changes",
+					caption: "incremental-declaration-changes",
 					edit: func(sys *TestSys) {
 						sys.replaceFileText("/user/username/projects/sample1/core/tsconfig.json", `node18`, `nodenext`)
 					},
@@ -5059,7 +5059,7 @@ class someClass2 { }`,
 			},
 		},
 		{
-			subScenario:	"when esModuleInterop option changes",
+			subScenario: "when esModuleInterop option changes",
 			files: getBuildSampleFileMap(func(files FileMap) {
 				files["/user/username/projects/sample1/tests/tsconfig.json"] = stringtestutil.Dedent(`
 				{
@@ -5076,11 +5076,11 @@ class someClass2 { }`,
 					},
 				}`)
 			}),
-			cwd:			"/user/username/projects/sample1",
-			commandLineArgs:	[]string{"--b", "tests", "--verbose"},
+			cwd:             "/user/username/projects/sample1",
+			commandLineArgs: []string{"--b", "tests", "--verbose"},
 			edits: []*tscEdit{
 				{
-					caption:	"incremental-declaration-changes",
+					caption: "incremental-declaration-changes",
 					edit: func(sys *TestSys) {
 						sys.replaceFileText("/user/username/projects/sample1/tests/tsconfig.json", `"esModuleInterop": false`, `"esModuleInterop": true`)
 					},
@@ -5089,7 +5089,7 @@ class someClass2 { }`,
 		},
 		{
 			// !!! sheetal this is not reporting error as file not found is not yet implemented
-			subScenario:	"reports error if input file is missing",
+			subScenario: "reports error if input file is missing",
 			files: getBuildSampleFileMap(func(files FileMap) {
 				files["/user/username/projects/sample1/core/tsconfig.json"] = stringtestutil.Dedent(`
 				{
@@ -5098,12 +5098,12 @@ class someClass2 { }`,
 				}`)
 				delete(files, "/user/username/projects/sample1/core/anotherModule.ts")
 			}),
-			cwd:			"/user/username/projects/sample1",
-			commandLineArgs:	[]string{"--b", "tests", "--verbose"},
+			cwd:             "/user/username/projects/sample1",
+			commandLineArgs: []string{"--b", "tests", "--verbose"},
 		},
 		{
 			// !!! sheetal this is not reporting error as file not found is not yet implemented
-			subScenario:	"reports error if input file is missing with force",
+			subScenario: "reports error if input file is missing with force",
 			files: getBuildSampleFileMap(func(files FileMap) {
 				files["/user/username/projects/sample1/core/tsconfig.json"] = stringtestutil.Dedent(`
 				{
@@ -5112,61 +5112,61 @@ class someClass2 { }`,
 				}`)
 				delete(files, "/user/username/projects/sample1/core/anotherModule.ts")
 			}),
-			cwd:			"/user/username/projects/sample1",
-			commandLineArgs:	[]string{"--b", "tests", "--verbose", "--force"},
+			cwd:             "/user/username/projects/sample1",
+			commandLineArgs: []string{"--b", "tests", "--verbose", "--force"},
 		},
 		{
-			subScenario:		"change builds changes and reports found errors message",
-			files:			getBuildSampleFileMap(nil),
-			cwd:			"/user/username/projects/sample1",
-			commandLineArgs:	[]string{"--b", "-w", "tests"},
-			edits:			getBuildSampleWatchDtsChangingEdits(),
+			subScenario:     "change builds changes and reports found errors message",
+			files:           getBuildSampleFileMap(nil),
+			cwd:             "/user/username/projects/sample1",
+			commandLineArgs: []string{"--b", "-w", "tests"},
+			edits:           getBuildSampleWatchDtsChangingEdits(),
 		},
 		{
-			subScenario:		"non local change does not start build of referencing projects",
-			files:			getBuildSampleFileMap(nil),
-			cwd:			"/user/username/projects/sample1",
-			commandLineArgs:	[]string{"--b", "-w", "tests"},
-			edits:			getBuildSampleWatchNonDtsChangingEdits(),
+			subScenario:     "non local change does not start build of referencing projects",
+			files:           getBuildSampleFileMap(nil),
+			cwd:             "/user/username/projects/sample1",
+			commandLineArgs: []string{"--b", "-w", "tests"},
+			edits:           getBuildSampleWatchNonDtsChangingEdits(),
 		},
 		{
-			subScenario:		"builds when new file is added, and its subsequent updates",
-			files:			getBuildSampleFileMap(nil),
-			cwd:			"/user/username/projects/sample1",
-			commandLineArgs:	[]string{"--b", "-w", "tests"},
-			edits:			getBuildSampleWatchNewFileEdits(),
+			subScenario:     "builds when new file is added, and its subsequent updates",
+			files:           getBuildSampleFileMap(nil),
+			cwd:             "/user/username/projects/sample1",
+			commandLineArgs: []string{"--b", "-w", "tests"},
+			edits:           getBuildSampleWatchNewFileEdits(),
 		},
 		{
-			subScenario:		"change builds changes and reports found errors message with circular references",
-			files:			getBuildSampleFileMap(makeCircularReferences),
-			cwd:			"/user/username/projects/sample1",
-			commandLineArgs:	[]string{"--b", "-w", "tests"},
-			edits:			getBuildSampleWatchDtsChangingEdits(),
+			subScenario:     "change builds changes and reports found errors message with circular references",
+			files:           getBuildSampleFileMap(makeCircularReferences),
+			cwd:             "/user/username/projects/sample1",
+			commandLineArgs: []string{"--b", "-w", "tests"},
+			edits:           getBuildSampleWatchDtsChangingEdits(),
 		},
 		{
-			subScenario:		"non local change does not start build of referencing projects with circular references",
-			files:			getBuildSampleFileMap(makeCircularReferences),
-			cwd:			"/user/username/projects/sample1",
-			commandLineArgs:	[]string{"--b", "-w", "tests"},
-			edits:			getBuildSampleWatchNonDtsChangingEdits(),
+			subScenario:     "non local change does not start build of referencing projects with circular references",
+			files:           getBuildSampleFileMap(makeCircularReferences),
+			cwd:             "/user/username/projects/sample1",
+			commandLineArgs: []string{"--b", "-w", "tests"},
+			edits:           getBuildSampleWatchNonDtsChangingEdits(),
 		},
 		{
-			subScenario:		"builds when new file is added, and its subsequent updates with circular references",
-			files:			getBuildSampleFileMap(makeCircularReferences),
-			cwd:			"/user/username/projects/sample1",
-			commandLineArgs:	[]string{"--b", "-w", "tests"},
-			edits:			getBuildSampleWatchNewFileEdits(),
+			subScenario:     "builds when new file is added, and its subsequent updates with circular references",
+			files:           getBuildSampleFileMap(makeCircularReferences),
+			cwd:             "/user/username/projects/sample1",
+			commandLineArgs: []string{"--b", "-w", "tests"},
+			edits:           getBuildSampleWatchNewFileEdits(),
 		},
 		{
-			subScenario:	"watches config files that are not present",
+			subScenario: "watches config files that are not present",
 			files: getBuildSampleFileMap(func(files FileMap) {
 				delete(files, "/user/username/projects/sample1/logic/tsconfig.json")
 			}),
-			cwd:			"/user/username/projects/sample1",
-			commandLineArgs:	[]string{"--b", "-w", "tests"},
+			cwd:             "/user/username/projects/sample1",
+			commandLineArgs: []string{"--b", "-w", "tests"},
 			edits: []*tscEdit{
 				{
-					caption:	"Write logic",
+					caption: "Write logic",
 					edit: func(sys *TestSys) {
 						sys.writeFileNoError("/user/username/projects/sample1/logic/tsconfig.json", getLogicConfig())
 					},
@@ -5177,19 +5177,19 @@ class someClass2 { }`,
 		getIncrementalErrorTest("when preserveWatchOutput is passed on command line", []string{"--preserveWatchOutput"}),
 		getIncrementalErrorTest("when stopBuildOnErrors is passed on command line", []string{"--stopBuildOnErrors"}),
 		{
-			subScenario:		"incremental updates in verbose mode",
-			files:			getBuildSampleFileMap(nil),
-			cwd:			"/user/username/projects/sample1",
-			commandLineArgs:	[]string{"--b", "-w", "tests", "--verbose"},
+			subScenario:     "incremental updates in verbose mode",
+			files:           getBuildSampleFileMap(nil),
+			cwd:             "/user/username/projects/sample1",
+			commandLineArgs: []string{"--b", "-w", "tests", "--verbose"},
 			edits: []*tscEdit{
 				{
-					caption:	"Make non dts change",
+					caption: "Make non dts change",
 					edit: func(sys *TestSys) {
 						sys.appendFile("/user/username/projects/sample1/logic/index.ts", "\nfunction someFn() { }")
 					},
 				},
 				{
-					caption:	"Make dts change",
+					caption: "Make dts change",
 					edit: func(sys *TestSys) {
 						sys.replaceFileText("/user/username/projects/sample1/logic/index.ts", "\nfunction someFn() { }", "\nexport function someFn() { }")
 					},
@@ -5197,14 +5197,14 @@ class someClass2 { }`,
 			},
 		},
 		{
-			subScenario:		"should not trigger recompilation because of program emit",
-			files:			getBuildSampleFileMap(nil),
-			cwd:			"/user/username/projects/sample1",
-			commandLineArgs:	[]string{"--b", "-w", "core", "--verbose"},
+			subScenario:     "should not trigger recompilation because of program emit",
+			files:           getBuildSampleFileMap(nil),
+			cwd:             "/user/username/projects/sample1",
+			commandLineArgs: []string{"--b", "-w", "core", "--verbose"},
 			edits: []*tscEdit{
 				noChange,
 				{
-					caption:	"Add new file",
+					caption: "Add new file",
 					edit: func(sys *TestSys) {
 						sys.writeFileNoError("/user/username/projects/sample1/core/file3.ts", `export const y = 10;`)
 					},
@@ -5213,7 +5213,7 @@ class someClass2 { }`,
 			},
 		},
 		{
-			subScenario:	"should not trigger recompilation because of program emit with outDir specified",
+			subScenario: "should not trigger recompilation because of program emit with outDir specified",
 			files: getBuildSampleFileMap(func(files FileMap) {
 				files["/user/username/projects/sample1/core/tsconfig.json"] = stringtestutil.Dedent(`
 				{
@@ -5223,12 +5223,12 @@ class someClass2 { }`,
 					}
                 }`)
 			}),
-			cwd:			"/user/username/projects/sample1",
-			commandLineArgs:	[]string{"--b", "-w", "core", "--verbose"},
+			cwd:             "/user/username/projects/sample1",
+			commandLineArgs: []string{"--b", "-w", "core", "--verbose"},
 			edits: []*tscEdit{
 				noChange,
 				{
-					caption:	"Add new file",
+					caption: "Add new file",
 					edit: func(sys *TestSys) {
 						sys.writeFileNoError("/user/username/projects/sample1/core/file3.ts", `export const y = 10;`)
 					},
@@ -5301,13 +5301,13 @@ func TestBuildTransitiveReferences(t *testing.T) {
 	}
 	testCases := []*tscInput{
 		{
-			subScenario:		"builds correctly",
-			files:			getBuildTransitiveReferencesFileMap(nil),
-			cwd:			"/user/username/projects/transitiveReferences",
-			commandLineArgs:	[]string{"--b", "tsconfig.c.json", "--listFiles"},
+			subScenario:     "builds correctly",
+			files:           getBuildTransitiveReferencesFileMap(nil),
+			cwd:             "/user/username/projects/transitiveReferences",
+			commandLineArgs: []string{"--b", "tsconfig.c.json", "--listFiles"},
 		},
 		{
-			subScenario:	"reports error about module not found with node resolution with external module name",
+			subScenario: "reports error about module not found with node resolution with external module name",
 			files: getBuildTransitiveReferencesFileMap(func(files FileMap) {
 				files["/user/username/projects/transitiveReferences/b.ts"] = `import {A} from 'a';
 export const b = new A();`
@@ -5321,8 +5321,8 @@ export const b = new A();`
 					"references": [{ "path": "tsconfig.a.json" }],
 				}`)
 			}),
-			cwd:			"/user/username/projects/transitiveReferences",
-			commandLineArgs:	[]string{"--b", "tsconfig.c.json", "--listFiles"},
+			cwd:             "/user/username/projects/transitiveReferences",
+			commandLineArgs: []string{"--b", "tsconfig.c.json", "--listFiles"},
 		},
 	}
 
@@ -5335,9 +5335,9 @@ func TestBuildSolutionProject(t *testing.T) {
 	t.Parallel()
 	testCases := []*tscInput{
 		{
-			subScenario:	"verify that subsequent builds after initial build doesnt build anything",
+			subScenario: "verify that subsequent builds after initial build doesnt build anything",
 			files: FileMap{
-				"/home/src/workspaces/solution/src/folder/index.ts":	`export const x = 10;`,
+				"/home/src/workspaces/solution/src/folder/index.ts": `export const x = 10;`,
 				"/home/src/workspaces/solution/src/folder/tsconfig.json": stringtestutil.Dedent(`
                     {
                         "files": ["index.ts"],
@@ -5346,7 +5346,7 @@ func TestBuildSolutionProject(t *testing.T) {
                         }
                     }
                 `),
-				"/home/src/workspaces/solution/src/folder2/index.ts":	`export const x = 10;`,
+				"/home/src/workspaces/solution/src/folder2/index.ts": `export const x = 10;`,
 				"/home/src/workspaces/solution/src/folder2/tsconfig.json": stringtestutil.Dedent(`
                     {
                         "files": ["index.ts"],
@@ -5366,7 +5366,7 @@ func TestBuildSolutionProject(t *testing.T) {
 							{ "path": "./folder2" },
 						]
                 }`),
-				"/home/src/workspaces/solution/tests/index.ts":	`export const x = 10;`,
+				"/home/src/workspaces/solution/tests/index.ts": `export const x = 10;`,
 				"/home/src/workspaces/solution/tests/tsconfig.json": stringtestutil.Dedent(`
                     {
                         "files": ["index.ts"],
@@ -5391,12 +5391,12 @@ func TestBuildSolutionProject(t *testing.T) {
                     }
                 `),
 			},
-			cwd:			"/home/src/workspaces/solution",
-			commandLineArgs:	[]string{"--b", "--v"},
-			edits:			noChangeOnlyEdit,
+			cwd:             "/home/src/workspaces/solution",
+			commandLineArgs: []string{"--b", "--v"},
+			edits:           noChangeOnlyEdit,
 		},
 		{
-			subScenario:	"when solution is referenced indirectly",
+			subScenario: "when solution is referenced indirectly",
 			files: FileMap{
 				"/home/src/workspaces/solution/project1/tsconfig.json": stringtestutil.Dedent(`
                     {
@@ -5410,7 +5410,7 @@ func TestBuildSolutionProject(t *testing.T) {
                         "references": []
                     }
                 `),
-				"/home/src/workspaces/solution/project2/src/b.ts":	"export const b = 10;",
+				"/home/src/workspaces/solution/project2/src/b.ts": "export const b = 10;",
 				"/home/src/workspaces/solution/project3/tsconfig.json": stringtestutil.Dedent(`
                     {
                         "compilerOptions": { "composite": true },
@@ -5420,20 +5420,20 @@ func TestBuildSolutionProject(t *testing.T) {
 						]
                     }
                 `),
-				"/home/src/workspaces/solution/project3/src/c.ts":	"export const c = 10;",
+				"/home/src/workspaces/solution/project3/src/c.ts": "export const c = 10;",
 				"/home/src/workspaces/solution/project4/tsconfig.json": stringtestutil.Dedent(`
                     {
                         "compilerOptions": { "composite": true },
                         "references": [{ "path": "../project3" }]
                     }
                 `),
-				"/home/src/workspaces/solution/project4/src/d.ts":	"export const d = 10;",
+				"/home/src/workspaces/solution/project4/src/d.ts": "export const d = 10;",
 			},
-			cwd:			"/home/src/workspaces/solution",
-			commandLineArgs:	[]string{"--b", "project4", "--verbose", "--explainFiles"},
+			cwd:             "/home/src/workspaces/solution",
+			commandLineArgs: []string{"--b", "project4", "--verbose", "--explainFiles"},
 			edits: []*tscEdit{
 				{
-					caption:	"modify project3 file",
+					caption: "modify project3 file",
 					edit: func(sys *TestSys) {
 						sys.replaceFileText("/home/src/workspaces/solution/project3/src/c.ts", "c = ", "cc = ")
 					},
@@ -5441,7 +5441,7 @@ func TestBuildSolutionProject(t *testing.T) {
 			},
 		},
 		{
-			subScenario:	"has empty files diagnostic when files is empty and no references are provided",
+			subScenario: "has empty files diagnostic when files is empty and no references are provided",
 			files: FileMap{
 				"/home/src/workspaces/solution/no-references/tsconfig.json": stringtestutil.Dedent(`
                     {
@@ -5455,13 +5455,13 @@ func TestBuildSolutionProject(t *testing.T) {
                         },
                     }`),
 			},
-			cwd:			"/home/src/workspaces/solution",
-			commandLineArgs:	[]string{"--b", "no-references"},
+			cwd:             "/home/src/workspaces/solution",
+			commandLineArgs: []string{"--b", "no-references"},
 		},
 		{
-			subScenario:	"does not have empty files diagnostic when files is empty and references are provided",
+			subScenario: "does not have empty files diagnostic when files is empty and references are provided",
 			files: FileMap{
-				"/home/src/workspaces/solution/core/index.ts":	"export function multiply(a: number, b: number) { return a * b; }",
+				"/home/src/workspaces/solution/core/index.ts": "export function multiply(a: number, b: number) { return a * b; }",
 				"/home/src/workspaces/solution/core/tsconfig.json": stringtestutil.Dedent(`
                     {
                         "compilerOptions": {
@@ -5485,8 +5485,8 @@ func TestBuildSolutionProject(t *testing.T) {
                         },
                     }`),
 			},
-			cwd:			"/home/src/workspaces/solution",
-			commandLineArgs:	[]string{"--b", "with-references"},
+			cwd:             "/home/src/workspaces/solution",
+			commandLineArgs: []string{"--b", "with-references"},
 		},
 	}
 
@@ -5499,7 +5499,7 @@ func TestBuildProjectReferenceRedirectWithMultipleSubProjects(t *testing.T) {
 	t.Parallel()
 	testCases := []*tscInput{
 		{
-			subScenario:	"uses correct project reference redirect when file belongs to multiple sub-projects",
+			subScenario: "uses correct project reference redirect when file belongs to multiple sub-projects",
 			files: FileMap{
 				// Consumer tsconfig - uses customConditions and moduleSuffixes for react-native
 				"/home/src/workspaces/project/tsconfig.json": stringtestutil.Dedent(`
@@ -5569,18 +5569,18 @@ func TestBuildProjectReferenceRedirectWithMultipleSubProjects(t *testing.T) {
 						}
 					}`),
 				// Web entry point
-				"/home/src/workspaces/project/pkg/index.ts":	`export { platform } from "./src/util";`,
+				"/home/src/workspaces/project/pkg/index.ts": `export { platform } from "./src/util";`,
 				// Native entry point (same content, but should resolve internal imports using native tsconfig)
-				"/home/src/workspaces/project/pkg/index.native.ts":	`export { platform } from "./src/util";`,
+				"/home/src/workspaces/project/pkg/index.native.ts": `export { platform } from "./src/util";`,
 				// Web util
-				"/home/src/workspaces/project/pkg/src/util.ts":	`export const platform = "web" as const;`,
+				"/home/src/workspaces/project/pkg/src/util.ts": `export const platform = "web" as const;`,
 				// Native util
-				"/home/src/workspaces/project/pkg/src/util.native.ts":	`export const platform = "native" as const;`,
+				"/home/src/workspaces/project/pkg/src/util.native.ts": `export const platform = "native" as const;`,
 				// node_modules symlink
-				"/home/src/workspaces/project/node_modules/pkg":	vfstest.Symlink("/home/src/workspaces/project/pkg"),
+				"/home/src/workspaces/project/node_modules/pkg": vfstest.Symlink("/home/src/workspaces/project/pkg"),
 			},
-			cwd:			"/home/src/workspaces/project",
-			commandLineArgs:	[]string{"--b", "--verbose"},
+			cwd:             "/home/src/workspaces/project",
+			commandLineArgs: []string{"--b", "--verbose"},
 		},
 	}
 

@@ -22,21 +22,21 @@ acb/*2*/;`
 	defer done()
 	f.GoToMarker(t, "1")
 	f.VerifyApplyCodeActionFromCompletion(t, new("1"), &fourslash.ApplyCodeActionFromCompletionOptions{
-		Name:		"abc",
-		Source:		"./a",
-		Description:	"Add import from \"./a\"",
+		Name:        "abc",
+		Source:      "./a",
+		Description: "Add import from \"./a\"",
 		NewFileContent: new(`import { abc } from "./a";
 
 acb;`),
 	})
 	f.GoToMarker(t, "2")
 	f.VerifyApplyCodeActionFromCompletion(t, new("2"), &fourslash.ApplyCodeActionFromCompletionOptions{
-		Name:	"abc",
-		Source:	"./a",
+		Name:   "abc",
+		Source: "./a",
 		AutoImportFix: &lsproto.AutoImportFix{
 			ModuleSpecifier: "./a",
 		},
-		Description:	"Add import from \"./a\"",
+		Description: "Add import from \"./a\"",
 		NewFileContent: new(`import { abc } from "./a";
 
 acb;`),

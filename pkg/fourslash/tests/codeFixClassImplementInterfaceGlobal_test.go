@@ -31,11 +31,11 @@ export interface Service {
 	defer done()
 	f.GoToFile(t, "/src/test.ts")
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Implement interface 'Service'",
+		Description: "Implement interface 'Service'",
 		NewFileContent: `import { Disposable, Service } from './lifecycle';
 export class EditingService implements Service {
     d: Disposable;
 }`,
-		Index:	0,
+		Index: 0,
 	})
 }

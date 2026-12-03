@@ -10,34 +10,34 @@ import (
 )
 
 type TextRangeWithKind struct {
-	Loc	core.TextRange
-	Kind	ast.Kind
+	Loc  core.TextRange
+	Kind ast.Kind
 }
 
 func NewTextRangeWithKind(pos int, end int, kind ast.Kind) TextRangeWithKind {
 	return TextRangeWithKind{
-		Loc:	core.NewTextRange(pos, end),
-		Kind:	kind,
+		Loc:  core.NewTextRange(pos, end),
+		Kind: kind,
 	}
 }
 
 type tokenInfo struct {
-	leadingTrivia	[]TextRangeWithKind
-	token		TextRangeWithKind
-	trailingTrivia	[]TextRangeWithKind
+	leadingTrivia  []TextRangeWithKind
+	token          TextRangeWithKind
+	trailingTrivia []TextRangeWithKind
 }
 
 type formattingScanner struct {
-	s			*scanner.Scanner
-	startPos		int
-	endPos			int
-	savedPos		int
-	hasLastTokenInfo	bool
-	lastTokenInfo		tokenInfo
-	lastScanAction		scanAction
-	leadingTrivia		[]TextRangeWithKind
-	trailingTrivia		[]TextRangeWithKind
-	wasNewLine		bool
+	s                *scanner.Scanner
+	startPos         int
+	endPos           int
+	savedPos         int
+	hasLastTokenInfo bool
+	lastTokenInfo    tokenInfo
+	lastScanAction   scanAction
+	leadingTrivia    []TextRangeWithKind
+	trailingTrivia   []TextRangeWithKind
+	wasNewLine       bool
 }
 
 func newFormattingScanner(text string, languageVariant core.LanguageVariant, startPos int, endPos int, worker *formatSpanWorker) []core.TextChange {
@@ -48,10 +48,10 @@ func newFormattingScanner(text string, languageVariant core.LanguageVariant, sta
 	scan.ResetTokenState(startPos)
 
 	fmtScn := &formattingScanner{
-		s:		scan,
-		startPos:	startPos,
-		endPos:		endPos,
-		wasNewLine:	true,
+		s:          scan,
+		startPos:   startPos,
+		endPos:     endPos,
+		wasNewLine: true,
 	}
 
 	res := worker.execute(fmtScn)
@@ -176,7 +176,7 @@ func startsWithSlashToken(t ast.Kind) bool {
 type scanAction int
 
 const (
-	actionScan	scanAction	= iota
+	actionScan scanAction = iota
 	actionRescanGreaterThanToken
 	actionRescanSlashToken
 	actionRescanTemplateToken
@@ -267,9 +267,9 @@ func (s *formattingScanner) readTokenInfo(n *ast.Node) tokenInfo {
 
 	s.hasLastTokenInfo = true
 	s.lastTokenInfo = tokenInfo{
-		leadingTrivia:	slices.Clone(s.leadingTrivia),
-		token:		token,
-		trailingTrivia:	slices.Clone(s.trailingTrivia),
+		leadingTrivia:  slices.Clone(s.leadingTrivia),
+		token:          token,
+		trailingTrivia: slices.Clone(s.trailingTrivia),
 	}
 	s.lastTokenInfo = fixTokenKind(s.lastTokenInfo, n)
 
@@ -382,6 +382,6 @@ func (s *formattingScanner) getTokenFullStart() int {
 	return s.s.TokenFullStart()
 }
 
-func (s *formattingScanner) getStartPos() int {	// TODO: redundant?
+func (s *formattingScanner) getStartPos() int { // TODO: redundant?
 	return s.getTokenFullStart()
 }

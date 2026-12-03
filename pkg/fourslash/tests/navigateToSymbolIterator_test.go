@@ -19,14 +19,14 @@ class C {
 	defer done()
 	f.VerifyWorkspaceSymbol(t, []*fourslash.VerifyWorkspaceSymbolCase{
 		{
-			Pattern:	"iterator",
-			Preferences:	nil,
+			Pattern:     "iterator",
+			Preferences: nil,
 			Exact: new([]*lsproto.SymbolInformation{
 				{
-					Name:		"iterator",
-					Kind:		lsproto.SymbolKindMethod,
-					Location:	f.Ranges()[0].LSLocation(),
-					ContainerName:	new("C"),
+					Name:          "iterator",
+					Kind:          lsproto.SymbolKindMethod,
+					Location:      f.Ranges()[0].LSLocation(),
+					ContainerName: new("C"),
 				},
 			}),
 		},

@@ -14,16 +14,16 @@ import (
 )
 
 type Options struct {
-	Cwd				string	`json:"cwd"`
-	UseCaseSensitiveFileNames	*bool	`json:"useCaseSensitiveFileNames"`
-	CollectTiming			bool	`json:"collectTiming"`
+	Cwd                       string `json:"cwd"`
+	UseCaseSensitiveFileNames *bool  `json:"useCaseSensitiveFileNames"`
+	CollectTiming             bool   `json:"collectTiming"`
 }
 
 // Message is a protocol tuple exchanged with the server.
 type Message struct {
-	Type	api.MessageType
-	Method	string
-	Payload	[]byte
+	Type    api.MessageType
+	Method  string
+	Payload []byte
 }
 
 // ErrIdle is returned by Receive when the server is waiting for a message
@@ -36,23 +36,23 @@ var ErrIdle = errors.New("the server is waiting for a message")
 // over a pipe, even on single-threaded hosts where blocking with no runnable
 // goroutine would be fatal.
 type Reactor struct {
-	ctx	context.Context
-	cancel	context.CancelFunc
-	options	Options
-	files	*memFS
-	cwd	tspath.RootedDirectoryPath
+	ctx     context.Context
+	cancel  context.CancelFunc
+	options Options
+	files   *memFS
+	cwd     tspath.RootedDirectoryPath
 
-	mu	sync.Mutex
-	inbox	chan Message
-	outbox	chan Message
+	mu     sync.Mutex
+	inbox  chan Message
+	outbox chan Message
 	// idle is closed while the server waits for a message, and replaced
 	// by Send, so every Receive in between reports ErrIdle.
-	idle	chan struct{}
-	isIdle	bool
-	closed	chan struct{}
-	started	bool
-	done	chan struct{}
-	err	error
+	idle    chan struct{}
+	isIdle  bool
+	closed  chan struct{}
+	started bool
+	done    chan struct{}
+	err     error
 }
 
 func New(ctx context.Context, options Options) *Reactor {
@@ -65,16 +65,16 @@ func New(ctx context.Context, options Options) *Reactor {
 	}
 	ctx, cancel := context.WithCancel(ctx)
 	return &Reactor{
-		ctx:		ctx,
-		cancel:		cancel,
-		options:	options,
-		files:		newMemFS(caseSensitivity),
-		cwd:		tspath.RootedDirectoryPathFromAbsolute(options.Cwd),
-		inbox:		make(chan Message, 1),
-		outbox:		make(chan Message),
-		idle:		make(chan struct{}),
-		closed:		make(chan struct{}),
-		done:		make(chan struct{}),
+		ctx:     ctx,
+		cancel:  cancel,
+		options: options,
+		files:   newMemFS(caseSensitivity),
+		cwd:     tspath.RootedDirectoryPathFromAbsolute(options.Cwd),
+		inbox:   make(chan Message, 1),
+		outbox:  make(chan Message),
+		idle:    make(chan struct{}),
+		closed:  make(chan struct{}),
+		done:    make(chan struct{}),
 	}
 }
 
@@ -86,13 +86,13 @@ func (r *Reactor) Start(callbacks []string) error {
 	}
 	r.started = true
 	server := api.NewStdioServer(&api.StdioServerOptions{
-		Cwd:				r.cwd,
-		DefaultLibraryPath:		bundled.LibPath(),
-		Callbacks:			callbacks,
-		UseCaseSensitiveFileNames:	r.options.UseCaseSensitiveFileNames,
-		CollectTiming:			r.options.CollectTiming,
-		FS:				r.files,
-		Tuples:				(*tupleTransport)(r),
+		Cwd:                       r.cwd,
+		DefaultLibraryPath:        bundled.LibPath(),
+		Callbacks:                 callbacks,
+		UseCaseSensitiveFileNames: r.options.UseCaseSensitiveFileNames,
+		CollectTiming:             r.options.CollectTiming,
+		FS:                        r.files,
+		Tuples:                    (*tupleTransport)(r),
 	})
 	go func() {
 		defer close(r.done)

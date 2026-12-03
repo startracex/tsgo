@@ -32,41 +32,41 @@ var _ ata.NpmExecutor = &NpmExecutorMock{}
 //	}
 type NpmExecutorMock struct {
 	// NpmInstallFunc mocks the NpmInstall method.
-	NpmInstallFunc	func(ctx context.Context, cwd tspath.RootedDirectoryPath, args []string) ([]byte, error)
+	NpmInstallFunc func(ctx context.Context, cwd tspath.RootedDirectoryPath, args []string) ([]byte, error)
 
 	// calls tracks calls to the methods.
-	calls	struct {
+	calls struct {
 		// NpmInstall holds details about calls to the NpmInstall method.
 		NpmInstall []struct {
 			// Ctx is the ctx argument value.
-			Ctx	context.Context
+			Ctx context.Context
 			// Cwd is the cwd argument value.
-			Cwd	tspath.RootedDirectoryPath
+			Cwd tspath.RootedDirectoryPath
 			// Args is the args argument value.
-			Args	[]string
+			Args []string
 		}
 	}
-	lockNpmInstall	sync.RWMutex
+	lockNpmInstall sync.RWMutex
 }
 
 // NpmInstall calls NpmInstallFunc.
 func (mock *NpmExecutorMock) NpmInstall(ctx context.Context, cwd tspath.RootedDirectoryPath, args []string) ([]byte, error) {
 	callInfo := struct {
-		Ctx	context.Context
-		Cwd	tspath.RootedDirectoryPath
-		Args	[]string
+		Ctx  context.Context
+		Cwd  tspath.RootedDirectoryPath
+		Args []string
 	}{
-		Ctx:	ctx,
-		Cwd:	cwd,
-		Args:	args,
+		Ctx:  ctx,
+		Cwd:  cwd,
+		Args: args,
 	}
 	mock.lockNpmInstall.Lock()
 	mock.calls.NpmInstall = append(mock.calls.NpmInstall, callInfo)
 	mock.lockNpmInstall.Unlock()
 	if mock.NpmInstallFunc == nil {
 		var (
-			bytesOut	[]byte
-			errOut		error
+			bytesOut []byte
+			errOut   error
 		)
 		return bytesOut, errOut
 	}
@@ -78,14 +78,14 @@ func (mock *NpmExecutorMock) NpmInstall(ctx context.Context, cwd tspath.RootedDi
 //
 //	len(mockedNpmExecutor.NpmInstallCalls())
 func (mock *NpmExecutorMock) NpmInstallCalls() []struct {
-	Ctx	context.Context
-	Cwd	tspath.RootedDirectoryPath
-	Args	[]string
+	Ctx  context.Context
+	Cwd  tspath.RootedDirectoryPath
+	Args []string
 } {
 	var calls []struct {
-		Ctx	context.Context
-		Cwd	tspath.RootedDirectoryPath
-		Args	[]string
+		Ctx  context.Context
+		Cwd  tspath.RootedDirectoryPath
+		Args []string
 	}
 	mock.lockNpmInstall.RLock()
 	calls = mock.calls.NpmInstall

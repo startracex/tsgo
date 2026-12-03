@@ -19,7 +19,7 @@ class Person implements IPerson {}`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Implement interface 'IPerson'",
+		Description: "Implement interface 'IPerson'",
 		NewFileContent: `interface IPerson {
     name: string;
     birthday?: string;
@@ -28,6 +28,6 @@ class Person implements IPerson {
     name: string;
     birthday?: string;
 }`,
-		Index:	0,
+		Index: 0,
 	})
 }

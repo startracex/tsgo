@@ -38,7 +38,7 @@ x
 x++;`
 
 	// Use the converted filename that DocumentURIToFileName would produce
-	untitledFileName := convertedFileName	// "^/untitled/ts-nul-authority/Untitled-2"
+	untitledFileName := convertedFileName // "^/untitled/ts-nul-authority/Untitled-2"
 	t.Logf("Would use untitled filename: %s", untitledFileName)
 
 	// Set up the file system with an untitled file -
@@ -63,12 +63,12 @@ x++;`
 
 	// Call ProvideReferences using the LSP method
 	uri := lsproto.DocumentUri("file:///Untitled-2.ts")
-	lspPosition := lsproto.Position{Line: 2, Character: 0}	// Line 3, character 1 (0-indexed)
+	lspPosition := lsproto.Position{Line: 2, Character: 0} // Line 3, character 1 (0-indexed)
 
 	refParams := &lsproto.ReferenceParams{
-		TextDocument:	lsproto.TextDocumentIdentifier{Uri: uri},
-		Position:	lspPosition,
-		Context:	&lsproto.ReferenceContext{IncludeDeclaration: true},
+		TextDocument: lsproto.TextDocumentIdentifier{Uri: uri},
+		Position:     lspPosition,
+		Context:      &lsproto.ReferenceContext{IncludeDeclaration: true},
 	}
 
 	resp, err := languageService.ProvideReferences(ctx, refParams, nil)
@@ -135,12 +135,12 @@ x++;`
 
 	// Test references on 'x' at position 13 (line 3, after "let x = 42;\n\n")
 	uri := lsproto.DocumentUri("untitled:Untitled-2")
-	lspPosition := lsproto.Position{Line: 2, Character: 0}	// Line 3, character 1 (0-indexed)
+	lspPosition := lsproto.Position{Line: 2, Character: 0} // Line 3, character 1 (0-indexed)
 
 	refParams := &lsproto.ReferenceParams{
-		TextDocument:	lsproto.TextDocumentIdentifier{Uri: uri},
-		Position:	lspPosition,
-		Context:	&lsproto.ReferenceContext{IncludeDeclaration: true},
+		TextDocument: lsproto.TextDocumentIdentifier{Uri: uri},
+		Position:     lspPosition,
+		Context:      &lsproto.ReferenceContext{IncludeDeclaration: true},
 	}
 
 	resp, err := languageService.ProvideReferences(ctx, refParams, nil)

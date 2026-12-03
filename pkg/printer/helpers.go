@@ -5,13 +5,13 @@ type Priority struct {
 }
 
 type EmitHelper struct {
-	Name		string						// A unique name for this helper.
-	Scoped		bool						// Indicates whether the helper MUST be emitted in the current scope.
-	Text		string						// ES3-compatible raw script text
-	TextCallback	func(makeUniqueName func(string) string) string	// A function yielding an ES3-compatible raw script text.
-	Priority	*Priority					// Helpers with a higher priority are emitted earlier than other helpers on the node.
-	Dependencies	[]*EmitHelper					// Emit helpers this helper depends on
-	ImportName	string						// The name of the helper to use when importing via `--importHelpers`.
+	Name         string                                          // A unique name for this helper.
+	Scoped       bool                                            // Indicates whether the helper MUST be emitted in the current scope.
+	Text         string                                          // ES3-compatible raw script text
+	TextCallback func(makeUniqueName func(string) string) string // A function yielding an ES3-compatible raw script text.
+	Priority     *Priority                                       // Helpers with a higher priority are emitted earlier than other helpers on the node.
+	Dependencies []*EmitHelper                                   // Emit helpers this helper depends on
+	ImportName   string                                          // The name of the helper to use when importing via `--importHelpers`.
 }
 
 func compareEmitHelpers(x *EmitHelper, y *EmitHelper) int {
@@ -33,10 +33,10 @@ func compareEmitHelpers(x *EmitHelper, y *EmitHelper) int {
 // TypeScript Helpers
 
 var decorateHelper = &EmitHelper{
-	Name:		"typescript:decorate",
-	ImportName:	"__decorate",
-	Scoped:		false,
-	Priority:	&Priority{2},
+	Name:       "typescript:decorate",
+	ImportName: "__decorate",
+	Scoped:     false,
+	Priority:   &Priority{2},
 	Text: `var __decorate = (this && this.__decorate) || function (decorators, target, key, desc) {
     var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
     if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
@@ -46,20 +46,20 @@ var decorateHelper = &EmitHelper{
 }
 
 var metadataHelper = &EmitHelper{
-	Name:		"typescript:metadata",
-	ImportName:	"__metadata",
-	Scoped:		false,
-	Priority:	&Priority{3},
+	Name:       "typescript:metadata",
+	ImportName: "__metadata",
+	Scoped:     false,
+	Priority:   &Priority{3},
 	Text: `var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };`,
 }
 
 var paramHelper = &EmitHelper{
-	Name:		"typescript:param",
-	ImportName:	"__param",
-	Scoped:		false,
-	Priority:	&Priority{4},
+	Name:       "typescript:param",
+	ImportName: "__param",
+	Scoped:     false,
+	Priority:   &Priority{4},
 	Text: `var __param = (this && this.__param) || function (paramIndex, decorator) {
     return function (target, key) { decorator(target, key, paramIndex); }
 };`,
@@ -68,9 +68,9 @@ var paramHelper = &EmitHelper{
 // ESNext Helpers
 
 var addDisposableResourceHelper = &EmitHelper{
-	Name:		"typescript:addDisposableResource",
-	ImportName:	"__addDisposableResource",
-	Scoped:		false,
+	Name:       "typescript:addDisposableResource",
+	ImportName: "__addDisposableResource",
+	Scoped:     false,
 	Text: `var __addDisposableResource = (this && this.__addDisposableResource) || function (env, value, async) {
     if (value !== null && value !== void 0) {
         if (typeof value !== "object" && typeof value !== "function") throw new TypeError("Object expected.");
@@ -96,9 +96,9 @@ var addDisposableResourceHelper = &EmitHelper{
 }
 
 var disposeResourcesHelper = &EmitHelper{
-	Name:		"typescript:disposeResources",
-	ImportName:	"__disposeResources",
-	Scoped:		false,
+	Name:       "typescript:disposeResources",
+	ImportName: "__disposeResources",
+	Scoped:     false,
 	Text: `var __disposeResources = (this && this.__disposeResources) || (function (SuppressedError) {
     return function (env) {
         function fail(e) {
@@ -182,9 +182,9 @@ var disposeResourcesHelper = &EmitHelper{
  *      __classPrivateFieldGet(<any>, <constructor>, "m", <function>)
  */
 var classPrivateFieldGetHelper = &EmitHelper{
-	Name:		"typescript:classPrivateFieldGet",
-	ImportName:	"__classPrivateFieldGet",
-	Scoped:		false,
+	Name:       "typescript:classPrivateFieldGet",
+	ImportName: "__classPrivateFieldGet",
+	Scoped:     false,
 	Text: `var __classPrivateFieldGet = (this && this.__classPrivateFieldGet) || function (receiver, state, kind, f) {
     if (kind === "a" && !f) throw new TypeError("Private accessor was defined without a getter");
     if (typeof state === "function" ? receiver !== state || !f : !state.has(receiver)) throw new TypeError("Cannot read private member from an object whose class did not declare it");
@@ -244,9 +244,9 @@ var classPrivateFieldGetHelper = &EmitHelper{
  *      NOTE: This always results in a runtime error.
  */
 var classPrivateFieldSetHelper = &EmitHelper{
-	Name:		"typescript:classPrivateFieldSet",
-	ImportName:	"__classPrivateFieldSet",
-	Scoped:		false,
+	Name:       "typescript:classPrivateFieldSet",
+	ImportName: "__classPrivateFieldSet",
+	Scoped:     false,
 	Text: `var __classPrivateFieldSet = (this && this.__classPrivateFieldSet) || function (receiver, state, value, kind, f) {
     if (kind === "m") throw new TypeError("Private method is not writable");
     if (kind === "a" && !f) throw new TypeError("Private accessor was defined without a setter");
@@ -268,9 +268,9 @@ var classPrivateFieldSetHelper = &EmitHelper{
  *      `__classPrivateFieldIn(<weakMap/weakSet/constructor>, expression)`
  */
 var classPrivateFieldInHelper = &EmitHelper{
-	Name:		"typescript:classPrivateFieldIn",
-	ImportName:	"__classPrivateFieldIn",
-	Scoped:		false,
+	Name:       "typescript:classPrivateFieldIn",
+	ImportName: "__classPrivateFieldIn",
+	Scoped:     false,
 	Text: `var __classPrivateFieldIn = (this && this.__classPrivateFieldIn) || function(state, receiver) {
     if (receiver === null || (typeof receiver !== "object" && typeof receiver !== "function")) throw new TypeError("Cannot use 'in' operator on non-object");
     return typeof state === "function" ? receiver === state : state.has(receiver);
@@ -280,17 +280,17 @@ var classPrivateFieldInHelper = &EmitHelper{
 // ES2018 Helpers
 
 var awaitHelper = &EmitHelper{
-	Name:		"typescript:await",
-	ImportName:	"__await",
-	Scoped:		false,
-	Text:		`var __await = (this && this.__await) || function (v) { return this instanceof __await ? (this.v = v, this) : new __await(v); }`,
+	Name:       "typescript:await",
+	ImportName: "__await",
+	Scoped:     false,
+	Text:       `var __await = (this && this.__await) || function (v) { return this instanceof __await ? (this.v = v, this) : new __await(v); }`,
 }
 
 var asyncGeneratorHelper = &EmitHelper{
-	Name:		"typescript:asyncGenerator",
-	ImportName:	"__asyncGenerator",
-	Scoped:		false,
-	Dependencies:	[]*EmitHelper{awaitHelper},
+	Name:         "typescript:asyncGenerator",
+	ImportName:   "__asyncGenerator",
+	Scoped:       false,
+	Dependencies: []*EmitHelper{awaitHelper},
 	Text: `var __asyncGenerator = (this && this.__asyncGenerator) || function (thisArg, _arguments, generator) {
     if (!Symbol.asyncIterator) throw new TypeError("Symbol.asyncIterator is not defined.");
     var g = generator.apply(thisArg, _arguments || []), i, q = [];
@@ -306,10 +306,10 @@ var asyncGeneratorHelper = &EmitHelper{
 }
 
 var asyncDelegatorHelper = &EmitHelper{
-	Name:		"typescript:asyncDelegator",
-	ImportName:	"__asyncDelegator",
-	Scoped:		false,
-	Dependencies:	[]*EmitHelper{awaitHelper},
+	Name:         "typescript:asyncDelegator",
+	ImportName:   "__asyncDelegator",
+	Scoped:       false,
+	Dependencies: []*EmitHelper{awaitHelper},
 	Text: `var __asyncDelegator = (this && this.__asyncDelegator) || function (o) {
     var i, p;
     return i = {}, verb("next"), verb("throw", function (e) { throw e; }), verb("return"), i[Symbol.iterator] = function () { return this; }, i;
@@ -318,9 +318,9 @@ var asyncDelegatorHelper = &EmitHelper{
 }
 
 var asyncValuesHelper = &EmitHelper{
-	Name:		"typescript:asyncValues",
-	ImportName:	"__asyncValues",
-	Scoped:		false,
+	Name:       "typescript:asyncValues",
+	ImportName: "__asyncValues",
+	Scoped:     false,
 	Text: `var __asyncValues = (this && this.__asyncValues) || function (o) {
     if (!Symbol.asyncIterator) throw new TypeError("Symbol.asyncIterator is not defined.");
     var m = o[Symbol.asyncIterator], i;
@@ -332,9 +332,9 @@ var asyncValuesHelper = &EmitHelper{
 
 // ES2018 Destructuring Helpers
 var restHelper = &EmitHelper{
-	Name:		"typescript:rest",
-	ImportName:	"__rest",
-	Scoped:		false,
+	Name:       "typescript:rest",
+	ImportName: "__rest",
+	Scoped:     false,
 	Text: `var __rest = (this && this.__rest) || function (s, e) {
     var t = {};
     for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p) && e.indexOf(p) < 0)
@@ -349,10 +349,10 @@ var restHelper = &EmitHelper{
 }
 
 var awaiterHelper = &EmitHelper{
-	Name:		"typescript:awaiter",
-	ImportName:	"__awaiter",
-	Scoped:		false,
-	Priority:	&Priority{5},
+	Name:       "typescript:awaiter",
+	ImportName: "__awaiter",
+	Scoped:     false,
+	Priority:   &Priority{5},
 	Text: `var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -365,16 +365,16 @@ var awaiterHelper = &EmitHelper{
 }
 
 var AsyncSuperHelper = &EmitHelper{
-	Name:	"typescript:async-super",
-	Scoped:	true,
+	Name:   "typescript:async-super",
+	Scoped: true,
 	TextCallback: func(makeUniqueName func(string) string) string {
 		return "\nconst " + makeUniqueName("_superIndex") + " = name => super[name];"
 	},
 }
 
 var AdvancedAsyncSuperHelper = &EmitHelper{
-	Name:	"typescript:advanced-async-super",
-	Scoped:	true,
+	Name:   "typescript:advanced-async-super",
+	Scoped: true,
 	TextCallback: func(makeUniqueName func(string) string) string {
 		return "\nconst " + makeUniqueName("_superIndex") + " = (function (geti, seti) {\n" +
 			"    const cache = Object.create(null);\n" +
@@ -386,10 +386,10 @@ var AdvancedAsyncSuperHelper = &EmitHelper{
 // ES Decorator Helpers
 
 var esDecorateHelper = &EmitHelper{
-	Name:		"typescript:esDecorate",
-	ImportName:	"__esDecorate",
-	Scoped:		false,
-	Priority:	&Priority{2},
+	Name:       "typescript:esDecorate",
+	ImportName: "__esDecorate",
+	Scoped:     false,
+	Priority:   &Priority{2},
 	Text: `var __esDecorate = (this && this.__esDecorate) || function (ctor, descriptorIn, decorators, contextIn, initializers, extraInitializers) {
     function accept(f) { if (f !== void 0 && typeof f !== "function") throw new TypeError("Function expected"); return f; }
     var kind = contextIn.kind, key = kind === "getter" ? "get" : kind === "setter" ? "set" : "value";
@@ -420,10 +420,10 @@ var esDecorateHelper = &EmitHelper{
 }
 
 var runInitializersHelper = &EmitHelper{
-	Name:		"typescript:runInitializers",
-	ImportName:	"__runInitializers",
-	Scoped:		false,
-	Priority:	&Priority{2},
+	Name:       "typescript:runInitializers",
+	ImportName: "__runInitializers",
+	Scoped:     false,
+	Priority:   &Priority{2},
 	Text: `var __runInitializers = (this && this.__runInitializers) || function (thisArg, initializers, value) {
     var useValue = arguments.length > 2;
     for (var i = 0; i < initializers.length; i++) {
@@ -436,10 +436,10 @@ var runInitializersHelper = &EmitHelper{
 // ES2015 Helpers
 
 var makeTemplateObjectHelper = &EmitHelper{
-	Name:		"typescript:makeTemplateObject",
-	ImportName:	"__makeTemplateObject",
-	Scoped:		false,
-	Priority:	&Priority{0},
+	Name:       "typescript:makeTemplateObject",
+	ImportName: "__makeTemplateObject",
+	Scoped:     false,
+	Priority:   &Priority{0},
 	Text: `var __makeTemplateObject = (this && this.__makeTemplateObject) || function (cooked, raw) {
     if (Object.defineProperty) { Object.defineProperty(cooked, "raw", { value: raw }); } else { cooked.raw = raw; }
     return cooked;
@@ -447,9 +447,9 @@ var makeTemplateObjectHelper = &EmitHelper{
 }
 
 var propKeyHelper = &EmitHelper{
-	Name:		"typescript:propKey",
-	ImportName:	"__propKey",
-	Scoped:		false,
+	Name:       "typescript:propKey",
+	ImportName: "__propKey",
+	Scoped:     false,
 	Text: `var __propKey = (this && this.__propKey) || function (x) {
     return typeof x === "symbol" ? x : "".concat(x);
 };`,
@@ -457,9 +457,9 @@ var propKeyHelper = &EmitHelper{
 
 // https://tc39.es/ecma262/#sec-setfunctionname
 var setFunctionNameHelper = &EmitHelper{
-	Name:		"typescript:setFunctionName",
-	ImportName:	"__setFunctionName",
-	Scoped:		false,
+	Name:       "typescript:setFunctionName",
+	ImportName: "__setFunctionName",
+	Scoped:     false,
 	Text: `var __setFunctionName = (this && this.__setFunctionName) || function (f, name, prefix) {
     if (typeof name === "symbol") name = name.description ? "[".concat(name.description, "]") : "";
     return Object.defineProperty(f, "name", { configurable: true, value: prefix ? "".concat(prefix, " ", name) : name });
@@ -469,10 +469,10 @@ var setFunctionNameHelper = &EmitHelper{
 // ES Module Helpers
 
 var createBindingHelper = &EmitHelper{
-	Name:		"typescript:commonjscreatebinding",
-	ImportName:	"__createBinding",
-	Scoped:		false,
-	Priority:	&Priority{1},
+	Name:       "typescript:commonjscreatebinding",
+	ImportName: "__createBinding",
+	Scoped:     false,
+	Priority:   &Priority{1},
 	Text: `var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
     if (k2 === undefined) k2 = k;
     var desc = Object.getOwnPropertyDescriptor(m, k);
@@ -487,10 +487,10 @@ var createBindingHelper = &EmitHelper{
 }
 
 var setModuleDefaultHelper = &EmitHelper{
-	Name:		"typescript:commonjscreatevalue",
-	ImportName:	"__setModuleDefault",
-	Scoped:		false,
-	Priority:	&Priority{1},
+	Name:       "typescript:commonjscreatevalue",
+	ImportName: "__setModuleDefault",
+	Scoped:     false,
+	Priority:   &Priority{1},
 	Text: `var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
     Object.defineProperty(o, "default", { enumerable: true, value: v });
 }) : function(o, v) {
@@ -499,11 +499,11 @@ var setModuleDefaultHelper = &EmitHelper{
 }
 
 var importStarHelper = &EmitHelper{
-	Name:		"typescript:commonjsimportstar",
-	ImportName:	"__importStar",
-	Scoped:		false,
-	Dependencies:	[]*EmitHelper{createBindingHelper, setModuleDefaultHelper},
-	Priority:	&Priority{2},
+	Name:         "typescript:commonjsimportstar",
+	ImportName:   "__importStar",
+	Scoped:       false,
+	Dependencies: []*EmitHelper{createBindingHelper, setModuleDefaultHelper},
+	Priority:     &Priority{2},
 	Text: `var __importStar = (this && this.__importStar) || (function () {
     var ownKeys = function(o) {
         ownKeys = Object.getOwnPropertyNames || function (o) {
@@ -524,29 +524,29 @@ var importStarHelper = &EmitHelper{
 }
 
 var importDefaultHelper = &EmitHelper{
-	Name:		"typescript:commonjsimportdefault",
-	ImportName:	"__importDefault",
-	Scoped:		false,
+	Name:       "typescript:commonjsimportdefault",
+	ImportName: "__importDefault",
+	Scoped:     false,
 	Text: `var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };`,
 }
 
 var exportStarHelper = &EmitHelper{
-	Name:		"typescript:export-star",
-	ImportName:	"__exportStar",
-	Scoped:		false,
-	Dependencies:	[]*EmitHelper{createBindingHelper},
-	Priority:	&Priority{2},
+	Name:         "typescript:export-star",
+	ImportName:   "__exportStar",
+	Scoped:       false,
+	Dependencies: []*EmitHelper{createBindingHelper},
+	Priority:     &Priority{2},
 	Text: `var __exportStar = (this && this.__exportStar) || function(m, exports) {
     for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports, p)) __createBinding(exports, m, p);
 };`,
 }
 
 var rewriteRelativeImportExtensionsHelper = &EmitHelper{
-	Name:		"typescript:rewriteRelativeImportExtensions",
-	ImportName:	"__rewriteRelativeImportExtension",
-	Scoped:		false,
+	Name:       "typescript:rewriteRelativeImportExtensions",
+	ImportName: "__rewriteRelativeImportExtension",
+	Scoped:     false,
 	Text: `var __rewriteRelativeImportExtension = (this && this.__rewriteRelativeImportExtension) || function (path, preserveJsx, extraExtensions, ignoreCase) {
     if (typeof path === "string" && /^\.\.?\//.test(path)) {
         if (extraExtensions) {

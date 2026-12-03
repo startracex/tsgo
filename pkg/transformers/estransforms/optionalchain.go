@@ -124,8 +124,8 @@ func (ch *optionalChainTransformer) visitNonOptionalExpression(node *ast.Express
 }
 
 type flattenResult struct {
-	expression	*ast.Expression
-	chain		[]*ast.Node
+	expression *ast.Expression
+	chain      []*ast.Node
 }
 
 func isNonNullChain(node *ast.Node) bool {

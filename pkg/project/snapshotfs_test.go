@@ -35,9 +35,9 @@ func newTestLayeredFileSystem(fs vfs.FS) LayeredFileSystem {
 
 type countingHandleFileSystem struct {
 	LayeredFileSystem
-	content			string
-	getFileByPathCalls	int
-	readFileCalls		int
+	content            string
+	getFileByPathCalls int
+	readFileCalls      int
 }
 
 func (fs *countingHandleFileSystem) GetFile(fileName tspath.RootedFilePath) FileHandle {
@@ -57,8 +57,8 @@ func (fs *countingHandleFileSystem) ReadFile(path tspath.RootedFilePath) (string
 func TestSnapshotFSBuilderCachesReturnedSourceHandle(t *testing.T) {
 	t.Parallel()
 	fileSystem := &countingHandleFileSystem{
-		LayeredFileSystem:	newTestLayeredFileSystem(vfstest.FromMap(map[string]string{}, tspath.CaseSensitive)),
-		content:		"export const value = 1;",
+		LayeredFileSystem: newTestLayeredFileSystem(vfstest.FromMap(map[string]string{}, tspath.CaseSensitive)),
+		content:           "export const value = 1;",
 	}
 	builder := newSnapshotFSBuilderFromSource(fileSystem, nil, nil, nil)
 
@@ -81,11 +81,11 @@ func TestSnapshotFSBuilder(t *testing.T) {
 
 		builder := newSnapshotFSBuilder(
 			testFS,
-			make(map[tspath.PathKey]*Overlay),	// prevOverlays
-			make(map[tspath.PathKey]*Overlay),	// overlays
+			make(map[tspath.PathKey]*Overlay), // prevOverlays
+			make(map[tspath.PathKey]*Overlay), // overlays
 			make(map[tspath.PathKey]*cachedFile),
 			make(map[tspath.PathKey]dirty.CloneableMap[tspath.PathKey, string]),
-			nil,	// nodeModulesRealpathAliases
+			nil, // nodeModulesRealpathAliases
 			lsproto.PositionEncodingKindUTF16,
 		)
 
@@ -120,11 +120,11 @@ func TestSnapshotFSBuilder(t *testing.T) {
 
 		builder := newSnapshotFSBuilder(
 			testFS,
-			make(map[tspath.PathKey]*Overlay),	// prevOverlays
-			make(map[tspath.PathKey]*Overlay),	// overlays
+			make(map[tspath.PathKey]*Overlay), // prevOverlays
+			make(map[tspath.PathKey]*Overlay), // overlays
 			make(map[tspath.PathKey]*cachedFile),
 			make(map[tspath.PathKey]dirty.CloneableMap[tspath.PathKey, string]),
-			nil,	// nodeModulesRealpathAliases
+			nil, // nodeModulesRealpathAliases
 			lsproto.PositionEncodingKindUTF16,
 		)
 
@@ -167,11 +167,11 @@ func TestSnapshotFSBuilder(t *testing.T) {
 
 		builder := newSnapshotFSBuilder(
 			testFS,
-			make(map[tspath.PathKey]*Overlay),	// prevOverlays
-			make(map[tspath.PathKey]*Overlay),	// overlays
+			make(map[tspath.PathKey]*Overlay), // prevOverlays
+			make(map[tspath.PathKey]*Overlay), // overlays
 			existingCacheFiles,
 			existingDirs,
-			nil,	// nodeModulesRealpathAliases
+			nil, // nodeModulesRealpathAliases
 			lsproto.PositionEncodingKindUTF16,
 		)
 
@@ -198,32 +198,32 @@ func TestSnapshotFSBuilder(t *testing.T) {
 	t.Run("removes only empty directories on file delete", func(t *testing.T) {
 		t.Parallel()
 		testFS := vfstest.FromMap(map[string]string{
-			"/src/foo.ts":	"const foo = 1;",
-			"/src/bar.ts":	"const bar = 2;",
+			"/src/foo.ts": "const foo = 1;",
+			"/src/bar.ts": "const bar = 2;",
 		}, tspath.CaseInsensitive)
 
 		// Start with existing cacheFiles and directories
 		existingCacheFiles := map[tspath.PathKey]*cachedFile{
-			tspath.PathKey("/src/foo.ts"):	newCachedFile("/src/foo.ts", "const foo = 1;"),
-			tspath.PathKey("/src/bar.ts"):	newCachedFile("/src/bar.ts", "const bar = 2;"),
+			tspath.PathKey("/src/foo.ts"): newCachedFile("/src/foo.ts", "const foo = 1;"),
+			tspath.PathKey("/src/bar.ts"): newCachedFile("/src/bar.ts", "const bar = 2;"),
 		}
 		existingDirs := map[tspath.PathKey]dirty.CloneableMap[tspath.PathKey, string]{
 			tspath.PathKey("/"): {
 				tspath.PathKey("/src"): "src",
 			},
 			tspath.PathKey("/src"): {
-				tspath.PathKey("/src/foo.ts"):	"foo.ts",
-				tspath.PathKey("/src/bar.ts"):	"bar.ts",
+				tspath.PathKey("/src/foo.ts"): "foo.ts",
+				tspath.PathKey("/src/bar.ts"): "bar.ts",
 			},
 		}
 
 		builder := newSnapshotFSBuilder(
 			testFS,
-			make(map[tspath.PathKey]*Overlay),	// prevOverlays
-			make(map[tspath.PathKey]*Overlay),	// overlays
+			make(map[tspath.PathKey]*Overlay), // prevOverlays
+			make(map[tspath.PathKey]*Overlay), // overlays
 			existingCacheFiles,
 			existingDirs,
-			nil,	// nodeModulesRealpathAliases
+			nil, // nodeModulesRealpathAliases
 			lsproto.PositionEncodingKindUTF16,
 		)
 
@@ -261,8 +261,8 @@ func TestSnapshotFSBuilder(t *testing.T) {
 	t.Run("adds file to existing directory", func(t *testing.T) {
 		t.Parallel()
 		testFS := vfstest.FromMap(map[string]string{
-			"/src/foo.ts":	"const foo = 1;",
-			"/src/bar.ts":	"const bar = 2;",
+			"/src/foo.ts": "const foo = 1;",
+			"/src/bar.ts": "const bar = 2;",
 		}, tspath.CaseInsensitive)
 
 		// Start with existing file and directories
@@ -280,11 +280,11 @@ func TestSnapshotFSBuilder(t *testing.T) {
 
 		builder := newSnapshotFSBuilder(
 			testFS,
-			make(map[tspath.PathKey]*Overlay),	// prevOverlays
-			make(map[tspath.PathKey]*Overlay),	// overlays
+			make(map[tspath.PathKey]*Overlay), // prevOverlays
+			make(map[tspath.PathKey]*Overlay), // overlays
 			existingCacheFiles,
 			existingDirs,
-			nil,	// nodeModulesRealpathAliases
+			nil, // nodeModulesRealpathAliases
 			lsproto.PositionEncodingKindUTF16,
 		)
 
@@ -323,11 +323,11 @@ func TestSnapshotFSBuilder(t *testing.T) {
 
 		builder := newSnapshotFSBuilder(
 			testFS,
-			make(map[tspath.PathKey]*Overlay),	// prevOverlays
-			make(map[tspath.PathKey]*Overlay),	// overlays
+			make(map[tspath.PathKey]*Overlay), // prevOverlays
+			make(map[tspath.PathKey]*Overlay), // overlays
 			existingCacheFiles,
 			existingDirs,
-			nil,	// nodeModulesRealpathAliases
+			nil, // nodeModulesRealpathAliases
 			lsproto.PositionEncodingKindUTF16,
 		)
 
@@ -355,11 +355,11 @@ func TestSnapshotFSBuilder(t *testing.T) {
 
 		builder := newSnapshotFSBuilder(
 			testFS,
-			make(map[tspath.PathKey]*Overlay),	// prevOverlays
+			make(map[tspath.PathKey]*Overlay), // prevOverlays
 			overlays,
 			make(map[tspath.PathKey]*cachedFile),
 			make(map[tspath.PathKey]dirty.CloneableMap[tspath.PathKey, string]),
-			nil,	// nodeModulesRealpathAliases
+			nil, // nodeModulesRealpathAliases
 			lsproto.PositionEncodingKindUTF16,
 		)
 
@@ -372,22 +372,22 @@ func TestSnapshotFSBuilder(t *testing.T) {
 	t.Run("multiple files added and deleted in single cycle", func(t *testing.T) {
 		t.Parallel()
 		testFS := vfstest.FromMap(map[string]string{
-			"/src/a.ts":		"const a = 1;",
-			"/src/b.ts":		"const b = 2;",
-			"/lib/utils.ts":	"export const util = 1;",
-			"/lib/helpers.ts":	"export const helper = 1;",
-			"/other/single.ts":	"const single = 1;",
+			"/src/a.ts":        "const a = 1;",
+			"/src/b.ts":        "const b = 2;",
+			"/lib/utils.ts":    "export const util = 1;",
+			"/lib/helpers.ts":  "export const helper = 1;",
+			"/other/single.ts": "const single = 1;",
 		}, tspath.CaseInsensitive)
 
 		// Start with some existing files
 		existingCacheFiles := map[tspath.PathKey]*cachedFile{
-			tspath.PathKey("/src/a.ts"):		newCachedFile("/src/a.ts", "const a = 1;"),
-			tspath.PathKey("/other/single.ts"):	newCachedFile("/other/single.ts", "const single = 1;"),
+			tspath.PathKey("/src/a.ts"):        newCachedFile("/src/a.ts", "const a = 1;"),
+			tspath.PathKey("/other/single.ts"): newCachedFile("/other/single.ts", "const single = 1;"),
 		}
 		existingDirs := map[tspath.PathKey]dirty.CloneableMap[tspath.PathKey, string]{
 			tspath.PathKey("/"): {
-				tspath.PathKey("/src"):		"src",
-				tspath.PathKey("/other"):	"other",
+				tspath.PathKey("/src"):   "src",
+				tspath.PathKey("/other"): "other",
 			},
 			tspath.PathKey("/src"): {
 				tspath.PathKey("/src/a.ts"): "a.ts",
@@ -399,11 +399,11 @@ func TestSnapshotFSBuilder(t *testing.T) {
 
 		builder := newSnapshotFSBuilder(
 			testFS,
-			make(map[tspath.PathKey]*Overlay),	// prevOverlays
-			make(map[tspath.PathKey]*Overlay),	// overlays
+			make(map[tspath.PathKey]*Overlay), // prevOverlays
+			make(map[tspath.PathKey]*Overlay), // overlays
 			existingCacheFiles,
 			existingDirs,
-			nil,	// nodeModulesRealpathAliases
+			nil, // nodeModulesRealpathAliases
 			lsproto.PositionEncodingKindUTF16,
 		)
 
@@ -485,11 +485,11 @@ func TestSnapshotFSBuilder(t *testing.T) {
 
 		builder := newSnapshotFSBuilder(
 			testFS,
-			make(map[tspath.PathKey]*Overlay),	// prevOverlays
+			make(map[tspath.PathKey]*Overlay), // prevOverlays
 			overlays,
 			make(map[tspath.PathKey]*cachedFile),
 			make(map[tspath.PathKey]dirty.CloneableMap[tspath.PathKey, string]),
-			nil,	// nodeModulesRealpathAliases
+			nil, // nodeModulesRealpathAliases
 			lsproto.PositionEncodingKindUTF16,
 		)
 
@@ -518,11 +518,11 @@ func TestSnapshotFSBuilder(t *testing.T) {
 
 		builder := newSnapshotFSBuilder(
 			testFS,
-			make(map[tspath.PathKey]*Overlay),	// prevOverlays
+			make(map[tspath.PathKey]*Overlay), // prevOverlays
 			overlays,
 			make(map[tspath.PathKey]*cachedFile),
 			make(map[tspath.PathKey]dirty.CloneableMap[tspath.PathKey, string]),
-			nil,	// nodeModulesRealpathAliases
+			nil, // nodeModulesRealpathAliases
 			lsproto.PositionEncodingKindUTF16,
 		)
 
@@ -536,11 +536,11 @@ func TestSnapshotFSBuilder(t *testing.T) {
 	t.Run("GetAccessibleEntries is safe under concurrent calls", func(t *testing.T) {
 		t.Parallel()
 		testFS := vfstest.FromMap(map[string]string{
-			"/src/a.ts":	"",
-			"/src/b.ts":	"",
-			"/src/c.ts":	"",
-			"/src/d.ts":	"",
-			"/src/e.ts":	"",
+			"/src/a.ts": "",
+			"/src/b.ts": "",
+			"/src/c.ts": "",
+			"/src/d.ts": "",
+			"/src/e.ts": "",
 		}, tspath.CaseInsensitive)
 
 		overlays := map[tspath.PathKey]*Overlay{
@@ -551,11 +551,11 @@ func TestSnapshotFSBuilder(t *testing.T) {
 
 		builder := newSnapshotFSBuilder(
 			testFS,
-			make(map[tspath.PathKey]*Overlay),	// prevOverlays
+			make(map[tspath.PathKey]*Overlay), // prevOverlays
 			overlays,
 			make(map[tspath.PathKey]*cachedFile),
 			make(map[tspath.PathKey]dirty.CloneableMap[tspath.PathKey, string]),
-			nil,	// nodeModulesRealpathAliases
+			nil, // nodeModulesRealpathAliases
 			lsproto.PositionEncodingKindUTF16,
 		)
 
@@ -595,10 +595,10 @@ func TestSnapshotFS(t *testing.T) {
 		overlayFS := newOverlayFS(testFS, overlays, lsproto.PositionEncodingKindUTF16)
 
 		snapshot := &SnapshotFS{
-			caseSensitivity:	testFS.CaseSensitivity(),
-			fs:			overlayFS,
-			cacheFiles:		make(map[tspath.PathKey]*cachedFile),
-			cacheDirectories:	make(map[tspath.PathKey]dirty.CloneableMap[tspath.PathKey, string]),
+			caseSensitivity:  testFS.CaseSensitivity(),
+			fs:               overlayFS,
+			cacheFiles:       make(map[tspath.PathKey]*cachedFile),
+			cacheDirectories: make(map[tspath.PathKey]dirty.CloneableMap[tspath.PathKey, string]),
 		}
 
 		fh := snapshot.GetFile("/src/foo.ts")
@@ -617,10 +617,10 @@ func TestSnapshotFS(t *testing.T) {
 		}
 
 		snapshot := &SnapshotFS{
-			caseSensitivity:	testFS.CaseSensitivity(),
-			fs:			newTestLayeredFileSystem(testFS),
-			cacheFiles:		cacheFiles,
-			cacheDirectories:	make(map[tspath.PathKey]dirty.CloneableMap[tspath.PathKey, string]),
+			caseSensitivity:  testFS.CaseSensitivity(),
+			fs:               newTestLayeredFileSystem(testFS),
+			cacheFiles:       cacheFiles,
+			cacheDirectories: make(map[tspath.PathKey]dirty.CloneableMap[tspath.PathKey, string]),
 		}
 
 		fh := snapshot.GetFile("/src/foo.ts")
@@ -635,10 +635,10 @@ func TestSnapshotFS(t *testing.T) {
 		}, tspath.CaseInsensitive)
 
 		snapshot := &SnapshotFS{
-			caseSensitivity:	testFS.CaseSensitivity(),
-			fs:			newTestLayeredFileSystem(testFS),
-			cacheFiles:		make(map[tspath.PathKey]*cachedFile),
-			cacheDirectories:	make(map[tspath.PathKey]dirty.CloneableMap[tspath.PathKey, string]),
+			caseSensitivity:  testFS.CaseSensitivity(),
+			fs:               newTestLayeredFileSystem(testFS),
+			cacheFiles:       make(map[tspath.PathKey]*cachedFile),
+			cacheDirectories: make(map[tspath.PathKey]dirty.CloneableMap[tspath.PathKey, string]),
 		}
 
 		fh := snapshot.GetFile("/src/foo.ts")
@@ -651,10 +651,10 @@ func TestSnapshotFS(t *testing.T) {
 		testFS := vfstest.FromMap(map[string]string{}, tspath.CaseInsensitive)
 
 		snapshot := &SnapshotFS{
-			caseSensitivity:	testFS.CaseSensitivity(),
-			fs:			newTestLayeredFileSystem(testFS),
-			cacheFiles:		make(map[tspath.PathKey]*cachedFile),
-			cacheDirectories:	make(map[tspath.PathKey]dirty.CloneableMap[tspath.PathKey, string]),
+			caseSensitivity:  testFS.CaseSensitivity(),
+			fs:               newTestLayeredFileSystem(testFS),
+			cacheFiles:       make(map[tspath.PathKey]*cachedFile),
+			cacheDirectories: make(map[tspath.PathKey]dirty.CloneableMap[tspath.PathKey, string]),
 		}
 
 		fh := snapshot.GetFile("/src/nonexistent.ts")
@@ -690,10 +690,10 @@ func TestSnapshotFS(t *testing.T) {
 		overlayFS := newOverlayFS(testFS, overlays, lsproto.PositionEncodingKindUTF16)
 
 		snapshot := &SnapshotFS{
-			caseSensitivity:	testFS.CaseSensitivity(),
-			fs:			overlayFS,
-			cacheFiles:		make(map[tspath.PathKey]*cachedFile),
-			cacheDirectories:	make(map[tspath.PathKey]dirty.CloneableMap[tspath.PathKey, string]),
+			caseSensitivity:  testFS.CaseSensitivity(),
+			fs:               overlayFS,
+			cacheFiles:       make(map[tspath.PathKey]*cachedFile),
+			cacheDirectories: make(map[tspath.PathKey]dirty.CloneableMap[tspath.PathKey, string]),
 		}
 
 		// GetFileByPath should use the provided path directly
@@ -725,10 +725,10 @@ func TestSnapshotFS(t *testing.T) {
 		}
 
 		snapshot := &SnapshotFS{
-			caseSensitivity:	testFS.CaseSensitivity(),
-			fs:			overlayFS,
-			cacheFiles:		cacheFiles,
-			cacheDirectories:	cacheDirectories,
+			caseSensitivity:  testFS.CaseSensitivity(),
+			fs:               overlayFS,
+			cacheFiles:       cacheFiles,
+			cacheDirectories: cacheDirectories,
 		}
 
 		entries := snapshot.GetAccessibleEntries("/src")
@@ -749,10 +749,10 @@ func TestSourceFS(t *testing.T) {
 		}, tspath.CaseInsensitive)
 
 		snapshot := &SnapshotFS{
-			caseSensitivity:	testFS.CaseSensitivity(),
-			fs:			newTestLayeredFileSystem(testFS),
-			cacheFiles:		make(map[tspath.PathKey]*cachedFile),
-			cacheDirectories:	make(map[tspath.PathKey]dirty.CloneableMap[tspath.PathKey, string]),
+			caseSensitivity:  testFS.CaseSensitivity(),
+			fs:               newTestLayeredFileSystem(testFS),
+			cacheFiles:       make(map[tspath.PathKey]*cachedFile),
+			cacheDirectories: make(map[tspath.PathKey]dirty.CloneableMap[tspath.PathKey, string]),
 		}
 
 		sourceFS := newSourceFS(true /* tracking */, snapshot)
@@ -775,10 +775,10 @@ func TestSourceFS(t *testing.T) {
 		}, tspath.CaseInsensitive)
 
 		snapshot := &SnapshotFS{
-			caseSensitivity:	testFS.CaseSensitivity(),
-			fs:			newTestLayeredFileSystem(testFS),
-			cacheFiles:		make(map[tspath.PathKey]*cachedFile),
-			cacheDirectories:	make(map[tspath.PathKey]dirty.CloneableMap[tspath.PathKey, string]),
+			caseSensitivity:  testFS.CaseSensitivity(),
+			fs:               newTestLayeredFileSystem(testFS),
+			cacheFiles:       make(map[tspath.PathKey]*cachedFile),
+			cacheDirectories: make(map[tspath.PathKey]dirty.CloneableMap[tspath.PathKey, string]),
 		}
 
 		sourceFS := newSourceFS(false /* tracking */, snapshot)
@@ -794,15 +794,15 @@ func TestSourceFS(t *testing.T) {
 	t.Run("DisableTracking stops tracking", func(t *testing.T) {
 		t.Parallel()
 		testFS := vfstest.FromMap(map[string]string{
-			"/src/foo.ts":	"content",
-			"/src/bar.ts":	"content",
+			"/src/foo.ts": "content",
+			"/src/bar.ts": "content",
 		}, tspath.CaseInsensitive)
 
 		snapshot := &SnapshotFS{
-			caseSensitivity:	testFS.CaseSensitivity(),
-			fs:			newTestLayeredFileSystem(testFS),
-			cacheFiles:		make(map[tspath.PathKey]*cachedFile),
-			cacheDirectories:	make(map[tspath.PathKey]dirty.CloneableMap[tspath.PathKey, string]),
+			caseSensitivity:  testFS.CaseSensitivity(),
+			fs:               newTestLayeredFileSystem(testFS),
+			cacheFiles:       make(map[tspath.PathKey]*cachedFile),
+			cacheDirectories: make(map[tspath.PathKey]dirty.CloneableMap[tspath.PathKey, string]),
 		}
 
 		sourceFS := newSourceFS(true /* tracking */, snapshot)
@@ -826,10 +826,10 @@ func TestSourceFS(t *testing.T) {
 		}, tspath.CaseInsensitive)
 
 		snapshot := &SnapshotFS{
-			caseSensitivity:	testFS.CaseSensitivity(),
-			fs:			newTestLayeredFileSystem(testFS),
-			cacheFiles:		make(map[tspath.PathKey]*cachedFile),
-			cacheDirectories:	make(map[tspath.PathKey]dirty.CloneableMap[tspath.PathKey, string]),
+			caseSensitivity:  testFS.CaseSensitivity(),
+			fs:               newTestLayeredFileSystem(testFS),
+			cacheFiles:       make(map[tspath.PathKey]*cachedFile),
+			cacheDirectories: make(map[tspath.PathKey]dirty.CloneableMap[tspath.PathKey, string]),
 		}
 
 		sourceFS := newSourceFS(false /* tracking */, snapshot)
@@ -845,10 +845,10 @@ func TestSourceFS(t *testing.T) {
 		}, tspath.CaseInsensitive)
 
 		snapshot := &SnapshotFS{
-			caseSensitivity:	testFS.CaseSensitivity(),
-			fs:			newTestLayeredFileSystem(testFS),
-			cacheFiles:		make(map[tspath.PathKey]*cachedFile),
-			cacheDirectories:	make(map[tspath.PathKey]dirty.CloneableMap[tspath.PathKey, string]),
+			caseSensitivity:  testFS.CaseSensitivity(),
+			fs:               newTestLayeredFileSystem(testFS),
+			cacheFiles:       make(map[tspath.PathKey]*cachedFile),
+			cacheDirectories: make(map[tspath.PathKey]dirty.CloneableMap[tspath.PathKey, string]),
 		}
 
 		sourceFS := newSourceFS(false /* tracking */, snapshot)
@@ -879,8 +879,8 @@ func TestAutoImportBuilderFS(t *testing.T) {
 		// /real/pkg/index.d.ts is the real file.
 		// /project/node_modules/pkg is a symlink to /real/pkg.
 		testFS := vfstest.FromMap(map[string]any{
-			"/real/pkg/index.d.ts":		"export declare const x: number;",
-			"/project/node_modules/pkg":	vfstest.Symlink("/real/pkg"),
+			"/real/pkg/index.d.ts":      "export declare const x: number;",
+			"/project/node_modules/pkg": vfstest.Symlink("/real/pkg"),
 		}, tspath.CaseSensitive)
 
 		// Verify symlink works as expected
@@ -894,7 +894,7 @@ func TestAutoImportBuilderFS(t *testing.T) {
 			make(map[tspath.PathKey]*Overlay),
 			make(map[tspath.PathKey]*cachedFile),
 			make(map[tspath.PathKey]dirty.CloneableMap[tspath.PathKey, string]),
-			nil,	// nodeModulesRealpathAliases
+			nil, // nodeModulesRealpathAliases
 			lsproto.PositionEncodingKindUTF16,
 		)
 
@@ -929,10 +929,10 @@ func TestRealpathAliasLifecycle(t *testing.T) {
 	t.Run("alias recorded when reading symlinked node_modules file", func(t *testing.T) {
 		t.Parallel()
 		testFS := vfstest.FromMap(map[string]any{
-			"/project/node_modules/mylib":			vfstest.Symlink("/packages/mylib"),
-			"/packages/mylib/package.json":			`{"name": "mylib", "main": "index.js"}`,
-			"/packages/mylib/index.d.ts":			`export declare const x: number;`,
-			"/project/node_modules/nolink/package.json":	`{"name": "nolink"}`,
+			"/project/node_modules/mylib":               vfstest.Symlink("/packages/mylib"),
+			"/packages/mylib/package.json":              `{"name": "mylib", "main": "index.js"}`,
+			"/packages/mylib/index.d.ts":                `export declare const x: number;`,
+			"/project/node_modules/nolink/package.json": `{"name": "nolink"}`,
 		}, tspath.CaseInsensitive)
 
 		builder := newSnapshotFSBuilder(
@@ -969,8 +969,8 @@ func TestRealpathAliasLifecycle(t *testing.T) {
 	t.Run("no alias recorded for files outside node_modules", func(t *testing.T) {
 		t.Parallel()
 		testFS := vfstest.FromMap(map[string]any{
-			"/project/link":	vfstest.Symlink("/elsewhere"),
-			"/elsewhere/index.ts":	`export const x = 1;`,
+			"/project/link":       vfstest.Symlink("/elsewhere"),
+			"/elsewhere/index.ts": `export const x = 1;`,
 		}, tspath.CaseInsensitive)
 
 		builder := newSnapshotFSBuilder(
@@ -993,8 +993,8 @@ func TestRealpathAliasLifecycle(t *testing.T) {
 	t.Run("aliases carried over across snapshots", func(t *testing.T) {
 		t.Parallel()
 		testFS := vfstest.FromMap(map[string]any{
-			"/project/node_modules/mylib":	vfstest.Symlink("/packages/mylib"),
-			"/packages/mylib/package.json":	`{"name": "mylib"}`,
+			"/project/node_modules/mylib":  vfstest.Symlink("/packages/mylib"),
+			"/packages/mylib/package.json": `{"name": "mylib"}`,
 		}, tspath.CaseInsensitive)
 
 		// Build first snapshot.
@@ -1031,9 +1031,9 @@ func TestRealpathAliasLifecycle(t *testing.T) {
 	t.Run("alias pruned when symlinked file is deleted", func(t *testing.T) {
 		t.Parallel()
 		testFS := vfstest.FromMap(map[string]any{
-			"/project/node_modules/mylib":	vfstest.Symlink("/packages/mylib"),
-			"/packages/mylib/package.json":	`{"name": "mylib"}`,
-			"/packages/mylib/index.d.ts":	`export declare const x: number;`,
+			"/project/node_modules/mylib":  vfstest.Symlink("/packages/mylib"),
+			"/packages/mylib/package.json": `{"name": "mylib"}`,
+			"/packages/mylib/index.d.ts":   `export declare const x: number;`,
 		}, tspath.CaseInsensitive)
 
 		// Build first snapshot — read both files.
@@ -1088,9 +1088,9 @@ func TestRealpathAliasLifecycle(t *testing.T) {
 	t.Run("multiple symlinks to same realpath", func(t *testing.T) {
 		t.Parallel()
 		testFS := vfstest.FromMap(map[string]any{
-			"/project/node_modules/mylib":	vfstest.Symlink("/packages/mylib"),
-			"/project/node_modules/alias":	vfstest.Symlink("/packages/mylib"),
-			"/packages/mylib/package.json":	`{"name": "mylib"}`,
+			"/project/node_modules/mylib":  vfstest.Symlink("/packages/mylib"),
+			"/project/node_modules/alias":  vfstest.Symlink("/packages/mylib"),
+			"/packages/mylib/package.json": `{"name": "mylib"}`,
 		}, tspath.CaseInsensitive)
 
 		builder := newSnapshotFSBuilder(
@@ -1120,9 +1120,9 @@ func TestRealpathAliasLifecycle(t *testing.T) {
 	t.Run("multiple symlinks pruned individually", func(t *testing.T) {
 		t.Parallel()
 		testFS := vfstest.FromMap(map[string]any{
-			"/project/node_modules/mylib":	vfstest.Symlink("/packages/mylib"),
-			"/project/node_modules/alias":	vfstest.Symlink("/packages/mylib"),
-			"/packages/mylib/package.json":	`{"name": "mylib"}`,
+			"/project/node_modules/mylib":  vfstest.Symlink("/packages/mylib"),
+			"/project/node_modules/alias":  vfstest.Symlink("/packages/mylib"),
+			"/packages/mylib/package.json": `{"name": "mylib"}`,
 		}, tspath.CaseInsensitive)
 
 		// Build first snapshot – read via both symlinks.
@@ -1164,8 +1164,8 @@ func TestRealpathAliasLifecycle(t *testing.T) {
 	t.Run("expandRealpathAliases expands change events", func(t *testing.T) {
 		t.Parallel()
 		testFS := vfstest.FromMap(map[string]any{
-			"/project/node_modules/mylib":	vfstest.Symlink("/packages/mylib"),
-			"/packages/mylib/package.json":	`{"name": "mylib"}`,
+			"/project/node_modules/mylib":  vfstest.Symlink("/packages/mylib"),
+			"/packages/mylib/package.json": `{"name": "mylib"}`,
 		}, tspath.CaseInsensitive)
 
 		builder := newSnapshotFSBuilder(
@@ -1197,8 +1197,8 @@ func TestRealpathAliasLifecycle(t *testing.T) {
 	t.Run("expandRealpathAliases expands delete events", func(t *testing.T) {
 		t.Parallel()
 		testFS := vfstest.FromMap(map[string]any{
-			"/project/node_modules/mylib":	vfstest.Symlink("/packages/mylib"),
-			"/packages/mylib/package.json":	`{"name": "mylib"}`,
+			"/project/node_modules/mylib":  vfstest.Symlink("/packages/mylib"),
+			"/packages/mylib/package.json": `{"name": "mylib"}`,
 		}, tspath.CaseInsensitive)
 
 		builder := newSnapshotFSBuilder(
@@ -1234,15 +1234,15 @@ func TestRealpathAliasLifecycle(t *testing.T) {
 			},
 		}
 		snapshotFS := &SnapshotFS{
-			caseSensitivity:	tspath.CaseInsensitive,
+			caseSensitivity: tspath.CaseInsensitive,
 			cacheFiles: map[tspath.PathKey]*cachedFile{
-				realpath:	newCachedFile(tspath.RootedFilePath("/packages/mylib/package.json"), `{"name":"mylib"}`),
-				aliasPath:	newCachedFile(tspath.RootedFilePath("/project/node_modules/mylib/package.json"), `{"name":"mylib"}`),
+				realpath:  newCachedFile(tspath.RootedFilePath("/packages/mylib/package.json"), `{"name":"mylib"}`),
+				aliasPath: newCachedFile(tspath.RootedFilePath("/project/node_modules/mylib/package.json"), `{"name":"mylib"}`),
 			},
 			cacheDirectories: map[tspath.PathKey]dirty.CloneableMap[tspath.PathKey, string]{
 				tspath.PathKey("/packages/mylib"): {realpath: "package.json"},
 			},
-			nodeModulesRealpathAliases:	aliases,
+			nodeModulesRealpathAliases: aliases,
 		}
 		builder := newSnapshotFSBuilder(
 			vfstest.FromMap(map[string]string{}, tspath.CaseInsensitive),
@@ -1254,9 +1254,9 @@ func TestRealpathAliasLifecycle(t *testing.T) {
 			lsproto.PositionEncodingKindUTF16,
 		)
 		snapshot := &Snapshot{
-			fs:			snapshotFS,
-			ProjectCollection:	&ProjectCollection{},
-			ConfigFileRegistry:	&ConfigFileRegistry{},
+			fs:                 snapshotFS,
+			ProjectCollection:  &ProjectCollection{},
+			ConfigFileRegistry: &ConfigFileRegistry{},
 		}
 		change := FileChangeSummary{}
 		change.Deleted.Add("file:///packages/mylib")
@@ -1274,8 +1274,8 @@ func TestRealpathAliasLifecycle(t *testing.T) {
 	t.Run("expandRealpathAliases is a no-op with no aliases", func(t *testing.T) {
 		t.Parallel()
 		snapshot := &SnapshotFS{
-			caseSensitivity:		tspath.CaseInsensitive,
-			nodeModulesRealpathAliases:	nil,
+			caseSensitivity:            tspath.CaseInsensitive,
+			nodeModulesRealpathAliases: nil,
 		}
 
 		change := FileChangeSummary{}
@@ -1289,8 +1289,8 @@ func TestRealpathAliasLifecycle(t *testing.T) {
 	t.Run("created cache expansion does not change excessive event classification", func(t *testing.T) {
 		t.Parallel()
 		files := map[string]any{
-			"/project/node_modules/pkg":	vfstest.Symlink("/packages/pkg"),
-			"/project/src/index.ts":	"export {}",
+			"/project/node_modules/pkg": vfstest.Symlink("/packages/pkg"),
+			"/project/src/index.ts":     "export {}",
 		}
 		for i := range 1001 {
 			files["/packages/pkg/file"+strconv.Itoa(i)+".ts"] = "export {}"
@@ -1323,9 +1323,9 @@ func TestRealpathAliasLifecycle(t *testing.T) {
 			lsproto.PositionEncodingKindUTF16,
 		)
 		snapshot := &Snapshot{
-			fs:			snapshot1,
-			ProjectCollection:	&ProjectCollection{},
-			ConfigFileRegistry:	&ConfigFileRegistry{},
+			fs:                 snapshot1,
+			ProjectCollection:  &ProjectCollection{},
+			ConfigFileRegistry: &ConfigFileRegistry{},
 		}
 		change := FileChangeSummary{IncludesWatchChangeOutsideNodeModules: true}
 		change.Created.Add("file:///packages/pkg")
@@ -1340,8 +1340,8 @@ func TestRealpathAliasLifecycle(t *testing.T) {
 	t.Run("markDirtyFiles invalidates symlinked file via realpath event", func(t *testing.T) {
 		t.Parallel()
 		testFS := vfstest.FromMap(map[string]any{
-			"/project/node_modules/mylib":	vfstest.Symlink("/packages/mylib"),
-			"/packages/mylib/package.json":	`{"name": "mylib", "main": "index.js"}`,
+			"/project/node_modules/mylib":  vfstest.Symlink("/packages/mylib"),
+			"/packages/mylib/package.json": `{"name": "mylib", "main": "index.js"}`,
 		}, tspath.CaseInsensitive)
 
 		// Build first snapshot — read the symlinked file.
@@ -1398,8 +1398,8 @@ func TestRealpathAliasLifecycle(t *testing.T) {
 	t.Run("created realpath events reload cached symlink alias", func(t *testing.T) {
 		t.Parallel()
 		testFS := vfstest.FromMap(map[string]any{
-			"/project/node_modules/mylib":	vfstest.Symlink("/packages/mylib"),
-			"/packages/mylib/package.json":	`{"name": "mylib", "main": "index.js"}`,
+			"/project/node_modules/mylib":  vfstest.Symlink("/packages/mylib"),
+			"/packages/mylib/package.json": `{"name": "mylib", "main": "index.js"}`,
 		}, tspath.CaseInsensitive)
 
 		builder1 := newSnapshotFSBuilder(
@@ -1524,10 +1524,10 @@ func TestRealpathAliasLifecycle(t *testing.T) {
 	t.Run("alias clone isolation between snapshots", func(t *testing.T) {
 		t.Parallel()
 		testFS := vfstest.FromMap(map[string]any{
-			"/project/node_modules/mylib":	vfstest.Symlink("/packages/mylib"),
-			"/project/node_modules/other":	vfstest.Symlink("/packages/other"),
-			"/packages/mylib/package.json":	`{"name": "mylib"}`,
-			"/packages/other/package.json":	`{"name": "other"}`,
+			"/project/node_modules/mylib":  vfstest.Symlink("/packages/mylib"),
+			"/project/node_modules/other":  vfstest.Symlink("/packages/other"),
+			"/packages/mylib/package.json": `{"name": "mylib"}`,
+			"/packages/other/package.json": `{"name": "other"}`,
 		}, tspath.CaseInsensitive)
 
 		// Build first snapshot — read only mylib.
@@ -1572,9 +1572,9 @@ func TestRealpathAliasLifecycle(t *testing.T) {
 	t.Run("adding symlink to inherited realpath key does not mutate previous snapshot", func(t *testing.T) {
 		t.Parallel()
 		testFS := vfstest.FromMap(map[string]any{
-			"/project/node_modules/mylib":	vfstest.Symlink("/packages/mylib"),
-			"/project/node_modules/alias":	vfstest.Symlink("/packages/mylib"),
-			"/packages/mylib/package.json":	`{"name": "mylib"}`,
+			"/project/node_modules/mylib":  vfstest.Symlink("/packages/mylib"),
+			"/project/node_modules/alias":  vfstest.Symlink("/packages/mylib"),
+			"/packages/mylib/package.json": `{"name": "mylib"}`,
 		}, tspath.CaseInsensitive)
 
 		// Snapshot 1: read via one symlink only.
@@ -1706,8 +1706,8 @@ func TestExpandAndFilterWatchEvents(t *testing.T) {
 			tspath.PathKey("/src/foo.ts"): newCachedFile("/src/foo.ts", "const foo = 1;"),
 		}
 		existingDirs := map[tspath.PathKey]dirty.CloneableMap[tspath.PathKey, string]{
-			tspath.PathKey("/"):	{tspath.PathKey("/src"): "src"},
-			tspath.PathKey("/src"):	{tspath.PathKey("/src/foo.ts"): "foo.ts"},
+			tspath.PathKey("/"):    {tspath.PathKey("/src"): "src"},
+			tspath.PathKey("/src"): {tspath.PathKey("/src/foo.ts"): "foo.ts"},
 		}
 		builder := newSnapshotFSBuilder(
 			vfstest.FromMap(map[string]string{"/src/foo.ts": "const foo = 1;"}, tspath.CaseInsensitive),

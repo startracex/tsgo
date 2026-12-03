@@ -43,7 +43,7 @@ export class A {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFixAll(t, fourslash.VerifyCodeFixAllOptions{
-		FixID:	"fixMissingTypeAnnotationOnExports",
+		FixID: "fixMissingTypeAnnotationOnExports",
 		NewFileContent: `function classDecorator<T extends Function> (value: T, context: ClassDecoratorContext) {}
 function methodDecorator<This> (
   target: (...args: number[])=> number,

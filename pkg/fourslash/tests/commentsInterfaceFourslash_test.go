@@ -92,55 +92,55 @@ i3_i.nc/*45q*/_l(/*45*/10);`
 	f.VerifyQuickInfoAt(t, "7", "var i2_i_x: number", "")
 	f.VerifyQuickInfoAt(t, "8", "(property) i2.x: number", "this is x")
 	f.VerifyCompletions(t, "8", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: CompletionFunctionMembersWithPrototypePlus(
 				[]fourslash.CompletionsExpectedItem{
 					&lsproto.CompletionItem{
-						Label:	"x",
-						Detail:	new("(property) i2.x: number"),
+						Label:  "x",
+						Detail: new("(property) i2.x: number"),
 						Documentation: &lsproto.StringOrMarkupContent{
 							MarkupContent: &lsproto.MarkupContent{
-								Kind:	lsproto.MarkupKindMarkdown,
-								Value:	"this is x",
+								Kind:  lsproto.MarkupKindMarkdown,
+								Value: "this is x",
 							},
 						},
 					},
 					&lsproto.CompletionItem{
-						Label:	"foo",
-						Detail:	new("(property) i2.foo: (b: number) => string"),
+						Label:  "foo",
+						Detail: new("(property) i2.foo: (b: number) => string"),
 						Documentation: &lsproto.StringOrMarkupContent{
 							MarkupContent: &lsproto.MarkupContent{
-								Kind:	lsproto.MarkupKindMarkdown,
-								Value:	"this is foo",
+								Kind:  lsproto.MarkupKindMarkdown,
+								Value: "this is foo",
 							},
 						},
 					},
 					&lsproto.CompletionItem{
-						Label:	"nc_x",
-						Detail:	new("(property) i2.nc_x: number"),
+						Label:  "nc_x",
+						Detail: new("(property) i2.nc_x: number"),
 					},
 					&lsproto.CompletionItem{
-						Label:	"nc_foo",
-						Detail:	new("(property) i2.nc_foo: (b: number) => string"),
+						Label:  "nc_foo",
+						Detail: new("(property) i2.nc_foo: (b: number) => string"),
 					},
 					&lsproto.CompletionItem{
-						Label:	"fnfoo",
-						Detail:	new("(method) i2.fnfoo(b: number): string"),
+						Label:  "fnfoo",
+						Detail: new("(method) i2.fnfoo(b: number): string"),
 						Documentation: &lsproto.StringOrMarkupContent{
 							MarkupContent: &lsproto.MarkupContent{
-								Kind:	lsproto.MarkupKindMarkdown,
-								Value:	"this is fnfoo",
+								Kind:  lsproto.MarkupKindMarkdown,
+								Value: "this is fnfoo",
 							},
 						},
 					},
 					&lsproto.CompletionItem{
-						Label:	"nc_fnfoo",
-						Detail:	new("(method) i2.nc_fnfoo(b: number): string"),
+						Label:  "nc_fnfoo",
+						Detail: new("(method) i2.nc_fnfoo(b: number): string"),
 					},
 				},
 			),
@@ -187,86 +187,86 @@ i3_i.nc/*45q*/_l(/*45*/10);`
 	f.VerifySignatureHelp(t, fourslash.VerifySignatureHelpOptions{DocComment: ""})
 	f.VerifyQuickInfoAt(t, "33q", "(method) i2.nc_fnfoo(b: number): string", "")
 	f.VerifyCompletions(t, "34", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"i1_i",
-					Detail:	new("var i1_i: i1"),
+					Label:  "i1_i",
+					Detail: new("var i1_i: i1"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"nc_i1_i",
-					Detail:	new("var nc_i1_i: nc_i1"),
+					Label:  "nc_i1_i",
+					Detail: new("var nc_i1_i: nc_i1"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"i2_i",
-					Detail:	new("var i2_i: i2"),
+					Label:  "i2_i",
+					Detail: new("var i2_i: i2"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"i2_i_x",
-					Detail:	new("var i2_i_x: number"),
+					Label:  "i2_i_x",
+					Detail: new("var i2_i_x: number"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"i2_i_foo",
-					Detail:	new("var i2_i_foo: (b: number) => string"),
+					Label:  "i2_i_foo",
+					Detail: new("var i2_i_foo: (b: number) => string"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"i2_i_foo_r",
-					Detail:	new("var i2_i_foo_r: string"),
+					Label:  "i2_i_foo_r",
+					Detail: new("var i2_i_foo_r: string"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"i2_i_i2_si",
-					Detail:	new("var i2_i_i2_si: number"),
+					Label:  "i2_i_i2_si",
+					Detail: new("var i2_i_i2_si: number"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"i2_i_i2_ii",
-					Detail:	new("var i2_i_i2_ii: number"),
+					Label:  "i2_i_i2_ii",
+					Detail: new("var i2_i_i2_ii: number"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"i2_i_n",
-					Detail:	new("var i2_i_n: any"),
+					Label:  "i2_i_n",
+					Detail: new("var i2_i_n: any"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"i2_i_nc_x",
-					Detail:	new("var i2_i_nc_x: number"),
+					Label:  "i2_i_nc_x",
+					Detail: new("var i2_i_nc_x: number"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"i2_i_nc_foo",
-					Detail:	new("var i2_i_nc_foo: (b: number) => string"),
+					Label:  "i2_i_nc_foo",
+					Detail: new("var i2_i_nc_foo: (b: number) => string"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"i2_i_nc_foo_r",
-					Detail:	new("var i2_i_nc_foo_r: string"),
+					Label:  "i2_i_nc_foo_r",
+					Detail: new("var i2_i_nc_foo_r: string"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"i2_i_r",
-					Detail:	new("var i2_i_r: number"),
+					Label:  "i2_i_r",
+					Detail: new("var i2_i_r: number"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"i2_i_fnfoo",
-					Detail:	new("var i2_i_fnfoo: (b: number) => string"),
+					Label:  "i2_i_fnfoo",
+					Detail: new("var i2_i_fnfoo: (b: number) => string"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"i2_i_fnfoo_r",
-					Detail:	new("var i2_i_fnfoo_r: string"),
+					Label:  "i2_i_fnfoo_r",
+					Detail: new("var i2_i_fnfoo_r: string"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"i2_i_nc_fnfoo",
-					Detail:	new("var i2_i_nc_fnfoo: (b: number) => string"),
+					Label:  "i2_i_nc_fnfoo",
+					Detail: new("var i2_i_nc_fnfoo: (b: number) => string"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"i2_i_nc_fnfoo_r",
-					Detail:	new("var i2_i_nc_fnfoo_r: string"),
+					Label:  "i2_i_nc_fnfoo_r",
+					Detail: new("var i2_i_nc_fnfoo_r: string"),
 				},
 			},
 			Excludes: []string{
@@ -277,34 +277,34 @@ i3_i.nc/*45q*/_l(/*45*/10);`
 		},
 	})
 	f.VerifyCompletions(t, "34i", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"i1",
-					Detail:	new("interface i1"),
+					Label:  "i1",
+					Detail: new("interface i1"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"this is interface 1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "this is interface 1",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"nc_i1",
-					Detail:	new("interface nc_i1"),
+					Label:  "nc_i1",
+					Detail: new("interface nc_i1"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"i2",
-					Detail:	new("interface i2"),
+					Label:  "i2",
+					Detail: new("interface i2"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"this is interface 2 with members",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "this is interface 2 with members",
 						},
 					},
 				},
@@ -312,20 +312,20 @@ i3_i.nc/*45q*/_l(/*45*/10);`
 		},
 	})
 	f.VerifyCompletions(t, "36", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"a",
-					Detail:	new("(parameter) a: number"),
+					Label:  "a",
+					Detail: new("(parameter) a: number"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"i3_i a",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "i3_i a",
 						},
 					},
 				},
@@ -334,16 +334,16 @@ i3_i.nc/*45q*/_l(/*45*/10);`
 	})
 	f.VerifyQuickInfoAt(t, "40q", "var i3_i: i3", "")
 	f.VerifyCompletions(t, "40", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"i3_i",
-					Detail:	new("var i3_i: i3"),
+					Label:  "i3_i",
+					Detail: new("var i3_i: i3"),
 				},
 			},
 			Excludes: []string{
@@ -354,52 +354,52 @@ i3_i.nc/*45q*/_l(/*45*/10);`
 	f.GoToMarker(t, "41")
 	f.VerifyQuickInfoIs(t, "(method) i3.f(a: number): string", "Function i3 f")
 	f.VerifyCompletions(t, "41", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"f",
-					Detail:	new("(method) i3.f(a: number): string"),
+					Label:  "f",
+					Detail: new("(method) i3.f(a: number): string"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"Function i3 f",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "Function i3 f",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"l",
-					Detail:	new("(property) i3.l: (b: number) => string"),
+					Label:  "l",
+					Detail: new("(property) i3.l: (b: number) => string"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"i3 l",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "i3 l",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"nc_f",
-					Detail:	new("(method) i3.nc_f(a: number): string"),
+					Label:  "nc_f",
+					Detail: new("(method) i3.nc_f(a: number): string"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"nc_l",
-					Detail:	new("(property) i3.nc_l: (b: number) => string"),
+					Label:  "nc_l",
+					Detail: new("(property) i3.nc_l: (b: number) => string"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"nc_x",
-					Detail:	new("(property) i3.nc_x: number"),
+					Label:  "nc_x",
+					Detail: new("(property) i3.nc_x: number"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"x",
-					Detail:	new("(property) i3.x: number"),
+					Label:  "x",
+					Detail: new("(property) i3.x: number"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"Comment i3 x",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "Comment i3 x",
 						},
 					},
 				},

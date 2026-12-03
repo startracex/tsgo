@@ -40,7 +40,7 @@ class Foo4 implements IFoo4 {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFixAll(t, fourslash.VerifyCodeFixAllOptions{
-		FixID:	"fixClassIncorrectlyImplementsInterface",
+		FixID: "fixClassIncorrectlyImplementsInterface",
 		NewFileContent: `interface IFoo1 {
     parse(reviver: () => any): void;
 }

@@ -53,22 +53,22 @@ import { } from "/**/";`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"#blah",
-					Kind:	new(lsproto.CompletionItemKindFile),
-					Detail:	new("#blah.d.mts"),
+					Label:  "#blah",
+					Kind:   new(lsproto.CompletionItemKindFile),
+					Detail: new("#blah.d.mts"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"#index",
-					Kind:	new(lsproto.CompletionItemKindFile),
-					Detail:	new("#index.d.mts"),
+					Label:  "#index",
+					Kind:   new(lsproto.CompletionItemKindFile),
+					Detail: new("#index.d.mts"),
 				},
 			},
 		},

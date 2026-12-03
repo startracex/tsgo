@@ -133,18 +133,18 @@ func (l *LanguageService) provideSourceDefinitionAtPosition(
 // the original program; all checker-dependent work is done before results
 // are passed in.
 type sourceDefResolver struct {
-	ls		*LanguageService
-	fs		vfs.FS
-	options		*core.CompilerOptions
-	getSourceFile	func(tspath.RootedFilePath) *ast.SourceFile
-	resolveFrom	tspath.RootedFilePath
-	resolver	*module.DefaultResolver
-	parsedFiles	map[tspath.RootedFilePath]*ast.SourceFile
+	ls            *LanguageService
+	fs            vfs.FS
+	options       *core.CompilerOptions
+	getSourceFile func(tspath.RootedFilePath) *ast.SourceFile
+	resolveFrom   tspath.RootedFilePath
+	resolver      *module.DefaultResolver
+	parsedFiles   map[tspath.RootedFilePath]*ast.SourceFile
 }
 
 type sourceDefResolutionHost struct {
-	fs			vfs.FS
-	currentDirectory	tspath.RootedDirectoryPath
+	fs               vfs.FS
+	currentDirectory tspath.RootedDirectoryPath
 }
 
 func (h *sourceDefResolutionHost) FS() vfs.FS {
@@ -163,16 +163,17 @@ func (l *LanguageService) newSourceDefResolver(
 	noDtsOptions := options.Clone()
 	noDtsOptions.NoDtsResolution = core.TSTrue
 	return &sourceDefResolver{
-		ls:		l,
-		fs:		program.Host().FS(),
-		options:	options,
-		getSourceFile:	program.GetSourceFile,
-		resolveFrom:	resolveFrom,
+		ls:            l,
+		fs:            program.Host().FS(),
+		options:       options,
+		getSourceFile: program.GetSourceFile,
+		resolveFrom:   resolveFrom,
 		resolver: module.NewResolver(module.ResolverOptions{
-			Host:			&sourceDefResolutionHost{fs: program.Host().FS(), currentDirectory: program.BaseDirectory()},
-			CompilerOptions:	noDtsOptions,
-			TypingsLocation:	program.GetGlobalTypingsCacheLocation(),
-			ExtraExtensions:	program.CommandLine().ContentMapperExtensions(),
+			Host:                     &sourceDefResolutionHost{fs: program.Host().FS(), currentDirectory: program.BaseDirectory()},
+			CompilerOptions:          noDtsOptions,
+			TypingsLocation:          program.GetGlobalTypingsCacheLocation(),
+			ExtraExtensions:          program.CommandLine().ContentMapperExtensions(),
+			ContentMapperFileMatcher: program.CommandLine().ContentMapperFileMatcher(),
 		}),
 	}
 }
@@ -600,8 +601,8 @@ func findDeclarationNodesByName(sourceFile *ast.SourceFile, names []string) []*a
 	}
 
 	type candidate struct {
-		node	*ast.Node
-		depth	int
+		node  *ast.Node
+		depth int
 	}
 	var candidates []candidate
 	minDepth := math.MaxInt
@@ -719,8 +720,8 @@ func isConcreteSourceDeclaration(node *ast.Node) bool {
 
 func uniqueDeclarationNodes(nodes []*ast.Node) []*ast.Node {
 	type declarationKey struct {
-		fileName	tspath.RootedFilePath
-		loc		core.TextRange
+		fileName tspath.RootedFilePath
+		loc      core.TextRange
 	}
 	var seen collections.Set[declarationKey]
 	result := make([]*ast.Node, 0, len(nodes))

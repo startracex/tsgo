@@ -26,13 +26,13 @@ export function wrapPerson() {
 	defer done()
 	f.GoToFile(t, "/code.ts")
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Add return type '{ person: Person; }'",
+		Description: "Add return type '{ person: Person; }'",
 		NewFileContent: `import { getPerson, Person } from "./person-code";
 export function wrapPerson(): {
     person: Person;
 } {
   return { person: getPerson() }
 };`,
-		Index:	0,
+		Index: 0,
 	})
 }

@@ -22,7 +22,7 @@ outer(inner/*1*/(undefined,),);`
 	defer done()
 	f.GoToMarker(t, "1")
 	f.VerifySignatureHelpPresent(t, &lsproto.SignatureHelpContext{
-		IsRetrigger:	false,
-		TriggerKind:	lsproto.SignatureHelpTriggerKindInvoked,
+		IsRetrigger: false,
+		TriggerKind: lsproto.SignatureHelpTriggerKindInvoked,
 	})
 }

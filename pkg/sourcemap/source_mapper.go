@@ -22,10 +22,10 @@ type Host interface {
 
 // Similar to `Mapping`, but position-based.
 type MappedPosition struct {
-	generatedPosition	int
-	sourcePosition		int
-	sourceIndex		SourceIndex
-	nameIndex		NameIndex
+	generatedPosition int
+	sourcePosition    int
+	sourceIndex       SourceIndex
+	nameIndex         NameIndex
 }
 
 const (
@@ -44,13 +44,13 @@ func compareSourcePositions(left *SourceMappedPosition, right *SourceMappedPosit
 
 // Maps source positions to generated positions and vice versa.
 type DocumentPositionMapper struct {
-	caseSensitivity			tspath.CaseSensitivity
-	sourceFileAbsolutePaths		[]tspath.RootedFilePath
-	sourceMappingsByPath		map[tspath.PathKey][]*SourceMappedPosition
-	generatedAbsoluteFilePath	tspath.RootedFilePath
+	caseSensitivity           tspath.CaseSensitivity
+	sourceFileAbsolutePaths   []tspath.RootedFilePath
+	sourceMappingsByPath      map[tspath.PathKey][]*SourceMappedPosition
+	generatedAbsoluteFilePath tspath.RootedFilePath
 
-	generatedMappings	[]*MappedPosition
-	sourceMappings		map[SourceIndex][]*SourceMappedPosition
+	generatedMappings []*MappedPosition
+	sourceMappings    map[SourceIndex][]*SourceMappedPosition
 }
 
 func createDocumentPositionMapper(host Host, sourceMap *RawSourceMap, sourceRootField *string, nullSources []bool, mapPath tspath.RootedFilePath) *DocumentPositionMapper {
@@ -114,7 +114,7 @@ func createDocumentPositionMapper(host Host, sourceMap *RawSourceMap, sourceRoot
 				mapping.GeneratedLine,
 				mapping.GeneratedCharacter,
 				lineInfo.text,
-				true,	/*allowEdits*/
+				true, /*allowEdits*/
 			)
 		}
 
@@ -131,7 +131,7 @@ func createDocumentPositionMapper(host Host, sourceMap *RawSourceMap, sourceRoot
 						mapping.SourceLine,
 						mapping.SourceCharacter,
 						lineInfo.text,
-						true,	/*allowEdits*/
+						true, /*allowEdits*/
 					)
 					sourcePosition = pos
 				}
@@ -139,10 +139,10 @@ func createDocumentPositionMapper(host Host, sourceMap *RawSourceMap, sourceRoot
 		}
 
 		decodedMappings = append(decodedMappings, &MappedPosition{
-			generatedPosition:	generatedPosition,
-			sourceIndex:		mapping.SourceIndex,
-			sourcePosition:		sourcePosition,
-			nameIndex:		mapping.NameIndex,
+			generatedPosition: generatedPosition,
+			sourceIndex:       mapping.SourceIndex,
+			sourcePosition:    sourcePosition,
+			nameIndex:         mapping.NameIndex,
 		})
 	}
 	if decoder.Error() != nil {
@@ -157,10 +157,10 @@ func createDocumentPositionMapper(host Host, sourceMap *RawSourceMap, sourceRoot
 		sourceIndex := mapping.sourceIndex
 		list := sourceMappings[sourceIndex]
 		list = append(list, &SourceMappedPosition{
-			generatedPosition:	mapping.generatedPosition,
-			sourceIndex:		sourceIndex,
-			sourcePosition:		mapping.sourcePosition,
-			nameIndex:		mapping.nameIndex,
+			generatedPosition: mapping.generatedPosition,
+			sourceIndex:       sourceIndex,
+			sourcePosition:    mapping.sourcePosition,
+			nameIndex:         mapping.nameIndex,
 		})
 		sourceMappings[sourceIndex] = list
 	}
@@ -197,12 +197,12 @@ func createDocumentPositionMapper(host Host, sourceMap *RawSourceMap, sourceRoot
 	})
 
 	return &DocumentPositionMapper{
-		caseSensitivity:		caseSensitivity,
-		sourceFileAbsolutePaths:	sourceFileAbsolutePaths,
-		sourceMappingsByPath:		sourceMappingsByPath,
-		generatedAbsoluteFilePath:	generatedAbsoluteFilePath,
-		generatedMappings:		generatedMappings,
-		sourceMappings:			sourceMappings,
+		caseSensitivity:           caseSensitivity,
+		sourceFileAbsolutePaths:   sourceFileAbsolutePaths,
+		sourceMappingsByPath:      sourceMappingsByPath,
+		generatedAbsoluteFilePath: generatedAbsoluteFilePath,
+		generatedMappings:         generatedMappings,
+		sourceMappings:            sourceMappings,
 	}
 }
 
@@ -217,8 +217,8 @@ func tryResolveSourceMapPath(path string, directory tspath.RootedDirectoryPath) 
 }
 
 type DocumentPosition struct {
-	FileName	tspath.RootedFilePath
-	Pos		int
+	FileName tspath.RootedFilePath
+	Pos      int
 }
 
 func (d *DocumentPositionMapper) GetSourcePosition(loc *DocumentPosition) *DocumentPosition {
@@ -244,8 +244,8 @@ func (d *DocumentPositionMapper) GetSourcePosition(loc *DocumentPosition) *Docum
 
 	// Closest position
 	return &DocumentPosition{
-		FileName:	d.sourceFileAbsolutePaths[mapping.sourceIndex],
-		Pos:		mapping.sourcePosition,
+		FileName: d.sourceFileAbsolutePaths[mapping.sourceIndex],
+		Pos:      mapping.sourcePosition,
 	}
 }
 
@@ -271,8 +271,8 @@ func (d *DocumentPositionMapper) GetGeneratedPosition(loc *DocumentPosition) *Do
 	mapping := sourceMappings[targetIndex]
 	// Closest position
 	return &DocumentPosition{
-		FileName:	d.generatedAbsoluteFilePath,
-		Pos:		mapping.generatedPosition,
+		FileName: d.generatedAbsoluteFilePath,
+		Pos:      mapping.generatedPosition,
 	}
 }
 
@@ -323,20 +323,20 @@ func convertDocumentToSourceMapper(host Host, contents string, mapFileName tspat
 }
 
 type parsedRawSourceMap struct {
-	sourceMap	*RawSourceMap
-	sourceRoot	*string
-	nullSources	[]bool
+	sourceMap   *RawSourceMap
+	sourceRoot  *string
+	nullSources []bool
 }
 
 func tryParseRawSourceMap(contents string) *parsedRawSourceMap {
 	type rawSourceMapJSON struct {
-		Version		int		`json:"version"`
-		File		string		`json:"file"`
-		SourceRoot	*string		`json:"sourceRoot"`
-		Sources		[]*string	`json:"sources"`
-		Names		[]string	`json:"names"`
-		Mappings	string		`json:"mappings"`
-		SourcesContent	[]*string	`json:"sourcesContent,omitzero"`
+		Version        int       `json:"version"`
+		File           string    `json:"file"`
+		SourceRoot     *string   `json:"sourceRoot"`
+		Sources        []*string `json:"sources"`
+		Names          []string  `json:"names"`
+		Mappings       string    `json:"mappings"`
+		SourcesContent []*string `json:"sourcesContent,omitzero"`
 	}
 
 	encoded := &rawSourceMapJSON{}
@@ -358,15 +358,15 @@ func tryParseRawSourceMap(contents string) *parsedRawSourceMap {
 	}
 	return &parsedRawSourceMap{
 		sourceMap: &RawSourceMap{
-			Version:	encoded.Version,
-			File:		encoded.File,
-			Sources:	sources,
-			Names:		encoded.Names,
-			Mappings:	encoded.Mappings,
-			SourcesContent:	encoded.SourcesContent,
+			Version:        encoded.Version,
+			File:           encoded.File,
+			Sources:        sources,
+			Names:          encoded.Names,
+			Mappings:       encoded.Mappings,
+			SourcesContent: encoded.SourcesContent,
 		},
-		sourceRoot:	encoded.SourceRoot,
-		nullSources:	nullSources,
+		sourceRoot:  encoded.SourceRoot,
+		nullSources: nullSources,
 	}
 }
 

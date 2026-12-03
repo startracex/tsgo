@@ -19,14 +19,14 @@ func TestConfigFileChanges(t *testing.T) {
 	}
 
 	files := map[string]any{
-		"/tsconfig.more-base.json":	`{}`,
-		"/tsconfig.base.json":		`{"extends": "../tsconfig.more-base.json", "compilerOptions": {"strict": true}}`,
-		"/src/tsconfig.json":		`{"extends": "../tsconfig.base.json", "compilerOptions": {"target": "es6"}, "references": [{"path": "../utils"}]}`,
-		"/src/index.ts":		`console.log("Hello, world!");`,
-		"/src/subfolder/foo.ts":	`export const foo = "bar";`,
+		"/tsconfig.more-base.json": `{}`,
+		"/tsconfig.base.json":      `{"extends": "../tsconfig.more-base.json", "compilerOptions": {"strict": true}}`,
+		"/src/tsconfig.json":       `{"extends": "../tsconfig.base.json", "compilerOptions": {"target": "es6"}, "references": [{"path": "../utils"}]}`,
+		"/src/index.ts":            `console.log("Hello, world!");`,
+		"/src/subfolder/foo.ts":    `export const foo = "bar";`,
 
-		"/utils/tsconfig.json":	`{"compilerOptions": {"composite": true}}`,
-		"/utils/index.ts":	`console.log("Hello, test!");`,
+		"/utils/tsconfig.json": `{"compilerOptions": {"composite": true}}`,
+		"/utils/index.ts":      `console.log("Hello, test!");`,
 	}
 
 	t.Run("should update program options on config file change", func(t *testing.T) {
@@ -38,8 +38,8 @@ func TestConfigFileChanges(t *testing.T) {
 		assert.NilError(t, err)
 		session.DidChangeWatchedFiles(context.Background(), []*lsproto.FileEvent{
 			{
-				Uri:	lsproto.DocumentUri("file:///src/tsconfig.json"),
-				Type:	lsproto.FileChangeTypeChanged,
+				Uri:  lsproto.DocumentUri("file:///src/tsconfig.json"),
+				Type: lsproto.FileChangeTypeChanged,
 			},
 		})
 
@@ -57,8 +57,8 @@ func TestConfigFileChanges(t *testing.T) {
 		assert.NilError(t, err)
 		session.DidChangeWatchedFiles(context.Background(), []*lsproto.FileEvent{
 			{
-				Uri:	lsproto.DocumentUri("file:///tsconfig.base.json"),
-				Type:	lsproto.FileChangeTypeChanged,
+				Uri:  lsproto.DocumentUri("file:///tsconfig.base.json"),
+				Type: lsproto.FileChangeTypeChanged,
 			},
 		})
 
@@ -76,8 +76,8 @@ func TestConfigFileChanges(t *testing.T) {
 		assert.NilError(t, err)
 		session.DidChangeWatchedFiles(context.Background(), []*lsproto.FileEvent{
 			{
-				Uri:	lsproto.DocumentUri("file:///tsconfig.more-base.json"),
-				Type:	lsproto.FileChangeTypeChanged,
+				Uri:  lsproto.DocumentUri("file:///tsconfig.more-base.json"),
+				Type: lsproto.FileChangeTypeChanged,
 			},
 		})
 
@@ -96,8 +96,8 @@ func TestConfigFileChanges(t *testing.T) {
 		assert.NilError(t, err)
 		session.DidChangeWatchedFiles(context.Background(), []*lsproto.FileEvent{
 			{
-				Uri:	lsproto.DocumentUri("file:///utils/tsconfig.json"),
-				Type:	lsproto.FileChangeTypeChanged,
+				Uri:  lsproto.DocumentUri("file:///utils/tsconfig.json"),
+				Type: lsproto.FileChangeTypeChanged,
 			},
 		})
 
@@ -116,8 +116,8 @@ func TestConfigFileChanges(t *testing.T) {
 		assert.NilError(t, err)
 		session.DidChangeWatchedFiles(context.Background(), []*lsproto.FileEvent{
 			{
-				Uri:	lsproto.DocumentUri("file:///src/tsconfig.json"),
-				Type:	lsproto.FileChangeTypeDeleted,
+				Uri:  lsproto.DocumentUri("file:///src/tsconfig.json"),
+				Type: lsproto.FileChangeTypeDeleted,
 			},
 		})
 
@@ -137,8 +137,8 @@ func TestConfigFileChanges(t *testing.T) {
 		assert.NilError(t, err)
 		session.DidChangeWatchedFiles(context.Background(), []*lsproto.FileEvent{
 			{
-				Uri:	lsproto.DocumentUri("file:///src/subfolder/tsconfig.json"),
-				Type:	lsproto.FileChangeTypeCreated,
+				Uri:  lsproto.DocumentUri("file:///src/subfolder/tsconfig.json"),
+				Type: lsproto.FileChangeTypeCreated,
 			},
 		})
 
@@ -152,8 +152,8 @@ func TestConfigFileChanges(t *testing.T) {
 		assert.NilError(t, err)
 		session.DidChangeWatchedFiles(context.Background(), []*lsproto.FileEvent{
 			{
-				Uri:	lsproto.DocumentUri("file:///src/subfolder/tsconfig.json"),
-				Type:	lsproto.FileChangeTypeDeleted,
+				Uri:  lsproto.DocumentUri("file:///src/subfolder/tsconfig.json"),
+				Type: lsproto.FileChangeTypeDeleted,
 			},
 		})
 
@@ -161,7 +161,7 @@ func TestConfigFileChanges(t *testing.T) {
 		assert.NilError(t, err)
 		snapshot = session.Snapshot()
 		assert.Equal(t, snapshot.GetDefaultProject(lsproto.DocumentUri("file:///src/subfolder/foo.ts")).ConfigFileName().AsString(), "/src/tsconfig.json")
-		assert.Equal(t, len(snapshot.ProjectCollection.Projects()), 2)	// Old project will be cleaned up on next file open
+		assert.Equal(t, len(snapshot.ProjectCollection.Projects()), 2) // Old project will be cleaned up on next file open
 
 		session.DidOpenFile(context.Background(), "file:///src/index.ts", 1, files["/src/index.ts"].(string), lsproto.LanguageKindTypeScript)
 		snapshot = session.Snapshot()
@@ -187,8 +187,8 @@ func TestConfigFileChanges(t *testing.T) {
 		assert.NilError(t, err)
 		session.DidChangeWatchedFiles(context.Background(), []*lsproto.FileEvent{
 			{
-				Uri:	lsproto.DocumentUri("file:///tsconfig.base.json"),
-				Type:	lsproto.FileChangeTypeCreated,
+				Uri:  lsproto.DocumentUri("file:///tsconfig.base.json"),
+				Type: lsproto.FileChangeTypeCreated,
 			},
 		})
 

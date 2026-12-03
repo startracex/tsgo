@@ -79,8 +79,8 @@ func fmtMain(sys tsc.System, input, output string) tsc.ExitStatus {
 	text := fileContent
 	pathified := tspath.CaseSensitive.PathKey(tspath.RootedPath(fileName))
 	sourceFile := parser.ParseSourceFile(ast.SourceFileParseOptions{
-		FileName:	fileName,
-		PathKey:	pathified,
+		FileName: fileName,
+		PathKey:  pathified,
 	}, text, core.GetScriptKindFromFileName(fileName))
 	edits := format.FormatDocument(ctx, sourceFile)
 	newText := core.ApplyBulkEdits(text, edits)
@@ -116,9 +116,9 @@ func tscBuildCompilation(ctx context.Context, sys tsc.System, buildCommand *tsop
 	}
 
 	orchestrator := build.NewOrchestrator(build.Options{
-		Sys:		sys,
-		Command:	buildCommand,
-		Testing:	testing,
+		Sys:     sys,
+		Command: buildCommand,
+		Testing: testing,
 	})
 	return orchestrator.Start(ctx)
 }
@@ -235,6 +235,12 @@ func tscCompilation(ctx context.Context, sys tsc.System, commandLine *tsoptions.
 
 	reportErrorSummary := tsc.CreateReportErrorSummary(sys, locale, configForCompilation.CompilerOptions())
 	if compilerOptionsFromCommandLine.ShowConfig.IsTrue() {
+		if len(configForCompilation.Errors) != 0 {
+			for _, e := range configForCompilation.Errors {
+				reportDiagnostic(e)
+			}
+			return tsc.CommandLineResult{Status: tsc.ExitStatusDiagnosticsPresent_OutputsSkipped}
+		}
 		showConfig(sys, configForCompilation, configFileName)
 		return tsc.CommandLineResult{Status: tsc.ExitStatusSuccess}
 	}
@@ -325,9 +331,9 @@ func performIncrementalCompilation(
 
 	parseStart := sys.Now()
 	program, err := compiler.NewProgram(ctx, compiler.ProgramOptions{
-		Config:		config,
-		Host:		host,
-		Tracing:	tr,
+		Config:  config,
+		Host:    host,
+		Tracing: tr,
 	})
 	if err != nil {
 		stopTracing(sys, tr)
@@ -341,16 +347,16 @@ func performIncrementalCompilation(
 		compileTimes.ContentMapperTimes = contentMapperHost.Timings()
 	}
 	result, _ := tsc.EmitAndReportStatistics(ctx, tsc.EmitInput{
-		Sys:			sys,
-		ProgramLike:		incrementalProgram,
-		Program:		incrementalProgram.GetProgram(),
-		Config:			config,
-		ReportDiagnostic:	reportDiagnostic,
-		ReportErrorSummary:	reportErrorSummary,
-		Writer:			sys.Writer(),
-		CompileTimes:		compileTimes,
-		Testing:		testing,
-		Tracing:		tr,
+		Sys:                sys,
+		ProgramLike:        incrementalProgram,
+		Program:            incrementalProgram.GetProgram(),
+		Config:             config,
+		ReportDiagnostic:   reportDiagnostic,
+		ReportErrorSummary: reportErrorSummary,
+		Writer:             sys.Writer(),
+		CompileTimes:       compileTimes,
+		Testing:            testing,
+		Tracing:            tr,
 	})
 
 	stopTracing(sys, tr)
@@ -390,9 +396,9 @@ func performCompilation(
 
 	parseStart := sys.Now()
 	program, err := compiler.NewProgram(ctx, compiler.ProgramOptions{
-		Config:		config,
-		Host:		host,
-		Tracing:	tr,
+		Config:  config,
+		Host:    host,
+		Tracing: tr,
 	})
 	if err != nil {
 		stopTracing(sys, tr)
@@ -403,16 +409,16 @@ func performCompilation(
 		compileTimes.ContentMapperTimes = contentMapperHost.Timings()
 	}
 	result, _ := tsc.EmitAndReportStatistics(ctx, tsc.EmitInput{
-		Sys:			sys,
-		ProgramLike:		program,
-		Program:		program,
-		Config:			config,
-		ReportDiagnostic:	reportDiagnostic,
-		ReportErrorSummary:	reportErrorSummary,
-		Writer:			sys.Writer(),
-		CompileTimes:		compileTimes,
-		Testing:		testing,
-		Tracing:		tr,
+		Sys:                sys,
+		ProgramLike:        program,
+		Program:            program,
+		Config:             config,
+		ReportDiagnostic:   reportDiagnostic,
+		ReportErrorSummary: reportErrorSummary,
+		Writer:             sys.Writer(),
+		CompileTimes:       compileTimes,
+		Testing:            testing,
+		Tracing:            tr,
 	})
 
 	stopTracing(sys, tr)
@@ -427,9 +433,9 @@ func getContentMapperProject(host contentmapper.Host, config *tsoptions.ParsedCo
 		return nil
 	}
 	return host.Project(contentmapper.ProjectSpec{
-		ConfigFileName:		config.ConfigName(),
-		Mappers:		config.ContentMappers(),
-		CompilerOptions:	config.CompilerOptions(),
+		ConfigFileName:  config.ConfigName(),
+		Mappers:         config.ContentMappers(),
+		CompilerOptions: config.CompilerOptions(),
 	})
 }
 

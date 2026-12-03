@@ -19,21 +19,21 @@ async function foo(x: (a: number) => Promise<Foo>) {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				"then",
 				&lsproto.CompletionItem{
-					Label:		"foo",
-					InsertText:	new("(await x(1)).foo"),
+					Label:      "foo",
+					InsertText: new("(await x(1)).foo"),
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"(await x(1)).foo",
-							Range:		f.Ranges()[0].LSRange,
+							NewText: "(await x(1)).foo",
+							Range:   f.Ranges()[0].LSRange,
 						},
 					},
 				},

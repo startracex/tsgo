@@ -13,8 +13,8 @@ import (
 )
 
 type tableRow struct {
-	name	string
-	value	string
+	name  string
+	value string
 }
 
 type table struct {
@@ -54,32 +54,32 @@ func identifierCount(p *compiler.Program) int {
 }
 
 type Statistics struct {
-	isAggregate		bool
-	Projects		int
-	ProjectsBuilt		int
-	TimestampUpdates	int
-	files			int
-	lines			int
-	identifiers		int
-	symbols			int
-	types			int
-	instantiations		int
-	memoryUsed		uint64
-	memoryAllocs		uint64
-	compileTimes		*CompileTimes
+	isAggregate      bool
+	Projects         int
+	ProjectsBuilt    int
+	TimestampUpdates int
+	files            int
+	lines            int
+	identifiers      int
+	symbols          int
+	types            int
+	instantiations   int
+	memoryUsed       uint64
+	memoryAllocs     uint64
+	compileTimes     *CompileTimes
 }
 
 func statisticsFromProgram(input EmitInput, memStats *runtime.MemStats) *Statistics {
 	return &Statistics{
-		files:		len(input.Program.SourceFiles()),
-		lines:		input.Program.LineCount(),
-		identifiers:	input.Program.IdentifierCount(),
-		symbols:	input.Program.SymbolCount(),
-		types:		input.Program.TypeCount(),
-		instantiations:	input.Program.InstantiationCount(),
-		memoryUsed:	memStats.Alloc,
-		memoryAllocs:	memStats.Mallocs,
-		compileTimes:	input.CompileTimes,
+		files:          len(input.Program.SourceFiles()),
+		lines:          input.Program.LineCount(),
+		identifiers:    input.Program.IdentifierCount(),
+		symbols:        input.Program.SymbolCount(),
+		types:          input.Program.TypeCount(),
+		instantiations: input.Program.InstantiationCount(),
+		memoryUsed:     memStats.Alloc,
+		memoryAllocs:   memStats.Mallocs,
+		compileTimes:   input.CompileTimes,
 	}
 }
 

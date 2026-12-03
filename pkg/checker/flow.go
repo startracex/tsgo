@@ -17,8 +17,8 @@ import (
 )
 
 type FlowType struct {
-	t		*Type
-	incomplete	bool
+	t          *Type
+	incomplete bool
 }
 
 func (ft *FlowType) isNil() bool {
@@ -33,20 +33,20 @@ func (c *Checker) newFlowType(t *Type, incomplete bool) FlowType {
 }
 
 type SharedFlow struct {
-	flow		*ast.FlowNode
-	flowType	FlowType
+	flow     *ast.FlowNode
+	flowType FlowType
 }
 
 type FlowState struct {
-	reference	*ast.Node
-	declaredType	*Type
-	initialType	*Type
-	flowContainer	*ast.Node
-	refKey		CacheHashKey
-	depth		int
-	sharedFlowStart	int
-	reduceLabels	[]*ast.FlowReduceLabelData
-	next		*FlowState
+	reference       *ast.Node
+	declaredType    *Type
+	initialType     *Type
+	flowContainer   *ast.Node
+	refKey          CacheHashKey
+	depth           int
+	sharedFlowStart int
+	reduceLabels    []*ast.FlowReduceLabelData
+	next            *FlowState
 }
 
 func (c *Checker) getFlowState() *FlowState {
@@ -60,8 +60,8 @@ func (c *Checker) getFlowState() *FlowState {
 
 func (c *Checker) putFlowState(f *FlowState) {
 	*f = FlowState{
-		reduceLabels:	f.reduceLabels[:0],
-		next:		c.freeFlowState,
+		reduceLabels: f.reduceLabels[:0],
+		next:         c.freeFlowState,
 	}
 	c.freeFlowState = f
 }
@@ -633,14 +633,14 @@ func (c *Checker) narrowTypeByTypeof(f *FlowState, t *Type, typeOfExpr *ast.Type
 }
 
 var typeofNEFacts = map[string]TypeFacts{
-	"string":	TypeFactsTypeofNEString,
-	"number":	TypeFactsTypeofNENumber,
-	"bigint":	TypeFactsTypeofNEBigInt,
-	"boolean":	TypeFactsTypeofNEBoolean,
-	"symbol":	TypeFactsTypeofNESymbol,
-	"undefined":	TypeFactsNEUndefined,
-	"object":	TypeFactsTypeofNEObject,
-	"function":	TypeFactsTypeofNEFunction,
+	"string":    TypeFactsTypeofNEString,
+	"number":    TypeFactsTypeofNENumber,
+	"bigint":    TypeFactsTypeofNEBigInt,
+	"boolean":   TypeFactsTypeofNEBoolean,
+	"symbol":    TypeFactsTypeofNESymbol,
+	"undefined": TypeFactsNEUndefined,
+	"object":    TypeFactsTypeofNEObject,
+	"function":  TypeFactsTypeofNEFunction,
 }
 
 func (c *Checker) narrowTypeByLiteralExpression(t *Type, literal *ast.LiteralExpression, assumeTrue bool) *Type {
@@ -940,8 +940,8 @@ func (c *Checker) getNarrowedTypeWorker(t *Type, candidate *Type, assumeTrue boo
 		}
 		return c.mapType(t, func(t *Type) *Type {
 			if c.maybeTypeOfKind(t, TypeFlagsInstantiable) {
-				constraint := c.getBaseConstraintOfType(t)
-				if constraint == nil || isRelated(n, constraint) {
+				constraint := core.OrElse(c.getBaseConstraintOfType(t), c.unknownType)
+				if isRelated(n, constraint) {
 					return c.getIntersectionType([]*Type{t, n})
 				}
 			}
@@ -1671,7 +1671,7 @@ func (c *Checker) getFlowReferenceKey(f *FlowState) CacheHashKey {
 	if c.writeFlowCacheKey(&b, f.reference, f.declaredType, f.initialType, f.flowContainer) {
 		return b.hash()
 	}
-	return nonDottedNameCacheKey	// Reference isn't a dotted name
+	return nonDottedNameCacheKey // Reference isn't a dotted name
 }
 
 func (c *Checker) writeFlowCacheKey(b *keyBuilder, node *ast.Node, declaredType *Type, initialType *Type, flowContainer *ast.Node) bool {

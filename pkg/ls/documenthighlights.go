@@ -26,8 +26,10 @@ func (l *LanguageService) ProvideDocumentHighlights(ctx context.Context, documen
 	// Extract highlights for the current file only.
 	var documentHighlights []*lsproto.DocumentHighlight
 	if result.MultiDocumentHighlights != nil {
+		caseSensitivity := l.CaseSensitivity()
+		documentPath := documentUri.PathKey(caseSensitivity)
 		for _, mh := range *result.MultiDocumentHighlights {
-			if mh.Uri == documentUri {
+			if mh.Uri.PathKey(caseSensitivity) == documentPath {
 				documentHighlights = append(documentHighlights, mh.Highlights...)
 			}
 		}
@@ -161,8 +163,8 @@ func (l *LanguageService) getSemanticDocumentHighlights(ctx context.Context, pos
 		fileName := sf.OriginalFileName()
 		if highlights, ok := fileHighlights[fileName.AsString()]; ok {
 			result = append(result, &lsproto.MultiDocumentHighlight{
-				Uri:		lsconv.FileNameToDocumentURI(fileName),
-				Highlights:	highlights,
+				Uri:        lsconv.FileNameToDocumentURI(fileName),
+				Highlights: highlights,
 			})
 		}
 	}
@@ -180,8 +182,8 @@ func (l *LanguageService) toDocumentHighlight(entry *ReferenceEntry) (string, *l
 	}
 	if entry.kind == entryKindRange {
 		return fileName, &lsproto.DocumentHighlight{
-			Range:	lspRange,
-			Kind:	&kind,
+			Range: lspRange,
+			Kind:  &kind,
 		}
 	}
 
@@ -191,8 +193,8 @@ func (l *LanguageService) toDocumentHighlight(entry *ReferenceEntry) (string, *l
 	}
 
 	dh := &lsproto.DocumentHighlight{
-		Range:	lspRange,
-		Kind:	&kind,
+		Range: lspRange,
+		Kind:  &kind,
 	}
 
 	return fileName, dh
@@ -307,7 +309,7 @@ func (l *LanguageService) getIfElseOccurrences(ifStatement *ast.IfStatement, sou
 	for i := 0; i < len(keywords); i++ {
 		if keywords[i].Kind == ast.KindElseKeyword && i < len(keywords)-1 {
 			elseKeyword := keywords[i]
-			ifKeyword := keywords[i+1]	// this *should* always be an 'if' keyword.
+			ifKeyword := keywords[i+1] // this *should* always be an 'if' keyword.
 			shouldCombine := true
 
 			// Avoid recalculating getStart() by iterating backwards.
@@ -326,7 +328,7 @@ func (l *LanguageService) getIfElseOccurrences(ifStatement *ast.IfStatement, sou
 				if !fidelity.IsNone() {
 					highlights = append(highlights, &lsproto.DocumentHighlight{Range: lspRange, Kind: &kind})
 				}
-				i++	// skip the next keyword
+				i++ // skip the next keyword
 				continue
 			}
 		}
@@ -395,7 +397,7 @@ func getReturnOccurrences(node *ast.Node, sourceFile *ast.SourceFile) []*ast.Nod
 			if keyword != nil {
 				keywords = append(keywords, keyword)
 			}
-			return false	// continue traversal
+			return false // continue traversal
 		})
 
 		// Get all throw statements not in a try block
@@ -447,7 +449,7 @@ func flatMapChildren[T any](node *ast.Node, sourceFile *ast.SourceFile, cb func(
 		if value != nil {
 			result = append(result, value...)
 		}
-		return false	// continue traversal
+		return false // continue traversal
 	})
 	return result
 }
@@ -477,7 +479,7 @@ func getThrowOccurrences(node *ast.Node, sourceFile *ast.SourceFile) []*ast.Node
 			if keyword != nil {
 				keywords = append(keywords, keyword)
 			}
-			return false	// continue traversal
+			return false // continue traversal
 		})
 	}
 
@@ -684,7 +686,7 @@ func getAsyncAndAwaitOccurrences(node *ast.Node, sourceFile *ast.SourceFile) []*
 				}
 			}
 		})
-		return false	// continue traversal
+		return false // continue traversal
 	})
 
 	return keywords
@@ -707,7 +709,7 @@ func getYieldOccurrences(node *ast.Node, sourceFile *ast.SourceFile) []*ast.Node
 				}
 			}
 		})
-		return false	// continue traversal
+		return false // continue traversal
 	})
 
 	return keywords
@@ -718,7 +720,7 @@ func traverseWithoutCrossingFunction(node *ast.Node, sourceFile *ast.SourceFile,
 	if !ast.IsFunctionLike(node) && !ast.IsClassLike(node) && !ast.IsInterfaceDeclaration(node) && !ast.IsModuleDeclaration(node) && !ast.IsTypeAliasDeclaration(node) && !ast.IsTypeNode(node) {
 		node.ForEachChild(func(child *ast.Node) bool {
 			traverseWithoutCrossingFunction(child, sourceFile, cb)
-			return false	// continue traversal
+			return false // continue traversal
 		})
 	}
 }

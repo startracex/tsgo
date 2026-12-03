@@ -154,10 +154,10 @@ func convertBindingElementToObjectAssignmentElement(emitContext *printer.EmitCon
 		equalsToken = emitContext.Factory.NewToken(ast.KindEqualsToken)
 	}
 	assignment := emitContext.Factory.NewShorthandPropertyAssignment(
-		nil,	/*modifiers*/
+		nil, /*modifiers*/
 		element.Name(),
-		nil,	/*postfixToken*/
-		nil,	/*typeNode*/
+		nil, /*postfixToken*/
+		nil, /*typeNode*/
 		equalsToken,
 		element.Initializer,
 	)

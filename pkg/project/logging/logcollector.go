@@ -13,7 +13,7 @@ type LogCollector interface {
 
 type logCollector struct {
 	logger
-	builder	*strings.Builder
+	builder *strings.Builder
 }
 
 func (lc *logCollector) String() string {
@@ -23,10 +23,10 @@ func (lc *logCollector) String() string {
 func NewTestLogger() LogCollector {
 	var builder strings.Builder
 	return &logCollector{
-		writer:	&builder,
+		writer: &builder,
 		prefix: func() string {
 			return formatTime(time.Unix(1349085672, 0))
 		},
-		builder:	&builder,
+		builder: &builder,
 	}
 }

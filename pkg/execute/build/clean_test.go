@@ -113,9 +113,9 @@ func TestCleanCancellation(t *testing.T) {
 
 type cancellingCleanFS struct {
 	vfs.FS
-	cancel			context.CancelFunc
-	cancelBeforeRemove	bool
-	removals		int
+	cancel             context.CancelFunc
+	cancelBeforeRemove bool
+	removals           int
 }
 
 func (fs *cancellingCleanFS) FileExists(path tspath.RootedFilePath) bool {
@@ -137,8 +137,8 @@ func (fs *cancellingCleanFS) Remove(path tspath.RootedPath) error {
 
 type cleanTestSystem struct {
 	*tsctests.TestSys
-	output	strings.Builder
-	fs	vfs.FS
+	output strings.Builder
+	fs     vfs.FS
 }
 
 func (s *cleanTestSystem) FS() vfs.FS {
@@ -160,33 +160,33 @@ func newCleanTestSystem() *cleanTestSystem {
 			"files": ["index.ts"],
 			"references": [{ "path": "../b" }]
 		}`,
-		"/project/a/index.ts":			"export const a = 1;",
-		"/project/a/dist/index.js":		"export const a = 1;",
-		"/project/a/dist/index.d.ts":		"export declare const a = 1;",
-		"/project/a/dist/tsconfig.tsbuildinfo":	`{}`,
-		"/project/b/tsconfig.json":		`{ "compilerOptions": { "composite": true, "noLib": true, "outDir": "dist" }, "files": ["index.ts"] }`,
-		"/project/b/index.ts":			"export const b = 1;",
-		"/project/b/dist/index.js":		"export const b = 1;",
-		"/project/b/dist/index.d.ts":		"export declare const b = 1;",
-		"/project/b/dist/tsconfig.tsbuildinfo":	`{}`,
-		"/project/c/tsconfig.json":		`{ "compilerOptions": { "composite": true, "noLib": true, "outDir": "dist" }, "files": ["index.ts"] }`,
-		"/project/c/index.ts":			"export const c = 1;",
-		"/project/c/dist/index.js":		"export const c = 1;",
-		"/project/c/dist/index.d.ts":		"export declare const c = 1;",
+		"/project/a/index.ts":                  "export const a = 1;",
+		"/project/a/dist/index.js":             "export const a = 1;",
+		"/project/a/dist/index.d.ts":           "export declare const a = 1;",
+		"/project/a/dist/tsconfig.tsbuildinfo": `{}`,
+		"/project/b/tsconfig.json":             `{ "compilerOptions": { "composite": true, "noLib": true, "outDir": "dist" }, "files": ["index.ts"] }`,
+		"/project/b/index.ts":                  "export const b = 1;",
+		"/project/b/dist/index.js":             "export const b = 1;",
+		"/project/b/dist/index.d.ts":           "export declare const b = 1;",
+		"/project/b/dist/tsconfig.tsbuildinfo": `{}`,
+		"/project/c/tsconfig.json":             `{ "compilerOptions": { "composite": true, "noLib": true, "outDir": "dist" }, "files": ["index.ts"] }`,
+		"/project/c/index.ts":                  "export const c = 1;",
+		"/project/c/dist/index.js":             "export const c = 1;",
+		"/project/c/dist/index.d.ts":           "export declare const c = 1;",
 		"/project/cycle1/tsconfig.json": `{
 			"compilerOptions": { "composite": true, "noLib": true, "outDir": "dist" },
 			"files": ["index.ts"],
 			"references": [{ "path": "../cycle2" }]
 		}`,
-		"/project/cycle1/index.ts":		"export const cycle1 = 1;",
-		"/project/cycle1/dist/index.js":	"export const cycle1 = 1;",
+		"/project/cycle1/index.ts":      "export const cycle1 = 1;",
+		"/project/cycle1/dist/index.js": "export const cycle1 = 1;",
 		"/project/cycle2/tsconfig.json": `{
 			"compilerOptions": { "composite": true, "noLib": true, "outDir": "dist" },
 			"files": ["index.ts"],
 			"references": [{ "path": "../cycle1" }]
 		}`,
-		"/project/cycle2/index.ts":		"export const cycle2 = 1;",
-		"/project/cycle2/dist/index.js":	"export const cycle2 = 1;",
+		"/project/cycle2/index.ts":      "export const cycle2 = 1;",
+		"/project/cycle2/dist/index.js": "export const cycle2 = 1;",
 	}, tspath.CaseSensitive, "/project")}
 	sys.fs = sys.TestSys.FS()
 	return sys
@@ -195,7 +195,7 @@ func newCleanTestSystem() *cleanTestSystem {
 func newCleanTestOrchestrator(sys tsc.System, args ...string) *build.Orchestrator {
 	command := tsoptions.ParseBuildCommandLine(append([]string{"--build"}, args...), sys.FS(), sys.GetCurrentDirectory())
 	return build.NewOrchestrator(build.Options{
-		Sys:		sys,
-		Command:	command,
+		Sys:     sys,
+		Command: command,
 	})
 }

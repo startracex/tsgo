@@ -30,8 +30,8 @@ func (*JSONRPCVersion) UnmarshalJSON(data []byte) error {
 
 // ID represents a JSON-RPC message ID, which can be either a string or integer.
 type ID struct {
-	str	string
-	int	int32
+	str string
+	int int32
 }
 
 // NewID creates an ID from an IntegerOrString value.
@@ -90,15 +90,15 @@ func (id *ID) MustInt() int32 {
 
 // IntegerOrString is a helper type for creating IDs.
 type IntegerOrString struct {
-	Integer	*int32
-	String	*string
+	Integer *int32
+	String  *string
 }
 
 // ResponseError represents a JSON-RPC error response.
 type ResponseError struct {
-	Code	int32	`json:"code"`
-	Message	string	`json:"message"`
-	Data	any	`json:"data,omitzero"`
+	Code    int32  `json:"code"`
+	Message string `json:"message"`
+	Data    any    `json:"data,omitzero"`
 }
 
 func (r *ResponseError) String() string {
@@ -118,18 +118,18 @@ func (r *ResponseError) Error() string {
 
 // Standard JSON-RPC error codes.
 const (
-	CodeParseError		int32	= -32700
-	CodeInvalidRequest	int32	= -32600
-	CodeMethodNotFound	int32	= -32601
-	CodeInvalidParams	int32	= -32602
-	CodeInternalError	int32	= -32603
+	CodeParseError     int32 = -32700
+	CodeInvalidRequest int32 = -32600
+	CodeMethodNotFound int32 = -32601
+	CodeInvalidParams  int32 = -32602
+	CodeInternalError  int32 = -32603
 )
 
 // MessageKind indicates what type of message this is.
 type MessageKind int
 
 const (
-	MessageKindNotification	MessageKind	= iota
+	MessageKindNotification MessageKind = iota
 	MessageKindRequest
 	MessageKindResponse
 )
@@ -137,12 +137,12 @@ const (
 // Message represents a raw JSON-RPC message that can be a request, notification, or response.
 // Unlike lsproto.Message, this keeps params/result as raw JSON for generic handling.
 type Message struct {
-	JSONRPC	JSONRPCVersion	`json:"jsonrpc"`
-	ID	*ID		`json:"id,omitzero"`
-	Method	string		`json:"method,omitzero"`
-	Params	json.Value	`json:"params,omitzero"`
-	Result	json.Value	`json:"result,omitzero"`
-	Error	*ResponseError	`json:"error,omitzero"`
+	JSONRPC JSONRPCVersion `json:"jsonrpc"`
+	ID      *ID            `json:"id,omitzero"`
+	Method  string         `json:"method,omitzero"`
+	Params  json.Value     `json:"params,omitzero"`
+	Result  json.Value     `json:"result,omitzero"`
+	Error   *ResponseError `json:"error,omitzero"`
 }
 
 // Kind returns the kind of message this is.
@@ -173,16 +173,16 @@ func (m *Message) IsResponse() bool {
 
 // RequestMessage is a convenience type for creating request/notification messages.
 type RequestMessage struct {
-	JSONRPC	JSONRPCVersion	`json:"jsonrpc"`
-	ID	*ID		`json:"id,omitzero"`
-	Method	string		`json:"method"`
-	Params	any		`json:"params,omitzero"`
+	JSONRPC JSONRPCVersion `json:"jsonrpc"`
+	ID      *ID            `json:"id,omitzero"`
+	Method  string         `json:"method"`
+	Params  any            `json:"params,omitzero"`
 }
 
 // ResponseMessage is a convenience type for creating response messages.
 type ResponseMessage struct {
-	JSONRPC	JSONRPCVersion	`json:"jsonrpc"`
-	ID	*ID		`json:"id,omitzero"`
-	Result	any		`json:"result,omitzero"`
-	Error	*ResponseError	`json:"error,omitzero"`
+	JSONRPC JSONRPCVersion `json:"jsonrpc"`
+	ID      *ID            `json:"id,omitzero"`
+	Result  any            `json:"result,omitzero"`
+	Error   *ResponseError `json:"error,omitzero"`
 }

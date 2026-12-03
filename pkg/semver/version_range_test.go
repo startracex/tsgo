@@ -72,64 +72,64 @@ func assertAllVersionRangesHaveIdenticalStrings(t *testing.T, name string, strs 
 }
 
 type testGoodBad struct {
-	good	[]string
-	bad	[]string
+	good []string
+	bad  []string
 }
 
 func TestVersionRanges(t *testing.T) {
 	t.Parallel()
 	assertRangesGoodBad(t, "1", testGoodBad{
-		good:	[]string{"1.0.0", "1.9.9", "1.0.0-pre", "1.0.0+build"},
-		bad:	[]string{"0.0.0", "2.0.0", "0.0.0-pre", "0.0.0+build"},
+		good: []string{"1.0.0", "1.9.9", "1.0.0-pre", "1.0.0+build"},
+		bad:  []string{"0.0.0", "2.0.0", "0.0.0-pre", "0.0.0+build"},
 	})
 	assertRangesGoodBad(t, "1.2", testGoodBad{
-		good:	[]string{"1.2.0", "1.2.9", "1.2.0-pre", "1.2.0+build"},
-		bad:	[]string{"1.1.0", "1.3.0", "1.1.0-pre", "1.1.0+build"},
+		good: []string{"1.2.0", "1.2.9", "1.2.0-pre", "1.2.0+build"},
+		bad:  []string{"1.1.0", "1.3.0", "1.1.0-pre", "1.1.0+build"},
 	})
 
 	assertRangesGoodBad(t, "1.2.3", testGoodBad{
-		good:	[]string{"1.2.3", "1.2.3+build"},
-		bad:	[]string{"1.2.2", "1.2.4", "1.2.2-pre", "1.2.2+build", "1.2.3-pre"},
+		good: []string{"1.2.3", "1.2.3+build"},
+		bad:  []string{"1.2.2", "1.2.4", "1.2.2-pre", "1.2.2+build", "1.2.3-pre"},
 	})
 
 	assertRangesGoodBad(t, "1.2.3-pre", testGoodBad{
-		good:	[]string{"1.2.3-pre", "1.2.3-pre+build.stuff"},
-		bad:	[]string{"1.2.3", "1.2.3-pre.0", "1.2.3-pre.9", "1.2.3-pre.0+build", "1.2.3-pre.9+build", "1.2.3+build", "1.2.4"},
+		good: []string{"1.2.3-pre", "1.2.3-pre+build.stuff"},
+		bad:  []string{"1.2.3", "1.2.3-pre.0", "1.2.3-pre.9", "1.2.3-pre.0+build", "1.2.3-pre.9+build", "1.2.3+build", "1.2.4"},
 	})
 
 	assertRangesGoodBad(t, "<3.8.0", testGoodBad{
-		good:	[]string{"3.6", "3.7"},
-		bad:	[]string{"3.8", "3.9", "4.0"},
+		good: []string{"3.6", "3.7"},
+		bad:  []string{"3.8", "3.9", "4.0"},
 	})
 
 	assertRangesGoodBad(t, "<=3.8.0", testGoodBad{
-		good:	[]string{"3.6", "3.7", "3.8"},
-		bad:	[]string{"3.9", "4.0"},
+		good: []string{"3.6", "3.7", "3.8"},
+		bad:  []string{"3.9", "4.0"},
 	})
 	assertRangesGoodBad(t, ">3.8.0", testGoodBad{
-		good:	[]string{"3.9", "4.0"},
-		bad:	[]string{"3.6", "3.7", "3.8"},
+		good: []string{"3.9", "4.0"},
+		bad:  []string{"3.6", "3.7", "3.8"},
 	})
 	assertRangesGoodBad(t, ">=3.8.0", testGoodBad{
-		good:	[]string{"3.8", "3.9", "4.0"},
-		bad:	[]string{"3.6", "3.7"},
+		good: []string{"3.8", "3.9", "4.0"},
+		bad:  []string{"3.6", "3.7"},
 	})
 
 	assertRangesGoodBad(t, "<3.8.0-0", testGoodBad{
-		good:	[]string{"3.6", "3.7"},
-		bad:	[]string{"3.8", "3.9", "4.0"},
+		good: []string{"3.6", "3.7"},
+		bad:  []string{"3.8", "3.9", "4.0"},
 	})
 
 	assertRangesGoodBad(t, "<=3.8.0-0", testGoodBad{
-		good:	[]string{"3.6", "3.7"},
-		bad:	[]string{"3.8", "3.9", "4.0"},
+		good: []string{"3.6", "3.7"},
+		bad:  []string{"3.8", "3.9", "4.0"},
 	})
 
 	// Big numbers in prerelease strings.
 	lotsaOnes := strings.Repeat("1", 320)
 	assertRangesGoodBad(t, ">=1.2.3-1"+lotsaOnes, testGoodBad{
-		good:	[]string{"1.2.3-1" + lotsaOnes, "1.2.3-11" + lotsaOnes + ".1", "1.2.3-1" + lotsaOnes + ".1+build"},
-		bad:	[]string{"1.2.3-" + lotsaOnes + ".1+build"},
+		good: []string{"1.2.3-1" + lotsaOnes, "1.2.3-11" + lotsaOnes + ".1", "1.2.3-1" + lotsaOnes + ".1+build"},
+		bad:  []string{"1.2.3-" + lotsaOnes + ".1+build"},
 	})
 }
 
@@ -922,9 +922,9 @@ func TestCaretsOfVersionRanges(t *testing.T) {
 }
 
 type testForRangeOnVersion struct {
-	rangeText	string
-	versionText	string
-	expected	bool
+	rangeText   string
+	versionText string
+	expected    bool
 }
 
 func assertRangesGoodBad(t *testing.T, versionRangeString string, tests testGoodBad) {

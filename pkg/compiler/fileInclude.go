@@ -15,7 +15,7 @@ type fileIncludeKind uint8
 
 const (
 	// References from file
-	fileIncludeKindImport	= iota
+	fileIncludeKindImport = iota
 	fileIncludeKindReferenceFile
 	fileIncludeKindTypeReferenceDirective
 	fileIncludeKindLibReferenceDirective
@@ -27,18 +27,18 @@ const (
 )
 
 type FileIncludeReason struct {
-	kind			fileIncludeKind
-	isDefaultLib		bool
-	index			int
-	referencedFile		*referencedFileData
-	automaticTypeDirective	*automaticTypeDirectiveFileData
-	canonicalSourceFile	tspath.PathKey
+	kind                   fileIncludeKind
+	isDefaultLib           bool
+	index                  int
+	referencedFile         *referencedFileData
+	automaticTypeDirective *automaticTypeDirectiveFileData
+	canonicalSourceFile    tspath.PathKey
 }
 
 type referencedFileData struct {
-	file		tspath.PathKey
-	index		int
-	synthetic	syntheticImportKind
+	file      tspath.PathKey
+	index     int
+	synthetic syntheticImportKind
 }
 
 // syntheticImportKind identifies a synthetic import by kind rather than by node, so that include reasons stay
@@ -46,29 +46,29 @@ type referencedFileData struct {
 type syntheticImportKind uint8
 
 const (
-	syntheticImportNone	syntheticImportKind	= iota
+	syntheticImportNone syntheticImportKind = iota
 	syntheticImportHelpers
 	syntheticImportJSXRuntime
 )
 
 func newReferencedFileIncludeReason(kind fileIncludeKind, file tspath.PathKey, index int, synthetic syntheticImportKind) *FileIncludeReason {
 	r := &struct {
-		reason	FileIncludeReason
-		data	referencedFileData
+		reason FileIncludeReason
+		data   referencedFileData
 	}{
-		reason:	FileIncludeReason{kind: kind},
-		data:	referencedFileData{file: file, index: index, synthetic: synthetic},
+		reason: FileIncludeReason{kind: kind},
+		data:   referencedFileData{file: file, index: index, synthetic: synthetic},
 	}
 	r.reason.referencedFile = &r.data
 	return &r.reason
 }
 
 type referenceFileLocation struct {
-	file		*ast.SourceFile
-	node		*ast.Node
-	ref		*ast.FileReference
-	packageId	module.PackageId
-	isSynthetic	bool
+	file        *ast.SourceFile
+	node        *ast.Node
+	ref         *ast.FileReference
+	packageId   module.PackageId
+	isSynthetic bool
 }
 
 func (r *referenceFileLocation) text() string {
@@ -92,8 +92,8 @@ func (r *referenceFileLocation) diagnosticAt(message *diagnostics.Message, args 
 }
 
 type automaticTypeDirectiveFileData struct {
-	typeReference	string
-	packageId	module.PackageId
+	typeReference string
+	packageId     module.PackageId
 }
 
 func (r *FileIncludeReason) asIndex() int {
@@ -144,25 +144,25 @@ func (r *FileIncludeReason) getReferencedLocation(program *Program) *referenceFi
 		}
 		resolution := program.GetResolvedModuleFromModuleSpecifier(file, specifier)
 		return &referenceFileLocation{
-			file:		file,
-			node:		specifier,
-			packageId:	resolution.PackageId,
-			isSynthetic:	isSynthetic,
+			file:        file,
+			node:        specifier,
+			packageId:   resolution.PackageId,
+			isSynthetic: isSynthetic,
 		}
 	case fileIncludeKindReferenceFile:
 		return &referenceFileLocation{
-			file:	file,
-			ref:	file.ReferencedFiles[ref.index],
+			file: file,
+			ref:  file.ReferencedFiles[ref.index],
 		}
 	case fileIncludeKindTypeReferenceDirective:
 		return &referenceFileLocation{
-			file:	file,
-			ref:	file.TypeReferenceDirectives[ref.index],
+			file: file,
+			ref:  file.TypeReferenceDirectives[ref.index],
 		}
 	case fileIncludeKindLibReferenceDirective:
 		return &referenceFileLocation{
-			file:	file,
-			ref:	file.LibReferenceDirectives[ref.index],
+			file: file,
+			ref:  file.LibReferenceDirectives[ref.index],
 		}
 	default:
 		panic(fmt.Sprintf("unknown reason: %v", r.kind))

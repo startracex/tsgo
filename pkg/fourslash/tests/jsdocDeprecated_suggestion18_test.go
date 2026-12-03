@@ -28,10 +28,10 @@ function B() {
 	defer done()
 	f.VerifySuggestionDiagnostics(t, []*lsproto.Diagnostic{
 		{
-			Code:		&lsproto.IntegerOrString{Integer: new(int32(6385))},
-			Message:	lsproto.StringOrMarkupContent{String: new("'x' is deprecated.")},
-			Tags:		&[]lsproto.DiagnosticTag{lsproto.DiagnosticTagDeprecated},
-			Range:		f.Ranges()[0].LSRange,
+			Code:    &lsproto.IntegerOrString{Integer: new(int32(6385))},
+			Message: lsproto.StringOrMarkupContent{String: new("'x' is deprecated.")},
+			Tags:    &[]lsproto.DiagnosticTag{lsproto.DiagnosticTagDeprecated},
+			Range:   f.Ranges()[0].LSRange,
 		},
 	})
 }

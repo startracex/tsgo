@@ -13,7 +13,7 @@ import (
 type requestFallback uint8
 
 const (
-	requestFallbackInherit	requestFallback	= iota
+	requestFallbackInherit requestFallback = iota
 	requestFallbackAllowed
 	requestFallbackMissing
 )
@@ -23,58 +23,58 @@ type requestEntry interface {
 }
 
 type requestFile struct {
-	fileName	tspath.RootedFilePath
-	content		string
+	fileName tspath.RootedFilePath
+	content  string
 }
 
 type requestSymlink struct {
-	linkName	tspath.RootedPath
-	target		tspath.RootedPath
-	host		bool
+	linkName tspath.RootedPath
+	target   tspath.RootedPath
+	host     bool
 }
 
 type requestDirectory struct {
-	directoryName	tspath.RootedDirectoryPath
-	listing		*vfs.Entries
+	directoryName tspath.RootedDirectoryPath
+	listing       *vfs.Entries
 }
 
-func (*requestFile) isRequestEntry()		{}
-func (*requestSymlink) isRequestEntry()		{}
-func (*requestDirectory) isRequestEntry()	{}
+func (*requestFile) isRequestEntry()      {}
+func (*requestSymlink) isRequestEntry()   {}
+func (*requestDirectory) isRequestEntry() {}
 
-func (file *requestFile) Name() string			{ return file.fileName.BaseName() }
-func (file *requestFile) Size() int64			{ return int64(len(file.content)) }
-func (file *requestFile) Mode() fs.FileMode		{ return 0o444 }
-func (file *requestFile) ModTime() time.Time		{ return time.Time{} }
-func (file *requestFile) IsDir() bool			{ return false }
-func (file *requestFile) Sys() any			{ return nil }
-func (file *requestFile) Type() fs.FileMode		{ return file.Mode().Type() }
-func (file *requestFile) Info() (fs.FileInfo, error)	{ return file, nil }
+func (file *requestFile) Name() string               { return file.fileName.BaseName() }
+func (file *requestFile) Size() int64                { return int64(len(file.content)) }
+func (file *requestFile) Mode() fs.FileMode          { return 0o444 }
+func (file *requestFile) ModTime() time.Time         { return time.Time{} }
+func (file *requestFile) IsDir() bool                { return false }
+func (file *requestFile) Sys() any                   { return nil }
+func (file *requestFile) Type() fs.FileMode          { return file.Mode().Type() }
+func (file *requestFile) Info() (fs.FileInfo, error) { return file, nil }
 
 func (directory *requestDirectory) Name() string {
 	return directory.directoryName.BaseName()
 }
-func (directory *requestDirectory) Size() int64			{ return 0 }
-func (directory *requestDirectory) Mode() fs.FileMode		{ return fs.ModeDir | 0o555 }
-func (directory *requestDirectory) ModTime() time.Time		{ return time.Time{} }
-func (directory *requestDirectory) IsDir() bool			{ return true }
-func (directory *requestDirectory) Sys() any			{ return nil }
-func (directory *requestDirectory) Type() fs.FileMode		{ return directory.Mode().Type() }
-func (directory *requestDirectory) Info() (fs.FileInfo, error)	{ return directory, nil }
+func (directory *requestDirectory) Size() int64                { return 0 }
+func (directory *requestDirectory) Mode() fs.FileMode          { return fs.ModeDir | 0o555 }
+func (directory *requestDirectory) ModTime() time.Time         { return time.Time{} }
+func (directory *requestDirectory) IsDir() bool                { return true }
+func (directory *requestDirectory) Sys() any                   { return nil }
+func (directory *requestDirectory) Type() fs.FileMode          { return directory.Mode().Type() }
+func (directory *requestDirectory) Info() (fs.FileInfo, error) { return directory, nil }
 
 var (
-	_	vfs.FileInfo	= (*requestFile)(nil)
-	_	vfs.DirEntry	= (*requestFile)(nil)
-	_	vfs.FileInfo	= (*requestDirectory)(nil)
-	_	vfs.DirEntry	= (*requestDirectory)(nil)
+	_ vfs.FileInfo = (*requestFile)(nil)
+	_ vfs.DirEntry = (*requestFile)(nil)
+	_ vfs.FileInfo = (*requestDirectory)(nil)
+	_ vfs.DirEntry = (*requestDirectory)(nil)
 )
 
 type requestPathNode struct {
-	entry		requestEntry
-	fallback	requestFallback
-	fallbackPath	tspath.RootedPath
-	children	map[tspath.PathKey]*requestPathNode
-	hasSymlinks	bool
+	entry        requestEntry
+	fallback     requestFallback
+	fallbackPath tspath.RootedPath
+	children     map[tspath.PathKey]*requestPathNode
+	hasSymlinks  bool
 }
 
 func (node *requestPathNode) replacesSubtree() bool {

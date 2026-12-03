@@ -17,14 +17,14 @@ func TestProgramSourceFileIncludesSupplementalFile(t *testing.T) {
 
 	const supplementalFileName = "/home/project/app.box.0.ts"
 	files := map[string]any{
-		"/home/project/tsconfig.json":				`{"compilerOptions":{"noLib":true},"files":["app.box","main.ts","missing.ts"],"contentMappers":[{"package":"mapper","extensions":[".box"]}]}`,
-		"/home/project/node_modules/mapper/package.json":	contentmappertest.PackageJSON(contentmappertest.SupplementalMapper),
-		"/home/project/app.box":				"declare const supplementalValue: number;",
-		"/home/project/main.ts":				"const value: number = supplementalValue;",
+		"/home/project/tsconfig.json":                    `{"compilerOptions":{"noLib":true},"files":["app.box","main.ts","missing.ts"],"contentMappers":[{"package":"mapper","extensions":[".box"]}]}`,
+		"/home/project/node_modules/mapper/package.json": contentmappertest.PackageJSON(contentmappertest.SupplementalMapper),
+		"/home/project/app.box":                          "declare const supplementalValue: number;",
+		"/home/project/main.ts":                          "const value: number = supplementalValue;",
 	}
 	init, _ := projecttestutil.GetSessionInitOptions(files, &project.SessionOptions{
-		CurrentDirectory:	"/home/project",
-		RunExternalCode:	true,
+		CurrentDirectory: "/home/project",
+		RunExternalCode:  true,
 	}, nil)
 	init.Spawner = contentmappertest.NewSpawner()
 	projectSession := project.NewSession(init)
@@ -35,9 +35,9 @@ func TestProgramSourceFileIncludesSupplementalFile(t *testing.T) {
 	response, err := session.handleGetCurrentLanguageServerSnapshot(context.Background(), &GetCurrentLanguageServerSnapshotParams{})
 	assert.NilError(t, err)
 	params := &GetSourceFileParams{
-		Snapshot:	response.Snapshot,
-		Project:	response.Projects[0].Handle,
-		File:		DocumentIdentifier{FileName: supplementalFileName},
+		Snapshot: response.Snapshot,
+		Project:  response.Projects[0].Handle,
+		File:     DocumentIdentifier{FileName: supplementalFileName},
 	}
 	sd, err := session.getSnapshotData(response.Snapshot)
 	assert.NilError(t, err)
@@ -59,8 +59,8 @@ func TestProgramStatisticsUseAPIChecker(t *testing.T) {
 	defer session.Close()
 	response, err := session.handleCreateSnapshot(context.Background(), &CreateSnapshotParams{
 		CreatePrograms: []*CreateSnapshotProgramParams{{
-			RootFiles:		[]DocumentIdentifier{{FileName: fileName}},
-			CompilerOptions:	core.CompilerOptions{NoLib: core.TSTrue},
+			RootFiles:       []DocumentIdentifier{{FileName: fileName}},
+			CompilerOptions: core.CompilerOptions{NoLib: core.TSTrue},
 		}},
 	})
 	assert.NilError(t, err)
@@ -70,12 +70,12 @@ func TestProgramStatisticsUseAPIChecker(t *testing.T) {
 	file := setup.program.GetSourceFile(fileName)
 	setup.checker.GetTypeAtLocation(file.Statements.Nodes[0])
 	expected := ProgramStatisticsResponse{
-		NodeCount:		file.NodeCount,
-		IdentifierCount:	file.IdentifierCount,
-		SymbolCount:		file.SymbolCount + int(setup.checker.SymbolCount),
-		TypeCount:		setup.checker.TypeCount,
-		InstantiationCount:	setup.checker.TotalInstantiationCount,
-		RelationCacheSizes:	setup.checker.GetRelationCacheSizes(),
+		NodeCount:          file.NodeCount,
+		IdentifierCount:    file.IdentifierCount,
+		SymbolCount:        file.SymbolCount + int(setup.checker.SymbolCount),
+		TypeCount:          setup.checker.TypeCount,
+		InstantiationCount: setup.checker.TotalInstantiationCount,
+		RelationCacheSizes: setup.checker.GetRelationCacheSizes(),
 	}
 	setup.done()
 
@@ -83,7 +83,7 @@ func TestProgramStatisticsUseAPIChecker(t *testing.T) {
 	assert.NilError(t, err)
 	assert.DeepEqual(t, *actual, expected)
 	_, err = session.handleGetProgramStatistics(context.Background(), &GetProjectDiagnosticsParams{
-		Snapshot:	response.Snapshot, Project: project.Handle(999999),
+		Snapshot: response.Snapshot, Project: project.Handle(999999),
 	})
 	assert.ErrorContains(t, err, "not found")
 }

@@ -11,15 +11,15 @@ import (
 var _ logging.Logger = (*logger)(nil)
 
 type logger struct {
-	server		*Server
-	mu		sync.Mutex
-	verbosity	lsproto.LogVerbosity
+	server    *Server
+	mu        sync.Mutex
+	verbosity lsproto.LogVerbosity
 }
 
 func newLogger(server *Server) *logger {
 	return &logger{
-		server:		server,
-		verbosity:	lsproto.LogVerbosityInfo,
+		server:    server,
+		verbosity: lsproto.LogVerbosityInfo,
 	}
 }
 
@@ -64,8 +64,8 @@ func (l *logger) sendLogMessage(msgType lsproto.MessageType, message string) {
 	}
 
 	notification := lsproto.WindowLogMessageInfo.NewNotificationMessage(&lsproto.LogMessageParams{
-		Type:		msgType,
-		Message:	message,
+		Type:    msgType,
+		Message: message,
 	})
 
 	if err := l.server.outgoingQueue.Put(l.server.backgroundCtx, notification.Message()); err != nil {

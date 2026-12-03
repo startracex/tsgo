@@ -21,12 +21,12 @@ func ParseCommandLineTestWorker(
 	currentDirectory tspath.RootedDirectoryPath,
 ) *TestCommandLineParser {
 	parser := &commandLineParser{
-		fs:			fs,
-		currentDirectory:	currentDirectory,
-		workerDiagnostics:	CompilerOptionsDidYouMeanDiagnostics,
-		fileNames:		[]string{},
-		options:		&collections.OrderedMap[string, any]{},
-		errors:			[]*ast.Diagnostic{},
+		fs:                fs,
+		currentDirectory:  currentDirectory,
+		workerDiagnostics: CompilerOptionsDidYouMeanDiagnostics,
+		fileNames:         []string{},
+		options:           &collections.OrderedMap[string, any]{},
+		errors:            []*ast.Diagnostic{},
 	}
 	if len(decls) != 0 {
 		parser.workerDiagnostics = getTestParseCommandLineWorkerDiagnostics(decls)
@@ -35,18 +35,18 @@ func ParseCommandLineTestWorker(
 	parser.optionsMap = GetNameMapFromList(parser.OptionsDeclarations())
 	parser.parseStrings(commandLine)
 	return &TestCommandLineParser{
-		Fs:			fs,
-		WorkerDiagnostics:	parser.workerDiagnostics,
-		FileNames:		parser.fileNames,
-		Options:		parser.options,
-		Errors:			parser.errors,
+		Fs:                fs,
+		WorkerDiagnostics: parser.workerDiagnostics,
+		FileNames:         parser.fileNames,
+		Options:           parser.options,
+		Errors:            parser.errors,
 	}
 }
 
 type TestCommandLineParser struct {
-	Fs			vfs.FS
-	WorkerDiagnostics	*ParseCommandLineWorkerDiagnostics
-	FileNames		[]string
-	Options			*collections.OrderedMap[string, any]
-	Errors			[]*ast.Diagnostic
+	Fs                vfs.FS
+	WorkerDiagnostics *ParseCommandLineWorkerDiagnostics
+	FileNames         []string
+	Options           *collections.OrderedMap[string, any]
+	Errors            []*ast.Diagnostic
 }

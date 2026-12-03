@@ -22,34 +22,34 @@ import (
 type SignatureUpdateKind byte
 
 const (
-	SignatureUpdateKindComputedDts	SignatureUpdateKind	= iota
+	SignatureUpdateKindComputedDts SignatureUpdateKind = iota
 	SignatureUpdateKindStoredAtEmit
 	SignatureUpdateKindUsedVersion
 )
 
 type Program struct {
-	snapshot	*snapshot
-	program		*compiler.Program
-	host		Host
+	snapshot *snapshot
+	program  *compiler.Program
+	host     Host
 
 	// Testing data
-	testingData	*TestingData
+	testingData *TestingData
 
-	nestedEmitMu	sync.Mutex
-	nestedEmitNow	func() time.Time
-	nestedEmitDepth	int
-	nestedEmitStart	time.Time
-	nestedEmitTime	time.Duration
+	nestedEmitMu    sync.Mutex
+	nestedEmitNow   func() time.Time
+	nestedEmitDepth int
+	nestedEmitStart time.Time
+	nestedEmitTime  time.Duration
 }
 
 var _ compiler.ProgramLike = (*Program)(nil)
 
 func NewProgram(program *compiler.Program, oldProgram *Program, host Host, nestedEmitNow func() time.Time, testing bool) *Program {
 	incrementalProgram := &Program{
-		snapshot:	programToSnapshot(program, oldProgram, testing),
-		program:	program,
-		host:		host,
-		nestedEmitNow:	nestedEmitNow,
+		snapshot:      programToSnapshot(program, oldProgram, testing),
+		program:       program,
+		host:          host,
+		nestedEmitNow: nestedEmitNow,
 	}
 
 	if testing {
@@ -66,9 +66,9 @@ func NewProgram(program *compiler.Program, oldProgram *Program, host Host, neste
 }
 
 type TestingData struct {
-	SemanticDiagnosticsPerFile		*collections.SyncMap[tspath.PathKey, *DiagnosticsOrBuildInfoDiagnosticsWithFileName]
-	OldProgramSemanticDiagnosticsPerFile	*collections.SyncMap[tspath.PathKey, *DiagnosticsOrBuildInfoDiagnosticsWithFileName]
-	UpdatedSignatureKinds			map[tspath.PathKey]SignatureUpdateKind
+	SemanticDiagnosticsPerFile           *collections.SyncMap[tspath.PathKey, *DiagnosticsOrBuildInfoDiagnosticsWithFileName]
+	OldProgramSemanticDiagnosticsPerFile *collections.SyncMap[tspath.PathKey, *DiagnosticsOrBuildInfoDiagnosticsWithFileName]
+	UpdatedSignatureKinds                map[tspath.PathKey]SignatureUpdateKind
 }
 
 func (p *Program) GetTestingData() *TestingData {
@@ -252,7 +252,7 @@ func (p *Program) GetDeclarationDiagnostics(ctx context.Context, file *ast.Sourc
 // GetSuggestionDiagnostics implements compiler.AnyProgram interface.
 func (p *Program) GetSuggestionDiagnostics(ctx context.Context, file *ast.SourceFile) []*ast.Diagnostic {
 	p.panicIfNoProgram("GetSuggestionDiagnostics")
-	return p.program.GetSuggestionDiagnostics(ctx, file)	// TODO: incremental suggestion diagnostics (only relevant in editor incremental builder?)
+	return p.program.GetSuggestionDiagnostics(ctx, file) // TODO: incremental suggestion diagnostics (only relevant in editor incremental builder?)
 }
 
 // GetModeForUsageLocation implements compiler.AnyProgram interface.
@@ -368,7 +368,7 @@ func (p *Program) emitBuildInfo(ctx context.Context, options compiler.EmitOption
 	buildInfo, err := snapshotToBuildInfo(p.snapshot, p.program, buildInfoFileName)
 	if err != nil {
 		return &compiler.EmitResult{
-			EmitSkipped:	true,
+			EmitSkipped: true,
 			Diagnostics: []*ast.Diagnostic{
 				compiler.ContentMapperProjectDiagnostic(err),
 			},
@@ -387,7 +387,7 @@ func (p *Program) emitBuildInfo(ctx context.Context, options compiler.EmitOption
 	}
 	if err != nil {
 		return &compiler.EmitResult{
-			EmitSkipped:	true,
+			EmitSkipped: true,
 			Diagnostics: []*ast.Diagnostic{
 				ast.NewCompilerDiagnostic(diagnostics.Could_not_write_file_0_Colon_1, buildInfoFileName, err.Error()),
 			},
@@ -395,8 +395,8 @@ func (p *Program) emitBuildInfo(ctx context.Context, options compiler.EmitOption
 	}
 	p.snapshot.buildInfoEmitPending.Store(false)
 	return &compiler.EmitResult{
-		EmitSkipped:	false,
-		EmittedFiles:	[]tspath.RootedFilePath{buildInfoFileName},
+		EmitSkipped:  false,
+		EmittedFiles: []tspath.RootedFilePath{buildInfoFileName},
 	}
 }
 

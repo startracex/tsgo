@@ -8,29 +8,29 @@ import (
 )
 
 type Replacements struct {
-	CaseSensitivity		func() tspath.CaseSensitivity
-	FileExists		func(tspath.RootedFilePath) bool
-	ReadFile		func(tspath.RootedFilePath) (string, bool)
-	WriteFile		func(tspath.RootedFilePath, string) error
-	AppendFile		func(tspath.RootedFilePath, string) error
-	Remove			func(tspath.RootedPath) error
-	Chtimes			func(tspath.RootedPath, time.Time, time.Time) error
-	DirectoryExists		func(tspath.RootedDirectoryPath) bool
-	GetAccessibleEntries	func(tspath.RootedDirectoryPath) vfs.Entries
-	Stat			func(tspath.RootedPath) vfs.FileInfo
-	Realpath		func(tspath.RootedPath) tspath.RootedPath
+	CaseSensitivity      func() tspath.CaseSensitivity
+	FileExists           func(tspath.RootedFilePath) bool
+	ReadFile             func(tspath.RootedFilePath) (string, bool)
+	WriteFile            func(tspath.RootedFilePath, string) error
+	AppendFile           func(tspath.RootedFilePath, string) error
+	Remove               func(tspath.RootedPath) error
+	Chtimes              func(tspath.RootedPath, time.Time, time.Time) error
+	DirectoryExists      func(tspath.RootedDirectoryPath) bool
+	GetAccessibleEntries func(tspath.RootedDirectoryPath) vfs.Entries
+	Stat                 func(tspath.RootedPath) vfs.FileInfo
+	Realpath             func(tspath.RootedPath) tspath.RootedPath
 }
 
 func Wrap(fs vfs.FS, replacements Replacements) vfs.FS {
 	return &wrappedFS{
-		fs:		fs,
-		replacements:	replacements,
+		fs:           fs,
+		replacements: replacements,
 	}
 }
 
 type wrappedFS struct {
-	fs		vfs.FS
-	replacements	Replacements
+	fs           vfs.FS
+	replacements Replacements
 }
 
 // CaseSensitivity implements [vfs.FS].

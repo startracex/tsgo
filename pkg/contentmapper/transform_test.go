@@ -15,8 +15,8 @@ func TestParseResultSupplementalFileExtensions(t *testing.T) {
 	t.Parallel()
 	mappings := spanmap.New(nil)
 	result := contentmapper.Result{
-		VirtualExtension:	".ts",
-		Mappings:		mappings,
+		VirtualExtension: ".ts",
+		Mappings:         mappings,
 		Supplemental: []contentmapper.MappedResult{
 			{VirtualExtension: ".js", Mappings: mappings},
 			{VirtualExtension: ".jsx", Mappings: mappings},
@@ -40,8 +40,8 @@ func TestParseResultSupplementalFileExtensions(t *testing.T) {
 	assert.Equal(t, len(canonicalSupplementals), len(files.Supplemental))
 
 	expected := []struct {
-		fileName	string
-		scriptKind	core.ScriptKind
+		fileName   string
+		scriptKind core.ScriptKind
 	}{
 		{"/component.astro.0.js", core.ScriptKindJS},
 		{"/component.astro.1.jsx", core.ScriptKindJSX},
@@ -71,13 +71,13 @@ func TestParseResultAllowsSupplementalModules(t *testing.T) {
 		&contentmapper.Mapper{Extensions: []string{".astro"}, Name: "mapper"},
 		"",
 		contentmapper.Result{
-			Text:			"export {};",
-			VirtualExtension:	".ts",
-			Mappings:		mappings,
+			Text:             "export {};",
+			VirtualExtension: ".ts",
+			Mappings:         mappings,
 			Supplemental: []contentmapper.MappedResult{{
-				Text:			"export const value = 1;",
-				VirtualExtension:	".mts",
-				Mappings:		mappings,
+				Text:             "export const value = 1;",
+				VirtualExtension: ".mts",
+				Mappings:         mappings,
 			}},
 		},
 	)
@@ -94,13 +94,13 @@ func TestParseResultDoesNotLeakCanonicalModuleForcingToSupplementals(t *testing.
 		&contentmapper.Mapper{Name: "mapper"},
 		"",
 		contentmapper.Result{
-			Text:			"const canonical = 1;",
-			VirtualExtension:	".mts",
-			Mappings:		mappings,
+			Text:             "const canonical = 1;",
+			VirtualExtension: ".mts",
+			Mappings:         mappings,
 			Supplemental: []contentmapper.MappedResult{{
-				Text:			"const supplemental = 1;",
-				VirtualExtension:	".ts",
-				Mappings:		mappings,
+				Text:             "const supplemental = 1;",
+				VirtualExtension: ".ts",
+				Mappings:         mappings,
 			}},
 		},
 	)

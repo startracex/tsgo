@@ -22,9 +22,9 @@ import (
 )
 
 var (
-	codeLinesRegexp		= regexp.MustCompile("[\r\u2028\u2029]|\r?\n")
-	bracketLineRegex	= regexp.MustCompile(`^\s*[{|}]\s*$`)
-	lineEndRegex		= regexp.MustCompile(`\r?\n`)
+	codeLinesRegexp  = regexp.MustCompile("[\r\u2028\u2029]|\r?\n")
+	bracketLineRegex = regexp.MustCompile(`^\s*[{|}]\s*$`)
+	lineEndRegex     = regexp.MustCompile(`\r?\n`)
 )
 
 func DoTypeAndSymbolBaseline(
@@ -82,8 +82,8 @@ func DoTypeAndSymbolBaseline(
 				}
 
 				const (
-					relativePrefixNew	= "=== "
-					relativePrefixOld	= relativePrefixNew + "./"
+					relativePrefixNew = "=== "
+					relativePrefixOld = relativePrefixNew + "./"
 				)
 				if rest, ok := strings.CutPrefix(line, relativePrefixOld); ok {
 					line = relativePrefixNew + rest
@@ -261,17 +261,17 @@ func iterateBaseline(allFiles []*harnessutil.TestFile, fullWalker *typeWriterWal
 }
 
 type typeWriterWalker struct {
-	program			compiler.ProgramLike
-	hadErrorBaseline	bool
-	currentSourceFile	*ast.SourceFile
-	declarationTextCache	map[*ast.Node]string
+	program              compiler.ProgramLike
+	hadErrorBaseline     bool
+	currentSourceFile    *ast.SourceFile
+	declarationTextCache map[*ast.Node]string
 }
 
 func newTypeWriterWalker(program compiler.ProgramLike, hadErrorBaseline bool) *typeWriterWalker {
 	return &typeWriterWalker{
-		program:		program,
-		hadErrorBaseline:	hadErrorBaseline,
-		declarationTextCache:	make(map[*ast.Node]string),
+		program:              program,
+		hadErrorBaseline:     hadErrorBaseline,
+		declarationTextCache: make(map[*ast.Node]string),
 	}
 }
 
@@ -282,11 +282,11 @@ func (walker *typeWriterWalker) getTypeCheckerForCurrentFile() (*checker.Checker
 }
 
 type typeWriterResult struct {
-	line		int
-	sourceText	string
-	symbol		string
-	typ		string
-	underline	string	// !!!
+	line       int
+	sourceText string
+	symbol     string
+	typ        string
+	underline  string // !!!
 }
 
 func (walker *typeWriterWalker) getTypes(filename string) []*typeWriterResult {
@@ -405,9 +405,9 @@ func (walker *typeWriterWalker) writeTypeOrSymbol(node *ast.Node, isSymbolWalk b
 			typeString = writer.String()
 		}
 		return &typeWriterResult{
-			line:		line,
-			sourceText:	sourceText,
-			typ:		typeString,
+			line:       line,
+			sourceText: sourceText,
+			typ:        typeString,
 			// underline: underline, // !!! TODO: underline
 		}
 	}
@@ -448,9 +448,9 @@ func (walker *typeWriterWalker) writeTypeOrSymbol(node *ast.Node, isSymbolWalk b
 	}
 	symbolString.WriteString(")")
 	return &typeWriterResult{
-		line:		line,
-		sourceText:	sourceText,
-		symbol:		symbolString.String(),
+		line:       line,
+		sourceText: sourceText,
+		symbol:     symbolString.String(),
 	}
 }
 

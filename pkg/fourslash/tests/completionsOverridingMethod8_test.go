@@ -30,32 +30,32 @@ export class C implements Base {
 	defer done()
 	f.GoToMarker(t, "")
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:			"method",
-					InsertText:		new("method(p: I): void {\n}"),
-					FilterText:		new("method"),
-					SortText:		new(string(ls.SortTextLocationPriority)),
-					AdditionalTextEdits:	fourslash.AnyTextEdits,
+					Label:               "method",
+					InsertText:          new("method(p: I): void {\n}"),
+					FilterText:          new("method"),
+					SortText:            new(string(ls.SortTextLocationPriority)),
+					AdditionalTextEdits: fourslash.AnyTextEdits,
 					Data: &lsproto.CompletionItemData{
 						Source: "ClassMemberSnippet/",
 					},
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
+		UserPreferences: &lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
 	})
 	f.VerifyApplyCodeActionFromCompletion(t, new(""), &fourslash.ApplyCodeActionFromCompletionOptions{
-		UserPreferences:	&lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
-		Name:			"method",
-		Source:			"ClassMemberSnippet/",
-		Description:		"Includes imports of types referenced by 'method'",
+		UserPreferences: &lsutil.UserPreferences{IncludeCompletionsWithClassMemberSnippets: core.TSTrue},
+		Name:            "method",
+		Source:          "ClassMemberSnippet/",
+		Description:     "Includes imports of types referenced by 'method'",
 		NewFileContent: new(`import { I } from "./types1";
 import { Base } from "./types2";
 export class C implements Base {

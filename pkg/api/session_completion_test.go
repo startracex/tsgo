@@ -37,8 +37,8 @@ func TestCompletionSymbolTypeIsResolvable(t *testing.T) {
 	const content = "declare const people: string[];\npeople."
 
 	files := map[string]any{
-		"/home/projects/p/tsconfig.json":	`{ "compilerOptions": { "strict": true } }`,
-		fileName:				content,
+		"/home/projects/p/tsconfig.json": `{ "compilerOptions": { "strict": true } }`,
+		fileName:                         content,
 	}
 	projectSession, _ := projecttestutil.Setup(files)
 	defer projectSession.Close()
@@ -51,19 +51,19 @@ func TestCompletionSymbolTypeIsResolvable(t *testing.T) {
 	assert.NilError(t, err)
 
 	proj, err := session.handleGetDefaultProjectForFile(t.Context(), &GetDefaultProjectForFileParams{
-		Snapshot:	snapshotResp.Snapshot,
-		File:		DocumentIdentifier{FileName: fileName},
+		Snapshot: snapshotResp.Snapshot,
+		File:     DocumentIdentifier{FileName: fileName},
 	})
 	assert.NilError(t, err)
 	assert.Assert(t, proj != nil, "file should resolve to a default project")
 
 	// content is pure ASCII, so the UTF-16 caret offset equals the byte length.
 	completions, err := session.handleGetCompletionsAtPosition(t.Context(), &GetCompletionsAtPositionParams{
-		Snapshot:	snapshotResp.Snapshot,
-		Project:	proj.Handle,
-		File:		DocumentIdentifier{FileName: fileName},
-		Position:	uint32(len(content)),
-		IncludeSymbol:	true,
+		Snapshot:      snapshotResp.Snapshot,
+		Project:       proj.Handle,
+		File:          DocumentIdentifier{FileName: fileName},
+		Position:      uint32(len(content)),
+		IncludeSymbol: true,
 	})
 	assert.NilError(t, err)
 	assert.Assert(t, completions != nil, "expected a completion list for array members")
@@ -77,9 +77,9 @@ func TestCompletionSymbolTypeIsResolvable(t *testing.T) {
 		}
 		sawSymbol = true
 		typeResp, err := session.handleGetTypeOfSymbol(t.Context(), &GetTypeOfSymbolParams{
-			Snapshot:	snapshotResp.Snapshot,
-			Project:	proj.Handle,
-			Symbol:		entry.Symbol.Reference,
+			Snapshot: snapshotResp.Snapshot,
+			Project:  proj.Handle,
+			Symbol:   entry.Symbol.Reference,
 		})
 		assert.NilError(t, err)
 		assert.Assert(t, typeResp != nil, "type of completion symbol %q should resolve", entry.Name)
@@ -123,8 +123,8 @@ func TestCompletionOnInferredProject(t *testing.T) {
 	assert.NilError(t, err)
 
 	proj, err := session.handleGetDefaultProjectForFile(t.Context(), &GetDefaultProjectForFileParams{
-		Snapshot:	snapshotResp.Snapshot,
-		File:		DocumentIdentifier{FileName: fileName},
+		Snapshot: snapshotResp.Snapshot,
+		File:     DocumentIdentifier{FileName: fileName},
 	})
 	assert.NilError(t, err)
 	assert.Assert(t, proj != nil, "file should resolve to an inferred default project")
@@ -132,10 +132,10 @@ func TestCompletionOnInferredProject(t *testing.T) {
 	// This request previously panicked in setupLanguageService.
 	// content is pure ASCII, so the UTF-16 caret offset equals the byte length.
 	completions, err := session.handleGetCompletionsAtPosition(t.Context(), &GetCompletionsAtPositionParams{
-		Snapshot:	snapshotResp.Snapshot,
-		Project:	proj.Handle,
-		File:		DocumentIdentifier{FileName: fileName},
-		Position:	uint32(len(content)),
+		Snapshot: snapshotResp.Snapshot,
+		Project:  proj.Handle,
+		File:     DocumentIdentifier{FileName: fileName},
+		Position: uint32(len(content)),
 	})
 	assert.NilError(t, err)
 	assert.Assert(t, completions != nil, "expected a completion list for array members")
@@ -150,14 +150,14 @@ func TestCompletionRetriesWithAutoImports(t *testing.T) {
 	const fileName = "/home/projects/p/src/index.ts"
 	const content = "someV"
 	projectSession, _ := projecttestutil.Setup(map[string]any{
-		"/home/projects/p/tsconfig.json":	`{ "compilerOptions": { "module": "esnext", "target": "esnext" } }`,
-		"/home/projects/p/src/export.ts":	"export const someValue = 1;",
-		fileName:				content,
+		"/home/projects/p/tsconfig.json": `{ "compilerOptions": { "module": "esnext", "target": "esnext" } }`,
+		"/home/projects/p/src/export.ts": "export const someValue = 1;",
+		fileName:                         content,
 	})
 	defer projectSession.Close()
 	projectSession.Configure(lsutil.UserPreferences{
-		IncludeCompletionsForModuleExports:	core.TSTrue,
-		IncludeCompletionsForImportStatements:	core.TSTrue,
+		IncludeCompletionsForModuleExports:    core.TSTrue,
+		IncludeCompletionsForImportStatements: core.TSTrue,
 	})
 
 	session := NewLSPSession(projectSession, nil)
@@ -168,17 +168,17 @@ func TestCompletionRetriesWithAutoImports(t *testing.T) {
 	})
 	assert.NilError(t, err)
 	proj, err := session.handleGetDefaultProjectForFile(t.Context(), &GetDefaultProjectForFileParams{
-		Snapshot:	snapshotResp.Snapshot,
-		File:		DocumentIdentifier{FileName: fileName},
+		Snapshot: snapshotResp.Snapshot,
+		File:     DocumentIdentifier{FileName: fileName},
 	})
 	assert.NilError(t, err)
 	assert.Assert(t, proj != nil, "file should resolve to a default project")
 
 	completions, err := session.handleGetCompletionsAtPosition(t.Context(), &GetCompletionsAtPositionParams{
-		Snapshot:	snapshotResp.Snapshot,
-		Project:	proj.Handle,
-		File:		DocumentIdentifier{FileName: fileName},
-		Position:	uint32(len(content)),
+		Snapshot: snapshotResp.Snapshot,
+		Project:  proj.Handle,
+		File:     DocumentIdentifier{FileName: fileName},
+		Position: uint32(len(content)),
 	})
 	assert.NilError(t, err)
 	assert.Assert(t, completions != nil, "expected a completion list")
@@ -199,9 +199,9 @@ func TestCompletionWithSymbolsRequiresPreparedAutoImports(t *testing.T) {
 	const fileName = "/home/projects/p/src/index.ts"
 	const content = "someV"
 	projectSession, _ := projecttestutil.Setup(map[string]any{
-		"/home/projects/p/tsconfig.json":	`{ "compilerOptions": { "module": "esnext", "target": "esnext" } }`,
-		"/home/projects/p/src/export.ts":	"export const someValue = 1;",
-		fileName:				content,
+		"/home/projects/p/tsconfig.json": `{ "compilerOptions": { "module": "esnext", "target": "esnext" } }`,
+		"/home/projects/p/src/export.ts": "export const someValue = 1;",
+		fileName:                         content,
 	})
 	defer projectSession.Close()
 
@@ -209,24 +209,24 @@ func TestCompletionWithSymbolsRequiresPreparedAutoImports(t *testing.T) {
 	defer session.Close()
 
 	snapshotResp, err := session.handleCreateSnapshot(t.Context(), &CreateSnapshotParams{
-		OpenFiles:	[]DocumentIdentifier{{FileName: fileName}},
+		OpenFiles: []DocumentIdentifier{{FileName: fileName}},
 		UserPreferences: &lsutil.UserPreferences{
 			IncludeCompletionsForModuleExports: core.TSTrue,
 		},
 	})
 	assert.NilError(t, err)
 	proj, err := session.handleGetDefaultProjectForFile(t.Context(), &GetDefaultProjectForFileParams{
-		Snapshot:	snapshotResp.Snapshot,
-		File:		DocumentIdentifier{FileName: fileName},
+		Snapshot: snapshotResp.Snapshot,
+		File:     DocumentIdentifier{FileName: fileName},
 	})
 	assert.NilError(t, err)
 
 	_, err = session.handleGetCompletionsAtPosition(t.Context(), &GetCompletionsAtPositionParams{
-		Snapshot:	snapshotResp.Snapshot,
-		Project:	proj.Handle,
-		File:		DocumentIdentifier{FileName: fileName},
-		Position:	uint32(len(content)),
-		IncludeSymbol:	true,
+		Snapshot:      snapshotResp.Snapshot,
+		Project:       proj.Handle,
+		File:          DocumentIdentifier{FileName: fileName},
+		Position:      uint32(len(content)),
+		IncludeSymbol: true,
 	})
 	assert.ErrorContains(t, err, "snapshot is not prepared for auto-imports")
 }
@@ -240,9 +240,9 @@ func TestCompletionWithSymbolsUsesPreparedSnapshot(t *testing.T) {
 	const fileName = "/home/projects/p/src/index.ts"
 	const content = "someV"
 	projectSession, _ := projecttestutil.Setup(map[string]any{
-		"/home/projects/p/tsconfig.json":	`{ "compilerOptions": { "module": "esnext", "target": "esnext" } }`,
-		"/home/projects/p/src/export.ts":	"export const someValue = 1;",
-		fileName:				content,
+		"/home/projects/p/tsconfig.json": `{ "compilerOptions": { "module": "esnext", "target": "esnext" } }`,
+		"/home/projects/p/src/export.ts": "export const someValue = 1;",
+		fileName:                         content,
 	})
 	defer projectSession.Close()
 
@@ -250,25 +250,25 @@ func TestCompletionWithSymbolsUsesPreparedSnapshot(t *testing.T) {
 	defer session.Close()
 
 	snapshotResp, err := session.handleCreateSnapshot(t.Context(), &CreateSnapshotParams{
-		OpenFiles:		[]DocumentIdentifier{{FileName: fileName}},
-		PrepareAutoImports:	&DocumentIdentifier{FileName: fileName},
+		OpenFiles:          []DocumentIdentifier{{FileName: fileName}},
+		PrepareAutoImports: &DocumentIdentifier{FileName: fileName},
 		UserPreferences: &lsutil.UserPreferences{
 			IncludeCompletionsForModuleExports: core.TSTrue,
 		},
 	})
 	assert.NilError(t, err)
 	proj, err := session.handleGetDefaultProjectForFile(t.Context(), &GetDefaultProjectForFileParams{
-		Snapshot:	snapshotResp.Snapshot,
-		File:		DocumentIdentifier{FileName: fileName},
+		Snapshot: snapshotResp.Snapshot,
+		File:     DocumentIdentifier{FileName: fileName},
 	})
 	assert.NilError(t, err)
 
 	completions, err := session.handleGetCompletionsAtPosition(t.Context(), &GetCompletionsAtPositionParams{
-		Snapshot:	snapshotResp.Snapshot,
-		Project:	proj.Handle,
-		File:		DocumentIdentifier{FileName: fileName},
-		Position:	uint32(len(content)),
-		IncludeSymbol:	true,
+		Snapshot:      snapshotResp.Snapshot,
+		Project:       proj.Handle,
+		File:          DocumentIdentifier{FileName: fileName},
+		Position:      uint32(len(content)),
+		IncludeSymbol: true,
 	})
 	assert.NilError(t, err)
 	assert.Assert(t, completions != nil)
@@ -289,9 +289,9 @@ func TestCompletionUsesSnapshotPreferences(t *testing.T) {
 	const fileName = "/home/projects/p/src/index.ts"
 	const content = "someV"
 	projectSession, _ := projecttestutil.Setup(map[string]any{
-		"/home/projects/p/tsconfig.json":	`{ "compilerOptions": { "module": "esnext", "target": "esnext" } }`,
-		"/home/projects/p/src/export.ts":	"export const someValue = 1;",
-		fileName:				content,
+		"/home/projects/p/tsconfig.json": `{ "compilerOptions": { "module": "esnext", "target": "esnext" } }`,
+		"/home/projects/p/src/export.ts": "export const someValue = 1;",
+		fileName:                         content,
 	})
 	defer projectSession.Close()
 
@@ -299,24 +299,24 @@ func TestCompletionUsesSnapshotPreferences(t *testing.T) {
 	defer session.Close()
 
 	snapshotResp, err := session.handleCreateSnapshot(t.Context(), &CreateSnapshotParams{
-		OpenFiles:	[]DocumentIdentifier{{FileName: fileName}},
+		OpenFiles: []DocumentIdentifier{{FileName: fileName}},
 		UserPreferences: &lsutil.UserPreferences{
 			IncludeCompletionsForModuleExports: core.TSFalse,
 		},
 	})
 	assert.NilError(t, err)
 	proj, err := session.handleGetDefaultProjectForFile(t.Context(), &GetDefaultProjectForFileParams{
-		Snapshot:	snapshotResp.Snapshot,
-		File:		DocumentIdentifier{FileName: fileName},
+		Snapshot: snapshotResp.Snapshot,
+		File:     DocumentIdentifier{FileName: fileName},
 	})
 	assert.NilError(t, err)
 
 	completions, err := session.handleGetCompletionsAtPosition(t.Context(), &GetCompletionsAtPositionParams{
-		Snapshot:	snapshotResp.Snapshot,
-		Project:	proj.Handle,
-		File:		DocumentIdentifier{FileName: fileName},
-		Position:	uint32(len(content)),
-		IncludeSymbol:	true,
+		Snapshot:      snapshotResp.Snapshot,
+		Project:       proj.Handle,
+		File:          DocumentIdentifier{FileName: fileName},
+		Position:      uint32(len(content)),
+		IncludeSymbol: true,
 	})
 	assert.NilError(t, err)
 	assert.Assert(t, completions != nil)
@@ -333,20 +333,20 @@ func TestSnapshotCreatesProgramsAndPreparesAutoImportsInOneClone(t *testing.T) {
 			defer testutil.RecoverAndFail(t, "snapshot creation panicked")
 			const fileName = "/home/projects/p/index.ts"
 			projectSession, _ := projecttestutil.Setup(map[string]any{
-				"/home/projects/p/tsconfig.json":	"{}",
-				fileName:				"someV",
-				"/home/projects/p/export.ts":		"export const someValue = 1;",
-				"/home/projects/synthetic.ts":		"export const x = 1;",
+				"/home/projects/p/tsconfig.json": "{}",
+				fileName:                         "someV",
+				"/home/projects/p/export.ts":     "export const someValue = 1;",
+				"/home/projects/synthetic.ts":    "export const x = 1;",
 			})
 			defer projectSession.Close()
 			session := NewLSPSession(projectSession, nil)
 			defer session.Close()
 			params := &CreateSnapshotParams{
-				OpenProjects:		[]DocumentIdentifier{{FileName: "/home/projects/p/tsconfig.json"}},
-				PrepareAutoImports:	&DocumentIdentifier{FileName: fileName},
+				OpenProjects:       []DocumentIdentifier{{FileName: "/home/projects/p/tsconfig.json"}},
+				PrepareAutoImports: &DocumentIdentifier{FileName: fileName},
 				CreatePrograms: []*CreateSnapshotProgramParams{{
-					RootFiles:		[]DocumentIdentifier{{FileName: "/home/projects/synthetic.ts"}},
-					CompilerOptions:	core.CompilerOptions{NoLib: core.TSTrue},
+					RootFiles:       []DocumentIdentifier{{FileName: "/home/projects/synthetic.ts"}},
+					CompilerOptions: core.CompilerOptions{NoLib: core.TSTrue},
 				}},
 			}
 			var response *CreateSnapshotResponse
@@ -360,8 +360,8 @@ func TestSnapshotCreatesProgramsAndPreparesAutoImportsInOneClone(t *testing.T) {
 					params.FileSystem = &requestfilesystem.RequestFileSystem{Kind: requestfilesystem.KindSnapshot, Snapshot: uint64(base.Snapshot)}
 				}
 				response, err = session.handleUpdateSnapshot(t.Context(), &UpdateSnapshotParams{
-					Snapshot:	base.Snapshot,
-					Changes:	params,
+					Snapshot: base.Snapshot,
+					Changes:  params,
 				})
 			} else {
 				response, err = session.handleCreateSnapshot(t.Context(), params)
@@ -385,10 +385,10 @@ func TestSnapshotFileSystemRejectsUnpreparedAutoImports(t *testing.T) {
 	base, err := session.handleCreateSnapshot(t.Context(), &CreateSnapshotParams{})
 	assert.NilError(t, err)
 	_, err = session.handleUpdateSnapshot(t.Context(), &UpdateSnapshotParams{
-		Snapshot:	base.Snapshot,
+		Snapshot: base.Snapshot,
 		Changes: &CreateSnapshotParams{
-			PrepareAutoImports:	&DocumentIdentifier{FileName: "/missing.ts"},
-			FileSystem:		&requestfilesystem.RequestFileSystem{Kind: requestfilesystem.KindSnapshot, Snapshot: uint64(base.Snapshot)},
+			PrepareAutoImports: &DocumentIdentifier{FileName: "/missing.ts"},
+			FileSystem:         &requestfilesystem.RequestFileSystem{Kind: requestfilesystem.KindSnapshot, Snapshot: uint64(base.Snapshot)},
 		},
 	})
 	assert.ErrorIs(t, err, ErrClientError)
@@ -401,11 +401,11 @@ func TestPreparedIndependentSnapshotPreservesLSPOverlays(t *testing.T) {
 	t.Parallel()
 	const fileName = "/home/projects/p/index.ts"
 	projectSession, _ := projecttestutil.Setup(map[string]any{
-		"/home/projects/p/tsconfig.json":			"{}",
-		fileName:						"diskOnly",
-		"/home/projects/p/package.json":			`{"dependencies":{"my-pkg":"1.0.0"}}`,
-		"/home/projects/p/node_modules/my-pkg/package.json":	`{"name":"my-pkg","version":"1.0.0","types":"index.d.ts"}`,
-		"/home/projects/p/node_modules/my-pkg/index.d.ts":	"export declare const packageValue: number;",
+		"/home/projects/p/tsconfig.json":                    "{}",
+		fileName:                                            "diskOnly",
+		"/home/projects/p/package.json":                     `{"dependencies":{"my-pkg":"1.0.0"}}`,
+		"/home/projects/p/node_modules/my-pkg/package.json": `{"name":"my-pkg","version":"1.0.0","types":"index.d.ts"}`,
+		"/home/projects/p/node_modules/my-pkg/index.d.ts":   "export declare const packageValue: number;",
 	})
 	defer projectSession.Close()
 	projectSession.DidOpenFile(t.Context(), "file:///home/projects/p/index.ts", 1, "packageV", lsproto.LanguageKindTypeScript)
@@ -414,7 +414,7 @@ func TestPreparedIndependentSnapshotPreservesLSPOverlays(t *testing.T) {
 	base, err := session.handleGetCurrentLanguageServerSnapshot(t.Context(), &GetCurrentLanguageServerSnapshotParams{})
 	assert.NilError(t, err)
 	prepared, err := session.handleUpdateSnapshot(t.Context(), &UpdateSnapshotParams{
-		Snapshot:	base.Snapshot,
+		Snapshot: base.Snapshot,
 		Changes: &CreateSnapshotParams{
 			PrepareAutoImports: &DocumentIdentifier{FileName: fileName},
 		},
@@ -427,11 +427,11 @@ func TestPreparedIndependentSnapshotPreservesLSPOverlays(t *testing.T) {
 	proj := snapshot.GetDefaultProject("file:///home/projects/p/index.ts")
 	assert.Equal(t, proj.GetProgram().GetSourceFile(fileName).Text(), "packageV")
 	completions, err := session.handleGetCompletionsAtPosition(t.Context(), &GetCompletionsAtPositionParams{
-		Snapshot:	prepared.Snapshot,
-		Project:	proj.Handle(),
-		File:		DocumentIdentifier{FileName: fileName},
-		Position:	8,
-		IncludeSymbol:	true,
+		Snapshot:      prepared.Snapshot,
+		Project:       proj.Handle(),
+		File:          DocumentIdentifier{FileName: fileName},
+		Position:      8,
+		IncludeSymbol: true,
 	})
 	assert.NilError(t, err)
 	for _, entry := range completions.Entries {
@@ -449,11 +449,11 @@ func TestFreshSnapshotIncludesDependencyAutoImports(t *testing.T) {
 			t.Parallel()
 			const fileName = "/home/projects/MixedCase/index.ts"
 			projectSession, _ := projecttestutil.Setup(map[string]any{
-				"/home/projects/MixedCase/tsconfig.json":			"{}",
-				fileName:							"packageV",
-				"/home/projects/MixedCase/package.json":			`{"dependencies":{"my-pkg":"1.0.0"}}`,
-				"/home/projects/MixedCase/node_modules/my-pkg/package.json":	`{"name":"my-pkg","version":"1.0.0","types":"index.d.ts"}`,
-				"/home/projects/MixedCase/node_modules/my-pkg/index.d.ts":	"export declare const packageValue: number;",
+				"/home/projects/MixedCase/tsconfig.json":                    "{}",
+				fileName:                                                    "packageV",
+				"/home/projects/MixedCase/package.json":                     `{"dependencies":{"my-pkg":"1.0.0"}}`,
+				"/home/projects/MixedCase/node_modules/my-pkg/package.json": `{"name":"my-pkg","version":"1.0.0","types":"index.d.ts"}`,
+				"/home/projects/MixedCase/node_modules/my-pkg/index.d.ts":   "export declare const packageValue: number;",
 			})
 			defer projectSession.Close()
 			projectSession.DidOpenFile(t.Context(), "file:///home/projects/MixedCase/index.ts", 1, "editorOnly", lsproto.LanguageKindTypeScript)
@@ -473,11 +473,11 @@ func TestFreshSnapshotIncludesDependencyAutoImports(t *testing.T) {
 			assert.Equal(t, content, "packageV")
 			proj := snapshot.GetDefaultProject("file:///home/projects/MixedCase/index.ts")
 			completions, err := session.handleGetCompletionsAtPosition(t.Context(), &GetCompletionsAtPositionParams{
-				Snapshot:	response.Snapshot,
-				Project:	proj.Handle(),
-				File:		DocumentIdentifier{FileName: fileName},
-				Position:	8,
-				IncludeSymbol:	prepare,
+				Snapshot:      response.Snapshot,
+				Project:       proj.Handle(),
+				File:          DocumentIdentifier{FileName: fileName},
+				Position:      8,
+				IncludeSymbol: prepare,
 			})
 			assert.NilError(t, err)
 			assert.Assert(t, completions != nil)
@@ -502,27 +502,27 @@ func TestCompletionWithSymbolsAndExistingImportDoesNotDeadlock(t *testing.T) {
 		const fileName = "/home/projects/p/src/index.ts"
 		const content = "import { otherValue } from \"./export\";\nsomeV"
 		projectSession, _ := projecttestutil.Setup(map[string]any{
-			"/home/projects/p/tsconfig.json":	`{ "compilerOptions": { "module": "esnext", "target": "esnext" } }`,
-			"/home/projects/p/src/export.ts":	"export const otherValue = 0; export const someValue = 1;",
-			fileName:				content,
+			"/home/projects/p/tsconfig.json": `{ "compilerOptions": { "module": "esnext", "target": "esnext" } }`,
+			"/home/projects/p/src/export.ts": "export const otherValue = 0; export const someValue = 1;",
+			fileName:                         content,
 		})
 		defer projectSession.Close()
 		projectSession.Configure(lsutil.UserPreferences{
-			IncludeCompletionsForModuleExports:	core.TSTrue,
-			IncludeCompletionsForImportStatements:	core.TSTrue,
+			IncludeCompletionsForModuleExports:    core.TSTrue,
+			IncludeCompletionsForImportStatements: core.TSTrue,
 		})
 
 		session := NewLSPSession(projectSession, nil)
 		defer session.Close()
 
 		snapshotResp, err := session.handleCreateSnapshot(t.Context(), &CreateSnapshotParams{
-			OpenFiles:		[]DocumentIdentifier{{FileName: fileName}},
-			PrepareAutoImports:	&DocumentIdentifier{FileName: fileName},
+			OpenFiles:          []DocumentIdentifier{{FileName: fileName}},
+			PrepareAutoImports: &DocumentIdentifier{FileName: fileName},
 		})
 		assert.NilError(t, err)
 		proj, err := session.handleGetDefaultProjectForFile(t.Context(), &GetDefaultProjectForFileParams{
-			Snapshot:	snapshotResp.Snapshot,
-			File:		DocumentIdentifier{FileName: fileName},
+			Snapshot: snapshotResp.Snapshot,
+			File:     DocumentIdentifier{FileName: fileName},
 		})
 		assert.NilError(t, err)
 		assert.Assert(t, proj != nil, "file should resolve to a default project")
@@ -532,11 +532,11 @@ func TestCompletionWithSymbolsAndExistingImportDoesNotDeadlock(t *testing.T) {
 		// consult that checker. This used to try to acquire the same checker again
 		// and deadlock.
 		completions, err := session.handleGetCompletionsAtPosition(t.Context(), &GetCompletionsAtPositionParams{
-			Snapshot:	snapshotResp.Snapshot,
-			Project:	proj.Handle,
-			File:		DocumentIdentifier{FileName: fileName},
-			Position:	uint32(len(content)),
-			IncludeSymbol:	true,
+			Snapshot:      snapshotResp.Snapshot,
+			Project:       proj.Handle,
+			File:          DocumentIdentifier{FileName: fileName},
+			Position:      uint32(len(content)),
+			IncludeSymbol: true,
 		})
 		assert.NilError(t, err)
 		assert.Assert(t, completions != nil, "expected a completion list")

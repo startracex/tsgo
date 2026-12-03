@@ -23,8 +23,8 @@ import (
 
 // "é"
 const (
-	nfcE	= "\u00e9"	// U+00E9
-	nfdE	= "e\u0301"	// U+0065 U+0301
+	nfcE = "\u00e9"  // U+00E9
+	nfdE = "e\u0301" // U+0065 U+0301
 )
 
 // TestNormalizeNFC exercises the CoreFoundation-backed normalizer directly
@@ -35,22 +35,22 @@ func TestNormalizeNFC(t *testing.T) {
 
 	const (
 		// Latin combining marks (BMP, one combining mark per base).
-		nfcCafe	= "caf" + nfcE
-		nfdCafe	= "caf" + nfdE
+		nfcCafe = "caf" + nfcE
+		nfdCafe = "caf" + nfdE
 		// Hangul: composition is algorithmic, not table-driven.
 		// "한" (U+D55C) decomposes to ᄒ ᅡ ᆫ (U+1112 U+1161 U+11AB).
-		nfcHan	= "\uD55C"
-		nfdHan	= "\u1112\u1161\u11AB"
+		nfcHan = "\uD55C"
+		nfdHan = "\u1112\u1161\u11AB"
 		// Multi-codepoint compose: "ệ" (U+1EC7) ⇄ "e\u0323\u0302" (also valid as
 		// e\u0302\u0323 due to canonical ordering; CFStringNormalize handles both).
-		nfcEHook	= "\u1EC7"
-		nfdEHook	= "e\u0323\u0302"
+		nfcEHook = "\u1EC7"
+		nfdEHook = "e\u0323\u0302"
 	)
 
 	tests := []struct {
-		name	string
-		in	string
-		want	string
+		name string
+		in   string
+		want string
 	}{
 		{"empty", "", ""},
 		{"ascii", "/var/folders/abc/hello.txt", "/var/folders/abc/hello.txt"},
@@ -93,17 +93,17 @@ func TestIsASCII(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		in	string
-		want	bool
+		in   string
+		want bool
 	}{
 		{"", true},
 		{"hello", true},
 		{"/tmp/file.txt", true},
-		{"\x7f", true},		// DEL is the last ASCII byte
-		{"\x80", false},	// first non-ASCII byte
-		{"caf\u00e9", false},	// NFC é
-		{"cafe\u0301", false},	// NFD é (combining mark is also non-ASCII)
-		{"a" + string([]byte{0xC2, 0xA9}), false},	// © (U+00A9)
+		{"\x7f", true},        // DEL is the last ASCII byte
+		{"\x80", false},       // first non-ASCII byte
+		{"caf\u00e9", false},  // NFC é
+		{"cafe\u0301", false}, // NFD é (combining mark is also non-ASCII)
+		{"a" + string([]byte{0xC2, 0xA9}), false}, // © (U+00A9)
 	}
 	for _, tt := range tests {
 		if got := isASCII(tt.in); got != tt.want {
@@ -210,10 +210,10 @@ func requireDarwinAlias(t testingT, a, b string) {
 func TestDarwinWatchFileComparison(t *testing.T) {
 	t.Parallel()
 	cases := []struct {
-		name			string
-		diskRoot, watchRoot	string
-		diskFile, watchFile	string
-		alias			bool
+		name                string
+		diskRoot, watchRoot string
+		diskFile, watchFile string
+		alias               bool
 	}{
 		{"root-case", "Mixed", "mixed", "file.ts", "file.ts", true},
 		{"leaf-case", "root", "root", "File.ts", "file.ts", true},
@@ -434,9 +434,9 @@ func testFSEventsWatchFileDifferentCasing(t testingT) {
 }
 
 var fseventsFoldPairs = []struct {
-	name	string
-	a, b	string
-	alias	bool
+	name  string
+	a, b  string
+	alias bool
 }{
 	{"sharp-s", "\u00df", "SS", true},
 	{"capital-sharp-s", "\u1e9e", "SS", true},

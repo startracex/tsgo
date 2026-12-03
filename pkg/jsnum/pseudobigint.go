@@ -9,8 +9,8 @@ import (
 
 // PseudoBigInt represents a JS-like bigint. The zero state of the struct represents the value 0.
 type PseudoBigInt struct {
-	Negative	bool	// true if the value is a non-zero negative number.
-	Base10Value	string	// The absolute value in base 10 with no leading zeros. The value zero is represented as an empty string.
+	Negative    bool   // true if the value is a non-zero negative number.
+	Base10Value string // The absolute value in base 10 with no leading zeros. The value zero is represented as an empty string.
 }
 
 func NewPseudoBigInt(value string, negative bool) PseudoBigInt {
@@ -77,5 +77,5 @@ func ParsePseudoBigInt(stringValue string) string {
 	if !ok {
 		panic(fmt.Sprintf("Failed to parse big int: %q", stringValue))
 	}
-	return bi.String()	// !!!
+	return bi.String() // !!!
 }

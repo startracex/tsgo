@@ -22,21 +22,21 @@ import (
 )
 
 var (
-	replay		= flag.String("replay", "", "Path to replay file")
-	testDir		= flag.String("testDir", "", "Path to project directory")
-	simple		= flag.Bool("simple", false, "Replay only file opening and closing, plus the final request")
-	superSimple	= flag.Bool("superSimple", false, "Replay only the final file opening and the final request")
+	replay      = flag.String("replay", "", "Path to replay file")
+	testDir     = flag.String("testDir", "", "Path to project directory")
+	simple      = flag.Bool("simple", false, "Replay only file opening and closing, plus the final request")
+	superSimple = flag.Bool("superSimple", false, "Replay only the final file opening and the final request")
 )
 
 type initialArguments struct {
-	RootDirUriPlaceholder	string	`json:"rootDirUriPlaceholder"`
-	RootDirPlaceholder	string	`json:"rootDirPlaceholder"`
+	RootDirUriPlaceholder string `json:"rootDirUriPlaceholder"`
+	RootDirPlaceholder    string `json:"rootDirPlaceholder"`
 }
 
 type rawMessage struct {
-	Kind	string		`json:"kind"`
-	Method	string		`json:"method"`
-	Params	json.Value	`json:"params"`
+	Kind   string     `json:"kind"`
+	Method string     `json:"method"`
+	Params json.Value `json:"params"`
 }
 
 func TestReplay(t *testing.T) {
@@ -54,11 +54,11 @@ func TestReplay(t *testing.T) {
 	typingsLocation := osvfs.GetGlobalTypingsCacheLocation()
 	cwd := tspath.RootedDirectoryPathFromAbsolute(core.Must(os.Getwd()))
 	serverOpts := lsp.ServerOptions{
-		Err:			os.Stderr,
-		Cwd:			cwd,
-		FS:			fs,
-		DefaultLibraryPath:	defaultLibraryPath,
-		TypingsLocation:	typingsLocation,
+		Err:                os.Stderr,
+		Cwd:                cwd,
+		FS:                 fs,
+		DefaultLibraryPath: defaultLibraryPath,
+		TypingsLocation:    typingsLocation,
 		NpmInstall: func(ctx context.Context, cwd string, args []string) ([]byte, error) {
 			cmd := exec.CommandContext(ctx, "npm", args...)
 			cmd.Dir = cwd
@@ -183,10 +183,10 @@ func TestReplay(t *testing.T) {
 		}
 
 		var rpcMsg struct {
-			JSONRPC	string		`json:"jsonrpc"`
-			ID	*jsonrpc.ID	`json:"id"`
-			Method	string		`json:"method"`
-			Params	json.Value	`json:"params"`
+			JSONRPC string      `json:"jsonrpc"`
+			ID      *jsonrpc.ID `json:"id"`
+			Method  string      `json:"method"`
+			Params  json.Value  `json:"params"`
 		}
 		rpcMsg.JSONRPC = "2.0"
 		rpcMsg.ID = reqID

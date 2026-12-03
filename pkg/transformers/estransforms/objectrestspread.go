@@ -9,12 +9,12 @@ import (
 
 type objectRestSpreadTransformer struct {
 	transformers.Transformer
-	compilerOptions	*core.CompilerOptions
+	compilerOptions *core.CompilerOptions
 
-	inExportedVariableStatement	bool
-	expressionResultIsUnused	bool
+	inExportedVariableStatement bool
+	expressionResultIsUnused    bool
 
-	parametersWithPrecedingObjectRestOrSpread	map[*ast.Node]struct{}
+	parametersWithPrecedingObjectRestOrSpread map[*ast.Node]struct{}
 }
 
 func (ch *objectRestSpreadTransformer) visit(node *ast.Node) *ast.Node {

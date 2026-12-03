@@ -35,8 +35,8 @@ func TestProjectHandlesAreScopedToSnapshots(t *testing.T) {
 
 	params := &CreateSnapshotParams{
 		CreatePrograms: []*CreateSnapshotProgramParams{{
-			RootFiles:		[]DocumentIdentifier{{FileName: "/index.ts"}},
-			CompilerOptions:	core.CompilerOptions{NoLib: core.TSTrue},
+			RootFiles:       []DocumentIdentifier{{FileName: "/index.ts"}},
+			CompilerOptions: core.CompilerOptions{NoLib: core.TSTrue},
 		}},
 	}
 	first, err := session.handleCreateSnapshot(context.Background(), params)
@@ -48,14 +48,14 @@ func TestProjectHandlesAreScopedToSnapshots(t *testing.T) {
 
 	for _, response := range []*CreateSnapshotResponse{first, second} {
 		_, err = session.handleGetSourceFileNames(context.Background(), &GetSourceFileNamesParams{
-			Snapshot:	response.Snapshot,
-			Project:	response.Projects[0].Handle,
+			Snapshot: response.Snapshot,
+			Project:  response.Projects[0].Handle,
 		})
 		assert.NilError(t, err)
 	}
 	_, err = session.handleGetSourceFileNames(context.Background(), &GetSourceFileNamesParams{
-		Snapshot:	second.Snapshot,
-		Project:	first.Projects[0].Handle,
+		Snapshot: second.Snapshot,
+		Project:  first.Projects[0].Handle,
 	})
 	assert.ErrorContains(t, err, "not found")
 }

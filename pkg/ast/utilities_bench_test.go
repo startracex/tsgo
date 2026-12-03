@@ -22,8 +22,8 @@ func BenchmarkGetCombinedFlags(b *testing.B) {
 			scriptKind := core.GetScriptKindFromFileName(fileName)
 
 			sourceFile := parser.ParseSourceFile(ast.SourceFileParseOptions{
-				FileName:	fileName,
-				PathKey:	path,
+				FileName: fileName,
+				PathKey:  path,
 			}, sourceText, scriptKind)
 
 			var decls []*ast.Node

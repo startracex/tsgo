@@ -18,10 +18,10 @@ func PrintAndPositionNode(factory *ast.NodeFactory, node *ast.Node, sourceFile *
 	writer := NewChangeTrackerWriter(newLine, indentSize)
 	NewPrinter(
 		PrinterOptions{
-			NewLine:			core.GetNewLineKind(newLine),
-			NeverAsciiEscape:		true,
-			PreserveSourceNewlines:		true,
-			TerminateUnterminatedLiterals:	true,
+			NewLine:                       core.GetNewLineKind(newLine),
+			NeverAsciiEscape:              true,
+			PreserveSourceNewlines:        true,
+			TerminateUnterminatedLiterals: true,
 		},
 		writer.GetPrintHandlers(),
 		emitContext,

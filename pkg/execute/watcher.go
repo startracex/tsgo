@@ -24,13 +24,13 @@ import (
 )
 
 type cachedSourceFile struct {
-	file	*ast.SourceFile
-	modTime	time.Time
+	file    *ast.SourceFile
+	modTime time.Time
 }
 
 type watchCompilerHost struct {
 	compiler.CompilerHost
-	cache	*collections.SyncMap[tspath.PathKey, *cachedSourceFile]
+	cache *collections.SyncMap[tspath.PathKey, *cachedSourceFile]
 }
 
 func (h *watchCompilerHost) GetSourceFile(opts ast.SourceFileParseOptions) *ast.SourceFile {
@@ -46,8 +46,8 @@ func (h *watchCompilerHost) GetSourceFile(opts ast.SourceFileParseOptions) *ast.
 	if file != nil {
 		if info != nil {
 			h.cache.Store(opts.PathKey, &cachedSourceFile{
-				file:		file,
-				modTime:	info.ModTime(),
+				file:    file,
+				modTime: info.ModTime(),
 			})
 		}
 	} else {
@@ -57,36 +57,36 @@ func (h *watchCompilerHost) GetSourceFile(opts ast.SourceFileParseOptions) *ast.
 }
 
 type Watcher struct {
-	sys				tsc.System
-	configFileName			tspath.RootedFilePath
-	config				*tsoptions.ParsedCommandLine
-	compilerOptionsFromCommandLine	*core.CompilerOptions
-	commandLineRaw			*collections.OrderedMap[string, any]
-	reportDiagnostic		tsc.DiagnosticReporter
-	reportErrorSummary		tsc.DiagnosticsReporter
-	reportWatchStatus		tsc.DiagnosticReporter
-	testing				tsc.CommandLineTesting
+	sys                            tsc.System
+	configFileName                 tspath.RootedFilePath
+	config                         *tsoptions.ParsedCommandLine
+	compilerOptionsFromCommandLine *core.CompilerOptions
+	commandLineRaw                 *collections.OrderedMap[string, any]
+	reportDiagnostic               tsc.DiagnosticReporter
+	reportErrorSummary             tsc.DiagnosticsReporter
+	reportWatchStatus              tsc.DiagnosticReporter
+	testing                        tsc.CommandLineTesting
 
 	// contentMapperHost transforms content-mapped files; it is created once per watch session (when
 	// enabled) and reused across cycles. It closes itself when the session context is cancelled (see
 	// contentmapper.New).
-	contentMapperHost	contentmapper.Host
-	contentMapperProject	contentmapper.Project
+	contentMapperHost    contentmapper.Host
+	contentMapperProject contentmapper.Project
 
-	program			*incremental.Program
-	extendedConfigCache	*tsc.ExtendedConfigCache
-	configModified		bool
-	configHasErrors		bool
-	configFilePaths		[]tspath.RootedFilePath
+	program             *incremental.Program
+	extendedConfigCache *tsc.ExtendedConfigCache
+	configModified      bool
+	configHasErrors     bool
+	configFilePaths     []tspath.RootedFilePath
 
-	sourceFileCache	*collections.SyncMap[tspath.PathKey, *cachedSourceFile]
+	sourceFileCache *collections.SyncMap[tspath.PathKey, *cachedSourceFile]
 
-	wm		*watchmanager.WatchManager
-	seenFiles	*collections.Set[tspath.PathKey]	// all build dependencies (for event filtering)
-	seenDirectories	collections.Set[tspath.PathKey]
-	emittedFiles	collections.SyncMap[tspath.PathKey, tspath.PathKey]	// output → source; empty source for build info
-	configMtimes	map[tspath.RootedFilePath]time.Time
-	watchSetDirty	bool
+	wm              *watchmanager.WatchManager
+	seenFiles       *collections.Set[tspath.PathKey] // all build dependencies (for event filtering)
+	seenDirectories collections.Set[tspath.PathKey]
+	emittedFiles    collections.SyncMap[tspath.PathKey, tspath.PathKey] // output → source; empty source for build info
+	configMtimes    map[tspath.RootedFilePath]time.Time
+	watchSetDirty   bool
 	// forceFullRebuild records a reason that requires a full NewProgram rebuild
 	// (e.g. an event overflow, a mid-cycle watch failure, a newly appeared
 	// project file, or a changed non-source dependency). Unlike watchSetDirty,
@@ -94,12 +94,12 @@ type Watcher struct {
 	// file set is confirmed unchanged, this flag is preserved until a full
 	// rebuild actually runs so the single-file fast path cannot silently reuse a
 	// stale program.
-	forceFullRebuild	bool
-	programReady		bool
+	forceFullRebuild bool
+	programReady     bool
 
 	// Test-only observability of which build path was taken.
-	fastPathBuilds	int
-	fullBuilds	int
+	fastPathBuilds int
+	fullBuilds     int
 }
 
 var _ tsc.Watcher = (*Watcher)(nil)
@@ -119,16 +119,16 @@ func createWatcher(
 		wm.SetBackend(t.WatchBackend())
 	}
 	w := &Watcher{
-		sys:				sys,
-		config:				configParseResult,
-		compilerOptionsFromCommandLine:	compilerOptionsFromCommandLine,
-		commandLineRaw:			commandLineRaw,
-		reportDiagnostic:		reportDiagnostic,
-		reportErrorSummary:		reportErrorSummary,
-		reportWatchStatus:		tsc.CreateWatchStatusReporter(sys, configParseResult.Locale(), configParseResult.CompilerOptions(), testing),
-		testing:			testing,
-		sourceFileCache:		&collections.SyncMap[tspath.PathKey, *cachedSourceFile]{},
-		wm:				wm,
+		sys:                            sys,
+		config:                         configParseResult,
+		compilerOptionsFromCommandLine: compilerOptionsFromCommandLine,
+		commandLineRaw:                 commandLineRaw,
+		reportDiagnostic:               reportDiagnostic,
+		reportErrorSummary:             reportErrorSummary,
+		reportWatchStatus:              tsc.CreateWatchStatusReporter(sys, configParseResult.Locale(), configParseResult.CompilerOptions(), testing),
+		testing:                        testing,
+		sourceFileCache:                &collections.SyncMap[tspath.PathKey, *cachedSourceFile]{},
+		wm:                             wm,
 	}
 	if configParseResult.ConfigFile != nil {
 		w.configFileName = configParseResult.ConfigFile.SourceFile.FileName()
@@ -183,9 +183,9 @@ func (w *Watcher) replaceContentMapperProject(config *tsoptions.ParsedCommandLin
 		return
 	}
 	project := w.contentMapperHost.Project(contentmapper.ProjectSpec{
-		ConfigFileName:		config.ConfigName(),
-		Mappers:		config.ContentMappers(),
-		CompilerOptions:	config.CompilerOptions(),
+		ConfigFileName:  config.ConfigName(),
+		Mappers:         config.ContentMappers(),
+		CompilerOptions: config.CompilerOptions(),
 	})
 	if w.contentMapperProject != nil {
 		_ = w.contentMapperProject.Close()
@@ -214,7 +214,7 @@ func (w *Watcher) contentMapperWatchedFiles() []tspath.RootedFilePath {
 }
 
 func (w *Watcher) computeDesiredWatches(seenFilePaths []tspath.RootedPath) map[tspath.RootedDirectoryPath]bool {
-	desiredDirs := make(map[tspath.RootedDirectoryPath]bool)	// dir → recursive
+	desiredDirs := make(map[tspath.RootedDirectoryPath]bool) // dir → recursive
 
 	// Wildcard directories from tsconfig (recursive or non-recursive)
 	if w.config.ConfigFile != nil {
@@ -535,8 +535,8 @@ func (w *Watcher) doBuild(ctx context.Context) error {
 	}
 
 	program, err := compiler.NewProgram(ctx, compiler.ProgramOptions{
-		Config:	w.config,
-		Host:	host,
+		Config: w.config,
+		Host:   host,
 	})
 	if err != nil {
 		cached.DisableAndClearCache()
@@ -650,11 +650,11 @@ func (w *Watcher) tryUpdateProgram(host *watchCompilerHost) bool {
 // FastPathBuilds reports how many builds reused an existing program via the
 // UpdateProgram single-file fast path. It is intended for tests that need to
 // verify which build path was taken.
-func (w *Watcher) FastPathBuilds() int	{ return w.fastPathBuilds }
+func (w *Watcher) FastPathBuilds() int { return w.fastPathBuilds }
 
 // FullBuilds reports how many builds constructed a full program via NewProgram.
 // It is intended for tests that need to verify which build path was taken.
-func (w *Watcher) FullBuilds() int	{ return w.fullBuilds }
+func (w *Watcher) FullBuilds() int { return w.fullBuilds }
 
 func equalJSXImplicitImport(options *core.CompilerOptions, oldFile *ast.SourceFile, newFile *ast.SourceFile) bool {
 	isJSX := func(file *ast.SourceFile) bool {
@@ -736,15 +736,15 @@ func (w *Watcher) compileAndEmit(ctx context.Context) tsc.CompileAndEmitResult {
 	w.pruneEmittedFiles(program)
 	caseSensitivity := w.caseSensitivity()
 	return tsc.EmitFilesAndReportErrors(ctx, tsc.EmitInput{
-		Sys:			w.sys,
-		ProgramLike:		w.program,
-		Program:		program,
-		Config:			w.config,
-		ReportDiagnostic:	w.reportDiagnostic,
-		ReportErrorSummary:	w.reportErrorSummary,
-		Writer:			w.sys.Writer(),
-		CompileTimes:		&tsc.CompileTimes{},
-		Testing:		w.testing,
+		Sys:                w.sys,
+		ProgramLike:        w.program,
+		Program:            program,
+		Config:             w.config,
+		ReportDiagnostic:   w.reportDiagnostic,
+		ReportErrorSummary: w.reportErrorSummary,
+		Writer:             w.sys.Writer(),
+		CompileTimes:       &tsc.CompileTimes{},
+		Testing:            w.testing,
 		WriteFile: func(fileName tspath.RootedFilePath, text string, data *compiler.WriteFileData) error {
 			if err := program.Host().FS().WriteFile(fileName, text); err != nil {
 				return err

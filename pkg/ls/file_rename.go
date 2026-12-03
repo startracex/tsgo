@@ -21,13 +21,13 @@ import (
 type pathUpdater func(path tspath.RootedFilePath) (tspath.RootedFilePath, bool)
 
 type toImport struct {
-	newFileName	tspath.RootedFilePath
-	updated		bool
+	newFileName tspath.RootedFilePath
+	updated     bool
 }
 
 type movedFile struct {
-	sourceFile	*ast.SourceFile
-	newFileName	tspath.RootedFilePath
+	sourceFile  *ast.SourceFile
+	newFileName tspath.RootedFilePath
 }
 
 func (l *LanguageService) GetEditsForFileRename(ctx context.Context, oldURI lsproto.DocumentUri, newURI lsproto.DocumentUri) []lsproto.TextDocumentEditOrCreateFileOrRenameFileOrDeleteFile {
@@ -58,8 +58,8 @@ func (l *LanguageService) GetEditsForFileRename(ctx context.Context, oldURI lspr
 					newOriginalPath := newFile.ChangeFullExtension(ext)
 					documentChanges = append(documentChanges, lsproto.TextDocumentEditOrCreateFileOrRenameFileOrDeleteFile{
 						RenameFile: &lsproto.RenameFile{
-							OldUri:	lsconv.FileNameToDocumentURI(oldOriginalPath),
-							NewUri:	lsconv.FileNameToDocumentURI(newOriginalPath),
+							OldUri: lsconv.FileNameToDocumentURI(oldOriginalPath),
+							NewUri: lsconv.FileNameToDocumentURI(newOriginalPath),
 						},
 					})
 				}
@@ -78,8 +78,8 @@ func (l *LanguageService) GetEditsForFileRename(ctx context.Context, oldURI lspr
 		}
 		documentChanges = append(documentChanges, lsproto.TextDocumentEditOrCreateFileOrRenameFileOrDeleteFile{
 			TextDocumentEdit: &lsproto.TextDocumentEdit{
-				TextDocument:	lsproto.OptionalVersionedTextDocumentIdentifier{Uri: uri},
-				Edits:		lspEdits,
+				TextDocument: lsproto.OptionalVersionedTextDocumentIdentifier{Uri: uri},
+				Edits:        lspEdits,
 			},
 		})
 	}
@@ -253,7 +253,7 @@ func (l *LanguageService) updateImportsForFileRename(program *compiler.Program, 
 func (l *LanguageService) getUpdatedImportSpecifier(
 	program *compiler.Program,
 	checker *checker.Checker,
-	sourceFile *ast.SourceFile,	// old importing source file
+	sourceFile *ast.SourceFile, // old importing source file
 	importLiteral *ast.StringLiteralLike,
 	oldToNew pathUpdater,
 	movedFiles []movedFile,

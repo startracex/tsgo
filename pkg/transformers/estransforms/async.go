@@ -12,26 +12,26 @@ import (
 type asyncContextFlags int
 
 const (
-	asyncContextNonTopLevel	asyncContextFlags	= 1 << iota
+	asyncContextNonTopLevel asyncContextFlags = 1 << iota
 	asyncContextHasLexicalThis
 )
 
 type lexicalArgumentsInfo struct {
-	binding	*ast.IdentifierNode
-	used	bool
+	binding *ast.IdentifierNode
+	used    bool
 }
 
 type asyncTransformer struct {
 	transformers.Transformer
 	superAccessState
 
-	contextFlags	asyncContextFlags
+	contextFlags asyncContextFlags
 
-	enclosingFunctionParameterNames	*collections.Set[string]
-	lexicalArguments		lexicalArgumentsInfo
+	enclosingFunctionParameterNames *collections.Set[string]
+	lexicalArguments                lexicalArgumentsInfo
 
-	asyncBodyVisitor	*ast.NodeVisitor
-	fallbackNodeVisitor	*ast.NodeVisitor
+	asyncBodyVisitor    *ast.NodeVisitor
+	fallbackNodeVisitor *ast.NodeVisitor
 }
 
 func newAsyncTransformer(opts *transformers.TransformOptions) *transformers.Transformer {
@@ -241,7 +241,7 @@ func (tx *asyncTransformer) visitForInStatementInAsyncBody(node *ast.ForInOrOfSt
 
 	return tx.Factory().UpdateForInOrOfStatement(
 		node,
-		nil,	/*awaitModifier*/
+		nil, /*awaitModifier*/
 		visitedInitializer,
 		tx.Visitor().VisitNode(node.Expression),
 		tx.asyncBodyVisitor.VisitEmbeddedStatement(node.Statement),
@@ -292,7 +292,7 @@ func (tx *asyncTransformer) visitAwaitExpression(node *ast.AwaitExpression) *ast
 		return tx.Visitor().VisitEachChild(node.AsNode())
 	}
 	yieldExpr := tx.Factory().NewYieldExpression(
-		nil,	/*asteriskToken*/
+		nil, /*asteriskToken*/
 		tx.Visitor().VisitNode(node.Expression),
 	)
 	yieldExpr.Loc = node.Loc
@@ -307,10 +307,10 @@ func (tx *asyncTransformer) visitConstructorDeclaration(node *ast.Node) *ast.Nod
 	updated := tx.Factory().UpdateConstructorDeclaration(
 		decl,
 		tx.Visitor().VisitModifiers(decl.Modifiers()),
-		nil,	/*typeParameters*/
+		nil, /*typeParameters*/
 		tx.EmitContext().VisitParameters(decl.Parameters, tx.Visitor()),
-		nil,	/*returnType*/
-		nil,	/*fullSignature*/
+		nil, /*returnType*/
+		nil, /*fullSignature*/
 		tx.transformMethodBody(node),
 	)
 	tx.lexicalArguments = savedLexicalArguments
@@ -342,11 +342,11 @@ func (tx *asyncTransformer) visitMethodDeclaration(node *ast.Node) *ast.Node {
 		tx.Visitor().VisitModifiers(decl.Modifiers()),
 		decl.AsteriskToken,
 		decl.Name(),
-		nil,	/*postfixToken*/
-		nil,	/*typeParameters*/
+		nil, /*postfixToken*/
+		nil, /*typeParameters*/
 		parameters,
-		nil,	/*returnType*/
-		nil,	/*fullSignature*/
+		nil, /*returnType*/
+		nil, /*fullSignature*/
 		body,
 	)
 	tx.lexicalArguments = savedLexicalArguments
@@ -361,10 +361,10 @@ func (tx *asyncTransformer) visitGetAccessorDeclaration(node *ast.Node) *ast.Nod
 		decl,
 		tx.Visitor().VisitModifiers(decl.Modifiers()),
 		decl.Name(),
-		nil,	/*typeParameters*/
+		nil, /*typeParameters*/
 		tx.EmitContext().VisitParameters(decl.Parameters, tx.Visitor()),
-		nil,	/*returnType*/
-		nil,	/*fullSignature*/
+		nil, /*returnType*/
+		nil, /*fullSignature*/
 		tx.transformMethodBody(node),
 	)
 	tx.lexicalArguments = savedLexicalArguments
@@ -379,10 +379,10 @@ func (tx *asyncTransformer) visitSetAccessorDeclaration(node *ast.Node) *ast.Nod
 		decl,
 		tx.Visitor().VisitModifiers(decl.Modifiers()),
 		decl.Name(),
-		nil,	/*typeParameters*/
+		nil, /*typeParameters*/
 		tx.EmitContext().VisitParameters(decl.Parameters, tx.Visitor()),
-		nil,	/*returnType*/
-		nil,	/*fullSignature*/
+		nil, /*returnType*/
+		nil, /*fullSignature*/
 		tx.transformMethodBody(node),
 	)
 	tx.lexicalArguments = savedLexicalArguments
@@ -414,10 +414,10 @@ func (tx *asyncTransformer) visitFunctionDeclaration(node *ast.Node) *ast.Node {
 		tx.Visitor().VisitModifiers(decl.Modifiers()),
 		decl.AsteriskToken,
 		tx.Visitor().VisitNode(decl.Name()),
-		nil,	/*typeParameters*/
+		nil, /*typeParameters*/
 		parameters,
-		nil,	/*returnType*/
-		nil,	/*fullSignature*/
+		nil, /*returnType*/
+		nil, /*fullSignature*/
 		body,
 	)
 	tx.lexicalArguments = savedLexicalArguments
@@ -449,10 +449,10 @@ func (tx *asyncTransformer) visitFunctionExpression(node *ast.Node) *ast.Node {
 		tx.Visitor().VisitModifiers(decl.Modifiers()),
 		decl.AsteriskToken,
 		tx.Visitor().VisitNode(decl.Name()),
-		nil,	/*typeParameters*/
+		nil, /*typeParameters*/
 		parameters,
-		nil,	/*returnType*/
-		nil,	/*fullSignature*/
+		nil, /*returnType*/
+		nil, /*fullSignature*/
 		body,
 	)
 	tx.lexicalArguments = savedLexicalArguments
@@ -490,10 +490,10 @@ func (tx *asyncTransformer) visitArrowFunction(node *ast.Node) *ast.Node {
 	return tx.Factory().UpdateArrowFunction(
 		decl,
 		tx.Visitor().VisitModifiers(decl.Modifiers()),
-		nil,	/*typeParameters*/
+		nil, /*typeParameters*/
 		parameters,
-		nil,	/*returnType*/
-		nil,	/*fullSignature*/
+		nil, /*returnType*/
+		nil, /*fullSignature*/
 		decl.EqualsGreaterThanToken,
 		body,
 	)

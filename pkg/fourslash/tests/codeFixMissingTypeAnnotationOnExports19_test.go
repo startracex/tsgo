@@ -19,12 +19,12 @@ export const a = {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Add annotation of type '{ readonly z: symbol; }'",
+		Description: "Add annotation of type '{ readonly z: symbol; }'",
 		NewFileContent: `export const a: {
     readonly z: symbol;
 } = {
     z: Symbol()
 } as const;`,
-		Index:	0,
+		Index: 0,
 	})
 }

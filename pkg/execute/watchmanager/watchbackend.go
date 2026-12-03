@@ -14,17 +14,17 @@ type WatchBackend interface {
 }
 
 type WatchEvent struct {
-	Path	tspath.RootedPath
-	Kind	fswatch.EventKind
+	Path tspath.RootedPath
+	Kind fswatch.EventKind
 }
 
 type WatchCallback func(events []WatchEvent, err error)
 
 type WatchDirectoryRequest struct {
-	Dir		tspath.RootedDirectoryPath
-	Callback	WatchCallback
-	Recursive	bool
-	Ignore		func(tspath.RootedPath) bool
+	Dir       tspath.RootedDirectoryPath
+	Callback  WatchCallback
+	Recursive bool
+	Ignore    func(tspath.RootedPath) bool
 }
 
 // CommandLineTestingWithWatchBackend is an optional extension of
@@ -48,18 +48,18 @@ func (b *FSWatchBackend) WatchDirectories(requests []WatchDirectoryRequest) ([]i
 			}))
 		}
 		fswatchRequests[i] = fswatch.WatchDirectoryRequest{
-			Dir:	request.Dir.AsString(),
+			Dir: request.Dir.AsString(),
 			Callback: func(events []fswatch.Event, err error) {
 				typedEvents := make([]WatchEvent, len(events))
 				for i, event := range events {
 					typedEvents[i] = WatchEvent{
-						Path:	tspath.RootedPathFromAbsolute(event.Path),
-						Kind:	event.Kind,
+						Path: tspath.RootedPathFromAbsolute(event.Path),
+						Kind: event.Kind,
 					}
 				}
 				request.Callback(typedEvents, err)
 			},
-			Options:	opts,
+			Options: opts,
 		}
 	}
 	watches, err := b.Inner.WatchDirectories(fswatchRequests)

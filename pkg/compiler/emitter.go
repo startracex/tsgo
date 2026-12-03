@@ -24,24 +24,24 @@ import (
 type EmitOnly byte
 
 const (
-	EmitAll	EmitOnly	= iota
+	EmitAll EmitOnly = iota
 	EmitOnlyJs
 	EmitOnlyDts
 	EmitOnlyBuilderSignature
 )
 
 type emitter struct {
-	host			EmitHost
-	emitOnly		EmitOnly
-	emitterDiagnostics	ast.DiagnosticsCollection
-	writer			printer.EmitTextWriter
-	paths			*outputpaths.OutputPaths
-	sourceFile		*ast.SourceFile
-	emitResult		EmitResult
-	forceEmit		bool
-	writeFile		WriteFile
-	tr			*tracing.Tracing
-	prints			[]func()
+	host               EmitHost
+	emitOnly           EmitOnly
+	emitterDiagnostics ast.DiagnosticsCollection
+	writer             printer.EmitTextWriter
+	paths              *outputpaths.OutputPaths
+	sourceFile         *ast.SourceFile
+	emitResult         EmitResult
+	forceEmit          bool
+	writeFile          WriteFile
+	tr                 *tracing.Tracing
+	prints             []func()
 }
 
 // transform runs the JS and declaration transformers for the file, the part of emit that uses the checker. print
@@ -146,14 +146,14 @@ func getScriptTransformers(emitResolver printer.EmitResolver, host printer.EmitH
 	}
 
 	opts := transformers.TransformOptions{
-		Context:				emitContext,
-		CompilerOptions:			options,
-		Resolver:				referenceResolver,
-		EmitResolver:				emitResolver,
-		GetEmitModuleFormatOfFile:		host.GetEmitModuleFormatOfFile,
-		ContentMapperExtensionRewrites:		host.ContentMapperExtensionRewrites(),
-		ContentMapperExtensionForFileName:	host.ContentMapperExtensionForFileName,
-		CaseSensitivity:			host.CaseSensitivity(),
+		Context:                           emitContext,
+		CompilerOptions:                   options,
+		Resolver:                          referenceResolver,
+		EmitResolver:                      emitResolver,
+		GetEmitModuleFormatOfFile:         host.GetEmitModuleFormatOfFile,
+		ContentMapperExtensionRewrites:    host.ContentMapperExtensionRewrites(),
+		ContentMapperExtensionForFileName: host.ContentMapperExtensionForFileName,
+		CaseSensitivity:                   host.CaseSensitivity(),
 	}
 
 	// transform TypeScript syntax
@@ -220,13 +220,13 @@ func (e *emitter) emitJSFile(emitResolver printer.EmitResolver, sourceFile *ast.
 	sourceFile = e.runScriptTransformers(emitResolver, sourceFile)
 
 	printerOptions := printer.PrinterOptions{
-		RemoveComments:		options.RemoveComments.IsTrue(),
-		NewLine:		options.NewLine,
-		NoEmitHelpers:		options.NoEmitHelpers.IsTrue(),
-		SourceMap:		options.SourceMap.IsTrue(),
-		InlineSourceMap:	options.InlineSourceMap.IsTrue(),
-		InlineSources:		options.InlineSources.IsTrue(),
-		Target:			options.Target,
+		RemoveComments:  options.RemoveComments.IsTrue(),
+		NewLine:         options.NewLine,
+		NoEmitHelpers:   options.NoEmitHelpers.IsTrue(),
+		SourceMap:       options.SourceMap.IsTrue(),
+		InlineSourceMap: options.InlineSourceMap.IsTrue(),
+		InlineSources:   options.InlineSources.IsTrue(),
+		Target:          options.Target,
 		// !!!
 	}
 
@@ -273,18 +273,18 @@ func (e *emitter) emitDeclarationFile(emitResolver printer.EmitResolver, sourceF
 	}
 
 	printerOptions := printer.PrinterOptions{
-		RemoveComments:	options.RemoveComments.IsTrue(),
-		NewLine:	options.NewLine,
-		NoEmitHelpers:	true,
+		RemoveComments: options.RemoveComments.IsTrue(),
+		NewLine:        options.NewLine,
+		NoEmitHelpers:  true,
 		// Module: 			   options.Module, // NYI
 		// ModuleResolution:   options.ModuleResolution, // NYI
-		Target:			options.GetEmitScriptTarget(),
-		SourceMap:		emitDeclarationMap,
-		InlineSourceMap:	options.InlineSourceMap.IsTrue(),
+		Target:          options.GetEmitScriptTarget(),
+		SourceMap:       emitDeclarationMap,
+		InlineSourceMap: options.InlineSourceMap.IsTrue(),
 		// InlineSources:       options.InlineSources.IsTrue(), // ignored, per strada
 		// ExtendedDiagnostics: options.ExtendedDiagnostics.IsTrue(), // NYI
-		OnlyPrintJSDocStyle:		true,
-		OmitBraceSourceMapPositions:	true,
+		OnlyPrintJSDocStyle:         true,
+		OmitBraceSourceMapPositions: true,
 	}
 
 	// create a printer to print the nodes
@@ -305,9 +305,9 @@ func (e *emitter) emitDeclarationFile(emitResolver printer.EmitResolver, sourceF
 	printer := printer.NewPrinter(printerOptions, printHandlers, emitContext)
 
 	declarationMapOptions := &core.CompilerOptions{
-		SourceMap:	core.IfElse(emitDeclarationMap, core.TSTrue, core.TSFalse),
-		SourceRoot:	options.SourceRoot,
-		MapRoot:	options.MapRoot,
+		SourceMap:  core.IfElse(emitDeclarationMap, core.TSTrue, core.TSFalse),
+		SourceRoot: options.SourceRoot,
+		MapRoot:    options.MapRoot,
 		// Explicitly do not pass through either inline option.
 	}
 	e.prints = append(e.prints, func() {
@@ -316,23 +316,23 @@ func (e *emitter) emitDeclarationFile(emitResolver printer.EmitResolver, sourceF
 }
 
 type declarationMapSource struct {
-	fileName	tspath.RootedFilePath
-	text		string
-	lineMap		[]core.TextPos
+	fileName tspath.RootedFilePath
+	text     string
+	lineMap  []core.TextPos
 }
 
 func newDeclarationMapSource(sourceFile *ast.SourceFile) *declarationMapSource {
 	text := sourceFile.OriginalText()
 	return &declarationMapSource{
-		fileName:	sourceFile.OriginalFileName(),
-		text:		text,
-		lineMap:	[]core.TextPos(core.ComputeECMALineStarts(text)),
+		fileName: sourceFile.OriginalFileName(),
+		text:     text,
+		lineMap:  []core.TextPos(core.ComputeECMALineStarts(text)),
 	}
 }
 
-func (s *declarationMapSource) FileName() tspath.RootedFilePath	{ return s.fileName }
-func (s *declarationMapSource) Text() string			{ return s.text }
-func (s *declarationMapSource) ECMALineMap() []core.TextPos	{ return s.lineMap }
+func (s *declarationMapSource) FileName() tspath.RootedFilePath { return s.fileName }
+func (s *declarationMapSource) Text() string                    { return s.text }
+func (s *declarationMapSource) ECMALineMap() []core.TextPos     { return s.lineMap }
 
 func (e *emitter) printSourceFile(emitContext *printer.EmitContext, jsFilePath tspath.RootedFilePath, sourceMapFilePath tspath.RootedFilePath, sourceFile *ast.SourceFile, printer_ *printer.Printer, mapOptions *core.CompilerOptions, shouldEmitSourceMaps bool) {
 	// !!! sourceMapGenerator
@@ -354,9 +354,9 @@ func (e *emitter) printSourceFile(emitContext *printer.EmitContext, jsFilePath t
 	if sourceMapGenerator != nil {
 		if mapOptions.SourceMap.IsTrue() || mapOptions.InlineSourceMap.IsTrue() {
 			e.emitResult.SourceMaps = append(e.emitResult.SourceMaps, &SourceMapEmitResult{
-				InputSourceFileNames:	sourceMapGenerator.Sources(),
-				SourceMap:		sourceMapGenerator.RawSourceMap(),
-				GeneratedFile:		jsFilePath.AsString(),
+				InputSourceFileNames: sourceMapGenerator.Sources(),
+				SourceMap:            sourceMapGenerator.RawSourceMap(),
+				GeneratedFile:        jsFilePath.AsString(),
 			})
 		}
 
@@ -397,9 +397,9 @@ func (e *emitter) printSourceFile(emitContext *printer.EmitContext, jsFilePath t
 		text = stringutil.AddUTF8ByteOrderMark(text)
 	}
 	data := &WriteFileData{
-		SourceMapUrlPos:	sourceMapUrlPos,
-		Diagnostics:		e.emitterDiagnostics.GetDiagnostics(),
-		SourceFile:		e.sourceFile,
+		SourceMapUrlPos: sourceMapUrlPos,
+		Diagnostics:     e.emitterDiagnostics.GetDiagnostics(),
+		SourceFile:      e.sourceFile,
 	}
 	err := e.writeText(jsFilePath, text, data)
 	skippedDtsWrite := data.SkippedDtsWrite

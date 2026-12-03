@@ -5,6 +5,6 @@ package core
 type LanguageVariant int32
 
 const (
-	LanguageVariantStandard	LanguageVariant	= iota
+	LanguageVariantStandard LanguageVariant = iota
 	LanguageVariantJSX
 )

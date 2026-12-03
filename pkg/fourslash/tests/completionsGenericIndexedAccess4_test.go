@@ -35,52 +35,52 @@ create('component-one', { props: { /*3*/ } });`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "1", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"foo?",
-					InsertText:	new("foo"),
-					FilterText:	new("foo"),
-					SortText:	new(string(ls.SortTextOptionalMember)),
+					Label:      "foo?",
+					InsertText: new("foo"),
+					FilterText: new("foo"),
+					SortText:   new(string(ls.SortTextOptionalMember)),
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, "2", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"bar?",
-					InsertText:	new("bar"),
-					FilterText:	new("bar"),
-					SortText:	new(string(ls.SortTextOptionalMember)),
+					Label:      "bar?",
+					InsertText: new("bar"),
+					FilterText: new("bar"),
+					SortText:   new(string(ls.SortTextOptionalMember)),
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, "3", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"foo?",
-					InsertText:	new("foo"),
-					FilterText:	new("foo"),
-					SortText:	new(string(ls.SortTextOptionalMember)),
+					Label:      "foo?",
+					InsertText: new("foo"),
+					FilterText: new("foo"),
+					SortText:   new(string(ls.SortTextOptionalMember)),
 				},
 			},
 		},

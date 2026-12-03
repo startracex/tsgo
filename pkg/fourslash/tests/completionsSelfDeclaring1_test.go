@@ -30,22 +30,22 @@ test({
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"autoIncrement?",
-					FilterText:	new("autoIncrement"),
-					SortText:	new(string(ls.SortTextOptionalMember)),
+					Label:      "autoIncrement?",
+					FilterText: new("autoIncrement"),
+					SortText:   new(string(ls.SortTextOptionalMember)),
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						InsertReplaceEdit: &lsproto.InsertReplaceEdit{
-							NewText:	"autoIncrement",
-							Insert:		f.Ranges()[0].LSRange,
-							Replace:	f.Ranges()[0].LSRange,
+							NewText: "autoIncrement",
+							Insert:  f.Ranges()[0].LSRange,
+							Replace: f.Ranges()[0].LSRange,
 						},
 					},
 				},

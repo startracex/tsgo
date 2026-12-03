@@ -70,22 +70,22 @@ type TracedType interface {
 
 // TraceRecord represents metadata about a single trace file
 type TraceRecord struct {
-	ConfigFilePath	string	`json:"configFilePath,omitzero"`
-	TracePath	string	`json:"tracePath,omitzero"`
-	TypesPath	string	`json:"typesPath,omitzero"`
-	CheckerID	int	`json:"checkerId"`
+	ConfigFilePath string `json:"configFilePath,omitzero"`
+	TracePath      string `json:"tracePath,omitzero"`
+	TypesPath      string `json:"typesPath,omitzero"`
+	CheckerID      int    `json:"checkerId"`
 }
 
 type traceEvent struct {
-	PID	int		`json:"pid"`
-	TID	int		`json:"tid"`
-	PH	string		`json:"ph"`
-	Cat	string		`json:"cat"`
-	TS	float64		`json:"ts"`
-	Name	string		`json:"name,omitzero"`
-	S	string		`json:"s,omitzero"`	// scope, only set for instant events ("g" = global)
-	Dur	*float64	`json:"dur,omitzero"`
-	Args	map[string]any	`json:"args,omitzero"`
+	PID  int            `json:"pid"`
+	TID  int            `json:"tid"`
+	PH   string         `json:"ph"`
+	Cat  string         `json:"cat"`
+	TS   float64        `json:"ts"`
+	Name string         `json:"name,omitzero"`
+	S    string         `json:"s,omitzero"` // scope, only set for instant events ("g" = global)
+	Dur  *float64       `json:"dur,omitzero"`
+	Args map[string]any `json:"args,omitzero"`
 }
 
 // sampleInterval matches TypeScript's 10ms sampling interval.
@@ -96,10 +96,10 @@ const sampleInterval = 10 * time.Millisecond
 const traceFileName = "trace.json"
 
 const (
-	mainThreadID		= 1
-	firstSyntheticThreadID	= 2
-	firstFileThreadID	= 1_000_000
-	fileThreadIDHashRange	= 1_000_000_000
+	mainThreadID           = 1
+	firstSyntheticThreadID = 2
+	firstFileThreadID      = 1_000_000
+	fileThreadIDHashRange  = 1_000_000_000
 )
 
 var traceThreadArgKeys = [...]string{"path", "fileName", "containingFileName", "jsFilePath", "declarationFilePath"}
@@ -111,39 +111,39 @@ const flushThreshold = 256 * 1024
 
 // Tracing manages the overall tracing session including all checkers
 type Tracing struct {
-	fs			vfs.FS
-	traceDir		tspath.RootedDirectoryPath
-	tracePath		tspath.RootedFilePath
-	configFilePath		string
-	legend			[]TraceRecord
-	tracers			[]*typeTracer
-	traceContent		strings.Builder
-	traceStarted		atomic.Bool
-	threadIDs		map[traceThreadKey]int
-	threadKeys		map[int]traceThreadKey
-	metadataTS		float64
-	deterministic		bool	// when true, use monotonic counter instead of real time
-	timestampCounter	uint64	// only used in deterministic mode
-	startTime		time.Time
-	mu			sync.Mutex
+	fs               vfs.FS
+	traceDir         tspath.RootedDirectoryPath
+	tracePath        tspath.RootedFilePath
+	configFilePath   string
+	legend           []TraceRecord
+	tracers          []*typeTracer
+	traceContent     strings.Builder
+	traceStarted     atomic.Bool
+	threadIDs        map[traceThreadKey]int
+	threadKeys       map[int]traceThreadKey
+	metadataTS       float64
+	deterministic    bool   // when true, use monotonic counter instead of real time
+	timestampCounter uint64 // only used in deterministic mode
+	startTime        time.Time
+	mu               sync.Mutex
 	// flushErr holds the first error encountered while appending the trace buffer
 	// to disk. Once set, subsequent flushes become no-ops and the error is
 	// surfaced from StopTracing so that transient I/O failures (disk full,
 	// permission denied, etc.) don't crash the compiler.
-	flushErr	error
+	flushErr error
 }
 
 // Phase represents a tracing phase
 type Phase string
 
 const (
-	PhaseParse	Phase	= "parse"
-	PhaseProgram	Phase	= "program"
-	PhaseBind	Phase	= "bind"
-	PhaseCheck	Phase	= "check"
-	PhaseCheckTypes	Phase	= "checkTypes"
-	PhaseEmit	Phase	= "emit"
-	PhaseSession	Phase	= "session"
+	PhaseParse      Phase = "parse"
+	PhaseProgram    Phase = "program"
+	PhaseBind       Phase = "bind"
+	PhaseCheck      Phase = "check"
+	PhaseCheckTypes Phase = "checkTypes"
+	PhaseEmit       Phase = "emit"
+	PhaseSession    Phase = "session"
 )
 
 // StartTracing creates a new tracing session.
@@ -151,16 +151,16 @@ const (
 // real wall-clock time, producing stable output for test baselines.
 func StartTracing(fs vfs.FS, traceDir tspath.RootedDirectoryPath, configFilePath string, deterministic bool) (*Tracing, error) {
 	tr := &Tracing{
-		fs:		fs,
-		traceDir:	traceDir,
-		tracePath:	traceDir.ResolveFile(traceFileName),
-		configFilePath:	configFilePath,
-		legend:		[]TraceRecord{},
-		tracers:	[]*typeTracer{},
-		threadIDs:	make(map[traceThreadKey]int),
-		threadKeys:	make(map[int]traceThreadKey),
-		deterministic:	deterministic,
-		startTime:	time.Now(),
+		fs:             fs,
+		traceDir:       traceDir,
+		tracePath:      traceDir.ResolveFile(traceFileName),
+		configFilePath: configFilePath,
+		legend:         []TraceRecord{},
+		tracers:        []*typeTracer{},
+		threadIDs:      make(map[traceThreadKey]int),
+		threadKeys:     make(map[int]traceThreadKey),
+		deterministic:  deterministic,
+		startTime:      time.Now(),
 	}
 	tr.traceStarted.Store(true)
 
@@ -353,15 +353,15 @@ func (tr *Tracing) writeThreadNameEventLocked(tid int, name string) {
 type traceThreadKind string
 
 const (
-	traceThreadKindChecker	traceThreadKind	= "checker"
-	traceThreadKindFile	traceThreadKind	= "file"
+	traceThreadKindChecker traceThreadKind = "checker"
+	traceThreadKindFile    traceThreadKind = "file"
 )
 
 type traceThreadKey struct {
-	kind		traceThreadKind
-	text		string
-	index		int
-	hasIndex	bool
+	kind     traceThreadKind
+	text     string
+	index    int
+	hasIndex bool
 }
 
 func traceThreadKeyFromArgs(args map[string]any) (traceThreadKey, bool) {
@@ -423,17 +423,17 @@ func (tr *Tracing) NewTypeTracer(checkerIndex int) Tracer {
 
 	typesPath := tr.traceDir.ResolveFile(fmt.Sprintf("types_%d.json", checkerIndex))
 	tracer := &typeTracer{
-		fs:		tr.fs,
-		checkerIndex:	checkerIndex,
-		typesPath:	typesPath,
-		types:		[]TracedType{},
+		fs:           tr.fs,
+		checkerIndex: checkerIndex,
+		typesPath:    typesPath,
+		types:        []TracedType{},
 	}
 	tr.tracers = append(tr.tracers, tracer)
 	tr.legend = append(tr.legend, TraceRecord{
-		ConfigFilePath:	tr.configFilePath,
-		TracePath:	tr.tracePath.AsString(),
-		TypesPath:	typesPath.AsString(),
-		CheckerID:	checkerIndex,
+		ConfigFilePath: tr.configFilePath,
+		TracePath:      tr.tracePath.AsString(),
+		TypesPath:      typesPath.AsString(),
+		CheckerID:      checkerIndex,
 	})
 	return tracer
 }
@@ -488,11 +488,11 @@ func (tr *Tracing) StopTracing() error {
 
 // typeTracer is the per-checker tracer implementation
 type typeTracer struct {
-	fs		vfs.FS
-	checkerIndex	int
-	typesPath	tspath.RootedFilePath
-	types		[]TracedType
-	mu		sync.Mutex
+	fs           vfs.FS
+	checkerIndex int
+	typesPath    tspath.RootedFilePath
+	types        []TracedType
+	mu           sync.Mutex
 }
 
 func (t *typeTracer) RecordType(typ TracedType) {
@@ -537,50 +537,50 @@ func (t *typeTracer) DumpTypes() error {
 
 // TypeDescriptor represents a type in the output JSON
 type TypeDescriptor struct {
-	ID			uint32		`json:"id"`
-	IntrinsicName		string		`json:"intrinsicName,omitzero"`
-	SymbolName		string		`json:"symbolName,omitzero"`
-	RecursionID		*int		`json:"recursionId,omitzero"`
-	IsTuple			bool		`json:"isTuple,omitzero"`
-	UnionTypes		[]uint32	`json:"unionTypes,omitzero"`
-	IntersectionTypes	[]uint32	`json:"intersectionTypes,omitzero"`
-	AliasTypeArguments	[]uint32	`json:"aliasTypeArguments,omitzero"`
-	KeyofType		*uint32		`json:"keyofType,omitzero"`
-	IndexedAccessObjectType	*uint32		`json:"indexedAccessObjectType,omitzero"`
-	IndexedAccessIndexType	*uint32		`json:"indexedAccessIndexType,omitzero"`
-	ConditionalCheckType	*uint32		`json:"conditionalCheckType,omitzero"`
-	ConditionalExtendsType	*uint32		`json:"conditionalExtendsType,omitzero"`
+	ID                      uint32   `json:"id"`
+	IntrinsicName           string   `json:"intrinsicName,omitzero"`
+	SymbolName              string   `json:"symbolName,omitzero"`
+	RecursionID             *int     `json:"recursionId,omitzero"`
+	IsTuple                 bool     `json:"isTuple,omitzero"`
+	UnionTypes              []uint32 `json:"unionTypes,omitzero"`
+	IntersectionTypes       []uint32 `json:"intersectionTypes,omitzero"`
+	AliasTypeArguments      []uint32 `json:"aliasTypeArguments,omitzero"`
+	KeyofType               *uint32  `json:"keyofType,omitzero"`
+	IndexedAccessObjectType *uint32  `json:"indexedAccessObjectType,omitzero"`
+	IndexedAccessIndexType  *uint32  `json:"indexedAccessIndexType,omitzero"`
+	ConditionalCheckType    *uint32  `json:"conditionalCheckType,omitzero"`
+	ConditionalExtendsType  *uint32  `json:"conditionalExtendsType,omitzero"`
 	// ConditionalTrueType and ConditionalFalseType are *int32 (not *uint32) because
 	// unresolved conditional branches are serialized as -1, matching TypeScript's behavior.
-	ConditionalTrueType		*int32		`json:"conditionalTrueType,omitzero"`
-	ConditionalFalseType		*int32		`json:"conditionalFalseType,omitzero"`
-	SubstitutionBaseType		*uint32		`json:"substitutionBaseType,omitzero"`
-	ConstraintType			*uint32		`json:"constraintType,omitzero"`
-	InstantiatedType		*uint32		`json:"instantiatedType,omitzero"`
-	TypeArguments			[]uint32	`json:"typeArguments,omitzero"`
-	ReferenceLocation		*Location	`json:"referenceLocation,omitzero"`
-	ReverseMappedSourceType		*uint32		`json:"reverseMappedSourceType,omitzero"`
-	ReverseMappedMappedType		*uint32		`json:"reverseMappedMappedType,omitzero"`
-	ReverseMappedConstraintType	*uint32		`json:"reverseMappedConstraintType,omitzero"`
-	EvolvingArrayElementType	*uint32		`json:"evolvingArrayElementType,omitzero"`
-	EvolvingArrayFinalType		*uint32		`json:"evolvingArrayFinalType,omitzero"`
-	DestructuringPattern		*Location	`json:"destructuringPattern,omitzero"`
-	FirstDeclaration		*Location	`json:"firstDeclaration,omitzero"`
-	Flags				[]string	`json:"flags"`
-	Display				string		`json:"display,omitzero"`
+	ConditionalTrueType         *int32    `json:"conditionalTrueType,omitzero"`
+	ConditionalFalseType        *int32    `json:"conditionalFalseType,omitzero"`
+	SubstitutionBaseType        *uint32   `json:"substitutionBaseType,omitzero"`
+	ConstraintType              *uint32   `json:"constraintType,omitzero"`
+	InstantiatedType            *uint32   `json:"instantiatedType,omitzero"`
+	TypeArguments               []uint32  `json:"typeArguments,omitzero"`
+	ReferenceLocation           *Location `json:"referenceLocation,omitzero"`
+	ReverseMappedSourceType     *uint32   `json:"reverseMappedSourceType,omitzero"`
+	ReverseMappedMappedType     *uint32   `json:"reverseMappedMappedType,omitzero"`
+	ReverseMappedConstraintType *uint32   `json:"reverseMappedConstraintType,omitzero"`
+	EvolvingArrayElementType    *uint32   `json:"evolvingArrayElementType,omitzero"`
+	EvolvingArrayFinalType      *uint32   `json:"evolvingArrayFinalType,omitzero"`
+	DestructuringPattern        *Location `json:"destructuringPattern,omitzero"`
+	FirstDeclaration            *Location `json:"firstDeclaration,omitzero"`
+	Flags                       []string  `json:"flags"`
+	Display                     string    `json:"display,omitzero"`
 }
 
 // Location represents a source code location
 type Location struct {
-	Path	string		`json:"path"`
-	Start	*LineAndChar	`json:"start,omitzero"`
-	End	*LineAndChar	`json:"end,omitzero"`
+	Path  string       `json:"path"`
+	Start *LineAndChar `json:"start,omitzero"`
+	End   *LineAndChar `json:"end,omitzero"`
 }
 
 // LineAndChar represents a line and character position (1-indexed)
 type LineAndChar struct {
-	Line		int	`json:"line"`
-	Character	int	`json:"character"`
+	Line      int `json:"line"`
+	Character int `json:"character"`
 }
 
 func (t *typeTracer) buildTypeDescriptor(typ TracedType, recursionIdentityMap map[any]int) TypeDescriptor {
@@ -588,8 +588,8 @@ func (t *typeTracer) buildTypeDescriptor(typ TracedType, recursionIdentityMap ma
 	aliasSymbol := typ.AliasSymbol()
 
 	desc := TypeDescriptor{
-		ID:	typ.Id(),
-		Flags:	typ.FormatFlags(),
+		ID:    typ.Id(),
+		Flags: typ.FormatFlags(),
 	}
 
 	// Assign a unique integer token per recursion identity, matching TypeScript's behavior.
@@ -755,14 +755,14 @@ func getLocation(node *ast.Node) *Location {
 	endLine, endChar := scanner.GetECMALineAndUTF16CharacterOfPosition(file, node.End())
 
 	return &Location{
-		Path:	tspath.CaseInsensitive.PathKey(tspath.RootedPath(file.FileName())).AsString(),
+		Path: tspath.CaseInsensitive.PathKey(tspath.RootedPath(file.FileName())).AsString(),
 		Start: &LineAndChar{
-			Line:		startLine + 1,
-			Character:	int(startChar) + 1,
+			Line:      startLine + 1,
+			Character: int(startChar) + 1,
 		},
 		End: &LineAndChar{
-			Line:		endLine + 1,
-			Character:	int(endChar) + 1,
+			Line:      endLine + 1,
+			Character: int(endChar) + 1,
 		},
 	}
 }

@@ -14,8 +14,8 @@ import (
 
 type blockingReadProtocol struct {
 	ipc.Protocol
-	started	chan struct{}
-	release	chan struct{}
+	started chan struct{}
+	release chan struct{}
 }
 
 func (p *blockingReadProtocol) ReadMessage() (*ipc.Message, error) {
@@ -29,8 +29,8 @@ func TestCancellableProtocol(t *testing.T) {
 	ctx, cancel := context.WithCancel(t.Context())
 	defer cancel()
 	underlying := &blockingReadProtocol{
-		started:	make(chan struct{}),
-		release:	make(chan struct{}),
+		started: make(chan struct{}),
+		release: make(chan struct{}),
 	}
 	defer close(underlying.release)
 	protocol := newCancellableProtocol(ctx, underlying)
@@ -51,8 +51,8 @@ func TestCancellableProtocol(t *testing.T) {
 
 type blockingTupleTransport struct {
 	TupleTransport
-	started	chan struct{}
-	release	chan struct{}
+	started chan struct{}
+	release chan struct{}
 }
 
 func (t *blockingTupleTransport) ReadTuple() (MessageType, string, []byte, error) {
@@ -66,14 +66,14 @@ func TestTupleServerCancellation(t *testing.T) {
 	ctx, cancel := context.WithCancel(t.Context())
 	defer cancel()
 	transport := &blockingTupleTransport{
-		started:	make(chan struct{}),
-		release:	make(chan struct{}),
+		started: make(chan struct{}),
+		release: make(chan struct{}),
 	}
 	defer close(transport.release)
 	server := NewStdioServer(&StdioServerOptions{
-		Cwd:			"/",
-		DefaultLibraryPath:	bundled.LibPath(),
-		Tuples:			transport,
+		Cwd:                "/",
+		DefaultLibraryPath: bundled.LibPath(),
+		Tuples:             transport,
 	})
 	done := make(chan error, 1)
 	go func() { done <- server.Run(ctx) }()

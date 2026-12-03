@@ -23,10 +23,10 @@ type CheckerPoolOptions struct {
 	// MaxCheckers controls the total number of checker slots per project
 	// (1 dedicated diagnostics checker + N-1 query checkers). Minimum 2.
 	// Zero uses the default (4).
-	MaxCheckers	int
+	MaxCheckers int
 	// IdleTimeout controls how long an idle checker is kept
 	// before being disposed. Zero uses the default (30s).
-	IdleTimeout	time.Duration
+	IdleTimeout time.Duration
 }
 
 // checkerPool manages three categories of type checkers for a project:
@@ -39,44 +39,44 @@ type CheckerPoolOptions struct {
 //     instance identity for reference equality on type/symbol handles.
 //     Never idle-cleaned.
 type checkerPool struct {
-	opts	CheckerPoolOptions
-	program	*compiler.Program
+	opts    CheckerPoolOptions
+	program *compiler.Program
 
-	mu	sync.Mutex
+	mu sync.Mutex
 
 	// discarded is set when the pool's program has been replaced. The pool
 	// remains fully functional but stops its idle-cleanup timer so that
 	// query checkers are not disposed until the pool is GC'd.
-	discarded	bool
+	discarded bool
 
 	// checkers[0] is the diagnostics checker.
 	// checkers[1:] are ephemeral query checkers.
 	// All are idle-cleaned.
-	checkers		[]*checker.Checker
-	heldBy			[]string		// heldBy[i] is the requestID holding checker i, checkerHeldAnonymous, or "" if not held
-	fileAssociations	map[*ast.SourceFile]int	// file → query checker index (1+)
-	requestAssociations	map[string]int		// requestID → checker index
+	checkers            []*checker.Checker
+	heldBy              []string                // heldBy[i] is the requestID holding checker i, checkerHeldAnonymous, or "" if not held
+	fileAssociations    map[*ast.SourceFile]int // file → query checker index (1+)
+	requestAssociations map[string]int          // requestID → checker index
 
 	// lastReleased tracks when each checker was last released.
-	lastReleased	[]time.Time
+	lastReleased []time.Time
 
 	// cleanupTimer is reset each time a checker is released.
 	// When it fires, idle checkers are disposed.
-	cleanupTimer	*time.Timer
+	cleanupTimer *time.Timer
 
 	// persistentChecker is the API checker. It is never idle-cleaned,
 	// providing stable instance identity for API clients.
-	persistentChecker	*checker.Checker
-	persistentHeld		bool
+	persistentChecker *checker.Checker
+	persistentHeld    bool
 
-	diagSem		chan struct{}
-	querySem	chan struct{}
-	persistentSem	chan struct{}
+	diagSem       chan struct{}
+	querySem      chan struct{}
+	persistentSem chan struct{}
 
-	log			func(msg string)
-	globalDiagAccumulated	[]*ast.Diagnostic
-	globalDiagChanged	bool
-	globalDiagCheckerCount	[]int	// per-checker count of globals last seen
+	log                    func(msg string)
+	globalDiagAccumulated  []*ast.Diagnostic
+	globalDiagChanged      bool
+	globalDiagCheckerCount []int // per-checker count of globals last seen
 }
 
 var _ compiler.CheckerPool = (*checkerPool)(nil)
@@ -85,25 +85,25 @@ func newCheckerPool(opts CheckerPoolOptions, program *compiler.Program, log func
 	if opts.MaxCheckers <= 0 {
 		opts.MaxCheckers = 4
 	} else if opts.MaxCheckers < 2 {
-		opts.MaxCheckers = 2	// at least 1 diagnostics + 1 query checker
+		opts.MaxCheckers = 2 // at least 1 diagnostics + 1 query checker
 	}
 	if opts.IdleTimeout <= 0 {
 		opts.IdleTimeout = 30 * time.Second
 	}
 	querySlots := opts.MaxCheckers - 1
 	pool := &checkerPool{
-		program:		program,
-		opts:			opts,
-		checkers:		make([]*checker.Checker, opts.MaxCheckers),
-		heldBy:			make([]string, opts.MaxCheckers),
-		fileAssociations:	make(map[*ast.SourceFile]int),
-		requestAssociations:	make(map[string]int),
-		lastReleased:		make([]time.Time, opts.MaxCheckers),
-		diagSem:		make(chan struct{}, 1),
-		querySem:		make(chan struct{}, querySlots),
-		persistentSem:		make(chan struct{}, 1),
-		log:			log,
-		globalDiagCheckerCount:	make([]int, opts.MaxCheckers),
+		program:                program,
+		opts:                   opts,
+		checkers:               make([]*checker.Checker, opts.MaxCheckers),
+		heldBy:                 make([]string, opts.MaxCheckers),
+		fileAssociations:       make(map[*ast.SourceFile]int),
+		requestAssociations:    make(map[string]int),
+		lastReleased:           make([]time.Time, opts.MaxCheckers),
+		diagSem:                make(chan struct{}, 1),
+		querySem:               make(chan struct{}, querySlots),
+		persistentSem:          make(chan struct{}, 1),
+		log:                    log,
+		globalDiagCheckerCount: make([]int, opts.MaxCheckers),
 	}
 
 	if pool.log == nil {
@@ -494,7 +494,7 @@ func (p *checkerPool) Discard() {
 	p.mu.Lock()
 	defer p.mu.Unlock()
 	if p.discarded {
-		return	// already discarded
+		return // already discarded
 	}
 	p.log("checkerpool: Discarding pool, stopping idle cleanup")
 	p.discarded = true

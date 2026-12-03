@@ -12,8 +12,8 @@ import (
 )
 
 type projectReferenceDtsFakingHost struct {
-	currentDirectory	tspath.RootedDirectoryPath
-	fs			*cachedvfs.FS
+	currentDirectory tspath.RootedDirectoryPath
+	fs               *cachedvfs.FS
 }
 
 var _ module.ResolutionHost = (*projectReferenceDtsFakingHost)(nil)
@@ -21,11 +21,11 @@ var _ module.ResolutionHost = (*projectReferenceDtsFakingHost)(nil)
 func newProjectReferenceDtsFakingHost(host module.ResolutionHost, references *projectReferenceFileMapper) module.ResolutionHost {
 	// Create a new host that will fake the dts files
 	return &projectReferenceDtsFakingHost{
-		currentDirectory:	host.GetCurrentDirectory(),
+		currentDirectory: host.GetCurrentDirectory(),
 		fs: cachedvfs.From(&projectReferenceDtsFakingVfs{
-			host:				host,
-			projectReferenceFileMapper:	references,
-			knownSymlinks:			symlinks.KnownSymlinks{},
+			host:                       host,
+			projectReferenceFileMapper: references,
+			knownSymlinks:              symlinks.KnownSymlinks{},
 		}),
 	}
 }
@@ -41,9 +41,9 @@ func (h *projectReferenceDtsFakingHost) GetCurrentDirectory() tspath.RootedDirec
 }
 
 type projectReferenceDtsFakingVfs struct {
-	host				module.ResolutionHost
-	projectReferenceFileMapper	*projectReferenceFileMapper
-	knownSymlinks			symlinks.KnownSymlinks
+	host                       module.ResolutionHost
+	projectReferenceFileMapper *projectReferenceFileMapper
+	knownSymlinks              symlinks.KnownSymlinks
 }
 
 var _ vfs.FS = (*projectReferenceDtsFakingVfs)(nil)
@@ -149,8 +149,8 @@ func (fs *projectReferenceDtsFakingVfs) handleDirectoryCouldBeSymlink(directory 
 		return
 	}
 	fs.knownSymlinks.SetDirectory(directory, directoryPath, &symlinks.KnownDirectoryLink{
-		Real:		realDirectory,
-		RealPath:	realPath,
+		Real:     realDirectory,
+		RealPath: realPath,
 	})
 }
 

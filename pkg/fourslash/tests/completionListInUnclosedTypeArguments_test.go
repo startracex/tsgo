@@ -65,14 +65,14 @@ f2<any, () =>/*1z*/T/*2z*/y/*3z*/`
 			}
 		}
 		f.VerifyCompletions(t, marker, &fourslash.CompletionsExpectedList{
-			IsIncomplete:	false,
+			IsIncomplete: false,
 			ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-				CommitCharacters:	commitCharacters,
-				EditRange:		Ignored,
+				CommitCharacters: commitCharacters,
+				EditRange:        Ignored,
 			},
 			Items: &fourslash.CompletionsExpectedItems{
-				Includes:	includes,
-				Excludes:	excludes,
+				Includes: includes,
+				Excludes: excludes,
 			},
 		})
 	})

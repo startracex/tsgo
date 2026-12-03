@@ -12,7 +12,7 @@ const (
 	// Errors:
 
 	// config file was not found
-	upToDateStatusTypeConfigFileNotFound	upToDateStatusType	= iota
+	upToDateStatusTypeConfigFileNotFound upToDateStatusType = iota
 	// found errors during build
 	upToDateStatusTypeBuildErrors
 	// did not build because upstream project has errors - and we have option to stop build on upstream errors
@@ -56,28 +56,28 @@ const (
 )
 
 type inputOutputName struct {
-	input	tspath.RootedPath
-	output	tspath.RootedFilePath
+	input  tspath.RootedPath
+	output tspath.RootedFilePath
 }
 
 type fileAndTime struct {
-	file	tspath.RootedFilePath
-	time	time.Time
+	file tspath.RootedFilePath
+	time time.Time
 }
 
 type inputOutputFileAndTime struct {
-	input	fileAndTime
-	output	fileAndTime
+	input  fileAndTime
+	output fileAndTime
 }
 
 type upstreamErrors struct {
-	ref			tspath.RootedPath
-	refHasUpstreamErrors	bool
+	ref                  tspath.RootedPath
+	refHasUpstreamErrors bool
 }
 
 type upToDateStatus struct {
-	kind	upToDateStatusType
-	data	any
+	kind upToDateStatusType
+	data any
 }
 
 func (s *upToDateStatus) isError() bool {

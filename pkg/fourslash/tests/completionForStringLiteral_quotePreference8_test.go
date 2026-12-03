@@ -24,25 +24,25 @@ foo[|./**/|]`
 	defer done()
 	f.GoToFile(t, "/b.ts")
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"\"a name's all good but it's better with more\"",
-					InsertText:	new("['\"a name\\'s all good but it\\'s better with more\"']"),
+					Label:      "\"a name's all good but it's better with more\"",
+					InsertText: new("['\"a name\\'s all good but it\\'s better with more\"']"),
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"['\"a name\\'s all good but it\\'s better with more\"']",
-							Range:		f.Ranges()[0].LSRange,
+							NewText: "['\"a name\\'s all good but it\\'s better with more\"']",
+							Range:   f.Ranges()[0].LSRange,
 						},
 					},
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{QuotePreference: lsutil.QuotePreference("auto")},
+		UserPreferences: &lsutil.UserPreferences{QuotePreference: lsutil.QuotePreference("auto")},
 	})
 }

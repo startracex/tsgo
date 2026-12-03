@@ -276,38 +276,38 @@ foo(null);`
 	f.GoToMarker(t, "o16")
 	f.VerifySignatureHelp(t, fourslash.VerifySignatureHelpOptions{DocComment: "this is signature 4 - with number parameter", ParameterDocComment: "param a", OverloadsCount: 2})
 	f.VerifyCompletions(t, "17", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"f1",
-					Detail:	new("function f1(a: number): number (+1 overload)"),
+					Label:  "f1",
+					Detail: new("function f1(a: number): number (+1 overload)"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"this is signature 1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "this is signature 1",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"f2",
-					Detail:	new("function f2(a: number): number (+1 overload)"),
+					Label:  "f2",
+					Detail: new("function f2(a: number): number (+1 overload)"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"f3",
-					Detail:	new("function f3(a: number): number (+1 overload)"),
+					Label:  "f3",
+					Detail: new("function f3(a: number): number (+1 overload)"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"f4",
-					Detail:	new("function f4(a: number): number (+1 overload)"),
+					Label:  "f4",
+					Detail: new("function f4(a: number): number (+1 overload)"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"this is signature 4 - with number parameter",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "this is signature 4 - with number parameter",
 						},
 					},
 				},
@@ -315,40 +315,40 @@ foo(null);`
 		},
 	})
 	f.VerifyCompletions(t, "18", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"i1_i",
-					Detail:	new("var i1_i: i1\nnew (b: number) => any (+1 overload)"),
+					Label:  "i1_i",
+					Detail: new("var i1_i: i1\nnew (b: number) => any (+1 overload)"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"new 1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "new 1",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"i2_i",
-					Detail:	new("var i2_i: i2\nnew (a: string) => any (+1 overload)"),
+					Label:  "i2_i",
+					Detail: new("var i2_i: i2\nnew (a: string) => any (+1 overload)"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"i3_i",
-					Detail:	new("var i3_i: i3\nnew (a: string) => any (+1 overload)"),
+					Label:  "i3_i",
+					Detail: new("var i3_i: i3\nnew (a: string) => any (+1 overload)"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"new 1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "new 1",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"i4_i",
-					Detail:	new("var i4_i: i4\nnew (a: string) => any (+1 overload)"),
+					Label:  "i4_i",
+					Detail: new("var i4_i: i4\nnew (a: string) => any (+1 overload)"),
 				},
 			},
 			Excludes: []string{
@@ -373,38 +373,38 @@ foo(null);`
 	f.GoToMarker(t, "22q")
 	f.VerifyQuickInfoAt(t, "22q", "var i1_i: i1\n(b: string) => number (+1 overload)", "this is signature 2")
 	f.VerifyCompletions(t, "23", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"foo",
-					Detail:	new("(method) i1.foo(a: number): number (+1 overload)"),
+					Label:  "foo",
+					Detail: new("(method) i1.foo(a: number): number (+1 overload)"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"foo 1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "foo 1",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"foo2",
-					Detail:	new("(method) i1.foo2(a: number): number (+1 overload)"),
+					Label:  "foo2",
+					Detail: new("(method) i1.foo2(a: number): number (+1 overload)"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"foo3",
-					Detail:	new("(method) i1.foo3(a: number): number (+1 overload)"),
+					Label:  "foo3",
+					Detail: new("(method) i1.foo3(a: number): number (+1 overload)"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"foo4",
-					Detail:	new("(method) i1.foo4(a: number): number (+1 overload)"),
+					Label:  "foo4",
+					Detail: new("(method) i1.foo4(a: number): number (+1 overload)"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"foo4 1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "foo4 1",
 						},
 					},
 				},
@@ -472,48 +472,48 @@ foo(null);`
 	f.VerifySignatureHelp(t, fourslash.VerifySignatureHelpOptions{OverloadsCount: 2})
 	f.VerifyQuickInfoAt(t, "43q", "var i4_i: i4\n(b: string) => number (+1 overload)", "")
 	f.VerifyCompletions(t, "44", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"prop1",
-					Detail:	new("(method) c.prop1(a: number): number (+1 overload)"),
+					Label:  "prop1",
+					Detail: new("(method) c.prop1(a: number): number (+1 overload)"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"prop2",
-					Detail:	new("(method) c.prop2(a: number): number (+1 overload)"),
+					Label:  "prop2",
+					Detail: new("(method) c.prop2(a: number): number (+1 overload)"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"prop2 1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "prop2 1",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"prop3",
-					Detail:	new("(method) c.prop3(a: number): number (+1 overload)"),
+					Label:  "prop3",
+					Detail: new("(method) c.prop3(a: number): number (+1 overload)"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"prop4",
-					Detail:	new("(method) c.prop4(a: number): number (+1 overload)"),
+					Label:  "prop4",
+					Detail: new("(method) c.prop4(a: number): number (+1 overload)"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"prop4 1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "prop4 1",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"prop5",
-					Detail:	new("(method) c.prop5(a: number): number (+1 overload)"),
+					Label:  "prop5",
+					Detail: new("(method) c.prop5(a: number): number (+1 overload)"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"prop5 1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "prop5 1",
 						},
 					},
 				},
@@ -581,98 +581,98 @@ foo(null);`
 	f.VerifySignatureHelp(t, fourslash.VerifySignatureHelpOptions{DocComment: "c5 2", OverloadsCount: 2})
 	f.VerifyQuickInfoAt(t, "64q", "constructor c5(b: string): c5 (+1 overload)", "c5 2")
 	f.VerifyCompletions(t, "65", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"c",
-					Detail:	new("class c"),
+					Label:  "c",
+					Detail: new("class c"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"c1",
-					Detail:	new("class c1"),
+					Label:  "c1",
+					Detail: new("class c1"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"c2",
-					Detail:	new("class c2"),
+					Label:  "c2",
+					Detail: new("class c2"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"c3",
-					Detail:	new("class c3"),
+					Label:  "c3",
+					Detail: new("class c3"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"c4",
-					Detail:	new("class c4"),
+					Label:  "c4",
+					Detail: new("class c4"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"c5",
-					Detail:	new("class c5"),
+					Label:  "c5",
+					Detail: new("class c5"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"c_i",
-					Detail:	new("var c_i: c"),
+					Label:  "c_i",
+					Detail: new("var c_i: c"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"c1_i_1",
-					Detail:	new("var c1_i_1: c1"),
+					Label:  "c1_i_1",
+					Detail: new("var c1_i_1: c1"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"c2_i_1",
-					Detail:	new("var c2_i_1: c2"),
+					Label:  "c2_i_1",
+					Detail: new("var c2_i_1: c2"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"c3_i_1",
-					Detail:	new("var c3_i_1: c3"),
+					Label:  "c3_i_1",
+					Detail: new("var c3_i_1: c3"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"c4_i_1",
-					Detail:	new("var c4_i_1: c4"),
+					Label:  "c4_i_1",
+					Detail: new("var c4_i_1: c4"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"c5_i_1",
-					Detail:	new("var c5_i_1: c5"),
+					Label:  "c5_i_1",
+					Detail: new("var c5_i_1: c5"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"c1_i_2",
-					Detail:	new("var c1_i_2: c1"),
+					Label:  "c1_i_2",
+					Detail: new("var c1_i_2: c1"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"c2_i_2",
-					Detail:	new("var c2_i_2: c2"),
+					Label:  "c2_i_2",
+					Detail: new("var c2_i_2: c2"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"c3_i_2",
-					Detail:	new("var c3_i_2: c3"),
+					Label:  "c3_i_2",
+					Detail: new("var c3_i_2: c3"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"c4_i_2",
-					Detail:	new("var c4_i_2: c4"),
+					Label:  "c4_i_2",
+					Detail: new("var c4_i_2: c4"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"c5_i_2",
-					Detail:	new("var c5_i_2: c5"),
+					Label:  "c5_i_2",
+					Detail: new("var c5_i_2: c5"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"multiOverload",
-					Detail:	new("function multiOverload(a: number): string (+2 overloads)"),
+					Label:  "multiOverload",
+					Detail: new("function multiOverload(a: number): string (+2 overloads)"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"This is multiOverload F1 1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "This is multiOverload F1 1",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"ambientF1",
-					Detail:	new("function ambientF1(a: number): string (+2 overloads)"),
+					Label:  "ambientF1",
+					Detail: new("function ambientF1(a: number): string (+2 overloads)"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"This is ambient F1 1",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "This is ambient F1 1",
 						},
 					},
 				},

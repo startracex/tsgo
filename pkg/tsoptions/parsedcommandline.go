@@ -20,8 +20,8 @@ import (
 )
 
 const (
-	fileGlobPattern			= "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,json}"
-	recursiveFileGlobPattern	= "**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,json}"
+	fileGlobPattern          = "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,json}"
+	recursiveFileGlobPattern = "**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,json}"
 )
 
 // fileGlobPatterns returns the include file glob patterns for this command line, augmenting the
@@ -42,43 +42,43 @@ func (p *ParsedCommandLine) fileGlobPatterns() (fileGlob string, recursiveFileGl
 }
 
 type ParsedCommandLine struct {
-	ParsedConfig	*ParsedOptions	`json:"parsedConfig"`
+	ParsedConfig *ParsedOptions `json:"parsedConfig"`
 
-	ConfigFile	*TsConfigSourceFile	`json:"configFile"`	// TsConfigSourceFile, used in Program and ExecuteCommandLine
-	Errors		[]*ast.Diagnostic	`json:"errors"`
-	Raw		any			`json:"raw"`
-	CompileOnSave	*bool			`json:"compileOnSave"`
+	ConfigFile    *TsConfigSourceFile `json:"configFile"` // TsConfigSourceFile, used in Program and ExecuteCommandLine
+	Errors        []*ast.Diagnostic   `json:"errors"`
+	Raw           any                 `json:"raw"`
+	CompileOnSave *bool               `json:"compileOnSave"`
 
-	configFileSpecs		*configFileSpecs
-	baseDirectory		tspath.RootedDirectoryPath
-	caseSensitivity		tspath.CaseSensitivity
-	wildcardDirectoriesOnce	sync.Once
-	wildcardDirectories	map[tspath.RootedDirectoryPath]bool
-	includeGlobsOnce	sync.Once
-	includeGlobs		[]*glob.Glob
+	configFileSpecs         *configFileSpecs
+	baseDirectory           tspath.RootedDirectoryPath
+	caseSensitivity         tspath.CaseSensitivity
+	wildcardDirectoriesOnce sync.Once
+	wildcardDirectories     map[tspath.RootedDirectoryPath]bool
+	includeGlobsOnce        sync.Once
+	includeGlobs            []*glob.Glob
 
-	sourceAndOutputMapsOnce		sync.Once
-	sourceToProjectReference	map[tspath.PathKey]*SourceOutputAndProjectReference
-	outputDtsToProjectReference	map[tspath.PathKey]*SourceOutputAndProjectReference
+	sourceAndOutputMapsOnce     sync.Once
+	sourceToProjectReference    map[tspath.PathKey]*SourceOutputAndProjectReference
+	outputDtsToProjectReference map[tspath.PathKey]*SourceOutputAndProjectReference
 
-	commonSourceDirectory		tspath.RootedDirectoryPath
-	commonSourceDirectoryOnce	sync.Once
+	commonSourceDirectory     tspath.RootedDirectoryPath
+	commonSourceDirectoryOnce sync.Once
 
-	resolvedProjectReferencePaths		[]tspath.RootedFilePath
-	resolvedProjectReferencePathsOnce	sync.Once
+	resolvedProjectReferencePaths     []tspath.RootedFilePath
+	resolvedProjectReferencePathsOnce sync.Once
 
-	literalFileNamesLen		int
-	rootFileNamesForDiagnostics	[]string
-	filePaths			*collections.Set[tspath.PathKey]
-	filePathsOnce			sync.Once
+	literalFileNamesLen         int
+	rootFileNamesForDiagnostics []string
+	filePaths                   *collections.Set[tspath.PathKey]
+	filePathsOnce               sync.Once
 
-	contentMapperExtensionRewrites		[]tspath.ExtensionRewrite
-	contentMapperExtensionRewritesOnce	sync.Once
-	contentMapperFileMatcherOnce		sync.Once
-	contentMapperFileMatcher		*contentmapper.FileMatcher
+	contentMapperExtensionRewrites     []tspath.ExtensionRewrite
+	contentMapperExtensionRewritesOnce sync.Once
+	contentMapperFileMatcherOnce       sync.Once
+	contentMapperFileMatcher           *contentmapper.FileMatcher
 
-	locale		locale.Locale
-	localeOnce	sync.Once
+	locale     locale.Locale
+	localeOnce sync.Once
 }
 
 func NewParsedCommandLine(
@@ -90,12 +90,12 @@ func NewParsedCommandLine(
 ) *ParsedCommandLine {
 	return &ParsedCommandLine{
 		ParsedConfig: &ParsedOptions{
-			CompilerOptions:	compilerOptions,
-			FileNames:		rootFileNames,
-			ProjectReferences:	projectReferences,
+			CompilerOptions:   compilerOptions,
+			FileNames:         rootFileNames,
+			ProjectReferences: projectReferences,
 		},
-		baseDirectory:		baseDirectory,
-		caseSensitivity:	caseSensitivity,
+		baseDirectory:   baseDirectory,
+		caseSensitivity: caseSensitivity,
 	}
 }
 
@@ -103,18 +103,18 @@ func (p *ParsedCommandLine) WithFileNames(fileNames []tspath.RootedFilePath) *Pa
 	parsedConfig := *p.ParsedConfig
 	parsedConfig.FileNames = fileNames
 	return &ParsedCommandLine{
-		ParsedConfig:			&parsedConfig,
-		ConfigFile:			p.ConfigFile,
-		Errors:				p.Errors,
-		Raw:				p.Raw,
-		CompileOnSave:			p.CompileOnSave,
-		configFileSpecs:		p.configFileSpecs,
-		baseDirectory:			p.baseDirectory,
-		caseSensitivity:		p.caseSensitivity,
-		wildcardDirectories:		p.wildcardDirectories,
-		includeGlobs:			p.includeGlobs,
-		literalFileNamesLen:		p.literalFileNamesLen,
-		rootFileNamesForDiagnostics:	p.rootFileNamesForDiagnostics,
+		ParsedConfig:                &parsedConfig,
+		ConfigFile:                  p.ConfigFile,
+		Errors:                      p.Errors,
+		Raw:                         p.Raw,
+		CompileOnSave:               p.CompileOnSave,
+		configFileSpecs:             p.configFileSpecs,
+		baseDirectory:               p.baseDirectory,
+		caseSensitivity:             p.caseSensitivity,
+		wildcardDirectories:         p.wildcardDirectories,
+		includeGlobs:                p.includeGlobs,
+		literalFileNamesLen:         p.literalFileNamesLen,
+		rootFileNamesForDiagnostics: p.rootFileNamesForDiagnostics,
 	}
 }
 
@@ -129,16 +129,16 @@ func (p *ParsedCommandLine) getConfigFileSpecs() *configFileSpecs {
 }
 
 type SourceOutputAndProjectReference struct {
-	Source		tspath.RootedFilePath
-	SourcePath	tspath.PathKey
-	OutputDts	tspath.RootedFilePath
-	OutputDtsPath	tspath.PathKey
-	Resolved	*ParsedCommandLine
+	Source        tspath.RootedFilePath
+	SourcePath    tspath.PathKey
+	OutputDts     tspath.RootedFilePath
+	OutputDtsPath tspath.PathKey
+	Resolved      *ParsedCommandLine
 }
 
 var (
-	_	module.ResolvedProjectReference	= (*ParsedCommandLine)(nil)
-	_	outputpaths.OutputPathsHost	= (*ParsedCommandLine)(nil)
+	_ module.ResolvedProjectReference = (*ParsedCommandLine)(nil)
+	_ outputpaths.OutputPathsHost     = (*ParsedCommandLine)(nil)
 )
 
 func (p *ParsedCommandLine) ConfigName() tspath.RootedFilePath {
@@ -170,10 +170,10 @@ func (p *ParsedCommandLine) ParseInputOutputNames() {
 
 		for outputDtsFileName, sourceFileName := range p.getOutputDeclarationAndSourceFileNames() {
 			projectReference := &SourceOutputAndProjectReference{
-				Source:		sourceFileName,
-				SourcePath:	p.caseSensitivity.PathKey(tspath.RootedPath(sourceFileName)),
-				OutputDts:	outputDtsFileName,
-				Resolved:	p,
+				Source:     sourceFileName,
+				SourcePath: p.caseSensitivity.PathKey(tspath.RootedPath(sourceFileName)),
+				OutputDts:  outputDtsFileName,
+				Resolved:   p,
 			}
 			if outputDtsFileName != "" {
 				projectReference.OutputDtsPath = p.caseSensitivity.PathKey(tspath.RootedPath(outputDtsFileName))
@@ -574,18 +574,18 @@ func (p *ParsedCommandLine) ReloadFileNamesOfParsedCommandLine(fs vfs.FS) *Parse
 	)
 	parsedConfig.FileNames = fileNames
 	parsedCommandLine := ParsedCommandLine{
-		ParsedConfig:			&parsedConfig,
-		ConfigFile:			p.ConfigFile,
-		Errors:				p.Errors,
-		Raw:				p.Raw,
-		CompileOnSave:			p.CompileOnSave,
-		configFileSpecs:		p.configFileSpecs,
-		baseDirectory:			p.baseDirectory,
-		caseSensitivity:		p.caseSensitivity,
-		wildcardDirectories:		p.wildcardDirectories,
-		includeGlobs:			p.includeGlobs,
-		literalFileNamesLen:		literalFileNamesLen,
-		rootFileNamesForDiagnostics:	p.rootFileNamesForDiagnostics,
+		ParsedConfig:                &parsedConfig,
+		ConfigFile:                  p.ConfigFile,
+		Errors:                      p.Errors,
+		Raw:                         p.Raw,
+		CompileOnSave:               p.CompileOnSave,
+		configFileSpecs:             p.configFileSpecs,
+		baseDirectory:               p.baseDirectory,
+		caseSensitivity:             p.caseSensitivity,
+		wildcardDirectories:         p.wildcardDirectories,
+		includeGlobs:                p.includeGlobs,
+		literalFileNamesLen:         literalFileNamesLen,
+		rootFileNamesForDiagnostics: p.rootFileNamesForDiagnostics,
 	}
 	return &parsedCommandLine
 }

@@ -9,8 +9,8 @@ import (
 func TestTryParseSemver(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
-		in	string
-		out	Version
+		in  string
+		out Version
 	}{
 		{"1.2.3-pre.4+build.5", Version{major: 1, minor: 2, patch: 3, prerelease: []string{"pre", "4"}, build: []string{"build", "5"}}},
 		{"1.2.3-pre.4", Version{major: 1, minor: 2, patch: 3, prerelease: []string{"pre", "4"}}},
@@ -31,8 +31,8 @@ func TestTryParseSemver(t *testing.T) {
 func TestVersionString(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
-		in	Version
-		out	string
+		in  Version
+		out string
 	}{
 		{Version{major: 1, minor: 2, patch: 3, prerelease: []string{"pre", "4"}, build: []string{"build", "5"}}, "1.2.3-pre.4+build.5"},
 		{Version{major: 1, minor: 2, patch: 3, prerelease: []string{"pre", "4"}, build: []string{"build"}}, "1.2.3-pre.4+build"},
@@ -53,8 +53,8 @@ func TestVersionString(t *testing.T) {
 func TestVersionCompare(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
-		v1, v2	string
-		want	int
+		v1, v2 string
+		want   int
 	}{
 		// https://semver.org/#spec-item-11
 		// > Precedence is determined by the first difference when comparing each of these

@@ -12,8 +12,8 @@ package pseudochecker
 // extracting the `mergeSymbol` core checker logic into a reusable component.
 
 type PseudoChecker struct {
-	strictNullChecks		bool
-	exactOptionalPropertyTypes	bool
+	strictNullChecks           bool
+	exactOptionalPropertyTypes bool
 }
 
 func NewPseudoChecker(strictNullChecks bool, exactOptionalPropertyTypes bool) *PseudoChecker {

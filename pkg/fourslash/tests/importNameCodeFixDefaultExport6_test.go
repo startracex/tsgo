@@ -17,12 +17,12 @@ a/**/`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyApplyCodeActionFromCompletion(t, new(""), &fourslash.ApplyCodeActionFromCompletionOptions{
-		Name:		"a",
-		Source:		"./a",
-		Description:	"Add import from \"./a\"",
+		Name:        "a",
+		Source:      "./a",
+		Description: "Add import from \"./a\"",
 		NewFileContent: new(`import a from "./a";
 
 a`),
-		UserPreferences:	nil,	/*preferences*/
+		UserPreferences: nil, /*preferences*/
 	})
 }

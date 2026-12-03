@@ -17,8 +17,8 @@ type Named interface {
 // starts with that letter, and lowercase letters to entries whose name contains a
 // word starting with that letter.
 type Index[T Named] struct {
-	entries	[]T
-	index	map[rune][]int
+	entries []T
+	index   map[rune][]int
 }
 
 func (idx *Index[T]) Find(name string, caseSensitive bool) []T {
@@ -136,7 +136,7 @@ func (idx *Index[T]) insertAsWords(value T) {
 			// Name start keyed by uppercase
 			firstRune = unicode.ToUpper(firstRune)
 			idx.index[firstRune] = append(idx.index[firstRune], entryIndex)
-			seenRunes[firstRune] = true	// (Still set seenRunes in case first character is non-alphabetic)
+			seenRunes[firstRune] = true // (Still set seenRunes in case first character is non-alphabetic)
 		} else {
 			// Subsequent word starts keyed by lowercase
 			firstRune = unicode.ToLower(firstRune)
@@ -155,8 +155,8 @@ func (idx *Index[T]) Clone(filter func(T) bool) *Index[T] {
 	}
 
 	newIdx := &Index[T]{
-		entries:	make([]T, 0, len(idx.entries)),
-		index:		make(map[rune][]int, len(idx.index)),
+		entries: make([]T, 0, len(idx.entries)),
+		index:   make(map[rune][]int, len(idx.index)),
 	}
 
 	// Build mapping from old index to new index for filtered entries

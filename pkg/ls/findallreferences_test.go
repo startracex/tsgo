@@ -46,8 +46,8 @@ func TestImplementationsWorklistDoesNotBlowUp(t *testing.T) {
 		content := b.String()
 
 		fs := vfstest.FromMap(map[string]string{
-			"/repro.ts":		content,
-			"/tsconfig.json":	`{ "compilerOptions": {}, "files": ["repro.ts"] }`,
+			"/repro.ts":      content,
+			"/tsconfig.json": `{ "compilerOptions": {}, "files": ["repro.ts"] }`,
 		}, tspath.CaseInsensitive /*caseSensitivity*/)
 		fs = bundled.WrapFS(fs)
 

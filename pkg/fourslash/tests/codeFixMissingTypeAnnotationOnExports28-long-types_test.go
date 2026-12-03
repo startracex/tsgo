@@ -52,7 +52,7 @@ export const sessionLoader = {
 	defer done()
 	f.VerifyCodeFixAvailable(t, []string{"Add return type 'Promise<{\n    PROP_1: {\n        name: boolean;\n    };\n    PROPERTY_2: {\n        name: number;\n    };\n    PROPERTY_3: {\n        name: number;\n    };\n    PROPE...'"})
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Add return type 'Promise<{\n    PROP_1: {\n        name: boolean;\n    };\n    PROPERTY_2: {\n        name: number;\n    };\n    PROPERTY_3: {\n        name: number;\n    };\n    PROPE...'",
+		Description: "Add return type 'Promise<{\n    PROP_1: {\n        name: boolean;\n    };\n    PROPERTY_2: {\n        name: number;\n    };\n    PROPERTY_3: {\n        name: number;\n    };\n    PROPE...'",
 		NewFileContent: `export const sessionLoader = {
     async loadSession(): Promise<{
         PROP_1: {
@@ -113,6 +113,6 @@ export const sessionLoader = {
         };
     },
 };`,
-		Index:	0,
+		Index: 0,
 	})
 }

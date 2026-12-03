@@ -28,16 +28,16 @@ func (l *LanguageService) ProvideDocumentSymbols(ctx context.Context, documentUR
 	projections := append([]*ast.SourceFile{file}, file.SupplementalSourceFiles()...)
 	var symbols []*lsproto.DocumentSymbol
 	var seen collections.Set[struct {
-		name	string
-		kind	lsproto.SymbolKind
-		rng	lsproto.Range
+		name string
+		kind lsproto.SymbolKind
+		rng  lsproto.Range
 	}]
 	for _, projection := range projections {
 		for _, symbol := range l.getDocumentSymbolsForChildren(ctx, projection.AsNode(), projection) {
 			key := struct {
-				name	string
-				kind	lsproto.SymbolKind
-				rng	lsproto.Range
+				name string
+				kind lsproto.SymbolKind
+				rng  lsproto.Range
 			}{symbol.Name, symbol.Kind, symbol.Range}
 			if seen.AddIfAbsent(key) {
 				symbols = append(symbols, symbol)
@@ -70,15 +70,15 @@ func flattenDocumentSymbols(docSymbols []*lsproto.DocumentSymbol, documentURI ls
 	flatten = func(symbols []*lsproto.DocumentSymbol, containerName *string) {
 		for _, symbol := range symbols {
 			info := lsproto.SymbolInformation{
-				Name:	symbol.Name,
-				Kind:	symbol.Kind,
+				Name: symbol.Name,
+				Kind: symbol.Kind,
 				Location: lsproto.Location{
-					Uri:	documentURI,
-					Range:	symbol.Range,
+					Uri:   documentURI,
+					Range: symbol.Range,
 				},
-				ContainerName:	containerName,
-				Tags:		symbol.Tags,
-				Deprecated:	symbol.Deprecated,
+				ContainerName: containerName,
+				Tags:          symbol.Tags,
+				Deprecated:    symbol.Deprecated,
 			}
 			result = append(result, info)
 
@@ -241,10 +241,10 @@ func (l *LanguageService) getDocumentSymbolsForChildren(ctx context.Context, nod
 					// `A.b` or `A.prototype.b`
 					if ast.IsPropertyAccessExpression(target) {
 						propertyName = target.AsPropertyAccessExpression().Name()
-					} else {	// `A["b"]` or `A.prototype["b"]`
+					} else { // `A["b"]` or `A.prototype["b"]`
 						propertyName = target.AsElementAccessExpression().ArgumentExpression
 					}
-				} else {	// `Object.defineProperty(A, "b", {...})`
+				} else { // `Object.defineProperty(A, "b", {...})`
 					args := node.Arguments()
 					targetFunction = args[0]
 					target = args[1]
@@ -542,9 +542,9 @@ func getModuleName(node *ast.Node) string {
 }
 
 type DeclarationInfo struct {
-	name		string
-	declaration	*ast.Node
-	matchScore	int
+	name        string
+	declaration *ast.Node
+	matchScore  int
 }
 
 func ProvideWorkspaceSymbols(

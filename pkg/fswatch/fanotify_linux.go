@@ -112,71 +112,71 @@ import (
 // ---------------------------------------------------------------------------
 
 const (
-	fanotifyInitFlags	uint	= unix.FAN_CLASS_NOTIF | unix.FAN_CLOEXEC | unix.FAN_NONBLOCK |
+	fanotifyInitFlags uint = unix.FAN_CLASS_NOTIF | unix.FAN_CLOEXEC | unix.FAN_NONBLOCK |
 		unix.FAN_REPORT_FID | unix.FAN_REPORT_DFID_NAME
 
-	fanotifyMarkMaskBase	uint64	= unix.FAN_CREATE | unix.FAN_DELETE | unix.FAN_MODIFY |
+	fanotifyMarkMaskBase uint64 = unix.FAN_CREATE | unix.FAN_DELETE | unix.FAN_MODIFY |
 		unix.FAN_DELETE_SELF | unix.FAN_MOVE_SELF |
 		unix.FAN_ONDIR | unix.FAN_EVENT_ON_CHILD
 
 	// Used when FAN_RENAME is available (Linux 5.17+).
-	fanotifyMarkMaskRename	uint64	= fanotifyMarkMaskBase | unix.FAN_RENAME
+	fanotifyMarkMaskRename uint64 = fanotifyMarkMaskBase | unix.FAN_RENAME
 
 	// Fallback when FAN_RENAME is not available.
-	fanotifyMarkMaskMovedFromTo	uint64	= fanotifyMarkMaskBase | unix.FAN_MOVED_FROM | unix.FAN_MOVED_TO
+	fanotifyMarkMaskMovedFromTo uint64 = fanotifyMarkMaskBase | unix.FAN_MOVED_FROM | unix.FAN_MOVED_TO
 
-	fanotifyMarkAddFlags	uint	= unix.FAN_MARK_ADD | unix.FAN_MARK_ONLYDIR | unix.FAN_MARK_DONT_FOLLOW
+	fanotifyMarkAddFlags uint = unix.FAN_MARK_ADD | unix.FAN_MARK_ONLYDIR | unix.FAN_MARK_DONT_FOLLOW
 
-	fanotifyBufferSize	= 8192
+	fanotifyBufferSize = 8192
 )
 
 // fanotifyHandleKey uniquely identifies a filesystem object by its fsid and
 // file handle. Used as a map key for watch dispatch.
 type fanotifyHandleKey struct {
-	fsid		[2]int32
-	handleType	int32
-	handle		string	// raw handle bytes as string for map comparability
+	fsid       [2]int32
+	handleType int32
+	handle     string // raw handle bytes as string for map comparability
 }
 
 func makeFanotifyHandleKey(fsid [2]int32, handleType int32, handleBytes []byte) fanotifyHandleKey {
 	return fanotifyHandleKey{
-		fsid:		fsid,
-		handleType:	handleType,
-		handle:		string(handleBytes),
+		fsid:       fsid,
+		handleType: handleType,
+		handle:     string(handleBytes),
 	}
 }
 
 // fanotifySubscription mirrors inotifySubscription for the fanotify backend.
 type fanotifySubscription struct {
-	path		string
-	watchPath	string
-	dirWatch	*dirWatch
-	key		fanotifyHandleKey
+	path      string
+	watchPath string
+	dirWatch  *dirWatch
+	key       fanotifyHandleKey
 }
 
 // fanotifyDfidName holds parsed directory FID + name from an info record.
 type fanotifyDfidName struct {
-	key	fanotifyHandleKey
-	name	string	// child entry name, or "" for self-events on directories
+	key  fanotifyHandleKey
+	name string // child entry name, or "" for self-events on directories
 }
 
 // fanotifyBackend is the fanotify-based watcher backend for Linux.
 type fanotifyBackend struct {
 	watcherBase
 
-	pipeFDs		[2]int
-	pipeWriteFD	atomic.Int32
-	fanotifyFD	int
-	markMask	uint64	// fanotifyMarkMaskRename or fanotifyMarkMaskMovedFromTo; 0 until first subscribe
-	noRename	bool	// when true, skip FAN_RENAME probe (for testing fallback path)
+	pipeFDs     [2]int
+	pipeWriteFD atomic.Int32
+	fanotifyFD  int
+	markMask    uint64 // fanotifyMarkMaskRename or fanotifyMarkMaskMovedFromTo; 0 until first subscribe
+	noRename    bool   // when true, skip FAN_RENAME probe (for testing fallback path)
 
-	subscriptions	map[fanotifyHandleKey][]*fanotifySubscription
-	endedSignal	chan struct{}
+	subscriptions map[fanotifyHandleKey][]*fanotifySubscription
+	endedSignal   chan struct{}
 
 	// Persistent buffers reused across handleEvents calls. Only accessed
 	// from the start goroutine, so no synchronization needed.
-	readBuf		[]byte
-	watchersTouched	map[*dirWatch]struct{}
+	readBuf         []byte
+	watchersTouched map[*dirWatch]struct{}
 }
 
 func init() {
@@ -205,13 +205,13 @@ func fanotifyAvailable() bool {
 // exercise the fallback path on kernels that natively support FAN_RENAME.
 func newFanotifyBackend(noRename bool) *fanotifyBackend {
 	b := &fanotifyBackend{
-		pipeFDs:		[2]int{-1, -1},
-		fanotifyFD:		-1,
-		noRename:		noRename,
-		subscriptions:		map[fanotifyHandleKey][]*fanotifySubscription{},
-		endedSignal:		make(chan struct{}),
-		readBuf:		make([]byte, fanotifyBufferSize),
-		watchersTouched:	make(map[*dirWatch]struct{}),
+		pipeFDs:         [2]int{-1, -1},
+		fanotifyFD:      -1,
+		noRename:        noRename,
+		subscriptions:   map[fanotifyHandleKey][]*fanotifySubscription{},
+		endedSignal:     make(chan struct{}),
+		readBuf:         make([]byte, fanotifyBufferSize),
+		watchersTouched: make(map[*dirWatch]struct{}),
 	}
 	b.pipeWriteFD.Store(-1)
 	b.watcherBase.init(b)
@@ -323,8 +323,8 @@ func (b *fanotifyBackend) subscribe(w *dirWatch) error {
 	if !w.recursive {
 		if err := b.markDir(w, w.dir, w.physicalDir); err != nil {
 			return &dirWatchError{
-				err:		fmt.Errorf("fanotify_mark on '%s' failed: %w", w.dir, err),
-				dirWatch:	w,
+				err:      fmt.Errorf("fanotify_mark on '%s' failed: %w", w.dir, err),
+				dirWatch: w,
 			}
 		}
 		return nil
@@ -336,8 +336,8 @@ func (b *fanotifyBackend) subscribe(w *dirWatch) error {
 		path := w.displayPath(watchPath)
 		if err := b.markDir(w, path, watchPath); err != nil {
 			return &dirWatchError{
-				err:		fmt.Errorf("fanotify_mark on '%s' failed: %w", path, err),
-				dirWatch:	w,
+				err:      fmt.Errorf("fanotify_mark on '%s' failed: %w", path, err),
+				dirWatch: w,
 			}
 		}
 		return nil
@@ -603,10 +603,10 @@ func (b *fanotifyBackend) handleSubscription(mask uint64, dfid *fanotifyDfidName
 // and an optional second record (NEW_DFID_NAME, for FAN_RENAME events).
 func parseFanotifyDfidNames(data []byte) (primary *fanotifyDfidName, rename *fanotifyDfidName) {
 	const (
-		infoHdrSize	= 4	// fanotify_event_info_header
-		fsidSize	= 8	// __kernel_fsid_t
-		fhHdrSize	= 8	// file_handle header (handle_bytes + handle_type)
-		minBodySize	= fsidSize + fhHdrSize
+		infoHdrSize = 4 // fanotify_event_info_header
+		fsidSize    = 8 // __kernel_fsid_t
+		fhHdrSize   = 8 // file_handle header (handle_bytes + handle_type)
+		minBodySize = fsidSize + fhHdrSize
 	)
 	for offset := 0; offset+infoHdrSize <= len(data); {
 		infoType := data[offset]
@@ -650,10 +650,10 @@ func parseFanotifyDfidNames(data []byte) (primary *fanotifyDfidName, rename *fan
 // parseFanotifyFidRecord parses a single fanotify_event_info_fid record.
 func parseFanotifyFidRecord(data []byte, hasName bool) *fanotifyDfidName {
 	const (
-		infoHdrSize	= 4
-		fsidSize	= 8
-		fhHdrSize	= 8
-		minSize		= infoHdrSize + fsidSize + fhHdrSize
+		infoHdrSize = 4
+		fsidSize    = 8
+		fhHdrSize   = 8
+		minSize     = infoHdrSize + fsidSize + fhHdrSize
 	)
 	if len(data) < minSize {
 		return nil

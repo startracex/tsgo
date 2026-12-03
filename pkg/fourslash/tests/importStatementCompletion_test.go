@@ -27,26 +27,26 @@ import * as u from "./a";
 	preferences.IncludeCompletionsForImportStatements = core.TSTrue
 	f.VerifyCompletions(t, "a", &fourslash.CompletionsExpectedList{
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"I",
-					InsertText:	new(`import { I } from "./a";`),
+					Label:      "I",
+					InsertText: new(`import { I } from "./a";`),
 					Data: &lsproto.CompletionItemData{
 						AutoImport: &lsproto.AutoImportFix{ModuleSpecifier: "./a"},
 					},
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	`import { I } from "./a";`,
-							Range:		f.Ranges()[0].LSRange,
+							NewText: `import { I } from "./a";`,
+							Range:   f.Ranges()[0].LSRange,
 						},
 					},
 				},
 			},
 		},
-		UserPreferences:	&preferences,
+		UserPreferences: &preferences,
 	})
 }

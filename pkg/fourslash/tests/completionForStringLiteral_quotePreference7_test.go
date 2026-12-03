@@ -24,25 +24,25 @@ foo[|./**/|]`
 	defer done()
 	f.GoToFile(t, "/b.ts")
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"#",
-					InsertText:	new("['#']"),
+					Label:      "#",
+					InsertText: new("['#']"),
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"['#']",
-							Range:		f.Ranges()[0].LSRange,
+							NewText: "['#']",
+							Range:   f.Ranges()[0].LSRange,
 						},
 					},
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{QuotePreference: lsutil.QuotePreference("auto")},
+		UserPreferences: &lsutil.UserPreferences{QuotePreference: lsutil.QuotePreference("auto")},
 	})
 }

@@ -19,7 +19,7 @@ const a: A = new A();`
 	defer done()
 	f.GoToFile(t, "index.ts")
 	f.VerifyCodeFixAll(t, fourslash.VerifyCodeFixAllOptions{
-		FixID:	"fixMissingImport",
+		FixID: "fixMissingImport",
 		NewFileContent: `import { A } from "./types";
 
 const a: A = new A();`,

@@ -18,19 +18,19 @@ import (
 )
 
 type View struct {
-	registry		*Registry
-	importingFile		*ast.SourceFile
-	importingFilePath	tspath.PathKey
-	program			*compiler.Program
-	checker			*checker.Checker
-	preferences		modulespecifiers.UserPreferences
-	projectID		ProjectID
+	registry          *Registry
+	importingFile     *ast.SourceFile
+	importingFilePath tspath.PathKey
+	program           *compiler.Program
+	checker           *checker.Checker
+	preferences       modulespecifiers.UserPreferences
+	projectID         ProjectID
 
-	allowedEndings				[]modulespecifiers.ModuleSpecifierEnding
-	conditions				*collections.Set[string]
-	shouldUseUriStyleNodeCoreModules	core.Tristate
-	existingImports				*collections.MultiMap[ModuleID, existingImport]
-	shouldUseRequireForFixes		*bool
+	allowedEndings                   []modulespecifiers.ModuleSpecifierEnding
+	conditions                       *collections.Set[string]
+	shouldUseUriStyleNodeCoreModules core.Tristate
+	existingImports                  *collections.MultiMap[ModuleID, existingImport]
+	shouldUseRequireForFixes         *bool
 }
 
 func NewView(registry *Registry, importingFile *ast.SourceFile, projectID ProjectID, program *compiler.Program, typeChecker *checker.Checker, preferences modulespecifiers.UserPreferences) *View {
@@ -39,18 +39,18 @@ func NewView(registry *Registry, importingFile *ast.SourceFile, projectID Projec
 		importingFilePath = canonical.PathKey()
 	}
 	return &View{
-		registry:		registry,
-		importingFile:		importingFile,
-		importingFilePath:	importingFilePath,
-		program:		program,
-		checker:		typeChecker,
-		projectID:		projectID,
-		preferences:		preferences,
+		registry:          registry,
+		importingFile:     importingFile,
+		importingFilePath: importingFilePath,
+		program:           program,
+		checker:           typeChecker,
+		projectID:         projectID,
+		preferences:       preferences,
 		conditions: collections.NewSetFromItems(
 			module.GetConditions(program.Options(),
 				program.GetDefaultResolutionModeForFile(importingFile))...,
 		),
-		shouldUseUriStyleNodeCoreModules:	lsutil.ShouldUseUriStyleNodeCoreModules(importingFile, program),
+		shouldUseUriStyleNodeCoreModules: lsutil.ShouldUseUriStyleNodeCoreModules(importingFile, program),
 	}
 }
 
@@ -72,7 +72,7 @@ func (v *View) getAllowedEndings() []modulespecifiers.ModuleSpecifierEnding {
 type QueryKind int
 
 const (
-	QueryKindWordPrefix	QueryKind	= iota
+	QueryKindWordPrefix QueryKind = iota
 	QueryKindExactMatch
 	QueryKindCaseInsensitiveMatch
 )
@@ -172,17 +172,17 @@ func (v *View) search(searchFn func(*RegistryBucket) []*Export) []*Export {
 }
 
 type FixAndExport struct {
-	Fix	*Fix
-	Export	*Export
+	Fix    *Fix
+	Export *Export
 }
 
 func (v *View) GetCompletions(prefix string, position lsproto.Position, forJSX bool, isTypeOnlyLocation bool) []*FixAndExport {
 	results := v.Search(prefix, QueryKindWordPrefix)
 
 	type exportGroupKey struct {
-		target				ExportID
-		name				string
-		ambientModuleOrPackageName	string
+		target                     ExportID
+		name                       string
+		ambientModuleOrPackageName string
 	}
 	grouped := make(map[exportGroupKey][]*Export, len(results))
 outer:
@@ -199,9 +199,9 @@ outer:
 			target = e.Target
 		}
 		key := exportGroupKey{
-			target:				target,
-			name:				name,
-			ambientModuleOrPackageName:	core.FirstNonZero(e.AmbientModuleName(), e.PackageName),
+			target:                     target,
+			name:                       name,
+			ambientModuleOrPackageName: core.FirstNonZero(e.AmbientModuleName(), e.PackageName),
 		}
 		if e.PackageName == "@types/node" || e.Path.ContainsLowercaseDirectorySequence("/node_modules/@types/node/") {
 			if _, ok := core.UnprefixedNodeCoreModules[key.ambientModuleOrPackageName]; ok {
@@ -214,18 +214,18 @@ outer:
 			for i, ex := range existing {
 				if e.ExportID == ex.ExportID {
 					grouped[key] = slices.Replace(existing, i, i+1, &Export{
-						ExportID:			e.ExportID,
-						ModuleFileName:			e.ModuleFileName,
-						UnresolvedModuleSpecifier:	e.UnresolvedModuleSpecifier,
-						PackageName:			e.PackageName,
-						IsTypeOnly:			e.IsTypeOnly || ex.IsTypeOnly,
-						Syntax:				min(e.Syntax, ex.Syntax),
-						Flags:				e.Flags | ex.Flags,
-						ScriptElementKind:		min(e.ScriptElementKind, ex.ScriptElementKind),
-						ScriptElementKindModifiers:	e.ScriptElementKindModifiers | ex.ScriptElementKindModifiers,
-						localName:			e.localName,
-						Target:				e.Target,
-						Path:				e.Path,
+						ExportID:                   e.ExportID,
+						ModuleFileName:             e.ModuleFileName,
+						UnresolvedModuleSpecifier:  e.UnresolvedModuleSpecifier,
+						PackageName:                e.PackageName,
+						IsTypeOnly:                 e.IsTypeOnly || ex.IsTypeOnly,
+						Syntax:                     min(e.Syntax, ex.Syntax),
+						Flags:                      e.Flags | ex.Flags,
+						ScriptElementKind:          min(e.ScriptElementKind, ex.ScriptElementKind),
+						ScriptElementKindModifiers: e.ScriptElementKindModifiers | ex.ScriptElementKindModifiers,
+						localName:                  e.localName,
+						Target:                     e.Target,
+						Path:                       e.Path,
 					})
 					continue outer
 				}
@@ -244,8 +244,8 @@ outer:
 		for _, e := range exps {
 			for _, fix := range v.GetFixes(e, forJSX, isTypeOnlyLocation, &position) {
 				fixesForGroup = append(fixesForGroup, &FixAndExport{
-					Fix:	fix,
-					Export:	e,
+					Fix:    fix,
+					Export: e,
 				})
 			}
 		}

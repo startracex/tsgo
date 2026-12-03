@@ -62,112 +62,112 @@ var _ vfs.FS = &FSMock{}
 //	}
 type FSMock struct {
 	// AppendFileFunc mocks the AppendFile method.
-	AppendFileFunc	func(path tspath.RootedFilePath, data string) error
+	AppendFileFunc func(path tspath.RootedFilePath, data string) error
 
 	// CaseSensitivityFunc mocks the CaseSensitivity method.
-	CaseSensitivityFunc	func() tspath.CaseSensitivity
+	CaseSensitivityFunc func() tspath.CaseSensitivity
 
 	// ChtimesFunc mocks the Chtimes method.
-	ChtimesFunc	func(path tspath.RootedPath, aTime time.Time, mTime time.Time) error
+	ChtimesFunc func(path tspath.RootedPath, aTime time.Time, mTime time.Time) error
 
 	// DirectoryExistsFunc mocks the DirectoryExists method.
-	DirectoryExistsFunc	func(path tspath.RootedDirectoryPath) bool
+	DirectoryExistsFunc func(path tspath.RootedDirectoryPath) bool
 
 	// FileExistsFunc mocks the FileExists method.
-	FileExistsFunc	func(path tspath.RootedFilePath) bool
+	FileExistsFunc func(path tspath.RootedFilePath) bool
 
 	// GetAccessibleEntriesFunc mocks the GetAccessibleEntries method.
-	GetAccessibleEntriesFunc	func(path tspath.RootedDirectoryPath) vfs.Entries
+	GetAccessibleEntriesFunc func(path tspath.RootedDirectoryPath) vfs.Entries
 
 	// ReadFileFunc mocks the ReadFile method.
-	ReadFileFunc	func(path tspath.RootedFilePath) (string, bool)
+	ReadFileFunc func(path tspath.RootedFilePath) (string, bool)
 
 	// RealpathFunc mocks the Realpath method.
-	RealpathFunc	func(path tspath.RootedPath) tspath.RootedPath
+	RealpathFunc func(path tspath.RootedPath) tspath.RootedPath
 
 	// RemoveFunc mocks the Remove method.
-	RemoveFunc	func(path tspath.RootedPath) error
+	RemoveFunc func(path tspath.RootedPath) error
 
 	// StatFunc mocks the Stat method.
-	StatFunc	func(path tspath.RootedPath) vfs.FileInfo
+	StatFunc func(path tspath.RootedPath) vfs.FileInfo
 
 	// WriteFileFunc mocks the WriteFile method.
-	WriteFileFunc	func(path tspath.RootedFilePath, data string) error
+	WriteFileFunc func(path tspath.RootedFilePath, data string) error
 
 	// calls tracks calls to the methods.
-	calls	struct {
+	calls struct {
 		// AppendFile holds details about calls to the AppendFile method.
-		AppendFile	[]struct {
+		AppendFile []struct {
 			// Path is the path argument value.
-			Path	tspath.RootedFilePath
+			Path tspath.RootedFilePath
 			// Data is the data argument value.
-			Data	string
+			Data string
 		}
 		// CaseSensitivity holds details about calls to the CaseSensitivity method.
-		CaseSensitivity	[]struct{}
+		CaseSensitivity []struct{}
 		// Chtimes holds details about calls to the Chtimes method.
-		Chtimes	[]struct {
+		Chtimes []struct {
 			// Path is the path argument value.
-			Path	tspath.RootedPath
+			Path tspath.RootedPath
 			// ATime is the aTime argument value.
-			ATime	time.Time
+			ATime time.Time
 			// MTime is the mTime argument value.
-			MTime	time.Time
+			MTime time.Time
 		}
 		// DirectoryExists holds details about calls to the DirectoryExists method.
-		DirectoryExists	[]struct {
+		DirectoryExists []struct {
 			// Path is the path argument value.
 			Path tspath.RootedDirectoryPath
 		}
 		// FileExists holds details about calls to the FileExists method.
-		FileExists	[]struct {
+		FileExists []struct {
 			// Path is the path argument value.
 			Path tspath.RootedFilePath
 		}
 		// GetAccessibleEntries holds details about calls to the GetAccessibleEntries method.
-		GetAccessibleEntries	[]struct {
+		GetAccessibleEntries []struct {
 			// Path is the path argument value.
 			Path tspath.RootedDirectoryPath
 		}
 		// ReadFile holds details about calls to the ReadFile method.
-		ReadFile	[]struct {
+		ReadFile []struct {
 			// Path is the path argument value.
 			Path tspath.RootedFilePath
 		}
 		// Realpath holds details about calls to the Realpath method.
-		Realpath	[]struct {
+		Realpath []struct {
 			// Path is the path argument value.
 			Path tspath.RootedPath
 		}
 		// Remove holds details about calls to the Remove method.
-		Remove	[]struct {
+		Remove []struct {
 			// Path is the path argument value.
 			Path tspath.RootedPath
 		}
 		// Stat holds details about calls to the Stat method.
-		Stat	[]struct {
+		Stat []struct {
 			// Path is the path argument value.
 			Path tspath.RootedPath
 		}
 		// WriteFile holds details about calls to the WriteFile method.
-		WriteFile	[]struct {
+		WriteFile []struct {
 			// Path is the path argument value.
-			Path	tspath.RootedFilePath
+			Path tspath.RootedFilePath
 			// Data is the data argument value.
-			Data	string
+			Data string
 		}
 	}
-	lockAppendFile			sync.RWMutex
-	lockCaseSensitivity		sync.RWMutex
-	lockChtimes			sync.RWMutex
-	lockDirectoryExists		sync.RWMutex
-	lockFileExists			sync.RWMutex
-	lockGetAccessibleEntries	sync.RWMutex
-	lockReadFile			sync.RWMutex
-	lockRealpath			sync.RWMutex
-	lockRemove			sync.RWMutex
-	lockStat			sync.RWMutex
-	lockWriteFile			sync.RWMutex
+	lockAppendFile           sync.RWMutex
+	lockCaseSensitivity      sync.RWMutex
+	lockChtimes              sync.RWMutex
+	lockDirectoryExists      sync.RWMutex
+	lockFileExists           sync.RWMutex
+	lockGetAccessibleEntries sync.RWMutex
+	lockReadFile             sync.RWMutex
+	lockRealpath             sync.RWMutex
+	lockRemove               sync.RWMutex
+	lockStat                 sync.RWMutex
+	lockWriteFile            sync.RWMutex
 }
 
 // AppendFile calls AppendFileFunc.
@@ -176,11 +176,11 @@ func (mock *FSMock) AppendFile(path tspath.RootedFilePath, data string) error {
 		panic("FSMock.AppendFileFunc: method is nil but FS.AppendFile was just called")
 	}
 	callInfo := struct {
-		Path	tspath.RootedFilePath
-		Data	string
+		Path tspath.RootedFilePath
+		Data string
 	}{
-		Path:	path,
-		Data:	data,
+		Path: path,
+		Data: data,
 	}
 	mock.lockAppendFile.Lock()
 	mock.calls.AppendFile = append(mock.calls.AppendFile, callInfo)
@@ -193,12 +193,12 @@ func (mock *FSMock) AppendFile(path tspath.RootedFilePath, data string) error {
 //
 //	len(mockedFS.AppendFileCalls())
 func (mock *FSMock) AppendFileCalls() []struct {
-	Path	tspath.RootedFilePath
-	Data	string
+	Path tspath.RootedFilePath
+	Data string
 } {
 	var calls []struct {
-		Path	tspath.RootedFilePath
-		Data	string
+		Path tspath.RootedFilePath
+		Data string
 	}
 	mock.lockAppendFile.RLock()
 	calls = mock.calls.AppendFile
@@ -236,13 +236,13 @@ func (mock *FSMock) Chtimes(path tspath.RootedPath, aTime time.Time, mTime time.
 		panic("FSMock.ChtimesFunc: method is nil but FS.Chtimes was just called")
 	}
 	callInfo := struct {
-		Path	tspath.RootedPath
-		ATime	time.Time
-		MTime	time.Time
+		Path  tspath.RootedPath
+		ATime time.Time
+		MTime time.Time
 	}{
-		Path:	path,
-		ATime:	aTime,
-		MTime:	mTime,
+		Path:  path,
+		ATime: aTime,
+		MTime: mTime,
 	}
 	mock.lockChtimes.Lock()
 	mock.calls.Chtimes = append(mock.calls.Chtimes, callInfo)
@@ -255,14 +255,14 @@ func (mock *FSMock) Chtimes(path tspath.RootedPath, aTime time.Time, mTime time.
 //
 //	len(mockedFS.ChtimesCalls())
 func (mock *FSMock) ChtimesCalls() []struct {
-	Path	tspath.RootedPath
-	ATime	time.Time
-	MTime	time.Time
+	Path  tspath.RootedPath
+	ATime time.Time
+	MTime time.Time
 } {
 	var calls []struct {
-		Path	tspath.RootedPath
-		ATime	time.Time
-		MTime	time.Time
+		Path  tspath.RootedPath
+		ATime time.Time
+		MTime time.Time
 	}
 	mock.lockChtimes.RLock()
 	calls = mock.calls.Chtimes
@@ -500,11 +500,11 @@ func (mock *FSMock) WriteFile(path tspath.RootedFilePath, data string) error {
 		panic("FSMock.WriteFileFunc: method is nil but FS.WriteFile was just called")
 	}
 	callInfo := struct {
-		Path	tspath.RootedFilePath
-		Data	string
+		Path tspath.RootedFilePath
+		Data string
 	}{
-		Path:	path,
-		Data:	data,
+		Path: path,
+		Data: data,
 	}
 	mock.lockWriteFile.Lock()
 	mock.calls.WriteFile = append(mock.calls.WriteFile, callInfo)
@@ -517,12 +517,12 @@ func (mock *FSMock) WriteFile(path tspath.RootedFilePath, data string) error {
 //
 //	len(mockedFS.WriteFileCalls())
 func (mock *FSMock) WriteFileCalls() []struct {
-	Path	tspath.RootedFilePath
-	Data	string
+	Path tspath.RootedFilePath
+	Data string
 } {
 	var calls []struct {
-		Path	tspath.RootedFilePath
-		Data	string
+		Path tspath.RootedFilePath
+		Data string
 	}
 	mock.lockWriteFile.RLock()
 	calls = mock.calls.WriteFile

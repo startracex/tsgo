@@ -10,8 +10,8 @@ import (
 )
 
 type prefetchedDirectory struct {
-	realPath	tspath.RootedDirectoryPath
-	entries		vfs.Entries
+	realPath tspath.RootedDirectoryPath
+	entries  vfs.Entries
 }
 
 // prefetchDirectories reads the directories that globVisitor.visit is expected
@@ -39,12 +39,12 @@ func prefetchDirectories(
 	maxWorkers int,
 ) map[tspath.RootedDirectoryPath]prefetchedDirectory {
 	p := &directoryPrefetcher{
-		host:			host,
-		directoryMatcher:	directoryMatcher,
-		caseSensitivity:	caseSensitivity,
-		wg:			core.NewWorkGroup(maxWorkers),
-		scheduled:		make(map[tspath.RootedDirectoryPath]struct{}, len(basePaths)),
-		results:		make(map[tspath.RootedDirectoryPath]prefetchedDirectory),
+		host:             host,
+		directoryMatcher: directoryMatcher,
+		caseSensitivity:  caseSensitivity,
+		wg:               core.NewWorkGroup(maxWorkers),
+		scheduled:        make(map[tspath.RootedDirectoryPath]struct{}, len(basePaths)),
+		results:          make(map[tspath.RootedDirectoryPath]prefetchedDirectory),
 	}
 	items := make([]prefetchItem, 0, len(basePaths))
 	for _, basePath := range basePaths {
@@ -65,23 +65,23 @@ func prefetchDirectories(
 }
 
 type prefetchItem struct {
-	path	tspath.RootedDirectoryPath
+	path tspath.RootedDirectoryPath
 	// realPath is empty when it must be resolved with the host.
-	realPath	tspath.RootedDirectoryPath
-	depth		int
+	realPath tspath.RootedDirectoryPath
+	depth    int
 }
 
 type directoryPrefetcher struct {
-	host			vfs.FS
-	directoryMatcher	*globMatcher
-	caseSensitivity		tspath.CaseSensitivity
-	wg			core.WorkGroup
+	host             vfs.FS
+	directoryMatcher *globMatcher
+	caseSensitivity  tspath.CaseSensitivity
+	wg               core.WorkGroup
 
-	mu		sync.Mutex
-	scheduled	map[tspath.RootedDirectoryPath]struct{}
-	panicked	bool
-	panicValue	any
-	results		map[tspath.RootedDirectoryPath]prefetchedDirectory
+	mu         sync.Mutex
+	scheduled  map[tspath.RootedDirectoryPath]struct{}
+	panicked   bool
+	panicValue any
+	results    map[tspath.RootedDirectoryPath]prefetchedDirectory
 }
 
 func (p *directoryPrefetcher) queue(item prefetchItem) {

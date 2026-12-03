@@ -40,10 +40,10 @@ declare namespace JSX {
 	}), content)
 	defer done()
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
@@ -69,22 +69,22 @@ declare namespace JSX {
 					Label: "prop_g",
 				},
 				&lsproto.CompletionItem{
-					Label:		"prop_h?",
-					TextEdit:	InsertReplaceTextEdit("prop_h", f.Ranges()[0].LSRange),
-					FilterText:	new("prop_h"),
-					SortText:	new(string(ls.SortTextOptionalMember)),
+					Label:      "prop_h?",
+					TextEdit:   InsertReplaceTextEdit("prop_h", f.Ranges()[0].LSRange),
+					FilterText: new("prop_h"),
+					SortText:   new(string(ls.SortTextOptionalMember)),
 				},
 				&lsproto.CompletionItem{
-					Label:		"prop_i?",
-					TextEdit:	InsertReplaceTextEdit("prop_i", f.Ranges()[0].LSRange),
-					FilterText:	new("prop_i"),
-					SortText:	new(string(ls.SortTextOptionalMember)),
+					Label:      "prop_i?",
+					TextEdit:   InsertReplaceTextEdit("prop_i", f.Ranges()[0].LSRange),
+					FilterText: new("prop_i"),
+					SortText:   new(string(ls.SortTextOptionalMember)),
 				},
 				&lsproto.CompletionItem{
-					Label:		"prop_j?",
-					TextEdit:	InsertReplaceTextEdit("prop_j", f.Ranges()[0].LSRange),
-					FilterText:	new("prop_j"),
-					SortText:	new(string(ls.SortTextOptionalMember)),
+					Label:      "prop_j?",
+					TextEdit:   InsertReplaceTextEdit("prop_j", f.Ranges()[0].LSRange),
+					FilterText: new("prop_j"),
+					SortText:   new(string(ls.SortTextOptionalMember)),
 				},
 			},
 		},

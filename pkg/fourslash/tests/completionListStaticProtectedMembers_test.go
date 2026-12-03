@@ -40,79 +40,79 @@ class C1 extends Base {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, []string{"1", "2"}, &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"privateMethod",
-					SortText:	new(string(ls.SortTextLocalDeclarationPriority)),
+					Label:    "privateMethod",
+					SortText: new(string(ls.SortTextLocalDeclarationPriority)),
 				},
 				&lsproto.CompletionItem{
-					Label:		"privateProperty",
-					SortText:	new(string(ls.SortTextLocalDeclarationPriority)),
+					Label:    "privateProperty",
+					SortText: new(string(ls.SortTextLocalDeclarationPriority)),
 				},
 				&lsproto.CompletionItem{
-					Label:		"protectedMethod",
-					SortText:	new(string(ls.SortTextLocalDeclarationPriority)),
+					Label:    "protectedMethod",
+					SortText: new(string(ls.SortTextLocalDeclarationPriority)),
 				},
 				&lsproto.CompletionItem{
-					Label:		"protectedProperty",
-					SortText:	new(string(ls.SortTextLocalDeclarationPriority)),
+					Label:    "protectedProperty",
+					SortText: new(string(ls.SortTextLocalDeclarationPriority)),
 				},
 				&lsproto.CompletionItem{
-					Label:		"publicMethod",
-					SortText:	new(string(ls.SortTextLocalDeclarationPriority)),
+					Label:    "publicMethod",
+					SortText: new(string(ls.SortTextLocalDeclarationPriority)),
 				},
 				&lsproto.CompletionItem{
-					Label:		"publicProperty",
-					SortText:	new(string(ls.SortTextLocalDeclarationPriority)),
+					Label:    "publicProperty",
+					SortText: new(string(ls.SortTextLocalDeclarationPriority)),
 				},
 				&lsproto.CompletionItem{
-					Label:		"protectedOverriddenMethod",
-					SortText:	new(string(ls.SortTextLocalDeclarationPriority)),
+					Label:    "protectedOverriddenMethod",
+					SortText: new(string(ls.SortTextLocalDeclarationPriority)),
 				},
 				&lsproto.CompletionItem{
-					Label:		"protectedOverriddenProperty",
-					SortText:	new(string(ls.SortTextLocalDeclarationPriority)),
+					Label:    "protectedOverriddenProperty",
+					SortText: new(string(ls.SortTextLocalDeclarationPriority)),
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, "3", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"privateMethod",
-					SortText:	new(string(ls.SortTextLocalDeclarationPriority)),
+					Label:    "privateMethod",
+					SortText: new(string(ls.SortTextLocalDeclarationPriority)),
 				},
 				&lsproto.CompletionItem{
-					Label:		"privateProperty",
-					SortText:	new(string(ls.SortTextLocalDeclarationPriority)),
+					Label:    "privateProperty",
+					SortText: new(string(ls.SortTextLocalDeclarationPriority)),
 				},
 				&lsproto.CompletionItem{
-					Label:		"protectedMethod",
-					SortText:	new(string(ls.SortTextLocalDeclarationPriority)),
+					Label:    "protectedMethod",
+					SortText: new(string(ls.SortTextLocalDeclarationPriority)),
 				},
 				&lsproto.CompletionItem{
-					Label:		"protectedProperty",
-					SortText:	new(string(ls.SortTextLocalDeclarationPriority)),
+					Label:    "protectedProperty",
+					SortText: new(string(ls.SortTextLocalDeclarationPriority)),
 				},
 				&lsproto.CompletionItem{
-					Label:		"publicMethod",
-					SortText:	new(string(ls.SortTextLocalDeclarationPriority)),
+					Label:    "publicMethod",
+					SortText: new(string(ls.SortTextLocalDeclarationPriority)),
 				},
 				&lsproto.CompletionItem{
-					Label:		"publicProperty",
-					SortText:	new(string(ls.SortTextLocalDeclarationPriority)),
+					Label:    "publicProperty",
+					SortText: new(string(ls.SortTextLocalDeclarationPriority)),
 				},
 			},
 			Excludes: []string{

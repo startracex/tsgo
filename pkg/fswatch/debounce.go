@@ -6,13 +6,13 @@ import (
 )
 
 const (
-	defaultMinWaitTime	= 50 * time.Millisecond
-	defaultMaxWaitTime	= 500 * time.Millisecond
+	defaultMinWaitTime = 50 * time.Millisecond
+	defaultMaxWaitTime = 500 * time.Millisecond
 )
 
 var (
-	minWaitTime	= defaultMinWaitTime
-	maxWaitTime	= defaultMaxWaitTime
+	minWaitTime = defaultMinWaitTime
+	maxWaitTime = defaultMaxWaitTime
 )
 
 // debounce batches filesystem events for one backend. Each *watcher
@@ -26,16 +26,16 @@ var (
 // Internally uses a resettable latch: the loop blocks until trigger()
 // is called, then coalesces for minWaitTime before firing callbacks.
 type debounce struct {
-	mu		sync.Mutex
-	callbacks	map[any]func()
-	lastTime	time.Time
+	mu        sync.Mutex
+	callbacks map[any]func()
+	lastTime  time.Time
 
 	// Latch state: waitCh is the persistent gate (closed = signalled),
 	// triggerCh is replaced on each trigger for timed waits.
-	latchMu		sync.Mutex
-	waitCh		chan struct{}
-	triggerCh	chan struct{}
-	notified	bool
+	latchMu   sync.Mutex
+	waitCh    chan struct{}
+	triggerCh chan struct{}
+	notified  bool
 }
 
 func newDebounce() *debounce {

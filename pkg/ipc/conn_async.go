@@ -18,22 +18,22 @@ import (
 // Each incoming request is handled in its own goroutine, allowing concurrent processing.
 // This is the standard implementation for LSP-style JSON-RPC protocols.
 type AsyncConn struct {
-	rwc		io.ReadWriteCloser
-	protocol	Protocol
-	handler		Handler
+	rwc      io.ReadWriteCloser
+	protocol Protocol
+	handler  Handler
 
 	// timing, when non-nil, accumulates the wall-clock time spent handling each
 	// request. Clients retrieve the collected data via a getServerTiming request.
-	timing	*timingCollector
+	timing *timingCollector
 
 	// For server→client requests
-	seq		atomic.Int64
-	pending		map[jsonrpc.ID]chan *Message
-	pendingMu	sync.Mutex
-	terminal	error
-	hasCause	bool
-	writeMu		sync.Mutex
-	handlers	sync.WaitGroup
+	seq       atomic.Int64
+	pending   map[jsonrpc.ID]chan *Message
+	pendingMu sync.Mutex
+	terminal  error
+	hasCause  bool
+	writeMu   sync.Mutex
+	handlers  sync.WaitGroup
 }
 
 // NewAsyncConn creates a new async connection with the given transport and handler.
@@ -45,10 +45,10 @@ func NewAsyncConn(rwc io.ReadWriteCloser, handler Handler) *AsyncConn {
 // NewAsyncConnWithProtocol creates a new async connection with a custom protocol.
 func NewAsyncConnWithProtocol(rwc io.ReadWriteCloser, protocol Protocol, handler Handler) *AsyncConn {
 	return &AsyncConn{
-		rwc:		rwc,
-		protocol:	protocol,
-		handler:	handler,
-		pending:	make(map[jsonrpc.ID]chan *Message),
+		rwc:      rwc,
+		protocol: protocol,
+		handler:  handler,
+		pending:  make(map[jsonrpc.ID]chan *Message),
 	}
 }
 
@@ -211,8 +211,8 @@ func (c *AsyncConn) handleRequest(ctx context.Context, msg *Message) (retErr err
 
 			c.writeMu.Lock()
 			writeErr := c.protocol.WriteError(msg.ID, &jsonrpc.ResponseError{
-				Code:		jsonrpc.CodeInternalError,
-				Message:	err.Error(),
+				Code:    jsonrpc.CodeInternalError,
+				Message: err.Error(),
 			})
 			c.writeMu.Unlock()
 
@@ -234,8 +234,8 @@ func (c *AsyncConn) handleRequest(ctx context.Context, msg *Message) (retErr err
 	var writeErr error
 	if err != nil {
 		writeErr = c.protocol.WriteError(msg.ID, &jsonrpc.ResponseError{
-			Code:		jsonrpc.CodeInternalError,
-			Message:	err.Error(),
+			Code:    jsonrpc.CodeInternalError,
+			Message: err.Error(),
 		})
 	} else {
 		writeErr = c.protocol.WriteResponse(msg.ID, result)

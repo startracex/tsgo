@@ -32,16 +32,16 @@ _.[|b|]()`
 	f.GoToFile(t, "/c.ts")
 	f.VerifySuggestionDiagnostics(t, []*lsproto.Diagnostic{
 		{
-			Code:		&lsproto.IntegerOrString{Integer: new(int32(6385))},
-			Message:	lsproto.StringOrMarkupContent{String: new("'a' is deprecated.")},
-			Tags:		&[]lsproto.DiagnosticTag{lsproto.DiagnosticTagDeprecated},
-			Range:		f.Ranges()[0].LSRange,
+			Code:    &lsproto.IntegerOrString{Integer: new(int32(6385))},
+			Message: lsproto.StringOrMarkupContent{String: new("'a' is deprecated.")},
+			Tags:    &[]lsproto.DiagnosticTag{lsproto.DiagnosticTagDeprecated},
+			Range:   f.Ranges()[0].LSRange,
 		},
 		{
-			Code:		&lsproto.IntegerOrString{Integer: new(int32(6385))},
-			Message:	lsproto.StringOrMarkupContent{String: new("'b' is deprecated.")},
-			Tags:		&[]lsproto.DiagnosticTag{lsproto.DiagnosticTagDeprecated},
-			Range:		f.Ranges()[1].LSRange,
+			Code:    &lsproto.IntegerOrString{Integer: new(int32(6385))},
+			Message: lsproto.StringOrMarkupContent{String: new("'b' is deprecated.")},
+			Tags:    &[]lsproto.DiagnosticTag{lsproto.DiagnosticTagDeprecated},
+			Range:   f.Ranges()[1].LSRange,
 		},
 	})
 }

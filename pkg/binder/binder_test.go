@@ -22,8 +22,8 @@ func BenchmarkBind(b *testing.B) {
 			sourceText := f.ReadFile(b)
 
 			parseOptions := ast.SourceFileParseOptions{
-				FileName:	fileName,
-				PathKey:	path,
+				FileName: fileName,
+				PathKey:  path,
 			}
 			scriptKind := core.GetScriptKindFromFileName(fileName)
 

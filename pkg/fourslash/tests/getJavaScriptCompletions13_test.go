@@ -26,18 +26,18 @@ file2Identifier2./*2*/`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "1", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				"file2Identifier1",
 				"file2Identifier2",
 				&lsproto.CompletionItem{
-					Label:		"file1Identifier",
-					SortText:	new(string(ls.SortTextGlobalsOrKeywords)),
+					Label:    "file1Identifier",
+					SortText: new(string(ls.SortTextGlobalsOrKeywords)),
 				},
 			},
 			Excludes: []string{
@@ -46,20 +46,20 @@ file2Identifier2./*2*/`
 		},
 	})
 	f.VerifyCompletions(t, "2", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"file2Identifier1",
-					SortText:	new(string(ls.SortTextJavascriptIdentifiers)),
+					Label:    "file2Identifier1",
+					SortText: new(string(ls.SortTextJavascriptIdentifiers)),
 				},
 				&lsproto.CompletionItem{
-					Label:		"file2Identifier2",
-					SortText:	new(string(ls.SortTextJavascriptIdentifiers)),
+					Label:    "file2Identifier2",
+					SortText: new(string(ls.SortTextJavascriptIdentifiers)),
 				},
 			},
 			Excludes: []string{

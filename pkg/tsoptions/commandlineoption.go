@@ -10,19 +10,19 @@ import (
 type CommandLineOptionKind string
 
 const (
-	CommandLineOptionTypeString		CommandLineOptionKind	= "string"
-	CommandLineOptionTypeNumber		CommandLineOptionKind	= "number"
-	CommandLineOptionTypeBoolean		CommandLineOptionKind	= "boolean"
-	CommandLineOptionTypeObject		CommandLineOptionKind	= "object"
-	CommandLineOptionTypeList		CommandLineOptionKind	= "list"
-	CommandLineOptionTypeListOrElement	CommandLineOptionKind	= "listOrElement"
-	CommandLineOptionTypeEnum		CommandLineOptionKind	= "enum"	// map
+	CommandLineOptionTypeString        CommandLineOptionKind = "string"
+	CommandLineOptionTypeNumber        CommandLineOptionKind = "number"
+	CommandLineOptionTypeBoolean       CommandLineOptionKind = "boolean"
+	CommandLineOptionTypeObject        CommandLineOptionKind = "object"
+	CommandLineOptionTypeList          CommandLineOptionKind = "list"
+	CommandLineOptionTypeListOrElement CommandLineOptionKind = "listOrElement"
+	CommandLineOptionTypeEnum          CommandLineOptionKind = "enum" // map
 )
 
 type CommandLineOptionPathKind uint8
 
 const (
-	CommandLineOptionPathKindNone	CommandLineOptionPathKind	= iota
+	CommandLineOptionPathKindNone CommandLineOptionPathKind = iota
 	CommandLineOptionPathKindFile
 	CommandLineOptionPathKindDirectory
 	CommandLineOptionPathKindFileOrDirectory
@@ -83,33 +83,33 @@ func PathValuesAsStrings(value any) ([]string, bool) {
 }
 
 type CommandLineOption struct {
-	Name, ShortName	string
-	Kind		CommandLineOptionKind
+	Name, ShortName string
+	Kind            CommandLineOptionKind
 
 	// used in parsing
-	PathKind		CommandLineOptionPathKind
-	IsFilePath		bool
-	IsTSConfigOnly		bool
-	IsCommandLineOnly	bool
+	PathKind          CommandLineOptionPathKind
+	IsFilePath        bool
+	IsTSConfigOnly    bool
+	IsCommandLineOnly bool
 
 	// used in output
-	Description			*diagnostics.Message
-	DefaultValueDescription		any
-	ShowInSimplifiedHelpView	bool
+	Description              *diagnostics.Message
+	DefaultValueDescription  any
+	ShowInSimplifiedHelpView bool
 
 	// used in output in serializing and generate tsconfig
-	Category	*diagnostics.Message
+	Category *diagnostics.Message
 
 	// What kind of extra validation `validateJsonOptionValue` should do
-	extraValidation	extraValidation
+	extraValidation extraValidation
 
 	// checks that option with number type has value >= minValue
-	minValue	int
+	minValue int
 
 	// used for CommandLineOptionTypeList
-	listPreserveFalsyValues	bool
+	listPreserveFalsyValues bool
 	// used for compilerOptionsDeclaration
-	ElementOptions	CommandLineOptionNameMap
+	ElementOptions CommandLineOptionNameMap
 }
 
 type extraValidation string

@@ -13,7 +13,7 @@ import (
 type moduleIDKind uint8
 
 const (
-	moduleIDKindInvalid	moduleIDKind	= iota
+	moduleIDKindInvalid moduleIDKind = iota
 	moduleIDKindFile
 	moduleIDKindAmbient
 )
@@ -21,8 +21,8 @@ const (
 // ModuleID uniquely identifies either a file module or an ambient module.
 // For file modules, value is a tspath.PathKey; for ambient modules, a tspath.ModuleSpecifier.
 type ModuleID struct {
-	value	string
-	kind	moduleIDKind
+	value string
+	kind  moduleIDKind
 }
 
 func fileModuleID(path tspath.PathKey) ModuleID {
@@ -61,14 +61,14 @@ func (m ModuleID) AsModuleSpecifier() (tspath.ModuleSpecifier, bool) {
 }
 
 type ExportID struct {
-	ModuleID	ModuleID
-	ExportName	string
+	ModuleID   ModuleID
+	ExportName string
 }
 
 type ExportSyntax uint8
 
 const (
-	ExportSyntaxNone	ExportSyntax	= iota
+	ExportSyntaxNone ExportSyntax = iota
 	// export const x = {}
 	ExportSyntaxModifier
 	// export { x }
@@ -91,26 +91,26 @@ const (
 
 type Export struct {
 	ExportID
-	ModuleFileName			tspath.RootedFilePath
-	UnresolvedModuleSpecifier	tspath.ModuleSpecifier
-	Flags				ast.SymbolFlags
-	Syntax				ExportSyntax
-	localName			string
+	ModuleFileName            tspath.RootedFilePath
+	UnresolvedModuleSpecifier tspath.ModuleSpecifier
+	Flags                     ast.SymbolFlags
+	Syntax                    ExportSyntax
+	localName                 string
 	// through is the name of the module symbol's export that this export was found on,
 	// either 'export=', InternalSymbolNameExportStar, or empty string.
-	through	string
+	through string
 
 	// Checker-set fields
 
-	Target				ExportID
-	ScriptElementKindModifiers	lsutil.ScriptElementKindModifier
-	ScriptElementKind		lsutil.ScriptElementKind
-	IsTypeOnly			bool
+	Target                     ExportID
+	ScriptElementKindModifiers lsutil.ScriptElementKindModifier
+	ScriptElementKind          lsutil.ScriptElementKind
+	IsTypeOnly                 bool
 
 	// The file where the export was found.
-	Path	tspath.PathKey
+	Path tspath.PathKey
 
-	PackageName	string
+	PackageName string
 }
 
 func (e *Export) Name() string {

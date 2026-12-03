@@ -29,18 +29,18 @@ func GetTraceWithWriterFromSys(w io.Writer, locale locale.Locale, testing Comman
 }
 
 type EmitInput struct {
-	Sys			System
-	ProgramLike		compiler.ProgramLike
-	Program			*compiler.Program
-	Config			*tsoptions.ParsedCommandLine
-	ReportDiagnostic	DiagnosticReporter
-	ReportErrorSummary	DiagnosticsReporter
-	Writer			io.Writer
-	WriteFile		compiler.WriteFile
-	CompileTimes		*CompileTimes
-	Testing			CommandLineTesting
-	TestingMTimesCache	*collections.SyncMap[tspath.PathKey, time.Time]
-	Tracing			*tracing.Tracing
+	Sys                System
+	ProgramLike        compiler.ProgramLike
+	Program            *compiler.Program
+	Config             *tsoptions.ParsedCommandLine
+	ReportDiagnostic   DiagnosticReporter
+	ReportErrorSummary DiagnosticsReporter
+	Writer             io.Writer
+	WriteFile          compiler.WriteFile
+	CompileTimes       *CompileTimes
+	Testing            CommandLineTesting
+	TestingMTimesCache *collections.SyncMap[tspath.PathKey, time.Time]
+	Tracing            *tracing.Tracing
 }
 
 func EmitAndReportStatistics(ctx context.Context, input EmitInput) (CompileAndEmitResult, *Statistics) {
@@ -82,9 +82,9 @@ func EmitAndReportStatistics(ctx context.Context, input EmitInput) (CompileAndEm
 
 func cancelledCompilation(times *CompileTimes) CompileAndEmitResult {
 	return CompileAndEmitResult{
-		Status:		ExitStatusCancelled,
-		EmitResult:	&compiler.EmitResult{EmitSkipped: true},
-		times:		times,
+		Status:     ExitStatusCancelled,
+		EmitResult: &compiler.EmitResult{EmitSkipped: true},
+		times:      times,
 	}
 }
 

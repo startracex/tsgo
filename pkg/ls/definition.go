@@ -206,8 +206,8 @@ func getDeclarationNameForKeyword(node *ast.Node) *ast.Node {
 }
 
 type fileRange struct {
-	file		*ast.SourceFile
-	fileRange	core.TextRange
+	file      *ast.SourceFile
+	fileRange core.TextRange
 }
 
 func (l *LanguageService) createDefinitionLocations(
@@ -223,19 +223,19 @@ func (l *LanguageService) createDefinitionLocations(
 	if reference != nil {
 		targetRange := lsproto.Range{
 			Start: lsproto.Position{
-				Line:		0,
-				Character:	0,
+				Line:      0,
+				Character: 0,
 			},
 			End: lsproto.Position{
-				Line:		0,
-				Character:	0,
+				Line:      0,
+				Character: 0,
 			},
 		}
 		locations = append(locations, &lsproto.LocationLink{
-			OriginSelectionRange:	&originSelectionRange,
-			TargetUri:		lsconv.FileNameToDocumentURI(reference.fileName),
-			TargetRange:		targetRange,
-			TargetSelectionRange:	targetRange,
+			OriginSelectionRange: &originSelectionRange,
+			TargetUri:            lsconv.FileNameToDocumentURI(reference.fileName),
+			TargetRange:          targetRange,
+			TargetSelectionRange: targetRange,
 		})
 	}
 
@@ -244,8 +244,8 @@ func (l *LanguageService) createDefinitionLocations(
 		if decl.Kind == ast.KindSourceFile && file.ContentMapper() != "" {
 			if locationRanges.AddIfAbsent(fileRange{file, core.NewTextRange(0, 0)}) {
 				locations = append(locations, &lsproto.LocationLink{
-					OriginSelectionRange:	&originSelectionRange,
-					TargetUri:		lsconv.FileNameToDocumentURI(file.OriginalFileName()),
+					OriginSelectionRange: &originSelectionRange,
+					TargetUri:            lsconv.FileNameToDocumentURI(file.OriginalFileName()),
 				})
 			}
 			continue
@@ -273,10 +273,10 @@ func (l *LanguageService) createDefinitionLocations(
 				targetLoc = targetSelectionLoc
 			}
 			locations = append(locations, &lsproto.LocationLink{
-				OriginSelectionRange:	&originSelectionRange,
-				TargetSelectionRange:	targetSelectionLoc.Range,
-				TargetUri:		targetLoc.Uri,
-				TargetRange:		targetLoc.Range,
+				OriginSelectionRange: &originSelectionRange,
+				TargetSelectionRange: targetSelectionLoc.Range,
+				TargetUri:            targetLoc.Uri,
+				TargetRange:          targetLoc.Range,
 			})
 		}
 	}
@@ -295,8 +295,8 @@ func lspRangeContains(outer, inner lsproto.Range) bool {
 func createLocationsFromLinks(links []*lsproto.LocationLink) lsproto.DefinitionResponse {
 	locations := core.Map(links, func(link *lsproto.LocationLink) lsproto.Location {
 		return lsproto.Location{
-			Uri:	link.TargetUri,
-			Range:	link.TargetSelectionRange,
+			Uri:   link.TargetUri,
+			Range: link.TargetSelectionRange,
 		}
 	})
 	return lsproto.LocationOrLocationsOrDefinitionLinksOrNull{Locations: &locations}

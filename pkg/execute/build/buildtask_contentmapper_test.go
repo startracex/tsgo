@@ -54,9 +54,9 @@ func TestContentMapperVirtualFilePaths(t *testing.T) {
 func TestContentMapperVirtualFilePathsUseOriginalRoots(t *testing.T) {
 	t.Parallel()
 	buildInfo := &incremental.BuildInfo{
-		FileNames:	[]incremental.BuildInfoPath{"./src/a.vue", "./src/b.vue"},
-		Root:		[]*incremental.BuildInfoRoot{{Start: 2}},
-		ResolvedRoot:	[]*incremental.BuildInfoResolvedRoot{{Resolved: 2, Root: 1}},
+		FileNames:    []incremental.BuildInfoPath{"./src/a.vue", "./src/b.vue"},
+		Root:         []*incremental.BuildInfoRoot{{Start: 2}},
+		ResolvedRoot: []*incremental.BuildInfoResolvedRoot{{Resolved: 2, Root: 1}},
 	}
 	roots := buildInfo.GetBuildInfoRootInfoReader("/", tspath.CaseSensitive)
 

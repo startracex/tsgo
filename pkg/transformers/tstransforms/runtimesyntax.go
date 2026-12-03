@@ -16,16 +16,16 @@ import (
 // Transforms TypeScript-specific runtime syntax into JavaScript-compatible syntax.
 type RuntimeSyntaxTransformer struct {
 	transformers.Transformer
-	compilerOptions				*core.CompilerOptions
-	parentNode				*ast.Node
-	currentNode				*ast.Node
-	currentSourceFile			*ast.Node
-	currentScope				*ast.Node	// SourceFile | Block | ModuleBlock | CaseBlock
-	currentScopeFirstDeclarationsOfName	map[string]*ast.Node
-	currentEnum				*ast.EnumDeclarationNode
-	currentNamespace			*ast.ModuleDeclarationNode
-	resolver				binder.ReferenceResolver
-	emitResolver				printer.EmitResolver
+	compilerOptions                     *core.CompilerOptions
+	parentNode                          *ast.Node
+	currentNode                         *ast.Node
+	currentSourceFile                   *ast.Node
+	currentScope                        *ast.Node // SourceFile | Block | ModuleBlock | CaseBlock
+	currentScopeFirstDeclarationsOfName map[string]*ast.Node
+	currentEnum                         *ast.EnumDeclarationNode
+	currentNamespace                    *ast.ModuleDeclarationNode
+	resolver                            binder.ReferenceResolver
+	emitResolver                        printer.EmitResolver
 }
 
 func NewRuntimeSyntaxTransformer(opt *transformers.TransformOptions) *transformers.Transformer {
@@ -197,7 +197,7 @@ func (tx *RuntimeSyntaxTransformer) getExpressionForPropertyName(member *ast.Enu
 		return tx.Visitor().VisitNode(n.Expression)
 	case ast.KindIdentifier:
 		return tx.Factory().NewStringLiteral(name.Text(), ast.TokenFlagsNone)
-	case ast.KindStringLiteral:	// !!! propagate token flags (will produce new diffs)
+	case ast.KindStringLiteral: // !!! propagate token flags (will produce new diffs)
 		return tx.Factory().NewStringLiteral(name.Text(), ast.TokenFlagsNone)
 	case ast.KindNumericLiteral:
 		return tx.Factory().NewNumericLiteral(name.Text(), ast.TokenFlagsNone)
@@ -382,7 +382,7 @@ func (tx *RuntimeSyntaxTransformer) transformEnumMember(
 
 	//  E[E["A"] = x] = "A";
 	//             ^
-	expression := member.Initializer	// NOTE: already visited
+	expression := member.Initializer // NOTE: already visited
 
 	var useExplicitReverseMapping bool
 
@@ -415,7 +415,7 @@ func (tx *RuntimeSyntaxTransformer) transformEnumMember(
 		expression = tx.Factory().NewAssignmentExpression(
 			tx.Factory().NewElementAccessExpression(
 				tx.getNamespaceContainerName(enum.AsNode()),
-				nil,	/*questionDotToken*/
+				nil, /*questionDotToken*/
 				expression,
 				ast.NodeFlagsNone,
 			),
@@ -505,7 +505,7 @@ func (tx *RuntimeSyntaxTransformer) transformModuleBody(node *ast.ModuleDeclarat
 			statements = body.Statements.Nodes
 			statementsLocation = body.Statements.Loc
 			blockLocation = body.Loc
-		} else {	// node.Body.Kind == ast.KindModuleDeclaration
+		} else { // node.Body.Kind == ast.KindModuleDeclaration
 			// !!! Strada didn't do this; why?
 			// tx.currentScope = node.AsNode()
 			statements, _ = tx.Visitor().VisitSlice([]*ast.Node{node.Body})
@@ -594,7 +594,7 @@ func (tx *RuntimeSyntaxTransformer) visitVariableStatement(node *ast.VariableSta
 				expression := transformers.FlattenDestructuringAssignment(
 					&tx.Transformer,
 					tx.Visitor().VisitNode(declaration),
-					false,	/*needsValue*/
+					false, /*needsValue*/
 					transformers.FlattenLevelAll,
 					tx.createNamespaceExportExpression,
 				)
@@ -644,10 +644,10 @@ func (tx *RuntimeSyntaxTransformer) visitFunctionDeclaration(node *ast.FunctionD
 			tx.Visitor().VisitModifiers(transformers.ExtractModifiers(tx.EmitContext(), node.Modifiers(), ^ast.ModifierFlagsExport)),
 			node.AsteriskToken,
 			tx.Visitor().VisitNode(node.Name()),
-			nil,	/*typeParameters*/
+			nil, /*typeParameters*/
 			tx.Visitor().VisitNodes(node.Parameters),
-			nil,	/*returnType*/
-			nil,	/*fullSignature*/
+			nil, /*returnType*/
+			nil, /*fullSignature*/
 			tx.Visitor().VisitNode(node.Body),
 		)
 		export := tx.createExportStatementForDeclaration(node.AsNode())
@@ -696,11 +696,11 @@ func (tx *RuntimeSyntaxTransformer) visitClassDeclaration(node *ast.ClassDeclara
 		for _, parameter := range parameterProperties {
 			if ast.IsIdentifier(parameter.Name()) {
 				parameterProperty := tx.Factory().NewPropertyDeclaration(
-					nil,	/*modifiers*/
+					nil, /*modifiers*/
 					parameter.Name().Clone(tx.Factory()),
-					nil,	/*questionOrExclamationToken*/
-					nil,	/*type*/
-					nil,	/*initializer*/
+					nil, /*questionOrExclamationToken*/
+					nil, /*type*/
+					nil, /*initializer*/
 				)
 				tx.EmitContext().SetOriginal(parameterProperty, parameter.AsNode())
 				newMembers = append(newMembers, parameterProperty)
@@ -735,11 +735,11 @@ func (tx *RuntimeSyntaxTransformer) visitClassExpression(node *ast.ClassExpressi
 		for _, parameter := range parameterProperties {
 			if ast.IsIdentifier(parameter.Name()) {
 				parameterProperty := tx.Factory().NewPropertyDeclaration(
-					nil,	/*modifiers*/
+					nil, /*modifiers*/
 					parameter.Name().Clone(tx.Factory()),
-					nil,	/*questionOrExclamationToken*/
-					nil,	/*type*/
-					nil,	/*initializer*/
+					nil, /*questionOrExclamationToken*/
+					nil, /*type*/
+					nil, /*initializer*/
 				)
 				tx.EmitContext().SetOriginal(parameterProperty, parameter.AsNode())
 				newMembers = append(newMembers, parameterProperty)
@@ -792,18 +792,18 @@ func (tx *RuntimeSyntaxTransformer) visitConstructorBody(body *ast.Block, constr
 	for _, parameter := range parameterProperties {
 		if ast.IsIdentifier(parameter.Name()) {
 			propertyName := parameter.Name().Clone(tx.Factory())
-			propertyName.Parent = parameter.Name().Parent	//nolint:customlint // .Parent set to get node to printback using text from original file instead of processed text; TODO: this should be achievable via EmitFlags instead
+			propertyName.Parent = parameter.Name().Parent //nolint:customlint // .Parent set to get node to printback using text from original file instead of processed text; TODO: this should be achievable via EmitFlags instead
 			tx.EmitContext().AddEmitFlags(propertyName, printer.EFNoComments|printer.EFNoSourceMap)
 
 			localName := parameter.Name().Clone(tx.Factory())
-			localName.Parent = parameter.Name().Parent	//nolint:customlint // .Parent set to get node to printback using text from original file instead of processed text; TODO: this should be achievable via EmitFlags instead
+			localName.Parent = parameter.Name().Parent //nolint:customlint // .Parent set to get node to printback using text from original file instead of processed text; TODO: this should be achievable via EmitFlags instead
 			tx.EmitContext().AddEmitFlags(localName, printer.EFNoComments)
 
 			parameterProperty := tx.Factory().NewExpressionStatement(
 				tx.Factory().NewAssignmentExpression(
 					tx.Factory().NewPropertyAccessExpression(
 						tx.Factory().NewThisExpression(),
-						nil,	/*questionDotToken*/
+						nil, /*questionDotToken*/
 						propertyName,
 						ast.NodeFlagsNone,
 					),
@@ -901,9 +901,9 @@ func (tx *RuntimeSyntaxTransformer) visitShorthandPropertyAssignment(node *ast.S
 				equalsToken = tx.Factory().NewToken(ast.KindEqualsToken)
 			}
 			expression = tx.Factory().NewBinaryExpression(
-				nil,	/*modifiers*/
+				nil, /*modifiers*/
 				expression,
-				nil,	/*typeNode*/
+				nil, /*typeNode*/
 				equalsToken,
 				tx.Visitor().VisitNode(node.ObjectAssignmentInitializer),
 			)
@@ -917,10 +917,10 @@ func (tx *RuntimeSyntaxTransformer) visitShorthandPropertyAssignment(node *ast.S
 	}
 	return tx.Factory().UpdateShorthandPropertyAssignment(
 		node,
-		nil,	/*modifiers*/
+		nil, /*modifiers*/
 		exportedOrImportedName,
-		nil,	/*postfixToken*/
-		nil,	/*typeNode*/
+		nil, /*postfixToken*/
+		nil, /*typeNode*/
 		node.EqualsToken,
 		tx.Visitor().VisitNode(node.ObjectAssignmentInitializer),
 	)

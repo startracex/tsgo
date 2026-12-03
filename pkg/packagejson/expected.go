@@ -7,10 +7,10 @@ import (
 )
 
 type Expected[T any] struct {
-	actualJSONType	string
-	Null		bool
-	Valid		bool
-	Value		T
+	actualJSONType string
+	Null           bool
+	Valid          bool
+	Value          T
 }
 
 func (e *Expected[T]) UnmarshalJSON(data []byte) error {

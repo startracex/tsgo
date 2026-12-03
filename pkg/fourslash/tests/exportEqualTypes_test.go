@@ -33,10 +33,10 @@ var /*3*/r2 = t./*4*/foo; // t should have 'foo' in dropdown list and be of type
 	f.VerifyQuickInfoAt(t, "2", "var r1: Date", "")
 	f.VerifyQuickInfoAt(t, "3", "var r2: string", "")
 	f.VerifyCompletions(t, "4", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: CompletionFunctionMembersWithPrototypePlus(

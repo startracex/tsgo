@@ -22,24 +22,24 @@ export const foo = 0;
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"foo",
+					Label: "foo",
 					Data: &lsproto.CompletionItemData{
 						AutoImport: &lsproto.AutoImportFix{
 							ModuleSpecifier: "./foo",
 						},
 					},
-					AdditionalTextEdits:	fourslash.AnyTextEdits,
-					Kind:			new(lsproto.CompletionItemKindVariable),
-					SortText:		new(string(ls.DeprecateSortText(ls.SortTextAutoImportSuggestions))),
-					Tags:			&[]lsproto.CompletionItemTag{lsproto.CompletionItemTagDeprecated},
+					AdditionalTextEdits: fourslash.AnyTextEdits,
+					Kind:                new(lsproto.CompletionItemKindVariable),
+					SortText:            new(string(ls.DeprecateSortText(ls.SortTextAutoImportSuggestions))),
+					Tags:                &[]lsproto.CompletionItemTag{lsproto.CompletionItemTagDeprecated},
 				},
 			},
 		},

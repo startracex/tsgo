@@ -23,23 +23,23 @@ declare function f(options: { abc?: number, xyz?: string }): void;`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"abc?",
-					FilterText:	new("abc"),
-					Kind:		new(lsproto.CompletionItemKindField),
-					SortText:	new(string(ls.SortTextOptionalMember)),
+					Label:      "abc?",
+					FilterText: new("abc"),
+					Kind:       new(lsproto.CompletionItemKindField),
+					SortText:   new(string(ls.SortTextOptionalMember)),
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						InsertReplaceEdit: &lsproto.InsertReplaceEdit{
-							NewText:	"abc",
-							Insert:		f.Ranges()[0].LSRange,
-							Replace:	f.Ranges()[0].LSRange,
+							NewText: "abc",
+							Insert:  f.Ranges()[0].LSRange,
+							Replace: f.Ranges()[0].LSRange,
 						},
 					},
 				},

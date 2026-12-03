@@ -16,7 +16,7 @@ export const func = x => x.substring("foo");`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFixAll(t, fourslash.VerifyCodeFixAllOptions{
-		FixID:		"fixMissingTypeAnnotationOnExports",
-		NewFileContent:	`export const func = (x: any): any => x.substring("foo");`,
+		FixID:          "fixMissingTypeAnnotationOnExports",
+		NewFileContent: `export const func = (x: any): any => x.substring("foo");`,
 	})
 }

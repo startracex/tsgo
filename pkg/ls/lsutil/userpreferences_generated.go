@@ -12,11 +12,11 @@ import (
 )
 
 type CodeLensUserPreferences struct {
-	ImplementationsCodeLensEnabled			core.Tristate	`json:"implementationsCodeLensEnabled,omitempty"`
-	ImplementationsCodeLensShowOnAllClassMethods	core.Tristate	`json:"implementationsCodeLensShowOnAllClassMethods,omitempty"`
-	ImplementationsCodeLensShowOnInterfaceMethods	core.Tristate	`json:"implementationsCodeLensShowOnInterfaceMethods,omitempty"`
-	ReferencesCodeLensEnabled			core.Tristate	`json:"referencesCodeLensEnabled,omitempty"`
-	ReferencesCodeLensShowOnAllFunctions		core.Tristate	`json:"referencesCodeLensShowOnAllFunctions,omitempty"`
+	ImplementationsCodeLensEnabled                core.Tristate `json:"implementationsCodeLensEnabled,omitempty"`
+	ImplementationsCodeLensShowOnAllClassMethods  core.Tristate `json:"implementationsCodeLensShowOnAllClassMethods,omitempty"`
+	ImplementationsCodeLensShowOnInterfaceMethods core.Tristate `json:"implementationsCodeLensShowOnInterfaceMethods,omitempty"`
+	ReferencesCodeLensEnabled                     core.Tristate `json:"referencesCodeLensEnabled,omitempty"`
+	ReferencesCodeLensShowOnAllFunctions          core.Tristate `json:"referencesCodeLensShowOnAllFunctions,omitempty"`
 }
 
 // CompletionPreferences contains preferences used while producing completions.
@@ -24,65 +24,65 @@ type CompletionPreferences struct {
 	// Unless this option is `false`, member completion lists triggered with `.` will include entries
 	// on potentially-null and potentially-undefined values, with insertion text to replace
 	// preceding `.` tokens with `?.`.
-	IncludeAutomaticOptionalChainCompletions	core.Tristate	`json:"includeAutomaticOptionalChainCompletions,omitempty"`
+	IncludeAutomaticOptionalChainCompletions core.Tristate `json:"includeAutomaticOptionalChainCompletions,omitempty"`
 	// Enables auto-import-style completions on partially-typed import statements. E.g., allows
 	// `import write|` to be completed to `import { writeResult } from "./utils.js"`.
-	IncludeCompletionsForImportStatements	core.Tristate	`json:"includeCompletionsForImportStatements,omitempty"`
+	IncludeCompletionsForImportStatements core.Tristate `json:"includeCompletionsForImportStatements,omitempty"`
 	// If enabled, TypeScript will search through all external modules' exports and add them to the completions list.
 	// This affects lone identifier completions but not completions on the right hand side of `obj.`.
-	IncludeCompletionsForModuleExports	core.Tristate	`json:"includeCompletionsForModuleExports,omitempty"`
+	IncludeCompletionsForModuleExports core.Tristate `json:"includeCompletionsForModuleExports,omitempty"`
 	// If enabled, completions for class members (e.g. methods and properties) will include
 	// a whole declaration for the member.
-	IncludeCompletionsWithClassMemberSnippets	core.Tristate	`json:"includeCompletionsWithClassMemberSnippets,omitempty"`
+	IncludeCompletionsWithClassMemberSnippets core.Tristate `json:"includeCompletionsWithClassMemberSnippets,omitempty"`
 	// If enabled, object literal methods will have a method declaration completion entry in addition
 	// to the regular completion entry containing just the method name.
-	IncludeCompletionsWithObjectLiteralMethodSnippets	core.Tristate			`json:"includeCompletionsWithObjectLiteralMethodSnippets,omitempty"`
-	JsxAttributeCompletionStyle				JsxAttributeCompletionStyle	`json:"jsxAttributeCompletionStyle,omitempty"`
+	IncludeCompletionsWithObjectLiteralMethodSnippets core.Tristate               `json:"includeCompletionsWithObjectLiteralMethodSnippets,omitempty"`
+	JsxAttributeCompletionStyle                       JsxAttributeCompletionStyle `json:"jsxAttributeCompletionStyle,omitempty"`
 }
 
 type EditorSettings struct {
-	BaseIndentSize		int		`json:"baseIndentSize,omitempty"`
-	ConvertTabsToSpaces	core.Tristate	`json:"convertTabsToSpaces,omitempty"`
-	IndentSize		int		`json:"indentSize,omitempty"`
-	IndentStyle		IndentStyle	`json:"indentStyle,omitempty"`
-	NewLineCharacter	string		`json:"newLineCharacter,omitempty"`
-	TabSize			int		`json:"tabSize,omitempty"`
-	TrimTrailingWhitespace	core.Tristate	`json:"trimTrailingWhitespace,omitempty"`
+	BaseIndentSize         int           `json:"baseIndentSize,omitempty"`
+	ConvertTabsToSpaces    core.Tristate `json:"convertTabsToSpaces,omitempty"`
+	IndentSize             int           `json:"indentSize,omitempty"`
+	IndentStyle            IndentStyle   `json:"indentStyle,omitempty"`
+	NewLineCharacter       string        `json:"newLineCharacter,omitempty"`
+	TabSize                int           `json:"tabSize,omitempty"`
+	TrimTrailingWhitespace core.Tristate `json:"trimTrailingWhitespace,omitempty"`
 }
 
 type FormatCodeSettings struct {
 	EditorSettings
-	IndentMultiLineObjectLiteralBeginningOnBlankLine		core.Tristate		`json:"indentMultiLineObjectLiteralBeginningOnBlankLine,omitempty"`
-	IndentSwitchCase						core.Tristate		`json:"indentSwitchCase,omitempty"`
-	InsertSpaceAfterCommaDelimiter					core.Tristate		`json:"insertSpaceAfterCommaDelimiter,omitempty"`
-	InsertSpaceAfterConstructor					core.Tristate		`json:"insertSpaceAfterConstructor,omitempty"`
-	InsertSpaceAfterFunctionKeywordForAnonymousFunctions		core.Tristate		`json:"insertSpaceAfterFunctionKeywordForAnonymousFunctions,omitempty"`
-	InsertSpaceAfterKeywordsInControlFlowStatements			core.Tristate		`json:"insertSpaceAfterKeywordsInControlFlowStatements,omitempty"`
-	InsertSpaceAfterOpeningAndBeforeClosingEmptyBraces		core.Tristate		`json:"insertSpaceAfterOpeningAndBeforeClosingEmptyBraces,omitempty"`
-	InsertSpaceAfterOpeningAndBeforeClosingJsxExpressionBraces	core.Tristate		`json:"insertSpaceAfterOpeningAndBeforeClosingJsxExpressionBraces,omitempty"`
-	InsertSpaceAfterOpeningAndBeforeClosingNonemptyBraces		core.Tristate		`json:"insertSpaceAfterOpeningAndBeforeClosingNonemptyBraces,omitempty"`
-	InsertSpaceAfterOpeningAndBeforeClosingNonemptyBrackets		core.Tristate		`json:"insertSpaceAfterOpeningAndBeforeClosingNonemptyBrackets,omitempty"`
-	InsertSpaceAfterOpeningAndBeforeClosingNonemptyParenthesis	core.Tristate		`json:"insertSpaceAfterOpeningAndBeforeClosingNonemptyParenthesis,omitempty"`
-	InsertSpaceAfterOpeningAndBeforeClosingTemplateStringBraces	core.Tristate		`json:"insertSpaceAfterOpeningAndBeforeClosingTemplateStringBraces,omitempty"`
-	InsertSpaceAfterSemicolonInForStatements			core.Tristate		`json:"insertSpaceAfterSemicolonInForStatements,omitempty"`
-	InsertSpaceAfterTypeAssertion					core.Tristate		`json:"insertSpaceAfterTypeAssertion,omitempty"`
-	InsertSpaceBeforeAndAfterBinaryOperators			core.Tristate		`json:"insertSpaceBeforeAndAfterBinaryOperators,omitempty"`
-	InsertSpaceBeforeFunctionParenthesis				core.Tristate		`json:"insertSpaceBeforeFunctionParenthesis,omitempty"`
-	InsertSpaceBeforeTypeAnnotation					core.Tristate		`json:"insertSpaceBeforeTypeAnnotation,omitempty"`
-	PlaceOpenBraceOnNewLineForControlBlocks				core.Tristate		`json:"placeOpenBraceOnNewLineForControlBlocks,omitempty"`
-	PlaceOpenBraceOnNewLineForFunctions				core.Tristate		`json:"placeOpenBraceOnNewLineForFunctions,omitempty"`
-	Semicolons							SemicolonPreference	`json:"semicolons,omitempty"`
+	IndentMultiLineObjectLiteralBeginningOnBlankLine            core.Tristate       `json:"indentMultiLineObjectLiteralBeginningOnBlankLine,omitempty"`
+	IndentSwitchCase                                            core.Tristate       `json:"indentSwitchCase,omitempty"`
+	InsertSpaceAfterCommaDelimiter                              core.Tristate       `json:"insertSpaceAfterCommaDelimiter,omitempty"`
+	InsertSpaceAfterConstructor                                 core.Tristate       `json:"insertSpaceAfterConstructor,omitempty"`
+	InsertSpaceAfterFunctionKeywordForAnonymousFunctions        core.Tristate       `json:"insertSpaceAfterFunctionKeywordForAnonymousFunctions,omitempty"`
+	InsertSpaceAfterKeywordsInControlFlowStatements             core.Tristate       `json:"insertSpaceAfterKeywordsInControlFlowStatements,omitempty"`
+	InsertSpaceAfterOpeningAndBeforeClosingEmptyBraces          core.Tristate       `json:"insertSpaceAfterOpeningAndBeforeClosingEmptyBraces,omitempty"`
+	InsertSpaceAfterOpeningAndBeforeClosingJsxExpressionBraces  core.Tristate       `json:"insertSpaceAfterOpeningAndBeforeClosingJsxExpressionBraces,omitempty"`
+	InsertSpaceAfterOpeningAndBeforeClosingNonemptyBraces       core.Tristate       `json:"insertSpaceAfterOpeningAndBeforeClosingNonemptyBraces,omitempty"`
+	InsertSpaceAfterOpeningAndBeforeClosingNonemptyBrackets     core.Tristate       `json:"insertSpaceAfterOpeningAndBeforeClosingNonemptyBrackets,omitempty"`
+	InsertSpaceAfterOpeningAndBeforeClosingNonemptyParenthesis  core.Tristate       `json:"insertSpaceAfterOpeningAndBeforeClosingNonemptyParenthesis,omitempty"`
+	InsertSpaceAfterOpeningAndBeforeClosingTemplateStringBraces core.Tristate       `json:"insertSpaceAfterOpeningAndBeforeClosingTemplateStringBraces,omitempty"`
+	InsertSpaceAfterSemicolonInForStatements                    core.Tristate       `json:"insertSpaceAfterSemicolonInForStatements,omitempty"`
+	InsertSpaceAfterTypeAssertion                               core.Tristate       `json:"insertSpaceAfterTypeAssertion,omitempty"`
+	InsertSpaceBeforeAndAfterBinaryOperators                    core.Tristate       `json:"insertSpaceBeforeAndAfterBinaryOperators,omitempty"`
+	InsertSpaceBeforeFunctionParenthesis                        core.Tristate       `json:"insertSpaceBeforeFunctionParenthesis,omitempty"`
+	InsertSpaceBeforeTypeAnnotation                             core.Tristate       `json:"insertSpaceBeforeTypeAnnotation,omitempty"`
+	PlaceOpenBraceOnNewLineForControlBlocks                     core.Tristate       `json:"placeOpenBraceOnNewLineForControlBlocks,omitempty"`
+	PlaceOpenBraceOnNewLineForFunctions                         core.Tristate       `json:"placeOpenBraceOnNewLineForFunctions,omitempty"`
+	Semicolons                                                  SemicolonPreference `json:"semicolons,omitempty"`
 }
 
 type InlayHintsPreferences struct {
-	IncludeInlayEnumMemberValueHints			core.Tristate			`json:"includeInlayEnumMemberValueHints,omitempty"`
-	IncludeInlayFunctionLikeReturnTypeHints			core.Tristate			`json:"includeInlayFunctionLikeReturnTypeHints,omitempty"`
-	IncludeInlayFunctionParameterTypeHints			core.Tristate			`json:"includeInlayFunctionParameterTypeHints,omitempty"`
-	IncludeInlayParameterNameHints				IncludeInlayParameterNameHints	`json:"includeInlayParameterNameHints,omitempty"`
-	IncludeInlayParameterNameHintsWhenArgumentMatchesName	core.Tristate			`json:"includeInlayParameterNameHintsWhenArgumentMatchesName,omitempty"`
-	IncludeInlayPropertyDeclarationTypeHints		core.Tristate			`json:"includeInlayPropertyDeclarationTypeHints,omitempty"`
-	IncludeInlayVariableTypeHints				core.Tristate			`json:"includeInlayVariableTypeHints,omitempty"`
-	IncludeInlayVariableTypeHintsWhenTypeMatchesName	core.Tristate			`json:"includeInlayVariableTypeHintsWhenTypeMatchesName,omitempty"`
+	IncludeInlayEnumMemberValueHints                      core.Tristate                  `json:"includeInlayEnumMemberValueHints,omitempty"`
+	IncludeInlayFunctionLikeReturnTypeHints               core.Tristate                  `json:"includeInlayFunctionLikeReturnTypeHints,omitempty"`
+	IncludeInlayFunctionParameterTypeHints                core.Tristate                  `json:"includeInlayFunctionParameterTypeHints,omitempty"`
+	IncludeInlayParameterNameHints                        IncludeInlayParameterNameHints `json:"includeInlayParameterNameHints,omitempty"`
+	IncludeInlayParameterNameHintsWhenArgumentMatchesName core.Tristate                  `json:"includeInlayParameterNameHintsWhenArgumentMatchesName,omitempty"`
+	IncludeInlayPropertyDeclarationTypeHints              core.Tristate                  `json:"includeInlayPropertyDeclarationTypeHints,omitempty"`
+	IncludeInlayVariableTypeHints                         core.Tristate                  `json:"includeInlayVariableTypeHints,omitempty"`
+	IncludeInlayVariableTypeHintsWhenTypeMatchesName      core.Tristate                  `json:"includeInlayVariableTypeHintsWhenTypeMatchesName,omitempty"`
 }
 
 // UserPreferences represents TypeScript language service preferences.
@@ -91,41 +91,41 @@ type UserPreferences struct {
 	CompletionPreferences
 	InlayHintsPreferences
 	CodeLensUserPreferences
-	AllowRenameOfImportPath			core.Tristate	`json:"allowRenameOfImportPath,omitempty"`
-	AllowTextChangesInNewFiles		core.Tristate	`json:"allowTextChangesInNewFiles,omitempty"`
-	AutoClosingTags				core.Tristate	`json:"autoClosingTags,omitempty"`
-	AutoImportEntrypointDirectorySearch	core.Tristate	`json:"autoImportEntrypointDirectorySearch,omitempty"`
-	AutoImportFileExcludePatterns		[]string	`json:"autoImportFileExcludePatterns,omitempty"`
-	AutoImportSpecifierExcludeRegexes	[]string	`json:"autoImportSpecifierExcludeRegexes,omitempty"`
+	AllowRenameOfImportPath             core.Tristate `json:"allowRenameOfImportPath,omitempty"`
+	AllowTextChangesInNewFiles          core.Tristate `json:"allowTextChangesInNewFiles,omitempty"`
+	AutoClosingTags                     core.Tristate `json:"autoClosingTags,omitempty"`
+	AutoImportEntrypointDirectorySearch core.Tristate `json:"autoImportEntrypointDirectorySearch,omitempty"`
+	AutoImportFileExcludePatterns       []string      `json:"autoImportFileExcludePatterns,omitempty"`
+	AutoImportSpecifierExcludeRegexes   []string      `json:"autoImportSpecifierExcludeRegexes,omitempty"`
 	// AutomaticTypeAcquisitionEnabled is the unified setting from tsserver.automaticTypeAcquisition.enabled under the js/ts section.
 	// When set, it takes precedence over DisableAutomaticTypeAcquisition.
-	AutomaticTypeAcquisitionEnabled	core.Tristate	`json:"automaticTypeAcquisitionEnabled,omitempty"`
-	CompleteJSDocs			core.Tristate	`json:"completeJSDocs,omitempty"`
+	AutomaticTypeAcquisitionEnabled core.Tristate `json:"automaticTypeAcquisitionEnabled,omitempty"`
+	CompleteJSDocs                  core.Tristate `json:"completeJSDocs,omitempty"`
 	// CustomConfigFileName specifies a custom config file name to use before defaulting to tsconfig.json/jsconfig.json.
-	CustomConfigFileName	string	`json:"customConfigFileName,omitempty"`
+	CustomConfigFileName string `json:"customConfigFileName,omitempty"`
 	// DisableAutomaticTypeAcquisition is the deprecated setting from typescript.disableAutomaticTypeAcquisition.
-	DisableAutomaticTypeAcquisition	core.Tristate	`json:"disableAutomaticTypeAcquisition,omitempty"`
-	DisableLineTextInReferences	core.Tristate	`json:"disableLineTextInReferences,omitempty"`
-	DisableSuggestions		core.Tristate	`json:"disableSuggestions,omitempty"`
-	DisplayPartsForJSDoc		core.Tristate	`json:"displayPartsForJSDoc,omitempty"`
-	ExcludeLibrarySymbolsInNavTo	core.Tristate	`json:"excludeLibrarySymbolsInNavTo,omitempty"`
-	FormatEnabled			core.Tristate	`json:"formatEnabled,omitempty"`
-	GenerateReturnInDocTemplate	core.Tristate	`json:"generateReturnInDocTemplate,omitempty"`
+	DisableAutomaticTypeAcquisition core.Tristate `json:"disableAutomaticTypeAcquisition,omitempty"`
+	DisableLineTextInReferences     core.Tristate `json:"disableLineTextInReferences,omitempty"`
+	DisableSuggestions              core.Tristate `json:"disableSuggestions,omitempty"`
+	DisplayPartsForJSDoc            core.Tristate `json:"displayPartsForJSDoc,omitempty"`
+	ExcludeLibrarySymbolsInNavTo    core.Tristate `json:"excludeLibrarySymbolsInNavTo,omitempty"`
+	FormatEnabled                   core.Tristate `json:"formatEnabled,omitempty"`
+	GenerateReturnInDocTemplate     core.Tristate `json:"generateReturnInDocTemplate,omitempty"`
 	// Determines whether we import `foo/index.ts` as "foo", "foo/index", or "foo/index.js"
-	ImportModuleSpecifierEnding			modulespecifiers.ImportModuleSpecifierEndingPreference	`json:"importModuleSpecifierEnding,omitempty"`
-	ImportModuleSpecifierPreference			modulespecifiers.ImportModuleSpecifierPreference	`json:"importModuleSpecifierPreference,omitempty"`
-	LazyConfiguredProjectsFromExternalProject	core.Tristate						`json:"lazyConfiguredProjectsFromExternalProject,omitempty"`
-	Locale						string							`json:"locale,omitempty"`
+	ImportModuleSpecifierEnding               modulespecifiers.ImportModuleSpecifierEndingPreference `json:"importModuleSpecifierEnding,omitempty"`
+	ImportModuleSpecifierPreference           modulespecifiers.ImportModuleSpecifierPreference       `json:"importModuleSpecifierPreference,omitempty"`
+	LazyConfiguredProjectsFromExternalProject core.Tristate                                          `json:"lazyConfiguredProjectsFromExternalProject,omitempty"`
+	Locale                                    string                                                 `json:"locale,omitempty"`
 	// A positive integer indicating the maximum length of a hover text before it is truncated.
 	//
 	// Default: `500`
-	MaximumHoverLength	int	`json:"maximumHoverLength,omitempty"`
+	MaximumHoverLength int `json:"maximumHoverLength,omitempty"`
 	// Indicates whether accents and other diacritic marks are considered unequal for the purpose of sorting.
 	//
 	// This preference is ignored if organizeImportsCollation is not `unicode`.
 	//
 	// Default: `true`
-	OrganizeImportsAccentCollation	core.Tristate	`json:"organizeImportsAccentCollation,omitempty"`
+	OrganizeImportsAccentCollation core.Tristate `json:"organizeImportsAccentCollation,omitempty"`
 	// Indicates whether upper case or lower case should sort first.
 	//
 	// This permission is ignored if:
@@ -134,46 +134,46 @@ type UserPreferences struct {
 	// 	- organizeImportsIgnoreCase is `auto` and the auto-detected case sensitivity is case-insensitive.
 	//
 	// Default: `false`
-	OrganizeImportsCaseFirst	OrganizeImportsCaseFirst	`json:"organizeImportsCaseFirst,omitempty"`
+	OrganizeImportsCaseFirst OrganizeImportsCaseFirst `json:"organizeImportsCaseFirst,omitempty"`
 	// Indicates whether imports should be organized via an "ordinal" (binary) comparison using the numeric value of their
 	// code points, or via "unicode" natural sorting. This implementation is locale-agnostic and approximates the practical
 	// import-sorting behavior rather than the full Unicode Collation Algorithm.
 	//
 	// Default: Ordinal
-	OrganizeImportsCollation	OrganizeImportsCollation	`json:"organizeImportsCollation,omitempty"`
+	OrganizeImportsCollation OrganizeImportsCollation `json:"organizeImportsCollation,omitempty"`
 	// Indicates whether imports should be organized in a case-insensitive manner.
 	//
 	// If unspecified, case sensitivity is detected.
-	OrganizeImportsIgnoreCase	core.Tristate	`json:"organizeImportsIgnoreCase,omitempty"`
+	OrganizeImportsIgnoreCase core.Tristate `json:"organizeImportsIgnoreCase,omitempty"`
 	// Indicates the locale to use for "unicode" collation in legacy clients. This is accepted for compatibility, but
 	// currently ignored because organize-import sorting is deterministic and locale-agnostic.
 	//
 	// This preference is ignored if organizeImportsCollation is not `unicode`.
 	//
 	// Default: `"en"`
-	OrganizeImportsLocale	string	`json:"organizeImportsLocale,omitempty"`
+	OrganizeImportsLocale string `json:"organizeImportsLocale,omitempty"`
 	// Indicates whether numeric collation should be used for digit sequences in strings. When `true`, will collate
 	// strings such that `a1z < a2z < a100z`. When `false`, will collate strings such that `a1z < a100z < a2z`.
 	//
 	// This preference is ignored if organizeImportsCollation is not `unicode`.
 	//
 	// Default: `false`
-	OrganizeImportsNumericCollation	core.Tristate	`json:"organizeImportsNumericCollation,omitempty"`
+	OrganizeImportsNumericCollation core.Tristate `json:"organizeImportsNumericCollation,omitempty"`
 	// Indicates which deterministic preset should be used to sort imports.
 	// "auto" detects the existing ordinal case sensitivity where possible.
-	OrganizeImportsSort	OrganizeImportsSort	`json:"organizeImportsSort,omitempty"`
+	OrganizeImportsSort OrganizeImportsSort `json:"organizeImportsSort,omitempty"`
 	// Indicates where named type-only imports should sort. "inline" sorts named imports without regard to if the import is type-only.
 	//
 	// Default: `auto`, which defaults to `last`
-	OrganizeImportsTypeOrder		OrganizeImportsTypeOrder	`json:"organizeImportsTypeOrder,omitempty"`
-	PreferGoToSourceDefinition		bool				`json:"preferGoToSourceDefinition,omitempty"`
-	PreferTypeOnlyAutoImports		core.Tristate			`json:"preferTypeOnlyAutoImports,omitempty"`
-	ProvidePrefixAndSuffixTextForRename	core.Tristate			`json:"providePrefixAndSuffixTextForRename,omitempty"`
-	ProvideRefactorNotApplicableReason	core.Tristate			`json:"provideRefactorNotApplicableReason,omitempty"`
-	QuotePreference				QuotePreference			`json:"quotePreference,omitempty"`
-	ReportStyleChecksAsWarnings		core.Tristate			`json:"reportStyleChecksAsWarnings,omitempty"`
-	ValidateEnabled				core.Tristate			`json:"validateEnabled,omitempty"`
-	WorkspaceSymbolsScope			WorkspaceSymbolsScope		`json:"workspaceSymbolsScope,omitempty"`
+	OrganizeImportsTypeOrder            OrganizeImportsTypeOrder `json:"organizeImportsTypeOrder,omitempty"`
+	PreferGoToSourceDefinition          bool                     `json:"preferGoToSourceDefinition,omitempty"`
+	PreferTypeOnlyAutoImports           core.Tristate            `json:"preferTypeOnlyAutoImports,omitempty"`
+	ProvidePrefixAndSuffixTextForRename core.Tristate            `json:"providePrefixAndSuffixTextForRename,omitempty"`
+	ProvideRefactorNotApplicableReason  core.Tristate            `json:"provideRefactorNotApplicableReason,omitempty"`
+	QuotePreference                     QuotePreference          `json:"quotePreference,omitempty"`
+	ReportStyleChecksAsWarnings         core.Tristate            `json:"reportStyleChecksAsWarnings,omitempty"`
+	ValidateEnabled                     core.Tristate            `json:"validateEnabled,omitempty"`
+	WorkspaceSymbolsScope               WorkspaceSymbolsScope    `json:"workspaceSymbolsScope,omitempty"`
 }
 
 func parsePreferenceIncludeInlayParameterNameHints(value any) IncludeInlayParameterNameHints {
@@ -200,12 +200,6 @@ func parsePreferenceIndentStyle(value any) IndentStyle {
 		case "smart":
 			return IndentStyleSmart
 		}
-	}
-	switch value := value.(type) {
-	case int:
-		return IndentStyle(value)
-	case float64:
-		return IndentStyle(value)
 	}
 	return IndentStyleSmart
 }
@@ -1061,8 +1055,8 @@ func (p *UserPreferences) MarshalJSONTo(enc *json.Encoder) error {
 	if p.FormatCodeSettings.EditorSettings.IndentSize != 0 {
 		setNestedValue(config, "format.indentSize", int(p.FormatCodeSettings.EditorSettings.IndentSize))
 	}
-	if p.FormatCodeSettings.EditorSettings.IndentStyle != 0 {
-		setNestedValue(config, "format.indentStyle", int(p.FormatCodeSettings.EditorSettings.IndentStyle))
+	if p.FormatCodeSettings.EditorSettings.IndentStyle != "" {
+		setNestedValue(config, "format.indentStyle", string(p.FormatCodeSettings.EditorSettings.IndentStyle))
 	}
 	if p.FormatCodeSettings.EditorSettings.NewLineCharacter != "" {
 		setNestedValue(config, "format.newLineCharacter", string(p.FormatCodeSettings.EditorSettings.NewLineCharacter))

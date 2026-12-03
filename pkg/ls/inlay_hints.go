@@ -42,13 +42,13 @@ func (l *LanguageService) ProvideInlayHint(
 			checker, done := program.GetTypeCheckerForFile(ctx, projection)
 			defer done()
 			inlayHintState := &inlayHintState{
-				ctx:			ctx,
-				span:			mapped.Span,
-				preferences:		inlayHintPreferences,
-				quotePreference:	quotePreference,
-				file:			projection,
-				checker:		checker,
-				converters:		l.converters,
+				ctx:             ctx,
+				span:            mapped.Span,
+				preferences:     inlayHintPreferences,
+				quotePreference: quotePreference,
+				file:            projection,
+				checker:         checker,
+				converters:      l.converters,
 			}
 			inlayHintState.visit(projection.AsNode())
 			result = append(result, inlayHintState.result...)
@@ -58,14 +58,14 @@ func (l *LanguageService) ProvideInlayHint(
 }
 
 type inlayHintState struct {
-	ctx		context.Context
-	span		core.TextRange
-	preferences	lsutil.InlayHintsPreferences
-	quotePreference	lsutil.QuotePreference
-	file		*ast.SourceFile
-	checker		*checker.Checker
-	converters	*lsconv.Converters
-	result		[]*lsproto.InlayHint
+	ctx             context.Context
+	span            core.TextRange
+	preferences     lsutil.InlayHintsPreferences
+	quotePreference lsutil.QuotePreference
+	file            *ast.SourceFile
+	checker         *checker.Checker
+	converters      *lsconv.Converters
+	result          []*lsproto.InlayHint
 }
 
 func (s *inlayHintState) visit(node *ast.Node) bool {
@@ -362,10 +362,10 @@ func (s *inlayHintState) addTypeHints(hint lsproto.StringOrInlayHintLabelParts, 
 		hint.InlayHintLabelParts = new(append([]*lsproto.InlayHintLabelPart{{Value: ": "}}, *hint.InlayHintLabelParts...))
 	}
 	s.result = append(s.result, &lsproto.InlayHint{
-		Label:		hint,
-		Position:	lspPosition,
-		Kind:		new(lsproto.InlayHintKindType),
-		PaddingLeft:	new(true),
+		Label:       hint,
+		Position:    lspPosition,
+		Kind:        new(lsproto.InlayHintKindType),
+		PaddingLeft: new(true),
 	})
 }
 
@@ -378,8 +378,8 @@ func (s *inlayHintState) addEnumMemberValueHints(text string, position int) {
 		Label: lsproto.StringOrInlayHintLabelParts{
 			String: new("= " + text),
 		},
-		Position:	lspPosition,
-		PaddingLeft:	new(true),
+		Position:    lspPosition,
+		PaddingLeft: new(true),
 	})
 }
 
@@ -398,10 +398,10 @@ func (s *inlayHintState) addParameterHints(text string, parameter *ast.Identifie
 	labelParts := lsproto.StringOrInlayHintLabelParts{InlayHintLabelParts: &displayParts}
 
 	s.result = append(s.result, &lsproto.InlayHint{
-		Label:		labelParts,
-		Position:	lspPosition,
-		Kind:		new(lsproto.InlayHintKindParameter),
-		PaddingRight:	new(true),
+		Label:        labelParts,
+		Position:     lspPosition,
+		Kind:         new(lsproto.InlayHintKindParameter),
+		PaddingRight: new(true),
 	})
 }
 
@@ -822,8 +822,8 @@ func (s *inlayHintState) getNodeDisplayPart(text string, node *ast.Node) *lsprot
 	// user somewhere wrong, so it is better to omit the target than to fabricate one.
 	if lspRange, fidelity := s.converters.ToLSPRangeForFeature(file, core.NewTextRange(pos, end), spanmap.FeatureInlayHints); fidelity.IsSingleSegment() {
 		part.Location = &lsproto.Location{
-			Uri:	lsconv.FileNameToDocumentURI(file.OriginalFileName()),
-			Range:	lspRange,
+			Uri:   lsconv.FileNameToDocumentURI(file.OriginalFileName()),
+			Range: lspRange,
 		}
 	}
 	return part
@@ -854,9 +854,9 @@ func (s *inlayHintState) getLiteralText(node *ast.LiteralLikeNode) string {
 }
 
 type parameterInfo struct {
-	parameter	*ast.IdentifierNode
-	name		string
-	isRestParameter	bool
+	parameter       *ast.IdentifierNode
+	name            string
+	isRestParameter bool
 }
 
 func (s *inlayHintState) getParameterIdentifierInfoAtPosition(signature *checker.Signature, pos int, argumentCount int, offsetFromEnd int, uncertainTupleSpread bool) *parameterInfo {
@@ -873,9 +873,9 @@ func (s *inlayHintState) getParameterIdentifierInfoAtPosition(signature *checker
 			return nil
 		}
 		return &parameterInfo{
-			parameter:		paramId,
-			name:			paramId.Text(),
-			isRestParameter:	false,
+			parameter:       paramId,
+			name:            paramId.Text(),
+			isRestParameter: false,
 		}
 	}
 
@@ -937,9 +937,9 @@ func (s *inlayHintState) getParameterIdentifierInfoAtPosition(signature *checker
 					isRestTupleElement = associatedName.AsParameterDeclaration().DotDotDotToken != nil
 				}
 				return &parameterInfo{
-					parameter:		associatedName.Name(),
-					name:			associatedName.Name().Text(),
-					isRestParameter:	isRestTupleElement,
+					parameter:       associatedName.Name(),
+					name:            associatedName.Name().Text(),
+					isRestParameter: isRestTupleElement,
 				}
 			}
 		}
@@ -953,9 +953,9 @@ func (s *inlayHintState) getParameterIdentifierInfoAtPosition(signature *checker
 	}
 	if pos == paramCount {
 		return &parameterInfo{
-			parameter:		restId,
-			name:			restParameter.Name(),
-			isRestParameter:	true,
+			parameter:       restId,
+			name:            restParameter.Name(),
+			isRestParameter: true,
 		}
 	}
 	return nil

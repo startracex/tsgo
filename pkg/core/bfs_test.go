@@ -17,10 +17,10 @@ func TestBreadthFirstSearchParallel(t *testing.T) {
 		// Test basic functionality with a simple DAG
 		// Graph: A -> B, A -> C, B -> D, C -> D
 		graph := map[string][]string{
-			"A":	{"B", "C"},
-			"B":	{"D"},
-			"C":	{"D"},
-			"D":	{},
+			"A": {"B", "C"},
+			"B": {"D"},
+			"C": {"D"},
+			"D": {},
 		}
 
 		children := func(node string) []string {
@@ -44,7 +44,7 @@ func TestBreadthFirstSearchParallel(t *testing.T) {
 				mu.Lock()
 				defer mu.Unlock()
 				visitedNodes = append(visitedNodes, node)
-				return false, false	// Never stop early
+				return false, false // Never stop early
 			})
 
 			// Should return nil since we never return true
@@ -62,13 +62,13 @@ func TestBreadthFirstSearchParallel(t *testing.T) {
 		t.Parallel()
 		// Test that nodes below the target level are not visited
 		graph := map[string][]string{
-			"Root":	{"L1A", "L1B"},
-			"L1A":	{"L2A", "L2B"},
-			"L1B":	{"L2C"},
-			"L2A":	{"L3A"},
-			"L2B":	{},
-			"L2C":	{},
-			"L3A":	{},
+			"Root": {"L1A", "L1B"},
+			"L1A":  {"L2A", "L2B"},
+			"L1B":  {"L2C"},
+			"L2A":  {"L3A"},
+			"L2B":  {},
+			"L2C":  {},
+			"L3A":  {},
 		}
 
 		children := func(node string) []string {
@@ -77,7 +77,7 @@ func TestBreadthFirstSearchParallel(t *testing.T) {
 
 		var visited collections.SyncSet[string]
 		core.BreadthFirstSearchParallelEx("Root", children, func(node string) (bool, bool) {
-			return node == "L2B", true	// Stop at level 2
+			return node == "L2B", true // Stop at level 2
 		}, core.BreadthFirstSearchOptions[string, string]{
 			Visited: &visited,
 		},
@@ -96,10 +96,10 @@ func TestBreadthFirstSearchParallel(t *testing.T) {
 		t.Parallel()
 		// Test that fallback behavior works correctly
 		graph := map[string][]string{
-			"A":	{"B", "C"},
-			"B":	{"D"},
-			"C":	{"D"},
-			"D":	{},
+			"A": {"B", "C"},
+			"B": {"D"},
+			"C": {"D"},
+			"D": {},
 		}
 
 		children := func(node string) []string {
@@ -108,7 +108,7 @@ func TestBreadthFirstSearchParallel(t *testing.T) {
 
 		var visited collections.SyncSet[string]
 		result := core.BreadthFirstSearchParallelEx("A", children, func(node string) (bool, bool) {
-			return node == "A", false	// Record A as a fallback, but do not stop
+			return node == "A", false // Record A as a fallback, but do not stop
 		}, core.BreadthFirstSearchOptions[string, string]{
 			Visited: &visited,
 		},
@@ -125,10 +125,10 @@ func TestBreadthFirstSearchParallel(t *testing.T) {
 		t.Parallel()
 		// Test that a stop result is preferred over a fallback
 		graph := map[string][]string{
-			"A":	{"B", "C"},
-			"B":	{"D"},
-			"C":	{"D"},
-			"D":	{},
+			"A": {"B", "C"},
+			"B": {"D"},
+			"C": {"D"},
+			"D": {},
 		}
 
 		children := func(node string) []string {
@@ -138,9 +138,9 @@ func TestBreadthFirstSearchParallel(t *testing.T) {
 		result := core.BreadthFirstSearchParallel("A", children, func(node string) (bool, bool) {
 			switch node {
 			case "A":
-				return true, false	// Record fallback
+				return true, false // Record fallback
 			case "D":
-				return true, true	// Stop at D
+				return true, true // Stop at D
 			default:
 				return false, false
 			}

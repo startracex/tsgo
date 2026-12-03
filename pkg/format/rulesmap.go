@@ -37,9 +37,9 @@ func getRuleBucketIndex(row ast.Kind, column ast.Kind) int {
 }
 
 const (
-	maskBitSize	= 5
-	mask		= 0b11111	// MaskBitSize bits
-	mapRowLength	= int(ast.KindLastToken) + 1
+	maskBitSize  = 5
+	mask         = 0b11111 // MaskBitSize bits
+	mapRowLength = int(ast.KindLastToken) + 1
 )
 
 /**
@@ -87,12 +87,12 @@ func buildRulesMap() [][]*ruleImpl {
 type RulesPosition int
 
 const (
-	RulesPositionStopRulesSpecific		RulesPosition	= 0
-	RulesPositionStopRulesAny		RulesPosition	= maskBitSize * 1
-	RulesPositionContextRulesSpecific	RulesPosition	= maskBitSize * 2
-	RulesPositionContextRulesAny		RulesPosition	= maskBitSize * 3
-	RulesPositionNoContextRulesSpecific	RulesPosition	= maskBitSize * 4
-	RulesPositionNoContextRulesAny		RulesPosition	= maskBitSize * 5
+	RulesPositionStopRulesSpecific      RulesPosition = 0
+	RulesPositionStopRulesAny           RulesPosition = maskBitSize * 1
+	RulesPositionContextRulesSpecific   RulesPosition = maskBitSize * 2
+	RulesPositionContextRulesAny        RulesPosition = maskBitSize * 3
+	RulesPositionNoContextRulesSpecific RulesPosition = maskBitSize * 4
+	RulesPositionNoContextRulesAny      RulesPosition = maskBitSize * 5
 )
 
 // The Rules list contains all the inserted rules into a rulebucket in the following order:

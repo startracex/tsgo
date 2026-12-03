@@ -74,16 +74,16 @@ func retryTimeoutScale(attempt int) int {
 // panic with [retryBail] to unwind the goroutine; the retry driver
 // recovers and either retries or surfaces a final failure.
 type retryT struct {
-	t	*testing.T
+	t *testing.T
 
 	// attempt is 1-based and increases on each retry. Per-event
 	// timeouts in helpers (waitForEvent etc.) scale from this so the
 	// fast-path uses a short deadline and only retries pay the cost of
 	// longer waits.
-	attempt	int
+	attempt int
 
-	failed	bool
-	skipped	bool
+	failed  bool
+	skipped bool
 }
 
 // retryBail is panicked by Fatal/Fatalf/SkipNow/Skip[f] to abort the
@@ -95,13 +95,13 @@ func newRetryT(t *testing.T, attempt int) *retryT {
 	return &retryT{t: t, attempt: attempt}
 }
 
-func (r *retryT) Helper()				{ r.t.Helper() }
-func (r *retryT) Cleanup(fn func())			{ r.t.Cleanup(fn) }
-func (r *retryT) TempDir() string			{ return r.t.TempDir() }
-func (r *retryT) Name() string				{ return r.t.Name() }
-func (r *retryT) Log(args ...any)			{ r.t.Helper(); r.t.Log(args...) }
-func (r *retryT) Logf(format string, args ...any)	{ r.t.Helper(); r.t.Logf(format, args...) }
-func (r *retryT) Failed() bool				{ return r.failed }
+func (r *retryT) Helper()                         { r.t.Helper() }
+func (r *retryT) Cleanup(fn func())               { r.t.Cleanup(fn) }
+func (r *retryT) TempDir() string                 { return r.t.TempDir() }
+func (r *retryT) Name() string                    { return r.t.Name() }
+func (r *retryT) Log(args ...any)                 { r.t.Helper(); r.t.Log(args...) }
+func (r *retryT) Logf(format string, args ...any) { r.t.Helper(); r.t.Logf(format, args...) }
+func (r *retryT) Failed() bool                    { return r.failed }
 
 func (r *retryT) Error(args ...any) {
 	r.t.Helper()

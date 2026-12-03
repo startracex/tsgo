@@ -40,19 +40,19 @@ const jsx = (
 	}
 
 	f.VerifyLinkedEditing(t, map[string][]lsproto.Range{
-		"0":	nil,
-		"1":	linkedCursors1,
-		"2":	linkedCursors1,
-		"3":	nil,
-		"4":	nil,
-		"5":	nil,
-		"6":	linkedCursors2,
-		"7":	linkedCursors2,
-		"8":	nil,
-		"9":	nil,
-		"10":	nil,
-		"11":	nil,	// this tag does not parse as a closing tag
-		"12":	nil,
-		"13":	nil,
+		"0":  nil,
+		"1":  linkedCursors1,
+		"2":  linkedCursors1,
+		"3":  nil,
+		"4":  nil,
+		"5":  nil,
+		"6":  linkedCursors2,
+		"7":  linkedCursors2,
+		"8":  nil,
+		"9":  nil,
+		"10": nil,
+		"11": nil, // this tag does not parse as a closing tag
+		"12": nil,
+		"13": nil,
 	})
 }

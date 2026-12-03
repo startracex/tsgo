@@ -8,6 +8,7 @@ import (
 
 	"github.com/startracex/tsgo/pkg/ast"
 	"github.com/startracex/tsgo/pkg/collections"
+	"github.com/startracex/tsgo/pkg/contentmapper"
 	"github.com/startracex/tsgo/pkg/core"
 	"github.com/startracex/tsgo/pkg/diagnostics"
 	"github.com/startracex/tsgo/pkg/packagejson"
@@ -18,12 +19,12 @@ import (
 )
 
 type resolved struct {
-	path				tspath.RootedFilePath
-	extension			string
-	packageId			PackageId
-	originalPath			tspath.RootedFilePath
-	resolvedUsingTsExtension	bool
-	resolvedUsingExtraExtensions	bool
+	path                         tspath.RootedFilePath
+	extension                    string
+	packageId                    PackageId
+	originalPath                 tspath.RootedFilePath
+	resolvedUsingTsExtension     bool
+	resolvedUsingExtraExtensions bool
 }
 
 func (r *resolved) shouldContinueSearching() bool {
@@ -46,9 +47,9 @@ func unresolved() *resolved {
 // omits any trailing separator; directoryOnly preserves the resolver behavior
 // that skips file lookup for candidates written with directory intent.
 type resolutionCandidate struct {
-	path		tspath.RootedPath
-	directoryPath	tspath.RootedDirectoryPath
-	directoryOnly	bool
+	path          tspath.RootedPath
+	directoryPath tspath.RootedDirectoryPath
+	directoryOnly bool
 }
 
 func resolutionCandidateFromNormalized(path string) resolutionCandidate {
@@ -57,8 +58,8 @@ func resolutionCandidateFromNormalized(path string) resolutionCandidate {
 		path = tspath.RemoveTrailingDirectorySeparator(path)
 	}
 	return resolutionCandidate{
-		path:		tspath.RootedPathFromNormalized(path),
-		directoryOnly:	directoryOnly,
+		path:          tspath.RootedPathFromNormalized(path),
+		directoryOnly: directoryOnly,
 	}
 }
 
@@ -105,8 +106,8 @@ func resolutionCandidateFromDiskLogicalPath(directory tspath.RootedDirectoryPath
 		return resolutionCandidate{path: directory.AsPath(), directoryOnly: directoryOnly}
 	}
 	return resolutionCandidate{
-		path:		directory.ResolveFileFromNormalizedRelative(path).AsPath(),
-		directoryOnly:	directoryOnly,
+		path:          directory.ResolveFileFromNormalizedRelative(path).AsPath(),
+		directoryOnly: directoryOnly,
 	}
 }
 
@@ -114,15 +115,15 @@ func resolutionCandidateFromEncodedPaths(directory tspath.RootedDirectoryPath, f
 	if filePath == directoryPath {
 		// File and directory resolution of the same input are identical.
 		return resolutionCandidate{
-			path:		directory.ResolveFile(filePath).AsPath(),
-			directoryOnly:	directoryOnly,
+			path:          directory.ResolveFile(filePath).AsPath(),
+			directoryOnly: directoryOnly,
 		}
 	}
 	resolvedDirectoryPath := directory.ResolveDirectory(directoryPath)
 	if directoryOnly {
 		return resolutionCandidate{
-			path:		resolvedDirectoryPath.AsPath(),
-			directoryOnly:	true,
+			path:          resolvedDirectoryPath.AsPath(),
+			directoryOnly: true,
 		}
 	}
 	candidate := resolutionCandidate{
@@ -153,8 +154,8 @@ func resolutionCandidateFromRelativePath(directory tspath.RootedDirectoryPath, p
 		return resolutionCandidate{path: directory.AsPath(), directoryOnly: true}
 	}
 	return resolutionCandidate{
-		path:		directory.ResolveRelativeFile(path).AsPath(),
-		directoryOnly:	directoryOnly,
+		path:          directory.ResolveRelativeFile(path).AsPath(),
+		directoryOnly: directoryOnly,
 	}
 }
 
@@ -234,8 +235,8 @@ type tracer struct {
 }
 
 type DiagAndArgs struct {
-	Message	*diagnostics.Message
-	Args	[]any
+	Message *diagnostics.Message
+	Args    []any
 }
 
 func (t *tracer) write(diag *diagnostics.Message, args ...any) {
@@ -252,29 +253,32 @@ func (t *tracer) getTraces() []DiagAndArgs {
 }
 
 type resolutionState struct {
-	resolver	*DefaultResolver
-	tracer		*tracer
+	resolver *DefaultResolver
+	tracer   *tracer
 
 	// request fields
-	name					string
-	containingDirectory			tspath.RootedDirectoryPath
-	containingDirectoryHasTrailingSeparator	bool
-	isConfigLookup				bool
-	features				NodeResolutionFeatures
-	esmMode					bool
-	conditions				[]string
-	extensions				extensions
-	compilerOptions				*core.CompilerOptions
-	resolvePackageDirectoryOnly		bool
+	name                                    string
+	containingDirectory                     tspath.RootedDirectoryPath
+	containingDirectoryHasTrailingSeparator bool
+	isConfigLookup                          bool
+	features                                NodeResolutionFeatures
+	esmMode                                 bool
+	conditions                              []string
+	extensions                              extensions
+	compilerOptions                         *core.CompilerOptions
+	resolvePackageDirectoryOnly             bool
 
 	// state fields
 	// candidateEndingIsFromConfig is set when the candidate file extension originated from
 	// configuration (package.json fields, tsconfig.json paths entries, or wildcard substitutions)
 	// rather than from the module specifier written in source code. When true, resolvedUsingTsExtension
 	// is suppressed so the checker does not attempt to extract a TS extension from the original specifier.
-	candidateEndingIsFromConfig	bool
-	resolvedPackageDirectory	bool
-	diagnostics			[]*ast.Diagnostic
+	candidateEndingIsFromConfig bool
+	resolvedPackageDirectory    bool
+	diagnostics                 []*ast.Diagnostic
+	// unclaimedCandidate is the first existing file skipped because its content mapper
+	// extension is outside every mapper's include.
+	unclaimedCandidate tspath.RootedFilePath
 }
 
 func newResolutionState(
@@ -287,11 +291,11 @@ func newResolutionState(
 	resolver *DefaultResolver, traceBuilder *tracer,
 ) *resolutionState {
 	state := &resolutionState{
-		name:			name,
-		containingDirectory:	containingDirectory,
-		compilerOptions:	GetCompilerOptionsWithRedirect(compilerOptions, redirectedReference),
-		resolver:		resolver,
-		tracer:			traceBuilder,
+		name:                name,
+		containingDirectory: containingDirectory,
+		compilerOptions:     GetCompilerOptionsWithRedirect(compilerOptions, redirectedReference),
+		resolver:            resolver,
+		tracer:              traceBuilder,
 	}
 
 	if isTypeReferenceDirective {
@@ -341,26 +345,27 @@ func GetCompilerOptionsWithRedirect(compilerOptions *core.CompilerOptions, redir
 
 type DefaultResolver struct {
 	*ResolutionData
-	fs		vfs.FS
-	baseDirectory	tspath.RootedDirectoryPath
+	fs            vfs.FS
+	baseDirectory tspath.RootedDirectoryPath
 	// reportDiagnostic: DiagnosticReporter
 
-	moduleResolutionCache		moduleResolutionCache
-	typeRefDirectiveResolutionCache	typeRefDirectiveResolutionCache
+	moduleResolutionCache           moduleResolutionCache
+	typeRefDirectiveResolutionCache typeRefDirectiveResolutionCache
 
 	// Cached representations for `core.CompilerOptions.paths`, keyed by the
 	// path mappings themselves. This does not handle other path patterns such
 	// as `typesVersions`.
-	parsedPatternsForPaths	parsedPatternsCache
+	parsedPatternsForPaths parsedPatternsCache
 }
 
 type ResolverOptions struct {
-	Host			ResolutionHost
-	CompilerOptions		*core.CompilerOptions
-	TypingsLocation		tspath.RootedDirectoryPath
-	ProjectName		string
-	ExtraExtensions		[]string
-	PackageJsonCache	*packagejson.InfoCache
+	Host                     ResolutionHost
+	CompilerOptions          *core.CompilerOptions
+	TypingsLocation          tspath.RootedDirectoryPath
+	ProjectName              string
+	ExtraExtensions          []string
+	ContentMapperFileMatcher *contentmapper.FileMatcher
+	PackageJsonCache         *packagejson.InfoCache
 }
 
 func (r *DefaultResolver) BaseDirectory() tspath.RootedDirectoryPath {
@@ -385,9 +390,9 @@ func (d *ResolutionData) NewResolver(host ResolutionHost) *DefaultResolver {
 		panic("package JSON cache and resolver must use the same case sensitivity")
 	}
 	return &DefaultResolver{
-		ResolutionData:	d,
-		fs:		fs,
-		baseDirectory:	baseDirectory,
+		ResolutionData: d,
+		fs:             fs,
+		baseDirectory:  baseDirectory,
 	}
 }
 
@@ -438,11 +443,11 @@ func (r *DefaultResolver) ResolveTypeReferenceDirective(
 	fromInferredTypesContainingFile := containingFile.BaseName() == InferredTypesContainingFile
 
 	cacheKey := typeRefDirectiveResolutionCacheKey{
-		containingDirectory:			containingDirectory,
-		typeReferenceName:			typeReferenceDirectiveName,
-		resolutionMode:				resolutionMode,
-		redirectConfigName:			getRedirectConfigName(redirectedReference),
-		fromInferredTypesContainingFile:	fromInferredTypesContainingFile,
+		containingDirectory:             containingDirectory,
+		typeReferenceName:               typeReferenceDirectiveName,
+		resolutionMode:                  resolutionMode,
+		redirectConfigName:              getRedirectConfigName(redirectedReference),
+		fromInferredTypesContainingFile: fromInferredTypesContainingFile,
 	}
 
 	if traceBuilder == nil {
@@ -485,10 +490,10 @@ func (r *DefaultResolver) resolveModuleName(moduleName string, containingFile ts
 	traceBuilder := r.newTraceBuilder()
 
 	cacheKey := moduleResolutionCacheKey{
-		containingDirectory:	containingDirectory,
-		moduleName:		moduleName,
-		resolutionMode:		resolutionMode,
-		redirectConfigName:	getRedirectConfigName(redirectedReference),
+		containingDirectory: containingDirectory,
+		moduleName:          moduleName,
+		resolutionMode:      resolutionMode,
+		redirectConfigName:  getRedirectConfigName(redirectedReference),
 	}
 
 	if traceBuilder == nil {
@@ -519,6 +524,9 @@ func (r *DefaultResolver) resolveModuleName(moduleName string, containingFile ts
 	case core.ModuleResolutionKindNode16, core.ModuleResolutionKindNodeNext, core.ModuleResolutionKindBundler:
 		state := newResolutionState(moduleName, containingDirectory, false /*isTypeReferenceDirective*/, resolutionMode, compilerOptions, redirectedReference, r, traceBuilder)
 		result = state.resolveNodeLike()
+		if !result.IsResolved() {
+			result.UnclaimedContentMapperFile = state.unclaimedCandidate
+		}
 	default:
 		panic(fmt.Sprintf("Unexpected moduleResolution: %d", moduleResolution))
 	}
@@ -570,10 +578,10 @@ func (r *DefaultResolver) tryResolveFromTypingsLocation(moduleName string, conta
 	state := newResolutionState(
 		moduleName,
 		containingDirectory,
-		false,			/*isTypeReferenceDirective*/
-		core.ModuleKindNone,	// resolutionMode,
+		false,               /*isTypeReferenceDirective*/
+		core.ModuleKindNone, // resolutionMode,
 		r.compilerOptions,
-		nil,	// redirectedReference,
+		nil, // redirectedReference,
 		r,
 		traceBuilder,
 	)
@@ -992,11 +1000,11 @@ func (r *resolutionState) loadModuleFromTargetExportOrImport(extensions extensio
 				}()
 				if result := r.resolveNodeLike(); result.IsResolved() {
 					return &resolved{
-						path:				result.ResolvedFileName,
-						extension:			result.Extension,
-						packageId:			result.PackageId,
-						originalPath:			result.OriginalPath,
-						resolvedUsingTsExtension:	result.ResolvedUsingTsExtension,
+						path:                     result.ResolvedFileName,
+						extension:                result.Extension,
+						packageId:                result.PackageId,
+						originalPath:             result.OriginalPath,
+						resolvedUsingTsExtension: result.ResolvedUsingTsExtension,
 					}
 				}
 				return continueSearching()
@@ -1141,7 +1149,7 @@ func (r *resolutionState) tryLoadInputFileForPath(finalCandidate resolutionCandi
 					diagnostics.The_project_root_is_ambiguous_but_is_required_to_resolve_import_map_entry_0_in_file_1_Supply_the_rootDir_compiler_option_to_disambiguate,
 					diagnostics.The_project_root_is_ambiguous_but_is_required_to_resolve_export_map_entry_0_in_file_1_Supply_the_rootDir_compiler_option_to_disambiguate,
 				),
-				core.IfElse(entry == "", ".", entry),	// replace empty string with `.` - the reverse of the operation done when entries are built - so main entrypoint errors don't look weird
+				core.IfElse(entry == "", ".", entry), // replace empty string with `.` - the reverse of the operation done when entries are built - so main entrypoint errors don't look weird
 				packagePath.AsString(),
 			)
 			r.diagnostics = append(r.diagnostics, diagnostic)
@@ -1369,10 +1377,7 @@ func (r *resolutionState) loadModuleFromSpecificNodeModulesDirectory(ext extensi
 
 func (r *resolutionState) createResolvedModuleHandlingSymlink(resolved *resolved) *ResolvedModule {
 	isExternalLibraryImport := resolved != nil && resolved.path.ContainsLowercaseDirectorySequence("/node_modules/")
-	if r.compilerOptions.PreserveSymlinks != core.TSTrue &&
-		isExternalLibraryImport &&
-		resolved.originalPath == "" &&
-		!tspath.IsExternalModuleNameRelative(r.name) {
+	if isExternalLibraryImport && resolved.originalPath == "" && r.shouldResolveSymlink(resolved.path) {
 		originalPath, resolvedFileName := r.getOriginalAndResolvedFileName(resolved.path)
 		if originalPath != "" {
 			resolved.path = resolvedFileName
@@ -1380,6 +1385,13 @@ func (r *resolutionState) createResolvedModuleHandlingSymlink(resolved *resolved
 		}
 	}
 	return r.createResolvedModule(resolved, isExternalLibraryImport)
+}
+
+// shouldResolveSymlink reports whether a module resolved at fileName is loaded under its realpath.
+func (r *resolutionState) shouldResolveSymlink(fileName tspath.RootedFilePath) bool {
+	return r.compilerOptions.PreserveSymlinks != core.TSTrue &&
+		fileName.ContainsLowercaseDirectorySequence("/node_modules/") &&
+		!tspath.IsExternalModuleNameRelative(r.name)
 }
 
 func (r *resolutionState) createResolvedModule(resolved *resolved, isExternalLibraryImport bool) *ResolvedModule {
@@ -1495,8 +1507,8 @@ func (r *resolutionState) tryLoadModuleUsingPaths(extensions extensions, moduleN
 			if extensionFromSubst != "" {
 				if path, ok := r.tryFile(candidate, extensionFromSubst); ok {
 					return &resolved{
-						path:		path,
-						extension:	extensionFromSubst,
+						path:      path,
+						extension: extensionFromSubst,
 					}
 				}
 			}
@@ -1655,7 +1667,7 @@ func (r *resolutionState) loadModuleFromFile(extensions extensions, candidate re
 func (r *resolutionState) loadModuleFromFileNoImplicitExtensions(extensions extensions, candidate resolutionCandidate) *resolved {
 	base := candidate.path.BaseName()
 	if !strings.Contains(base, ".") {
-		return continueSearching()	// extensionless import, no lookups performed, since we don't support extensionless files
+		return continueSearching() // extensionless import, no lookups performed, since we don't support extensionless files
 	}
 	extensionless, extension := candidate.SplitExtension(r.resolver.extraExtensions)
 	if r.tracer != nil {
@@ -1771,7 +1783,7 @@ func (r *resolutionState) tryAddingExtensions(extensionless tspath.FileNameStem,
 		}
 		return continueSearching()
 	default:
-		isExtraExtension := slices.Contains(r.resolver.extraExtensions, originalExtension)
+		isExtraExtension := r.extensions&extensionsTypeScript != 0 && slices.Contains(r.resolver.extraExtensions, originalExtension)
 		if isExtraExtension {
 			// A fully specified import of an extraExtension resolves directly to the file.
 			if resolved := r.tryExtension(originalExtension, extensionless, false); !resolved.shouldContinueSearching() {
@@ -1796,9 +1808,9 @@ func (r *resolutionState) tryExtension(extension string, extensionless tspath.Fi
 	fileName := resolutionCandidateFromFileName(extensionless.AppendSuffix(extension))
 	if path, ok := r.tryFile(fileName, extension); ok {
 		return &resolved{
-			path:				path,
-			extension:			extension,
-			resolvedUsingTsExtension:	!r.candidateEndingIsFromConfig && resolvedUsingTsExtension,
+			path:                     path,
+			extension:                extension,
+			resolvedUsingTsExtension: !r.candidateEndingIsFromConfig && resolvedUsingTsExtension,
 		}
 	}
 	return continueSearching()
@@ -1832,6 +1844,15 @@ func (r *resolutionState) tryFile(fileName resolutionCandidate, extension string
 
 func (r *resolutionState) tryFileLookup(fileName tspath.RootedFilePath) bool {
 	if r.resolver.fs.FileExists(fileName) {
+		if unclaimed := r.unclaimedContentMapperFile(fileName); unclaimed != "" {
+			if r.tracer != nil {
+				r.tracer.write(diagnostics.File_0_has_a_registered_content_mapper_extension_but_does_not_match_any_content_mapper_s_include, unclaimed)
+			}
+			if r.unclaimedCandidate == "" {
+				r.unclaimedCandidate = unclaimed
+			}
+			return false
+		}
 		if r.tracer != nil {
 			r.tracer.write(diagnostics.File_0_exists_use_it_as_a_name_resolution_result, fileName)
 		}
@@ -1840,6 +1861,23 @@ func (r *resolutionState) tryFileLookup(fileName tspath.RootedFilePath) bool {
 		r.tracer.write(diagnostics.File_0_does_not_exist, fileName)
 	}
 	return false
+}
+
+// unclaimedContentMapperFile returns the path the existing file would be loaded under if no
+// content mapper's include claims it. Includes match the loaded path, which is the realpath
+// when resolution resolves symlinks.
+func (r *resolutionState) unclaimedContentMapperFile(fileName tspath.RootedFilePath) tspath.RootedFilePath {
+	matcher := r.resolver.contentMapperFileMatcher
+	if !matcher.HasRegisteredExtension(fileName) {
+		return ""
+	}
+	if r.shouldResolveSymlink(fileName) {
+		fileName = r.realPath(fileName)
+	}
+	if matcher.IsUnclaimed(fileName) {
+		return fileName
+	}
+	return ""
 }
 
 func (r *resolutionState) loadNodeModuleFromDirectory(extensions extensions, candidate resolutionCandidate, considerPackageJson bool) *resolved {
@@ -1854,8 +1892,8 @@ func (r *resolutionState) loadNodeModuleFromDirectory(extensions extensions, can
 
 func (r *resolutionState) loadNodeModuleFromDirectoryWorker(ext extensions, candidate tspath.RootedDirectoryPath, packageInfo *packagejson.InfoCacheEntry) *resolved {
 	var (
-		packageFile	resolutionCandidate
-		versionPaths	packagejson.VersionPaths
+		packageFile  resolutionCandidate
+		versionPaths packagejson.VersionPaths
 	)
 	if packageInfo.Exists() {
 		versionPaths = packageInfo.Contents.GetVersionPaths(r.getTraceFunc())
@@ -1964,9 +2002,9 @@ func (r *resolutionState) loadFileNameFromPackageJSONField(extensions extensions
 			// - import "pkg/foo" with pattern "./*.ts" -> false (extension in pattern, not specifier)
 			resolvedUsingTsExtension := strings.HasSuffix(packageJSONValue, "*") && extension != ""
 			return &resolved{
-				path:				path,
-				extension:			extension,
-				resolvedUsingTsExtension:	resolvedUsingTsExtension,
+				path:                     path,
+				extension:                extension,
+				resolvedUsingTsExtension: resolvedUsingTsExtension,
 			}
 		}
 		return continueSearching()
@@ -1975,8 +2013,8 @@ func (r *resolutionState) loadFileNameFromPackageJSONField(extensions extensions
 	if r.isConfigLookup && extensions&extensionsJson != 0 && fileName.ExtensionIs(tspath.ExtensionJson) {
 		if path, ok := r.tryFile(candidate, tspath.ExtensionJson); ok {
 			return &resolved{
-				path:		path,
-				extension:	tspath.ExtensionJson,
+				path:      path,
+				extension: tspath.ExtensionJson,
 			}
 		}
 	}
@@ -2030,11 +2068,11 @@ func (r *resolutionState) getPackageJsonInfo(packageDirectory packagejson.Packag
 			r.tracer.write(diagnostics.Found_package_json_at_0, packageJsonFileName)
 		}
 		result := &packagejson.InfoCacheEntry{
-			PackageDirectory:	packageDirectory,
-			DirectoryExists:	true,
+			PackageDirectory: packageDirectory,
+			DirectoryExists:  true,
 			Contents: &packagejson.PackageJson{
-				Fields:		packageJsonContent,
-				Parseable:	err == nil,
+				Fields:    packageJsonContent,
+				Parseable: err == nil,
 			},
 		}
 		result = r.resolver.packageJsonInfoCache.Set(packageDirectory, result)
@@ -2044,8 +2082,8 @@ func (r *resolutionState) getPackageJsonInfo(packageDirectory packagejson.Packag
 			r.tracer.write(diagnostics.File_0_does_not_exist, packageJsonFileName)
 		}
 		_ = r.resolver.packageJsonInfoCache.Set(packageDirectory, &packagejson.InfoCacheEntry{
-			PackageDirectory:	packageDirectory,
-			DirectoryExists:	directoryExists,
+			PackageDirectory: packageDirectory,
+			DirectoryExists:  directoryExists,
 		})
 	}
 	return nil
@@ -2065,10 +2103,10 @@ func (r *resolutionState) getPackageId(resolvedFileName tspath.RootedFilePath, p
 					subModuleName = relative.AsString()
 				}
 				return PackageId{
-					Name:			name,
-					Version:		version,
-					SubModuleName:		subModuleName,
-					PeerDependencies:	r.readPackageJsonPeerDependencies(packageInfo),
+					Name:             name,
+					Version:          version,
+					SubModuleName:    subModuleName,
+					PeerDependencies: r.readPackageJsonPeerDependencies(packageInfo),
 				}
 			}
 		}
@@ -2156,7 +2194,7 @@ func (r *resolutionState) conditionMatches(condition string) bool {
 		return true
 	}
 	if !slices.Contains(r.conditions, "types") {
-		return false	// only apply versioned types conditions if the types condition is applied
+		return false // only apply versioned types conditions if the types condition is applied
 	}
 	return IsApplicableVersionedTypesKey(condition)
 }
@@ -2230,8 +2268,8 @@ func moveToNextDirectorySeparatorIfAvailable(path string, prevSeparatorIndex int
 }
 
 type ParsedPatterns struct {
-	matchableStringSet	collections.Set[string]
-	patterns		[]core.Pattern
+	matchableStringSet collections.Set[string]
+	patterns           []core.Pattern
 }
 
 func (r *DefaultResolver) getParsedPatternsForPaths(compilerOptions *core.CompilerOptions) *ParsedPatterns {
@@ -2272,16 +2310,16 @@ func TryParsePatterns(pathMappings *collections.OrderedMap[string, []string]) *P
 		}
 	}
 	return &ParsedPatterns{
-		matchableStringSet:	matchableStringSet,
-		patterns:		patterns,
+		matchableStringSet: matchableStringSet,
+		patterns:           patterns,
 	}
 }
 
 func MatchPatternOrExact(patterns *ParsedPatterns, candidate string) core.Pattern {
 	if patterns.matchableStringSet.Has(candidate) {
 		return core.Pattern{
-			Text:		candidate,
-			StarIndex:	-1,
+			Text:      candidate,
+			StarIndex: -1,
 		}
 	}
 	if len(patterns.patterns) == 0 {
@@ -2328,8 +2366,8 @@ func extensionIsOk(extensions extensions, extension string) bool {
 }
 
 type fileSystemResolutionHost struct {
-	fs			vfs.FS
-	currentDirectory	tspath.RootedDirectoryPath
+	fs               vfs.FS
+	currentDirectory tspath.RootedDirectoryPath
 }
 
 func (h *fileSystemResolutionHost) FS() vfs.FS {
@@ -2342,8 +2380,8 @@ func (h *fileSystemResolutionHost) GetCurrentDirectory() tspath.RootedDirectoryP
 
 func ResolveConfig(moduleName string, containingFile tspath.RootedFilePath, fs vfs.FS) *ResolvedModule {
 	resolver := NewResolver(ResolverOptions{
-		Host:			&fileSystemResolutionHost{fs: fs, currentDirectory: containingFile.Directory()},
-		CompilerOptions:	&core.CompilerOptions{ModuleResolution: core.ModuleResolutionKindNodeNext},
+		Host:            &fileSystemResolutionHost{fs: fs, currentDirectory: containingFile.Directory()},
+		CompilerOptions: &core.CompilerOptions{ModuleResolution: core.ModuleResolutionKindNodeNext},
 	})
 	return resolver.resolveConfig(moduleName, containingFile)
 }
@@ -2399,7 +2437,7 @@ type Ending int
 
 const (
 	// EndingFixed indicates that the module specifier cannot be changed without changing its resolution.
-	EndingFixed	Ending	= iota
+	EndingFixed Ending = iota
 	// EndingExtensionChangeable indicates that the module specifier's extension portion was inferred from a
 	// file on disk, so an interchangeable one could be used instead (e.g. replacing .d.ts with .js).
 	EndingExtensionChangeable
@@ -2411,17 +2449,17 @@ const (
 
 type ResolvedEntrypoint struct {
 	// OriginalFileName is the symlink path if the entrypoint was discovered at a symlink. Empty otherwise.
-	OriginalFileName	tspath.RootedFilePath
+	OriginalFileName tspath.RootedFilePath
 	// ResolvedFileName is the real path to the entrypoint file.
-	ResolvedFileName	tspath.RootedFilePath
-	ResolvedPath		tspath.PathKey
-	ModuleSpecifier		tspath.ModuleSpecifier
+	ResolvedFileName tspath.RootedFilePath
+	ResolvedPath     tspath.PathKey
+	ModuleSpecifier  tspath.ModuleSpecifier
 	// Ending indicates whether the file name and extension portion of ModuleSpecifier is fixed or can be changed.
-	Ending	Ending
+	Ending Ending
 	// IncludeConditions are the conditions that a resolver must have to reach this entrypoint.
-	IncludeConditions	*collections.Set[string]
+	IncludeConditions *collections.Set[string]
 	// ExcludeConditions are the conditions that a resolver must not have to reach this entrypoint.
-	ExcludeConditions	*collections.Set[string]
+	ExcludeConditions *collections.Set[string]
 }
 
 func (e *ResolvedEntrypoint) SymlinkOrRealpath() tspath.RootedFilePath {
@@ -2507,13 +2545,13 @@ func (r *DefaultResolver) createResolvedEntrypointHandlingSymlink(fileName tspat
 		resolvedFileName = tspath.RootedFilePathFromPath(realPath)
 	}
 	return &ResolvedEntrypoint{
-		OriginalFileName:	originalFileName,
-		ResolvedFileName:	resolvedFileName,
-		ResolvedPath:		r.fs.CaseSensitivity().PathKey(tspath.RootedPath(resolvedFileName)),
-		ModuleSpecifier:	moduleSpecifier,
-		IncludeConditions:	includeConditions,
-		ExcludeConditions:	excludeConditions,
-		Ending:			ending,
+		OriginalFileName:  originalFileName,
+		ResolvedFileName:  resolvedFileName,
+		ResolvedPath:      r.fs.CaseSensitivity().PathKey(tspath.RootedPath(resolvedFileName)),
+		ModuleSpecifier:   moduleSpecifier,
+		IncludeConditions: includeConditions,
+		ExcludeConditions: excludeConditions,
+		Ending:            ending,
 	}
 }
 

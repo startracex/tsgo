@@ -25,8 +25,8 @@ func TestTypeEraserJSDocExportAssignment(t *testing.T) {
 			parsetestutil.CheckDiagnostics(t, file)
 			assert.Assert(t, file.Statements.Nodes[0].AsExportAssignment().Type != nil)
 			transformed := tstransforms.NewTypeEraserTransformer(&transformers.TransformOptions{
-				CompilerOptions:	&core.CompilerOptions{},
-				Context:		printer.NewEmitContext(),
+				CompilerOptions: &core.CompilerOptions{},
+				Context:         printer.NewEmitContext(),
 			}).TransformSourceFile(file)
 			assert.Assert(t, transformed.Statements.Nodes[0].AsExportAssignment().Type == nil)
 			emittestutil.CheckEmit(t, nil, transformed, "/** @type {"+typeText+"} */\nexport default foo;")
@@ -37,8 +37,8 @@ func TestTypeEraserJSDocExportAssignment(t *testing.T) {
 func TestTypeEraserJSDocWrappedTypes(t *testing.T) {
 	t.Parallel()
 	for _, test := range []struct {
-		name	string
-		input	string
+		name  string
+		input string
 	}{
 		{name: "nullable property", input: "const obj = {\n    /** @type {?number} */\n    p: null\n};"},
 		{name: "non-nullable shorthand", input: "const p = 1;\nconst obj = {\n    /** @type {!number} */\n    p\n};"},
@@ -52,8 +52,8 @@ func TestTypeEraserJSDocWrappedTypes(t *testing.T) {
 			}, test.input, core.ScriptKindJS)
 			parsetestutil.CheckDiagnostics(t, file)
 			transformed := tstransforms.NewTypeEraserTransformer(&transformers.TransformOptions{
-				CompilerOptions:	&core.CompilerOptions{},
-				Context:		printer.NewEmitContext(),
+				CompilerOptions: &core.CompilerOptions{},
+				Context:         printer.NewEmitContext(),
 			}).TransformSourceFile(file)
 			emittestutil.CheckEmit(t, nil, transformed, test.input)
 		})
@@ -63,11 +63,11 @@ func TestTypeEraserJSDocWrappedTypes(t *testing.T) {
 func TestTypeEraser(t *testing.T) {
 	t.Parallel()
 	data := []struct {
-		title	string
-		input	string
-		output	string
-		jsx	bool
-		vms	bool
+		title  string
+		input  string
+		output string
+		jsx    bool
+		vms    bool
 	}{
 		{title: "Modifiers", input: "class C { public x; private y }", output: "class C {\n    x;\n    y;\n}"},
 		{title: "InterfaceDeclaration", input: "interface I { }", output: ""},

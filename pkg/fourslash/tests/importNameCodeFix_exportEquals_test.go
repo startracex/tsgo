@@ -26,7 +26,7 @@ let x: b;`
 	defer done()
 	f.GoToFile(t, "/b.ts")
 	f.VerifyCodeFixAll(t, fourslash.VerifyCodeFixAllOptions{
-		FixID:	"fixMissingImport",
+		FixID: "fixMissingImport",
 		NewFileContent: `import { b } from "./a";
 import a = require("./a");
 

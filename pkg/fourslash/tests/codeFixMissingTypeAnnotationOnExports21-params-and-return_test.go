@@ -26,7 +26,7 @@ export const bar = (a = foo()) =>
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Add return type 'number'",
+		Description: "Add return type 'number'",
 		NewFileContent: `/**
  * Test
  */
@@ -37,11 +37,11 @@ export function foo(): number { return 0; }
 export const bar = (a = foo()): number =>
    a;
 // Trivia`,
-		Index:		0,
-		ApplyChanges:	true,
+		Index:        0,
+		ApplyChanges: true,
 	})
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Add annotation of type 'number'",
+		Description: "Add annotation of type 'number'",
 		NewFileContent: `/**
  * Test
  */
@@ -52,7 +52,7 @@ export function foo(): number { return 0; }
 export const bar = (a: number = foo()): number =>
    a;
 // Trivia`,
-		Index:		0,
-		ApplyChanges:	true,
+		Index:        0,
+		ApplyChanges: true,
 	})
 }

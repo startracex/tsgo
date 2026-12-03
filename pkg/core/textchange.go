@@ -4,7 +4,7 @@ import "strings"
 
 type TextChange struct {
 	TextRange
-	NewText	string
+	NewText string
 }
 
 func (t TextChange) ApplyTo(text string) string {

@@ -28,8 +28,8 @@ type watcherBackend interface {
 }
 
 type watchEvent struct {
-	path	tspath.RootedPath
-	kind	fswatch.EventKind
+	path tspath.RootedPath
+	kind fswatch.EventKind
 }
 
 type watchCallback func(events []watchEvent, err error)
@@ -43,8 +43,8 @@ func (d defaultWatcherBackend) WatchDirectory(dir tspath.RootedDirectoryPath, fn
 		typedEvents := make([]watchEvent, len(events))
 		for i, event := range events {
 			typedEvents[i] = watchEvent{
-				path:	tspath.RootedPathFromAbsolute(event.Path),
-				kind:	event.Kind,
+				path: tspath.RootedPathFromAbsolute(event.Path),
+				kind: event.Kind,
 			}
 		}
 		fn(typedEvents, err)
@@ -56,21 +56,21 @@ func (d defaultWatcherBackend) WatchDirectory(dir tspath.RootedDirectoryPath, fn
 // Events are delivered to onChanges in batches as `*lsproto.FileEvent`,
 // shaped exactly like a `workspace/didChangeWatchedFiles` notification.
 type Watcher struct {
-	fs		vfs.FS
-	backend		watcherBackend
-	onChanges	func(changes []*lsproto.FileEvent)
-	logger		logging.Logger
+	fs        vfs.FS
+	backend   watcherBackend
+	onChanges func(changes []*lsproto.FileEvent)
+	logger    logging.Logger
 
-	mu	sync.Mutex
+	mu sync.Mutex
 	// watches holds the watches associated with each LSP WatcherID. A single id
 	// may map to more than one watch because each FileSystemWatcher in the
 	// registration becomes its own watch (different roots and kinds).
-	watches	map[string][]*watch
-	closed	bool
+	watches map[string][]*watch
+	closed  bool
 
 	// Pending batch state, protected by mu.
-	pending		map[string]*lsproto.FileEvent
-	flushTimer	*time.Timer
+	pending    map[string]*lsproto.FileEvent
+	flushTimer *time.Timer
 }
 
 // watch represents one FileSystemWatcher from the LSP registration.
@@ -94,16 +94,16 @@ type Watcher struct {
 //
 // All path fields are tspath-style (forward-slash) absolute paths.
 type watch struct {
-	watcher			*Watcher
-	requestedDirectory	tspath.RootedDirectoryPath	// directory requested by the LSP layer (possibly a symlink)
-	kind			lsproto.WatchKind
-	recursive		bool	// whether the target subscription should be recursive
+	watcher            *Watcher
+	requestedDirectory tspath.RootedDirectoryPath // directory requested by the LSP layer (possibly a symlink)
+	kind               lsproto.WatchKind
+	recursive          bool // whether the target subscription should be recursive
 
-	mu			sync.Mutex
-	subscription		io.Closer			// current subscription (target or ancestor); nil if none
-	watchedDirectory	tspath.RootedDirectoryPath	// canonicalized directory 'subscription' is rooted at
-	watchingTarget		bool				// whether 'subscription' is rooted at the target directory
-	closed			bool
+	mu               sync.Mutex
+	subscription     io.Closer                  // current subscription (target or ancestor); nil if none
+	watchedDirectory tspath.RootedDirectoryPath // canonicalized directory 'subscription' is rooted at
+	watchingTarget   bool                       // whether 'subscription' is rooted at the target directory
+	closed           bool
 }
 
 // New constructs a Watcher backed by internal/fswatch's platform-default
@@ -121,11 +121,11 @@ func NewWithFSWatcher(fs vfs.FS, watcher fswatch.Watcher, onChanges func(changes
 
 func newWithBackend(fs vfs.FS, backend watcherBackend, onChanges func(changes []*lsproto.FileEvent), logger logging.Logger) *Watcher {
 	return &Watcher{
-		fs:		fs,
-		backend:	backend,
-		onChanges:	onChanges,
-		logger:		logger,
-		watches:	make(map[string][]*watch),
+		fs:        fs,
+		backend:   backend,
+		onChanges: onChanges,
+		logger:    logger,
+		watches:   make(map[string][]*watch),
 	}
 }
 
@@ -161,10 +161,10 @@ func (w *Watcher) WatchFiles(id string, fileSystemWatchers []*lsproto.FileSystem
 			continue
 		}
 		newWatch := &watch{
-			watcher:		w,
-			requestedDirectory:	directory,
-			kind:			effectiveKind(fileSystemWatcher),
-			recursive:		isRecursiveGlob(fileSystemWatcher),
+			watcher:            w,
+			requestedDirectory: directory,
+			kind:               effectiveKind(fileSystemWatcher),
+			recursive:          isRecursiveGlob(fileSystemWatcher),
 		}
 		if err := newWatch.reconcile(false /*emitSynthetic*/); err != nil {
 			w.logger.Logf("lspwatcher: failed to register watcher %q for %q: %v", id, directory, err)
@@ -267,7 +267,7 @@ func (w *watch) reconcile(emitSyntheticCreates bool) error {
 		}
 		if watcher.fs.DirectoryExists(w.requestedDirectory) {
 			if w.watchingTarget && w.subscription != nil {
-				return nil	// already watching the target
+				return nil // already watching the target
 			}
 			targetDirectory := w.requestedDirectory
 			var options []fswatch.WatchOption
@@ -305,7 +305,7 @@ func (w *watch) reconcile(emitSyntheticCreates bool) error {
 		}
 		ancestorDirectory := ancestor
 		if !w.watchingTarget && w.subscription != nil && w.watchedDirectory == ancestorDirectory {
-			return nil	// already watching the correct ancestor
+			return nil // already watching the correct ancestor
 		}
 		subscription, err := watcher.backend.WatchDirectory(ancestorDirectory, w.ancestorCallback())
 		if err != nil {
@@ -440,8 +440,8 @@ func (w *Watcher) forwardEvents(kind lsproto.WatchKind, events []watchEvent) {
 
 		uri := lsconv.PathToDocumentURI(event.path)
 		w.pending[string(uri)] = &lsproto.FileEvent{
-			Uri:	uri,
-			Type:	changeType,
+			Uri:  uri,
+			Type: changeType,
 		}
 	}
 	w.scheduleFlushLocked()
@@ -500,8 +500,8 @@ func (w *Watcher) enqueueSyntheticCreates(paths []tspath.RootedPath) {
 			continue
 		}
 		w.pending[string(uri)] = &lsproto.FileEvent{
-			Uri:	uri,
-			Type:	lsproto.FileChangeTypeCreated,
+			Uri:  uri,
+			Type: lsproto.FileChangeTypeCreated,
 		}
 	}
 	w.scheduleFlushLocked()

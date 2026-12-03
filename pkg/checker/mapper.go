@@ -16,7 +16,7 @@ type TypeMapper struct {
 type TypeMapperKind uint8
 
 const (
-	TypeMapperKindUnknown	TypeMapperKind	= iota
+	TypeMapperKindUnknown TypeMapperKind = iota
 	TypeMapperKindSimple
 	TypeMapperKindArray
 	TypeMapperKindArrayToSingle
@@ -38,15 +38,15 @@ func castTypeMapper[T any](m *TypeMapper, kind TypeMapperKind) *T {
 }
 
 var (
-	_	[0 - unsafe.Offsetof(SimpleTypeMapper{}.TypeMapperBase)]byte
-	_	[0 - unsafe.Offsetof(ArrayTypeMapper{}.TypeMapperBase)]byte
-	_	[0 - unsafe.Offsetof(ArrayToSingleTypeMapper{}.TypeMapperBase)]byte
-	_	[0 - unsafe.Offsetof(DeferredTypeMapper{}.TypeMapperBase)]byte
-	_	[0 - unsafe.Offsetof(FunctionTypeMapper{}.TypeMapperBase)]byte
-	_	[0 - unsafe.Offsetof(MergedTypeMapper{}.TypeMapperBase)]byte
-	_	[0 - unsafe.Offsetof(CompositeTypeMapper{}.TypeMapperBase)]byte
-	_	[0 - unsafe.Offsetof(InferenceTypeMapper{}.TypeMapperBase)]byte
-	_	[0 - unsafe.Offsetof(TypeMapperBase{}.TypeMapper)]byte
+	_ [0 - unsafe.Offsetof(SimpleTypeMapper{}.TypeMapperBase)]byte
+	_ [0 - unsafe.Offsetof(ArrayTypeMapper{}.TypeMapperBase)]byte
+	_ [0 - unsafe.Offsetof(ArrayToSingleTypeMapper{}.TypeMapperBase)]byte
+	_ [0 - unsafe.Offsetof(DeferredTypeMapper{}.TypeMapperBase)]byte
+	_ [0 - unsafe.Offsetof(FunctionTypeMapper{}.TypeMapperBase)]byte
+	_ [0 - unsafe.Offsetof(MergedTypeMapper{}.TypeMapperBase)]byte
+	_ [0 - unsafe.Offsetof(CompositeTypeMapper{}.TypeMapperBase)]byte
+	_ [0 - unsafe.Offsetof(InferenceTypeMapper{}.TypeMapperBase)]byte
+	_ [0 - unsafe.Offsetof(TypeMapperBase{}.TypeMapper)]byte
 )
 
 func (m *TypeMapper) Map(t *Type) *Type {
@@ -72,7 +72,7 @@ func (m *TypeMapper) Map(t *Type) *Type {
 	}
 }
 
-func (m *TypeMapper) Kind() TypeMapperKind	{ return m.kind }
+func (m *TypeMapper) Kind() TypeMapperKind { return m.kind }
 
 func (m *TypeMapper) MapsThisOnly() bool {
 	switch m.kind {
@@ -157,20 +157,20 @@ type TypeMapperBase struct {
 	TypeMapper
 }
 
-func (m *TypeMapperBase) Map(t *Type) *Type	{ return t }
-func (m *TypeMapperBase) MapsThisOnly() bool	{ return false }
+func (m *TypeMapperBase) Map(t *Type) *Type  { return t }
+func (m *TypeMapperBase) MapsThisOnly() bool { return false }
 
 // SimpleTypeMapper
 
 type SimpleTypeMapper struct {
 	TypeMapperBase
-	source	*Type
-	target	*Type
+	source *Type
+	target *Type
 }
 
 func newSimpleTypeMapper(source *Type, target *Type) *TypeMapper {
 	m := &SimpleTypeMapper{}
-	m.kind = TypeMapperKindSimple	//nolint:customlint
+	m.kind = TypeMapperKindSimple //nolint:customlint
 	m.source = source
 	m.target = target
 	return &m.TypeMapper
@@ -191,13 +191,13 @@ func (m *SimpleTypeMapper) MapsThisOnly() bool {
 
 type ArrayTypeMapper struct {
 	TypeMapperBase
-	sources	[]*Type
-	targets	[]*Type
+	sources []*Type
+	targets []*Type
 }
 
 func newArrayTypeMapper(sources []*Type, targets []*Type) *TypeMapper {
 	m := &ArrayTypeMapper{}
-	m.kind = TypeMapperKindArray	//nolint:customlint
+	m.kind = TypeMapperKindArray //nolint:customlint
 	m.sources = sources
 	m.targets = targets
 	return &m.TypeMapper
@@ -220,13 +220,13 @@ func (m *ArrayTypeMapper) MapsThisOnly() bool {
 
 type ArrayToSingleTypeMapper struct {
 	TypeMapperBase
-	sources	[]*Type
-	target	*Type
+	sources []*Type
+	target  *Type
 }
 
 func newArrayToSingleTypeMapper(sources []*Type, target *Type) *TypeMapper {
 	m := &ArrayToSingleTypeMapper{}
-	m.kind = TypeMapperKindArrayToSingle	//nolint:customlint
+	m.kind = TypeMapperKindArrayToSingle //nolint:customlint
 	m.sources = sources
 	m.target = target
 	return &m.TypeMapper
@@ -247,13 +247,13 @@ func (m *ArrayToSingleTypeMapper) MapsThisOnly() bool {
 
 type DeferredTypeMapper struct {
 	TypeMapperBase
-	sources	[]*Type
-	targets	[]func() *Type
+	sources []*Type
+	targets []func() *Type
 }
 
 func newDeferredTypeMapper(sources []*Type, targets []func() *Type) *TypeMapper {
 	m := &DeferredTypeMapper{}
-	m.kind = TypeMapperKindDeferred	//nolint:customlint
+	m.kind = TypeMapperKindDeferred //nolint:customlint
 	m.sources = sources
 	m.targets = targets
 	return &m.TypeMapper
@@ -276,12 +276,12 @@ func (m *DeferredTypeMapper) MapsThisOnly() bool {
 
 type FunctionTypeMapper struct {
 	TypeMapperBase
-	fn	func(*Type) *Type
+	fn func(*Type) *Type
 }
 
 func newFunctionTypeMapper(fn func(*Type) *Type) *TypeMapper {
 	m := &FunctionTypeMapper{}
-	m.kind = TypeMapperKindFunction	//nolint:customlint
+	m.kind = TypeMapperKindFunction //nolint:customlint
 	m.fn = fn
 	return &m.TypeMapper
 }
@@ -294,13 +294,13 @@ func (m *FunctionTypeMapper) Map(t *Type) *Type {
 
 type MergedTypeMapper struct {
 	TypeMapperBase
-	m1	*TypeMapper
-	m2	*TypeMapper
+	m1 *TypeMapper
+	m2 *TypeMapper
 }
 
 func newMergedTypeMapper(m1 *TypeMapper, m2 *TypeMapper) *TypeMapper {
 	m := &MergedTypeMapper{}
-	m.kind = TypeMapperKindMerged	//nolint:customlint
+	m.kind = TypeMapperKindMerged //nolint:customlint
 	m.m1 = m1
 	m.m2 = m2
 	return &m.TypeMapper
@@ -314,14 +314,14 @@ func (m *MergedTypeMapper) Map(t *Type) *Type {
 
 type CompositeTypeMapper struct {
 	TypeMapperBase
-	c	*Checker
-	m1	*TypeMapper
-	m2	*TypeMapper
+	c  *Checker
+	m1 *TypeMapper
+	m2 *TypeMapper
 }
 
 func newCompositeTypeMapper(c *Checker, m1 *TypeMapper, m2 *TypeMapper) *TypeMapper {
 	m := &CompositeTypeMapper{}
-	m.kind = TypeMapperKindComposite	//nolint:customlint
+	m.kind = TypeMapperKindComposite //nolint:customlint
 	m.c = c
 	m.m1 = m1
 	m.m2 = m2
@@ -340,13 +340,13 @@ func (m *CompositeTypeMapper) Map(t *Type) *Type {
 
 type InferenceTypeMapper struct {
 	TypeMapperBase
-	c	*Checker
-	n	*InferenceContext
-	fixing	bool
+	c      *Checker
+	n      *InferenceContext
+	fixing bool
 }
 
 func (c *Checker) initInferenceTypeMapper(m *InferenceTypeMapper, n *InferenceContext, fixing bool) *TypeMapper {
-	m.kind = TypeMapperKindInference	//nolint:customlint
+	m.kind = TypeMapperKindInference //nolint:customlint
 	m.c = c
 	m.n = n
 	m.fixing = fixing

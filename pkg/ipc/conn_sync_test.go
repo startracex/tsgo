@@ -16,8 +16,8 @@ import (
 )
 
 type syncFailingResponseProtocol struct {
-	message		*ipc.Message
-	responseErr	error
+	message     *ipc.Message
+	responseErr error
 }
 
 func (p *syncFailingResponseProtocol) ReadMessage() (*ipc.Message, error) {
@@ -59,8 +59,8 @@ func TestSyncConnRunReturnsResponseWriteFailure(t *testing.T) {
 	t.Parallel()
 	responseErr := errors.New("response write failed")
 	protocol := &syncFailingResponseProtocol{
-		message:	&ipc.Message{ID: jsonrpc.NewIDInt(1), Method: "transform"},
-		responseErr:	responseErr,
+		message:     &ipc.Message{ID: jsonrpc.NewIDInt(1), Method: "transform"},
+		responseErr: responseErr,
 	}
 	conn := ipc.NewSyncConn(nil, protocol, noOpHandler{})
 
@@ -72,8 +72,8 @@ func TestSyncConnRunReturnsPanicResponseWriteFailure(t *testing.T) {
 	t.Parallel()
 	responseErr := errors.New("response write failed")
 	protocol := &syncFailingResponseProtocol{
-		message:	&ipc.Message{ID: jsonrpc.NewIDInt(1), Method: "transform"},
-		responseErr:	responseErr,
+		message:     &ipc.Message{ID: jsonrpc.NewIDInt(1), Method: "transform"},
+		responseErr: responseErr,
 	}
 	conn := ipc.NewSyncConn(nil, protocol, panicHandler{})
 
@@ -138,7 +138,7 @@ func TestSyncConnAnswersNestedRequestsInStackOrder(t *testing.T) {
 
 type callingNotificationHandler struct {
 	noOpHandler
-	conn	*ipc.SyncConn
+	conn *ipc.SyncConn
 }
 
 func (h *callingNotificationHandler) HandleNotification(ctx context.Context, _ string, _ json.Value) error {

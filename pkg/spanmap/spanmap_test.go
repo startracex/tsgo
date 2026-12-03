@@ -79,9 +79,9 @@ func TestVirtualToOriginalSpanSynthesizedGap(t *testing.T) {
 func TestOriginalToVirtualIntersectingSpansAllowsUncoveredEndpoints(t *testing.T) {
 	t.Parallel()
 	m := spanmap.New([]spanmap.Segment{{
-		VirtualStart:	10, VirtualEnd: 20,
-		OriginalStart:	100, OriginalEnd: 110,
-		Kind:	spanmap.KindVerbatim, Features: spanmap.FeatureSemanticTokens | spanmap.FeatureInlayHints,
+		VirtualStart: 10, VirtualEnd: 20,
+		OriginalStart: 100, OriginalEnd: 110,
+		Kind: spanmap.KindVerbatim, Features: spanmap.FeatureSemanticTokens | spanmap.FeatureInlayHints,
 	}})
 
 	for _, feature := range []spanmap.Feature{spanmap.FeatureSemanticTokens, spanmap.FeatureInlayHints} {
@@ -137,10 +137,10 @@ func TestVirtualToOriginalPosition(t *testing.T) {
 	})
 
 	testCases := []struct {
-		name		string
-		pos		core.TextPos
-		want		core.TextPos
-		fidelity	spanmap.Fidelity
+		name     string
+		pos      core.TextPos
+		want     core.TextPos
+		fidelity spanmap.Fidelity
 	}{
 		{"verbatim interpolates", 3, 103, spanmap.FidelityExact},
 		{"atom maps to its start", 25, 200, spanmap.FidelityAtom},
@@ -170,9 +170,9 @@ func TestVirtualToOriginalPositionExact(t *testing.T) {
 	})
 
 	for _, test := range []struct {
-		pos	core.TextPos
-		want	core.TextPos
-		ok	bool
+		pos  core.TextPos
+		want core.TextPos
+		ok   bool
 	}{
 		{pos: 5, want: 105, ok: true},
 		{pos: 10, want: 110, ok: false},
@@ -215,8 +215,8 @@ func TestZeroLengthSpansAtSegmentEnds(t *testing.T) {
 	assert.Equal(t, fidelity, spanmap.FidelityExact)
 
 	for _, test := range []struct {
-		name		string
-		originalEnd	int
+		name        string
+		originalEnd int
 	}{
 		{name: "before gap", originalEnd: 110},
 		{name: "final", originalEnd: 210},
@@ -306,10 +306,10 @@ func TestOriginalToVirtualPositions(t *testing.T) {
 	})
 
 	testCases := []struct {
-		name		string
-		pos		core.TextPos
-		want		core.TextPos
-		fidelity	spanmap.Fidelity
+		name     string
+		pos      core.TextPos
+		want     core.TextPos
+		fidelity spanmap.Fidelity
 	}{
 		{"verbatim interpolates", 103, 3, spanmap.FidelityExact},
 		{"atom maps to its start", 205, 20, spanmap.FidelityAtom},
@@ -456,14 +456,14 @@ func BenchmarkOriginalToVirtualPositionNearEnd(b *testing.B) {
 	for i := range segments {
 		start := core.TextPos(2 * i)
 		segments[i] = spanmap.Segment{
-			VirtualStart:	start, VirtualEnd: start + 1,
-			OriginalStart:	start, OriginalEnd: start + 1,
-			Kind:	spanmap.KindVerbatim, Features: spanmap.FeatureHover,
+			VirtualStart: start, VirtualEnd: start + 1,
+			OriginalStart: start, OriginalEnd: start + 1,
+			Kind: spanmap.KindVerbatim, Features: spanmap.FeatureHover,
 		}
 	}
 	m := spanmap.New(segments)
 	position := core.TextPos(2 * (segmentCount - 1))
-	m.OriginalToVirtualPositions(position, spanmap.FeatureHover)	// Build the lazy index outside the benchmark.
+	m.OriginalToVirtualPositions(position, spanmap.FeatureHover) // Build the lazy index outside the benchmark.
 	b.ResetTimer()
 	for b.Loop() {
 		m.OriginalToVirtualPositions(position, spanmap.FeatureHover)
@@ -636,51 +636,51 @@ func TestValidate(t *testing.T) {
 
 	const transformed = "const greeting = 1;\n"
 	const original = "<x>const greeting = 1;\n</x>"
-	scriptStart := 3	// index of "const" in original
+	scriptStart := 3 // index of "const" in original
 
 	testCases := []struct {
-		name		string
-		segs		[]spanmap.Segment
-		wantKind	spanmap.MappingErrorKind
-		wantOK		bool
+		name     string
+		segs     []spanmap.Segment
+		wantKind spanmap.MappingErrorKind
+		wantOK   bool
 	}{
 		{
-			name:	"valid verbatim",
-			segs:	[]spanmap.Segment{{VirtualStart: 0, VirtualEnd: core.TextPos(len(transformed)), OriginalStart: core.TextPos(scriptStart), OriginalEnd: core.TextPos(scriptStart + len(transformed)), Kind: spanmap.KindVerbatim}},
-			wantOK:	true,
+			name:   "valid verbatim",
+			segs:   []spanmap.Segment{{VirtualStart: 0, VirtualEnd: core.TextPos(len(transformed)), OriginalStart: core.TextPos(scriptStart), OriginalEnd: core.TextPos(scriptStart + len(transformed)), Kind: spanmap.KindVerbatim}},
+			wantOK: true,
 		},
 		{
-			name:	"empty is valid",
-			segs:	nil,
-			wantOK:	true,
+			name:   "empty is valid",
+			segs:   nil,
+			wantOK: true,
 		},
 		{
-			name:	"gap is allowed",
-			segs:	[]spanmap.Segment{{VirtualStart: 3, VirtualEnd: core.TextPos(len(transformed)), OriginalStart: 0, OriginalEnd: 0, Kind: spanmap.KindAtom}},
-			wantOK:	true,
+			name:   "gap is allowed",
+			segs:   []spanmap.Segment{{VirtualStart: 3, VirtualEnd: core.TextPos(len(transformed)), OriginalStart: 0, OriginalEnd: 0, Kind: spanmap.KindAtom}},
+			wantOK: true,
 		},
 		{
-			name:	"overlap",
+			name: "overlap",
 			segs: []spanmap.Segment{
 				{VirtualStart: 0, VirtualEnd: 10, OriginalStart: 0, OriginalEnd: 0, Kind: spanmap.KindAtom},
 				{VirtualStart: 5, VirtualEnd: core.TextPos(len(transformed)), OriginalStart: 0, OriginalEnd: 0, Kind: spanmap.KindAtom},
 			},
-			wantKind:	spanmap.MappingErrorKindOverlap,
+			wantKind: spanmap.MappingErrorKindOverlap,
 		},
 		{
-			name:		"original out of bounds",
-			segs:		[]spanmap.Segment{{VirtualStart: 0, VirtualEnd: core.TextPos(len(transformed)), OriginalStart: 0, OriginalEnd: core.TextPos(len(original) + 10), Kind: spanmap.KindAtom}},
-			wantKind:	spanmap.MappingErrorKindOutOfBounds,
+			name:     "original out of bounds",
+			segs:     []spanmap.Segment{{VirtualStart: 0, VirtualEnd: core.TextPos(len(transformed)), OriginalStart: 0, OriginalEnd: core.TextPos(len(original) + 10), Kind: spanmap.KindAtom}},
+			wantKind: spanmap.MappingErrorKindOutOfBounds,
 		},
 		{
-			name:		"verbatim text mismatch",
-			segs:		[]spanmap.Segment{{VirtualStart: 0, VirtualEnd: core.TextPos(len(transformed)), OriginalStart: 0, OriginalEnd: core.TextPos(len(transformed)), Kind: spanmap.KindVerbatim}},
-			wantKind:	spanmap.MappingErrorKindVerbatimMismatch,
+			name:     "verbatim text mismatch",
+			segs:     []spanmap.Segment{{VirtualStart: 0, VirtualEnd: core.TextPos(len(transformed)), OriginalStart: 0, OriginalEnd: core.TextPos(len(transformed)), Kind: spanmap.KindVerbatim}},
+			wantKind: spanmap.MappingErrorKindVerbatimMismatch,
 		},
 		{
-			name:		"unknown kind",
-			segs:		[]spanmap.Segment{{VirtualStart: 0, VirtualEnd: 1, OriginalStart: 0, OriginalEnd: 1, Kind: 3}},
-			wantKind:	spanmap.MappingErrorKindKind,
+			name:     "unknown kind",
+			segs:     []spanmap.Segment{{VirtualStart: 0, VirtualEnd: 1, OriginalStart: 0, OriginalEnd: 1, Kind: 3}},
+			wantKind: spanmap.MappingErrorKindKind,
 		},
 	}
 
@@ -702,64 +702,64 @@ func TestValidateOriginalOverlapAndFeatures(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		name		string
-		segments	[]spanmap.Segment
-		wantKind	spanmap.MappingErrorKind
-		valid		bool
+		name     string
+		segments []spanmap.Segment
+		wantKind spanmap.MappingErrorKind
+		valid    bool
 	}{
 		{
-			name:	"identical duplicate group",
+			name: "identical duplicate group",
 			segments: []spanmap.Segment{
 				{VirtualStart: 0, VirtualEnd: 3, OriginalStart: 0, OriginalEnd: 3, Kind: spanmap.KindVerbatim, Features: spanmap.FeatureDefinition},
 				{VirtualStart: 3, VirtualEnd: 6, OriginalStart: 0, OriginalEnd: 3, Kind: spanmap.KindVerbatim, Features: spanmap.FeatureHover},
 			},
-			valid:	true,
+			valid: true,
 		},
 		{
-			name:	"partial original overlap is valid",
+			name: "partial original overlap is valid",
 			segments: []spanmap.Segment{
 				{VirtualStart: 0, VirtualEnd: 3, OriginalStart: 0, OriginalEnd: 3, Kind: spanmap.KindAtom},
 				{VirtualStart: 3, VirtualEnd: 6, OriginalStart: 2, OriginalEnd: 5, Kind: spanmap.KindAtom},
 			},
-			valid:	true,
+			valid: true,
 		},
 		{
-			name:	"nested original overlap is valid",
+			name: "nested original overlap is valid",
 			segments: []spanmap.Segment{
 				{VirtualStart: 0, VirtualEnd: 5, OriginalStart: 0, OriginalEnd: 5, Kind: spanmap.KindAtom},
 				{VirtualStart: 5, VirtualEnd: 6, OriginalStart: 1, OriginalEnd: 4, Kind: spanmap.KindAtom},
 			},
-			valid:	true,
+			valid: true,
 		},
 		{
-			name:	"duplicate without explicit features is tolerant",
+			name: "duplicate without explicit features is tolerant",
 			segments: []spanmap.Segment{
 				{VirtualStart: 0, VirtualEnd: 3, OriginalStart: 0, OriginalEnd: 3, Kind: spanmap.KindAtom},
 				{VirtualStart: 3, VirtualEnd: 6, OriginalStart: 0, OriginalEnd: 3, Kind: spanmap.KindAtom, Features: spanmap.FeatureDefinition},
 			},
-			valid:	true,
+			valid: true,
 		},
 		{
-			name:	"duplicate with shared feature members is tolerant",
+			name: "duplicate with shared feature members is tolerant",
 			segments: []spanmap.Segment{
 				{VirtualStart: 0, VirtualEnd: 3, OriginalStart: 0, OriginalEnd: 3, Kind: spanmap.KindAtom, Features: spanmap.FeatureHover},
 				{VirtualStart: 3, VirtualEnd: 6, OriginalStart: 0, OriginalEnd: 3, Kind: spanmap.KindAtom, Features: spanmap.FeatureHover | spanmap.FeatureDefinition},
 			},
-			valid:	true,
+			valid: true,
 		},
 		{
-			name:	"features on sole cover are valid",
+			name: "features on sole cover are valid",
 			segments: []spanmap.Segment{
 				{VirtualStart: 0, VirtualEnd: 3, OriginalStart: 0, OriginalEnd: 3, Kind: spanmap.KindAtom, Features: spanmap.FeatureDefinition},
 			},
-			valid:	true,
+			valid: true,
 		},
 		{
-			name:	"unknown feature flag",
+			name: "unknown feature flag",
 			segments: []spanmap.Segment{
 				{VirtualStart: 0, VirtualEnd: 3, OriginalStart: 0, OriginalEnd: 3, Kind: spanmap.KindAtom, Features: 1 << 22},
 			},
-			wantKind:	spanmap.MappingErrorKindFeature,
+			wantKind: spanmap.MappingErrorKindFeature,
 		},
 	}
 

@@ -7,9 +7,9 @@ import (
 
 // Queue manages background tasks execution
 type Queue struct {
-	wg	sync.WaitGroup
-	mu	sync.RWMutex
-	closed	bool
+	wg     sync.WaitGroup
+	mu     sync.RWMutex
+	closed bool
 }
 
 // NewQueue creates a new background queue for managing background tasks execution.

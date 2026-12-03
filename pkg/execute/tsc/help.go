@@ -308,8 +308,8 @@ func formatDefaultValue(defaultValue any, option *tsoptions.CommandLineOption) s
 
 type valueCandidate struct {
 	// "one or more" or "any of"
-	valueType	string
-	possibleValues	string
+	valueType      string
+	possibleValues string
 }
 
 func showAdditionalInfoOutput(valueCandidates *valueCandidate, option *tsoptions.CommandLineOption) bool {

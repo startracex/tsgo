@@ -10,8 +10,8 @@ import (
 )
 
 type fakeFallbackWatch struct {
-	watcher	*fakeFallbackWatcher
-	dir	string
+	watcher *fakeFallbackWatcher
+	dir     string
 }
 
 func (w *fakeFallbackWatch) Close() error {
@@ -21,20 +21,20 @@ func (w *fakeFallbackWatch) Close() error {
 	return nil
 }
 
-func (w *fakeFallbackWatch) unexported()	{}
+func (w *fakeFallbackWatch) unexported() {}
 
 type fakeFallbackWatcher struct {
-	mu		sync.Mutex
-	name		string
-	failWith	error
-	failDir		func(string) bool
-	watched		[]string
-	closed		[]string
+	mu       sync.Mutex
+	name     string
+	failWith error
+	failDir  func(string) bool
+	watched  []string
+	closed   []string
 }
 
-func (w *fakeFallbackWatcher) Name() string			{ return w.name }
-func (w *fakeFallbackWatcher) Available() bool			{ return true }
-func (w *fakeFallbackWatcher) HasFastRecursiveBackend() bool	{ return false }
+func (w *fakeFallbackWatcher) Name() string                  { return w.name }
+func (w *fakeFallbackWatcher) Available() bool               { return true }
+func (w *fakeFallbackWatcher) HasFastRecursiveBackend() bool { return false }
 
 func (w *fakeFallbackWatcher) shouldFail(dir string) bool {
 	return w.failWith != nil && (w.failDir == nil || w.failDir(dir))
@@ -70,7 +70,7 @@ func (w *fakeFallbackWatcher) WatchFile(path string, fn WatchCallback) (Watch, e
 	return w.WatchDirectory(path, fn)
 }
 
-func (w *fakeFallbackWatcher) unexported()	{}
+func (w *fakeFallbackWatcher) unexported() {}
 
 func (w *fakeFallbackWatcher) watchedDirs() []string {
 	w.mu.Lock()
@@ -92,9 +92,9 @@ func TestFallbackWatcherRoutesUnsupportedDirectories(t *testing.T) {
 	t.Parallel()
 
 	primary := &fakeFallbackWatcher{
-		name:		"fanotify",
-		failWith:	ErrFilesystemUnsupported,
-		failDir:	func(dir string) bool { return strings.HasPrefix(dir, "/mnt/fuse") },
+		name:     "fanotify",
+		failWith: ErrFilesystemUnsupported,
+		failDir:  func(dir string) bool { return strings.HasPrefix(dir, "/mnt/fuse") },
 	}
 	secondary := &fakeFallbackWatcher{name: "inotify"}
 	watcher := &fallbackWatcher{primary: primary, secondary: secondary}
@@ -167,14 +167,14 @@ func TestFallbackWatcherRollsBackRoutedWatchesOnFailure(t *testing.T) {
 	t.Parallel()
 
 	primary := &fakeFallbackWatcher{
-		name:		"fanotify",
-		failWith:	ErrFilesystemUnsupported,
-		failDir:	func(dir string) bool { return dir != "/project" },
+		name:     "fanotify",
+		failWith: ErrFilesystemUnsupported,
+		failDir:  func(dir string) bool { return dir != "/project" },
 	}
 	secondary := &fakeFallbackWatcher{
-		name:		"inotify",
-		failWith:	ErrUnavailable,
-		failDir:	func(dir string) bool { return dir == "/broken" },
+		name:     "inotify",
+		failWith: ErrUnavailable,
+		failDir:  func(dir string) bool { return dir == "/broken" },
 	}
 	watcher := &fallbackWatcher{primary: primary, secondary: secondary}
 

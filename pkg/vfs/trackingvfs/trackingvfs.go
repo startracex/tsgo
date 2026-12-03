@@ -16,8 +16,8 @@ import (
 // Write operations (WriteFile, Remove, Chtimes) are not tracked since they
 // represent outputs, not dependencies.
 type FS struct {
-	Inner		vfs.FS
-	SeenFiles	collections.SyncSet[tspath.RootedPath]
+	Inner     vfs.FS
+	SeenFiles collections.SyncSet[tspath.RootedPath]
 }
 
 var _ vfs.FS = (*FS)(nil)
@@ -32,7 +32,7 @@ func (fs *FS) FileExists(path tspath.RootedFilePath) bool {
 	return fs.Inner.FileExists(path)
 }
 
-func (fs *FS) CaseSensitivity() tspath.CaseSensitivity	{ return fs.Inner.CaseSensitivity() }
+func (fs *FS) CaseSensitivity() tspath.CaseSensitivity { return fs.Inner.CaseSensitivity() }
 
 func (fs *FS) WriteFile(path tspath.RootedFilePath, data string) error {
 	return fs.Inner.WriteFile(path, data)
@@ -42,7 +42,7 @@ func (fs *FS) AppendFile(path tspath.RootedFilePath, data string) error {
 	return fs.Inner.AppendFile(path, data)
 }
 
-func (fs *FS) Remove(path tspath.RootedPath) error	{ return fs.Inner.Remove(path) }
+func (fs *FS) Remove(path tspath.RootedPath) error { return fs.Inner.Remove(path) }
 
 func (fs *FS) Chtimes(path tspath.RootedPath, aTime time.Time, mTime time.Time) error {
 	return fs.Inner.Chtimes(path, aTime, mTime)

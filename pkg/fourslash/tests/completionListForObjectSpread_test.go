@@ -34,58 +34,58 @@ spreadUndefined./*4*/a;`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "1", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"a",
-					Detail:	new("(property) a: number"),
+					Label:  "a",
+					Detail: new("(property) a: number"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"b",
-					Detail:	new("(property) b: string"),
+					Label:  "b",
+					Detail: new("(property) b: string"),
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, "2", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"a",
-					Detail:	new("(property) a: number"),
+					Label:  "a",
+					Detail: new("(property) a: number"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"b",
-					Detail:	new("(property) b: boolean"),
+					Label:  "b",
+					Detail: new("(property) b: boolean"),
 				},
 				&lsproto.CompletionItem{
-					Label:	"c",
-					Detail:	new("(property) c: number"),
+					Label:  "c",
+					Detail: new("(property) c: number"),
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, []string{"3", "4"}, &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"a",
-					Detail:	new("(property) a: number"),
+					Label:  "a",
+					Detail: new("(property) a: number"),
 				},
 			},
 		},

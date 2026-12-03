@@ -11,22 +11,22 @@ const USE_NEW_TYPE_METADATA_FORMAT = false
 
 type MetadataTransformer struct {
 	transformers.Transformer
-	legacyDecorators	bool
-	resolver		printer.EmitResolver
+	legacyDecorators bool
+	resolver         printer.EmitResolver
 
-	serializer		*metadataSerializer
-	languageVersion		core.ScriptTarget
-	strictNullChecks	bool
-	parent			*ast.Node
-	currentLexicalScope	*ast.Node
+	serializer          *metadataSerializer
+	languageVersion     core.ScriptTarget
+	strictNullChecks    bool
+	parent              *ast.Node
+	currentLexicalScope *ast.Node
 }
 
 func NewMetadataTransformer(opt *transformers.TransformOptions) *transformers.Transformer {
 	tx := &MetadataTransformer{
-		legacyDecorators:	opt.CompilerOptions.ExperimentalDecorators.IsTrue(),
-		resolver:		opt.EmitResolver,
-		languageVersion:	opt.CompilerOptions.GetEmitScriptTarget(),
-		strictNullChecks:	opt.CompilerOptions.GetStrictOptionValue(opt.CompilerOptions.StrictNullChecks),
+		legacyDecorators: opt.CompilerOptions.ExperimentalDecorators.IsTrue(),
+		resolver:         opt.EmitResolver,
+		languageVersion:  opt.CompilerOptions.GetEmitScriptTarget(),
+		strictNullChecks: opt.CompilerOptions.GetStrictOptionValue(opt.CompilerOptions.StrictNullChecks),
 	}
 	return tx.NewTransformer(tx.visit, opt.Context)
 }

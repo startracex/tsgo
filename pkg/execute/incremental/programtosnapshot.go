@@ -18,17 +18,17 @@ func programToSnapshot(program *compiler.Program, oldProgram *Program, hashWithT
 		return oldProgram.snapshot
 	}
 	snapshot := &snapshot{
-		options:	program.Options(),
-		hashWithText:	hashWithText,
-		checkPending:	program.Options().NoCheck.IsTrue(),
+		options:      program.Options(),
+		hashWithText: hashWithText,
+		checkPending: program.Options().NoCheck.IsTrue(),
 		fileOrder: core.Map(program.GetSourceFiles(), func(file *ast.SourceFile) tspath.PathKey {
 			return file.PathKey()
 		}),
 	}
 	to := &toProgramSnapshot{
-		program:	program,
-		oldProgram:	oldProgram,
-		snapshot:	snapshot,
+		program:    program,
+		oldProgram: oldProgram,
+		snapshot:   snapshot,
 	}
 
 	if to.snapshot.canUseIncrementalState() {
@@ -44,10 +44,10 @@ func programToSnapshot(program *compiler.Program, oldProgram *Program, hashWithT
 }
 
 type toProgramSnapshot struct {
-	program			*compiler.Program
-	oldProgram		*Program
-	snapshot		*snapshot
-	globalFileRemoved	bool
+	program           *compiler.Program
+	oldProgram        *Program
+	snapshot          *snapshot
+	globalFileRemoved bool
 }
 
 func (t *toProgramSnapshot) reuseFromOldProgram() {
@@ -161,10 +161,10 @@ func (t *toProgramSnapshot) computeProgramFileChanges() {
 				signature = version
 			}
 			t.snapshot.fileInfos.Store(file.PathKey(), &FileInfo{
-				version:		version,
-				signature:		signature,
-				affectsGlobalScope:	affectsGlobalScope,
-				impliedNodeFormat:	impliedNodeFormat,
+				version:            version,
+				signature:          signature,
+				affectsGlobalScope: affectsGlobalScope,
+				impliedNodeFormat:  impliedNodeFormat,
 			})
 		})
 	}
@@ -447,15 +447,15 @@ func repopulateDiagnosticMessageChain(chain []*ast.Diagnostic, p *compiler.Progr
 		if c.RepopulateInfo() != nil {
 			// Convert to buildInfoDiagnosticWithFileName and repopulate
 			b := &buildInfoDiagnosticWithFileName{
-				pos:		c.Pos(),
-				end:		c.End(),
-				code:		c.Code(),
-				category:	c.Category(),
-				source:		c.Source(),
-				messageText:	c.MessageText(),
-				messageKey:	c.MessageKey(),
-				messageArgs:	c.MessageArgs(),
-				repopulateInfo:	c.RepopulateInfo(),
+				pos:            c.Pos(),
+				end:            c.End(),
+				code:           c.Code(),
+				category:       c.Category(),
+				source:         c.Source(),
+				messageText:    c.MessageText(),
+				messageKey:     c.MessageKey(),
+				messageArgs:    c.MessageArgs(),
+				repopulateInfo: c.RepopulateInfo(),
 			}
 			// Recursively handle nested chains
 			for _, nested := range c.MessageChain() {
@@ -484,15 +484,15 @@ func repopulateDiagnosticMessageChain(chain []*ast.Diagnostic, p *compiler.Progr
 
 func astDiagToBuildInfoDiag(d *ast.Diagnostic) *buildInfoDiagnosticWithFileName {
 	b := &buildInfoDiagnosticWithFileName{
-		pos:		d.Pos(),
-		end:		d.End(),
-		code:		d.Code(),
-		category:	d.Category(),
-		source:		d.Source(),
-		messageText:	d.MessageText(),
-		messageKey:	d.MessageKey(),
-		messageArgs:	d.MessageArgs(),
-		repopulateInfo:	d.RepopulateInfo(),
+		pos:            d.Pos(),
+		end:            d.End(),
+		code:           d.Code(),
+		category:       d.Category(),
+		source:         d.Source(),
+		messageText:    d.MessageText(),
+		messageKey:     d.MessageKey(),
+		messageArgs:    d.MessageArgs(),
+		repopulateInfo: d.RepopulateInfo(),
 	}
 	for _, nested := range d.MessageChain() {
 		b.messageChain = append(b.messageChain, astDiagToBuildInfoDiag(nested))

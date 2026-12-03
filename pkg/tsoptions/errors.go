@@ -60,12 +60,12 @@ func (parser *commandLineParser) createUnknownOptionError(
 func createUnknownOptionError(
 	unknownOption string,
 	unknownOptionDiagnostic *diagnostics.Message,
-	unknownOptionErrorText string,	// optional
-	node *ast.Node,	// optional
-	sourceFile *ast.SourceFile,	// optional
-	alternateMode *AlternateModeDiagnostics,	// optional
-	unknownDidYouMeanDiagnostic *diagnostics.Message,	// optional; nil skips suggestion
-	optionsNameMap CommandLineOptionNameMap,	// optional; nil skips suggestion
+	unknownOptionErrorText string, // optional
+	node *ast.Node, // optional
+	sourceFile *ast.SourceFile, // optional
+	alternateMode *AlternateModeDiagnostics, // optional
+	unknownDidYouMeanDiagnostic *diagnostics.Message, // optional; nil skips suggestion
+	optionsNameMap CommandLineOptionNameMap, // optional; nil skips suggestion
 ) *ast.Diagnostic {
 	if alternateMode != nil && alternateMode.optionsNameMap != nil {
 		otherOption := alternateMode.optionsNameMap.Get(strings.ToLower(unknownOption))

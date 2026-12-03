@@ -73,7 +73,7 @@ func (b *NodeBuilderImpl) expandEnumDecl(symbol *ast.Symbol) *ast.Node {
 		}
 		b.ctx.approximateLength += 4 + len(p.Name())
 		if initializer != nil {
-			b.ctx.approximateLength += 5	// " = " + value estimate
+			b.ctx.approximateLength += 5 // " = " + value estimate
 		}
 		members = append(members, b.f.NewEnumMember(b.f.NewIdentifier(p.Name()), initializer))
 	}
@@ -434,8 +434,8 @@ func (b *NodeBuilderImpl) expandModuleDecl(symbol *ast.Symbol) *ast.Node {
 	b.ctx.flags = oldFlags
 
 	type hoverStatement struct {
-		node	*ast.Node
-		isLocal	bool	// local declarations (e.g. alias targets) should not get export modifier
+		node    *ast.Node
+		isLocal bool // local declarations (e.g. alias targets) should not get export modifier
 	}
 	var bodyStmts []hoverStatement
 	var emittedLocals collections.Set[*ast.Symbol]
@@ -444,7 +444,7 @@ func (b *NodeBuilderImpl) expandModuleDecl(symbol *ast.Symbol) *ast.Node {
 		if b.checkTruncationLengthIfExpanding() && i+3 < len(members)-1 {
 			b.ctx.expansionTruncated = true
 			bodyStmts = append(bodyStmts, hoverStatement{node: b.f.NewExpressionStatement(b.f.NewIdentifier(fmt.Sprintf("... (%d more) ...", len(members)-i-1)))})
-			i = len(members) - 2	// skip to last member after i++ at end of iteration
+			i = len(members) - 2 // skip to last member after i++ at end of iteration
 			continue
 		}
 

@@ -6,16 +6,16 @@ import (
 	"path/filepath"
 	"testing"
 
+	"github.com/peter-evans/patience"
 	"github.com/startracex/tsgo/pkg/repo"
 	"github.com/startracex/tsgo/pkg/stringutil"
-	"github.com/peter-evans/patience"
 )
 
 type Options struct {
-	Subfolder	string
-	DiffFixupOld	func(string) string
-	DiffFixupNew	func(string) string
-	SkipDiffWithOld	bool
+	Subfolder       string
+	DiffFixupOld    func(string) string
+	DiffFixupNew    func(string) string
+	SkipDiffWithOld bool
 }
 
 const NoContent = "<no content>"
@@ -31,10 +31,10 @@ func Run(t *testing.T, fileName string, actual string, opts Options) {
 func DiffText(oldName string, newName string, expected string, actual string) string {
 	lines := patience.Diff(stringutil.SplitLines(expected), stringutil.SplitLines(actual))
 	return patience.UnifiedDiffTextWithOptions(lines, patience.UnifiedDiffOptions{
-		Precontext:	3,
-		Postcontext:	3,
-		SrcHeader:	oldName,
-		DstHeader:	newName,
+		Precontext:  3,
+		Postcontext: 3,
+		SrcHeader:   oldName,
+		DstHeader:   newName,
 	})
 }
 
@@ -82,6 +82,6 @@ func writeComparison(t *testing.T, actualContent string, local, reference string
 }
 
 var (
-	localRoot	= filepath.Join(repo.TestDataPath(), "baselines", "local")
-	referenceRoot	= filepath.Join(repo.TestDataPath(), "baselines", "reference")
+	localRoot     = filepath.Join(repo.TestDataPath(), "baselines", "local")
+	referenceRoot = filepath.Join(repo.TestDataPath(), "baselines", "reference")
 )

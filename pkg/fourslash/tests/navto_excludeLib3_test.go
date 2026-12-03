@@ -17,13 +17,13 @@ function [|parseInt|](s: string): number {}`
 	defer done()
 	f.VerifyWorkspaceSymbol(t, []*fourslash.VerifyWorkspaceSymbolCase{
 		{
-			Pattern:	"parseInt",
-			Preferences:	nil,
+			Pattern:     "parseInt",
+			Preferences: nil,
 			Exact: new([]*lsproto.SymbolInformation{
 				{
-					Name:		"parseInt",
-					Kind:		lsproto.SymbolKindFunction,
-					Location:	f.Ranges()[0].LSLocation(),
+					Name:     "parseInt",
+					Kind:     lsproto.SymbolKindFunction,
+					Location: f.Ranges()[0].LSLocation(),
 				},
 			}),
 		},

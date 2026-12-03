@@ -75,8 +75,8 @@ func TestHandleBatchRequestsPaginatesResponses(t *testing.T) {
 	}
 
 	response, err := session.handleBatchRequests(context.Background(), &BatchRequestsParams{
-		Requests:			requests,
-		MaxResponseBytesPerPage:	maxResponseBytesPerPage,
+		Requests:                requests,
+		MaxResponseBytesPerPage: maxResponseBytesPerPage,
 	})
 	assert.NilError(t, err)
 	var responses []BatchResponse
@@ -91,8 +91,8 @@ func TestHandleBatchRequestsPaginatesResponses(t *testing.T) {
 			break
 		}
 		response, err = session.handleBatchRequests(context.Background(), &BatchRequestsParams{
-			ContinuationToken:		wireResponse.ContinuationToken,
-			MaxResponseBytesPerPage:	maxResponseBytesPerPage,
+			ContinuationToken:       wireResponse.ContinuationToken,
+			MaxResponseBytesPerPage: maxResponseBytesPerPage,
 		})
 		assert.NilError(t, err)
 	}
@@ -113,8 +113,8 @@ func TestHandleBatchRequestsAllowsOversizedSingleResponse(t *testing.T) {
 	defer session.Close()
 
 	response, err := session.handleBatchRequests(context.Background(), &BatchRequestsParams{
-		Requests:			[]BatchRequest{{Method: "ping", Params: json.Value{}}},
-		MaxResponseBytesPerPage:	1,
+		Requests:                []BatchRequest{{Method: "ping", Params: json.Value{}}},
+		MaxResponseBytesPerPage: 1,
 	})
 	assert.NilError(t, err)
 	assert.Equal(t, len(response.Responses), 1)
@@ -135,8 +135,8 @@ func TestHandleBatchRequestsPageLimitIsRequestScoped(t *testing.T) {
 	}
 
 	limited, err := session.handleBatchRequests(context.Background(), &BatchRequestsParams{
-		Requests:			requests,
-		MaxResponseBytesPerPage:	1,
+		Requests:                requests,
+		MaxResponseBytesPerPage: 1,
 	})
 	assert.NilError(t, err)
 	assert.Equal(t, len(limited.Responses), 1)

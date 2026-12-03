@@ -18,9 +18,9 @@ export const y = x;`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Add annotation of type 'Iterator<number>'",
+		Description: "Add annotation of type 'Iterator<number>'",
 		NewFileContent: `let x: Iterator<number>;
 export const y: Iterator<number> = x;`,
-		Index:	0,
+		Index: 0,
 	})
 }

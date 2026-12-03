@@ -18,34 +18,34 @@ import (
 type regularExpressionFlags int32
 
 const (
-	regularExpressionFlagsNone		regularExpressionFlags	= 0
-	regularExpressionFlagsHasIndices	regularExpressionFlags	= 1 << 0	// d
-	regularExpressionFlagsGlobal		regularExpressionFlags	= 1 << 1	// g
-	regularExpressionFlagsIgnoreCase	regularExpressionFlags	= 1 << 2	// i
-	regularExpressionFlagsMultiline		regularExpressionFlags	= 1 << 3	// m
-	regularExpressionFlagsDotAll		regularExpressionFlags	= 1 << 4	// s
-	regularExpressionFlagsUnicode		regularExpressionFlags	= 1 << 5	// u
-	regularExpressionFlagsUnicodeSets	regularExpressionFlags	= 1 << 6	// v
-	regularExpressionFlagsSticky		regularExpressionFlags	= 1 << 7	// y
-	regularExpressionFlagsAnyUnicodeMode	regularExpressionFlags	= regularExpressionFlagsUnicode | regularExpressionFlagsUnicodeSets
-	regularExpressionFlagsModifiers		regularExpressionFlags	= regularExpressionFlagsIgnoreCase | regularExpressionFlagsMultiline | regularExpressionFlagsDotAll
+	regularExpressionFlagsNone           regularExpressionFlags = 0
+	regularExpressionFlagsHasIndices     regularExpressionFlags = 1 << 0 // d
+	regularExpressionFlagsGlobal         regularExpressionFlags = 1 << 1 // g
+	regularExpressionFlagsIgnoreCase     regularExpressionFlags = 1 << 2 // i
+	regularExpressionFlagsMultiline      regularExpressionFlags = 1 << 3 // m
+	regularExpressionFlagsDotAll         regularExpressionFlags = 1 << 4 // s
+	regularExpressionFlagsUnicode        regularExpressionFlags = 1 << 5 // u
+	regularExpressionFlagsUnicodeSets    regularExpressionFlags = 1 << 6 // v
+	regularExpressionFlagsSticky         regularExpressionFlags = 1 << 7 // y
+	regularExpressionFlagsAnyUnicodeMode regularExpressionFlags = regularExpressionFlagsUnicode | regularExpressionFlagsUnicodeSets
+	regularExpressionFlagsModifiers      regularExpressionFlags = regularExpressionFlagsIgnoreCase | regularExpressionFlagsMultiline | regularExpressionFlagsDotAll
 )
 
 var charCodeToRegExpFlag = map[rune]regularExpressionFlags{
-	'd':	regularExpressionFlagsHasIndices,
-	'g':	regularExpressionFlagsGlobal,
-	'i':	regularExpressionFlagsIgnoreCase,
-	'm':	regularExpressionFlagsMultiline,
-	's':	regularExpressionFlagsDotAll,
-	'u':	regularExpressionFlagsUnicode,
-	'v':	regularExpressionFlagsUnicodeSets,
-	'y':	regularExpressionFlagsSticky,
+	'd': regularExpressionFlagsHasIndices,
+	'g': regularExpressionFlagsGlobal,
+	'i': regularExpressionFlagsIgnoreCase,
+	'm': regularExpressionFlagsMultiline,
+	's': regularExpressionFlagsDotAll,
+	'u': regularExpressionFlagsUnicode,
+	'v': regularExpressionFlagsUnicodeSets,
+	'y': regularExpressionFlagsSticky,
 }
 
 var regExpFlagToFirstAvailableLanguageVersion = map[regularExpressionFlags]core.ScriptTarget{
-	regularExpressionFlagsHasIndices:	core.ScriptTargetES2022,
-	regularExpressionFlagsDotAll:		core.ScriptTargetES2018,
-	regularExpressionFlagsUnicodeSets:	core.ScriptTargetES2024,
+	regularExpressionFlagsHasIndices:  core.ScriptTargetES2022,
+	regularExpressionFlagsDotAll:      core.ScriptTargetES2018,
+	regularExpressionFlagsUnicodeSets: core.ScriptTargetES2024,
 }
 
 func (s *Scanner) checkRegularExpressionFlagAvailability(flag regularExpressionFlags, pos int, size int) {
@@ -57,53 +57,53 @@ func (s *Scanner) checkRegularExpressionFlagAvailability(flag regularExpressionF
 type classSetExpressionType int
 
 const (
-	classSetExpressionTypeUnknown	classSetExpressionType	= iota
+	classSetExpressionTypeUnknown classSetExpressionType = iota
 	classSetExpressionTypeClassUnion
 	classSetExpressionTypeClassIntersection
 	classSetExpressionTypeClassSubtraction
 )
 
 type groupNameReference struct {
-	pos	int
-	end	int
-	name	string
+	pos  int
+	end  int
+	name string
 }
 
 type decimalEscapeValue struct {
-	pos	int
-	end	int
-	value	int
+	pos   int
+	end   int
+	value int
 }
 
 type regExpParser struct {
-	scanner		*Scanner
-	end		int
-	regExpFlags	regularExpressionFlags
-	anyUnicodeMode	bool
-	unicodeSetsMode	bool
-	annexB		bool
+	scanner         *Scanner
+	end             int
+	regExpFlags     regularExpressionFlags
+	anyUnicodeMode  bool
+	unicodeSetsMode bool
+	annexB          bool
 
-	anyUnicodeModeOrNonAnnexB	bool
-	namedCaptureGroups		bool
+	anyUnicodeModeOrNonAnnexB bool
+	namedCaptureGroups        bool
 
 	// See scanClassSetExpression.
-	mayContainStrings	bool
+	mayContainStrings bool
 	// The number of all (named and unnamed) capturing groups defined in the regex.
-	numberOfCapturingGroups	int
+	numberOfCapturingGroups int
 	// All named capturing groups defined in the regex.
-	groupSpecifiers	map[string]bool
+	groupSpecifiers map[string]bool
 	// All references to named capturing groups in the regex.
-	groupNameReferences	[]groupNameReference
+	groupNameReferences []groupNameReference
 	// All numeric backreferences within the regex.
-	decimalEscapes	[]decimalEscapeValue
+	decimalEscapes []decimalEscapeValue
 	// A stack of scopes for named capturing groups. See scanGroupName.
-	namedCapturingGroups	[]map[string]bool
+	namedCapturingGroups []map[string]bool
 
 	// pendingLowSurrogate holds the low surrogate to emit on the next
 	// scanSourceCharacter call when Corsa has to split a non-BMP rune into
 	// UTF-16 surrogate code units in non-unicode mode. Strada did not need
 	// this bookkeeping because its source text was already indexed as UTF-16.
-	pendingLowSurrogate	rune
+	pendingLowSurrogate rune
 }
 
 func (p *regExpParser) pos() int {
@@ -482,7 +482,7 @@ func (p *regExpParser) scanCharacterEscape(atomEscape bool) string {
 		p.incPos(1)
 		return string(ch)
 	default:
-		p.incPos(-1)	// back up to include the backslash for scanEscapeSequence
+		p.incPos(-1) // back up to include the backslash for scanEscapeSequence
 		flags := EscapeSequenceScanningFlagsRegularExpression
 		if p.annexB {
 			flags |= EscapeSequenceScanningFlagsAnnexB

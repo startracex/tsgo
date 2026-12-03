@@ -82,18 +82,18 @@ func NewDecoder(r io.Reader) *jsontext.Decoder {
 }
 
 type (
-	Value		= jsontext.Value
-	Kind		= jsontext.Kind
-	UnmarshalerFrom	= json.UnmarshalerFrom
-	MarshalerTo	= json.MarshalerTo
-	Decoder		= jsontext.Decoder
-	Encoder		= jsontext.Encoder
+	Value           = jsontext.Value
+	Kind            = jsontext.Kind
+	UnmarshalerFrom = json.UnmarshalerFrom
+	MarshalerTo     = json.MarshalerTo
+	Decoder         = jsontext.Decoder
+	Encoder         = jsontext.Encoder
 )
 
 var (
-	BeginObject	= jsontext.BeginObject
-	EndObject	= jsontext.EndObject
-	Null		= jsontext.Null
-	BeginArray	= jsontext.BeginArray
-	EndArray	= jsontext.EndArray
+	BeginObject = jsontext.BeginObject
+	EndObject   = jsontext.EndObject
+	Null        = jsontext.Null
+	BeginArray  = jsontext.BeginArray
+	EndArray    = jsontext.EndArray
 )

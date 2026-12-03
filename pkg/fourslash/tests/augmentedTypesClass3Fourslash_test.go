@@ -20,16 +20,16 @@ namespace c/*2*/5b { export var y = 2; } // should be ok
 	f.VerifyQuickInfoAt(t, "1", "class c5b\nnamespace c5b", "")
 	f.VerifyQuickInfoAt(t, "2", "class c5b\nnamespace c5b", "")
 	f.VerifyCompletions(t, "3", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"c5b",
-					Detail:	new("class c5b\nnamespace c5b"),
+					Label:  "c5b",
+					Detail: new("class c5b\nnamespace c5b"),
 				},
 			},
 		},

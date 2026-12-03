@@ -44,24 +44,24 @@ func transformComponent(content string) (string, []contentmapper.SpanMapSegment,
 		virtualStart := core.TextPos(virtual.Len())
 		virtual.WriteString(text)
 		segments = append(segments, spanmap.Segment{
-			VirtualStart:	virtualStart,
-			VirtualEnd:	core.TextPos(virtual.Len()),
-			OriginalStart:	core.TextPos(originalStart),
-			OriginalEnd:	core.TextPos(originalEnd),
-			Kind:		kind,
-			Features:	spanmap.FeatureAll,
+			VirtualStart:  virtualStart,
+			VirtualEnd:    core.TextPos(virtual.Len()),
+			OriginalStart: core.TextPos(originalStart),
+			OriginalEnd:   core.TextPos(originalEnd),
+			Kind:          kind,
+			Features:      spanmap.FeatureAll,
 		})
 	}
 	writeAnchored := func(text string, originalPosition int, features spanmap.Feature) {
 		virtualStart := core.TextPos(virtual.Len())
 		virtual.WriteString(text)
 		segments = append(segments, spanmap.Segment{
-			VirtualStart:	virtualStart,
-			VirtualEnd:	core.TextPos(virtual.Len()),
-			OriginalStart:	core.TextPos(originalPosition),
-			OriginalEnd:	core.TextPos(originalPosition),
-			Kind:		spanmap.KindAtom,
-			Features:	features,
+			VirtualStart:  virtualStart,
+			VirtualEnd:    core.TextPos(virtual.Len()),
+			OriginalStart: core.TextPos(originalPosition),
+			OriginalEnd:   core.TextPos(originalPosition),
+			Kind:          spanmap.KindAtom,
+			Features:      features,
 		})
 	}
 

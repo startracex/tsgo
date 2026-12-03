@@ -22,35 +22,35 @@ func (noopClient) WatchFiles(ctx context.Context, id WatcherID, watchers []*lspr
 	return nil
 }
 
-func (noopClient) UnwatchFiles(ctx context.Context, id WatcherID) error	{ return nil }
+func (noopClient) UnwatchFiles(ctx context.Context, id WatcherID) error { return nil }
 
 func (noopClient) RegisterContentMapperSelectors(ctx context.Context, selectors []ContentMapperSelector) error {
 	return nil
 }
 
-func (noopClient) RefreshDiagnostics(ctx context.Context) error	{ return nil }
+func (noopClient) RefreshDiagnostics(ctx context.Context) error { return nil }
 
 func (noopClient) PublishDiagnostics(ctx context.Context, params *lsproto.PublishDiagnosticsParams) error {
 	return nil
 }
 
-func (noopClient) RefreshInlayHints(ctx context.Context) error	{ return nil }
+func (noopClient) RefreshInlayHints(ctx context.Context) error { return nil }
 
-func (noopClient) RefreshCodeLens(ctx context.Context) error	{ return nil }
+func (noopClient) RefreshCodeLens(ctx context.Context) error { return nil }
 
-func (noopClient) ProgressStart(message *diagnostics.Message, args ...any)	{}
+func (noopClient) ProgressStart(message *diagnostics.Message, args ...any) {}
 
-func (noopClient) ProgressFinish(message *diagnostics.Message, args ...any)	{}
+func (noopClient) ProgressFinish(message *diagnostics.Message, args ...any) {}
 
 func (noopClient) SendTelemetry(ctx context.Context, telemetry lsproto.TelemetryEvent) error {
 	return nil
 }
 
-func (noopClient) IsActive() bool	{ return true }
+func (noopClient) IsActive() bool { return true }
 
-func (noopClient) GetLocale() locale.Locale	{ return locale.Default }
+func (noopClient) GetLocale() locale.Locale { return locale.Default }
 
-func (noopClient) SetLocale(locale string)	{}
+func (noopClient) SetLocale(locale string) {}
 
 // TestExtendedConfigCacheOwnership tests the invariant that each ExtendedSourceFile
 // of a config in the ConfigFileRegistry is owned exactly once per snapshot that
@@ -66,19 +66,19 @@ func TestExtendedConfigCacheOwnership(t *testing.T) {
 		fsFromMap := vfstest.FromMap(files, tspath.CaseInsensitive /*caseSensitivity*/)
 		fs := bundled.WrapFS(fsFromMap)
 		session := NewSession(&SessionInit{
-			BackgroundCtx:	context.Background(),
+			BackgroundCtx: context.Background(),
 			Options: &SessionOptions{
-				CurrentDirectory:	"/",
-				DefaultLibraryPath:	bundled.LibPath(),
-				TypingsLocation:	"/home/src/Library/Caches/typescript",
-				PositionEncoding:	lsproto.PositionEncodingKindUTF8,
-				WatchEnabled:		false,
-				LoggingEnabled:		false,
+				CurrentDirectory:   "/",
+				DefaultLibraryPath: bundled.LibPath(),
+				TypingsLocation:    "/home/src/Library/Caches/typescript",
+				PositionEncoding:   lsproto.PositionEncodingKindUTF8,
+				WatchEnabled:       false,
+				LoggingEnabled:     false,
 			},
-			FS:		fs,
-			Client:		noopClient{},
-			Logger:		logging.NewTestLogger(),
-			NpmExecutor:	nil,
+			FS:          fs,
+			Client:      noopClient{},
+			Logger:      logging.NewTestLogger(),
+			NpmExecutor: nil,
 		})
 		return session
 	}
@@ -155,7 +155,7 @@ func TestExtendedConfigCacheOwnership(t *testing.T) {
 			"/project/tsconfig.root.json": `{
 				"compilerOptions": {"target": "ES2020"}
 			}`,
-			"/project/src/main.ts":	"export const x = 1;",
+			"/project/src/main.ts": "export const x = 1;",
 		}
 
 		session := setup(files)
@@ -223,7 +223,7 @@ func TestExtendedConfigCacheOwnership(t *testing.T) {
 			"/project/shared.json": `{
 				"compilerOptions": {"strict": true}
 			}`,
-			"/project/src/main.ts":	"export const x = 1;",
+			"/project/src/main.ts": "export const x = 1;",
 		}
 
 		session := setup(files)
@@ -259,12 +259,12 @@ func TestExtendedConfigCacheOwnership(t *testing.T) {
 			"/user/username/projects/projectA/tsconfig.json": `{
 					"extends": "../shared/tsconfig.base.json"
 				}`,
-			"/user/username/projects/projectA/src/main.ts":	"const a = 1;",
+			"/user/username/projects/projectA/src/main.ts": "const a = 1;",
 			"/user/username/projects/projectB/tsconfig.json": `{
 					"extends": "../shared/tsconfig.base.json"
 				}`,
-			"/user/username/projects/projectB/src/main.ts":	"const b = 2;",
-			"/user/username/projects/other/src/main.ts":	"const other = 3;",
+			"/user/username/projects/projectB/src/main.ts": "const b = 2;",
+			"/user/username/projects/other/src/main.ts":    "const other = 3;",
 		}
 
 		session := setup(files)
@@ -297,10 +297,10 @@ func TestExtendedConfigCacheOwnership(t *testing.T) {
 			{
 				Partial: &lsproto.TextDocumentContentChangePartial{
 					Range: lsproto.Range{
-						Start:	lsproto.Position{Line: 0, Character: 0},
-						End:	lsproto.Position{Line: 0, Character: 12},
+						Start: lsproto.Position{Line: 0, Character: 0},
+						End:   lsproto.Position{Line: 0, Character: 12},
 					},
-					Text:	"const b = 3;",
+					Text: "const b = 3;",
 				},
 			},
 		})

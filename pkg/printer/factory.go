@@ -13,17 +13,17 @@ import (
 
 type NodeFactory struct {
 	ast.NodeFactory
-	emitContext	*EmitContext
+	emitContext *EmitContext
 }
 
 func NewNodeFactory(context *EmitContext) *NodeFactory {
 	return &NodeFactory{
 		NodeFactory: *ast.NewNodeFactory(ast.NodeFactoryHooks{
-			OnCreate:	context.onCreate,
-			OnUpdate:	context.onUpdate,
-			OnClone:	context.onClone,
+			OnCreate: context.onCreate,
+			OnUpdate: context.onUpdate,
+			OnClone:  context.onClone,
 		}),
-		emitContext:	context,
+		emitContext: context,
 	}
 }
 
@@ -44,11 +44,11 @@ func (f *NodeFactory) newGeneratedIdentifier(kind GeneratedIdentifierFlags, text
 
 	name := f.NewIdentifier(text)
 	autoGenerate := &AutoGenerateInfo{
-		Id:	id,
-		Flags:	kind | (options.Flags & ^GeneratedIdentifierFlagsKindMask),
-		Prefix:	options.Prefix,
-		Suffix:	options.Suffix,
-		Node:	node,
+		Id:     id,
+		Flags:  kind | (options.Flags & ^GeneratedIdentifierFlagsKindMask),
+		Prefix: options.Prefix,
+		Suffix: options.Suffix,
+		Node:   node,
 	}
 	if f.emitContext.autoGenerate == nil {
 		f.emitContext.autoGenerate = make(map[*ast.MemberName]*AutoGenerateInfo)
@@ -124,11 +124,11 @@ func (f *NodeFactory) newGeneratedPrivateIdentifier(kind GeneratedIdentifierFlag
 
 	name := f.NewPrivateIdentifier(text)
 	autoGenerate := &AutoGenerateInfo{
-		Id:	id,
-		Flags:	kind | (options.Flags &^ GeneratedIdentifierFlagsKindMask),
-		Prefix:	options.Prefix,
-		Suffix:	options.Suffix,
-		Node:	node,
+		Id:     id,
+		Flags:  kind | (options.Flags &^ GeneratedIdentifierFlagsKindMask),
+		Prefix: options.Prefix,
+		Suffix: options.Suffix,
+		Node:   node,
 	}
 	if f.emitContext.autoGenerate == nil {
 		f.emitContext.autoGenerate = make(map[*ast.MemberName]*AutoGenerateInfo)
@@ -332,8 +332,8 @@ func (f *NodeFactory) CreateForOfBindingStatement(node *ast.Node, boundValue *as
 		updatedDeclaration := f.UpdateVariableDeclaration(
 			firstDeclaration.AsVariableDeclaration(),
 			firstDeclaration.Name(),
-			nil,	/*exclamationToken*/
-			nil,	/*type*/
+			nil, /*exclamationToken*/
+			nil, /*type*/
 			boundValue,
 		)
 		statement := f.NewVariableStatement(
@@ -420,7 +420,7 @@ func (f *NodeFactory) isIgnorableParen(node *ast.Expression) bool {
 	return ast.IsParenthesizedExpression(node) &&
 		ast.NodeIsSynthesized(node) &&
 		ast.RangeIsSynthesized(f.emitContext.SourceMapRange(node)) &&
-		ast.RangeIsSynthesized(f.emitContext.CommentRange(node))	// &&
+		ast.RangeIsSynthesized(f.emitContext.CommentRange(node)) // &&
 	// len(emitContext.SyntheticLeadingComments(node)) == 0 &&
 	// len(emitContext.SyntheticTrailingComments(node)) == 0
 }
@@ -495,14 +495,14 @@ func (f *NodeFactory) SplitCustomPrologue(source []*ast.Statement) (prologue []*
 //
 
 type NameOptions struct {
-	AllowComments	bool	// indicates whether comments may be emitted for the name.
-	AllowSourceMaps	bool	// indicates whether source maps may be emitted for the name.
+	AllowComments   bool // indicates whether comments may be emitted for the name.
+	AllowSourceMaps bool // indicates whether source maps may be emitted for the name.
 }
 
 type AssignedNameOptions struct {
-	AllowComments		bool	// indicates whether comments may be emitted for the name.
-	AllowSourceMaps		bool	// indicates whether source maps may be emitted for the name.
-	IgnoreAssignedName	bool	// indicates whether the assigned name of a declaration shouldn't be considered.
+	AllowComments      bool // indicates whether comments may be emitted for the name.
+	AllowSourceMaps    bool // indicates whether source maps may be emitted for the name.
+	IgnoreAssignedName bool // indicates whether the assigned name of a declaration shouldn't be considered.
 }
 
 func (f *NodeFactory) getName(node *ast.Declaration, emitFlags EmitFlags, opts AssignedNameOptions) *ast.Node {
@@ -625,8 +625,8 @@ func (f *NodeFactory) NewDecorateHelper(decoratorExpressions []*ast.Node, target
 
 	return f.NewCallExpression(
 		f.NewUnscopedHelperName("__decorate"),
-		nil,	/*questionDotToken*/
-		nil,	/*typeArguments*/
+		nil, /*questionDotToken*/
+		nil, /*typeArguments*/
 		f.NewNodeList(argumentsArray),
 		ast.NodeFlagsNone,
 	)
@@ -637,8 +637,8 @@ func (f *NodeFactory) NewMetadataHelper(metadataKey string, metadataValue *ast.N
 
 	return f.NewCallExpression(
 		f.NewUnscopedHelperName("__metadata"),
-		nil,	/*questionDotToken*/
-		nil,	/*typeArguments*/
+		nil, /*questionDotToken*/
+		nil, /*typeArguments*/
 		f.NewNodeList([]*ast.Node{
 			f.NewStringLiteral(metadataKey, ast.TokenFlagsNone),
 			metadataValue,
@@ -651,8 +651,8 @@ func (f *NodeFactory) NewParamHelper(expression *ast.Node, parameterOffset int, 
 	f.emitContext.RequestEmitHelper(paramHelper)
 	helper := f.NewCallExpression(
 		f.NewUnscopedHelperName("__param"),
-		nil,	/*questionDotToken*/
-		nil,	/*typeArguments*/
+		nil, /*questionDotToken*/
+		nil, /*typeArguments*/
 		f.NewNodeList([]*ast.Expression{f.NewNumericLiteral(strconv.Itoa(parameterOffset), ast.TokenFlagsNone), expression}),
 		ast.NodeFlagsNone,
 	)
@@ -666,8 +666,8 @@ func (f *NodeFactory) NewAddDisposableResourceHelper(envBinding *ast.Expression,
 	f.emitContext.RequestEmitHelper(addDisposableResourceHelper)
 	return f.NewCallExpression(
 		f.NewUnscopedHelperName("__addDisposableResource"),
-		nil,	/*questionDotToken*/
-		nil,	/*typeArguments*/
+		nil, /*questionDotToken*/
+		nil, /*typeArguments*/
 		f.NewNodeList([]*ast.Expression{envBinding, value, f.NewKeywordExpression(core.IfElse(async, ast.KindTrueKeyword, ast.KindFalseKeyword))}),
 		ast.NodeFlagsNone,
 	)
@@ -677,8 +677,8 @@ func (f *NodeFactory) NewDisposeResourcesHelper(envBinding *ast.Expression) *ast
 	f.emitContext.RequestEmitHelper(disposeResourcesHelper)
 	return f.NewCallExpression(
 		f.NewUnscopedHelperName("__disposeResources"),
-		nil,	/*questionDotToken*/
-		nil,	/*typeArguments*/
+		nil, /*questionDotToken*/
+		nil, /*typeArguments*/
 		f.NewNodeList([]*ast.Expression{envBinding}),
 		ast.NodeFlagsNone,
 	)
@@ -689,10 +689,10 @@ func (f *NodeFactory) NewDisposeResourcesHelper(envBinding *ast.Expression) *ast
 type PrivateIdentifierKind string
 
 const (
-	PrivateIdentifierKindField		PrivateIdentifierKind	= "f"
-	PrivateIdentifierKindMethod		PrivateIdentifierKind	= "m"
-	PrivateIdentifierKindAccessor		PrivateIdentifierKind	= "a"
-	PrivateIdentifierKindUntransformed	PrivateIdentifierKind	= "untransformed"
+	PrivateIdentifierKindField         PrivateIdentifierKind = "f"
+	PrivateIdentifierKindMethod        PrivateIdentifierKind = "m"
+	PrivateIdentifierKindAccessor      PrivateIdentifierKind = "a"
+	PrivateIdentifierKindUntransformed PrivateIdentifierKind = "untransformed"
 )
 
 func (f *NodeFactory) NewClassPrivateFieldGetHelper(receiver *ast.Expression, state *ast.IdentifierNode, kind PrivateIdentifierKind, fn *ast.IdentifierNode) *ast.Expression {
@@ -705,8 +705,8 @@ func (f *NodeFactory) NewClassPrivateFieldGetHelper(receiver *ast.Expression, st
 	}
 	return f.NewCallExpression(
 		f.NewUnscopedHelperName("__classPrivateFieldGet"),
-		nil,	/*questionDotToken*/
-		nil,	/*typeArguments*/
+		nil, /*questionDotToken*/
+		nil, /*typeArguments*/
 		f.NewNodeList(args),
 		ast.NodeFlagsNone,
 	)
@@ -722,8 +722,8 @@ func (f *NodeFactory) NewClassPrivateFieldSetHelper(receiver *ast.Expression, st
 	}
 	return f.NewCallExpression(
 		f.NewUnscopedHelperName("__classPrivateFieldSet"),
-		nil,	/*questionDotToken*/
-		nil,	/*typeArguments*/
+		nil, /*questionDotToken*/
+		nil, /*typeArguments*/
 		f.NewNodeList(args),
 		ast.NodeFlagsNone,
 	)
@@ -733,8 +733,8 @@ func (f *NodeFactory) NewClassPrivateFieldInHelper(state *ast.IdentifierNode, re
 	f.emitContext.RequestEmitHelper(classPrivateFieldInHelper)
 	return f.NewCallExpression(
 		f.NewUnscopedHelperName("__classPrivateFieldIn"),
-		nil,	/*questionDotToken*/
-		nil,	/*typeArguments*/
+		nil, /*questionDotToken*/
+		nil, /*typeArguments*/
 		f.NewNodeList([]*ast.Expression{state, receiver}),
 		ast.NodeFlagsNone,
 	)
@@ -749,8 +749,8 @@ func (f *NodeFactory) NewObjectDefinePropertyCall(target *ast.Expression, name *
 			f.NewIdentifier("defineProperty"),
 			ast.NodeFlagsNone,
 		),
-		nil,	/*questionDotToken*/
-		nil,	/*typeArguments*/
+		nil, /*questionDotToken*/
+		nil, /*typeArguments*/
 		f.NewNodeList([]*ast.Expression{target, name, descriptor}),
 		ast.NodeFlagsNone,
 	)
@@ -765,8 +765,8 @@ func (f *NodeFactory) NewReflectGetCall(target *ast.Expression, propertyKey *ast
 			f.NewIdentifier("get"),
 			ast.NodeFlagsNone,
 		),
-		nil,	/*questionDotToken*/
-		nil,	/*typeArguments*/
+		nil, /*questionDotToken*/
+		nil, /*typeArguments*/
 		f.NewNodeList([]*ast.Expression{target, propertyKey, receiver}),
 		ast.NodeFlagsNone,
 	)
@@ -781,8 +781,8 @@ func (f *NodeFactory) NewReflectSetCall(target *ast.Expression, propertyKey *ast
 			f.NewIdentifier("set"),
 			ast.NodeFlagsNone,
 		),
-		nil,	/*questionDotToken*/
-		nil,	/*typeArguments*/
+		nil, /*questionDotToken*/
+		nil, /*typeArguments*/
 		f.NewNodeList([]*ast.Expression{target, propertyKey, value, receiver}),
 		ast.NodeFlagsNone,
 	)
@@ -799,18 +799,18 @@ func (f *NodeFactory) NewFunctionBindCall(target *ast.Expression, thisArg *ast.E
 // Creates `(() => { ...statements })()` — an immediately invoked arrow function.
 func (f *NodeFactory) NewImmediatelyInvokedArrowFunction(statements []*ast.Statement) *ast.Expression {
 	arrow := f.NewArrowFunction(
-		nil,				/*modifiers*/
-		nil,				/*typeParameters*/
-		f.NewNodeList([]*ast.Node{}),	/*parameters*/
-		nil,				/*returnType*/
-		nil,				/*fullSignature*/
-		f.NewToken(ast.KindEqualsGreaterThanToken),	/*equalsGreaterThanToken*/
+		nil,                          /*modifiers*/
+		nil,                          /*typeParameters*/
+		f.NewNodeList([]*ast.Node{}), /*parameters*/
+		nil,                          /*returnType*/
+		nil,                          /*fullSignature*/
+		f.NewToken(ast.KindEqualsGreaterThanToken), /*equalsGreaterThanToken*/
 		f.NewBlock(f.NewNodeList(statements), true),
 	)
 	return f.NewCallExpression(
 		f.NewParenthesizedExpression(arrow),
-		nil,	/*questionDotToken*/
-		nil,	/*typeArguments*/
+		nil, /*questionDotToken*/
+		nil, /*typeArguments*/
 		f.NewNodeList([]*ast.Node{}),
 		ast.NodeFlagsNone,
 	)
@@ -884,8 +884,8 @@ func (f *NodeFactory) NewAwaitHelper(expression *ast.Expression) *ast.Expression
 	f.emitContext.RequestEmitHelper(awaitHelper)
 	return f.NewCallExpression(
 		f.NewUnscopedHelperName("__await"),
-		nil,	/*questionDotToken*/
-		nil,	/*typeArguments*/
+		nil, /*questionDotToken*/
+		nil, /*typeArguments*/
 		f.NewNodeList([]*ast.Expression{expression}),
 		ast.NodeFlagsNone,
 	)
@@ -911,8 +911,8 @@ func (f *NodeFactory) NewAsyncGeneratorHelper(
 
 	return f.NewCallExpression(
 		f.NewUnscopedHelperName("__asyncGenerator"),
-		nil,	/*questionDotToken*/
-		nil,	/*typeArguments*/
+		nil, /*questionDotToken*/
+		nil, /*typeArguments*/
 		f.NewNodeList([]*ast.Expression{
 			thisArg,
 			f.NewIdentifier("arguments"),
@@ -928,8 +928,8 @@ func (f *NodeFactory) NewAsyncDelegatorHelper(expression *ast.Expression) *ast.E
 	f.emitContext.RequestEmitHelper(asyncDelegatorHelper)
 	return f.NewCallExpression(
 		f.NewUnscopedHelperName("__asyncDelegator"),
-		nil,	/*questionDotToken*/
-		nil,	/*typeArguments*/
+		nil, /*questionDotToken*/
+		nil, /*typeArguments*/
 		f.NewNodeList([]*ast.Expression{expression}),
 		ast.NodeFlagsNone,
 	)
@@ -940,8 +940,8 @@ func (f *NodeFactory) NewAsyncValuesHelper(expression *ast.Expression) *ast.Expr
 	f.emitContext.RequestEmitHelper(asyncValuesHelper)
 	return f.NewCallExpression(
 		f.NewUnscopedHelperName("__asyncValues"),
-		nil,	/*questionDotToken*/
-		nil,	/*typeArguments*/
+		nil, /*questionDotToken*/
+		nil, /*typeArguments*/
 		f.NewNodeList([]*ast.Expression{expression}),
 		ast.NodeFlagsNone,
 	)
@@ -966,13 +966,13 @@ func (f *NodeFactory) NewAwaiterHelper(
 	}
 
 	generatorFunc := f.NewFunctionExpression(
-		nil,	/*modifiers*/
+		nil, /*modifiers*/
 		f.NewToken(ast.KindAsteriskToken),
-		nil,	/*name*/
-		nil,	/*typeParameters*/
+		nil, /*name*/
+		nil, /*typeParameters*/
 		params,
-		nil,	/*returnType*/
-		nil,	/*fullSignature*/
+		nil, /*returnType*/
+		nil, /*fullSignature*/
 		body,
 	)
 
@@ -995,8 +995,8 @@ func (f *NodeFactory) NewAwaiterHelper(
 
 	return f.NewCallExpression(
 		f.NewUnscopedHelperName("__awaiter"),
-		nil,	/*questionDotToken*/
-		nil,	/*typeArguments*/
+		nil, /*questionDotToken*/
+		nil, /*typeArguments*/
 		f.NewNodeList([]*ast.Expression{
 			thisArg,
 			argsArg,
@@ -1181,8 +1181,8 @@ func (f *NodeFactory) NewESDecorateHelper(ctor *ast.Expression, descriptorIn *as
 	f.emitContext.RequestEmitHelper(esDecorateHelper)
 	return f.NewCallExpression(
 		f.NewUnscopedHelperName("__esDecorate"),
-		nil,	/*questionDotToken*/
-		nil,	/*typeArguments*/
+		nil, /*questionDotToken*/
+		nil, /*typeArguments*/
 		f.NewNodeList([]*ast.Expression{ctor, descriptorIn, decorators, contextIn, initializers, extraInitializers}),
 		ast.NodeFlagsNone,
 	)
@@ -1198,8 +1198,8 @@ func (f *NodeFactory) NewRunInitializersHelper(thisArg *ast.Expression, initiali
 	}
 	return f.NewCallExpression(
 		f.NewUnscopedHelperName("__runInitializers"),
-		nil,	/*questionDotToken*/
-		nil,	/*typeArguments*/
+		nil, /*questionDotToken*/
+		nil, /*typeArguments*/
 		f.NewNodeList(arguments),
 		ast.NodeFlagsNone,
 	)
@@ -1211,8 +1211,8 @@ func (f *NodeFactory) NewTemplateObjectHelper(cookedArray *ast.Expression, rawAr
 	f.emitContext.RequestEmitHelper(makeTemplateObjectHelper)
 	return f.NewCallExpression(
 		f.NewUnscopedHelperName("__makeTemplateObject"),
-		nil,	/*questionDotToken*/
-		nil,	/*typeArguments*/
+		nil, /*questionDotToken*/
+		nil, /*typeArguments*/
 		f.NewNodeList([]*ast.Expression{cookedArray, rawArray}),
 		ast.NodeFlagsNone,
 	)
@@ -1222,8 +1222,8 @@ func (f *NodeFactory) NewPropKeyHelper(expr *ast.Expression) *ast.Expression {
 	f.emitContext.RequestEmitHelper(propKeyHelper)
 	return f.NewCallExpression(
 		f.NewUnscopedHelperName("__propKey"),
-		nil,	/*questionDotToken*/
-		nil,	/*typeArguments*/
+		nil, /*questionDotToken*/
+		nil, /*typeArguments*/
 		f.NewNodeList([]*ast.Expression{expr}),
 		ast.NodeFlagsNone,
 	)
@@ -1239,8 +1239,8 @@ func (f *NodeFactory) NewSetFunctionNameHelper(fn *ast.Expression, name *ast.Exp
 	}
 	return f.NewCallExpression(
 		f.NewUnscopedHelperName("__setFunctionName"),
-		nil,	/*questionDotToken*/
-		nil,	/*typeArguments*/
+		nil, /*questionDotToken*/
+		nil, /*typeArguments*/
 		f.NewNodeList(arguments),
 		ast.NodeFlagsNone,
 	)
@@ -1253,8 +1253,8 @@ func (f *NodeFactory) NewImportDefaultHelper(expression *ast.Expression) *ast.Ex
 	f.emitContext.RequestEmitHelper(importDefaultHelper)
 	return f.NewCallExpression(
 		f.NewUnscopedHelperName("__importDefault"),
-		nil,	/*questionDotToken*/
-		nil,	/*typeArguments*/
+		nil, /*questionDotToken*/
+		nil, /*typeArguments*/
 		f.NewNodeList([]*ast.Expression{expression}),
 		ast.NodeFlagsNone,
 	)
@@ -1265,8 +1265,8 @@ func (f *NodeFactory) NewImportStarHelper(expression *ast.Expression) *ast.Expre
 	f.emitContext.RequestEmitHelper(importStarHelper)
 	return f.NewCallExpression(
 		f.NewUnscopedHelperName("__importStar"),
-		nil,	/*questionDotToken*/
-		nil,	/*typeArguments*/
+		nil, /*questionDotToken*/
+		nil, /*typeArguments*/
 		f.NewNodeList([]*ast.Expression{expression}),
 		ast.NodeFlagsNone,
 	)
@@ -1277,8 +1277,8 @@ func (f *NodeFactory) NewExportStarHelper(moduleExpression *ast.Expression, expo
 	f.emitContext.RequestEmitHelper(exportStarHelper)
 	return f.NewCallExpression(
 		f.NewUnscopedHelperName("__exportStar"),
-		nil,	/*questionDotToken*/
-		nil,	/*typeArguments*/
+		nil, /*questionDotToken*/
+		nil, /*typeArguments*/
 		f.NewNodeList([]*ast.Expression{moduleExpression, exportsExpression}),
 		ast.NodeFlagsNone,
 	)
@@ -1286,14 +1286,14 @@ func (f *NodeFactory) NewExportStarHelper(moduleExpression *ast.Expression, expo
 
 func (f *NodeFactory) NewAssignmentTargetWrapper(paramName *ast.IdentifierNode, expression *ast.Expression) *ast.Node {
 	setAccessor := f.NewSetAccessorDeclaration(
-		nil,	/*modifiers*/
+		nil, /*modifiers*/
 		f.NewIdentifier("value"),
-		nil,	/*typeParameters*/
+		nil, /*typeParameters*/
 		f.NewNodeList([]*ast.Node{
 			f.NewParameterDeclaration(nil, nil, paramName, nil, nil, nil),
 		}),
-		nil,	/*returnType*/
-		nil,	/*fullSignature*/
+		nil, /*returnType*/
+		nil, /*fullSignature*/
 		f.NewBlock(f.NewNodeList([]*ast.Node{
 			f.NewExpressionStatement(expression),
 		}), false),
@@ -1302,7 +1302,7 @@ func (f *NodeFactory) NewAssignmentTargetWrapper(paramName *ast.IdentifierNode, 
 	// Explicit parens required because of v8 regression (https://bugs.chromium.org/p/v8/issues/detail?id=9560)
 	return f.NewPropertyAccessExpression(
 		f.NewParenthesizedExpression(objLiteral),
-		nil,	/*questionDotToken*/
+		nil, /*questionDotToken*/
 		f.NewIdentifier("value"),
 		ast.NodeFlagsNone,
 	)
@@ -1348,8 +1348,8 @@ func (f *NodeFactory) NewRewriteRelativeImportExtensionsHelper(firstArgument *as
 	}
 	return f.NewCallExpression(
 		f.NewUnscopedHelperName("__rewriteRelativeImportExtension"),
-		nil,	/*questionDotToken*/
-		nil,	/*typeArguments*/
+		nil, /*questionDotToken*/
+		nil, /*typeArguments*/
 		f.NewNodeList(arguments),
 		ast.NodeFlagsNone,
 	)

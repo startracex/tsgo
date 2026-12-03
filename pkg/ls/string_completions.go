@@ -29,30 +29,30 @@ import (
 )
 
 type completionsFromTypes struct {
-	types		[]*checker.StringLiteralType
-	isNewIdentifier	bool
+	types           []*checker.StringLiteralType
+	isNewIdentifier bool
 }
 
 type completionsFromProperties struct {
-	symbols			[]*ast.Symbol
-	hasIndexSignature	bool
+	symbols           []*ast.Symbol
+	hasIndexSignature bool
 }
 
 type pathCompletion struct {
-	name		string
-	kind		lsutil.ScriptElementKind
-	extension	string
+	name      string
+	kind      lsutil.ScriptElementKind
+	extension string
 }
 
 type pathCompletions struct {
-	entries		[]*pathCompletion
-	replacementSpan	*lsproto.Range
+	entries         []*pathCompletion
+	replacementSpan *lsproto.Range
 }
 
 type stringLiteralCompletions struct {
-	fromTypes	*completionsFromTypes
-	fromProperties	*completionsFromProperties
-	fromPaths	*pathCompletions
+	fromTypes      *completionsFromTypes
+	fromProperties *completionsFromProperties
+	fromPaths      *pathCompletions
 }
 
 func (l *LanguageService) getStringLiteralCompletions(
@@ -114,21 +114,21 @@ func (l *LanguageService) convertStringLiteralCompletions(
 	case completion.fromProperties != nil:
 		completion := completion.fromProperties
 		data := &completionDataData{
-			symbols:			completion.symbols,
-			completionKind:			CompletionKindString,
-			isNewIdentifierLocation:	completion.hasIndexSignature,
-			location:			file.AsNode(),
-			contextToken:			contextToken,
+			symbols:                 completion.symbols,
+			completionKind:          CompletionKindString,
+			isNewIdentifierLocation: completion.hasIndexSignature,
+			location:                file.AsNode(),
+			contextToken:            contextToken,
 		}
 		_, items, err := l.getCompletionEntriesFromSymbols(
 			ctx,
 			typeChecker,
 			data,
-			contextToken,	/*replacementToken*/
+			contextToken, /*replacementToken*/
 			position,
 			file,
 			options,
-			includeSymbols,	/*includeSymbols*/
+			includeSymbols, /*includeSymbols*/
 		)
 		if err != nil {
 			panic(err)
@@ -143,9 +143,9 @@ func (l *LanguageService) convertStringLiteralCompletions(
 			optionalReplacementRange,
 		)
 		return &CompletionList{
-			IsIncomplete:	false,
-			ItemDefaults:	itemDefaults,
-			Items:		items,
+			IsIncomplete: false,
+			ItemDefaults: itemDefaults,
+			Items:        items,
 		}
 	case completion.fromTypes != nil:
 		completion := completion.fromTypes
@@ -182,18 +182,18 @@ func (l *LanguageService) convertStringLiteralCompletions(
 				lsutil.ScriptElementKindString,
 				lsutil.ScriptElementKindModifierNone,
 				replacementSpan,
-				nil,	/*commitCharacters*/
-				nil,	/*labelDetails*/
+				nil, /*commitCharacters*/
+				nil, /*labelDetails*/
 				file,
 				position,
-				false,	/*isMemberCompletion*/
-				false,	/*isSnippet*/
-				false,	/*hasAction*/
-				false,	/*preselect*/
-				"",	/*source*/
-				nil,	/*autoImportEntryData*/
-				nil,	/*additionalTextEdits*/
-				nil,	/*detail*/
+				false, /*isMemberCompletion*/
+				false, /*isSnippet*/
+				false, /*hasAction*/
+				false, /*preselect*/
+				"",    /*source*/
+				nil,   /*autoImportEntryData*/
+				nil,   /*additionalTextEdits*/
+				nil,   /*detail*/
 			)
 			return &CompletionItem{
 				CompletionItem: lspItem,
@@ -206,12 +206,12 @@ func (l *LanguageService) convertStringLiteralCompletions(
 			file,
 			items,
 			&defaultCommitCharacters,
-			nil,	/*optionalReplacementSpan*/
+			nil, /*optionalReplacementSpan*/
 		)
 		return &CompletionList{
-			IsIncomplete:	false,
-			ItemDefaults:	itemDefaults,
-			Items:		items,
+			IsIncomplete: false,
+			ItemDefaults: itemDefaults,
+			Items:        items,
 		}
 	default:
 		return nil
@@ -280,7 +280,7 @@ func (l *LanguageService) convertPathCompletions(
 	if completion == nil {
 		return nil
 	}
-	isNewIdentifierLocation := true	// The user may type in a path that doesn't yet exist, creating a "new identifier" with respect to the collection of identifiers the server is aware of.
+	isNewIdentifierLocation := true // The user may type in a path that doesn't yet exist, creating a "new identifier" with respect to the collection of identifiers the server is aware of.
 	defaultCommitCharacters := getDefaultCommitCharacters(isNewIdentifierLocation)
 	items := core.Map(completion.entries, func(pathCompletion *pathCompletion) *CompletionItem {
 		detail := pathCompletion.name
@@ -298,22 +298,22 @@ func (l *LanguageService) convertPathCompletions(
 			ctx,
 			pathCompletion.name,
 			insertText,
-			"",	/*filterText*/
+			"", /*filterText*/
 			SortTextLocationPriority,
 			pathCompletion.kind,
 			kindModifiersFromExtension(pathCompletion.extension),
 			completion.replacementSpan,
-			nil,	/*commitCharacters*/
-			nil,	/*labelDetails*/
+			nil, /*commitCharacters*/
+			nil, /*labelDetails*/
 			file,
 			position,
-			false,	/*isMemberCompletion*/
-			false,	/*isSnippet*/
-			false,	/*hasAction*/
-			false,	/*preselect*/
-			"",	/*source*/
-			nil,	/*autoImportEntryData*/
-			nil,	/*additionalTextEdits*/
+			false, /*isMemberCompletion*/
+			false, /*isSnippet*/
+			false, /*hasAction*/
+			false, /*preselect*/
+			"",    /*source*/
+			nil,   /*autoImportEntryData*/
+			nil,   /*additionalTextEdits*/
 			&detail,
 		)
 		return &CompletionItem{
@@ -326,12 +326,12 @@ func (l *LanguageService) convertPathCompletions(
 		file,
 		items,
 		&defaultCommitCharacters,
-		nil,	/*optionalReplacementSpan*/
+		nil, /*optionalReplacementSpan*/
 	)
 	return &CompletionList{
-		IsIncomplete:	false,
-		ItemDefaults:	itemDefaults,
-		Items:		items,
+		IsIncomplete: false,
+		ItemDefaults: itemDefaults,
+		Items:        items,
 	}
 }
 
@@ -426,7 +426,7 @@ func (l *LanguageService) getStringLiteralCompletionEntries(
 				fromTypes: fromContextualType(checker.ContextFlagsNone, node, typeChecker),
 			}
 		}
-		fallthrough	// is `require("")` or `require(""` or `import("")`
+		fallthrough // is `require("")` or `require(""` or `import("")`
 	case ast.KindImportDeclaration, ast.KindExportDeclaration, ast.KindExternalModuleReference, ast.KindJSDocImportTag:
 		// Get all known external module names or complete a path to a module
 		// i.e. import * as ns from "/*completion position*/";
@@ -446,15 +446,15 @@ func (l *LanguageService) getStringLiteralCompletionEntries(
 		})
 		return &stringLiteralCompletions{
 			fromTypes: &completionsFromTypes{
-				types:			literals,
-				isNewIdentifier:	false,
+				types:           literals,
+				isNewIdentifier: false,
 			},
 		}
 	case ast.KindImportSpecifier, ast.KindExportSpecifier:
 		// Complete string aliases in `import { "|" } from` and `export { "|" } from`
 		specifier := parent
 		if propertyName := specifier.PropertyName(); propertyName != nil && node != propertyName {
-			return nil	// Don't complete in `export { "..." as "|" } from`
+			return nil // Don't complete in `export { "..." as "|" } from`
 		}
 		namedImportsOrExports := specifier.Parent
 		var moduleSpecifier *ast.Node
@@ -479,8 +479,8 @@ func (l *LanguageService) getStringLiteralCompletionEntries(
 		})
 		return &stringLiteralCompletions{
 			fromProperties: &completionsFromProperties{
-				symbols:		uniques,
-				hasIndexSignature:	false,
+				symbols:           uniques,
+				hasIndexSignature: false,
 			},
 		}
 	case ast.KindBinaryExpression:
@@ -492,7 +492,7 @@ func (l *LanguageService) getStringLiteralCompletionEntries(
 					symbols: core.Filter(properties, func(s *ast.Symbol) bool {
 						return s.ValueDeclaration() == nil || !ast.IsPrivateIdentifierClassElementDeclaration(s.ValueDeclaration())
 					}),
-					hasIndexSignature:	false,
+					hasIndexSignature: false,
 				},
 			}
 		}
@@ -523,8 +523,8 @@ func toCompletionsFromTypes(types []*checker.StringLiteralType) *completionsFrom
 		return nil
 	}
 	return &completionsFromTypes{
-		types:			types,
-		isNewIdentifier:	false,
+		types:           types,
+		isNewIdentifier: false,
 	}
 }
 
@@ -557,8 +557,8 @@ func fromUnionableLiteralType(
 			t := typeChecker.GetTypeArgumentConstraint(typeArgument)
 			return &stringLiteralCompletions{
 				fromTypes: &completionsFromTypes{
-					types:			getStringLiteralTypes(t, nil, typeChecker),
-					isNewIdentifier:	false,
+					types:           getStringLiteralTypes(t, nil, typeChecker),
+					isNewIdentifier: false,
 				},
 			}
 		}
@@ -599,7 +599,7 @@ func fromUnionableLiteralType(
 						result.symbols,
 						func(s *ast.Symbol) bool { return !slices.Contains(alreadyUsedTypes, s.Name()) },
 					),
-					hasIndexSignature:	result.hasIndexSignature,
+					hasIndexSignature: result.hasIndexSignature,
 				},
 			}
 		case result.fromTypes != nil:
@@ -609,7 +609,7 @@ func fromUnionableLiteralType(
 					types: core.Filter(result.types, func(t *checker.StringLiteralType) bool {
 						return !slices.Contains(alreadyUsedTypes, t.AsLiteralType().Value().(string))
 					}),
-					isNewIdentifier:	false,
+					isNewIdentifier: false,
 				},
 			}
 		default:
@@ -618,8 +618,8 @@ func fromUnionableLiteralType(
 	case ast.KindPropertySignature:
 		return &stringLiteralCompletions{
 			fromTypes: &completionsFromTypes{
-				types:			getStringLiteralTypes(getConstraintOfTypeArgumentProperty(grandparent, typeChecker), nil, typeChecker),
-				isNewIdentifier:	false,
+				types:           getStringLiteralTypes(getConstraintOfTypeArgumentProperty(grandparent, typeChecker), nil, typeChecker),
+				isNewIdentifier: false,
 			},
 		}
 	default:
@@ -645,8 +645,8 @@ func stringLiteralCompletionsForObjectLiteral(
 	)
 
 	return &completionsFromProperties{
-		symbols:		symbols,
-		hasIndexSignature:	hasIndexSignature(contextualType, typeChecker),
+		symbols:           symbols,
+		hasIndexSignature: hasIndexSignature(contextualType, typeChecker),
 	}
 }
 
@@ -655,7 +655,7 @@ func stringLiteralCompletionsFromProperties(t *checker.Type, typeChecker *checke
 		symbols: core.Filter(typeChecker.GetApparentProperties(t), func(s *ast.Symbol) bool {
 			return !(s.ValueDeclaration() != nil && ast.IsPrivateIdentifierClassElementDeclaration(s.ValueDeclaration()))
 		}),
-		hasIndexSignature:	hasIndexSignature(t, typeChecker),
+		hasIndexSignature: hasIndexSignature(t, typeChecker),
 	}
 }
 
@@ -677,8 +677,8 @@ func (l *LanguageService) getStringLiteralCompletionsFromModuleNames(
 	)
 	return &stringLiteralCompletions{
 		fromPaths: &pathCompletions{
-			entries:		toPathCompletions(nameAndKinds),
-			replacementSpan:	replacementSpan,
+			entries:         toPathCompletions(nameAndKinds),
+			replacementSpan: replacementSpan,
 		},
 	}
 }
@@ -686,9 +686,9 @@ func (l *LanguageService) getStringLiteralCompletionsFromModuleNames(
 func toPathCompletions(names []moduleCompletionNameAndKind) []*pathCompletion {
 	return core.Map(names, func(nameAndKind moduleCompletionNameAndKind) *pathCompletion {
 		return &pathCompletion{
-			name:		nameAndKind.name,
-			kind:		moduletToScriptElementKind(nameAndKind.kind),
-			extension:	nameAndKind.extension,
+			name:      nameAndKind.name,
+			kind:      moduletToScriptElementKind(nameAndKind.kind),
+			extension: nameAndKind.extension,
 		}
 	})
 }
@@ -827,8 +827,8 @@ func (l *LanguageService) getCompletionEntriesForNonRelativeModules(
 	fragmentDirectory := getFragmentDirectory(fragment)
 	for _, ambientName := range getAmbientModuleCompletions(fragment, fragmentDirectory, typeChecker) {
 		result.add(moduleCompletionNameAndKind{
-			name:	ambientName,
-			kind:	moduleCompletionKindExternalModuleName,
+			name: ambientName,
+			kind: moduleCompletionKindExternalModuleName,
 		})
 	}
 
@@ -841,8 +841,8 @@ func (l *LanguageService) getCompletionEntriesForNonRelativeModules(
 		if fragmentDirectory == "" {
 			for _, moduleName := range l.enumerateNodeModulesVisibleToScript(scriptDirectory) {
 				moduleResult := moduleCompletionNameAndKind{
-					name:	moduleName,
-					kind:	moduleCompletionKindExternalModuleName,
+					name: moduleName,
+					kind: moduleCompletionKindExternalModuleName,
 				}
 				if _, has := result.names[moduleResult.name]; !has {
 					foundGlobal = true
@@ -908,7 +908,7 @@ func (l *LanguageService) getCompletionEntriesForNonRelativeModules(
 						nodeModules,
 						extensionOptions,
 						program,
-						false,	/* moduleSpecifierIsRelative */
+						false, /* moduleSpecifierIsRelative */
 						"",
 						result,
 					)
@@ -921,7 +921,7 @@ func (l *LanguageService) getCompletionEntriesForNonRelativeModules(
 				nodeModulesDirectoryOrImportsLookup := ancestorLookup
 				ancestorLookup = func(ancestor tspath.RootedDirectoryPath) (any, bool) {
 					components := tspath.GetPathComponents(fragment)
-					components = components[1:]	// shift off empty root
+					components = components[1:] // shift off empty root
 					if len(components) == 0 {
 						nodeModulesDirectoryOrImportsLookup(ancestor)
 						return nil, false
@@ -952,8 +952,8 @@ func (l *LanguageService) getCompletionEntriesForNonRelativeModules(
 							&packageJsonInfo.Contents.Exports,
 							fragmentSubpath,
 							packageDirectory,
-							true,	/*isExports*/
-							false,	/*isImports*/
+							true,  /*isExports*/
+							false, /*isImports*/
 						) {
 							return nil, false
 						}
@@ -1079,8 +1079,8 @@ func (l *LanguageService) getCompletionEntriesFromTypingsDirectories(
 		if fragmentDirectory == "" {
 			if !seen[packageName] {
 				result.add(moduleCompletionNameAndKind{
-					name:	packageName,
-					kind:	moduleCompletionKindExternalModuleName,
+					name: packageName,
+					kind: moduleCompletionKindExternalModuleName,
 				})
 				seen[packageName] = true
 			}
@@ -1143,12 +1143,12 @@ func (l *LanguageService) getExtensionOptions(
 ) *extensionOptions {
 	extensionsToSearch := getSupportedExtensionsForModuleResolution(options, l.GetProgram().CommandLine().ContentMapperExtensions(), checker)
 	return &extensionOptions{
-		extensionsToSearch:	extensionsToSearch,
-		ambientExtensions:	getAmbientModuleExtensions(checker),
-		referenceKind:		referenceKind,
-		importingSourceFile:	file,
-		endingPreference:	l.UserPreferences().ImportModuleSpecifierEnding,
-		resolutionMode:		mode,
+		extensionsToSearch:  extensionsToSearch,
+		ambientExtensions:   getAmbientModuleExtensions(checker),
+		referenceKind:       referenceKind,
+		importingSourceFile: file,
+		endingPreference:    l.UserPreferences().ImportModuleSpecifierEnding,
+		resolutionMode:      mode,
 	}
 }
 
@@ -1212,7 +1212,7 @@ func (l *LanguageService) getCompletionEntriesForRelativeModules(
 			scriptDirectory,
 			extensionOptions,
 			program,
-			true,	/*moduleSpecifierIsRelative*/
+			true, /*moduleSpecifierIsRelative*/
 			scriptPath,
 			&moduleCompletionNameAndKindSet{names: map[string]moduleCompletionNameAndKind{}},
 		)
@@ -1241,7 +1241,7 @@ func (l *LanguageService) getCompletionEntriesForDirectoryFragmentWithRootDirs(
 			baseDirectory,
 			extensionOptions,
 			program,
-			true,	/*moduleSpecifierIsRelative*/
+			true, /*moduleSpecifierIsRelative*/
 			exclude,
 			&moduleCompletionNameAndKindSet{names: map[string]moduleCompletionNameAndKind{}},
 		)
@@ -1300,9 +1300,9 @@ func deduplicateModuleCompletions(completions []moduleCompletionNameAndKind) []m
 		return completions
 	}
 	type key struct {
-		name		string
-		kind		moduleCompletionKind
-		extension	string
+		name      string
+		kind      moduleCompletionKind
+		extension string
 	}
 	seen := make(map[key]bool)
 	var result []moduleCompletionNameAndKind
@@ -1319,15 +1319,15 @@ func deduplicateModuleCompletions(completions []moduleCompletionNameAndKind) []m
 type moduleCompletionKind int
 
 const (
-	moduleCompletionKindDirectory	moduleCompletionKind	= iota
+	moduleCompletionKindDirectory moduleCompletionKind = iota
 	moduleCompletionKindFile
 	moduleCompletionKindExternalModuleName
 )
 
 type moduleCompletionNameAndKind struct {
-	name		string
-	kind		moduleCompletionKind
-	extension	string
+	name      string
+	kind      moduleCompletionKind
+	extension string
 }
 
 type moduleCompletionNameAndKindSet struct {
@@ -1342,12 +1342,12 @@ func (s *moduleCompletionNameAndKindSet) add(entry moduleCompletionNameAndKind) 
 }
 
 type extensionOptions struct {
-	extensionsToSearch	[]string
-	ambientExtensions	[]string
-	referenceKind		referenceKind
-	importingSourceFile	*ast.SourceFile
-	endingPreference	modulespecifiers.ImportModuleSpecifierEndingPreference
-	resolutionMode		core.ResolutionMode
+	extensionsToSearch  []string
+	ambientExtensions   []string
+	referenceKind       referenceKind
+	importingSourceFile *ast.SourceFile
+	endingPreference    modulespecifiers.ImportModuleSpecifierEndingPreference
+	resolutionMode      core.ResolutionMode
 }
 
 func (o *extensionOptions) shouldIncludeFile(fileName tspath.RootedFilePath, program *compiler.Program) bool {
@@ -1358,7 +1358,7 @@ func (o *extensionOptions) shouldIncludeFile(fileName tspath.RootedFilePath, pro
 type referenceKind int
 
 const (
-	referenceKindFileName	referenceKind	= iota
+	referenceKindFileName referenceKind = iota
 	referenceKindModuleSpecifier
 )
 
@@ -1428,7 +1428,7 @@ func (l *LanguageService) getCompletionEntriesForDirectoryFragment(
 	files := l.ReadDirectory(
 		baseDirectory,
 		extensionOptions.extensionsToSearch,
-		[]string{"./*"},	/*include*/
+		[]string{"./*"}, /*include*/
 	)
 
 	for _, filePath := range files {
@@ -1436,20 +1436,20 @@ func (l *LanguageService) getCompletionEntriesForDirectoryFragment(
 			continue
 		}
 		if exclude == program.PathKeyForFileName(filePath) {
-			continue	// Avoid self-imports
+			continue // Avoid self-imports
 		}
 
 		name, extension := getFilenameWithExtensionOption(
 			filePath.BaseName(),
 			program,
 			extensionOptions,
-			false,	/*isExportsOrImportsWildcard*/
+			false, /*isExportsOrImportsWildcard*/
 		)
 		result.add(
 			moduleCompletionNameAndKind{
-				name:		name,
-				kind:		moduleCompletionKindFile,
-				extension:	extension,
+				name:      name,
+				kind:      moduleCompletionKindFile,
+				extension: extension,
 			},
 		)
 	}
@@ -1462,8 +1462,8 @@ func (l *LanguageService) getCompletionEntriesForDirectoryFragment(
 		if directoryName != "@types" {
 			result.add(
 				moduleCompletionNameAndKind{
-					name:	directoryName,
-					kind:	moduleCompletionKindDirectory,
+					name: directoryName,
+					kind: moduleCompletionKindDirectory,
 				},
 			)
 		}
@@ -1512,8 +1512,8 @@ func (l *LanguageService) addCompletionEntriesFromPaths(
 	return l.addCompletionEntriesFromPathsOrExportsOrImports(
 		result,
 		program,
-		false,	/*isExports*/
-		false,	/*isImports*/
+		false, /*isExports*/
+		false, /*isImports*/
 		fragment,
 		baseDirectory,
 		extensionOptions,
@@ -1538,8 +1538,8 @@ func (l *LanguageService) addCompletionEntriesFromPathsOrExportsOrImports(
 	comparePaths func(a, b string) stringutil.Comparison,
 ) bool {
 	type pathResult struct {
-		results	[]moduleCompletionNameAndKind
-		matched	bool
+		results []moduleCompletionNameAndKind
+		matched bool
 	}
 	var pathResults []pathResult
 	var matchedPath *string
@@ -1547,8 +1547,8 @@ func (l *LanguageService) addCompletionEntriesFromPathsOrExportsOrImports(
 		if key == "." {
 			continue
 		}
-		normalizedKey := strings.TrimPrefix(key, "./")			// Remove leading "./"
-		if (isExports || isImports) && strings.HasSuffix(key, "/") {	// Normalize trailing "/" to "/*"
+		normalizedKey := strings.TrimPrefix(key, "./")               // Remove leading "./"
+		if (isExports || isImports) && strings.HasSuffix(key, "/") { // Normalize trailing "/" to "/*"
 			normalizedKey = normalizedKey + "*"
 		}
 		patterns := getPatternsForKey(key)
@@ -1587,7 +1587,7 @@ func (l *LanguageService) addCompletionEntriesFromPathsOrExportsOrImports(
 				matchedPath == nil ||
 				comparePaths(normalizedKey, *matchedPath) != stringutil.ComparisonGreaterThan {
 				pathResults = append(pathResults, pathResult{
-					matched:	isMatch,
+					matched: isMatch,
 					results: l.getCompletionsForPathMapping(
 						normalizedKey,
 						patterns,
@@ -1633,9 +1633,9 @@ func (l *LanguageService) getCompletionsForPathMapping(
 				name = strings.TrimPrefix(name, fragmentDirectory)
 			}
 			return []moduleCompletionNameAndKind{{
-				name:		name,
-				kind:		kind,
-				extension:	extension,
+				name:      name,
+				kind:      kind,
+				extension: extension,
 			}}
 		}
 		return nil
@@ -1670,7 +1670,7 @@ func (l *LanguageService) getCompletionsForPathMapping(
 		var completions []moduleCompletionNameAndKind
 		for _, pattern := range patterns {
 			modules := l.getModulesForPathsPattern(
-				"",	/*fragment*/
+				"", /*fragment*/
 				packageDirectory,
 				pattern,
 				isExports,
@@ -1878,8 +1878,8 @@ func (l *LanguageService) getModulesForPathsPattern(
 					pathComponents := tspath.GetPathComponents(removeLeadingDirectorySeparator(trimmedWithPattern))
 					if len(pathComponents) > 1 {
 						result = append(result, moduleCompletionNameAndKind{
-							name:	pathComponents[1],
-							kind:	moduleCompletionKindDirectory,
+							name: pathComponents[1],
+							kind: moduleCompletionKindDirectory,
 						})
 					}
 				} else {
@@ -1893,9 +1893,9 @@ func (l *LanguageService) getModulesForPathsPattern(
 						extension = getFileExtension(match.AsString())
 					}
 					result = append(result, moduleCompletionNameAndKind{
-						name:		name,
-						kind:		moduleCompletionKindFile,
-						extension:	extension,
+						name:      name,
+						kind:      moduleCompletionKindFile,
+						extension: extension,
 					})
 				}
 			}
@@ -1909,8 +1909,8 @@ func (l *LanguageService) getModulesForPathsPattern(
 		for _, dir := range directories {
 			if dir != "node_modules" {
 				result = append(result, moduleCompletionNameAndKind{
-					name:	dir,
-					kind:	moduleCompletionKindDirectory,
+					name: dir,
+					kind: moduleCompletionKindDirectory,
 				})
 			}
 		}
@@ -1994,7 +1994,7 @@ func getFilenameWithExtensionOption(
 		program,
 		program.Options(),
 		extensionOptions.importingSourceFile,
-		"",	/*oldImportSpecifier*/
+		"", /*oldImportSpecifier*/
 		extensionOptions.resolutionMode,
 	)
 
@@ -2159,8 +2159,8 @@ func getStringLiteralCompletionsFromSignature(
 	}
 	if len(types) > 0 {
 		return &completionsFromTypes{
-			types:			types,
-			isNewIdentifier:	isNewIdentifier,
+			types:           types,
+			isNewIdentifier: isNewIdentifier,
 		}
 	}
 	return nil
@@ -2351,7 +2351,7 @@ func (l *LanguageService) getTripleSlashReferenceCompletions(
 			scriptDirectory,
 			extensionOptions,
 			program,
-			true,	/*moduleSpecifierIsRelative*/
+			true, /*moduleSpecifierIsRelative*/
 			file.PathKey(),
 			&moduleCompletionNameAndKindSet{names: make(map[string]moduleCompletionNameAndKind)},
 		)
@@ -2369,7 +2369,7 @@ func (l *LanguageService) getTripleSlashReferenceCompletions(
 	})
 
 	return &pathCompletions{
-		entries:		toPathCompletions(names),
-		replacementSpan:	replacementSpan,
+		entries:         toPathCompletions(names),
+		replacementSpan: replacementSpan,
 	}
 }

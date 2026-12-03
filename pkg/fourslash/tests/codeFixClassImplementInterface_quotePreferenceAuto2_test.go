@@ -26,7 +26,7 @@ class Foo implements I {}`
 	defer done()
 	f.GoToFile(t, "b.ts")
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Implement interface 'I'",
+		Description: "Implement interface 'I'",
 		NewFileContent: `import { I } from './a';
 class Foo implements I {
     a(): void {
@@ -38,7 +38,7 @@ class Foo implements I {
     c: 'c';
     d: { e: 'e'; };
 }`,
-		Index:			0,
-		UserPreferences:	&lsutil.UserPreferences{QuotePreference: lsutil.QuotePreference("auto")},
+		Index:           0,
+		UserPreferences: &lsutil.UserPreferences{QuotePreference: lsutil.QuotePreference("auto")},
 	})
 }

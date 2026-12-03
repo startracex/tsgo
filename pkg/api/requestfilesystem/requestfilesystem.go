@@ -16,48 +16,48 @@ type Kind string
 
 const (
 	// KindFull makes the supplied filesystem canonical and total.
-	KindFull	Kind	= "full"
+	KindFull Kind = "full"
 	// KindLayer checks the supplied filesystem before falling back to the host.
-	KindLayer	Kind	= "layer"
+	KindLayer Kind = "layer"
 	// KindSnapshot overlays a retained snapshot's request entries before applying an optional filesystem.
-	KindSnapshot	Kind	= "snapshot"
+	KindSnapshot Kind = "snapshot"
 )
 
 // RequestDirectoryEntries is a cached directory listing. Entry names are
 // relative to the directory, matching vfs.GetAccessibleEntries.
 type RequestDirectoryEntries struct {
-	Files		[]string	`json:"files" nonnil:"true"`
-	Directories	[]string	`json:"directories" nonnil:"true"`
+	Files       []string `json:"files" nonnil:"true"`
+	Directories []string `json:"directories" nonnil:"true"`
 }
 
 // RequestSymlink describes a symbolic link in a request filesystem.
 type RequestSymlink struct {
 	// Target is resolved relative to the directory containing the link, matching
 	// native symbolic-link semantics.
-	Target	string	`json:"target"`
+	Target string `json:"target"`
 	// Host routes the target through the host filesystem. This is the only way a
 	// full filesystem can access paths not supplied in the request filesystem.
-	Host	bool	`json:"host,omitempty"`
+	Host bool `json:"host,omitempty"`
 }
 
 // RequestFileSystem supplies file contents and, optionally, directory listings
 // for a request that creates a snapshot.
 type RequestFileSystem struct {
-	Kind	Kind	`json:"kind"`
+	Kind Kind `json:"kind"`
 	// Snapshot identifies the retained snapshot supplying request entries for KindSnapshot.
-	Snapshot	uint64	`json:"snapshot,omitempty"`
+	Snapshot uint64 `json:"snapshot,omitempty"`
 	// FileSystem is an optional layer or full filesystem applied on top of KindSnapshot.
-	FileSystem	*RequestFileSystem	`json:"fileSystem,omitempty"`
+	FileSystem *RequestFileSystem `json:"fileSystem,omitempty"`
 	// Files maps file names to their complete contents.
-	Files	map[string]string	`json:"files" nonnil:"true"`
+	Files map[string]string `json:"files" nonnil:"true"`
 	// Directories maps directory names to complete listing results. Directory
 	// structure implied by Files is derived when a listing is omitted.
-	Directories	map[string]RequestDirectoryEntries	`json:"directories,omitempty"`
+	Directories map[string]RequestDirectoryEntries `json:"directories,omitempty"`
 	// Symlinks maps link paths to targets in this filesystem or the host filesystem.
-	Symlinks	map[string]RequestSymlink	`json:"symlinks,omitempty"`
+	Symlinks map[string]RequestSymlink `json:"symlinks,omitempty"`
 	// RemovedPaths lists files or directory trees that must be treated as missing
 	// even when present in an underlying snapshot or host filesystem.
-	RemovedPaths	[]string	`json:"removedPaths,omitempty"`
+	RemovedPaths []string `json:"removedPaths,omitempty"`
 }
 
 // ReplacesFileSystem reports whether the request includes an explicit full replacement.
@@ -69,26 +69,26 @@ func (r *RequestFileSystem) ReplacesFileSystem() bool {
 // host filesystem. Its base is always the host, which may be a callback filesystem;
 // inherited request entries are compacted into paths.
 type requestFileSystem struct {
-	kind			Kind
-	base			vfs.FS
-	currentDirectory	tspath.RootedDirectoryPath
-	caseSensitivity		tspath.CaseSensitivity
-	paths			*requestPathNode
+	kind             Kind
+	base             vfs.FS
+	currentDirectory tspath.RootedDirectoryPath
+	caseSensitivity  tspath.CaseSensitivity
+	paths            *requestPathNode
 }
 
 type resolvedRequestPath struct {
-	path		tspath.RootedPath
-	followedSymlink	bool
-	host		bool
-	ok		bool
+	path            tspath.RootedPath
+	followedSymlink bool
+	host            bool
+	ok              bool
 }
 
 type requestPathLookup struct {
-	path		tspath.RootedPath
-	info		vfs.FileInfo
-	fileSystem	vfs.FS
-	followedSymlink	bool
-	ok		bool
+	path            tspath.RootedPath
+	info            vfs.FileInfo
+	fileSystem      vfs.FS
+	followedSymlink bool
+	ok              bool
 }
 
 func getRequestFileSystem(fileSystem vfs.FS) *requestFileSystem {
@@ -149,11 +149,11 @@ func Rebase(fileSystem vfs.FS, base vfs.FS, baseContents vfs.FS, fileChanges *pr
 		}
 	}
 	result := &requestFileSystem{
-		kind:			kind,
-		base:			base,
-		currentDirectory:	source.currentDirectory,
-		caseSensitivity:	source.caseSensitivity,
-		paths:			paths,
+		kind:             kind,
+		base:             base,
+		currentDirectory: source.currentDirectory,
+		caseSensitivity:  source.caseSensitivity,
+		paths:            paths,
 	}
 	if source != getRequestFileSystem(baseFileSystem) {
 		addRebaseFileChanges(fileChanges, source, baseFileSystem, baseContents, result)
@@ -172,11 +172,11 @@ func newRequestFileSystemWorker(params *RequestFileSystem, base vfs.FS, currentD
 	}
 
 	result := requestFileSystem{
-		kind:			params.Kind,
-		base:			base,
-		currentDirectory:	currentDirectory,
-		caseSensitivity:	base.CaseSensitivity(),
-		paths:			&requestPathNode{},
+		kind:             params.Kind,
+		base:             base,
+		currentDirectory: currentDirectory,
+		caseSensitivity:  base.CaseSensitivity(),
+		paths:            &requestPathNode{},
 	}
 	result.registerDirectory(currentDirectory)
 	fileNames := make([]string, 0, len(params.Files))
@@ -207,10 +207,10 @@ func newRequestFileSystemWorker(params *RequestFileSystem, base vfs.FS, currentD
 		seenDirectories[path] = struct{}{}
 		if _, isFile := node.entry.(*requestFile); !isFile {
 			node.entry = &requestDirectory{
-				directoryName:	absoluteDirectoryName,
+				directoryName: absoluteDirectoryName,
 				listing: &vfs.Entries{
-					Files:		slices.Clone(entries.Files),
-					Directories:	slices.Clone(entries.Directories),
+					Files:       slices.Clone(entries.Files),
+					Directories: slices.Clone(entries.Directories),
 				},
 			}
 		}
@@ -235,9 +235,9 @@ func newRequestFileSystemWorker(params *RequestFileSystem, base vfs.FS, currentD
 		absoluteTarget := result.toAbsolutePathFrom(symlink.Target, targetDirectory)
 		if node.entry == nil {
 			node.entry = &requestSymlink{
-				linkName:	absoluteLinkName,
-				target:		absoluteTarget,
-				host:		symlink.Host,
+				linkName: absoluteLinkName,
+				target:   absoluteTarget,
+				host:     symlink.Host,
 			}
 		}
 	}
@@ -421,9 +421,9 @@ func (s requestFileSystem) lookupPath(path tspath.RootedPath) requestPathLookup 
 		return requestPathLookup{}
 	}
 	result := requestPathLookup{
-		path:			resolved.path,
-		followedSymlink:	resolved.followedSymlink,
-		ok:			true,
+		path:            resolved.path,
+		followedSymlink: resolved.followedSymlink,
+		ok:              true,
 	}
 	resolvedInfo, resolvedFallback := s.localPathInfo(resolved.path)
 	if !resolved.host && resolvedInfo != nil {
@@ -451,8 +451,8 @@ func (s requestFileSystem) mutationPath(path tspath.RootedPath) (vfs.FS, tspath.
 
 func cloneEntries(entries vfs.Entries) vfs.Entries {
 	result := vfs.Entries{
-		Files:		slices.Clone(entries.Files),
-		Directories:	slices.Clone(entries.Directories),
+		Files:       slices.Clone(entries.Files),
+		Directories: slices.Clone(entries.Directories),
 	}
 	if entries.Symlinks != nil {
 		result.Symlinks = make(map[string]struct{}, len(entries.Symlinks))

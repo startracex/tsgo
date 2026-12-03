@@ -13,15 +13,15 @@ import (
 )
 
 type watchedDir struct {
-	dir		tspath.RootedDirectoryPath
-	closer		io.Closer
-	recursive	bool
+	dir       tspath.RootedDirectoryPath
+	closer    io.Closer
+	recursive bool
 }
 
 type dirWatchUpdate struct {
-	key		tspath.PathKey
-	dir		tspath.RootedDirectoryPath
-	recursive	bool
+	key       tspath.PathKey
+	dir       tspath.RootedDirectoryPath
+	recursive bool
 }
 
 // WatchManager manages fswatch directory watches, event accumulation,
@@ -33,36 +33,36 @@ type dirWatchUpdate struct {
 //   - ReconcileWatches must be called under Lock.
 //   - CloseAllWatches and handleWatchTerminated manage their own locking.
 type WatchManager struct {
-	mu		sync.Mutex
-	backend		WatchBackend
-	watchedDirs	map[tspath.PathKey]*watchedDir
-	doCycleCh	chan struct{}
-	caseSensitivity	tspath.CaseSensitivity
+	mu              sync.Mutex
+	backend         WatchBackend
+	watchedDirs     map[tspath.PathKey]*watchedDir
+	doCycleCh       chan struct{}
+	caseSensitivity tspath.CaseSensitivity
 
 	// DebugLog receives verbose watch diagnostics when non-nil
-	DebugLog	io.Writer
+	DebugLog io.Writer
 
-	warnWriter	io.Writer
-	dirExists	func(tspath.RootedDirectoryPath) bool
+	warnWriter io.Writer
+	dirExists  func(tspath.RootedDirectoryPath) bool
 
-	changedMu	sync.Mutex
-	changedPaths	map[tspath.RootedPath]fswatch.EventKind
-	changedOverflow	bool
+	changedMu       sync.Mutex
+	changedPaths    map[tspath.RootedPath]fswatch.EventKind
+	changedOverflow bool
 }
 
 func NewWatchManager(warnWriter io.Writer, dirExists func(tspath.RootedDirectoryPath) bool, caseSensitivity tspath.CaseSensitivity) *WatchManager {
 	return &WatchManager{
-		watchedDirs:		make(map[tspath.PathKey]*watchedDir),
-		doCycleCh:		make(chan struct{}, 1),
-		warnWriter:		warnWriter,
-		dirExists:		dirExists,
-		caseSensitivity:	caseSensitivity,
+		watchedDirs:     make(map[tspath.PathKey]*watchedDir),
+		doCycleCh:       make(chan struct{}, 1),
+		warnWriter:      warnWriter,
+		dirExists:       dirExists,
+		caseSensitivity: caseSensitivity,
 	}
 }
 
-func (wm *WatchManager) SetBackend(b WatchBackend)	{ wm.backend = b }
+func (wm *WatchManager) SetBackend(b WatchBackend) { wm.backend = b }
 
-func (wm *WatchManager) Backend() WatchBackend	{ return wm.backend }
+func (wm *WatchManager) Backend() WatchBackend { return wm.backend }
 
 func (wm *WatchManager) EnsureDefaultBackend() {
 	if wm.backend == nil {
@@ -74,11 +74,11 @@ func (wm *WatchManager) EnsureDefaultBackend() {
 	}
 }
 
-func (wm *WatchManager) Lock()	{ wm.mu.Lock() }
+func (wm *WatchManager) Lock() { wm.mu.Lock() }
 
-func (wm *WatchManager) Unlock()	{ wm.mu.Unlock() }
+func (wm *WatchManager) Unlock() { wm.mu.Unlock() }
 
-func (wm *WatchManager) DoCycleCh() <-chan struct{}	{ return wm.doCycleCh }
+func (wm *WatchManager) DoCycleCh() <-chan struct{} { return wm.doCycleCh }
 
 func (wm *WatchManager) DrainEvents() (changed map[tspath.RootedPath]fswatch.EventKind, overflow bool) {
 	wm.changedMu.Lock()
@@ -183,9 +183,9 @@ func (wm *WatchManager) CloseAllWatches() {
 
 func (wm *WatchManager) createDirWatchRequest(update dirWatchUpdate, entry *watchedDir) WatchDirectoryRequest {
 	return WatchDirectoryRequest{
-		Dir:		update.dir,
-		Recursive:	entry.recursive,
-		Ignore:		ShouldIgnoreWatchPath,
+		Dir:       update.dir,
+		Recursive: entry.recursive,
+		Ignore:    ShouldIgnoreWatchPath,
 		Callback: func(events []WatchEvent, err error) {
 			if err != nil && errors.Is(err, fswatch.ErrWatchTerminated) {
 				wm.handleWatchTerminated(update.key, entry)
@@ -214,7 +214,7 @@ func (wm *WatchManager) ResolveDesiredDirs(desiredDirs map[tspath.RootedDirector
 				break
 			}
 			watchDir = parent
-			watchRecursive = false	// ancestor fallbacks are always non-recursive
+			watchRecursive = false // ancestor fallbacks are always non-recursive
 		}
 		// CanWatchDirectory only guards against falling back to an ancestor that is too generic to watch
 		// (/, /home, ...). A directory that exists and was asked for is watched at any depth, otherwise a
@@ -324,14 +324,14 @@ func (wm *WatchManager) createDirWatches(updates []dirWatchUpdate) error {
 // already present in the set, or when it is contained within a recursive watch
 // directory already in the set.
 type DirWatchSet struct {
-	caseSensitivity	tspath.CaseSensitivity
-	dirs		map[tspath.PathKey]dirWatchUpdate
+	caseSensitivity tspath.CaseSensitivity
+	dirs            map[tspath.PathKey]dirWatchUpdate
 }
 
 func NewDirWatchSet(caseSensitivity tspath.CaseSensitivity) *DirWatchSet {
 	return &DirWatchSet{
-		caseSensitivity:	caseSensitivity,
-		dirs:			make(map[tspath.PathKey]dirWatchUpdate),
+		caseSensitivity: caseSensitivity,
+		dirs:            make(map[tspath.PathKey]dirWatchUpdate),
 	}
 }
 

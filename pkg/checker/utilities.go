@@ -79,12 +79,12 @@ func isEmptyObjectLiteral(expression *ast.Node) bool {
 type AssignmentKind int32
 
 const (
-	AssignmentKindNone	AssignmentKind	= iota
+	AssignmentKindNone AssignmentKind = iota
 	AssignmentKindDefinite
 	AssignmentKindCompound
 )
 
-type AssignmentTarget = ast.Node	// BinaryExpression | PrefixUnaryExpression | PostfixUnaryExpression | ForInOrOfStatement
+type AssignmentTarget = ast.Node // BinaryExpression | PrefixUnaryExpression | PostfixUnaryExpression | ForInOrOfStatement
 
 func getAssignmentTargetKind(node *ast.Node) AssignmentKind {
 	target := ast.GetAssignmentTarget(node)
@@ -288,7 +288,7 @@ func IsTypeAny(t *Type) bool {
 }
 
 func isJSDocOptionalParameter(node *ast.ParameterDeclaration) bool {
-	return false	// !!!
+	return false // !!!
 }
 
 func isExclamationToken(node *ast.Node) bool {
@@ -890,8 +890,8 @@ func isDeclarationReadonly(declaration *ast.Node) bool {
 const orderedSetMapThreshold = 16
 
 type orderedSet[T comparable] struct {
-	valuesByKey	map[T]struct{}
-	values		[]T
+	valuesByKey map[T]struct{}
+	values      []T
 }
 
 // Composite type construction often finds an existing interned type. Borrow
@@ -899,8 +899,8 @@ type orderedSet[T comparable] struct {
 // new type. Each recursive construction borrows a separate set.
 type temporaryTypeSet struct {
 	orderedSet[*Type]
-	inline	[16]*Type
-	next	*temporaryTypeSet
+	inline [16]*Type
+	next   *temporaryTypeSet
 }
 
 func (c *Checker) getTemporaryTypeSet() *temporaryTypeSet {
@@ -934,14 +934,14 @@ func (c *Checker) releaseTemporaryTypeSet(set *temporaryTypeSet) {
 
 // temporaryPropertyCounts counts property names in first-occurrence order.
 type temporaryPropertyCounts struct {
-	entries	[]propertyCount
-	indices	map[string]int32
-	next	*temporaryPropertyCounts
+	entries []propertyCount
+	indices map[string]int32
+	next    *temporaryPropertyCounts
 }
 
 type propertyCount struct {
-	name	string
-	count	int32
+	name  string
+	count int32
 }
 
 func (p *temporaryPropertyCounts) Add(name string) {
@@ -1022,6 +1022,19 @@ func (s *orderedSet[T]) add(value T) {
 		}
 	}
 	s.valuesByKey[value] = struct{}{}
+}
+
+// replace preserves order. The caller must ensure newValue is not already in the set.
+func (s *orderedSet[T]) replace(oldValue T, newValue T) bool {
+	if !s.contains(oldValue) {
+		return false
+	}
+	s.values[slices.Index(s.values, oldValue)] = newValue
+	if s.valuesByKey != nil {
+		delete(s.valuesByKey, oldValue)
+		s.valuesByKey[newValue] = struct{}{}
+	}
+	return true
 }
 
 func getContainingFunctionOrClassStaticBlock(node *ast.Node) *ast.Node {
@@ -1423,8 +1436,8 @@ func minAndMax[T any](slice []T, getValue func(value T) int) (int, int) {
 }
 
 type FeatureMapEntry struct {
-	lib	string
-	props	[]string
+	lib   string
+	props []string
 }
 
 var getFeatureMap = sync.OnceValue(func() map[string][]FeatureMapEntry {
@@ -1922,8 +1935,8 @@ func (c *Checker) isJSLiteralType(t *Type) bool {
 // DiagnosticDetails holds a resolved diagnostic message and its arguments,
 // used for sharing diagnostic chain computation between the checker and incremental builder.
 type DiagnosticDetails struct {
-	Message	*diagnostics.Message
-	Args	[]any
+	Message *diagnostics.Message
+	Args    []any
 }
 
 // CreateModuleNotFoundChain computes the diagnostic message and arguments for a module-not-found
@@ -1938,27 +1951,27 @@ func CreateModuleNotFoundChain(program Program, file *ast.SourceFile, moduleRefe
 			packageName = "@types/" + module.MangleScopedPackageName(packageName)
 		}
 		return DiagnosticDetails{
-			Message:	diagnostics.There_are_types_at_0_but_this_result_could_not_be_resolved_when_respecting_package_json_exports_The_1_library_may_need_to_update_its_package_json_or_typings,
-			Args:		[]any{resolvedModule.AlternateResult, packageName},
+			Message: diagnostics.There_are_types_at_0_but_this_result_could_not_be_resolved_when_respecting_package_json_exports_The_1_library_may_need_to_update_its_package_json_or_typings,
+			Args:    []any{resolvedModule.AlternateResult, packageName},
 		}
 	}
 
 	packagesMap := program.GetPackagesMap()
 	if _, ok := packagesMap[module.GetTypesPackageName(packageName)]; ok {
 		return DiagnosticDetails{
-			Message:	diagnostics.If_the_0_package_actually_exposes_this_module_consider_sending_a_pull_request_to_amend_https_Colon_Slash_Slashgithub_com_SlashDefinitelyTyped_SlashDefinitelyTyped_Slashtree_Slashmaster_Slashtypes_Slash_1,
-			Args:		[]any{packageName, module.MangleScopedPackageName(packageName)},
+			Message: diagnostics.If_the_0_package_actually_exposes_this_module_consider_sending_a_pull_request_to_amend_https_Colon_Slash_Slashgithub_com_SlashDefinitelyTyped_SlashDefinitelyTyped_Slashtree_Slashmaster_Slashtypes_Slash_1,
+			Args:    []any{packageName, module.MangleScopedPackageName(packageName)},
 		}
 	}
 	if packagesMap[packageName] {
 		return DiagnosticDetails{
-			Message:	diagnostics.If_the_0_package_actually_exposes_this_module_try_adding_a_new_declaration_d_ts_file_containing_declare_module_1,
-			Args:		[]any{packageName, moduleReference},
+			Message: diagnostics.If_the_0_package_actually_exposes_this_module_try_adding_a_new_declaration_d_ts_file_containing_declare_module_1,
+			Args:    []any{packageName, moduleReference},
 		}
 	}
 	return DiagnosticDetails{
-		Message:	diagnostics.Try_npm_i_save_dev_types_Slash_1_if_it_exists_or_add_a_new_declaration_d_ts_file_containing_declare_module_0,
-		Args:		[]any{moduleReference, module.MangleScopedPackageName(packageName)},
+		Message: diagnostics.Try_npm_i_save_dev_types_Slash_1_if_it_exists_or_add_a_new_declaration_d_ts_file_containing_declare_module_0,
+		Args:    []any{moduleReference, module.MangleScopedPackageName(packageName)},
 	}
 }
 
@@ -1976,24 +1989,24 @@ func CreateModeMismatchDetails(program Program, file *ast.SourceFile) Diagnostic
 	if packageJsonDirectory != "" && packageJsonType == "" {
 		if targetExt != "" {
 			return DiagnosticDetails{
-				Message:	diagnostics.To_convert_this_file_to_an_ECMAScript_module_change_its_file_extension_to_0_or_add_the_field_type_Colon_module_to_1,
-				Args:		[]any{targetExt, packageJsonDirectory.ResolveFile("package.json").AsString()},
+				Message: diagnostics.To_convert_this_file_to_an_ECMAScript_module_change_its_file_extension_to_0_or_add_the_field_type_Colon_module_to_1,
+				Args:    []any{targetExt, packageJsonDirectory.ResolveFile("package.json").AsString()},
 			}
 		}
 		return DiagnosticDetails{
-			Message:	diagnostics.To_convert_this_file_to_an_ECMAScript_module_add_the_field_type_Colon_module_to_0,
-			Args:		[]any{packageJsonDirectory.ResolveFile("package.json").AsString()},
+			Message: diagnostics.To_convert_this_file_to_an_ECMAScript_module_add_the_field_type_Colon_module_to_0,
+			Args:    []any{packageJsonDirectory.ResolveFile("package.json").AsString()},
 		}
 	}
 	if targetExt != "" {
 		return DiagnosticDetails{
-			Message:	diagnostics.To_convert_this_file_to_an_ECMAScript_module_change_its_file_extension_to_0_or_create_a_local_package_json_file_with_type_Colon_module,
-			Args:		[]any{targetExt},
+			Message: diagnostics.To_convert_this_file_to_an_ECMAScript_module_change_its_file_extension_to_0_or_create_a_local_package_json_file_with_type_Colon_module,
+			Args:    []any{targetExt},
 		}
 	}
 	return DiagnosticDetails{
-		Message:	diagnostics.To_convert_this_file_to_an_ECMAScript_module_create_a_local_package_json_file_with_type_Colon_module,
-		Args:		nil,
+		Message: diagnostics.To_convert_this_file_to_an_ECMAScript_module_create_a_local_package_json_file_with_type_Colon_module,
+		Args:    nil,
 	}
 }
 

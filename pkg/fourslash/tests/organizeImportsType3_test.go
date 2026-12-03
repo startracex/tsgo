@@ -40,8 +40,8 @@ console.log(A, a, B, b, c, C, d, D);`
 console.log(A, a, B, b, c, C, d, D);`,
 		lsproto.CodeActionKindSourceOrganizeImportsTs,
 		&lsutil.UserPreferences{
-			OrganizeImportsIgnoreCase:	core.TSFalse,
-			OrganizeImportsTypeOrder:	lsutil.OrganizeImportsTypeOrderInline,
+			OrganizeImportsIgnoreCase: core.TSFalse,
+			OrganizeImportsTypeOrder:  lsutil.OrganizeImportsTypeOrderInline,
 		},
 	)
 }

@@ -10,17 +10,17 @@ import (
 )
 
 type SymbolTrackerImpl struct {
-	resolver	printer.EmitResolver
-	state		*SymbolTrackerSharedState
-	host		DeclarationEmitHost
-	fallbackStack	[]*ast.Node
+	resolver      printer.EmitResolver
+	state         *SymbolTrackerSharedState
+	host          DeclarationEmitHost
+	fallbackStack []*ast.Node
 
 	// For detecting class expression self-references during member serialization.
 	// When set, TrackSymbol will record usage without reporting accessibility errors.
-	watchedClassSymbol	*ast.Symbol
-	classSymbolTracked	bool
+	watchedClassSymbol *ast.Symbol
+	classSymbolTracked bool
 
-	getIsolatedDeclarationError	func(node *ast.Node) *ast.Diagnostic
+	getIsolatedDeclarationError func(node *ast.Node) *ast.Diagnostic
 }
 
 // PopErrorFallbackNode implements checker.SymbolTracker.
@@ -89,12 +89,12 @@ func (s *SymbolTrackerImpl) ReportInferenceFallback(node *ast.Node) {
 		return
 	}
 	if ast.GetSourceFileOfNode(node) != s.state.currentSourceFile {
-		return	// Nested error on a declaration in another file - ignore, will be reemitted if file is in the output file set
+		return // Nested error on a declaration in another file - ignore, will be reemitted if file is in the output file set
 	}
-	if s.state.resolver.IsExpandoFunctionDeclarationUnsafe(node) {	// within a node builder call that should already lock the checker, use the unsafe call
+	if s.state.resolver.IsExpandoFunctionDeclarationUnsafe(node) { // within a node builder call that should already lock the checker, use the unsafe call
 		s.state.reportExpandoFunctionErrors(node)
 	}
-	if !s.isChildOfBoundExpando(node) {	// expando props get an error when their host is visited by the above, this prevents a follow-on error on a non-inferrable expression
+	if !s.isChildOfBoundExpando(node) { // expando props get an error when their host is visited by the above, this prevents a follow-on error on a non-inferrable expression
 		s.state.addDiagnostic(s.getIsolatedDeclarationError(node))
 	}
 }
@@ -182,7 +182,7 @@ func (s *SymbolTrackerImpl) errorDeclarationNameWithFallback() string {
 		}
 		return "default"
 	}
-	return "(Missing)"	// same fallback declarationNameToString uses when node is zero-width (ie, nameless)
+	return "(Missing)" // same fallback declarationNameToString uses when node is zero-width (ie, nameless)
 }
 
 // TrackSymbol implements checker.SymbolTracker.
@@ -237,15 +237,15 @@ func createDiagnosticForNode(node *ast.Node, message *diagnostics.Message, args 
 }
 
 type SymbolTrackerSharedState struct {
-	lateMarkedStatements		[]*ast.Node
-	diagnostics			[]*ast.Diagnostic
-	diagnosticContext		symbolAccessibilityDiagnosticContext
-	errorNameNode			*ast.Node
-	isolatedDeclarations		bool
-	stripInternal			bool
-	currentSourceFile		*ast.SourceFile
-	resolver			printer.EmitResolver
-	reportExpandoFunctionErrors	func(node *ast.Node)
+	lateMarkedStatements        []*ast.Node
+	diagnostics                 []*ast.Diagnostic
+	diagnosticContext           symbolAccessibilityDiagnosticContext
+	errorNameNode               *ast.Node
+	isolatedDeclarations        bool
+	stripInternal               bool
+	currentSourceFile           *ast.SourceFile
+	resolver                    printer.EmitResolver
+	reportExpandoFunctionErrors func(node *ast.Node)
 }
 
 func (s *SymbolTrackerSharedState) addDiagnostic(diag *ast.Diagnostic) {

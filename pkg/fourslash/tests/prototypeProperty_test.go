@@ -19,16 +19,16 @@ A./*2*/`
 	defer done()
 	f.VerifyQuickInfoAt(t, "1", "(property) A.prototype: A", "")
 	f.VerifyCompletions(t, "2", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"prototype",
-					Detail:	new("(property) A.prototype: A"),
+					Label:  "prototype",
+					Detail: new("(property) A.prototype: A"),
 				},
 			},
 		},

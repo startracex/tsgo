@@ -55,17 +55,17 @@ func TestContentMappedParseCacheKeyReconstruction(t *testing.T) {
 	file := parser.ParseSourceFile(mappedOptions, "export {};", core.ScriptKindTS)
 	file.Hash = hash
 	file.SetContentMapperInfo(ast.ContentMapperSourceFileInfo{
-		ContentMapper:	"mapper",
-		ParseOptions:	acquireOptions,
+		ContentMapper: "mapper",
+		ParseOptions:  acquireOptions,
 	})
 	expected := ContentMappedParseCacheKey{SourceFileParseOptions: acquireOptions, Hash: hash}
 	assert.DeepEqual(t, contentMappedParseCacheKeyForFile(file), expected)
 
 	duplicate := &compiler.DuplicateSourceFile{
-		ParseOptions:			mappedOptions,
-		ContentMapperParseOptions:	acquireOptions,
-		Hash:				hash,
-		ContentMapper:			"mapper",
+		ParseOptions:              mappedOptions,
+		ContentMapperParseOptions: acquireOptions,
+		Hash:                      hash,
+		ContentMapper:             "mapper",
 	}
 	assert.DeepEqual(t, contentMappedParseCacheKeyForDuplicate(duplicate), expected)
 }
@@ -76,8 +76,8 @@ func TestParseCacheBindsBeforePublishing(t *testing.T) {
 	const fileName = "/index.js"
 	fileHandle := newOverlay(tspath.RootedFilePathFromNormalized(fileName), "module.exports = 0;", 1, core.ScriptKindJS)
 	parseOptions := ast.SourceFileParseOptions{
-		FileName:	fileName,
-		PathKey:	tspath.PathKey(fileName),
+		FileName: fileName,
+		PathKey:  tspath.PathKey(fileName),
 	}
 	key := NewParseCacheKey(parseOptions, fileHandle.Hash(), fileHandle.Kind())
 	cache := NewParseCache(RefCountCacheOptions{})
@@ -95,8 +95,8 @@ func TestParseCacheAcquireExistingUsesFullKey(t *testing.T) {
 	const fileName = "/index.ts"
 	fileHandle := NewCachedFileHandle(fileName, "export {};")
 	key := NewParseCacheKey(ast.SourceFileParseOptions{
-		FileName:	fileName,
-		PathKey:	tspath.PathKey(fileName),
+		FileName: fileName,
+		PathKey:  tspath.PathKey(fileName),
 	}, fileHandle.Hash(), core.ScriptKindTS)
 	cache := NewParseCache(RefCountCacheOptions{})
 	file := cache.Acquire(key, fileHandle)
@@ -108,46 +108,46 @@ func TestParseCacheAcquireExistingUsesFullKey(t *testing.T) {
 
 	mismatches := map[string]ParseCacheKey{
 		"file name": {
-			SourceFileParseOptions:	ast.SourceFileParseOptions{FileName: "/INDEX.ts", PathKey: key.PathKey},
-			Hash:			key.Hash,
-			ScriptKind:		key.ScriptKind,
+			SourceFileParseOptions: ast.SourceFileParseOptions{FileName: "/INDEX.ts", PathKey: key.PathKey},
+			Hash:                   key.Hash,
+			ScriptKind:             key.ScriptKind,
 		},
 		"path": {
-			SourceFileParseOptions:	ast.SourceFileParseOptions{FileName: key.FileName, PathKey: "/INDEX.ts"},
-			Hash:			key.Hash,
-			ScriptKind:		key.ScriptKind,
+			SourceFileParseOptions: ast.SourceFileParseOptions{FileName: key.FileName, PathKey: "/INDEX.ts"},
+			Hash:                   key.Hash,
+			ScriptKind:             key.ScriptKind,
 		},
 		"hash": {
-			SourceFileParseOptions:	key.SourceFileParseOptions,
-			Hash:			xxh3.Hash128([]byte("different")),
-			ScriptKind:		key.ScriptKind,
+			SourceFileParseOptions: key.SourceFileParseOptions,
+			Hash:                   xxh3.Hash128([]byte("different")),
+			ScriptKind:             key.ScriptKind,
 		},
 		"script kind": {
-			SourceFileParseOptions:	key.SourceFileParseOptions,
-			Hash:			key.Hash,
-			ScriptKind:		core.ScriptKindTSX,
+			SourceFileParseOptions: key.SourceFileParseOptions,
+			Hash:                   key.Hash,
+			ScriptKind:             core.ScriptKindTSX,
 		},
 		"jsx parse option": {
 			SourceFileParseOptions: ast.SourceFileParseOptions{
-				FileName:	key.FileName,
-				PathKey:	key.PathKey,
+				FileName: key.FileName,
+				PathKey:  key.PathKey,
 				ExternalModuleIndicatorOptions: ast.ExternalModuleIndicatorOptions{
 					JSX: true,
 				},
 			},
-			Hash:		key.Hash,
-			ScriptKind:	key.ScriptKind,
+			Hash:       key.Hash,
+			ScriptKind: key.ScriptKind,
 		},
 		"force parse option": {
 			SourceFileParseOptions: ast.SourceFileParseOptions{
-				FileName:	key.FileName,
-				PathKey:	key.PathKey,
+				FileName: key.FileName,
+				PathKey:  key.PathKey,
 				ExternalModuleIndicatorOptions: ast.ExternalModuleIndicatorOptions{
 					Force: true,
 				},
 			},
-			Hash:		key.Hash,
-			ScriptKind:	key.ScriptKind,
+			Hash:       key.Hash,
+			ScriptKind: key.ScriptKind,
 		},
 	}
 	for name, mismatch := range mismatches {
@@ -230,16 +230,16 @@ func TestRefCountingCaches(t *testing.T) {
 	setup := func(files map[string]any) *Session {
 		fs := bundled.WrapFS(vfstest.FromMap(files, tspath.CaseInsensitive /*caseSensitivity*/))
 		session := NewSession(&SessionInit{
-			BackgroundCtx:	context.Background(),
+			BackgroundCtx: context.Background(),
 			Options: &SessionOptions{
-				CurrentDirectory:	"/",
-				DefaultLibraryPath:	bundled.LibPath(),
-				TypingsLocation:	"/home/src/Library/Caches/typescript",
-				PositionEncoding:	lsproto.PositionEncodingKindUTF8,
-				WatchEnabled:		false,
-				LoggingEnabled:		false,
+				CurrentDirectory:   "/",
+				DefaultLibraryPath: bundled.LibPath(),
+				TypingsLocation:    "/home/src/Library/Caches/typescript",
+				PositionEncoding:   lsproto.PositionEncodingKindUTF8,
+				WatchEnabled:       false,
+				LoggingEnabled:     false,
 			},
-			FS:	fs,
+			FS: fs,
 		})
 		return session
 	}
@@ -248,8 +248,8 @@ func TestRefCountingCaches(t *testing.T) {
 		t.Parallel()
 
 		files := map[string]any{
-			"/user/username/projects/myproject/src/main.ts":	"const x = 1;",
-			"/user/username/projects/myproject/src/utils.ts":	"export function util() {}",
+			"/user/username/projects/myproject/src/main.ts":  "const x = 1;",
+			"/user/username/projects/myproject/src/utils.ts": "export function util() {}",
 		}
 
 		t.Run("reuse unchanged file", func(t *testing.T) {
@@ -271,10 +271,10 @@ func TestRefCountingCaches(t *testing.T) {
 				{
 					Partial: &lsproto.TextDocumentContentChangePartial{
 						Range: lsproto.Range{
-							Start:	lsproto.Position{Line: 0, Character: 0},
-							End:	lsproto.Position{Line: 0, Character: 12},
+							Start: lsproto.Position{Line: 0, Character: 0},
+							End:   lsproto.Position{Line: 0, Character: 12},
 						},
-						Text:	"const x = 2;",
+						Text: "const x = 2;",
 					},
 				},
 			})
@@ -341,10 +341,10 @@ func TestRefCountingCaches(t *testing.T) {
 				{
 					Partial: &lsproto.TextDocumentContentChangePartial{
 						Range: lsproto.Range{
-							Start:	lsproto.Position{Line: 0, Character: 0},
-							End:	lsproto.Position{Line: 0, Character: 25},
+							Start: lsproto.Position{Line: 0, Character: 0},
+							End:   lsproto.Position{Line: 0, Character: 25},
 						},
-						Text:	"export function util2() {}",
+						Text: "export function util2() {}",
 					},
 				},
 			})
@@ -380,8 +380,8 @@ func TestRefCountingCaches(t *testing.T) {
 			t.Parallel()
 
 			testFiles := map[string]any{
-				"/user/username/projects/myproject/src/main.ts":	"const x = 1;",
-				"/user/username/projects/myproject/src/utils.ts":	"export const util = 1;",
+				"/user/username/projects/myproject/src/main.ts":  "const x = 1;",
+				"/user/username/projects/myproject/src/utils.ts": "export const util = 1;",
 			}
 			session := setup(testFiles)
 			mainURI := lsproto.DocumentUri("file:///user/username/projects/myproject/src/main.ts")
@@ -424,8 +424,8 @@ func TestRefCountingCaches(t *testing.T) {
 			t.Parallel()
 
 			testFiles := map[string]any{
-				"/user/username/projects/myproject/src/main.ts":	"import { util as a } from \"./utils\";\nimport { util as b } from \"./UTILS\";\nconst x = a + b;",
-				"/user/username/projects/myproject/src/utils.ts":	"export const util = 1;",
+				"/user/username/projects/myproject/src/main.ts":  "import { util as a } from \"./utils\";\nimport { util as b } from \"./UTILS\";\nconst x = a + b;",
+				"/user/username/projects/myproject/src/utils.ts": "export const util = 1;",
 			}
 			session := setup(testFiles)
 			mainURI := lsproto.DocumentUri("file:///user/username/projects/myproject/src/main.ts")
@@ -472,11 +472,11 @@ func TestRefCountingCaches(t *testing.T) {
 			testFiles := map[string]any{
 				// entry.ts imports the canonical casing first, then pulls in a.ts and b.ts,
 				// which both import the same file through an upper-cased name.
-				"/user/username/projects/myproject/src/entry.ts":	"import { dep } from './sub/dep';\nimport './a';\nimport './b';\nexport const e = dep;",
-				"/user/username/projects/myproject/src/a.ts":		"import { dep } from './sub/DEP';\nexport const a = dep;",
-				"/user/username/projects/myproject/src/b.ts":		"import { dep } from './sub/DEP';\nexport const b = dep;",
-				"/user/username/projects/myproject/src/sub/dep.ts":	"export const dep = 1;",
-				"/user/username/projects/myproject/src/c.ts":		"export const c = 1;",
+				"/user/username/projects/myproject/src/entry.ts":   "import { dep } from './sub/dep';\nimport './a';\nimport './b';\nexport const e = dep;",
+				"/user/username/projects/myproject/src/a.ts":       "import { dep } from './sub/DEP';\nexport const a = dep;",
+				"/user/username/projects/myproject/src/b.ts":       "import { dep } from './sub/DEP';\nexport const b = dep;",
+				"/user/username/projects/myproject/src/sub/dep.ts": "export const dep = 1;",
+				"/user/username/projects/myproject/src/c.ts":       "export const c = 1;",
 			}
 			session := setup(testFiles)
 			entryURI := lsproto.DocumentUri("file:///user/username/projects/myproject/src/entry.ts")
@@ -566,7 +566,7 @@ func TestRefCountingCaches(t *testing.T) {
 			"/user/username/projects/myproject/tsconfig.base.json": `{
 				"compilerOptions": {}
 			}`,
-			"/user/username/projects/myproject/src/main.ts":	"const x = 1;",
+			"/user/username/projects/myproject/src/main.ts": "const x = 1;",
 		}
 
 		t.Run("release extended configs with project close", func(t *testing.T) {
@@ -597,8 +597,8 @@ func TestRefCountingCaches(t *testing.T) {
 			ctx, cancel := context.WithCancel(t.Context())
 			cancel()
 			clone := baseSnapshot.Clone(ctx, SnapshotChange{
-				reason:		UpdateReasonRequestedLanguageServiceProjectNotLoaded,
-				Documents:	[]lsproto.DocumentUri{uri},
+				reason:    UpdateReasonRequestedLanguageServiceProjectNotLoaded,
+				Documents: []lsproto.DocumentUri{uri},
 			}, baseSnapshot.overlays(), nil, nil)
 
 			project := clone.GetDefaultProject(uri)
@@ -628,26 +628,26 @@ func TestRefCountingCaches(t *testing.T) {
 			t.Parallel()
 
 			const (
-				appConfigPath		= "/user/username/projects/app/tsconfig.json"
-				appFilePath		= "/user/username/projects/app/index.ts"
-				libConfigPath		= "/user/username/projects/lib/tsconfig.json"
-				libBaseConfigPath	= "/user/username/projects/lib/tsconfig.base.json"
-				libFilePath		= "/user/username/projects/lib/index.ts"
+				appConfigPath     = "/user/username/projects/app/tsconfig.json"
+				appFilePath       = "/user/username/projects/app/index.ts"
+				libConfigPath     = "/user/username/projects/lib/tsconfig.json"
+				libBaseConfigPath = "/user/username/projects/lib/tsconfig.base.json"
+				libFilePath       = "/user/username/projects/lib/index.ts"
 			)
 			session := setup(map[string]any{
-				appConfigPath:		`{"compilerOptions":{"noLib":true},"files":["index.ts"],"references":[{"path":"../lib"}]}`,
-				appFilePath:		"export const app = 1;",
-				libConfigPath:		`{"extends":"./tsconfig.base.json","files":["index.ts"]}`,
-				libBaseConfigPath:	`{"compilerOptions":{"composite":true,"noLib":true}}`,
-				libFilePath:		"export const lib = 1;",
+				appConfigPath:     `{"compilerOptions":{"noLib":true},"files":["index.ts"],"references":[{"path":"../lib"}]}`,
+				appFilePath:       "export const app = 1;",
+				libConfigPath:     `{"extends":"./tsconfig.base.json","files":["index.ts"]}`,
+				libBaseConfigPath: `{"compilerOptions":{"composite":true,"noLib":true}}`,
+				libFilePath:       "export const lib = 1;",
 			})
 			defer session.Close()
 			ctx := context.Background()
 			appConfigKey := tspath.PathKeyFromCanonical(appConfigPath)
 
 			baseSnapshot, err := session.APIUpdate(ctx, FileChangeSummary{}, &APISnapshotRequest{
-				OpenProjects:	collections.NewSetFromItems(tspath.RootedFilePathFromNormalized(appConfigPath)),
-				EnsurePrograms:	collections.NewSetFromItems(ConfiguredProjectIDFromPathKey(appConfigKey).AsID()),
+				OpenProjects:   collections.NewSetFromItems(tspath.RootedFilePathFromNormalized(appConfigPath)),
+				EnsurePrograms: collections.NewSetFromItems(ConfiguredProjectIDFromPathKey(appConfigKey).AsID()),
 			})
 			assert.NilError(t, err)
 			defer baseSnapshot.Deref()
@@ -655,10 +655,10 @@ func TestRefCountingCaches(t *testing.T) {
 			assert.Assert(t, appProject != nil)
 
 			createRequest := &APISnapshotRequest{CreatePrograms: []*APICreateProgramRequest{{
-				RootFileNames:			appProject.CommandLine.FileNames(),
-				CompilerOptions:		appProject.CommandLine.CompilerOptions(),
-				ProjectReferences:		appProject.CommandLine.ProjectReferences(),
-				ConfigFileParsingDiagnostics:	appProject.CommandLine.Errors,
+				RootFileNames:                appProject.CommandLine.FileNames(),
+				CompilerOptions:              appProject.CommandLine.CompilerOptions(),
+				ProjectReferences:            appProject.CommandLine.ProjectReferences(),
+				ConfigFileParsingDiagnostics: appProject.CommandLine.Errors,
 			}}}
 			programSnapshot, err := session.CloneSnapshot(
 				ctx,
@@ -709,8 +709,8 @@ func TestRefCountingCaches(t *testing.T) {
 
 		const configFileName = "/project/tsconfig.json"
 		session := setup(map[string]any{
-			configFileName:		`{"compilerOptions":{"noLib":true},"files":["index.ts"]}`,
-			"/project/index.ts":	"export const value = 1;",
+			configFileName:      `{"compilerOptions":{"noLib":true},"files":["index.ts"]}`,
+			"/project/index.ts": "export const value = 1;",
 		})
 		defer session.Close()
 
@@ -724,7 +724,7 @@ func TestRefCountingCaches(t *testing.T) {
 		configPath := tspath.PathKey(configFileName)
 
 		failedSnapshot, err := session.APIUpdate(ctx, FileChangeSummary{}, &APISnapshotRequest{
-			CloseProjects:	collections.NewSetFromItems(configPath),
+			CloseProjects: collections.NewSetFromItems(configPath),
 			ReconfigurePrograms: []*APIReconfigureProgramRequest{{
 				ProgramID: NewSyntheticProjectID(999),
 			}},

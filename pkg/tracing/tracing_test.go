@@ -70,9 +70,9 @@ func TestTypedEmitPathsUseFileThreads(t *testing.T) {
 	t.Parallel()
 
 	for _, test := range []struct {
-		name	string
-		key	string
-		ext	string
+		name string
+		key  string
+		ext  string
 	}{
 		{name: "emitJsFileOrBundle", key: "jsFilePath", ext: ".js"},
 		{name: "emitDeclarationFileOrBundle", key: "declarationFilePath", ext: ".d.ts"},

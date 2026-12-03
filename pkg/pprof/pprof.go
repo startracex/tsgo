@@ -36,11 +36,11 @@ func DisableMemProfiling() {
 }
 
 type ProfileSession struct {
-	cpuFilePath	string
-	memFilePath	string
-	cpuFile		*os.File
-	logWriter	io.Writer
-	stopOnce	sync.Once
+	cpuFilePath string
+	memFilePath string
+	cpuFile     *os.File
+	logWriter   io.Writer
+	stopOnce    sync.Once
 }
 
 // BeginProfiling starts CPU and memory profiling, writing the profiles to the specified directory.
@@ -65,10 +65,10 @@ func BeginProfiling(profileDir string, logWriter io.Writer) *ProfileSession {
 	}
 
 	return &ProfileSession{
-		cpuFilePath:	cpuProfilePath,
-		memFilePath:	memProfilePath,
-		cpuFile:	cpuFile,
-		logWriter:	logWriter,
+		cpuFilePath: cpuProfilePath,
+		memFilePath: memProfilePath,
+		cpuFile:     cpuFile,
+		logWriter:   logWriter,
 	}
 }
 
@@ -98,8 +98,8 @@ func (p *ProfileSession) Stop() {
 
 // CPUProfiler manages on-demand CPU profiling.
 type CPUProfiler struct {
-	mu	sync.Mutex
-	session	*ProfileSession
+	mu      sync.Mutex
+	session *ProfileSession
 }
 
 // StartCPUProfile starts CPU profiling, writing to the specified directory when stopped.
@@ -128,9 +128,9 @@ func (c *CPUProfiler) StartCPUProfile(profileDir string) error {
 	}
 
 	c.session = &ProfileSession{
-		cpuFilePath:	cpuProfilePath,
-		cpuFile:	cpuFile,
-		logWriter:	io.Discard,
+		cpuFilePath: cpuProfilePath,
+		cpuFile:     cpuFile,
+		logWriter:   io.Discard,
 	}
 	return nil
 }

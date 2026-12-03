@@ -34,31 +34,31 @@ class Foo {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, []string{"1", "2"}, &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
 			CommitCharacters: &DefaultCommitCharacters,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"aria-label",
-					Kind:	new(lsproto.CompletionItemKindField),
-					Detail:	new("(property) \"aria-label\": string"),
+					Label:  "aria-label",
+					Kind:   new(lsproto.CompletionItemKindField),
+					Detail: new("(property) \"aria-label\": string"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"Label docs",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "Label docs",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"foo",
-					Kind:	new(lsproto.CompletionItemKindField),
-					Detail:	new("(property) foo: string"),
+					Label:  "foo",
+					Kind:   new(lsproto.CompletionItemKindField),
+					Detail: new("(property) foo: string"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"Doc",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "Doc",
 						},
 					},
 				},
@@ -90,31 +90,31 @@ declare namespace JSX {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, []string{"1", "2"}, &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
 			CommitCharacters: &DefaultCommitCharacters,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"bar",
-					Kind:	new(lsproto.CompletionItemKindField),
-					Detail:	new("(property) bar: string"),
+					Label:  "bar",
+					Kind:   new(lsproto.CompletionItemKindField),
+					Detail: new("(property) bar: string"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"Bar docs",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "Bar docs",
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"foo",
-					Kind:	new(lsproto.CompletionItemKindField),
-					Detail:	new("(property) foo: boolean"),
+					Label:  "foo",
+					Kind:   new(lsproto.CompletionItemKindField),
+					Detail: new("(property) foo: boolean"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"Foo docs",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "Foo docs",
 						},
 					},
 				},

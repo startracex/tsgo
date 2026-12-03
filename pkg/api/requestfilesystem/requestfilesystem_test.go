@@ -19,7 +19,7 @@ import (
 
 type countingLayeredFileSystem struct {
 	project.LayeredFileSystem
-	getFileCalls	int
+	getFileCalls int
 }
 
 func (fs *countingLayeredFileSystem) GetFile(fileName tspath.RootedFilePath) project.FileHandle {
@@ -48,7 +48,7 @@ func newLayeredRequestFileSystem(params *RequestFileSystem, base vfs.FS, current
 func TestRequestFileSystemExpandDiskChangedAliases(t *testing.T) {
 	t.Parallel()
 	fileSystem, err := newRequestFileSystem(&RequestFileSystem{
-		Kind:	KindFull,
+		Kind: KindFull,
 		Files: map[string]string{
 			"/packages/pkg/package.json": `{"name":"pkg"}`,
 		},
@@ -95,8 +95,8 @@ func verifyCompactionWithoutHostReads(t *testing.T, layer *requestFileSystem, ho
 	verify("ReadFile", func(fileSystem vfs.FS, path string) any {
 		content, ok := fileSystem.ReadFile(tspath.RootedFilePathFromAbsolute(path))
 		return struct {
-			Content	string
-			OK	bool
+			Content string
+			OK      bool
 		}{content, ok}
 	})
 	verify("Realpath", func(fileSystem vfs.FS, path string) any {
@@ -111,12 +111,12 @@ func verifyCompactionWithoutHostReads(t *testing.T, layer *requestFileSystem, ho
 			return nil
 		}
 		return struct {
-			Name		string
-			Size		int64
-			Mode		uint32
-			ModTime		time.Time
-			Directory	bool
-			Sys		any
+			Name      string
+			Size      int64
+			Mode      uint32
+			ModTime   time.Time
+			Directory bool
+			Sys       any
 		}{info.Name(), info.Size(), uint32(info.Mode()), info.ModTime(), info.IsDir(), info.Sys()}
 	})
 }
@@ -129,14 +129,14 @@ func TestInitializeForUpdate(t *testing.T) {
 		host := vfstest.FromMap(map[string]string{}, tspath.CaseSensitive)
 		var fileChanges project.FileChangeSummary
 		base, err := NewForUpdate(&RequestFileSystem{
-			Kind:	KindFull,
-			Files:	map[string]string{"/base.ts": "base"},
+			Kind:  KindFull,
+			Files: map[string]string{"/base.ts": "base"},
 		}, host, "/", &fileChanges)
 		assert.NilError(t, err)
 
 		layered, err := NewForUpdate(&RequestFileSystem{
-			Kind:	KindLayer,
-			Files:	map[string]string{"/layered.ts": "layered"},
+			Kind:  KindLayer,
+			Files: map[string]string{"/layered.ts": "layered"},
 		}, base, "/", &fileChanges)
 		assert.NilError(t, err)
 		requestFileSystem, ok := layered.(*requestFileSystem)
@@ -154,8 +154,8 @@ func TestInitializeForUpdate(t *testing.T) {
 		}, tspath.CaseSensitive)}
 		var fileChanges project.FileChangeSummary
 		fileSystem, err := NewForUpdate(&RequestFileSystem{
-			Kind:	KindLayer,
-			Files:	map[string]string{"/dir/cached.ts": "cached"},
+			Kind:  KindLayer,
+			Files: map[string]string{"/dir/cached.ts": "cached"},
 			Directories: map[string]RequestDirectoryEntries{
 				"/dir": {Files: []string{"cached.ts"}, Directories: []string{}},
 			},
@@ -175,15 +175,15 @@ func TestInitializeForUpdate(t *testing.T) {
 		}, tspath.CaseSensitive)
 
 		base, err := newRequestFileSystem(&RequestFileSystem{
-			Kind:	KindFull,
-			Files:	map[string]string{"/base.ts": "base"},
+			Kind:  KindFull,
+			Files: map[string]string{"/base.ts": "base"},
 		}, host, "/")
 		assert.NilError(t, err)
 
 		var fileChanges project.FileChangeSummary
 		fileSystem, err := NewForUpdate(&RequestFileSystem{
-			Kind:	KindFull,
-			Files:	map[string]string{"/replacement.ts": "replacement"},
+			Kind:  KindFull,
+			Files: map[string]string{"/replacement.ts": "replacement"},
 		}, base, "/", &fileChanges)
 		assert.NilError(t, err)
 		requestFileSystem := getRequestFileSystem(fileSystem)
@@ -201,10 +201,10 @@ func TestRequestFileSystemPreservesExplicitDirectoryOrder(t *testing.T) {
 	t.Parallel()
 	host := vfstest.FromMap(map[string]string{}, tspath.CaseSensitive)
 	fileSystem, err := newRequestFileSystem(&RequestFileSystem{
-		Kind:	KindFull,
+		Kind: KindFull,
 		Files: map[string]string{
-			"/src/index.ts":	"",
-			"/src/foo.ts":		"",
+			"/src/index.ts": "",
+			"/src/foo.ts":   "",
 		},
 		Directories: map[string]RequestDirectoryEntries{
 			"/src": {Files: []string{"index.ts", "foo.ts"}},
@@ -218,10 +218,10 @@ func TestRequestFileSystemDerivesDirectoryListingsWithHostCaseSensitivity(t *tes
 	t.Parallel()
 
 	params := &RequestFileSystem{
-		Kind:	KindFull,
+		Kind: KindFull,
 		Files: map[string]string{
-			"C:/Repo/upper.ts":	"upper",
-			"c:/repo/lower.ts":	"lower",
+			"C:/Repo/upper.ts": "upper",
+			"c:/repo/lower.ts": "lower",
 		},
 	}
 
@@ -246,8 +246,8 @@ func TestRequestFileSystemOverlaysDoesNotReadFileHandles(t *testing.T) {
 
 	base := &countingLayeredFileSystem{LayeredFileSystem: session.FS().(project.LayeredFileSystem)}
 	fileSystem, err := newRequestFileSystem(&RequestFileSystem{
-		Kind:		KindLayer,
-		RemovedPaths:	[]string{"/index.ts"},
+		Kind:         KindLayer,
+		RemovedPaths: []string{"/index.ts"},
 	}, base, "/")
 	assert.NilError(t, err)
 	base.getFileCalls = 0
@@ -294,14 +294,14 @@ func TestRequestFileSystemCompleteDirectoryListingsLayerDerivedEmpty(t *testing.
 func testCompleteDirectoryListing(t *testing.T, kind Kind, explicit bool, replacement RequestDirectoryEntries) {
 	t.Helper()
 	host := &trackingvfs.FS{Inner: vfstest.FromMap(map[string]string{
-		"/dir/host.ts":			"host",
-		"/dir/host-dir/index.ts":	"host child",
+		"/dir/host.ts":           "host",
+		"/dir/host-dir/index.ts": "host child",
 	}, tspath.CaseSensitive)}
 	params := &RequestFileSystem{
-		Kind:	kind,
+		Kind: kind,
 		Files: map[string]string{
-			"/dir/base.ts":			"base",
-			"/dir/base-dir/index.ts":	"base child",
+			"/dir/base.ts":           "base",
+			"/dir/base-dir/index.ts": "base child",
 		},
 	}
 	if explicit {
@@ -312,7 +312,7 @@ func testCompleteDirectoryListing(t *testing.T, kind Kind, explicit bool, replac
 	base, err := newRequestFileSystem(params, host, "/")
 	assert.NilError(t, err)
 	layered, err := newLayeredRequestFileSystem(&RequestFileSystem{
-		Kind:	KindLayer,
+		Kind: KindLayer,
 		Directories: map[string]RequestDirectoryEntries{
 			"/dir": replacement,
 		},
@@ -322,10 +322,10 @@ func testCompleteDirectoryListing(t *testing.T, kind Kind, explicit bool, replac
 	// Omitting a listing in a later update still merges its derived
 	// entries with the complete listing, without reopening host fallback.
 	next, err := newLayeredRequestFileSystem(&RequestFileSystem{
-		Kind:	KindLayer,
+		Kind: KindLayer,
 		Files: map[string]string{
-			"/dir/added.ts":		"added",
-			"/dir/added-dir/index.ts":	"added child",
+			"/dir/added.ts":           "added",
+			"/dir/added-dir/index.ts": "added child",
 		},
 	}, layered, "/")
 	assert.NilError(t, err)
@@ -471,11 +471,11 @@ func TestRequestFileSystemSymlinkReplacesDirectoryLayerHostInsensitiveRemovedChi
 }
 
 type symlinkReplacementOptions struct {
-	kind		Kind
-	hostTarget	bool
-	caseSensitive	bool
-	remove		bool
-	linkPath	string
+	kind          Kind
+	hostTarget    bool
+	caseSensitive bool
+	remove        bool
+	linkPath      string
 }
 
 func testSymlinkReplacesDirectory(t *testing.T, options symlinkReplacementOptions) {
@@ -487,24 +487,24 @@ func testSymlinkReplacesDirectory(t *testing.T, options symlinkReplacementOption
 		caseSensitivity = tspath.CaseSensitive
 	}
 	host := vfstest.FromMap(map[string]string{
-		"/dir/removed/old.ts":		"old host",
-		"/dir/removed/child/old.ts":	"old host child",
-		"/dir/removed/sibling.ts":	"old sibling",
-		"/dir/removed-other/old.ts":	"unrelated",
-		"/target/new.ts":		"host target",
-		"/target/removed/new.ts":	"host target",
+		"/dir/removed/old.ts":       "old host",
+		"/dir/removed/child/old.ts": "old host child",
+		"/dir/removed/sibling.ts":   "old sibling",
+		"/dir/removed-other/old.ts": "unrelated",
+		"/target/new.ts":            "host target",
+		"/target/removed/new.ts":    "host target",
 	}, caseSensitivity)
 	params := &RequestFileSystem{
-		Kind:	options.kind,
+		Kind: options.kind,
 		Files: map[string]string{
-			"/dir/removed/cached.ts":	"cached",
-			"/dir/removed/child/cached.ts":	"cached child",
-			"/dir/removed-other/old.ts":	"unrelated",
+			"/dir/removed/cached.ts":       "cached",
+			"/dir/removed/child/cached.ts": "cached child",
+			"/dir/removed-other/old.ts":    "unrelated",
 		},
 		Directories: map[string]RequestDirectoryEntries{
-			"/dir":			{Directories: []string{"removed", "removed-other"}},
-			"/dir/removed":		{Files: []string{"cached.ts"}, Directories: []string{"child"}},
-			"/dir/removed/child":	{Files: []string{"cached.ts"}},
+			"/dir":               {Directories: []string{"removed", "removed-other"}},
+			"/dir/removed":       {Files: []string{"cached.ts"}, Directories: []string{"child"}},
+			"/dir/removed/child": {Files: []string{"cached.ts"}},
 		},
 	}
 	expectedContent := "host target"
@@ -524,8 +524,8 @@ func testSymlinkReplacesDirectory(t *testing.T, options symlinkReplacementOption
 			removedPath = strings.ToUpper(removedPath)
 		}
 		previous, err = newLayeredRequestFileSystem(&RequestFileSystem{
-			Kind:		KindLayer,
-			RemovedPaths:	[]string{removedPath},
+			Kind:         KindLayer,
+			RemovedPaths: []string{removedPath},
 		}, base, "/")
 		assert.NilError(t, err)
 	}
@@ -544,7 +544,7 @@ func testSymlinkReplacesDirectory(t *testing.T, options symlinkReplacementOption
 	}
 	verifyPrevious()
 	linked, err := newLayeredRequestFileSystem(&RequestFileSystem{
-		Kind:	KindLayer,
+		Kind: KindLayer,
 		Symlinks: map[string]RequestSymlink{
 			linkPath: {Target: "/target", Host: options.hostTarget},
 		},
@@ -596,8 +596,8 @@ func testSymlinkReplacesDirectory(t *testing.T, options symlinkReplacementOption
 	assert.NilError(t, err)
 	verifyLinked(next)
 	deleted, err := newLayeredRequestFileSystem(&RequestFileSystem{
-		Kind:		KindLayer,
-		RemovedPaths:	[]string{linkPath + "/new.ts"},
+		Kind:         KindLayer,
+		RemovedPaths: []string{linkPath + "/new.ts"},
 	}, next, "/")
 	assert.NilError(t, err)
 	assert.Assert(t, !deleted.FileExists(tspath.RootedFilePathFromAbsolute(linkPath+"/new.ts")))
@@ -731,10 +731,10 @@ func TestRequestFileSystemFileSymlinkOverridesChildTombstoneInheritedLink(t *tes
 func testObjectOverridesTombstone(t *testing.T, object string, inheritedLink bool, path string) {
 	t.Helper()
 	host := &trackingvfs.FS{Inner: vfstest.FromMap(map[string]string{
-		"/dir/removed/old.ts":		"old",
-		"/dir/removed/child.ts":	"old child",
-		"/old/removed/old.ts":		"old target",
-		"/target/file.ts":		"target",
+		"/dir/removed/old.ts":   "old",
+		"/dir/removed/child.ts": "old child",
+		"/old/removed/old.ts":   "old target",
+		"/target/file.ts":       "target",
 	}, tspath.CaseSensitive)}
 	baseParams := &RequestFileSystem{Kind: KindLayer}
 	if inheritedLink {
@@ -743,8 +743,8 @@ func testObjectOverridesTombstone(t *testing.T, object string, inheritedLink boo
 	base, err := newRequestFileSystem(baseParams, host, "/")
 	assert.NilError(t, err)
 	removed, err := newLayeredRequestFileSystem(&RequestFileSystem{
-		Kind:		KindLayer,
-		RemovedPaths:	[]string{"/dir/removed"},
+		Kind:         KindLayer,
+		RemovedPaths: []string{"/dir/removed"},
 	}, base, "/")
 	assert.NilError(t, err)
 	params := &RequestFileSystem{Kind: KindLayer}
@@ -828,9 +828,9 @@ func TestRequestFileSystemReplacementPreservesCurrentLayerTargetFileRemoval(t *t
 func testReplacementPreservesCurrentRemoval(t *testing.T, kind Kind, removedPath string) {
 	t.Helper()
 	files := map[string]string{
-		"/dir/old.ts":			"old host",
-		"/target/keep.ts":		"keep",
-		"/target/blocked/gone.ts":	"gone",
+		"/dir/old.ts":             "old host",
+		"/target/keep.ts":         "keep",
+		"/target/blocked/gone.ts": "gone",
 	}
 	host := vfstest.FromMap(files, tspath.CaseSensitive)
 	params := &RequestFileSystem{Kind: kind}
@@ -840,14 +840,14 @@ func testReplacementPreservesCurrentRemoval(t *testing.T, kind Kind, removedPath
 	base, err := newRequestFileSystem(params, host, "/")
 	assert.NilError(t, err)
 	removed, err := newLayeredRequestFileSystem(&RequestFileSystem{
-		Kind:		KindLayer,
-		RemovedPaths:	[]string{"/dir", "/dir/blocked"},
+		Kind:         KindLayer,
+		RemovedPaths: []string{"/dir", "/dir/blocked"},
 	}, base, "/")
 	assert.NilError(t, err)
 	linked, err := newLayeredRequestFileSystem(&RequestFileSystem{
-		Kind:		KindLayer,
-		Symlinks:	map[string]RequestSymlink{"/dir": {Target: "/target", Host: kind == KindLayer}},
-		RemovedPaths:	[]string{removedPath},
+		Kind:         KindLayer,
+		Symlinks:     map[string]RequestSymlink{"/dir": {Target: "/target", Host: kind == KindLayer}},
+		RemovedPaths: []string{removedPath},
 	}, removed, "/")
 	assert.NilError(t, err)
 	assert.Assert(t, linked.FileExists("/dir/keep.ts"))
@@ -858,8 +858,8 @@ func testReplacementPreservesCurrentRemoval(t *testing.T, kind Kind, removedPath
 	assert.Assert(t, linked.Stat("/dir/blocked/gone.ts") == nil)
 	assert.Equal(t, len(linked.GetAccessibleEntries("/dir/blocked").Files), 0)
 	deleted, err := newLayeredRequestFileSystem(&RequestFileSystem{
-		Kind:		KindLayer,
-		RemovedPaths:	[]string{"/dir"},
+		Kind:         KindLayer,
+		RemovedPaths: []string{"/dir"},
 	}, linked, "/")
 	assert.NilError(t, err)
 	assert.Assert(t, !deleted.DirectoryExists("/dir"))
@@ -1027,10 +1027,10 @@ func testSameLayerRemoval(t *testing.T, hostTarget bool, removedPath string, for
 	}, host, "/")
 	assert.NilError(t, err)
 	params := &RequestFileSystem{
-		Kind:		KindLayer,
-		Files:		map[string]string{"/target/file.ts": "request"},
-		Symlinks:	map[string]RequestSymlink{"/links/pkg": {Target: "/target", Host: hostTarget}},
-		RemovedPaths:	[]string{removedPath},
+		Kind:         KindLayer,
+		Files:        map[string]string{"/target/file.ts": "request"},
+		Symlinks:     map[string]RequestSymlink{"/links/pkg": {Target: "/target", Host: hostTarget}},
+		RemovedPaths: []string{removedPath},
 	}
 	var fileSystem *requestFileSystem
 	switch form {
@@ -1090,25 +1090,25 @@ func TestRequestFileSystemRemovalExceptionsHostRemovedAgain(t *testing.T) {
 func testRemovalExceptions(t *testing.T, hostTarget bool, removeAgain bool) {
 	t.Helper()
 	host := vfstest.FromMap(map[string]string{
-		"/dir/old.ts":		"old",
-		"/target/a.ts":		"a",
-		"/target/b.ts":		"b",
-		"/target/sub/c.ts":	"c",
+		"/dir/old.ts":      "old",
+		"/target/a.ts":     "a",
+		"/target/b.ts":     "b",
+		"/target/sub/c.ts": "c",
 	}, tspath.CaseSensitive)
 
 	base, err := newRequestFileSystem(&RequestFileSystem{Kind: KindLayer}, host, "/")
 	assert.NilError(t, err)
 	removed, err := newLayeredRequestFileSystem(&RequestFileSystem{
-		Kind:		KindLayer,
-		RemovedPaths:	[]string{"/dir"},
+		Kind:         KindLayer,
+		RemovedPaths: []string{"/dir"},
 	}, base, "/")
 	assert.NilError(t, err)
 	params := &RequestFileSystem{
-		Kind:	KindLayer,
+		Kind: KindLayer,
 		Symlinks: map[string]RequestSymlink{
 			"/dir/pkg": {Target: "/target", Host: hostTarget},
 		},
-		RemovedPaths:	[]string{"/dir/pkg/b.ts"},
+		RemovedPaths: []string{"/dir/pkg/b.ts"},
 	}
 	layered, err := newRequestFileSystem(params, removed, "/")
 	assert.NilError(t, err)
@@ -1120,8 +1120,8 @@ func testRemovalExceptions(t *testing.T, hostTarget bool, removeAgain bool) {
 		t.Helper()
 		if removeAgain {
 			fileSystem, err = newLayeredRequestFileSystem(&RequestFileSystem{
-				Kind:		KindLayer,
-				RemovedPaths:	[]string{"/dir"},
+				Kind:         KindLayer,
+				RemovedPaths: []string{"/dir"},
 			}, fileSystem, "/")
 			assert.NilError(t, err)
 		}
@@ -1164,8 +1164,8 @@ func TestRequestFileSystem(t *testing.T) {
 		assert.NilError(t, host.WriteFile("/created-after-base.ts", "created"))
 
 		layeredFS, err := newLayeredRequestFileSystem(&RequestFileSystem{
-			Kind:	KindLayer,
-			Files:	map[string]string{"/layered.ts": "layered"},
+			Kind:  KindLayer,
+			Files: map[string]string{"/layered.ts": "layered"},
 		}, baseFS, "/")
 		assert.NilError(t, err)
 		layered := getRequestFileSystem(layeredFS)
@@ -1187,7 +1187,7 @@ func TestRequestFileSystem(t *testing.T) {
 			"/host.ts": "host",
 		}, tspath.CaseSensitive)}
 		fileSystem, err := newRequestFileSystem(&RequestFileSystem{
-			Kind:	KindFull,
+			Kind: KindFull,
 			Files: map[string]string{
 				"/src/index.ts": "memory",
 			},
@@ -1213,7 +1213,7 @@ func TestRequestFileSystem(t *testing.T) {
 			"/fallback.ts": "fallback",
 		}, tspath.CaseSensitive)}
 		fileSystem, err := newRequestFileSystem(&RequestFileSystem{
-			Kind:	KindLayer,
+			Kind: KindLayer,
 			Files: map[string]string{
 				"/cached/index.ts": "cached",
 			},
@@ -1244,7 +1244,7 @@ func TestRequestFileSystem(t *testing.T) {
 	t.Run("layered memory is a total replacement", func(t *testing.T) {
 		t.Parallel()
 		fileSystem, err := newLayeredRequestFileSystem(&RequestFileSystem{
-			Kind:	KindFull,
+			Kind: KindFull,
 			Files: map[string]string{
 				"/memory.ts": "memory",
 			},
@@ -1263,13 +1263,13 @@ func TestRequestFileSystem(t *testing.T) {
 			"/host.ts": "host",
 		}, tspath.CaseSensitive)}
 		fileSystem, err := newRequestFileSystem(&RequestFileSystem{
-			Kind:	KindFull,
+			Kind: KindFull,
 			Files: map[string]string{
 				"/packages/pkg/index.d.ts": "export declare const value: number;",
 			},
 			Symlinks: map[string]RequestSymlink{
-				"/project/node_modules/pkg":	{Target: "../../../packages/pkg"},
-				"/project/pkg.d.ts":		{Target: "../packages/pkg/index.d.ts"},
+				"/project/node_modules/pkg": {Target: "../../../packages/pkg"},
+				"/project/pkg.d.ts":         {Target: "../packages/pkg/index.d.ts"},
 			},
 		}, base, "/")
 		assert.NilError(t, err)
@@ -1299,7 +1299,7 @@ func TestRequestFileSystem(t *testing.T) {
 			"/packages/pkg/index.d.ts": "host content",
 		}, tspath.CaseSensitive)}
 		fileSystem, err := newRequestFileSystem(&RequestFileSystem{
-			Kind:	KindLayer,
+			Kind: KindLayer,
 			Files: map[string]string{
 				"/packages/pkg/index.d.ts": "cached content",
 			},
@@ -1329,12 +1329,12 @@ func TestRequestFileSystem(t *testing.T) {
 	t.Run("cache file shadows underlying symlink realpath", func(t *testing.T) {
 		t.Parallel()
 		base := vfstest.FromMap(map[string]any{
-			"/project/node_modules/pkg":	vfstest.Symlink("/host/pkg"),
-			"/host/pkg/index.d.ts":		"host content",
+			"/project/node_modules/pkg": vfstest.Symlink("/host/pkg"),
+			"/host/pkg/index.d.ts":      "host content",
 		}, tspath.CaseSensitive)
 
 		fileSystem, err := newRequestFileSystem(&RequestFileSystem{
-			Kind:	KindLayer,
+			Kind: KindLayer,
 			Files: map[string]string{
 				"/project/node_modules/pkg/index.d.ts": "cached content",
 			},
@@ -1359,43 +1359,43 @@ func TestRequestFileSystem(t *testing.T) {
 		t.Parallel()
 		host := vfstest.FromMap(map[string]string{}, tspath.CaseSensitive)
 		base, err := newRequestFileSystem(&RequestFileSystem{
-			Kind:	KindFull,
+			Kind: KindFull,
 			Files: map[string]string{
-				"/keep.ts":			"keep",
-				"/change.ts":			"old",
-				"/remove.ts":			"remove",
-				"/removed-dir/gone.ts":		"gone",
-				"/becomes-file/child.ts":	"child",
-				"/becomes-directory.ts":	"file",
+				"/keep.ts":               "keep",
+				"/change.ts":             "old",
+				"/remove.ts":             "remove",
+				"/removed-dir/gone.ts":   "gone",
+				"/becomes-file/child.ts": "child",
+				"/becomes-directory.ts":  "file",
 			},
 		}, host, "/")
 		assert.NilError(t, err)
 
 		layered, err := newLayeredRequestFileSystem(&RequestFileSystem{
-			Kind:	KindLayer,
+			Kind: KindLayer,
 			Files: map[string]string{
-				"/change.ts":				"new",
-				"/added.ts":				"added",
-				"/remove.ts":				"replacement",
-				"/removed-dir/replacement.ts":		"replacement",
-				"/becomes-file":			"file",
-				"/becomes-directory.ts/child.ts":	"child",
+				"/change.ts":                     "new",
+				"/added.ts":                      "added",
+				"/remove.ts":                     "replacement",
+				"/removed-dir/replacement.ts":    "replacement",
+				"/becomes-file":                  "file",
+				"/becomes-directory.ts/child.ts": "child",
 			},
 			Directories: map[string]RequestDirectoryEntries{
 				"/": {Files: []string{"added.ts", "becomes-file", "change.ts", "remove.ts"}, Directories: []string{"becomes-directory.ts", "removed-dir"}},
 			},
-			RemovedPaths:	[]string{"/remove.ts", "/removed-dir"},
+			RemovedPaths: []string{"/remove.ts", "/removed-dir"},
 		}, base, "/")
 		assert.NilError(t, err)
 
 		for path, expected := range map[string]string{
-			"/keep.ts":				"keep",
-			"/change.ts":				"new",
-			"/added.ts":				"added",
-			"/remove.ts":				"replacement",
-			"/removed-dir/replacement.ts":		"replacement",
-			"/becomes-file":			"file",
-			"/becomes-directory.ts/child.ts":	"child",
+			"/keep.ts":                       "keep",
+			"/change.ts":                     "new",
+			"/added.ts":                      "added",
+			"/remove.ts":                     "replacement",
+			"/removed-dir/replacement.ts":    "replacement",
+			"/becomes-file":                  "file",
+			"/becomes-directory.ts/child.ts": "child",
 		} {
 			contents, ok := layered.ReadFile(tspath.RootedFilePathFromAbsolute(path))
 			assert.Assert(t, ok, path)
@@ -1419,11 +1419,11 @@ func TestRequestFileSystem(t *testing.T) {
 		t.Parallel()
 		host := vfstest.FromMap(map[string]string{}, tspath.CaseSensitive)
 		base, err := newRequestFileSystem(&RequestFileSystem{
-			Kind:	KindFull,
+			Kind: KindFull,
 			Files: map[string]string{
-				"/target/change.ts":	"old",
-				"/target/keep.ts":	"keep",
-				"/target/remove.ts":	"remove",
+				"/target/change.ts": "old",
+				"/target/keep.ts":   "keep",
+				"/target/remove.ts": "remove",
 			},
 			Symlinks: map[string]RequestSymlink{
 				"/link": {Target: "/target"},
@@ -1432,12 +1432,12 @@ func TestRequestFileSystem(t *testing.T) {
 		assert.NilError(t, err)
 
 		layered, err := newLayeredRequestFileSystem(&RequestFileSystem{
-			Kind:	KindLayer,
+			Kind: KindLayer,
 			Files: map[string]string{
-				"/target/change.ts":	"new",
-				"/target/added.ts":	"added",
+				"/target/change.ts": "new",
+				"/target/added.ts":  "added",
 			},
-			RemovedPaths:	[]string{"/target/remove.ts"},
+			RemovedPaths: []string{"/target/remove.ts"},
 		}, base, "/")
 		assert.NilError(t, err)
 
@@ -1456,7 +1456,7 @@ func TestRequestFileSystem(t *testing.T) {
 		t.Parallel()
 		host := vfstest.FromMap(map[string]string{}, tspath.CaseSensitive)
 		base, err := newRequestFileSystem(&RequestFileSystem{
-			Kind:	KindFull,
+			Kind: KindFull,
 			Files: map[string]string{
 				"/target/file.ts": "old",
 			},
@@ -1467,11 +1467,11 @@ func TestRequestFileSystem(t *testing.T) {
 		assert.NilError(t, err)
 
 		layered, err := newLayeredRequestFileSystem(&RequestFileSystem{
-			Kind:	KindLayer,
+			Kind: KindLayer,
 			Files: map[string]string{
 				"/target/file.ts": "new",
 			},
-			RemovedPaths:	[]string{"/link"},
+			RemovedPaths: []string{"/link"},
 		}, base, "/")
 		assert.NilError(t, err)
 
@@ -1490,15 +1490,15 @@ func TestRequestFileSystem(t *testing.T) {
 		}, tspath.CaseSensitive)
 
 		fileSystem, err := newRequestFileSystem(&RequestFileSystem{
-			Kind:	KindFull,
+			Kind: KindFull,
 			Files: map[string]string{
 				"/target/file.ts": "memory",
 			},
 			Symlinks: map[string]RequestSymlink{
-				"/link":	{Target: "/target"},
-				"/host-link":	{Target: "/host-target", Host: true},
+				"/link":      {Target: "/target"},
+				"/host-link": {Target: "/host-target", Host: true},
 			},
-			RemovedPaths:	[]string{"/link/file.ts", "/host-link/file.ts"},
+			RemovedPaths: []string{"/link/file.ts", "/host-link/file.ts"},
 		}, host, "/")
 		assert.NilError(t, err)
 
@@ -1517,7 +1517,7 @@ func TestRequestFileSystem(t *testing.T) {
 		t.Parallel()
 		host := vfstest.FromMap(map[string]string{}, tspath.CaseSensitive)
 		baseFS, err := newRequestFileSystem(&RequestFileSystem{
-			Kind:	KindFull,
+			Kind: KindFull,
 			Files: map[string]string{
 				"/target/remove.ts": "remove",
 			},
@@ -1528,9 +1528,9 @@ func TestRequestFileSystem(t *testing.T) {
 		assert.NilError(t, err)
 
 		layeredFS, err := newLayeredRequestFileSystem(&RequestFileSystem{
-			Kind:		KindLayer,
-			Files:		map[string]string{},
-			RemovedPaths:	[]string{"/link/remove.ts"},
+			Kind:         KindLayer,
+			Files:        map[string]string{},
+			RemovedPaths: []string{"/link/remove.ts"},
 		}, baseFS, "/")
 		assert.NilError(t, err)
 		layered := getRequestFileSystem(layeredFS)
@@ -1543,7 +1543,7 @@ func TestRequestFileSystem(t *testing.T) {
 		t.Parallel()
 		host := vfstest.FromMap(map[string]string{}, tspath.CaseSensitive)
 		baseFS, err := newRequestFileSystem(&RequestFileSystem{
-			Kind:	KindFull,
+			Kind: KindFull,
 			Files: map[string]string{
 				"/dir/remove.ts": "remove",
 			},
@@ -1554,9 +1554,9 @@ func TestRequestFileSystem(t *testing.T) {
 		assert.NilError(t, err)
 
 		layeredFS, err := newLayeredRequestFileSystem(&RequestFileSystem{
-			Kind:		KindLayer,
-			Files:		map[string]string{},
-			RemovedPaths:	[]string{"/dir/remove.ts"},
+			Kind:         KindLayer,
+			Files:        map[string]string{},
+			RemovedPaths: []string{"/dir/remove.ts"},
 		}, baseFS, "/")
 		assert.NilError(t, err)
 		layered := getRequestFileSystem(layeredFS)
@@ -1567,7 +1567,7 @@ func TestRequestFileSystem(t *testing.T) {
 		t.Parallel()
 		host := vfstest.FromMap(map[string]string{}, tspath.CaseSensitive)
 		baseFS, err := newRequestFileSystem(&RequestFileSystem{
-			Kind:	KindFull,
+			Kind: KindFull,
 			Files: map[string]string{
 				"/target/recreated.ts": "base",
 			},
@@ -1578,13 +1578,13 @@ func TestRequestFileSystem(t *testing.T) {
 		assert.NilError(t, err)
 
 		removedFS, err := newLayeredRequestFileSystem(&RequestFileSystem{
-			Kind:		KindLayer,
-			RemovedPaths:	[]string{"/link/recreated.ts"},
+			Kind:         KindLayer,
+			RemovedPaths: []string{"/link/recreated.ts"},
 		}, baseFS, "/")
 		assert.NilError(t, err)
 
 		recreatedFS, err := newLayeredRequestFileSystem(&RequestFileSystem{
-			Kind:	KindLayer,
+			Kind: KindLayer,
 			Files: map[string]string{
 				"/link/recreated.ts": "recreated",
 			},
@@ -1600,7 +1600,7 @@ func TestRequestFileSystem(t *testing.T) {
 		t.Parallel()
 		host := vfstest.FromMap(map[string]string{}, tspath.CaseSensitive)
 		base, err := newRequestFileSystem(&RequestFileSystem{
-			Kind:	KindFull,
+			Kind: KindFull,
 			Files: map[string]string{
 				"/target/dir/existing.ts": "existing",
 			},
@@ -1611,13 +1611,13 @@ func TestRequestFileSystem(t *testing.T) {
 		assert.NilError(t, err)
 
 		removed, err := newLayeredRequestFileSystem(&RequestFileSystem{
-			Kind:		KindLayer,
-			RemovedPaths:	[]string{"/link/dir"},
+			Kind:         KindLayer,
+			RemovedPaths: []string{"/link/dir"},
 		}, base, "/")
 		assert.NilError(t, err)
 
 		recreated, err := newLayeredRequestFileSystem(&RequestFileSystem{
-			Kind:	KindLayer,
+			Kind: KindLayer,
 			Files: map[string]string{
 				"/link/dir/recreated.ts": "recreated",
 			},
@@ -1635,7 +1635,7 @@ func TestRequestFileSystem(t *testing.T) {
 		t.Parallel()
 		host := vfstest.FromMap(map[string]string{}, tspath.CaseSensitive)
 		base, err := newRequestFileSystem(&RequestFileSystem{
-			Kind:	KindFull,
+			Kind: KindFull,
 			Files: map[string]string{
 				"/target/item/child.ts": "child",
 			},
@@ -1646,7 +1646,7 @@ func TestRequestFileSystem(t *testing.T) {
 		assert.NilError(t, err)
 
 		layered, err := newLayeredRequestFileSystem(&RequestFileSystem{
-			Kind:	KindLayer,
+			Kind: KindLayer,
 			Files: map[string]string{
 				"/target/item": "file",
 			},
@@ -1662,13 +1662,13 @@ func TestRequestFileSystem(t *testing.T) {
 	t.Run("cache tombstones block host hits", func(t *testing.T) {
 		t.Parallel()
 		base := &trackingvfs.FS{Inner: vfstest.FromMap(map[string]string{
-			"/remove.ts":		"host",
-			"/removed-dir/gone.ts":	"host",
+			"/remove.ts":           "host",
+			"/removed-dir/gone.ts": "host",
 		}, tspath.CaseSensitive)}
 		fileSystem, err := newRequestFileSystem(&RequestFileSystem{
-			Kind:		KindLayer,
-			Files:		map[string]string{},
-			RemovedPaths:	[]string{"/remove.ts", "/removed-dir"},
+			Kind:         KindLayer,
+			Files:        map[string]string{},
+			RemovedPaths: []string{"/remove.ts", "/removed-dir"},
 		}, base, "/")
 		assert.NilError(t, err)
 		for seen := range base.SeenFiles.Keys() {
@@ -1684,31 +1684,31 @@ func TestRequestFileSystem(t *testing.T) {
 	t.Run("compacted filesystem layers retain host fallback", func(t *testing.T) {
 		t.Parallel()
 		host := vfstest.FromMap(map[string]string{
-			"/host.ts":			"host",
-			"/removed.ts":			"host removed",
-			"/sealed/host.ts":		"hidden from listing",
-			"/open/host.ts":		"host listing",
-			"/open/layer-listed.ts":	"host listed",
+			"/host.ts":              "host",
+			"/removed.ts":           "host removed",
+			"/sealed/host.ts":       "hidden from listing",
+			"/open/host.ts":         "host listing",
+			"/open/layer-listed.ts": "host listed",
 		}, tspath.CaseSensitive)
 
 		baseFS, err := newRequestFileSystem(&RequestFileSystem{
-			Kind:	KindLayer,
+			Kind: KindLayer,
 			Files: map[string]string{
-				"/inherited.ts":	"inherited",
-				"/sealed/inherited.ts":	"sealed inherited",
+				"/inherited.ts":        "inherited",
+				"/sealed/inherited.ts": "sealed inherited",
 			},
 			Directories: map[string]RequestDirectoryEntries{
 				"/sealed": {Files: []string{"inherited.ts"}, Directories: []string{}},
 			},
-			RemovedPaths:	[]string{"/removed.ts"},
+			RemovedPaths: []string{"/removed.ts"},
 		}, host, "/")
 		assert.NilError(t, err)
 
 		layeredFS, err := newLayeredRequestFileSystem(&RequestFileSystem{
-			Kind:	KindLayer,
+			Kind: KindLayer,
 			Files: map[string]string{
-				"/added.ts":		"added",
-				"/sealed/added.ts":	"sealed added",
+				"/added.ts":        "added",
+				"/sealed/added.ts": "sealed added",
 			},
 			Directories: map[string]RequestDirectoryEntries{
 				"/open": {Files: []string{"layer-listed.ts"}, Directories: []string{}},
@@ -1720,9 +1720,9 @@ func TestRequestFileSystem(t *testing.T) {
 		assert.Equal(t, layered.kind, KindLayer)
 
 		for path, expected := range map[string]string{
-			"/host.ts":		"host",
-			"/inherited.ts":	"inherited",
-			"/added.ts":		"added",
+			"/host.ts":      "host",
+			"/inherited.ts": "inherited",
+			"/added.ts":     "added",
 		} {
 			contents, ok := layered.ReadFile(tspath.RootedFilePathFromAbsolute(path))
 			assert.Assert(t, ok, path)
@@ -1741,7 +1741,7 @@ func TestRequestFileSystem(t *testing.T) {
 		}, tspath.CaseSensitive)
 
 		baseFS, err := newRequestFileSystem(&RequestFileSystem{
-			Kind:	KindFull,
+			Kind: KindFull,
 			Files: map[string]string{
 				"/target/inherited.ts": "inherited",
 			},
@@ -1755,7 +1755,7 @@ func TestRequestFileSystem(t *testing.T) {
 		assert.NilError(t, err)
 
 		layeredFS, err := newLayeredRequestFileSystem(&RequestFileSystem{
-			Kind:	KindLayer,
+			Kind: KindLayer,
 			Files: map[string]string{
 				"/target/added.ts": "added",
 			},
@@ -1766,8 +1766,8 @@ func TestRequestFileSystem(t *testing.T) {
 		assert.Assert(t, layered.baseFileSystem() == host)
 
 		for path, expected := range map[string]string{
-			"/link/inherited.ts":	"inherited",
-			"/link/added.ts":	"added",
+			"/link/inherited.ts": "inherited",
+			"/link/added.ts":     "added",
 		} {
 			contents, ok := layered.ReadFile(tspath.RootedFilePathFromAbsolute(path))
 			assert.Assert(t, ok, path)
@@ -1780,11 +1780,11 @@ func TestRequestFileSystem(t *testing.T) {
 	t.Run("memory routes explicit host symlinks to the host only through the link", func(t *testing.T) {
 		t.Parallel()
 		base := &trackingvfs.FS{Inner: vfstest.FromMap(map[string]string{
-			"/host/node_modules/pkg/index.d.ts":	"export declare const hostValue: string;",
-			"/host/outside.ts":			"outside",
+			"/host/node_modules/pkg/index.d.ts": "export declare const hostValue: string;",
+			"/host/outside.ts":                  "outside",
 		}, tspath.CaseSensitive)}
 		fileSystem, err := newRequestFileSystem(&RequestFileSystem{
-			Kind:	KindFull,
+			Kind: KindFull,
 			Files: map[string]string{
 				"/project/index.ts": `import { hostValue } from "pkg";`,
 			},
@@ -1816,7 +1816,7 @@ func TestRequestFileSystem(t *testing.T) {
 			"/host/pkg/index.d.ts": "host",
 		}, tspath.CaseSensitive)}
 		base, err := newRequestFileSystem(&RequestFileSystem{
-			Kind:	KindFull,
+			Kind: KindFull,
 			Files: map[string]string{
 				"/memory.ts": "memory",
 			},
@@ -1824,8 +1824,8 @@ func TestRequestFileSystem(t *testing.T) {
 		assert.NilError(t, err)
 
 		layered, err := newLayeredRequestFileSystem(&RequestFileSystem{
-			Kind:	KindLayer,
-			Files:	map[string]string{},
+			Kind:  KindLayer,
+			Files: map[string]string{},
 			Symlinks: map[string]RequestSymlink{
 				"/project/pkg": {Target: "/host/pkg", Host: true},
 			},
@@ -1848,13 +1848,13 @@ func TestRequestFileSystem(t *testing.T) {
 	t.Run("inherited host symlinks bypass newer cache entries at the target", func(t *testing.T) {
 		t.Parallel()
 		host := vfstest.FromMap(map[string]string{
-			"/host/pkg/host.ts":	"host",
-			"/host/pkg/removed.ts":	"removed",
+			"/host/pkg/host.ts":    "host",
+			"/host/pkg/removed.ts": "removed",
 		}, tspath.CaseSensitive)
 
 		base, err := newRequestFileSystem(&RequestFileSystem{
-			Kind:	KindFull,
-			Files:	map[string]string{},
+			Kind:  KindFull,
+			Files: map[string]string{},
 			Symlinks: map[string]RequestSymlink{
 				"/link": {Target: "/host/pkg", Host: true},
 			},
@@ -1862,11 +1862,11 @@ func TestRequestFileSystem(t *testing.T) {
 		assert.NilError(t, err)
 
 		layered, err := newLayeredRequestFileSystem(&RequestFileSystem{
-			Kind:		KindLayer,
-			RemovedPaths:	[]string{"/link/removed.ts"},
+			Kind:         KindLayer,
+			RemovedPaths: []string{"/link/removed.ts"},
 			Files: map[string]string{
-				"/host/pkg/host.ts":		"cache",
-				"/host/pkg/cache-only.ts":	"cache only",
+				"/host/pkg/host.ts":       "cache",
+				"/host/pkg/cache-only.ts": "cache only",
 			},
 		}, base, "/")
 		assert.NilError(t, err)
@@ -1885,30 +1885,30 @@ func TestRequestFileSystem(t *testing.T) {
 		base := vfstest.FromMap(map[string]string{}, tspath.CaseInsensitive)
 
 		_, err := newRequestFileSystem(&RequestFileSystem{
-			Kind:	KindFull,
+			Kind: KindFull,
 			Files: map[string]string{
-				`C:\Repo\file.ts`:	"first",
-				`c:/repo/file.ts`:	"second",
+				`C:\Repo\file.ts`: "first",
+				`c:/repo/file.ts`: "second",
 			},
 		}, base, `C:\Workspace`)
 		assert.ErrorContains(t, err, "duplicate request filesystem file path")
 
 		_, err = newRequestFileSystem(&RequestFileSystem{
-			Kind:	KindFull,
-			Files:	map[string]string{},
+			Kind:  KindFull,
+			Files: map[string]string{},
 			Directories: map[string]RequestDirectoryEntries{
-				`C:\Repo`:	{},
-				`c:/repo/.`:	{},
+				`C:\Repo`:   {},
+				`c:/repo/.`: {},
 			},
 		}, base, `C:\Workspace`)
 		assert.ErrorContains(t, err, "duplicate request filesystem directory path")
 
 		_, err = newRequestFileSystem(&RequestFileSystem{
-			Kind:	KindFull,
-			Files:	map[string]string{},
+			Kind:  KindFull,
+			Files: map[string]string{},
 			Symlinks: map[string]RequestSymlink{
-				`C:\Repo\link`:	{Target: `C:\Target`},
-				`c:/repo/link`:	{Target: `C:\Other`},
+				`C:\Repo\link`: {Target: `C:\Target`},
+				`c:/repo/link`: {Target: `C:\Other`},
 			},
 		}, base, `C:\Workspace`)
 		assert.ErrorContains(t, err, "duplicate request filesystem symlink path")
@@ -1920,11 +1920,11 @@ func TestRequestFileSystem(t *testing.T) {
 			"/host.ts": "host",
 		}, tspath.CaseSensitive)}
 		fileSystem, err := newRequestFileSystem(&RequestFileSystem{
-			Kind:	KindFull,
-			Files:	map[string]string{},
+			Kind:  KindFull,
+			Files: map[string]string{},
 			Symlinks: map[string]RequestSymlink{
-				"/a":	{Target: "/b"},
-				"/b":	{Target: "/a"},
+				"/a": {Target: "/b"},
+				"/b": {Target: "/a"},
 			},
 		}, base, "/")
 		assert.NilError(t, err)
@@ -1940,7 +1940,7 @@ func TestRequestFileSystem(t *testing.T) {
 		t.Parallel()
 		base := &trackingvfs.FS{Inner: vfstest.FromMap(map[string]string{}, tspath.CaseSensitive)}
 		fileSystem, err := newRequestFileSystem(&RequestFileSystem{
-			Kind:	KindFull,
+			Kind: KindFull,
 			Files: map[string]string{
 				"/packages/pkg/index.d.ts": "export declare const value: number;",
 			},
@@ -1961,10 +1961,10 @@ func TestRequestFileSystem(t *testing.T) {
 		t.Parallel()
 		base := &trackingvfs.FS{Inner: vfstest.FromMap(map[string]string{}, tspath.CaseSensitive)}
 		fileSystem, err := newRequestFileSystem(&RequestFileSystem{
-			Kind:	KindFull,
+			Kind: KindFull,
 			Files: map[string]string{
-				"vscode-remote://ssh-remote+host/workspace/src/index.ts":	"index",
-				"vscode-remote://ssh-remote+host/workspace/packages/pkg/a.ts":	"package",
+				"vscode-remote://ssh-remote+host/workspace/src/index.ts":      "index",
+				"vscode-remote://ssh-remote+host/workspace/packages/pkg/a.ts": "package",
 			},
 			Symlinks: map[string]RequestSymlink{
 				"vscode-remote://ssh-remote+host/workspace/src/pkg": {Target: "../packages/pkg"},
@@ -2011,7 +2011,7 @@ func TestRequestFileSystem(t *testing.T) {
 			"C:/Host/outside.ts": "outside",
 		}, tspath.CaseInsensitive)}
 		fileSystem, err := newRequestFileSystem(&RequestFileSystem{
-			Kind:	KindFull,
+			Kind: KindFull,
 			Files: map[string]string{
 				`C:\Repo\Packages\Pkg\Index.d.ts`: "export declare const windowsValue: number;",
 			},
@@ -2019,8 +2019,8 @@ func TestRequestFileSystem(t *testing.T) {
 				`C:\Repo\Project\node_modules`: {Files: []string{}, Directories: []string{"pkg"}},
 			},
 			Symlinks: map[string]RequestSymlink{
-				`C:\Repo\Project\node_modules\PKG`:	{Target: `..\..\Packages\Pkg`},
-				`C:\Repo\Project\Current.d.ts`:		{Target: `..\Packages\Pkg\Index.d.ts`},
+				`C:\Repo\Project\node_modules\PKG`: {Target: `..\..\Packages\Pkg`},
+				`C:\Repo\Project\Current.d.ts`:     {Target: `..\Packages\Pkg\Index.d.ts`},
 			},
 		}, base, `C:\Workspace`)
 		assert.NilError(t, err)
@@ -2051,7 +2051,7 @@ func TestRequestFileSystem(t *testing.T) {
 		t.Parallel()
 		base := &trackingvfs.FS{Inner: vfstest.FromMap(map[string]string{}, tspath.CaseInsensitive)}
 		fileSystem, err := newRequestFileSystem(&RequestFileSystem{
-			Kind:	KindFull,
+			Kind: KindFull,
 			Files: map[string]string{
 				"C:/Repo/target.ts": "target",
 			},
@@ -2073,7 +2073,7 @@ func TestRequestFileSystem(t *testing.T) {
 		}, tspath.CaseSensitive)
 
 		memory, err := newRequestFileSystem(&RequestFileSystem{
-			Kind:	KindFull,
+			Kind: KindFull,
 			Files: map[string]string{
 				"/src/a.ts": "a",
 			},
@@ -2087,8 +2087,8 @@ func TestRequestFileSystem(t *testing.T) {
 		assert.Equal(t, contents, "a")
 
 		cache, err := newLayeredRequestFileSystem(&RequestFileSystem{
-			Kind:	KindLayer,
-			Files:	map[string]string{},
+			Kind:  KindLayer,
+			Files: map[string]string{},
 		}, memory, "/")
 		assert.NilError(t, err)
 		assert.Equal(t, cache.kind, KindFull)
@@ -2099,13 +2099,13 @@ func TestRequestFileSystem(t *testing.T) {
 		t.Parallel()
 		host := vfstest.FromMap(map[string]string{}, tspath.CaseSensitive)
 		base, err := newRequestFileSystem(&RequestFileSystem{
-			Kind:	KindLayer,
-			Files:	map[string]string{},
+			Kind:  KindLayer,
+			Files: map[string]string{},
 		}, host, "/")
 		assert.NilError(t, err)
 		cache, err := newLayeredRequestFileSystem(&RequestFileSystem{
-			Kind:	KindLayer,
-			Files:	map[string]string{},
+			Kind:  KindLayer,
+			Files: map[string]string{},
 		}, base, "/")
 		assert.NilError(t, err)
 		assert.Equal(t, cache.kind, KindLayer)
@@ -2121,19 +2121,19 @@ func TestRequestFileSystem(t *testing.T) {
 	t.Run("cache mutations follow inherited request symlinks", func(t *testing.T) {
 		t.Parallel()
 		host := vfstest.FromMap(map[string]string{
-			"/target/write.ts":	"target",
-			"/target/append.ts":	"target",
-			"/target/remove.ts":	"target",
-			"/target/times.ts":	"target",
-			"/link/write.ts":	"alias",
-			"/link/append.ts":	"alias",
-			"/link/remove.ts":	"alias",
-			"/link/times.ts":	"alias",
+			"/target/write.ts":  "target",
+			"/target/append.ts": "target",
+			"/target/remove.ts": "target",
+			"/target/times.ts":  "target",
+			"/link/write.ts":    "alias",
+			"/link/append.ts":   "alias",
+			"/link/remove.ts":   "alias",
+			"/link/times.ts":    "alias",
 		}, tspath.CaseSensitive)
 
 		base, err := newRequestFileSystem(&RequestFileSystem{
-			Kind:	KindLayer,
-			Files:	map[string]string{},
+			Kind:  KindLayer,
+			Files: map[string]string{},
 			Symlinks: map[string]RequestSymlink{
 				"/link": {Target: "/target"},
 			},
@@ -2166,20 +2166,20 @@ func TestRequestFileSystem(t *testing.T) {
 			"C:/Host/node_modules/host-pkg/index.d.ts": "export declare const hostValue: boolean;",
 		}, tspath.CaseInsensitive)}
 		fileSystem, err := newRequestFileSystem(&RequestFileSystem{
-			Kind:	KindFull,
+			Kind: KindFull,
 			Files: map[string]string{
-				`C:\Repo\Packages\windows-pkg\index.d.ts`:	"export declare const windowsValue: number;",
-				"/repo/packages/posix-pkg/index.d.ts":		"export declare const posixValue: string;",
+				`C:\Repo\Packages\windows-pkg\index.d.ts`: "export declare const windowsValue: number;",
+				"/repo/packages/posix-pkg/index.d.ts":     "export declare const posixValue: string;",
 			},
 			Symlinks: map[string]RequestSymlink{
 				// Cross between drive-letter and POSIX roots in both directions.
-				`C:\Repo\Project\node_modules\posix-pkg`:	{Target: "/repo/packages/posix-pkg"},
-				"/repo/project/node_modules/windows-pkg":	{Target: `C:\Repo\Packages\windows-pkg`},
+				`C:\Repo\Project\node_modules\posix-pkg`: {Target: "/repo/packages/posix-pkg"},
+				"/repo/project/node_modules/windows-pkg": {Target: `C:\Repo\Packages\windows-pkg`},
 				// Windows symlink targets read from disk may be relative to the link's directory.
-				`C:\Repo\Project\windows-pkg.d.ts`:	{Target: `..\Packages\windows-pkg\index.d.ts`},
+				`C:\Repo\Project\windows-pkg.d.ts`: {Target: `..\Packages\windows-pkg\index.d.ts`},
 				`C:\Repo\Project\node_modules\host-pkg`: {
-					Target:	`..\..\..\Host\node_modules\host-pkg`,
-					Host:	true,
+					Target: `..\..\..\Host\node_modules\host-pkg`,
+					Host:   true,
 				},
 			},
 		}, base, `C:\Workspace`)

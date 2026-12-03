@@ -13,9 +13,9 @@ import (
 // https://microsoft.github.io/language-server-protocol/specifications/base/0.9/specification/
 
 var (
-	ErrInvalidHeader	= errors.New("jsonrpc: invalid header")
-	ErrInvalidContentLength	= errors.New("jsonrpc: invalid content length")
-	ErrNoContentLength	= errors.New("jsonrpc: no content length")
+	ErrInvalidHeader        = errors.New("jsonrpc: invalid header")
+	ErrInvalidContentLength = errors.New("jsonrpc: invalid content length")
+	ErrNoContentLength      = errors.New("jsonrpc: no content length")
 )
 
 // Reader reads JSON-RPC messages with Content-Length framing.

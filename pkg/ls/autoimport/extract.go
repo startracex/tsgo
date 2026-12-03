@@ -14,26 +14,26 @@ import (
 )
 
 type symbolExtractor struct {
-	packageName	string
-	stats		*extractorStats
+	packageName string
+	stats       *extractorStats
 
-	localNameResolver	*binder.NameResolver
-	checker			*checker.Checker
-	caseSensitivity		tspath.CaseSensitivity
+	localNameResolver *binder.NameResolver
+	checker           *checker.Checker
+	caseSensitivity   tspath.CaseSensitivity
 	// realpath, if set, is used to resolve symlinks for ModuleID generation.
 	// This ensures that symlinked packages use their realpath as ModuleID,
 	// deduplicating exports from files that appear via multiple symlink paths.
-	realpath	func(fileName tspath.RootedFilePath) tspath.RootedFilePath
+	realpath func(fileName tspath.RootedFilePath) tspath.RootedFilePath
 }
 
 type exportExtractor struct {
 	*symbolExtractor
-	moduleResolver	module.Resolver
+	moduleResolver module.Resolver
 }
 
 type extractorStats struct {
-	exports		atomic.Int32
-	usedChecker	atomic.Int32
+	exports     atomic.Int32
+	usedChecker atomic.Int32
 }
 
 func (e *exportExtractor) Stats() *extractorStats {
@@ -41,8 +41,8 @@ func (e *exportExtractor) Stats() *extractorStats {
 }
 
 type checkerLease struct {
-	used	bool
-	checker	*checker.Checker
+	used    bool
+	checker *checker.Checker
 }
 
 func (l *checkerLease) GetChecker() *checker.Checker {
@@ -59,21 +59,21 @@ func (l *checkerLease) TryChecker() *checker.Checker {
 
 func newSymbolExtractor(packageName string, checker *checker.Checker, caseSensitivity tspath.CaseSensitivity, realpath func(tspath.RootedFilePath) tspath.RootedFilePath) *symbolExtractor {
 	return &symbolExtractor{
-		packageName:	packageName,
-		checker:	checker,
+		packageName: packageName,
+		checker:     checker,
 		localNameResolver: &binder.NameResolver{
 			CompilerOptions: core.EmptyCompilerOptions,
 		},
-		stats:			&extractorStats{},
-		caseSensitivity:	caseSensitivity,
-		realpath:		realpath,
+		stats:           &extractorStats{},
+		caseSensitivity: caseSensitivity,
+		realpath:        realpath,
 	}
 }
 
 func (b *registryBuilder) newExportExtractor(packageName string, checker *checker.Checker, moduleResolver module.Resolver, realpath func(tspath.RootedFilePath) tspath.RootedFilePath) *exportExtractor {
 	return &exportExtractor{
-		symbolExtractor:	newSymbolExtractor(packageName, checker, b.base.caseSensitivity, realpath),
-		moduleResolver:		moduleResolver,
+		symbolExtractor: newSymbolExtractor(packageName, checker, b.base.caseSensitivity, realpath),
+		moduleResolver:  moduleResolver,
 	}
 }
 
@@ -208,8 +208,8 @@ func (e *symbolExtractor) extractFromSymbol(name string, symbol *ast.Symbol, mod
 				if parent != nil && parent.IsExternalModule() {
 					if targetModuleID, ok := e.getModuleIDForSymbol(parent); ok {
 						export.Target = ExportID{
-							ExportName:	reexportedSymbol.Name(),
-							ModuleID:	targetModuleID,
+							ExportName: reexportedSymbol.Name(),
+							ModuleID:   targetModuleID,
 						}
 					}
 				}
@@ -269,13 +269,13 @@ func (e *symbolExtractor) createExport(symbol *ast.Symbol, moduleID ModuleID, mo
 	}
 
 	export := &Export{
-		ExportName:	symbol.Name(),
-		ModuleID:	moduleID,
-		ModuleFileName:	moduleFileName,
-		Syntax:		syntax,
-		Flags:		symbol.CombinedLocalAndExportSymbolFlags(),
-		Path:		file.PathKey(),
-		PackageName:	e.packageName,
+		ExportName:     symbol.Name(),
+		ModuleID:       moduleID,
+		ModuleFileName: moduleFileName,
+		Syntax:         syntax,
+		Flags:          symbol.CombinedLocalAndExportSymbolFlags(),
+		Path:           file.PathKey(),
+		PackageName:    e.packageName,
 	}
 
 	if syntax == ExportSyntaxUMD {
@@ -321,8 +321,8 @@ func (e *symbolExtractor) createExport(symbol *ast.Symbol, moduleID ModuleID, mo
 				}
 			}
 			export.Target = ExportID{
-				ExportName:	targetSymbol.Name(),
-				ModuleID:	targetModuleID,
+				ExportName: targetSymbol.Name(),
+				ModuleID:   targetModuleID,
 			}
 		}
 	} else {

@@ -392,9 +392,9 @@ func visitEachChildAndJSDoc(node *ast.Node, sourceFile *ast.SourceFile, visitor 
 }
 
 const (
-	comparisonLessThan	= -1
-	comparisonEqualTo	= 0
-	comparisonGreaterThan	= 1
+	comparisonLessThan    = -1
+	comparisonEqualTo     = 0
+	comparisonGreaterThan = 1
 )
 
 // Finds the leftmost token satisfying `position < token.End()`.
@@ -420,7 +420,7 @@ func FindPrecedingTokenEx(sourceFile *ast.SourceFile, position int, startNode *a
 			if node == nil || node.Flags&ast.NodeFlagsReparsed != 0 {
 				return node
 			}
-			if foundChild != nil {	// We cannot abort visiting children, so once the desired child is found, we do nothing.
+			if foundChild != nil { // We cannot abort visiting children, so once the desired child is found, we do nothing.
 				return node
 			}
 			if position < node.End() && (prevChild == nil || prevChild.End() <= position) {
@@ -475,7 +475,7 @@ func FindPrecedingTokenEx(sourceFile *ast.SourceFile, position int, startNode *a
 			// we need to find the last token in a previous child node or child tokens.
 			// 2) `position` is within the same span: we recurse on `child`.
 			start := GetStartOfNode(foundChild, sourceFile, !excludeJSDoc /*includeJSDoc*/)
-			lookInPreviousChild := start >= position ||	// cursor in the leading trivia or preceding tokens
+			lookInPreviousChild := start >= position || // cursor in the leading trivia or preceding tokens
 				!isValidPrecedingNode(foundChild, sourceFile)
 			if lookInPreviousChild {
 				if position >= foundChild.Pos() {
@@ -496,7 +496,7 @@ func FindPrecedingTokenEx(sourceFile *ast.SourceFile, position int, startNode *a
 						}
 					}
 					return findRightmostValidToken(foundChild.Pos(), sourceFile, n, -1 /*position*/, excludeJSDoc)
-				} else {	// Answer is in tokens between two visited children.
+				} else { // Answer is in tokens between two visited children.
 					return findRightmostValidToken(foundChild.Pos(), sourceFile, n, position, excludeJSDoc)
 				}
 			} else {
@@ -556,7 +556,7 @@ func findRightmostValidToken(endPos int, sourceFile *ast.SourceFile, containingN
 		}
 
 		var rightmostValidNode *ast.Node
-		rightmostVisitedNodes := make([]*ast.Node, 0, 1)	// Nodes after the last valid node.
+		rightmostVisitedNodes := make([]*ast.Node, 0, 1) // Nodes after the last valid node.
 		hasChildren := false
 		shouldVisitNode := func(node *ast.Node) bool {
 			// Node is synthetic or out of the desired range: don't visit it.
@@ -615,7 +615,7 @@ func findRightmostValidToken(endPos int, sourceFile *ast.SourceFile, containingN
 		// 3. The current node is a childless, token-less node. The answer is the current node.
 
 		// Case 2: Look at unvisited trailing tokens that occur in between the rightmost visited nodes.
-		if !shouldSkipChild(n) {	// JSDoc nodes don't include trivia tokens as children.
+		if !shouldSkipChild(n) { // JSDoc nodes don't include trivia tokens as children.
 			var startPos int
 			if rightmostValidNode != nil {
 				startPos = rightmostValidNode.End()
@@ -778,9 +778,9 @@ func getNodeVisitor(
 	}
 
 	return ast.NewNodeVisitor(core.Identity, nil, ast.NodeVisitorHooks{
-		VisitNode:	wrappedVisitNode,
-		VisitToken:	wrappedVisitNode,
-		VisitNodes:	wrappedVisitNodes,
+		VisitNode:  wrappedVisitNode,
+		VisitToken: wrappedVisitNode,
+		VisitNodes: wrappedVisitNodes,
 		VisitModifiers: func(modifiers *ast.ModifierList, visitor *ast.NodeVisitor) *ast.ModifierList {
 			if modifiers != nil {
 				wrappedVisitNodes(&modifiers.NodeList, visitor)

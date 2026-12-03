@@ -11,9 +11,9 @@ import (
 )
 
 type compilerHost struct {
-	host			*host
-	trace			func(msg *diagnostics.Message, args ...any)
-	contentMapperProject	contentmapper.Project
+	host                 *host
+	trace                func(msg *diagnostics.Message, args ...any)
+	contentMapperProject contentmapper.Project
 }
 
 var _ compiler.CompilerHost = (*compilerHost)(nil)

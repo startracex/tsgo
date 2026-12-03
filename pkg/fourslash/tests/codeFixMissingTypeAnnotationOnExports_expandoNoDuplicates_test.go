@@ -26,7 +26,7 @@ foo.blah = 123;`
 	})
 
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Annotate types of properties expando function in a namespace",
+		Description: "Annotate types of properties expando function in a namespace",
 		NewFileContent: `export function foo(): void {
 }
 export declare namespace foo {

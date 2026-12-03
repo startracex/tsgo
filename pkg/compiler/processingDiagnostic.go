@@ -15,14 +15,14 @@ import (
 type processingDiagnosticKind int
 
 const (
-	processingDiagnosticKindUnknownReference	processingDiagnosticKind	= iota
+	processingDiagnosticKindUnknownReference processingDiagnosticKind = iota
 	processingDiagnosticKindExplainingFileInclude
 )
 
 type processingDiagnostic struct {
-	kind		processingDiagnosticKind
-	reason		*FileIncludeReason
-	explanation	*includeExplainingDiagnostic
+	kind        processingDiagnosticKind
+	reason      *FileIncludeReason
+	explanation *includeExplainingDiagnostic
 }
 
 func (d *processingDiagnostic) asFileIncludeReason() *FileIncludeReason {
@@ -30,10 +30,10 @@ func (d *processingDiagnostic) asFileIncludeReason() *FileIncludeReason {
 }
 
 type includeExplainingDiagnostic struct {
-	file			tspath.PathKey
-	diagnosticReason	*FileIncludeReason
-	message			*diagnostics.Message
-	args			[]string
+	file             tspath.PathKey
+	diagnosticReason *FileIncludeReason
+	message          *diagnostics.Message
+	args             []string
 }
 
 func (d *processingDiagnostic) asIncludeExplainingDiagnostic() *includeExplainingDiagnostic {

@@ -27,8 +27,8 @@ func GetSingleLineStringWriter() (EmitTextWriter, func()) {
 }
 
 type singleLineStringWriter struct {
-	builder		strings.Builder
-	lastWritten	string
+	builder     strings.Builder
+	lastWritten string
 }
 
 func (w *singleLineStringWriter) Clear() {

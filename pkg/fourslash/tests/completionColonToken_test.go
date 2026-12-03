@@ -27,10 +27,10 @@ function c(enum: /*c*/) {}
 
 	for _, marker := range f.Ranges() {
 		f.VerifyCompletions(t, marker, &fourslash.CompletionsExpectedList{
-			IsIncomplete:	false,
+			IsIncomplete: false,
 			ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-				CommitCharacters:	&DefaultCommitCharacters,
-				EditRange:		Ignored,
+				CommitCharacters: &DefaultCommitCharacters,
+				EditRange:        Ignored,
 			},
 			Items: &fourslash.CompletionsExpectedItems{
 				Includes: CompletionGlobals,

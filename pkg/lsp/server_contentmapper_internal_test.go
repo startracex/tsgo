@@ -11,13 +11,13 @@ import (
 	"gotest.tools/v3/assert"
 )
 
-func stringSlice(values ...string) *[]string	{ return &values }
+func stringSlice(values ...string) *[]string { return &values }
 
 func TestContentMapperDocumentPattern(t *testing.T) {
 	t.Parallel()
 	for _, test := range []struct {
-		base			tspath.RootedDirectoryPath
-		baseURI, pattern	string
+		base             tspath.RootedDirectoryPath
+		baseURI, pattern string
 	}{
 		{"/project/local", "file:///project/local", "**/*.toml"},
 		{"c:/shared/src", "file:///c%3A/shared/src", "**/*.toml"},
@@ -62,24 +62,24 @@ func TestParseContentMapperContributions(t *testing.T) {
 	options := map[string]any{"mode": "embedded"}
 	contributions, err := parseContentMapperContributions([]*lsproto.ContentMapperContribution{
 		{
-			ContributorId:	"publisher.extension",
-			Extensions:	stringSlice(".vue"),
+			ContributorId: "publisher.extension",
+			Extensions:    stringSlice(".vue"),
 			InferredProjectContribution: &lsproto.InferredProjectContentMapperContribution{
-				Options:	&options,
+				Options: &options,
 				Manifest: &lsproto.ContentMapperManifest{
-					Name:			"Vue mapper",
-					Version:		&version,
-					Exec:			[]string{"node", "mapper.js"},
-					Cwd:			&cwd,
-					CompilerOptions:	&compilerOptions,
-					Extensions:		stringSlice(".toml"),
-					OutputExtensions:	&outputExtensions,
+					Name:             "Vue mapper",
+					Version:          &version,
+					Exec:             []string{"node", "mapper.js"},
+					Cwd:              &cwd,
+					CompilerOptions:  &compilerOptions,
+					Extensions:       stringSlice(".toml"),
+					OutputExtensions: &outputExtensions,
 				},
 			},
 		},
 		{
-			ContributorId:	"publisher.extension",
-			Extensions:	stringSlice(".svelte"),
+			ContributorId: "publisher.extension",
+			Extensions:    stringSlice(".svelte"),
 		},
 	})
 	assert.NilError(t, err)
@@ -123,8 +123,8 @@ func TestParseContentMapperContributionsUsesCaseInsensitiveExtensions(t *testing
 	assert.ErrorContains(t, err, `both claim extension ".VUE"`)
 
 	_, err = parseContentMapperContributions([]*lsproto.ContentMapperContribution{{
-		ContributorId:	"built-in",
-		Extensions:	stringSlice(".TS"),
+		ContributorId: "built-in",
+		Extensions:    stringSlice(".TS"),
 	}})
 	assert.ErrorContains(t, err, `invalid extension ".TS"`)
 }
@@ -132,8 +132,8 @@ func TestParseContentMapperContributionsUsesCaseInsensitiveExtensions(t *testing
 func TestParseContentMapperContributionsDefaultsOptionsToObject(t *testing.T) {
 	t.Parallel()
 	contributions, err := parseContentMapperContributions([]*lsproto.ContentMapperContribution{{
-		ContributorId:	"publisher.extension",
-		Extensions:	stringSlice(".vue"),
+		ContributorId: "publisher.extension",
+		Extensions:    stringSlice(".vue"),
 		InferredProjectContribution: &lsproto.InferredProjectContentMapperContribution{
 			Manifest: &lsproto.ContentMapperManifest{Name: "mapper", Exec: []string{"mapper"}},
 		},
@@ -145,10 +145,10 @@ func TestParseContentMapperContributionsDefaultsOptionsToObject(t *testing.T) {
 func TestParseContentMapperContributionsUsesManifestExtensions(t *testing.T) {
 	t.Parallel()
 	contributions, err := parseContentMapperContributions([]*lsproto.ContentMapperContribution{{
-		ContributorId:	"mapper",
+		ContributorId: "mapper",
 		InferredProjectContribution: &lsproto.InferredProjectContentMapperContribution{
 			Manifest: &lsproto.ContentMapperManifest{
-				Name:	"mapper", Exec: []string{"mapper"}, Extensions: stringSlice(".toml"),
+				Name: "mapper", Exec: []string{"mapper"}, Extensions: stringSlice(".toml"),
 			},
 		},
 	}})
@@ -162,8 +162,8 @@ func TestParseContentMapperContributionsCompoundExtensions(t *testing.T) {
 	t.Parallel()
 	for _, extension := range []string{".y.z", ".component.tsx.vue"} {
 		contributions, err := parseContentMapperContributions([]*lsproto.ContentMapperContribution{{
-			ContributorId:	"mapper",
-			Extensions:	stringSlice(extension),
+			ContributorId: "mapper",
+			Extensions:    stringSlice(extension),
 			InferredProjectContribution: &lsproto.InferredProjectContentMapperContribution{
 				Manifest: &lsproto.ContentMapperManifest{Name: "mapper", Exec: []string{"mapper"}},
 			},
@@ -174,7 +174,7 @@ func TestParseContentMapperContributionsCompoundExtensions(t *testing.T) {
 	for _, nativeExtension := range core.Flatten(tspath.AllSupportedExtensionsWithJson) {
 		for _, extension := range []string{".component" + nativeExtension, ".component" + strings.ToUpper(nativeExtension)} {
 			_, err := parseContentMapperContributions([]*lsproto.ContentMapperContribution{{
-				ContributorId:	"mapper", Extensions: stringSlice(extension),
+				ContributorId: "mapper", Extensions: stringSlice(extension),
 			}})
 			assert.ErrorContains(t, err, "invalid extension")
 		}
@@ -186,12 +186,12 @@ func TestParseContentMapperContributionsRejectsInvalidOutputExtensions(t *testin
 	for _, compilerOptions := range []*[]string{nil, new([]string{}), new([]string{"strict"})} {
 		outputExtensions := map[string]string{".vue": "js"}
 		_, err := parseContentMapperContributions([]*lsproto.ContentMapperContribution{{
-			ContributorId:	"publisher.extension",
-			Extensions:	stringSlice(".vue"),
+			ContributorId: "publisher.extension",
+			Extensions:    stringSlice(".vue"),
 			InferredProjectContribution: &lsproto.InferredProjectContentMapperContribution{
 				Manifest: &lsproto.ContentMapperManifest{
-					Name:	"mapper", Exec: []string{"mapper"},
-					CompilerOptions:	compilerOptions, OutputExtensions: &outputExtensions,
+					Name: "mapper", Exec: []string{"mapper"},
+					CompilerOptions: compilerOptions, OutputExtensions: &outputExtensions,
 				},
 			},
 		}})
@@ -203,12 +203,12 @@ func TestParseContentMapperContributionsRejectsExtensionPaths(t *testing.T) {
 	t.Parallel()
 	for _, extension := range []string{".vue/foo", `.vue\foo`} {
 		_, err := parseContentMapperContributions([]*lsproto.ContentMapperContribution{{
-			ContributorId:	"mapper", Extensions: stringSlice(extension),
+			ContributorId: "mapper", Extensions: stringSlice(extension),
 		}})
 		assert.ErrorContains(t, err, "invalid extension")
 		for _, outputExtensions := range []map[string]string{{extension: ".js"}, {".vue": extension}} {
 			_, err := parseContentMapperContributions([]*lsproto.ContentMapperContribution{{
-				ContributorId:	"mapper", Extensions: stringSlice(".vue"),
+				ContributorId: "mapper", Extensions: stringSlice(".vue"),
 				InferredProjectContribution: &lsproto.InferredProjectContentMapperContribution{
 					Manifest: &lsproto.ContentMapperManifest{Name: "mapper", Exec: []string{"mapper"}, OutputExtensions: &outputExtensions},
 				},

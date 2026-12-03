@@ -23,8 +23,8 @@ import (
 )
 
 type publishDiagnosticsCall = struct {
-	Ctx	context.Context
-	Params	*lsproto.PublishDiagnosticsParams
+	Ctx    context.Context
+	Params *lsproto.PublishDiagnosticsParams
 }
 
 // filterDiagnosticsByURI returns all PublishDiagnostics calls matching the given URI,
@@ -51,8 +51,8 @@ func TestProjectProgramUpdateKind(t *testing.T) {
 	t.Run("NewFiles on initial build", func(t *testing.T) {
 		t.Parallel()
 		files := map[string]any{
-			"/src/tsconfig.json":	"{}",
-			"/src/index.ts":	"export const x = 1;",
+			"/src/tsconfig.json": "{}",
+			"/src/index.ts":      "export const x = 1;",
 		}
 		session, _ := projecttestutil.Setup(files)
 		session.DidOpenFile(context.Background(), "file:///src/index.ts", 1, files["/src/index.ts"].(string), lsproto.LanguageKindTypeScript)
@@ -67,8 +67,8 @@ func TestProjectProgramUpdateKind(t *testing.T) {
 	t.Run("Cloned on single-file change", func(t *testing.T) {
 		t.Parallel()
 		files := map[string]any{
-			"/src/tsconfig.json":	"{}",
-			"/src/index.ts":	"console.log('Hello');",
+			"/src/tsconfig.json": "{}",
+			"/src/index.ts":      "console.log('Hello');",
 		}
 		session, _ := projecttestutil.Setup(files)
 		session.DidOpenFile(context.Background(), "file:///src/index.ts", 1, files["/src/index.ts"].(string), lsproto.LanguageKindTypeScript)
@@ -88,12 +88,12 @@ func TestProjectProgramUpdateKind(t *testing.T) {
 	t.Run("Cloned on change to file with unchanged synthetic imports", func(t *testing.T) {
 		t.Parallel()
 		files := map[string]any{
-			"/src/tsconfig.json":				`{"compilerOptions": {"module": "esnext", "moduleResolution": "bundler", "jsx": "react-jsx", "importHelpers": true, "noEmit": true}}`,
-			"/src/index.tsx":				"export const a = <div />;",
-			"/src/node_modules/react/package.json":		`{"name": "react", "version": "1.0.0"}`,
-			"/src/node_modules/react/jsx-runtime.d.ts":	"export declare function jsx(...args: any[]): any;\ndeclare global { namespace JSX { interface IntrinsicElements { [name: string]: any } } }",
-			"/src/node_modules/tslib/package.json":		`{"name": "tslib", "version": "1.0.0", "types": "tslib.d.ts"}`,
-			"/src/node_modules/tslib/tslib.d.ts":		"export {};",
+			"/src/tsconfig.json":                       `{"compilerOptions": {"module": "esnext", "moduleResolution": "bundler", "jsx": "react-jsx", "importHelpers": true, "noEmit": true}}`,
+			"/src/index.tsx":                           "export const a = <div />;",
+			"/src/node_modules/react/package.json":     `{"name": "react", "version": "1.0.0"}`,
+			"/src/node_modules/react/jsx-runtime.d.ts": "export declare function jsx(...args: any[]): any;\ndeclare global { namespace JSX { interface IntrinsicElements { [name: string]: any } } }",
+			"/src/node_modules/tslib/package.json":     `{"name": "tslib", "version": "1.0.0", "types": "tslib.d.ts"}`,
+			"/src/node_modules/tslib/tslib.d.ts":       "export {};",
 		}
 		session, _ := projecttestutil.Setup(files)
 		uri := lsproto.DocumentUri("file:///src/index.tsx")
@@ -139,8 +139,8 @@ func TestProjectProgramUpdateKind(t *testing.T) {
 		assert.Equal(t, oldProgram.Options().Strict, core.TSUnknown)
 
 		session.DidChangeCompilerOptionsForInferredProjects(context.Background(), &core.CompilerOptions{
-			NoLib:	core.TSTrue,
-			Strict:	core.TSTrue,
+			NoLib:  core.TSTrue,
+			Strict: core.TSTrue,
 		})
 		_, err := session.GetLanguageService(context.Background(), uri)
 		assert.NilError(t, err)
@@ -172,8 +172,8 @@ const value: Value = { mode: "require" };`,
 					}
 				}
 			}`,
-			"/src/node_modules/pkg/index.d.mts":	`export interface Value { mode: "import" }`,
-			"/src/node_modules/pkg/index.d.ts":	`export interface Value { mode: "require" }`,
+			"/src/node_modules/pkg/index.d.mts": `export interface Value { mode: "import" }`,
+			"/src/node_modules/pkg/index.d.ts":  `export interface Value { mode: "require" }`,
 		}
 		session, _ := projecttestutil.Setup(files)
 		uri := lsproto.DocumentUri("file:///src/index.ts")
@@ -204,8 +204,8 @@ const value: Value = { mode: "require" };`,
 	t.Run("SameFileNames on config change without root changes", func(t *testing.T) {
 		t.Parallel()
 		files := map[string]any{
-			"/src/tsconfig.json":	`{"compilerOptions": {"strict": true}}`,
-			"/src/index.ts":	"export const x = 1;",
+			"/src/tsconfig.json": `{"compilerOptions": {"strict": true}}`,
+			"/src/index.ts":      "export const x = 1;",
 		}
 		session, utils := projecttestutil.Setup(files)
 		session.DidOpenFile(context.Background(), "file:///src/index.ts", 1, files["/src/index.ts"].(string), lsproto.LanguageKindTypeScript)
@@ -225,8 +225,8 @@ const value: Value = { mode: "require" };`,
 	t.Run("NewFiles on root addition", func(t *testing.T) {
 		t.Parallel()
 		files := map[string]any{
-			"/src/tsconfig.json":	"{}",
-			"/src/index.ts":	"export {}",
+			"/src/tsconfig.json": "{}",
+			"/src/index.ts":      "export {}",
 		}
 		session, utils := projecttestutil.Setup(files)
 		session.DidOpenFile(context.Background(), "file:///src/index.ts", 1, files["/src/index.ts"].(string), lsproto.LanguageKindTypeScript)
@@ -248,9 +248,9 @@ const value: Value = { mode: "require" };`,
 	t.Run("SameFileNames when adding an unresolvable import with multi-file change", func(t *testing.T) {
 		t.Parallel()
 		files := map[string]any{
-			"/src/tsconfig.json":	"{}",
-			"/src/index.ts":	"export const x = 1;",
-			"/src/other.ts":	"export const z = 3;",
+			"/src/tsconfig.json": "{}",
+			"/src/index.ts":      "export const x = 1;",
+			"/src/other.ts":      "export const z = 3;",
 		}
 		session, _ := projecttestutil.Setup(files)
 		session.DidOpenFile(context.Background(), "file:///src/index.ts", 1, files["/src/index.ts"].(string), lsproto.LanguageKindTypeScript)
@@ -278,9 +278,9 @@ func TestProject(t *testing.T) {
 	t.Run("commandLineWithTypingsFiles is reset on CommandLine change", func(t *testing.T) {
 		t.Parallel()
 		files := map[string]any{
-			"/user/username/projects/project1/app.js":		``,
-			"/user/username/projects/project1/package.json":	`{"name":"p1","dependencies":{"jquery":"^3.1.0"}}`,
-			"/user/username/projects/project2/app.js":		``,
+			"/user/username/projects/project1/app.js":       ``,
+			"/user/username/projects/project1/package.json": `{"name":"p1","dependencies":{"jquery":"^3.1.0"}}`,
+			"/user/username/projects/project2/app.js":       ``,
 		}
 
 		session, utils := projecttestutil.SetupWithTypingsInstaller(files, &projecttestutil.TypingsInstallerOptions{
@@ -332,9 +332,9 @@ func TestProject(t *testing.T) {
 		//   3. a pending tsconfig creation moves another open file out of the inferred project,
 		//      so `cleanupInferredProject` changes the inferred roots between the two builds.
 		files := map[string]any{
-			"/user/username/projects/project1/a.js":		``,
-			"/user/username/projects/project1/package.json":	`{"name":"p1","dependencies":{"jquery":"^3.1.0"}}`,
-			"/user/username/projects/project1/b.ts":		`export const y = 1;`,
+			"/user/username/projects/project1/a.js":         ``,
+			"/user/username/projects/project1/package.json": `{"name":"p1","dependencies":{"jquery":"^3.1.0"}}`,
+			"/user/username/projects/project1/b.ts":         `export const y = 1;`,
 		}
 
 		session, utils := projecttestutil.SetupWithTypingsInstaller(files, &projecttestutil.TypingsInstallerOptions{
@@ -369,8 +369,8 @@ func TestProject(t *testing.T) {
 		assert.NilError(t, err)
 		session.DidChangeWatchedFiles(context.Background(), []*lsproto.FileEvent{
 			{
-				Type:	lsproto.FileChangeTypeCreated,
-				Uri:	"file:///user/username/projects/project1/tsconfig.json",
+				Type: lsproto.FileChangeTypeCreated,
+				Uri:  "file:///user/username/projects/project1/tsconfig.json",
 			},
 		})
 
@@ -396,8 +396,8 @@ func TestPushDiagnostics(t *testing.T) {
 	t.Run("publishes program diagnostics on initial program creation", func(t *testing.T) {
 		t.Parallel()
 		files := map[string]any{
-			"/src/tsconfig.json":	`{"compilerOptions": {"baseUrl": "."}}`,
-			"/src/index.ts":	"export const x = 1;",
+			"/src/tsconfig.json": `{"compilerOptions": {"baseUrl": "."}}`,
+			"/src/index.ts":      "export const x = 1;",
 		}
 		session, utils := projecttestutil.Setup(files)
 		session.DidOpenFile(context.Background(), "file:///src/index.ts", 1, files["/src/index.ts"].(string), lsproto.LanguageKindTypeScript)
@@ -411,8 +411,8 @@ func TestPushDiagnostics(t *testing.T) {
 
 		// Find the call for tsconfig.json
 		var tsconfigCall *struct {
-			Ctx	context.Context
-			Params	*lsproto.PublishDiagnosticsParams
+			Ctx    context.Context
+			Params *lsproto.PublishDiagnosticsParams
 		}
 		for i := range calls {
 			if calls[i].Params.Uri == "file:///src/tsconfig.json" {
@@ -432,7 +432,7 @@ func TestPushDiagnostics(t *testing.T) {
 					"target": "nope"
 				}
 			}`,
-			"/src/index.ts":	"export const x = 1;",
+			"/src/index.ts": "export const x = 1;",
 		}
 		session, utils := projecttestutil.Setup(files)
 		session.DidOpenFile(context.Background(), "file:///src/index.ts", 1, files["/src/index.ts"].(string), lsproto.LanguageKindTypeScript)
@@ -455,10 +455,10 @@ func TestPushDiagnostics(t *testing.T) {
 	t.Run("clears diagnostics when project is removed", func(t *testing.T) {
 		t.Parallel()
 		files := map[string]any{
-			"/src/tsconfig.json":	`{"compilerOptions": {"baseUrl": "."}}`,
-			"/src/index.ts":	"export const x = 1;",
-			"/src2/tsconfig.json":	`{"compilerOptions": {}}`,
-			"/src2/index.ts":	"export const y = 2;",
+			"/src/tsconfig.json":  `{"compilerOptions": {"baseUrl": "."}}`,
+			"/src/index.ts":       "export const x = 1;",
+			"/src2/tsconfig.json": `{"compilerOptions": {}}`,
+			"/src2/index.ts":      "export const y = 2;",
 		}
 		session, utils := projecttestutil.Setup(files)
 		session.DidOpenFile(context.Background(), "file:///src/index.ts", 1, files["/src/index.ts"].(string), lsproto.LanguageKindTypeScript)
@@ -477,8 +477,8 @@ func TestPushDiagnostics(t *testing.T) {
 		// Should have at least one call for the first project with diagnostics,
 		// and one clearing it after switching projects
 		var firstProjectCalls []struct {
-			Ctx	context.Context
-			Params	*lsproto.PublishDiagnosticsParams
+			Ctx    context.Context
+			Params *lsproto.PublishDiagnosticsParams
 		}
 		for i := range calls {
 			if calls[i].Params.Uri == "file:///src/tsconfig.json" {
@@ -494,8 +494,8 @@ func TestPushDiagnostics(t *testing.T) {
 	t.Run("updates diagnostics when program changes", func(t *testing.T) {
 		t.Parallel()
 		files := map[string]any{
-			"/src/tsconfig.json":	`{"compilerOptions": {"baseUrl": "."}}`,
-			"/src/index.ts":	"export const x = 1;",
+			"/src/tsconfig.json": `{"compilerOptions": {"baseUrl": "."}}`,
+			"/src/index.ts":      "export const x = 1;",
 		}
 		session, utils := projecttestutil.Setup(files)
 		session.DidOpenFile(context.Background(), "file:///src/index.ts", 1, files["/src/index.ts"].(string), lsproto.LanguageKindTypeScript)
@@ -518,8 +518,8 @@ func TestPushDiagnostics(t *testing.T) {
 
 		// Find the last call for tsconfig.json
 		var lastTsconfigCall *struct {
-			Ctx	context.Context
-			Params	*lsproto.PublishDiagnosticsParams
+			Ctx    context.Context
+			Params *lsproto.PublishDiagnosticsParams
 		}
 		for i := len(calls) - 1; i >= 0; i-- {
 			if calls[i].Params.Uri == "file:///src/tsconfig.json" {
@@ -535,8 +535,8 @@ func TestPushDiagnostics(t *testing.T) {
 	t.Run("updates diagnostics when a config file changes on disk with no follow-up request", func(t *testing.T) {
 		t.Parallel()
 		files := map[string]any{
-			"/src/tsconfig.json":	`{"compilerOptions": {}}`,
-			"/src/index.ts":	"export const x = 1;",
+			"/src/tsconfig.json": `{"compilerOptions": {}}`,
+			"/src/index.ts":      "export const x = 1;",
 		}
 		session, utils := projecttestutil.Setup(files)
 		session.DidOpenFile(context.Background(), "file:///src/index.ts", 1, files["/src/index.ts"].(string), lsproto.LanguageKindTypeScript)
@@ -590,7 +590,7 @@ func TestPushDiagnostics(t *testing.T) {
 					"target": "nope"
 				}
 			}`,
-			"/src/index.ts":	"export const x = 1;",
+			"/src/index.ts": "export const x = 1;",
 		}
 		session, utils := projecttestutil.Setup(files)
 		prefs := lsutil.NewDefaultUserPreferences()
@@ -615,7 +615,7 @@ func TestPushDiagnostics(t *testing.T) {
 					"target": "nope"
 				}
 			}`,
-			"/src/index.ts":	"export const x = 1;",
+			"/src/index.ts": "export const x = 1;",
 		}
 		session, utils := projecttestutil.Setup(files)
 		session.DidOpenFile(context.Background(), "file:///src/index.ts", 1, files["/src/index.ts"].(string), lsproto.LanguageKindTypeScript)
@@ -696,8 +696,8 @@ func TestPushDiagnostics(t *testing.T) {
 		calls := utils.Client().PublishDiagnosticsCalls()
 		// Find the last call for tsconfig.json
 		var lastTsconfigCall *struct {
-			Ctx	context.Context
-			Params	*lsproto.PublishDiagnosticsParams
+			Ctx    context.Context
+			Params *lsproto.PublishDiagnosticsParams
 		}
 		for i := len(calls) - 1; i >= 0; i-- {
 			if calls[i].Params.Uri == "file:///src/tsconfig.json" {
@@ -727,8 +727,8 @@ type Parsed<T> = T extends object ? { [K in keyof T]: Parsed<T[K]> } : T;
 declare function wrap<T>(value: T): Parsed<T>;
 export const value = wrap({ items: [] as Json[] });`
 			files := map[string]any{
-				"/src/tsconfig.json":	`{"compilerOptions":{"strict":true,"noEmit":true}}`,
-				"/src/repro.ts":	source,
+				"/src/tsconfig.json": `{"compilerOptions":{"strict":true,"noEmit":true}}`,
+				"/src/repro.ts":      source,
 			}
 			ctx := t.Context()
 			session, utils := projecttestutil.Setup(files)
@@ -754,8 +754,8 @@ export const value = wrap({ items: [] as Json[] });`
 			for range 2 {
 				before := len(utils.Client().PublishDiagnosticsCalls())
 				hover, err := service.ProvideHover(projecttestutil.WithRequestID(ctx), &lsproto.HoverParams{
-					TextDocument:	lsproto.TextDocumentIdentifier{Uri: uri},
-					Position:	lsproto.Position{Line: 3, Character: 14},
+					TextDocument: lsproto.TextDocumentIdentifier{Uri: uri},
+					Position:     lsproto.Position{Line: 3, Character: 14},
 				})
 				assert.NilError(t, err)
 				record("Hover on value", hover.Hover)
@@ -775,8 +775,8 @@ export const value = wrap({ items: [] as Json[] });`
 	t.Run("cleans tsconfig diagnostics after TS files close and restores them after TS file is reopened", func(t *testing.T) {
 		t.Parallel()
 		files := map[string]any{
-			"/src/tsconfig.json":	`{"compilerOptions": {"baseUrl": "."}}`,
-			"/src/index.ts":	"export const x = 1;",
+			"/src/tsconfig.json": `{"compilerOptions": {"baseUrl": "."}}`,
+			"/src/index.ts":      "export const x = 1;",
 		}
 		session, utils := projecttestutil.Setup(files)
 		uri := lsproto.DocumentUri("file:///src/index.ts")
@@ -827,8 +827,8 @@ func TestDisplayName(t *testing.T) {
 	t.Run("configured project returns relative config path", func(t *testing.T) {
 		t.Parallel()
 		files := map[string]any{
-			"/home/projects/tsconfig.json":	`{}`,
-			"/home/projects/index.ts":	"export const x = 1;",
+			"/home/projects/tsconfig.json": `{}`,
+			"/home/projects/index.ts":      "export const x = 1;",
 		}
 		session, _ := projecttestutil.Setup(files)
 		session.DidOpenFile(context.Background(), "file:///home/projects/index.ts", 1, "export const x = 1;", lsproto.LanguageKindTypeScript)
@@ -844,8 +844,8 @@ func TestDisplayName(t *testing.T) {
 	t.Run("configured project with nested config", func(t *testing.T) {
 		t.Parallel()
 		files := map[string]any{
-			"/home/projects/sub/tsconfig.json":	`{}`,
-			"/home/projects/sub/index.ts":		"export const x = 1;",
+			"/home/projects/sub/tsconfig.json": `{}`,
+			"/home/projects/sub/index.ts":      "export const x = 1;",
 		}
 		session, _ := projecttestutil.Setup(files)
 		session.DidOpenFile(context.Background(), "file:///home/projects/sub/index.ts", 1, "export const x = 1;", lsproto.LanguageKindTypeScript)
@@ -861,8 +861,8 @@ func TestDisplayName(t *testing.T) {
 	t.Run("configured project preserves config path casing", func(t *testing.T) {
 		t.Parallel()
 		files := map[string]any{
-			"/home/projects/Project/tsconfig.json":	`{}`,
-			"/home/projects/Project/index.ts":	"export const x = 1;",
+			"/home/projects/Project/tsconfig.json": `{}`,
+			"/home/projects/Project/index.ts":      "export const x = 1;",
 		}
 		session, _ := projecttestutil.Setup(files)
 		session.DidOpenFile(context.Background(), "file:///home/projects/Project/index.ts", 1, "export const x = 1;", lsproto.LanguageKindTypeScript)
@@ -880,12 +880,12 @@ func TestDisplayName(t *testing.T) {
 			"/home/projects/index.ts": "export const x = 1;",
 		}
 		session, _ := projecttestutil.SetupWithOptions(files, &project.SessionOptions{
-			CurrentDirectory:	"/home/projects",
-			DefaultLibraryPath:	bundled.LibPath(),
-			PositionEncoding:	lsproto.PositionEncodingKindUTF8,
-			WatchEnabled:		true,
-			LoggingEnabled:		true,
-			PushDiagnosticsEnabled:	true,
+			CurrentDirectory:       "/home/projects",
+			DefaultLibraryPath:     bundled.LibPath(),
+			PositionEncoding:       lsproto.PositionEncodingKindUTF8,
+			WatchEnabled:           true,
+			LoggingEnabled:         true,
+			PushDiagnosticsEnabled: true,
 		})
 		session.DidOpenFile(context.Background(), "file:///home/projects/index.ts", 1, "export const x = 1;", lsproto.LanguageKindTypeScript)
 		_, err := session.GetLanguageService(context.Background(), lsproto.DocumentUri("file:///home/projects/index.ts"))
@@ -908,8 +908,8 @@ func TestProgressNotifications(t *testing.T) {
 	t.Run("emits progress for configured project loading", func(t *testing.T) {
 		t.Parallel()
 		files := map[string]any{
-			"/home/projects/tsconfig.json":	`{}`,
-			"/home/projects/index.ts":	"export const x = 1;",
+			"/home/projects/tsconfig.json": `{}`,
+			"/home/projects/index.ts":      "export const x = 1;",
 		}
 		session, utils := projecttestutil.Setup(files)
 		session.DidOpenFile(context.Background(), "file:///home/projects/index.ts", 1, "export const x = 1;", lsproto.LanguageKindTypeScript)
@@ -970,9 +970,9 @@ func TestProgressNotifications(t *testing.T) {
 	t.Run("each start has a matching finish", func(t *testing.T) {
 		t.Parallel()
 		files := map[string]any{
-			"/home/projects/tsconfig.json":	`{}`,
-			"/home/projects/a.ts":		"export const a = 1;",
-			"/home/projects/b.ts":		"export const b = 2;",
+			"/home/projects/tsconfig.json": `{}`,
+			"/home/projects/a.ts":          "export const a = 1;",
+			"/home/projects/b.ts":          "export const b = 2;",
 		}
 		session, utils := projecttestutil.Setup(files)
 		session.DidOpenFile(context.Background(), "file:///home/projects/a.ts", 1, "export const a = 1;", lsproto.LanguageKindTypeScript)

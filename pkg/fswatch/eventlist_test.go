@@ -69,7 +69,7 @@ func TestEventListErrorIsLatchedAndCleared(t *testing.T) {
 		t.Fatalf("fresh getError want nil, got %v", got)
 	}
 	el.setError(errors.New("first"))
-	el.setError(errors.New("second"))	// only first wins
+	el.setError(errors.New("second")) // only first wins
 	if !el.hasError() {
 		t.Fatal("hasError should be true after setError")
 	}

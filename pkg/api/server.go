@@ -17,37 +17,37 @@ import (
 
 // StdioServerOptions configures the STDIO-based API server.
 type StdioServerOptions struct {
-	In			io.ReadCloser
-	Out			io.WriteCloser
-	Err			io.Writer
-	Cwd			tspath.RootedDirectoryPath
-	DefaultLibraryPath	tspath.RootedDirectoryPath
+	In                 io.ReadCloser
+	Out                io.WriteCloser
+	Err                io.Writer
+	Cwd                tspath.RootedDirectoryPath
+	DefaultLibraryPath tspath.RootedDirectoryPath
 	// PipePath, if set, is the named pipe path on Windows. On Unix, it must
 	// not exist and is created as a private directory containing "socket".
-	PipePath	string
+	PipePath string
 	// Callbacks specifies which filesystem operations should be delegated
 	// to the client (e.g., "readFile", "fileExists"). Empty means no callbacks.
-	Callbacks	[]string
+	Callbacks []string
 	// UseCaseSensitiveFileNames overrides the base filesystem's case sensitivity.
-	UseCaseSensitiveFileNames	*bool
+	UseCaseSensitiveFileNames *bool
 	// Async enables JSON-RPC protocol with async connection handling.
 	// When false (default), uses MessagePack protocol with sync connection.
-	Async	bool
+	Async bool
 	// CollectTiming enables per-request server processing-time measurement.
 	// When enabled, the server accumulates each request's processing time into
 	// running totals and a recent-request ring buffer. Response messages are
 	// left unchanged; the client folds this data into its own timing snapshot
 	// on demand via getServerTiming / resetServerTiming requests.
-	CollectTiming	bool
+	CollectTiming bool
 	// RunExternalCode allows configured content mappers to execute.
-	RunExternalCode		bool
-	ContentMapperSpawner	contentmapper.Spawner
+	RunExternalCode      bool
+	ContentMapperSpawner contentmapper.Spawner
 	// FS replaces the operating-system file system as the server's base file
 	// system, which callbacks fall back to.
-	FS	vfs.FS
+	FS vfs.FS
 	// Tuples, if set, carries synchronous protocol messages directly instead
 	// of In, Out, or PipePath.
-	Tuples	TupleTransport
+	Tuples TupleTransport
 }
 
 // StdioServer runs an API session over STDIO using MessagePack protocol.
@@ -108,21 +108,21 @@ func (s *StdioServer) Run(ctx context.Context) error {
 	}
 
 	sessionInit := &project.SessionInit{
-		BackgroundCtx:	ctx,
-		Logger:		nil,	// TODO: Add logging support
-		FS:		fs,
+		BackgroundCtx: ctx,
+		Logger:        nil, // TODO: Add logging support
+		FS:            fs,
 		Options: &project.SessionOptions{
-			CurrentDirectory:	s.options.Cwd,
-			DefaultLibraryPath:	s.options.DefaultLibraryPath,
-			PositionEncoding:	lsproto.PositionEncodingKindUTF8,
-			LoggingEnabled:		false,
-			RunExternalCode:	s.options.RunExternalCode,
+			CurrentDirectory:   s.options.Cwd,
+			DefaultLibraryPath: s.options.DefaultLibraryPath,
+			PositionEncoding:   lsproto.PositionEncodingKindUTF8,
+			LoggingEnabled:     false,
+			RunExternalCode:    s.options.RunExternalCode,
 		},
-		Spawner:	s.options.ContentMapperSpawner,
+		Spawner: s.options.ContentMapperSpawner,
 	}
 
 	session := NewStandaloneSession(sessionInit, &SessionOptions{
-		UseBinaryResponses: !s.options.Async,	// Only msgpack uses binary responses
+		UseBinaryResponses: !s.options.Async, // Only msgpack uses binary responses
 	})
 	defer session.Close()
 
@@ -163,23 +163,23 @@ func (s *StdioServer) Run(ctx context.Context) error {
 }
 
 type protocolReadResult struct {
-	message	*ipc.Message
-	err	error
+	message *ipc.Message
+	err     error
 }
 
 type cancellableProtocol struct {
 	ipc.Protocol
-	ctx		context.Context
-	requests	chan struct{}
-	results		chan protocolReadResult
+	ctx      context.Context
+	requests chan struct{}
+	results  chan protocolReadResult
 }
 
 func newCancellableProtocol(ctx context.Context, protocol ipc.Protocol) *cancellableProtocol {
 	p := &cancellableProtocol{
-		Protocol:	protocol,
-		ctx:		ctx,
-		requests:	make(chan struct{}),
-		results:	make(chan protocolReadResult),
+		Protocol: protocol,
+		ctx:      ctx,
+		requests: make(chan struct{}),
+		results:  make(chan protocolReadResult),
 	}
 	go func() {
 		for {

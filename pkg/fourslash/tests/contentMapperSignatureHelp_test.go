@@ -35,21 +35,21 @@ greet("hello", /*incomingCall*/2);
 
 	f.GoToMarker(t, "scriptCall")
 	f.VerifySignatureHelp(t, fourslash.VerifySignatureHelpOptions{
-		Text:		"format(value: string, uppercase?: boolean): string",
-		ParameterName:	"uppercase?",
-		ParameterSpan:	"uppercase?: boolean",
+		Text:          "format(value: string, uppercase?: boolean): string",
+		ParameterName: "uppercase?",
+		ParameterSpan: "uppercase?: boolean",
 	})
 	f.GoToMarker(t, "templateCall")
 	f.VerifySignatureHelp(t, fourslash.VerifySignatureHelpOptions{
-		Text:		"format(value: string, uppercase?: boolean): string",
-		ParameterName:	"value",
-		ParameterSpan:	"value: string",
+		Text:          "format(value: string, uppercase?: boolean): string",
+		ParameterName: "value",
+		ParameterSpan: "value: string",
 	})
 	f.GoToMarker(t, "incomingCall")
 	f.VerifySignatureHelp(t, fourslash.VerifySignatureHelpOptions{
-		Text:		"greet(name: string, count: number): string",
-		ParameterName:	"count",
-		ParameterSpan:	"count: number",
+		Text:          "greet(name: string, count: number): string",
+		ParameterName: "count",
+		ParameterSpan: "count: number",
 	})
 	f.GoToMarker(t, "markup")
 	f.VerifyNoSignatureHelp(t)
@@ -68,10 +68,10 @@ use(/*call*/target);
 
 	f.GoToMarker(t, "call")
 	f.VerifySignatureHelp(t, fourslash.VerifySignatureHelpOptions{
-		Text:		"use(value: number): number",
-		DocComment:	"See [target](file:///globals.astro#1,7-1,13).",
-		ParameterName:	"value",
-		ParameterSpan:	"value: number",
+		Text:          "use(value: number): number",
+		DocComment:    "See [target](file:///globals.astro#1,7-1,13).",
+		ParameterName: "value",
+		ParameterSpan: "value: number",
 	})
 }
 
@@ -85,8 +85,8 @@ use(/*call*/)
 
 	f.GoToMarker(t, "call")
 	f.VerifySignatureHelp(t, fourslash.VerifySignatureHelpOptions{
-		Text:		"use(value: number): void",
-		ParameterName:	"value",
-		ParameterSpan:	"value: number",
+		Text:          "use(value: number): void",
+		ParameterName: "value",
+		ParameterSpan: "value: number",
 	})
 }

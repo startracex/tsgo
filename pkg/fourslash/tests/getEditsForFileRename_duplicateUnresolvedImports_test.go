@@ -17,8 +17,8 @@ func TestGetEditsForFileRename_duplicateUnresolvedImports(t *testing.T) {
 	t.Parallel()
 	defer testutil.RecoverAndFail(t, "Panic on fourslash test")
 
-	const numFiles = 60	// simulates a large program
-	const numImports = 60	// simulates the pathological repeated-import file
+	const numFiles = 60   // simulates a large program
+	const numImports = 60 // simulates the pathological repeated-import file
 
 	var content strings.Builder
 	content.WriteString("// @Filename: /tsconfig.json\n{ \"compilerOptions\": { \"allowJs\": true } }\n")

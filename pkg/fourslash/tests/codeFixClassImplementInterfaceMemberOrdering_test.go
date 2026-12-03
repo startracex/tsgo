@@ -42,7 +42,7 @@ class C implements I {}`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Implement interface 'I'",
+		Description: "Implement interface 'I'",
 		NewFileContent: `/** asdf */
 interface I {
     1;
@@ -95,6 +95,6 @@ class C implements I {
     22: any;
     23: any;
 }`,
-		Index:	0,
+		Index: 0,
 	})
 }

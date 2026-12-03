@@ -22,30 +22,30 @@ import (
 // --callbacks CLI flag. The connection is set via SetConnection after
 // the transport connection is established.
 type callbackFS struct {
-	base			vfs.FS
-	enabledCallbacks	map[string]bool
-	realpathIdentity	bool
-	fakeStat		bool
-	writeFileNoop		bool
-	removeFileNoop		bool
-	errorCallbacks		map[string]bool
-	caseSensitive		*bool
+	base             vfs.FS
+	enabledCallbacks map[string]bool
+	realpathIdentity bool
+	fakeStat         bool
+	writeFileNoop    bool
+	removeFileNoop   bool
+	errorCallbacks   map[string]bool
+	caseSensitive    *bool
 
 	// conn and ctx are set after connection is established
-	conn	ipc.Conn
-	ctx	context.Context
+	conn ipc.Conn
+	ctx  context.Context
 }
 
 // Callback names that can be enabled
 const (
-	callbackReadFile		= "readFile"
-	callbackFileExists		= "fileExists"
-	callbackDirectoryExists		= "directoryExists"
-	callbackGetAccessibleEntries	= "getAccessibleEntries"
-	callbackRealpath		= "realpath"
-	callbackStat			= "stat"
-	callbackWriteFile		= "writeFile"
-	callbackRemoveFile		= "removeFile"
+	callbackReadFile             = "readFile"
+	callbackFileExists           = "fileExists"
+	callbackDirectoryExists      = "directoryExists"
+	callbackGetAccessibleEntries = "getAccessibleEntries"
+	callbackRealpath             = "realpath"
+	callbackStat                 = "stat"
+	callbackWriteFile            = "writeFile"
+	callbackRemoveFile           = "removeFile"
 )
 
 func isCallbackName(name string) bool {
@@ -87,14 +87,14 @@ func newCallbackFS(base vfs.FS, callbacks []string, caseSensitive *bool) *callba
 		enabled[cb] = true
 	}
 	return &callbackFS{
-		base:			base,
-		enabledCallbacks:	enabled,
-		realpathIdentity:	slices.Contains(callbacks, "realpath:identity"),
-		fakeStat:		slices.Contains(callbacks, "stat:fakeStat"),
-		writeFileNoop:		slices.Contains(callbacks, "writeFile:noop"),
-		removeFileNoop:		slices.Contains(callbacks, "removeFile:noop"),
-		errorCallbacks:		errorCallbacks,
-		caseSensitive:		caseSensitive,
+		base:             base,
+		enabledCallbacks: enabled,
+		realpathIdentity: slices.Contains(callbacks, "realpath:identity"),
+		fakeStat:         slices.Contains(callbacks, "stat:fakeStat"),
+		writeFileNoop:    slices.Contains(callbacks, "writeFile:noop"),
+		removeFileNoop:   slices.Contains(callbacks, "removeFile:noop"),
+		errorCallbacks:   errorCallbacks,
+		caseSensitive:    caseSensitive,
 	}
 }
 
@@ -125,8 +125,8 @@ func (fs *callbackFS) call(name string, arg any) ([]byte, error) {
 }
 
 type callbackResponse struct {
-	Kind	string		`json:"kind"`
-	Value	json.Value	`json:"value"`
+	Kind  string     `json:"kind"`
+	Value json.Value `json:"value"`
 }
 
 func decodeCallbackResponse(name string, result []byte) callbackResponse {
@@ -253,16 +253,16 @@ func (fs *callbackFS) GetAccessibleEntries(path tspath.RootedDirectoryPath) vfs.
 		switch response.Kind {
 		case "value":
 			var rawEntries *struct {
-				Files		[]string	`json:"files"`
-				Directories	[]string	`json:"directories"`
-				Symlinks	[]string	`json:"symlinks"`
+				Files       []string `json:"files"`
+				Directories []string `json:"directories"`
+				Symlinks    []string `json:"symlinks"`
 			}
 			if err := json.Unmarshal(response.Value, &rawEntries); err != nil {
 				panic(err)
 			}
 			entries := vfs.Entries{
-				Files:		rawEntries.Files,
-				Directories:	rawEntries.Directories,
+				Files:       rawEntries.Files,
+				Directories: rawEntries.Directories,
 			}
 			if rawEntries.Symlinks != nil {
 				entries.Symlinks = make(map[string]struct{}, len(rawEntries.Symlinks))
@@ -311,18 +311,18 @@ func (fs *callbackFS) Realpath(path tspath.RootedPath) tspath.RootedPath {
 }
 
 type callbackFileInfo struct {
-	name	string
-	size	int64
-	mode	iofs.FileMode
-	modTime	time.Time
+	name    string
+	size    int64
+	mode    iofs.FileMode
+	modTime time.Time
 }
 
-func (info *callbackFileInfo) Name() string		{ return info.name }
-func (info *callbackFileInfo) Size() int64		{ return info.size }
-func (info *callbackFileInfo) Mode() iofs.FileMode	{ return info.mode }
-func (info *callbackFileInfo) ModTime() time.Time	{ return info.modTime }
-func (info *callbackFileInfo) IsDir() bool		{ return info.mode.IsDir() }
-func (info *callbackFileInfo) Sys() any			{ return nil }
+func (info *callbackFileInfo) Name() string        { return info.name }
+func (info *callbackFileInfo) Size() int64         { return info.size }
+func (info *callbackFileInfo) Mode() iofs.FileMode { return info.mode }
+func (info *callbackFileInfo) ModTime() time.Time  { return info.modTime }
+func (info *callbackFileInfo) IsDir() bool         { return info.mode.IsDir() }
+func (info *callbackFileInfo) Sys() any            { return nil }
 
 // Stat implements vfs.FS.
 func (fs *callbackFS) Stat(path tspath.RootedPath) vfs.FileInfo {
@@ -336,17 +336,17 @@ func (fs *callbackFS) Stat(path tspath.RootedPath) vfs.FileInfo {
 		switch response.Kind {
 		case "value":
 			var stat struct {
-				Mode	uint32	`json:"mode"`
-				Size	int64	`json:"size"`
-				MTime	string	`json:"mtime"`
+				Mode  uint32 `json:"mode"`
+				Size  int64  `json:"size"`
+				MTime string `json:"mtime"`
 			}
 			if unmarshalErr := json.Unmarshal(response.Value, &stat); unmarshalErr != nil {
 				panic(unmarshalErr)
 			}
 			info := &callbackFileInfo{
-				name:	path.BaseName(),
-				size:	stat.Size,
-				mode:	nodeFileModeToGoFileMode(stat.Mode),
+				name: path.BaseName(),
+				size: stat.Size,
+				mode: nodeFileModeToGoFileMode(stat.Mode),
 			}
 			info.modTime, err = time.Parse(time.RFC3339Nano, stat.MTime)
 			if err != nil {
@@ -416,8 +416,8 @@ func (fs *callbackFS) WriteFile(path tspath.RootedFilePath, data string) error {
 	fs.panicIfError(callbackWriteFile)
 	if fs.isEnabled(callbackWriteFile) {
 		payload := struct {
-			Path	string	`json:"path"`
-			Data	string	`json:"data"`
+			Path string `json:"path"`
+			Data string `json:"data"`
 		}{Path: path.AsString(), Data: data}
 
 		result, err := fs.call(callbackWriteFile, payload)

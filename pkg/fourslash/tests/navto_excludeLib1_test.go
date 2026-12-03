@@ -27,31 +27,31 @@ export const [|weirdName|];
 	defer done()
 	f.VerifyWorkspaceSymbol(t, []*fourslash.VerifyWorkspaceSymbolCase{
 		{
-			Pattern:	"weirdName",
-			Preferences:	&lsutil.UserPreferences{ExcludeLibrarySymbolsInNavTo: core.TSFalse},
+			Pattern:     "weirdName",
+			Preferences: &lsutil.UserPreferences{ExcludeLibrarySymbolsInNavTo: core.TSFalse},
 			Exact: new([]*lsproto.SymbolInformation{
 				{
-					Name:		"weirdName",
-					Kind:		lsproto.SymbolKindVariable,
-					Location:	f.Ranges()[0].LSLocation(),
+					Name:     "weirdName",
+					Kind:     lsproto.SymbolKindVariable,
+					Location: f.Ranges()[0].LSLocation(),
 				},
 				{
-					Name:		"weirdName",
-					Kind:		lsproto.SymbolKindVariable,
-					Location:	f.Ranges()[1].LSLocation(),
+					Name:     "weirdName",
+					Kind:     lsproto.SymbolKindVariable,
+					Location: f.Ranges()[1].LSLocation(),
 				},
 			}),
 		},
 	})
 	f.VerifyWorkspaceSymbol(t, []*fourslash.VerifyWorkspaceSymbolCase{
 		{
-			Pattern:	"weirdName",
-			Preferences:	nil,
+			Pattern:     "weirdName",
+			Preferences: nil,
 			Exact: new([]*lsproto.SymbolInformation{
 				{
-					Name:		"weirdName",
-					Kind:		lsproto.SymbolKindVariable,
-					Location:	f.Ranges()[0].LSLocation(),
+					Name:     "weirdName",
+					Kind:     lsproto.SymbolKindVariable,
+					Location: f.Ranges()[0].LSLocation(),
 				},
 			}),
 		},

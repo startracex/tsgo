@@ -24,22 +24,22 @@ foo[[|"bar"|]];`
 	f.GoToFile(t, "foo.ts")
 	f.VerifySuggestionDiagnostics(t, []*lsproto.Diagnostic{
 		{
-			Code:		&lsproto.IntegerOrString{Integer: new(int32(6385))},
-			Message:	lsproto.StringOrMarkupContent{String: new("'bar' is deprecated.")},
-			Tags:		&[]lsproto.DiagnosticTag{lsproto.DiagnosticTagDeprecated},
-			Range:		f.Ranges()[0].LSRange,
+			Code:    &lsproto.IntegerOrString{Integer: new(int32(6385))},
+			Message: lsproto.StringOrMarkupContent{String: new("'bar' is deprecated.")},
+			Tags:    &[]lsproto.DiagnosticTag{lsproto.DiagnosticTagDeprecated},
+			Range:   f.Ranges()[0].LSRange,
 		},
 		{
-			Code:		&lsproto.IntegerOrString{Integer: new(int32(6385))},
-			Message:	lsproto.StringOrMarkupContent{String: new("'bar' is deprecated.")},
-			Tags:		&[]lsproto.DiagnosticTag{lsproto.DiagnosticTagDeprecated},
-			Range:		f.Ranges()[1].LSRange,
+			Code:    &lsproto.IntegerOrString{Integer: new(int32(6385))},
+			Message: lsproto.StringOrMarkupContent{String: new("'bar' is deprecated.")},
+			Tags:    &[]lsproto.DiagnosticTag{lsproto.DiagnosticTagDeprecated},
+			Range:   f.Ranges()[1].LSRange,
 		},
 		{
-			Code:		&lsproto.IntegerOrString{Integer: new(int32(6385))},
-			Message:	lsproto.StringOrMarkupContent{String: new("'bar' is deprecated.")},
-			Tags:		&[]lsproto.DiagnosticTag{lsproto.DiagnosticTagDeprecated},
-			Range:		f.Ranges()[2].LSRange,
+			Code:    &lsproto.IntegerOrString{Integer: new(int32(6385))},
+			Message: lsproto.StringOrMarkupContent{String: new("'bar' is deprecated.")},
+			Tags:    &[]lsproto.DiagnosticTag{lsproto.DiagnosticTagDeprecated},
+			Range:   f.Ranges()[2].LSRange,
 		},
 	})
 }

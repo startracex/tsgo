@@ -23,7 +23,7 @@ export let o = {
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Extract to variable and replace with 'newLocal as typeof newLocal'",
+		Description: "Extract to variable and replace with 'newLocal as typeof newLocal'",
 		NewFileContent: `let c: string[] = [];
 const newLocal = Math.random() ? [] : [
     ...c
@@ -31,11 +31,11 @@ const newLocal = Math.random() ? [] : [
 export let o = {
     p: newLocal as typeof newLocal
 }`,
-		Index:		2,
-		ApplyChanges:	true,
+		Index:        2,
+		ApplyChanges: true,
 	})
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Add annotation of type 'string[]'",
+		Description: "Add annotation of type 'string[]'",
 		NewFileContent: `let c: string[] = [];
 const newLocal: string[] = Math.random() ? [] : [
     ...c
@@ -43,7 +43,7 @@ const newLocal: string[] = Math.random() ? [] : [
 export let o = {
     p: newLocal as typeof newLocal
 }`,
-		Index:		0,
-		ApplyChanges:	true,
+		Index:        0,
+		ApplyChanges: true,
 	})
 }

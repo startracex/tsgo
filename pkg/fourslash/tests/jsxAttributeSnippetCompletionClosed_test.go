@@ -90,321 +90,321 @@ function fn16() {
 	}), content)
 	defer done()
 	f.VerifyCompletions(t, "1", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:			"className?",
-					InsertText:		new("className={$1}"),
-					FilterText:		new("className"),
-					Detail:			new("(property) className?: string"),
-					InsertTextFormat:	new(lsproto.InsertTextFormatSnippet),
-					SortText:		new(string(ls.SortTextOptionalMember)),
+					Label:            "className?",
+					InsertText:       new("className={$1}"),
+					FilterText:       new("className"),
+					Detail:           new("(property) className?: string"),
+					InsertTextFormat: new(lsproto.InsertTextFormatSnippet),
+					SortText:         new(string(ls.SortTextOptionalMember)),
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{JsxAttributeCompletionStyle: lsutil.JsxAttributeCompletionStyleBraces},
+		UserPreferences: &lsutil.UserPreferences{JsxAttributeCompletionStyle: lsutil.JsxAttributeCompletionStyleBraces},
 	})
 	f.VerifyCompletions(t, "2", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:			"className?",
-					InsertText:		new("className={$1}"),
-					FilterText:		new("className"),
-					Detail:			new("(property) className?: string"),
-					InsertTextFormat:	new(lsproto.InsertTextFormatSnippet),
-					SortText:		new(string(ls.SortTextOptionalMember)),
+					Label:            "className?",
+					InsertText:       new("className={$1}"),
+					FilterText:       new("className"),
+					Detail:           new("(property) className?: string"),
+					InsertTextFormat: new(lsproto.InsertTextFormatSnippet),
+					SortText:         new(string(ls.SortTextOptionalMember)),
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{JsxAttributeCompletionStyle: lsutil.JsxAttributeCompletionStyleBraces},
+		UserPreferences: &lsutil.UserPreferences{JsxAttributeCompletionStyle: lsutil.JsxAttributeCompletionStyleBraces},
 	})
 	f.VerifyCompletions(t, "3", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:			"className?",
-					TextEdit:		InsertReplaceTextEdit("className={$1}", f.Ranges()[0].LSRange),
-					FilterText:		new("className"),
-					Detail:			new("(property) className?: string"),
-					InsertTextFormat:	new(lsproto.InsertTextFormatSnippet),
-					SortText:		new(string(ls.SortTextOptionalMember)),
+					Label:            "className?",
+					TextEdit:         InsertReplaceTextEdit("className={$1}", f.Ranges()[0].LSRange),
+					FilterText:       new("className"),
+					Detail:           new("(property) className?: string"),
+					InsertTextFormat: new(lsproto.InsertTextFormatSnippet),
+					SortText:         new(string(ls.SortTextOptionalMember)),
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{JsxAttributeCompletionStyle: lsutil.JsxAttributeCompletionStyleBraces},
+		UserPreferences: &lsutil.UserPreferences{JsxAttributeCompletionStyle: lsutil.JsxAttributeCompletionStyleBraces},
 	})
 	f.VerifyCompletions(t, "4", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:			"className?",
-					TextEdit:		InsertReplaceTextEdit("className={$1}", f.Ranges()[1].LSRange),
-					FilterText:		new("className"),
-					Detail:			new("(property) className?: string"),
-					InsertTextFormat:	new(lsproto.InsertTextFormatSnippet),
-					SortText:		new(string(ls.SortTextOptionalMember)),
+					Label:            "className?",
+					TextEdit:         InsertReplaceTextEdit("className={$1}", f.Ranges()[1].LSRange),
+					FilterText:       new("className"),
+					Detail:           new("(property) className?: string"),
+					InsertTextFormat: new(lsproto.InsertTextFormatSnippet),
+					SortText:         new(string(ls.SortTextOptionalMember)),
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{JsxAttributeCompletionStyle: lsutil.JsxAttributeCompletionStyleBraces},
+		UserPreferences: &lsutil.UserPreferences{JsxAttributeCompletionStyle: lsutil.JsxAttributeCompletionStyleBraces},
 	})
 	f.VerifyCompletions(t, "5", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:			"className?",
-					InsertText:		new("className={$1}"),
-					FilterText:		new("className"),
-					Detail:			new("(property) className?: string"),
-					InsertTextFormat:	new(lsproto.InsertTextFormatSnippet),
-					SortText:		new(string(ls.SortTextOptionalMember)),
+					Label:            "className?",
+					InsertText:       new("className={$1}"),
+					FilterText:       new("className"),
+					Detail:           new("(property) className?: string"),
+					InsertTextFormat: new(lsproto.InsertTextFormatSnippet),
+					SortText:         new(string(ls.SortTextOptionalMember)),
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{JsxAttributeCompletionStyle: lsutil.JsxAttributeCompletionStyleBraces},
+		UserPreferences: &lsutil.UserPreferences{JsxAttributeCompletionStyle: lsutil.JsxAttributeCompletionStyleBraces},
 	})
 	f.VerifyCompletions(t, "6", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:			"className?",
-					TextEdit:		InsertReplaceTextEdit("className={$1}", f.Ranges()[2].LSRange),
-					FilterText:		new("className"),
-					Detail:			new("(property) className?: string"),
-					InsertTextFormat:	new(lsproto.InsertTextFormatSnippet),
-					SortText:		new(string(ls.SortTextOptionalMember)),
+					Label:            "className?",
+					TextEdit:         InsertReplaceTextEdit("className={$1}", f.Ranges()[2].LSRange),
+					FilterText:       new("className"),
+					Detail:           new("(property) className?: string"),
+					InsertTextFormat: new(lsproto.InsertTextFormatSnippet),
+					SortText:         new(string(ls.SortTextOptionalMember)),
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{JsxAttributeCompletionStyle: lsutil.JsxAttributeCompletionStyleBraces},
+		UserPreferences: &lsutil.UserPreferences{JsxAttributeCompletionStyle: lsutil.JsxAttributeCompletionStyleBraces},
 	})
 	f.VerifyCompletions(t, "7", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:			"className?",
-					InsertText:		new("className={$1}"),
-					FilterText:		new("className"),
-					Detail:			new("(property) className?: string"),
-					InsertTextFormat:	new(lsproto.InsertTextFormatSnippet),
-					SortText:		new(string(ls.SortTextOptionalMember)),
+					Label:            "className?",
+					InsertText:       new("className={$1}"),
+					FilterText:       new("className"),
+					Detail:           new("(property) className?: string"),
+					InsertTextFormat: new(lsproto.InsertTextFormatSnippet),
+					SortText:         new(string(ls.SortTextOptionalMember)),
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{JsxAttributeCompletionStyle: lsutil.JsxAttributeCompletionStyleBraces},
+		UserPreferences: &lsutil.UserPreferences{JsxAttributeCompletionStyle: lsutil.JsxAttributeCompletionStyleBraces},
 	})
 	f.VerifyCompletions(t, "8", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:			"className?",
-					TextEdit:		InsertReplaceTextEdit("className={$1}", f.Ranges()[3].LSRange),
-					FilterText:		new("className"),
-					Detail:			new("(property) className?: string"),
-					InsertTextFormat:	new(lsproto.InsertTextFormatSnippet),
-					SortText:		new(string(ls.SortTextOptionalMember)),
+					Label:            "className?",
+					TextEdit:         InsertReplaceTextEdit("className={$1}", f.Ranges()[3].LSRange),
+					FilterText:       new("className"),
+					Detail:           new("(property) className?: string"),
+					InsertTextFormat: new(lsproto.InsertTextFormatSnippet),
+					SortText:         new(string(ls.SortTextOptionalMember)),
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{JsxAttributeCompletionStyle: lsutil.JsxAttributeCompletionStyleBraces},
+		UserPreferences: &lsutil.UserPreferences{JsxAttributeCompletionStyle: lsutil.JsxAttributeCompletionStyleBraces},
 	})
 	f.VerifyCompletions(t, "9", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:			"className?",
-					TextEdit:		InsertReplaceTextEdit("className={$1}", f.Ranges()[4].LSRange),
-					FilterText:		new("className"),
-					Detail:			new("(property) className?: string"),
-					InsertTextFormat:	new(lsproto.InsertTextFormatSnippet),
-					SortText:		new(string(ls.SortTextOptionalMember)),
+					Label:            "className?",
+					TextEdit:         InsertReplaceTextEdit("className={$1}", f.Ranges()[4].LSRange),
+					FilterText:       new("className"),
+					Detail:           new("(property) className?: string"),
+					InsertTextFormat: new(lsproto.InsertTextFormatSnippet),
+					SortText:         new(string(ls.SortTextOptionalMember)),
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{JsxAttributeCompletionStyle: lsutil.JsxAttributeCompletionStyleBraces},
+		UserPreferences: &lsutil.UserPreferences{JsxAttributeCompletionStyle: lsutil.JsxAttributeCompletionStyleBraces},
 	})
 	f.VerifyCompletions(t, "10", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:			"className?",
-					InsertText:		new("className={$1}"),
-					FilterText:		new("className"),
-					Detail:			new("(property) className?: string"),
-					InsertTextFormat:	new(lsproto.InsertTextFormatSnippet),
-					SortText:		new(string(ls.SortTextOptionalMember)),
+					Label:            "className?",
+					InsertText:       new("className={$1}"),
+					FilterText:       new("className"),
+					Detail:           new("(property) className?: string"),
+					InsertTextFormat: new(lsproto.InsertTextFormatSnippet),
+					SortText:         new(string(ls.SortTextOptionalMember)),
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{JsxAttributeCompletionStyle: lsutil.JsxAttributeCompletionStyleBraces},
+		UserPreferences: &lsutil.UserPreferences{JsxAttributeCompletionStyle: lsutil.JsxAttributeCompletionStyleBraces},
 	})
 	f.VerifyCompletions(t, "11", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:			"className?",
-					TextEdit:		InsertReplaceTextEdit("className={$1}", f.Ranges()[5].LSRange),
-					FilterText:		new("className"),
-					Detail:			new("(property) className?: string"),
-					InsertTextFormat:	new(lsproto.InsertTextFormatSnippet),
-					SortText:		new(string(ls.SortTextOptionalMember)),
+					Label:            "className?",
+					TextEdit:         InsertReplaceTextEdit("className={$1}", f.Ranges()[5].LSRange),
+					FilterText:       new("className"),
+					Detail:           new("(property) className?: string"),
+					InsertTextFormat: new(lsproto.InsertTextFormatSnippet),
+					SortText:         new(string(ls.SortTextOptionalMember)),
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{JsxAttributeCompletionStyle: lsutil.JsxAttributeCompletionStyleBraces},
+		UserPreferences: &lsutil.UserPreferences{JsxAttributeCompletionStyle: lsutil.JsxAttributeCompletionStyleBraces},
 	})
 	f.VerifyCompletions(t, "12", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:			"className?",
-					TextEdit:		InsertReplaceTextEdit("className={$1}", f.Ranges()[6].LSRange),
-					FilterText:		new("className"),
-					Detail:			new("(property) className?: string"),
-					InsertTextFormat:	new(lsproto.InsertTextFormatSnippet),
-					SortText:		new(string(ls.SortTextOptionalMember)),
+					Label:            "className?",
+					TextEdit:         InsertReplaceTextEdit("className={$1}", f.Ranges()[6].LSRange),
+					FilterText:       new("className"),
+					Detail:           new("(property) className?: string"),
+					InsertTextFormat: new(lsproto.InsertTextFormatSnippet),
+					SortText:         new(string(ls.SortTextOptionalMember)),
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{JsxAttributeCompletionStyle: lsutil.JsxAttributeCompletionStyleBraces},
+		UserPreferences: &lsutil.UserPreferences{JsxAttributeCompletionStyle: lsutil.JsxAttributeCompletionStyleBraces},
 	})
 	f.VerifyCompletions(t, "13", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:			"className?",
-					InsertText:		new("className={$1}"),
-					FilterText:		new("className"),
-					Detail:			new("(property) className?: string"),
-					InsertTextFormat:	new(lsproto.InsertTextFormatSnippet),
-					SortText:		new(string(ls.SortTextOptionalMember)),
+					Label:            "className?",
+					InsertText:       new("className={$1}"),
+					FilterText:       new("className"),
+					Detail:           new("(property) className?: string"),
+					InsertTextFormat: new(lsproto.InsertTextFormatSnippet),
+					SortText:         new(string(ls.SortTextOptionalMember)),
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{JsxAttributeCompletionStyle: lsutil.JsxAttributeCompletionStyleBraces},
+		UserPreferences: &lsutil.UserPreferences{JsxAttributeCompletionStyle: lsutil.JsxAttributeCompletionStyleBraces},
 	})
 	f.VerifyCompletions(t, "14", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:			"className?",
-					TextEdit:		InsertReplaceTextEdit("className={$1}", f.Ranges()[7].LSRange),
-					FilterText:		new("className"),
-					Detail:			new("(property) className?: string"),
-					InsertTextFormat:	new(lsproto.InsertTextFormatSnippet),
-					SortText:		new(string(ls.SortTextOptionalMember)),
+					Label:            "className?",
+					TextEdit:         InsertReplaceTextEdit("className={$1}", f.Ranges()[7].LSRange),
+					FilterText:       new("className"),
+					Detail:           new("(property) className?: string"),
+					InsertTextFormat: new(lsproto.InsertTextFormatSnippet),
+					SortText:         new(string(ls.SortTextOptionalMember)),
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{JsxAttributeCompletionStyle: lsutil.JsxAttributeCompletionStyleBraces},
+		UserPreferences: &lsutil.UserPreferences{JsxAttributeCompletionStyle: lsutil.JsxAttributeCompletionStyleBraces},
 	})
 	f.VerifyCompletions(t, "15", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"onClick?",
-					TextEdit:	InsertReplaceTextEdit("onClick", f.Ranges()[8].LSRange),
-					FilterText:	new("onClick"),
-					Detail:		new("(property) onClick?: () => void"),
-					SortText:	new(string(ls.SortTextOptionalMember)),
+					Label:      "onClick?",
+					TextEdit:   InsertReplaceTextEdit("onClick", f.Ranges()[8].LSRange),
+					FilterText: new("onClick"),
+					Detail:     new("(property) onClick?: () => void"),
+					SortText:   new(string(ls.SortTextOptionalMember)),
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{JsxAttributeCompletionStyle: lsutil.JsxAttributeCompletionStyleBraces},
+		UserPreferences: &lsutil.UserPreferences{JsxAttributeCompletionStyle: lsutil.JsxAttributeCompletionStyleBraces},
 	})
 	f.VerifyCompletions(t, "16", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"onClick?",
-					TextEdit:	InsertReplaceTextEdit("onClick", f.Ranges()[9].LSRange),
-					FilterText:	new("onClick"),
-					Detail:		new("(property) onClick?: () => void"),
-					SortText:	new(string(ls.SortTextOptionalMember)),
+					Label:      "onClick?",
+					TextEdit:   InsertReplaceTextEdit("onClick", f.Ranges()[9].LSRange),
+					FilterText: new("onClick"),
+					Detail:     new("(property) onClick?: () => void"),
+					SortText:   new(string(ls.SortTextOptionalMember)),
 				},
 			},
 		},
-		UserPreferences:	&lsutil.UserPreferences{JsxAttributeCompletionStyle: lsutil.JsxAttributeCompletionStyleBraces},
+		UserPreferences: &lsutil.UserPreferences{JsxAttributeCompletionStyle: lsutil.JsxAttributeCompletionStyleBraces},
 	})
 }

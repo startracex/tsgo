@@ -22,8 +22,8 @@ import (
 )
 
 type ReferencedFilePair struct {
-	file	*ast.SourceFile
-	ref	*ast.FileReference
+	file *ast.SourceFile
+	ref  *ast.FileReference
 }
 
 type OutputPaths interface {
@@ -43,10 +43,10 @@ type DeclarationEmitHost interface {
 }
 
 type thisPropertyAssignmentKey struct {
-	name		string
-	node		*ast.Node
-	isStatic	bool
-	isPrivate	bool
+	name      string
+	node      *ast.Node
+	isStatic  bool
+	isPrivate bool
 }
 
 func getThisPropertyAssignmentKey(name *ast.Node, node *ast.Node, isStatic bool) thisPropertyAssignmentKey {
@@ -61,40 +61,40 @@ func getThisPropertyAssignmentKey(name *ast.Node, node *ast.Node, isStatic bool)
 
 type DeclarationTransformer struct {
 	transformers.Transformer
-	host			DeclarationEmitHost
-	compilerOptions		*core.CompilerOptions
-	tracker			*SymbolTrackerImpl
-	state			*SymbolTrackerSharedState
-	resolver		printer.EmitResolver
-	declarationFilePath	tspath.RootedFilePath
+	host                DeclarationEmitHost
+	compilerOptions     *core.CompilerOptions
+	tracker             *SymbolTrackerImpl
+	state               *SymbolTrackerSharedState
+	resolver            printer.EmitResolver
+	declarationFilePath tspath.RootedFilePath
 
-	needsDeclare				bool
-	needsScopeFixMarker			bool
-	resultHasScopeMarker			bool
-	enclosingDeclaration			*ast.Node
-	resultHasExternalModuleIndicator	bool
-	suppressNewDiagnosticContexts		bool
-	witnessedCjsExports			collections.Set[string]
-	lateStatementReplacementMap		map[ast.NodeId]*ast.Node
-	expandoHosts				map[ast.NodeId]*ast.Node		// store the result of transforming expando hosts so they can be inserted later if the host is actually referenced
-	expandoMembers				map[ast.NodeId][]*ast.Node		// store any found expando _members_ after transforming them so *if* the host is referenced, they can be emitted alongside it
-	deferredExpandoAssignments		map[ast.NodeId][]*ast.BinaryExpression	// expando assignments whose host wasn't visible when collected, processed if the host is late-marked visible
-	seenProperties				collections.Set[thisPropertyAssignmentKey]
-	thisPropertyAssignmentsCollected	[]*ast.Node
-	rawReferencedFiles			[]ReferencedFilePair
-	rawTypeReferenceDirectives		[]*ast.FileReference
-	rawLibReferenceDirectives		[]*ast.FileReference
-	bindingNameVisitor			*ast.NodeVisitor
-	expressionVisitor			*ast.NodeVisitor
-	cjsExportAssignmentVisitor		*ast.NodeVisitor
-	exportStrippingVisitor			*ast.NodeVisitor
-	thisPropertyVisitor			*ast.NodeVisitor
+	needsDeclare                     bool
+	needsScopeFixMarker              bool
+	resultHasScopeMarker             bool
+	enclosingDeclaration             *ast.Node
+	resultHasExternalModuleIndicator bool
+	suppressNewDiagnosticContexts    bool
+	witnessedCjsExports              collections.Set[string]
+	lateStatementReplacementMap      map[ast.NodeId]*ast.Node
+	expandoHosts                     map[ast.NodeId]*ast.Node               // store the result of transforming expando hosts so they can be inserted later if the host is actually referenced
+	expandoMembers                   map[ast.NodeId][]*ast.Node             // store any found expando _members_ after transforming them so *if* the host is referenced, they can be emitted alongside it
+	deferredExpandoAssignments       map[ast.NodeId][]*ast.BinaryExpression // expando assignments whose host wasn't visible when collected, processed if the host is late-marked visible
+	seenProperties                   collections.Set[thisPropertyAssignmentKey]
+	thisPropertyAssignmentsCollected []*ast.Node
+	rawReferencedFiles               []ReferencedFilePair
+	rawTypeReferenceDirectives       []*ast.FileReference
+	rawLibReferenceDirectives        []*ast.FileReference
+	bindingNameVisitor               *ast.NodeVisitor
+	expressionVisitor                *ast.NodeVisitor
+	cjsExportAssignmentVisitor       *ast.NodeVisitor
+	exportStrippingVisitor           *ast.NodeVisitor
+	thisPropertyVisitor              *ast.NodeVisitor
 
-	cjsExportAssignment		*ast.Node
-	cjsExportMembers		[]*ast.Node
-	cjsExportAssignmentName		*ast.Node	// tracks the name node used for `export =` in CJS module.exports assignments
-	declareStrippingVisitor		*ast.NodeVisitor
-	inClassExpressionDeclaration	bool	// true when serializing members of a class expression kept as a class declaration
+	cjsExportAssignment          *ast.Node
+	cjsExportMembers             []*ast.Node
+	cjsExportAssignmentName      *ast.Node // tracks the name node used for `export =` in CJS module.exports assignments
+	declareStrippingVisitor      *ast.NodeVisitor
+	inClassExpressionDeclaration bool // true when serializing members of a class expression kept as a class declaration
 }
 
 // TODO: Convert to transformers.TransformerFactory signature to allow more automatic composition with other transforms
@@ -107,12 +107,12 @@ func NewDeclarationTransformer(host DeclarationEmitHost, resolver printer.EmitRe
 	tracker := NewSymbolTracker(host, resolver, state)
 	// TODO: Use new host GetOutputPathsFor method instead of passing in entrypoint paths (which will also better support bundled emit)
 	tx := &DeclarationTransformer{
-		host:			host,
-		compilerOptions:	compilerOptions,
-		tracker:		tracker,
-		state:			state,
-		resolver:		resolver,
-		declarationFilePath:	declarationFilePath,
+		host:                host,
+		compilerOptions:     compilerOptions,
+		tracker:             tracker,
+		state:               state,
+		resolver:            resolver,
+		declarationFilePath: declarationFilePath,
 	}
 	tx.state.reportExpandoFunctionErrors = func(node *ast.Node) {
 		if !tx.state.isolatedDeclarations {
@@ -347,13 +347,13 @@ func (tx *DeclarationTransformer) transformSourceFile(node *ast.SourceFile) *ast
 		tx.cjsExportAssignmentName = nil
 		tx.cjsExportMembers = nil
 	}()
-	tx.cjsExportAssignmentVisitor.VisitNode(node.AsNode())	// collect nested module.exports= assignments
-	tx.expressionVisitor.VisitNode(node.AsNode())		// collect expando members (requires any export assignment be located in advance)
+	tx.cjsExportAssignmentVisitor.VisitNode(node.AsNode()) // collect nested module.exports= assignments
+	tx.expressionVisitor.VisitNode(node.AsNode())          // collect expando members (requires any export assignment be located in advance)
 	var combinedStatements *ast.StatementList
 	statements := tx.Visitor().VisitNodes(node.Statements)
 	combinedStatements = tx.transformAndReplaceLatePaintedStatements(statements)
 	combinedStatements = tx.appendCjsExports(combinedStatements)
-	combinedStatements.Loc = statements.Loc	// setTextRange
+	combinedStatements.Loc = statements.Loc // setTextRange
 	if ast.IsExternalOrCommonJSModule(node) {
 		if ast.IsInJSFile(node.AsNode()) {
 			if exportEquals := node.Symbol.Exports().Get(ast.InternalSymbolNameExportEquals); exportEquals != nil && len(exportEquals.Declarations()) > 1 {
@@ -429,10 +429,10 @@ func (tx *DeclarationTransformer) transformAndReplaceLatePaintedStatements(state
 		replacement, ok := tx.lateStatementReplacementMap[id]
 		if !ok {
 			results = append(results, statement)
-			continue	// not replaced
+			continue // not replaced
 		}
 		if replacement == nil {
-			continue	// deleted
+			continue // deleted
 		}
 		if replacement.Kind == ast.KindSyntaxList {
 			if !tx.needsScopeFixMarker || !tx.resultHasExternalModuleIndicator {
@@ -503,10 +503,10 @@ func (tx *DeclarationTransformer) getReferencedFiles(outputFilePath tspath.Roote
 		)
 
 		results = append(results, &ast.FileReference{
-			TextRange:	core.NewTextRange(-1, -1),
-			FileName:	fileName,
-			ResolutionMode:	ref.ResolutionMode,
-			Preserve:	ref.Preserve,
+			TextRange:      core.NewTextRange(-1, -1),
+			FileName:       fileName,
+			ResolutionMode: ref.ResolutionMode,
+			Preserve:       ref.Preserve,
 		})
 	}
 	return results
@@ -519,10 +519,10 @@ func (tx *DeclarationTransformer) getLibReferences() (result []*ast.FileReferenc
 			continue
 		}
 		result = append(result, &ast.FileReference{
-			TextRange:	core.NewTextRange(-1, -1),
-			FileName:	ref.FileName,
-			ResolutionMode:	ref.ResolutionMode,
-			Preserve:	ref.Preserve,
+			TextRange:      core.NewTextRange(-1, -1),
+			FileName:       ref.FileName,
+			ResolutionMode: ref.ResolutionMode,
+			Preserve:       ref.Preserve,
 		})
 	}
 	return result
@@ -535,27 +535,27 @@ func (tx *DeclarationTransformer) getTypeReferences() (result []*ast.FileReferen
 			continue
 		}
 		result = append(result, &ast.FileReference{
-			TextRange:	core.NewTextRange(-1, -1),
-			FileName:	ref.FileName,
-			ResolutionMode:	ref.ResolutionMode,
-			Preserve:	ref.Preserve,
+			TextRange:      core.NewTextRange(-1, -1),
+			FileName:       ref.FileName,
+			ResolutionMode: ref.ResolutionMode,
+			Preserve:       ref.Preserve,
 		})
 	}
 	return result
 }
 
 type savedDiagnosticContext struct {
-	diagnosticContext		symbolAccessibilityDiagnosticContext
-	errorNameNode			*ast.Node
-	suppressNewDiagnosticContexts	bool
+	diagnosticContext             symbolAccessibilityDiagnosticContext
+	errorNameNode                 *ast.Node
+	suppressNewDiagnosticContexts bool
 }
 
 func (tx *DeclarationTransformer) setupDiagnosticContext(input *ast.Node) (bool, savedDiagnosticContext) {
 	canProduceDiagnostic := canProduceDiagnostics(input)
 	saved := savedDiagnosticContext{
-		diagnosticContext:		tx.state.diagnosticContext,
-		errorNameNode:			tx.state.errorNameNode,
-		suppressNewDiagnosticContexts:	tx.suppressNewDiagnosticContexts,
+		diagnosticContext:             tx.state.diagnosticContext,
+		errorNameNode:                 tx.state.errorNameNode,
+		suppressNewDiagnosticContexts: tx.suppressNewDiagnosticContexts,
 	}
 	shouldEnterSuppressNewDiagnosticsContextContext := (input.Kind == ast.KindTypeLiteral || input.Kind == ast.KindMappedType) && !(input.Parent.Kind == ast.KindTypeAliasDeclaration || input.Parent.Kind == ast.KindJSTypeAliasDeclaration)
 
@@ -717,7 +717,7 @@ func (tx *DeclarationTransformer) checkName(node *ast.Node) {
 		tx.state.diagnosticContext = diagnosticContextForNodeName(node)
 	}
 	tx.state.errorNameNode = node.Name()
-	debug.Assert(ast.HasDynamicName(node))	// Should only be called with dynamic names
+	debug.Assert(ast.HasDynamicName(node)) // Should only be called with dynamic names
 	entityName := node.Name().Expression()
 	tx.checkEntityNameVisibility(entityName, tx.enclosingDeclaration)
 	if !tx.suppressNewDiagnosticContexts {
@@ -752,7 +752,7 @@ func (tx *DeclarationTransformer) transformHeritageClause(clause *ast.HeritageCl
 			(clause.Token == ast.KindExtendsKeyword && ast.IsExpressionWithTypeArguments(t) && t.Expression().Kind == ast.KindNullKeyword)
 	})
 	if len(retainedClauses) == 0 {
-		return nil	// elide empty clause
+		return nil // elide empty clause
 	}
 	if len(retainedClauses) == len(clause.Types.Nodes) {
 		return tx.Visitor().VisitEachChild(clause.AsNode())
@@ -849,8 +849,7 @@ func (tx *DeclarationTransformer) transformVariableDeclaration(input *ast.Variab
 		if canTransformCjsRequireToImport(input.AsNode()) {
 			return tx.transformCjsRequireVariableDeclaration(input)
 		}
-		// bindings with dynamic property names can't be named imports, so declare those and any nested or rest
-		// bindings with their types; the remaining bindings are imported by transformVariableStatement
+		// Declare dynamic, nested and rest bindings with their types; the remaining bindings are imported by transformVariableStatement.
 		return tx.recreateBindingElements(core.Filter(input.Name().AsBindingPattern().Elements.Nodes, func(elem *ast.Node) bool {
 			return !isCjsRequireImportableBinding(elem)
 		}))
@@ -891,7 +890,7 @@ func canTransformCjsRequireToImport(decl *ast.Node) bool {
 		return true
 	}
 	for _, elem := range name.AsBindingPattern().Elements.Nodes {
-		if propertyName := elem.PropertyName(); propertyName != nil && ast.IsDynamicName(propertyName) {
+		if !isCjsRequireImportableBinding(elem) {
 			return false
 		}
 	}
@@ -911,7 +910,7 @@ func (tx *DeclarationTransformer) transformCjsRequireVariableDeclaration(input *
 	} else if ast.IsArrayBindingPattern(input.Name()) {
 		// TODO: Is this actually reachable? should we error on this?
 		return nil
-	} else {	// object binding pattern
+	} else { // object binding pattern
 
 		// `const {x, y: z} = require("something")` -> `import {x, y as z} from "something"`
 		b := input.Name().AsBindingPattern()
@@ -919,10 +918,10 @@ func (tx *DeclarationTransformer) transformCjsRequireVariableDeclaration(input *
 		var importSpecifiers []*ast.Node
 		for _, elem := range b.Elements.Nodes {
 			if !ast.IsIdentifier(elem.Name()) {
-				continue	// nested destructuring, bail
+				continue // nested destructuring, bail
 			}
 			if !importsAllBindings && !isCjsRequireImportableBinding(elem) {
-				continue	// declared as a variable by transformVariableDeclaration
+				continue // declared as a variable by transformVariableDeclaration
 			}
 			propertyName := elem.PropertyName()
 			if propertyName != nil && !ast.IsIdentifier(propertyName) && !ast.IsStringLiteral(propertyName) {
@@ -996,7 +995,7 @@ func (tx *DeclarationTransformer) recreateBindingElement(e *ast.BindingElement) 
 		e.Name(),
 		nil,
 		tx.ensureType(e.AsNode(), false),
-		nil,	// TODO: possible strada bug - not emitting const initialized binding pattern elements?
+		nil, // TODO: possible strada bug - not emitting const initialized binding pattern elements?
 	)
 }
 
@@ -1032,7 +1031,7 @@ func (tx *DeclarationTransformer) transformPropertySignatureDeclaration(input *a
 		input.Name(),
 		input.PostfixToken,
 		tx.ensureType(input.AsNode(), false),
-		tx.ensureNoInitializer(input.AsNode()),	// TODO: possible strada bug (fixed here) - const property signatures never initialized
+		tx.ensureNoInitializer(input.AsNode()), // TODO: possible strada bug (fixed here) - const property signatures never initialized
 	)
 	tx.preservePartialJsDoc(result, input.AsNode())
 	return result
@@ -1066,7 +1065,7 @@ func (tx *DeclarationTransformer) transformSetAccessorDeclaration(input *ast.Set
 		input,
 		tx.ensureModifiers(input.AsNode()),
 		input.Name(),
-		nil,	// accessors shouldn't have type params
+		nil, // accessors shouldn't have type params
 		tx.updateAccessorParamList(input.AsNode(), tx.resolver.GetEffectiveDeclarationFlags(tx.EmitContext().ParseNode(input.AsNode()), ast.ModifierFlagsPrivate) != 0),
 		nil,
 		nil,
@@ -1082,7 +1081,7 @@ func (tx *DeclarationTransformer) transformGetAccesorDeclaration(input *ast.GetA
 		input,
 		tx.ensureModifiers(input.AsNode()),
 		input.Name(),
-		nil,	// accessors shouldn't have type params
+		nil, // accessors shouldn't have type params
 		tx.updateAccessorParamList(input.AsNode(), tx.resolver.GetEffectiveDeclarationFlags(tx.EmitContext().ParseNode(input.AsNode()), ast.ModifierFlagsPrivate) != 0),
 		tx.ensureType(input.AsNode(), false),
 		nil,
@@ -1132,9 +1131,9 @@ func (tx *DeclarationTransformer) transformConstructorDeclaration(input *ast.Con
 	return tx.Factory().UpdateConstructorDeclaration(
 		input,
 		tx.ensureModifiers(input.AsNode()),
-		nil,	// no type params
+		nil, // no type params
 		tx.updateParamList(input.AsNode(), input.Parameters),
-		nil,	// no return type
+		nil, // no return type
 		nil,
 		nil,
 	)
@@ -1158,17 +1157,17 @@ func (tx *DeclarationTransformer) omitPrivateMethodType(input *ast.Node) *ast.No
 		result = tx.Factory().NewPropertySignatureDeclaration(
 			tx.ensureModifiers(input),
 			input.Name(),
-			nil,	/*postfixToken*/
-			nil,	/*typeNode*/
-			nil,	/*initializer*/
+			nil, /*postfixToken*/
+			nil, /*typeNode*/
+			nil, /*initializer*/
 		)
 	} else {
 		result = tx.Factory().NewPropertyDeclaration(
 			tx.ensureModifiers(input),
 			input.Name(),
-			nil,	/*postfixToken*/
-			nil,	/*typeNode*/
-			nil,	/*initializer*/
+			nil, /*postfixToken*/
+			nil, /*typeNode*/
+			nil, /*initializer*/
 		)
 	}
 	tx.preserveJsDoc(result, input)
@@ -1294,8 +1293,8 @@ func (tx *DeclarationTransformer) transformExportAssignment(input *ast.Node, ass
 
 	tx.state.diagnosticContext = customDiagnosticContext(func(_ printer.SymbolAccessibilityResult) *SymbolAccessibilityDiagnostic {
 		return &SymbolAccessibilityDiagnostic{
-			diagnosticMessage:	diagnostics.Default_export_of_the_module_has_or_is_using_private_name_0,
-			errorNode:		input,
+			diagnosticMessage: diagnostics.Default_export_of_the_module_has_or_is_using_private_name_0,
+			errorNode:         input,
 		}
 	})
 	tx.tracker.PushErrorFallbackNode(assignment)
@@ -1417,7 +1416,7 @@ func (tx *DeclarationTransformer) transformCommonJSExportWorker(input *ast.Node,
 		nameText = name.Text()
 	}
 	if tx.witnessedCjsExports.Has(nameText) && nameText != "" {
-		return nil	// Already emitted this export name
+		return nil // Already emitted this export name
 	}
 	tx.witnessedCjsExports.Add(nameText)
 	tx.resultHasExternalModuleIndicator = true
@@ -1532,8 +1531,8 @@ func (tx *DeclarationTransformer) transformCommonJSExportWorker(input *ast.Node,
 			newId := tx.Factory().NewUniqueNameEx("_default", printer.AutoGenerateOptions{Flags: printer.GeneratedIdentifierFlagsOptimistic})
 			tx.state.diagnosticContext = customDiagnosticContext(func(_ printer.SymbolAccessibilityResult) *SymbolAccessibilityDiagnostic {
 				return &SymbolAccessibilityDiagnostic{
-					diagnosticMessage:	diagnostics.Default_export_of_the_module_has_or_is_using_private_name_0,
-					errorNode:		input,
+					diagnosticMessage: diagnostics.Default_export_of_the_module_has_or_is_using_private_name_0,
+					errorNode:         input,
 				}
 			})
 			tx.tracker.PushErrorFallbackNode(input)
@@ -1573,8 +1572,8 @@ func (tx *DeclarationTransformer) transformCommonJSExportWorker(input *ast.Node,
 	newId := tx.Factory().NewUniqueNameEx("_exported", printer.AutoGenerateOptions{Flags: printer.GeneratedIdentifierFlagsOptimistic})
 	tx.state.diagnosticContext = customDiagnosticContext(func(_ printer.SymbolAccessibilityResult) *SymbolAccessibilityDiagnostic {
 		return &SymbolAccessibilityDiagnostic{
-			diagnosticMessage:	diagnostics.Default_export_of_the_module_has_or_is_using_private_name_0,
-			errorNode:		input,
+			diagnosticMessage: diagnostics.Default_export_of_the_module_has_or_is_using_private_name_0,
+			errorNode:         input,
 		}
 	})
 	tx.tracker.PushErrorFallbackNode(input)
@@ -1908,7 +1907,7 @@ func (tx *DeclarationTransformer) transformFunctionDeclaration(input *ast.Functi
 		tx.ensureTypeParams(input.AsNode(), input.TypeParameters),
 		tx.updateParamList(input.AsNode(), input.Parameters),
 		tx.ensureType(input.AsNode(), false),
-		nil,	/*fullSignature*/
+		nil, /*fullSignature*/
 		nil,
 	)
 }
@@ -1935,7 +1934,7 @@ func (tx *DeclarationTransformer) transformModuleDeclaration(input *ast.ModuleDe
 		statements := tx.Visitor().VisitNodes(inner.StatementList())
 		lateStatements := tx.transformAndReplaceLatePaintedStatements(statements)
 		if input.Flags&ast.NodeFlagsAmbient != 0 {
-			tx.needsScopeFixMarker = false	// If it was `declare`'d everything is implicitly exported already, ignore late printed "privates"
+			tx.needsScopeFixMarker = false // If it was `declare`'d everything is implicitly exported already, ignore late printed "privates"
 		}
 		// With the final list of statements, there are 3 possibilities:
 		// 1. There's an export assignment or export declaration in the namespace - do nothing
@@ -2095,7 +2094,7 @@ func (tx *DeclarationTransformer) transformClassDeclaration(input *ast.ClassDecl
 	extendsClause := ast.GetClassExtendsHeritageElement(input.AsNode())
 
 	if extendsClause != nil && !ast.IsEntityNameExpression(extendsClause.AsExpressionWithTypeArguments().Expression) && extendsClause.AsExpressionWithTypeArguments().Expression.Kind != ast.KindNullKeyword {
-		tx.tracker.ReportInferenceFallback(extendsClause.AsExpressionWithTypeArguments().Expression)	// Add an isolated declarations error on this extends clause
+		tx.tracker.ReportInferenceFallback(extendsClause.AsExpressionWithTypeArguments().Expression) // Add an isolated declarations error on this extends clause
 		oldId := "default"
 		if ast.NodeIsPresent(input.Name()) && ast.IsIdentifier(input.Name()) && len(input.Name().Text()) > 0 {
 			oldId = input.Name().Text()
@@ -2103,9 +2102,9 @@ func (tx *DeclarationTransformer) transformClassDeclaration(input *ast.ClassDecl
 		newId := tx.Factory().NewUniqueNameEx(oldId+"_base", printer.AutoGenerateOptions{Flags: printer.GeneratedIdentifierFlagsOptimistic})
 		tx.state.diagnosticContext = customDiagnosticContext(func(_ printer.SymbolAccessibilityResult) *SymbolAccessibilityDiagnostic {
 			return &SymbolAccessibilityDiagnostic{
-				diagnosticMessage:	diagnostics.X_extends_clause_of_exported_class_0_has_or_is_using_private_name_1,
-				errorNode:		extendsClause,
-				typeName:		input.Name(),
+				diagnosticMessage: diagnostics.X_extends_clause_of_exported_class_0_has_or_is_using_private_name_1,
+				errorNode:         extendsClause,
+				typeName:          input.Name(),
 			}
 		})
 
@@ -2134,7 +2133,7 @@ func (tx *DeclarationTransformer) transformClassDeclaration(input *ast.ClassDecl
 				),
 			}),
 		)
-		retainedHeritageClauses := tx.Visitor().VisitNodes(input.HeritageClauses)	// should just be `implements`
+		retainedHeritageClauses := tx.Visitor().VisitNodes(input.HeritageClauses) // should just be `implements`
 		heritageList := []*ast.Node{
 			newHeritageClause,
 		}
@@ -2172,13 +2171,13 @@ func (tx *DeclarationTransformer) visitThisPropertyAssignments(node *ast.Node) *
 	thisContainer := ast.GetThisContainer(node, false, false)
 	thisTarget = thisContainer.Parent
 	if thisTarget == nil {
-		return node	// thisContainer was source file, can't have expando-this
+		return node // thisContainer was source file, can't have expando-this
 	}
 	if ast.HasStaticModifier(thisContainer) || ast.IsClassStaticBlockDeclaration(thisContainer) {
 		isStatic = true
 	}
 	if thisTarget != tx.enclosingDeclaration {
-		return node	// stop searching within new `this` contexts
+		return node // stop searching within new `this` contexts
 	}
 caseBlock:
 	switch ast.GetAssignmentDeclarationKind(node) {
@@ -2196,9 +2195,9 @@ caseBlock:
 		// See `checkKindsOfPropertyMemberOverrides` in the checker for what we're trying to satisfy here
 		if thisTarget.ClassLikeData().HeritageClauses != nil && len(thisTarget.ClassLikeData().HeritageClauses.Nodes) > 0 && !isClassExtendingNull(thisTarget) {
 			// there is a base type any assignments might be "from"
-			tx.tracker.ReportInferenceFallback(thisTarget)	// Add an isolated declarations error on this class - we can't know how to transform this prop into an assignment without referring to type information
+			tx.tracker.ReportInferenceFallback(thisTarget) // Add an isolated declarations error on this class - we can't know how to transform this prop into an assignment without referring to type information
 			if tx.resolver.IsThisPropertyAssignmentDeclarationRedundant(node) {
-				break caseBlock	// skip assignments whose member is already provided by an `extends` base type (an inherited accessor/method, or an identical inherited property)
+				break caseBlock // skip assignments whose member is already provided by an `extends` base type (an inherited accessor/method, or an identical inherited property)
 				// TODO: If the property has an explicit `@type` annotation, we should probably emit it (maybe with an `override` modifier) instead of skipping it
 			}
 		}
@@ -2213,13 +2212,13 @@ caseBlock:
 		}
 		if ast.HasDynamicName(node) {
 			if !transformers.IsSimpleInlineableExpression(name) {
-				break	// Member either becomes an index signature or is a reassignment
+				break // Member either becomes an index signature or is a reassignment
 			}
 			tx.checkName(node)
-			name = tx.Factory().NewComputedPropertyName(name)	// Convert `this[foo] = expr` to `[foo]: Type`
+			name = tx.Factory().NewComputedPropertyName(name) // Convert `this[foo] = expr` to `[foo]: Type`
 		}
 		if ast.GetTextOfPropertyName(name) == "constructor" {
-			break	// `constructor` is a builtin class member, not allowed to redeclare it
+			break // `constructor` is a builtin class member, not allowed to redeclare it
 		}
 		if ast.IsIdentifier(name) && !scanner.IsIdentifierText(name.Text(), core.LanguageVariantStandard) {
 			name = tx.Factory().NewStringLiteralFromNode(name)
@@ -2293,9 +2292,9 @@ func (tx *DeclarationTransformer) walkBindingPattern(pattern *ast.BindingPattern
 		elems = append(elems, tx.Factory().NewPropertyDeclaration(
 			tx.ensureModifiers(param),
 			elem.Name(),
-			nil,	/*questionOrExclamationToken*/
+			nil, /*questionOrExclamationToken*/
 			tx.ensureType(elem, false),
-			nil,	/*initializer*/
+			nil, /*initializer*/
 		))
 	}
 	return elems
@@ -2442,7 +2441,7 @@ func (tx *DeclarationTransformer) ensureModifiers(node *ast.Node) *ast.ModifierL
 }
 
 func (tx *DeclarationTransformer) ensureModifierFlags(node *ast.Node) ast.ModifierFlags {
-	mask := ast.ModifierFlagsAll ^ (ast.ModifierFlagsPublic | ast.ModifierFlagsAsync | ast.ModifierFlagsOverride)	// No async and override modifiers in declaration files
+	mask := ast.ModifierFlagsAll ^ (ast.ModifierFlagsPublic | ast.ModifierFlagsAsync | ast.ModifierFlagsOverride) // No async and override modifiers in declaration files
 	additions := ast.ModifierFlagsNone
 	if tx.needsDeclare && !isAlwaysType(node) {
 		additions = ast.ModifierFlagsAmbient
@@ -2479,8 +2478,8 @@ func (tx *DeclarationTransformer) ensureTypeParams(node *ast.Node, params *ast.T
 	if data := node.FunctionLikeData(); data != nil && data.FullSignature != nil {
 		if nodes := tx.resolver.CreateTypeParametersOfSignatureDeclaration(node, tx.enclosingDeclaration, declarationEmitNodeBuilderFlags, declarationEmitInternalNodeBuilderFlags, tx.tracker); nodes != nil {
 			typeParameters = &ast.TypeParameterList{
-				Loc:	node.Loc,
-				Nodes:	nodes,
+				Loc:   node.Loc,
+				Nodes: nodes,
 			}
 		}
 	}
@@ -2747,7 +2746,7 @@ func (tx *DeclarationTransformer) getNameExpressionPreferringIdentifier(nameExpr
 		nameExpr = tx.Factory().NewStringLiteral(nameExpr.Text(), ast.TokenFlagsNone)
 	}
 	if ast.IsStringLiteralLike(nameExpr) && scanner.IsIdentifierText(nameExpr.Text(), core.LanguageVariantStandard) {
-		result := tx.Factory().NewIdentifier(nameExpr.Text())	// prefer non-string literal names where possible
+		result := tx.Factory().NewIdentifier(nameExpr.Text()) // prefer non-string literal names where possible
 		kwKind := scanner.IdentifierToKeywordKind(result.AsIdentifier())
 		// keep keywords as strings, except `default`, which has special reformulations in the transformer
 		if kwKind == ast.KindUnknown || kwKind == ast.KindDefaultKeyword {
@@ -2781,7 +2780,7 @@ func (tx *DeclarationTransformer) stripDeclareModifiers(node *ast.Node) *ast.Nod
 			node.AsMutable().SetModifiers(tx.Factory().NewModifierList(filtered))
 		}
 	}
-	return node	// no need to recur into children, only strip at top-level
+	return node // no need to recur into children, only strip at top-level
 }
 
 func (tx *DeclarationTransformer) visitCJSExportAssignments(expression *ast.Node) *ast.Node {
@@ -2799,7 +2798,7 @@ func (tx *DeclarationTransformer) visitCJSExportAssignments(expression *ast.Node
 				}
 			}
 		}
-		return tx.cjsExportAssignmentVisitor.VisitEachChild(expression)	// recur through the whole tree, looking for module.exports=
+		return tx.cjsExportAssignmentVisitor.VisitEachChild(expression) // recur through the whole tree, looking for module.exports=
 	}
 	return nil
 }
@@ -2826,7 +2825,7 @@ func (tx *DeclarationTransformer) visitNestedExpression(expression *ast.Node) *a
 				}
 			}
 		}
-		return tx.expressionVisitor.VisitEachChild(expression)	// recur through the whole tree, looking for special assignments
+		return tx.expressionVisitor.VisitEachChild(expression) // recur through the whole tree, looking for special assignments
 	}
 	return nil
 }
@@ -2862,7 +2861,7 @@ func (tx *DeclarationTransformer) transformExpandoAssignment(node *ast.BinaryExp
 	}
 
 	if ast.IsVariableDeclaration(declaration) && !ast.IsFunctionLike(declaration.Initializer()) {
-		return	// We're going to add a type, no need to dupe members with a namespace
+		return // We're going to add a type, no need to dupe members with a namespace
 	}
 
 	host := declaration.Symbol()

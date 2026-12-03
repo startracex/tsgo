@@ -19,8 +19,8 @@ func TestGetContainingList_NamedImports(t *testing.T) {
 } from "./bar";`
 
 	sourceFile := parser.ParseSourceFile(ast.SourceFileParseOptions{
-		FileName:	"/test.ts",
-		PathKey:	"/test.ts",
+		FileName: "/test.ts",
+		PathKey:  "/test.ts",
 	}, text, core.ScriptKindTS)
 
 	// Find ImportSpecifier nodes (AAA and BBB)

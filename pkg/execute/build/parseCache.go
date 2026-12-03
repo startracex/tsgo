@@ -7,8 +7,8 @@ import (
 )
 
 type parseCacheEntry[V comparable] struct {
-	value	V
-	mu	sync.Mutex
+	value V
+	mu    sync.Mutex
 }
 
 type parseCache[K comparable, V comparable] struct {

@@ -15,8 +15,8 @@ import (
 
 type ParseCacheKey struct {
 	ast.SourceFileParseOptions
-	ScriptKind	core.ScriptKind
-	Hash		xxh3.Uint128
+	ScriptKind core.ScriptKind
+	Hash       xxh3.Uint128
 }
 
 func NewParseCacheKey(
@@ -28,9 +28,9 @@ func NewParseCacheKey(
 		scriptKind = core.EnsureScriptKindFromFileName(options.FileName)
 	}
 	return ParseCacheKey{
-		SourceFileParseOptions:	options,
-		Hash:			hash,
-		ScriptKind:		scriptKind,
+		SourceFileParseOptions: options,
+		Hash:                   hash,
+		ScriptKind:             scriptKind,
 	}
 }
 
@@ -38,7 +38,7 @@ func NewParseCacheKey(
 // original content, mapper transform identity, and diagnostic locale together.
 type ContentMappedParseCacheKey struct {
 	ast.SourceFileParseOptions
-	Hash	xxh3.Uint128
+	Hash xxh3.Uint128
 }
 
 func contentMappedParseCacheKey(options ast.SourceFileParseOptions, rawHash, transformIdentity xxh3.Uint128, diagnosticLocale locale.Locale) ContentMappedParseCacheKey {

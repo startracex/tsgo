@@ -10,17 +10,17 @@ import (
 func newMarkerTest(t *testing.T) *FourslashTest {
 	data := ParseTestData(t, `const /*first*/x = /*second*/1; /*third*/`, "markers.ts")
 	return &FourslashTest{
-		testData:	&data,
-		activeFilename:	data.Markers[0].FileName(),
+		testData:       &data,
+		activeFilename: data.Markers[0].FileName(),
 	}
 }
 
 func TestGoToEachMarker(t *testing.T) {
 	t.Parallel()
 	for _, tt := range []struct {
-		name		string
-		selected	[]string
-		want		[]string
+		name     string
+		selected []string
+		want     []string
 	}{
 		{name: "all", want: []string{"first", "second", "third"}},
 		{name: "empty", selected: []string{}, want: []string{"first", "second", "third"}},

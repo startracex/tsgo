@@ -21,18 +21,18 @@ type Project interface {
 }
 
 type projectAndTextDocumentPosition struct {
-	project			Project
-	ls			*LanguageService
-	Uri			lsproto.DocumentUri
-	Position		lsproto.Position
-	symbolData		*SymbolAndEntriesData
-	forOriginalLocation	bool
+	project             Project
+	ls                  *LanguageService
+	Uri                 lsproto.DocumentUri
+	Position            lsproto.Position
+	symbolData          *SymbolAndEntriesData
+	forOriginalLocation bool
 }
 
 type response[Resp any] struct {
-	complete		bool
-	result			Resp
-	forOriginalLocation	bool
+	complete            bool
+	result              Resp
+	forOriginalLocation bool
 }
 
 type CrossProjectOrchestrator interface {
@@ -136,10 +136,10 @@ func (defaultLs *LanguageService) handleCrossProject[Req lsproto.HasTextDocument
 							// Optimization: don't enqueue if will be discarded
 							if canSearchProject(defProject) {
 								enqueueItem(projectAndTextDocumentPosition{
-									project:		defProject,
-									Uri:			uri,
-									Position:		position,
-									forOriginalLocation:	true,
+									project:             defProject,
+									Uri:                 uri,
+									Position:            position,
+									forOriginalLocation: true,
 								})
 							}
 						}
@@ -163,20 +163,20 @@ func (defaultLs *LanguageService) handleCrossProject[Req lsproto.HasTextDocument
 
 	// Initial set of projects and locations in the queue, starting with default project
 	initialItem := projectAndTextDocumentPosition{
-		project:	defaultProject,
-		ls:		defaultLs,
-		Uri:		params.TextDocumentURI(),
-		Position:	params.TextDocumentPosition(),
+		project:  defaultProject,
+		ls:       defaultLs,
+		Uri:      params.TextDocumentURI(),
+		Position: params.TextDocumentPosition(),
 	}
 	initialItem.symbolData = defaultProjectData
 	enqueueItem(initialItem)
 	for _, project := range allProjects {
 		if project != defaultProject {
 			enqueueItem(projectAndTextDocumentPosition{
-				project:	project,
+				project: project,
 				// TODO!! symlinks need to change the URI
-				Uri:		params.TextDocumentURI(),
-				Position:	params.TextDocumentPosition(),
+				Uri:      params.TextDocumentURI(),
+				Position: params.TextDocumentPosition(),
 			})
 		}
 	}
@@ -256,23 +256,23 @@ func (defaultLs *LanguageService) handleCrossProject[Req lsproto.HasTextDocument
 				// Enqueue the project and location for further processing
 				if loadedProject.HasFile(defaultDefinition.TextDocumentURI().FileName()) {
 					enqueueItem(projectAndTextDocumentPosition{
-						project:	loadedProject,
-						Uri:		defaultDefinition.TextDocumentURI(),
-						Position:	defaultDefinition.TextDocumentPosition(),
+						project:  loadedProject,
+						Uri:      defaultDefinition.TextDocumentURI(),
+						Position: defaultDefinition.TextDocumentPosition(),
 					})
 					hasMoreWork = true
 				} else if sourcePos := defaultDefinition.GetSourcePosition(); sourcePos != nil && loadedProject.HasFile(sourcePos.TextDocumentURI().FileName()) {
 					enqueueItem(projectAndTextDocumentPosition{
-						project:	loadedProject,
-						Uri:		sourcePos.TextDocumentURI(),
-						Position:	sourcePos.TextDocumentPosition(),
+						project:  loadedProject,
+						Uri:      sourcePos.TextDocumentURI(),
+						Position: sourcePos.TextDocumentPosition(),
 					})
 					hasMoreWork = true
 				} else if generatedPos := defaultDefinition.GetGeneratedPosition(); generatedPos != nil && loadedProject.HasFile(generatedPos.TextDocumentURI().FileName()) {
 					enqueueItem(projectAndTextDocumentPosition{
-						project:	loadedProject,
-						Uri:		generatedPos.TextDocumentURI(),
-						Position:	generatedPos.TextDocumentPosition(),
+						project:  loadedProject,
+						Uri:      generatedPos.TextDocumentURI(),
+						Position: generatedPos.TextDocumentPosition(),
 					})
 					hasMoreWork = true
 				}

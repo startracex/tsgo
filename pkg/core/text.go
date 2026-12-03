@@ -7,8 +7,8 @@ type TextPos int32
 // TextRange
 
 type TextRange struct {
-	pos	TextPos
-	end	TextPos
+	pos TextPos
+	end TextPos
 }
 
 func NewTextRange(pos int, end int) TextRange {

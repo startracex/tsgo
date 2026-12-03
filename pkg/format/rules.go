@@ -24,14 +24,14 @@ func getAllRules() []ruleSpec {
 			newTokens = append(newTokens, token)
 		}
 		return tokenRange{
-			isSpecific:	false,
-			tokens:		newTokens,
+			isSpecific: false,
+			tokens:     newTokens,
 		}
 	}
 
 	anyToken := tokenRange{
-		isSpecific:	false,
-		tokens:		allTokens,
+		isSpecific: false,
+		tokens:     allTokens,
 	}
 
 	anyTokenIncludingMultilineComments := tokenRangeFromEx(allTokens, ast.KindMultiLineCommentTrivia)
@@ -261,7 +261,7 @@ func getAllRules() []ruleSpec {
 		rule("NoSpaceAfterCloseAngularBracket", ast.KindGreaterThanToken, []ast.Kind{ast.KindOpenParenToken, ast.KindOpenBracketToken, ast.KindGreaterThanToken, ast.KindCommaToken}, []contextPredicate{
 			isNonJsxSameLineTokenContext,
 			isTypeArgumentOrParameterOrAssertionContext,
-			isNotFunctionDeclContext,	/*To prevent an interference with the SpaceBeforeOpenParenInFuncDecl rule*/
+			isNotFunctionDeclContext, /*To prevent an interference with the SpaceBeforeOpenParenInFuncDecl rule*/
 			isNonTypeAssertionContext,
 		}, ruleActionDeleteSpace),
 
@@ -427,16 +427,16 @@ func getAllRules() []ruleSpec {
 
 func tokenRangeFrom(tokens ...ast.Kind) tokenRange {
 	return tokenRange{
-		isSpecific:	true,
-		tokens:		tokens,
+		isSpecific: true,
+		tokens:     tokens,
 	}
 }
 
 func tokenRangeFromEx(prefix []ast.Kind, tokens ...ast.Kind) tokenRange {
 	tokens = append(prefix, tokens...)
 	return tokenRange{
-		isSpecific:	true,
-		tokens:		tokens,
+		isSpecific: true,
+		tokens:     tokens,
 	}
 }
 

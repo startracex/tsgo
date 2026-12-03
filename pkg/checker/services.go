@@ -121,7 +121,7 @@ func (c *Checker) getSymbolsInScope(location *ast.Node, meaning ast.SymbolFlags)
 
 	populateSymbols()
 
-	symbols.Delete(ast.InternalSymbolNameThis)	// Not a symbol, a keyword
+	symbols.Delete(ast.InternalSymbolNameThis) // Not a symbol, a keyword
 	return symbolsToArray(symbols)
 }
 
@@ -208,7 +208,7 @@ func (c *Checker) IsValidPropertyAccessForCompletions(node *ast.Node, t *Type, p
 	return c.isPropertyAccessible(
 		node,
 		node.Kind == ast.KindPropertyAccessExpression && node.Expression().Kind == ast.KindSuperKeyword,
-		false,	/*isWrite*/
+		false, /*isWrite*/
 		t,
 		property,
 	)
@@ -362,8 +362,8 @@ func (c *Checker) runWithInferenceBlockedFromSourceNode[T any](node *ast.Node, f
 
 func GetResolvedSignatureForSignatureHelp(node *ast.Node, argumentCount int, c *Checker) (*Signature, []*Signature) {
 	type result struct {
-		signature	*Signature
-		candidates	[]*Signature
+		signature  *Signature
+		candidates []*Signature
 	}
 	res := c.runWithoutResolvedSignatureCaching(node, func() result {
 		signature, candidates := c.getResolvedSignatureWorker(node, CheckModeIsForSignatureHelp, argumentCount)
@@ -827,16 +827,16 @@ func (c *Checker) GetConstantValue(node *ast.Node) any {
 	}
 
 	if c.symbolNodeLinks.Get(node).resolvedSymbol == nil {
-		c.checkExpressionCached(node)	// ensure cached resolved symbol is set
+		c.checkExpressionCached(node) // ensure cached resolved symbol is set
 	}
 	symbol := c.symbolNodeLinks.Get(node).resolvedSymbol
 	if symbol == nil && ast.IsEntityNameExpression(node) {
 		symbol = c.resolveEntityName(
 			node,
 			ast.SymbolFlagsValue,
-			true,	/*ignoreErrors*/
-			false,	/*dontResolveAlias*/
-			nil,	/*location*/
+			true,  /*ignoreErrors*/
+			false, /*dontResolveAlias*/
+			nil,   /*location*/
 		)
 	}
 	if symbol != nil && symbol.Flags()&ast.SymbolFlagsEnumMember != 0 {
@@ -925,33 +925,33 @@ func (c *Checker) GetContextualTypeForArrayLiteralAtPosition(contextualArrayType
 	return c.getContextualTypeForElementExpression(
 		contextualArrayType,
 		elementIndex,
-		-1,	/*length*/
+		-1, /*length*/
 		firstSpreadIndex,
 		lastSpreadIndex,
 	)
 }
 
 var knownGenericTypeNames = map[string]struct{}{
-	"Array":		{},
-	"ArrayLike":		{},
-	"ReadonlyArray":	{},
-	"Promise":		{},
-	"PromiseLike":		{},
-	"Iterable":		{},
-	"IterableIterator":	{},
-	"AsyncIterable":	{},
-	"Set":			{},
-	"WeakSet":		{},
-	"ReadonlySet":		{},
-	"Map":			{},
-	"WeakMap":		{},
-	"ReadonlyMap":		{},
-	"Partial":		{},
-	"Required":		{},
-	"Readonly":		{},
-	"Pick":			{},
-	"Omit":			{},
-	"NonNullable":		{},
+	"Array":            {},
+	"ArrayLike":        {},
+	"ReadonlyArray":    {},
+	"Promise":          {},
+	"PromiseLike":      {},
+	"Iterable":         {},
+	"IterableIterator": {},
+	"AsyncIterable":    {},
+	"Set":              {},
+	"WeakSet":          {},
+	"ReadonlySet":      {},
+	"Map":              {},
+	"WeakMap":          {},
+	"ReadonlyMap":      {},
+	"Partial":          {},
+	"Required":         {},
+	"Readonly":         {},
+	"Pick":             {},
+	"Omit":             {},
+	"NonNullable":      {},
 }
 
 func isKnownGenericTypeName(name string) bool {

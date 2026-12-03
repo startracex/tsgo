@@ -38,47 +38,47 @@ text./*text*/textOnly;`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "attributeName", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
-			Includes:	[]fourslash.CompletionsExpectedItem{"outerAttributeName"},
-			Excludes:	[]string{"CssAttributeValue", "cssOnly", "shared"},
+			Includes: []fourslash.CompletionsExpectedItem{"outerAttributeName"},
+			Excludes: []string{"CssAttributeValue", "cssOnly", "shared"},
 		},
 	})
 	f.VerifyCompletions(t, "attributeValue", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
-			Includes:	[]fourslash.CompletionsExpectedItem{"OuterAttributeValue"},
-			Excludes:	[]string{"CssAttributeValue", "TextAttributeValue"},
+			Includes: []fourslash.CompletionsExpectedItem{"OuterAttributeValue"},
+			Excludes: []string{"CssAttributeValue", "TextAttributeValue"},
 		},
 	})
 	f.VerifyCompletions(t, "css", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
-			Includes:	[]fourslash.CompletionsExpectedItem{"cssOnly", "shared"},
-			Excludes:	[]string{"textOnly"},
+			Includes: []fourslash.CompletionsExpectedItem{"cssOnly", "shared"},
+			Excludes: []string{"textOnly"},
 		},
 	})
 	f.VerifyCompletions(t, "text", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
-			Includes:	[]fourslash.CompletionsExpectedItem{"shared", "textOnly"},
-			Excludes:	[]string{"cssOnly"},
+			Includes: []fourslash.CompletionsExpectedItem{"shared", "textOnly"},
+			Excludes: []string{"cssOnly"},
 		},
 	})
 }

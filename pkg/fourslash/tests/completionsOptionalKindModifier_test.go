@@ -19,24 +19,24 @@ x./*a*/;
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "a", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:		"a?",
-					InsertText:	new("a"),
-					FilterText:	new("a"),
-					Kind:		new(lsproto.CompletionItemKindField),
+					Label:      "a?",
+					InsertText: new("a"),
+					FilterText: new("a"),
+					Kind:       new(lsproto.CompletionItemKindField),
 				},
 				&lsproto.CompletionItem{
-					Label:		"method?",
-					InsertText:	new("method"),
-					FilterText:	new("method"),
-					Kind:		new(lsproto.CompletionItemKindMethod),
+					Label:      "method?",
+					InsertText: new("method"),
+					FilterText: new("method"),
+					Kind:       new(lsproto.CompletionItemKindMethod),
 				},
 			},
 		},

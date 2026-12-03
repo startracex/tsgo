@@ -42,22 +42,22 @@ func TestFormat(t *testing.T) {
 	t.Run("format checker.ts", func(t *testing.T) {
 		t.Parallel()
 		ctx := format.WithFormatCodeSettings(t.Context(), lsutil.FormatCodeSettings{
-			TabSize:				4,
-			IndentSize:				4,
-			BaseIndentSize:				4,
-			NewLineCharacter:			"\n",
-			ConvertTabsToSpaces:			core.TSTrue,
-			IndentStyle:				lsutil.IndentStyleSmart,
-			TrimTrailingWhitespace:			core.TSTrue,
-			InsertSpaceBeforeTypeAnnotation:	core.TSTrue,
+			TabSize:                         4,
+			IndentSize:                      4,
+			BaseIndentSize:                  4,
+			NewLineCharacter:                "\n",
+			ConvertTabsToSpaces:             core.TSTrue,
+			IndentStyle:                     lsutil.IndentStyleSmart,
+			TrimTrailingWhitespace:          core.TSTrue,
+			InsertSpaceBeforeTypeAnnotation: core.TSTrue,
 		}, "\n")
 		filePath := filepath.Join(repo.TestDataPath(), "fixtures/compiler/checker.ts")
 		fileContent, err := os.ReadFile(filePath)
 		assert.NilError(t, err)
 		text := string(fileContent)
 		sourceFile := parser.ParseSourceFile(ast.SourceFileParseOptions{
-			FileName:	"/checker.ts",
-			PathKey:	"/checker.ts",
+			FileName: "/checker.ts",
+			PathKey:  "/checker.ts",
 		}, text, core.ScriptKindTS)
 		edits := format.FormatDocument(ctx, sourceFile)
 		newText := applyBulkEdits(text, edits)
@@ -69,11 +69,11 @@ func TestFormat(t *testing.T) {
 func TestFormatPrintedFragment(t *testing.T) {
 	t.Parallel()
 	for _, tt := range []struct {
-		name		string
-		text		string
-		kind		ast.Kind
-		want		string
-		semicolons	lsutil.SemicolonPreference
+		name       string
+		text       string
+		kind       ast.Kind
+		want       string
+		semicolons lsutil.SemicolonPreference
 	}{
 		{"class member", "class C { method(x:number){return x;} }", ast.KindMethodDeclaration, "method(x: number) { return x; }", lsutil.SemicolonPreferenceIgnore},
 		{"case clause", "switch (x) { case 1: break; }", ast.KindCaseClause, "case 1: break;", lsutil.SemicolonPreferenceIgnore},
@@ -147,22 +147,22 @@ func BenchmarkFormatPrintedFragmentBranches(b *testing.B) {
 
 func BenchmarkFormat(b *testing.B) {
 	ctx := format.WithFormatCodeSettings(b.Context(), lsutil.FormatCodeSettings{
-		TabSize:				4,
-		IndentSize:				4,
-		BaseIndentSize:				4,
-		NewLineCharacter:			"\n",
-		ConvertTabsToSpaces:			core.TSTrue,
-		IndentStyle:				lsutil.IndentStyleSmart,
-		TrimTrailingWhitespace:			core.TSTrue,
-		InsertSpaceBeforeTypeAnnotation:	core.TSTrue,
+		TabSize:                         4,
+		IndentSize:                      4,
+		BaseIndentSize:                  4,
+		NewLineCharacter:                "\n",
+		ConvertTabsToSpaces:             core.TSTrue,
+		IndentStyle:                     lsutil.IndentStyleSmart,
+		TrimTrailingWhitespace:          core.TSTrue,
+		InsertSpaceBeforeTypeAnnotation: core.TSTrue,
 	}, "\n")
 	filePath := filepath.Join(repo.TestDataPath(), "fixtures/compiler/checker.ts")
 	fileContent, err := os.ReadFile(filePath)
 	assert.NilError(b, err)
 	text := string(fileContent)
 	sourceFile := parser.ParseSourceFile(ast.SourceFileParseOptions{
-		FileName:	"/checker.ts",
-		PathKey:	"/checker.ts",
+		FileName: "/checker.ts",
+		PathKey:  "/checker.ts",
 	}, text, core.ScriptKindTS)
 
 	b.Run("format checker.ts", func(b *testing.B) {
@@ -173,7 +173,7 @@ func BenchmarkFormat(b *testing.B) {
 		}
 	})
 
-	b.Run("format checker.ts (no edit application)", func(b *testing.B) {	// for comparison (how long does applying many edits take?)
+	b.Run("format checker.ts (no edit application)", func(b *testing.B) { // for comparison (how long does applying many edits take?)
 		for b.Loop() {
 			edits := format.FormatDocument(ctx, sourceFile)
 			assert.Assert(b, len(edits) > 0)
@@ -181,7 +181,7 @@ func BenchmarkFormat(b *testing.B) {
 	})
 
 	p := printer.NewPrinter(printer.PrinterOptions{}, printer.PrintHandlers{}, printer.NewEmitContext())
-	b.Run("pretty print checker.ts", func(b *testing.B) {	// for comparison
+	b.Run("pretty print checker.ts", func(b *testing.B) { // for comparison
 		for b.Loop() {
 			newText := p.EmitSourceFile(sourceFile)
 			assert.Assert(b, len(newText) > 0)

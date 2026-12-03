@@ -13,19 +13,19 @@ import (
 type KnownDirectoryLink struct {
 	// Matches the spelling used to reach the symlink. Used to preserve the
 	// spelling of child paths when substituting the real directory.
-	Symlink	tspath.RootedDirectoryPath
+	Symlink tspath.RootedDirectoryPath
 	// Matches the casing returned by `realpath`. Used to compute the `realpath` of children.
-	Real	tspath.RootedDirectoryPath
+	Real tspath.RootedDirectoryPath
 	// Canonical key for Real, stored to avoid repeated recomputation.
-	RealPath	tspath.PathKey
+	RealPath tspath.PathKey
 }
 
 type KnownSymlinks struct {
-	directories		collections.SyncMap[tspath.PathKey, *KnownDirectoryLink]
-	directoriesByRealpath	collections.SyncMap[tspath.PathKey, *collections.SyncSet[tspath.RootedDirectoryPath]]
-	files			collections.SyncMap[tspath.PathKey, tspath.RootedFilePath]
-	filesByRealpath		collections.SyncMap[tspath.PathKey, *collections.SyncSet[tspath.RootedFilePath]]
-	caseSensitivity		tspath.CaseSensitivity
+	directories           collections.SyncMap[tspath.PathKey, *KnownDirectoryLink]
+	directoriesByRealpath collections.SyncMap[tspath.PathKey, *collections.SyncSet[tspath.RootedDirectoryPath]]
+	files                 collections.SyncMap[tspath.PathKey, tspath.RootedFilePath]
+	filesByRealpath       collections.SyncMap[tspath.PathKey, *collections.SyncSet[tspath.RootedFilePath]]
+	caseSensitivity       tspath.CaseSensitivity
 }
 
 func (cache *KnownSymlinks) HasDirectory(symlinkPath tspath.PathKey) bool {
@@ -113,8 +113,8 @@ func (cache *KnownSymlinks) ProcessResolution(originalFileName tspath.RootedFile
 				commonOriginal,
 				symlinkPath,
 				&KnownDirectoryLink{
-					Real:		commonResolved,
-					RealPath:	cache.caseSensitivity.PathKey(commonResolved.AsPath()),
+					Real:     commonResolved,
+					RealPath: cache.caseSensitivity.PathKey(commonResolved.AsPath()),
 				},
 			)
 		}

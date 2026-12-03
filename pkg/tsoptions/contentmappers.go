@@ -20,8 +20,8 @@ import (
 // and package directory. It never executes the package. On failure it returns a diagnostic describing why
 // the mapper could not be resolved; on success the diagnostic is nil.
 type contentMapperResolutionHost struct {
-	fs			vfs.FS
-	currentDirectory	tspath.RootedDirectoryPath
+	fs               vfs.FS
+	currentDirectory tspath.RootedDirectoryPath
 }
 
 func (h *contentMapperResolutionHost) FS() vfs.FS {
@@ -35,8 +35,8 @@ func (h *contentMapperResolutionHost) GetCurrentDirectory() tspath.RootedDirecto
 func resolveContentMapperManifest(host ParseConfigHost, containingFile tspath.RootedFilePath, packageName string) (contentmapper.Manifest, tspath.RootedDirectoryPath, *ast.Diagnostic) {
 	fs := host.FS()
 	resolver := module.NewResolver(module.ResolverOptions{
-		Host:			&contentMapperResolutionHost{fs: fs, currentDirectory: containingFile.Directory()},
-		CompilerOptions:	&core.CompilerOptions{ModuleResolution: core.ModuleResolutionKindBundler},
+		Host:            &contentMapperResolutionHost{fs: fs, currentDirectory: containingFile.Directory()},
+		CompilerOptions: &core.CompilerOptions{ModuleResolution: core.ModuleResolutionKindBundler},
 	})
 	resolved := resolver.ResolvePackageDirectory(packageName, containingFile, core.ResolutionModeNone, nil)
 	if resolved == nil || resolved.ResolvedFileName == "" {

@@ -30,7 +30,7 @@ export function use<T>(ctx: any): T | undefined {
 	capabilities := &lsproto.ClientCapabilities{
 		TextDocument: &lsproto.TextDocumentClientCapabilities{
 			FoldingRange: &lsproto.FoldingRangeClientCapabilities{
-				LineFoldingOnly:	&ptrTrue,
+				LineFoldingOnly: &ptrTrue,
 				FoldingRange: &lsproto.ClientFoldingRangeOptions{
 					CollapsedText: &ptrTrue,
 				},
@@ -55,10 +55,10 @@ export function use<T>(ctx: any): T | undefined {
 	// Line 11:   //
 	// Line 12: }
 	f.VerifyFoldingRangeLines(t, []fourslash.FoldingRangeLineExpected{
-		{StartLine: 0, EndLine: 1},	// if block: keep the trailing else visible
-		{StartLine: 2, EndLine: 8},	// else block: closing line included
-		{StartLine: 5, EndLine: 7},	// inner if block: closing line included
-		{StartLine: 10, EndLine: 12},	// function: closing line at EOF included
+		{StartLine: 0, EndLine: 1},   // if block: keep the trailing else visible
+		{StartLine: 2, EndLine: 8},   // else block: closing line included
+		{StartLine: 5, EndLine: 7},   // inner if block: closing line included
+		{StartLine: 10, EndLine: 12}, // function: closing line at EOF included
 	})
 }
 
@@ -83,7 +83,7 @@ const z = 3;
 	capabilities := &lsproto.ClientCapabilities{
 		TextDocument: &lsproto.TextDocumentClientCapabilities{
 			FoldingRange: &lsproto.FoldingRangeClientCapabilities{
-				LineFoldingOnly:	&ptrTrue,
+				LineFoldingOnly: &ptrTrue,
 				FoldingRange: &lsproto.ClientFoldingRangeOptions{
 					CollapsedText: &ptrTrue,
 				},
@@ -107,10 +107,10 @@ const z = 3;
 	// Line 11: // #endregion
 	// Line 12: // #endregion
 	f.VerifyFoldingRangeLines(t, []fourslash.FoldingRangeLineExpected{
-		{StartLine: 0, EndLine: 5},	// #region MyRegion: NOT adjusted (ends with "n", not a closing pair)
-		{StartLine: 2, EndLine: 4},	// function foo() block: closing line included
-		{StartLine: 7, EndLine: 12},	// #region Outer: NOT adjusted
-		{StartLine: 9, EndLine: 11},	// #region Inner: NOT adjusted
+		{StartLine: 0, EndLine: 5},  // #region MyRegion: NOT adjusted (ends with "n", not a closing pair)
+		{StartLine: 2, EndLine: 4},  // function foo() block: closing line included
+		{StartLine: 7, EndLine: 12}, // #region Outer: NOT adjusted
+		{StartLine: 9, EndLine: 11}, // #region Inner: NOT adjusted
 	})
 }
 
@@ -157,38 +157,38 @@ if (Math.random()) {
 
 }`
 	for _, test := range []struct {
-		lineFoldingOnly	bool
-		expected	[]fourslash.FoldingRangeLineExpected
+		lineFoldingOnly bool
+		expected        []fourslash.FoldingRangeLineExpected
 	}{
 		{
 			expected: []fourslash.FoldingRangeLineExpected{
-				{StartLine: 0, EndLine: 2},	// else on following line: if block
-				{StartLine: 3, EndLine: 5},	// else on following line: else-if block
-				{StartLine: 7, EndLine: 9},	// else on same line: if block
-				{StartLine: 9, EndLine: 11},	// else on same line: else-if block
-				{StartLine: 13, EndLine: 15},	// statement on same line
-				{StartLine: 17, EndLine: 19},	// contents on following lines: if block
-				{StartLine: 20, EndLine: 20},	// contents on following lines: block comment
-				{StartLine: 23, EndLine: 25},	// empty statement on same line
-				{StartLine: 27, EndLine: 29},	// comment on same line
-				{StartLine: 31, EndLine: 33},	// statement before closing brace
-				{StartLine: 35, EndLine: 37},	// end-of-file on same line
+				{StartLine: 0, EndLine: 2},   // else on following line: if block
+				{StartLine: 3, EndLine: 5},   // else on following line: else-if block
+				{StartLine: 7, EndLine: 9},   // else on same line: if block
+				{StartLine: 9, EndLine: 11},  // else on same line: else-if block
+				{StartLine: 13, EndLine: 15}, // statement on same line
+				{StartLine: 17, EndLine: 19}, // contents on following lines: if block
+				{StartLine: 20, EndLine: 20}, // contents on following lines: block comment
+				{StartLine: 23, EndLine: 25}, // empty statement on same line
+				{StartLine: 27, EndLine: 29}, // comment on same line
+				{StartLine: 31, EndLine: 33}, // statement before closing brace
+				{StartLine: 35, EndLine: 37}, // end-of-file on same line
 			},
 		},
 		{
-			lineFoldingOnly:	true,
+			lineFoldingOnly: true,
 			expected: []fourslash.FoldingRangeLineExpected{
-				{StartLine: 0, EndLine: 2},	// else on following line: if block
-				{StartLine: 3, EndLine: 5},	// else on following line: else-if block
-				{StartLine: 7, EndLine: 8},	// else on same line: if block
-				{StartLine: 9, EndLine: 11},	// else on same line: else-if block
-				{StartLine: 13, EndLine: 14},	// statement on same line
-				{StartLine: 17, EndLine: 19},	// contents on following lines: if block
-				{StartLine: 20, EndLine: 20},	// contents on following lines: block comment
-				{StartLine: 23, EndLine: 24},	// empty statement on same line
-				{StartLine: 27, EndLine: 28},	// comment on same line
-				{StartLine: 31, EndLine: 33},	// statement before closing brace
-				{StartLine: 35, EndLine: 37},	// end-of-file on same line
+				{StartLine: 0, EndLine: 2},   // else on following line: if block
+				{StartLine: 3, EndLine: 5},   // else on following line: else-if block
+				{StartLine: 7, EndLine: 8},   // else on same line: if block
+				{StartLine: 9, EndLine: 11},  // else on same line: else-if block
+				{StartLine: 13, EndLine: 14}, // statement on same line
+				{StartLine: 17, EndLine: 19}, // contents on following lines: if block
+				{StartLine: 20, EndLine: 20}, // contents on following lines: block comment
+				{StartLine: 23, EndLine: 24}, // empty statement on same line
+				{StartLine: 27, EndLine: 28}, // comment on same line
+				{StartLine: 31, EndLine: 33}, // statement before closing brace
+				{StartLine: 35, EndLine: 37}, // end-of-file on same line
 			},
 		},
 	} {
@@ -274,13 +274,13 @@ func TestFoldingRangeLineFoldingOnlyWithUnmappedTrailingMarkup(t *testing.T) {
 				},
 			},
 		},
-		ContentMapperSpawner:	contentmappertest.NewSpawner(),
-		RunExternalCode:	true,
+		ContentMapperSpawner: contentmappertest.NewSpawner(),
+		RunExternalCode:      true,
 	})
 	defer done()
 
 	f.GoToFile(t, "/app.component")
 	f.VerifyFoldingRangeLines(t, []fourslash.FoldingRangeLineExpected{
-		{StartLine: 0, EndLine: 1},	// keep trailing host markup on line 2 visible
+		{StartLine: 0, EndLine: 1}, // keep trailing host markup on line 2 visible
 	})
 }

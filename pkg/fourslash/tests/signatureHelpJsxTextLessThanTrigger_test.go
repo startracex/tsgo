@@ -27,8 +27,8 @@ const text = () => {
 	f.GoToMarker(t, "m")
 	f.Insert(t, "<")
 	f.VerifyNoSignatureHelpWithContext(t, &lsproto.SignatureHelpContext{
-		TriggerKind:		lsproto.SignatureHelpTriggerKindTriggerCharacter,
-		TriggerCharacter:	new("<"),
-		IsRetrigger:		false,
+		TriggerKind:      lsproto.SignatureHelpTriggerKindTriggerCharacter,
+		TriggerCharacter: new("<"),
+		IsRetrigger:      false,
 	})
 }

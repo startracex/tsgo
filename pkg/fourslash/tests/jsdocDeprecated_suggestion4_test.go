@@ -29,10 +29,10 @@ function B() {
 	f.GoToFile(t, "a.tsx")
 	f.VerifySuggestionDiagnostics(t, []*lsproto.Diagnostic{
 		{
-			Message:	lsproto.StringOrMarkupContent{String: new("'x' is deprecated.")},
-			Code:		&lsproto.IntegerOrString{Integer: new(int32(6385))},
-			Range:		f.Ranges()[0].LSRange,
-			Tags:		&[]lsproto.DiagnosticTag{lsproto.DiagnosticTagDeprecated},
+			Message: lsproto.StringOrMarkupContent{String: new("'x' is deprecated.")},
+			Code:    &lsproto.IntegerOrString{Integer: new(int32(6385))},
+			Range:   f.Ranges()[0].LSRange,
+			Tags:    &[]lsproto.DiagnosticTag{lsproto.DiagnosticTagDeprecated},
 		},
 	})
 }

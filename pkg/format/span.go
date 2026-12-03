@@ -96,7 +96,7 @@ func getOwnOrInheritedDelta(n *ast.Node, options lsutil.FormatCodeSettings, sour
 		}
 
 		if ShouldIndentChildNode(options, n, child, sourceFile) {
-			return options.IndentSize	// !!! nil check???
+			return options.IndentSize // !!! nil check???
 		}
 
 		previousLine = line
@@ -148,41 +148,41 @@ func prepareRangeContainsErrorFunction(errors []*ast.Diagnostic, originalRange c
 
 			index++
 		}
-		return false	// unreachable
+		return false // unreachable
 	}
 }
 
 type formatSpanWorker struct {
-	originalRange		core.TextRange
-	enclosingNode		*ast.Node
-	initialIndentation	int
-	delta			int
-	requestKind		FormatRequestKind
-	rangeContainsError	func(r core.TextRange) bool
-	sourceFile		*ast.SourceFile
+	originalRange      core.TextRange
+	enclosingNode      *ast.Node
+	initialIndentation int
+	delta              int
+	requestKind        FormatRequestKind
+	rangeContainsError func(r core.TextRange) bool
+	sourceFile         *ast.SourceFile
 
-	ctx	context.Context
+	ctx context.Context
 
-	formattingScanner	*formattingScanner
-	formattingContext	*FormattingContext
+	formattingScanner *formattingScanner
+	formattingContext *FormattingContext
 
-	edits			[]core.TextChange
-	previousRange		TextRangeWithKind
-	previousRangeTriviaEnd	int
-	previousParent		*ast.Node
-	previousRangeStartLine	int
+	edits                  []core.TextChange
+	previousRange          TextRangeWithKind
+	previousRangeTriviaEnd int
+	previousParent         *ast.Node
+	previousRangeStartLine int
 
-	childContextNode		*ast.Node
-	lastIndentedLine		int
-	indentationOnLastIndentedLine	int
+	childContextNode              *ast.Node
+	lastIndentedLine              int
+	indentationOnLastIndentedLine int
 
-	visitor					*ast.NodeVisitor
-	visitingNode				*ast.Node
-	visitingIndenter			*dynamicIndenter
-	visitingNodeStartLine			int
-	visitingUndecoratedNodeStartLine	int
+	visitor                          *ast.NodeVisitor
+	visitingNode                     *ast.Node
+	visitingIndenter                 *dynamicIndenter
+	visitingNodeStartLine            int
+	visitingUndecoratedNodeStartLine int
 
-	currentRules	[]*ruleImpl
+	currentRules []*ruleImpl
 }
 
 func newFormatSpanWorker(
@@ -196,15 +196,15 @@ func newFormatSpanWorker(
 	sourceFile *ast.SourceFile,
 ) *formatSpanWorker {
 	return &formatSpanWorker{
-		ctx:			ctx,
-		originalRange:		originalRange,
-		enclosingNode:		enclosingNode,
-		initialIndentation:	initialIndentation,
-		delta:			delta,
-		requestKind:		requestKind,
-		rangeContainsError:	rangeContainsError,
-		sourceFile:		sourceFile,
-		currentRules:		make([]*ruleImpl, 0, 32),	// increaseInsertionIndex should assert there are no more than 32 rules in a given bucket
+		ctx:                ctx,
+		originalRange:      originalRange,
+		enclosingNode:      enclosingNode,
+		initialIndentation: initialIndentation,
+		delta:              delta,
+		requestKind:        requestKind,
+		rangeContainsError: rangeContainsError,
+		sourceFile:         sourceFile,
+		currentRules:       make([]*ruleImpl, 0, 32), // increaseInsertionIndex should assert there are no more than 32 rules in a given bucket
 	}
 }
 
@@ -264,7 +264,7 @@ func (w *formatSpanWorker) execute(s *formattingScanner) []core.TextChange {
 	if len(remainingTrivia) > 0 {
 		indentation := w.initialIndentation
 		if NodeWillIndentChild(w.formattingContext.Options, w.enclosingNode, nil, w.sourceFile, false) {
-			indentation += opt.IndentSize	// !!! TODO: nil check???
+			indentation += opt.IndentSize // !!! TODO: nil check???
 		}
 
 		w.indentTriviaItems(remainingTrivia, indentation, true, func(item TextRangeWithKind) {
@@ -592,7 +592,7 @@ func (w *formatSpanWorker) computeIndentation(node *ast.Node, startLine int, inh
  */
 func (w *formatSpanWorker) tryComputeIndentationForListItem(startPos int, endPos int, parentStartLine int, r core.TextRange, inheritedIndentation int) int {
 	r2 := core.NewTextRange(startPos, endPos)
-	if r.Overlaps(r2) || r2.ContainedBy(r) {	/* Not to miss zero-range nodes e.g. JsxText */
+	if r.Overlaps(r2) || r2.ContainedBy(r) { /* Not to miss zero-range nodes e.g. JsxText */
 		if inheritedIndentation != -1 {
 			return inheritedIndentation
 		}
@@ -754,7 +754,7 @@ func (w *formatSpanWorker) applyRuleEdits(rule *ruleImpl, previousRange TextRang
 type LineAction int
 
 const (
-	LineActionNone	LineAction	= iota
+	LineActionNone LineAction = iota
 	LineActionLineAdded
 	LineActionLineRemoved
 )
@@ -853,7 +853,7 @@ func (w *formatSpanWorker) getTrailingWhitespaceStartPosition(start int, end int
 	for pos >= start {
 		ch, size := utf8.DecodeRuneInString(text[pos:])
 		if size == 0 {
-			pos--	// multibyte character, rewind more
+			pos-- // multibyte character, rewind more
 			continue
 		}
 		if !stringutil.IsWhiteSpaceSingleLine(ch) {
@@ -1016,8 +1016,8 @@ func getIndentationString(indentation int, options lsutil.FormatCodeSettings) st
 
 func createTextChangeFromStartLength(start int, length int, newText string) core.TextChange {
 	return core.TextChange{
-		NewText:	newText,
-		TextRange:	core.NewTextRange(start, start+length),
+		NewText:   newText,
+		TextRange: core.NewTextRange(start, start+length),
 	}
 }
 
@@ -1119,13 +1119,13 @@ func (w *formatSpanWorker) consumeTokenAndAdvanceScanner(currentTokenInfo tokenI
 }
 
 type dynamicIndenter struct {
-	node		*ast.Node
-	nodeStartLine	int
-	indentation	int
-	delta		int
+	node          *ast.Node
+	nodeStartLine int
+	indentation   int
+	delta         int
 
-	options		lsutil.FormatCodeSettings
-	sourceFile	*ast.SourceFile
+	options    lsutil.FormatCodeSettings
+	sourceFile *ast.SourceFile
 }
 
 func (i *dynamicIndenter) getIndentationForComment(kind ast.Kind, tokenIndentation int, container *ast.Node) int {
@@ -1178,9 +1178,9 @@ func (i *dynamicIndenter) getDelta(child *ast.Node) int {
 func (i *dynamicIndenter) recomputeIndentation(lineAdded bool, parent *ast.Node) {
 	if ShouldIndentChildNode(i.options, parent, i.node, i.sourceFile) {
 		if lineAdded {
-			i.indentation += i.options.IndentSize	// !!! no nil check???
+			i.indentation += i.options.IndentSize // !!! no nil check???
 		} else {
-			i.indentation -= i.options.IndentSize	// !!! no nil check???
+			i.indentation -= i.options.IndentSize // !!! no nil check???
 		}
 		if ShouldIndentChildNode(i.options, i.node, nil, nil) {
 			i.delta = i.options.IndentSize
@@ -1250,11 +1250,11 @@ func getFirstNonDecoratorTokenOfNode(node *ast.Node) ast.Kind {
 
 func (w *formatSpanWorker) getDynamicIndentation(node *ast.Node, nodeStartLine int, indentation int, delta int) *dynamicIndenter {
 	return &dynamicIndenter{
-		node:		node,
-		nodeStartLine:	nodeStartLine,
-		indentation:	indentation,
-		delta:		delta,
-		options:	w.formattingContext.Options,
-		sourceFile:	w.sourceFile,
+		node:          node,
+		nodeStartLine: nodeStartLine,
+		indentation:   indentation,
+		delta:         delta,
+		options:       w.formattingContext.Options,
+		sourceFile:    w.sourceFile,
 	}
 }

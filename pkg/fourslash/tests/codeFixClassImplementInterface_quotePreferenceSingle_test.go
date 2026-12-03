@@ -22,7 +22,7 @@ class Foo implements I {}`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Implement interface 'I'",
+		Description: "Implement interface 'I'",
 		NewFileContent: `interface I {
     a(): void;
     b(x: 'x', y: 'a' | 'b'): 'b';
@@ -40,7 +40,7 @@ class Foo implements I {
     c: 'c';
     d: { e: 'e'; };
 }`,
-		Index:			0,
-		UserPreferences:	&lsutil.UserPreferences{QuotePreference: lsutil.QuotePreference("single")},
+		Index:           0,
+		UserPreferences: &lsutil.UserPreferences{QuotePreference: lsutil.QuotePreference("single")},
 	})
 }

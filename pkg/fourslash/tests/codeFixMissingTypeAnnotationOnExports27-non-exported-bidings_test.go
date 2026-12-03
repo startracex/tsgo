@@ -19,7 +19,7 @@ export const d = a + b + c;`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFixAll(t, fourslash.VerifyCodeFixAllOptions{
-		FixID:	"fixMissingTypeAnnotationOnExports",
+		FixID: "fixMissingTypeAnnotationOnExports",
 		NewFileContent: `let p = { x: 1, y: 2}
 const x: number = p.x;
 const y: number = p.y;

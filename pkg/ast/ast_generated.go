@@ -10,8 +10,8 @@ import (
 )
 
 var (
-	_	= core.Same[string]	// prevent unused import
-	_	atomic.Uint32		// prevent unused import
+	_ = core.Same[string] // prevent unused import
+	_ atomic.Uint32       // prevent unused import
 )
 
 // ──────────────────────────────────────────────────────────────────────
@@ -19,58 +19,58 @@ var (
 // ──────────────────────────────────────────────────────────────────────
 
 type NodeFactory struct {
-	hooks					NodeFactoryHooks
-	arrayTypeNodeArena			core.Arena[ArrayTypeNode]
-	binaryExpressionArena			core.Arena[BinaryExpression]
-	blockArena				core.Arena[Block]
-	callExpressionArena			core.Arena[CallExpression]
-	conditionalExpressionArena		core.Arena[ConditionalExpression]
-	constructSignatureDeclarationArena	core.Arena[ConstructSignatureDeclaration]
-	elementAccessExpressionArena		core.Arena[ElementAccessExpression]
-	expressionStatementArena		core.Arena[ExpressionStatement]
-	expressionWithTypeArgumentsArena	core.Arena[ExpressionWithTypeArguments]
-	functionDeclarationArena		core.Arena[FunctionDeclaration]
-	functionTypeNodeArena			core.Arena[FunctionTypeNode]
-	heritageClauseArena			core.Arena[HeritageClause]
-	identifierArena				core.Arena[Identifier]
-	ifStatementArena			core.Arena[IfStatement]
-	importSpecifierArena			core.Arena[ImportSpecifier]
-	indexedAccessTypeNodeArena		core.Arena[IndexedAccessTypeNode]
-	interfaceDeclarationArena		core.Arena[InterfaceDeclaration]
-	intersectionTypeNodeArena		core.Arena[IntersectionTypeNode]
-	jsdocArena				core.Arena[JSDoc]
-	jsdocDeprecatedTagArena			core.Arena[JSDocDeprecatedTag]
-	jsdocTextArena				core.Arena[JSDocText]
-	jsdocUnknownTagArena			core.Arena[JSDocUnknownTag]
-	keywordExpressionArena			core.Arena[KeywordExpression]
-	keywordTypeNodeArena			core.Arena[KeywordTypeNode]
-	literalTypeNodeArena			core.Arena[LiteralTypeNode]
-	methodSignatureDeclarationArena		core.Arena[MethodSignatureDeclaration]
-	modifierListArena			core.Arena[ModifierList]
-	nodeListArena				core.Arena[NodeList]
-	numericLiteralArena			core.Arena[NumericLiteral]
-	parameterDeclarationArena		core.Arena[ParameterDeclaration]
-	parenthesizedExpressionArena		core.Arena[ParenthesizedExpression]
-	parenthesizedTypeNodeArena		core.Arena[ParenthesizedTypeNode]
-	prefixUnaryExpressionArena		core.Arena[PrefixUnaryExpression]
-	propertyAccessExpressionArena		core.Arena[PropertyAccessExpression]
-	propertyAssignmentArena			core.Arena[PropertyAssignment]
-	propertySignatureDeclarationArena	core.Arena[PropertySignatureDeclaration]
-	returnStatementArena			core.Arena[ReturnStatement]
-	stringLiteralArena			core.Arena[StringLiteral]
-	tokenArena				core.Arena[Token]
-	typeAliasDeclarationArena		core.Arena[TypeAliasDeclaration]
-	typeLiteralNodeArena			core.Arena[TypeLiteralNode]
-	typeOperatorNodeArena			core.Arena[TypeOperatorNode]
-	typeParameterDeclarationArena		core.Arena[TypeParameterDeclaration]
-	typeReferenceNodeArena			core.Arena[TypeReferenceNode]
-	unionTypeNodeArena			core.Arena[UnionTypeNode]
-	variableDeclarationArena		core.Arena[VariableDeclaration]
-	variableDeclarationListArena		core.Arena[VariableDeclarationList]
-	variableStatementArena			core.Arena[VariableStatement]
+	hooks                              NodeFactoryHooks
+	arrayTypeNodeArena                 core.Arena[ArrayTypeNode]
+	binaryExpressionArena              core.Arena[BinaryExpression]
+	blockArena                         core.Arena[Block]
+	callExpressionArena                core.Arena[CallExpression]
+	conditionalExpressionArena         core.Arena[ConditionalExpression]
+	constructSignatureDeclarationArena core.Arena[ConstructSignatureDeclaration]
+	elementAccessExpressionArena       core.Arena[ElementAccessExpression]
+	expressionStatementArena           core.Arena[ExpressionStatement]
+	expressionWithTypeArgumentsArena   core.Arena[ExpressionWithTypeArguments]
+	functionDeclarationArena           core.Arena[FunctionDeclaration]
+	functionTypeNodeArena              core.Arena[FunctionTypeNode]
+	heritageClauseArena                core.Arena[HeritageClause]
+	identifierArena                    core.Arena[Identifier]
+	ifStatementArena                   core.Arena[IfStatement]
+	importSpecifierArena               core.Arena[ImportSpecifier]
+	indexedAccessTypeNodeArena         core.Arena[IndexedAccessTypeNode]
+	interfaceDeclarationArena          core.Arena[InterfaceDeclaration]
+	intersectionTypeNodeArena          core.Arena[IntersectionTypeNode]
+	jsdocArena                         core.Arena[JSDoc]
+	jsdocDeprecatedTagArena            core.Arena[JSDocDeprecatedTag]
+	jsdocTextArena                     core.Arena[JSDocText]
+	jsdocUnknownTagArena               core.Arena[JSDocUnknownTag]
+	keywordExpressionArena             core.Arena[KeywordExpression]
+	keywordTypeNodeArena               core.Arena[KeywordTypeNode]
+	literalTypeNodeArena               core.Arena[LiteralTypeNode]
+	methodSignatureDeclarationArena    core.Arena[MethodSignatureDeclaration]
+	modifierListArena                  core.Arena[ModifierList]
+	nodeListArena                      core.Arena[NodeList]
+	numericLiteralArena                core.Arena[NumericLiteral]
+	parameterDeclarationArena          core.Arena[ParameterDeclaration]
+	parenthesizedExpressionArena       core.Arena[ParenthesizedExpression]
+	parenthesizedTypeNodeArena         core.Arena[ParenthesizedTypeNode]
+	prefixUnaryExpressionArena         core.Arena[PrefixUnaryExpression]
+	propertyAccessExpressionArena      core.Arena[PropertyAccessExpression]
+	propertyAssignmentArena            core.Arena[PropertyAssignment]
+	propertySignatureDeclarationArena  core.Arena[PropertySignatureDeclaration]
+	returnStatementArena               core.Arena[ReturnStatement]
+	stringLiteralArena                 core.Arena[StringLiteral]
+	tokenArena                         core.Arena[Token]
+	typeAliasDeclarationArena          core.Arena[TypeAliasDeclaration]
+	typeLiteralNodeArena               core.Arena[TypeLiteralNode]
+	typeOperatorNodeArena              core.Arena[TypeOperatorNode]
+	typeParameterDeclarationArena      core.Arena[TypeParameterDeclaration]
+	typeReferenceNodeArena             core.Arena[TypeReferenceNode]
+	unionTypeNodeArena                 core.Arena[UnionTypeNode]
+	variableDeclarationArena           core.Arena[VariableDeclaration]
+	variableDeclarationListArena       core.Arena[VariableDeclarationList]
+	variableStatementArena             core.Arena[VariableStatement]
 
-	nodeCount	int
-	textCount	int
+	nodeCount int
+	textCount int
 }
 
 // ──────────────────────────────────────────────────────────────────────
@@ -84,7 +84,7 @@ type StatementBase struct {
 
 type IterationStatementBase struct {
 	StatementBase
-	Statement	*Statement
+	Statement *Statement
 }
 
 type ExpressionBase struct {
@@ -118,7 +118,7 @@ type TypeNodeBase struct {
 
 type NodeWithTypeArgumentsBase struct {
 	TypeNodeBase
-	TypeArguments	*TypeList	// Optional
+	TypeArguments *TypeList // Optional
 }
 
 type JSDocTypeBase struct {
@@ -134,12 +134,12 @@ type ExportableBase struct {
 }
 
 type ModifiersBase struct {
-	modifiers *ModifierList	// Optional
+	modifiers *ModifierList // Optional
 }
 
 type LocalsContainerBase struct {
-	Locals		SymbolTable
-	NextContainer	*Node
+	Locals        SymbolTable
+	NextContainer *Node
 }
 
 type FlowNodeBase struct {
@@ -154,16 +154,16 @@ type TypeSyntaxBase struct{}
 
 type FunctionLikeBase struct {
 	LocalsContainerBase
-	TypeParameters	*TypeParameterList	// Optional
-	Parameters	*ParameterList
-	Type		*TypeNode	// Optional
-	FullSignature	*TypeNode	// Optional
+	TypeParameters *TypeParameterList // Optional
+	Parameters     *ParameterList
+	Type           *TypeNode // Optional
+	FullSignature  *TypeNode // Optional
 }
 
 type BodyBase struct {
-	AsteriskToken	*AsteriskToken	// Optional
-	Body		*NodeBody	// Optional
-	EndFlowNode	*FlowNode
+	AsteriskToken *AsteriskToken // Optional
+	Body          *NodeBody      // Optional
+	EndFlowNode   *FlowNode
 }
 
 type FunctionLikeWithBodyBase struct {
@@ -176,15 +176,15 @@ type ClassLikeBase struct {
 	ModifiersBase
 	LocalsContainerBase
 	CompositeBase
-	name		*IdentifierNode		// Optional
-	TypeParameters	*TypeParameterList	// Optional
-	HeritageClauses	*HeritageClauseList	// Optional
-	Members		*ClassElementList
+	name            *IdentifierNode     // Optional
+	TypeParameters  *TypeParameterList  // Optional
+	HeritageClauses *HeritageClauseList // Optional
+	Members         *ClassElementList
 }
 
 type LiteralLikeNodeBase struct {
-	Text		string
-	TokenFlags	TokenFlags
+	Text       string
+	TokenFlags TokenFlags
 }
 
 type LiteralExpressionBase struct {
@@ -194,8 +194,8 @@ type LiteralExpressionBase struct {
 
 type TemplateLiteralLikeNodeBase struct {
 	LiteralLikeNodeBase
-	RawText		string
-	TemplateFlags	TokenFlags
+	RawText       string
+	TemplateFlags TokenFlags
 }
 
 type TypeElementBase struct{}
@@ -204,8 +204,8 @@ type ClassElementBase struct{}
 
 type NamedMemberBase struct {
 	ModifiersBase
-	name		*PropertyName
-	PostfixToken	*TokenNode	// Optional
+	name         *PropertyName
+	PostfixToken *TokenNode // Optional
 }
 
 type ObjectLiteralElementBase struct{}
@@ -231,23 +231,23 @@ type FunctionOrConstructorTypeNodeBase struct {
 
 type UnionOrIntersectionTypeNodeBase struct {
 	TypeNodeBase
-	Types	*TypeList
+	Types *TypeList
 }
 
 type JSDocTagBase struct {
 	NodeBase
-	TagName	*IdentifierNode
-	Comment	*NodeList	// Optional
+	TagName *IdentifierNode
+	Comment *NodeList // Optional
 }
 
 type CaseOrDefaultClauseBase struct {
-	Statements		*StatementList
-	FallthroughFlowNode	*FlowNode
+	Statements          *StatementList
+	FallthroughFlowNode *FlowNode
 }
 
 type JSDocCommentBase struct {
 	NodeBase
-	text	[]string
+	text []string
 }
 
 // ──────────────────────────────────────────────────────────────────────
@@ -255,265 +255,265 @@ type JSDocCommentBase struct {
 // ──────────────────────────────────────────────────────────────────────
 
 type (
-	TokenNode				= Node
-	IdentifierNode				= Node
-	PrivateIdentifierNode			= Node
-	QualifiedNameNode			= Node
-	ComputedPropertyNameNode		= Node
-	DecoratorNode				= Node
-	EmptyStatementNode			= Node
-	IfStatementNode				= Node
-	DoStatementNode				= Node
-	WhileStatementNode			= Node
-	ForStatementNode			= Node
-	ForInOrOfStatementNode			= Node
-	BreakStatementNode			= Node
-	ContinueStatementNode			= Node
-	ReturnStatementNode			= Node
-	WithStatementNode			= Node
-	SwitchStatementNode			= Node
-	CaseBlockNode				= Node
-	CaseClauseNode				= Node
-	DefaultClauseNode			= Node
-	ThrowStatementNode			= Node
-	TryStatementNode			= Node
-	CatchClauseNode				= Node
-	DebuggerStatementNode			= Node
-	LabeledStatementNode			= Node
-	ExpressionStatementNode			= Node
-	BlockNode				= Node
-	VariableStatementNode			= Node
-	VariableDeclarationNode			= Node
-	VariableDeclarationListNode		= Node
-	BindingPatternNode			= Node
-	ParameterDeclarationNode		= Node
-	BindingElementNode			= Node
-	MissingDeclarationNode			= Node
-	FunctionDeclarationNode			= Node
-	ClassDeclarationNode			= Node
-	ClassExpressionNode			= Node
-	HeritageClauseNode			= Node
-	InterfaceDeclarationNode		= Node
-	TypeAliasDeclarationNode		= Node
-	EnumMemberNode				= Node
-	EnumDeclarationNode			= Node
-	ModuleBlockNode				= Node
-	NotEmittedStatementNode			= Node
-	NotEmittedTypeElementNode		= Node
-	ImportDeclarationNode			= Node
-	ExternalModuleReferenceNode		= Node
-	NamespaceImportNode			= Node
-	NamedImportsNode			= Node
-	ExportAssignmentNode			= Node
-	NamespaceExportDeclarationNode		= Node
-	NamespaceExportNode			= Node
-	NamedExportsNode			= Node
-	ExportSpecifierNode			= Node
-	CallSignatureDeclarationNode		= Node
-	ConstructSignatureDeclarationNode	= Node
-	ConstructorDeclarationNode		= Node
-	GetAccessorDeclarationNode		= Node
-	SetAccessorDeclarationNode		= Node
-	IndexSignatureDeclarationNode		= Node
-	MethodSignatureDeclarationNode		= Node
-	MethodDeclarationNode			= Node
-	PropertySignatureDeclarationNode	= Node
-	PropertyDeclarationNode			= Node
-	SemicolonClassElementNode		= Node
-	ClassStaticBlockDeclarationNode		= Node
-	OmittedExpressionNode			= Node
-	KeywordExpressionNode			= Node
-	StringLiteralNode			= Node
-	NumericLiteralNode			= Node
-	BigIntLiteralNode			= Node
-	RegularExpressionLiteralNode		= Node
-	NoSubstitutionTemplateLiteralNode	= Node
-	BinaryExpressionNode			= Node
-	PrefixUnaryExpressionNode		= Node
-	PostfixUnaryExpressionNode		= Node
-	YieldExpressionNode			= Node
-	ArrowFunctionNode			= Node
-	FunctionExpressionNode			= Node
-	AsExpressionNode			= Node
-	SatisfiesExpressionNode			= Node
-	ConditionalExpressionNode		= Node
-	PropertyAccessExpressionNode		= Node
-	ElementAccessExpressionNode		= Node
-	CallExpressionNode			= Node
-	NewExpressionNode			= Node
-	MetaPropertyNode			= Node
-	NonNullExpressionNode			= Node
-	SpreadElementNode			= Node
-	TemplateExpressionNode			= Node
-	TemplateSpanNode			= Node
-	TaggedTemplateExpressionNode		= Node
-	ParenthesizedExpressionNode		= Node
-	ArrayLiteralExpressionNode		= Node
-	ObjectLiteralExpressionNode		= Node
-	SpreadAssignmentNode			= Node
-	PropertyAssignmentNode			= Node
-	ShorthandPropertyAssignmentNode		= Node
-	DeleteExpressionNode			= Node
-	TypeOfExpressionNode			= Node
-	VoidExpressionNode			= Node
-	AwaitExpressionNode			= Node
-	TypeAssertionNode			= Node
-	KeywordTypeNodeNode			= Node
-	UnionTypeNodeNode			= Node
-	IntersectionTypeNodeNode		= Node
-	ConditionalTypeNodeNode			= Node
-	TypeOperatorNodeNode			= Node
-	InferTypeNodeNode			= Node
-	ArrayTypeNodeNode			= Node
-	IndexedAccessTypeNodeNode		= Node
-	TypeReferenceNodeNode			= Node
-	ExpressionWithTypeArgumentsNode		= Node
-	LiteralTypeNodeNode			= Node
-	ThisTypeNodeNode			= Node
-	TypePredicateNodeNode			= Node
-	ImportAttributeNode			= Node
-	ImportAttributesNode			= Node
-	TypeQueryNodeNode			= Node
-	MappedTypeNodeNode			= Node
-	TypeLiteralNodeNode			= Node
-	TupleTypeNodeNode			= Node
-	NamedTupleMemberNode			= Node
-	OptionalTypeNodeNode			= Node
-	RestTypeNodeNode			= Node
-	ParenthesizedTypeNodeNode		= Node
-	FunctionTypeNodeNode			= Node
-	ConstructorTypeNodeNode			= Node
-	TemplateHeadNode			= Node
-	TemplateMiddleNode			= Node
-	TemplateTailNode			= Node
-	TemplateLiteralTypeNodeNode		= Node
-	TemplateLiteralTypeSpanNode		= Node
-	SyntheticExpressionNode			= Node
-	PartiallyEmittedExpressionNode		= Node
-	JsxElementNode				= Node
-	JsxAttributesNode			= Node
-	JsxNamespacedNameNode			= Node
-	JsxOpeningElementNode			= Node
-	JsxSelfClosingElementNode		= Node
-	JsxFragmentNode				= Node
-	JsxOpeningFragmentNode			= Node
-	JsxClosingFragmentNode			= Node
-	JsxAttributeNode			= Node
-	JsxSpreadAttributeNode			= Node
-	JsxClosingElementNode			= Node
-	JsxExpressionNode			= Node
-	JsxTextNode				= Node
-	SyntaxListNode				= Node
-	JSDocNode				= Node
-	JSDocTypeExpressionNode			= Node
-	JSDocNonNullableTypeNode		= Node
-	JSDocNullableTypeNode			= Node
-	JSDocAllTypeNode			= Node
-	JSDocVariadicTypeNode			= Node
-	JSDocOptionalTypeNode			= Node
-	JSDocTypeTagNode			= Node
-	JSDocUnknownTagNode			= Node
-	JSDocTemplateTagNode			= Node
-	JSDocReturnTagNode			= Node
-	JSDocPublicTagNode			= Node
-	JSDocPrivateTagNode			= Node
-	JSDocProtectedTagNode			= Node
-	JSDocReadonlyTagNode			= Node
-	JSDocOverrideTagNode			= Node
-	JSDocDeprecatedTagNode			= Node
-	JSDocSeeTagNode				= Node
-	JSDocImplementsTagNode			= Node
-	JSDocAugmentsTagNode			= Node
-	JSDocSatisfiesTagNode			= Node
-	JSDocThrowsTagNode			= Node
-	JSDocThisTagNode			= Node
-	JSDocImportTagNode			= Node
-	JSDocCallbackTagNode			= Node
-	JSDocOverloadTagNode			= Node
-	JSDocTypedefTagNode			= Node
-	JSDocSignatureNode			= Node
-	JSDocNameReferenceNode			= Node
-	SourceFileNode				= Node
-	ModuleDeclarationNode			= Node
-	ImportEqualsDeclarationNode		= Node
-	ExportDeclarationNode			= Node
-	ImportTypeNodeNode			= Node
-	ImportClauseNode			= Node
-	ImportSpecifierNode			= Node
-	JSDocTextNode				= Node
-	JSDocLinkNode				= Node
-	JSDocLinkPlainNode			= Node
-	JSDocLinkCodeNode			= Node
-	TypeParameterDeclarationNode		= Node
-	SyntheticReferenceExpressionNode	= Node
-	JSDocTypeLiteralNode			= Node
-	JSDocParameterOrPropertyTagNode		= Node
-	EndOfFile				= Node
-	DotToken				= Node
-	DotDotDotToken				= Node
-	QuestionToken				= Node
-	ExclamationToken			= Node
-	ColonToken				= Node
-	EqualsToken				= Node
-	AsteriskToken				= Node
-	EqualsGreaterThanToken			= Node
-	PlusToken				= Node
-	MinusToken				= Node
-	QuestionDotToken			= Node
-	AssertsKeyword				= Node
-	AssertKeyword				= Node
-	AwaitKeyword				= Node
-	CaseKeyword				= Node
-	AbstractKeyword				= Node
-	AccessorKeyword				= Node
-	AsyncKeyword				= Node
-	ConstKeyword				= Node
-	DeclareKeyword				= Node
-	DefaultKeyword				= Node
-	ExportKeyword				= Node
-	InKeyword				= Node
-	PrivateKeyword				= Node
-	ProtectedKeyword			= Node
-	PublicKeyword				= Node
-	ReadonlyKeyword				= Node
-	OutKeyword				= Node
-	OverrideKeyword				= Node
-	StaticKeyword				= Node
-	BinaryOperatorToken			= Node
-	AssignmentOperatorToken			= Node
-	NullLiteral				= Node
-	TrueLiteral				= Node
-	FalseLiteral				= Node
-	ThisExpression				= Node
-	SuperExpression				= Node
-	ImportExpression			= Node
+	TokenNode                         = Node
+	IdentifierNode                    = Node
+	PrivateIdentifierNode             = Node
+	QualifiedNameNode                 = Node
+	ComputedPropertyNameNode          = Node
+	DecoratorNode                     = Node
+	EmptyStatementNode                = Node
+	IfStatementNode                   = Node
+	DoStatementNode                   = Node
+	WhileStatementNode                = Node
+	ForStatementNode                  = Node
+	ForInOrOfStatementNode            = Node
+	BreakStatementNode                = Node
+	ContinueStatementNode             = Node
+	ReturnStatementNode               = Node
+	WithStatementNode                 = Node
+	SwitchStatementNode               = Node
+	CaseBlockNode                     = Node
+	CaseClauseNode                    = Node
+	DefaultClauseNode                 = Node
+	ThrowStatementNode                = Node
+	TryStatementNode                  = Node
+	CatchClauseNode                   = Node
+	DebuggerStatementNode             = Node
+	LabeledStatementNode              = Node
+	ExpressionStatementNode           = Node
+	BlockNode                         = Node
+	VariableStatementNode             = Node
+	VariableDeclarationNode           = Node
+	VariableDeclarationListNode       = Node
+	BindingPatternNode                = Node
+	ParameterDeclarationNode          = Node
+	BindingElementNode                = Node
+	MissingDeclarationNode            = Node
+	FunctionDeclarationNode           = Node
+	ClassDeclarationNode              = Node
+	ClassExpressionNode               = Node
+	HeritageClauseNode                = Node
+	InterfaceDeclarationNode          = Node
+	TypeAliasDeclarationNode          = Node
+	EnumMemberNode                    = Node
+	EnumDeclarationNode               = Node
+	ModuleBlockNode                   = Node
+	NotEmittedStatementNode           = Node
+	NotEmittedTypeElementNode         = Node
+	ImportDeclarationNode             = Node
+	ExternalModuleReferenceNode       = Node
+	NamespaceImportNode               = Node
+	NamedImportsNode                  = Node
+	ExportAssignmentNode              = Node
+	NamespaceExportDeclarationNode    = Node
+	NamespaceExportNode               = Node
+	NamedExportsNode                  = Node
+	ExportSpecifierNode               = Node
+	CallSignatureDeclarationNode      = Node
+	ConstructSignatureDeclarationNode = Node
+	ConstructorDeclarationNode        = Node
+	GetAccessorDeclarationNode        = Node
+	SetAccessorDeclarationNode        = Node
+	IndexSignatureDeclarationNode     = Node
+	MethodSignatureDeclarationNode    = Node
+	MethodDeclarationNode             = Node
+	PropertySignatureDeclarationNode  = Node
+	PropertyDeclarationNode           = Node
+	SemicolonClassElementNode         = Node
+	ClassStaticBlockDeclarationNode   = Node
+	OmittedExpressionNode             = Node
+	KeywordExpressionNode             = Node
+	StringLiteralNode                 = Node
+	NumericLiteralNode                = Node
+	BigIntLiteralNode                 = Node
+	RegularExpressionLiteralNode      = Node
+	NoSubstitutionTemplateLiteralNode = Node
+	BinaryExpressionNode              = Node
+	PrefixUnaryExpressionNode         = Node
+	PostfixUnaryExpressionNode        = Node
+	YieldExpressionNode               = Node
+	ArrowFunctionNode                 = Node
+	FunctionExpressionNode            = Node
+	AsExpressionNode                  = Node
+	SatisfiesExpressionNode           = Node
+	ConditionalExpressionNode         = Node
+	PropertyAccessExpressionNode      = Node
+	ElementAccessExpressionNode       = Node
+	CallExpressionNode                = Node
+	NewExpressionNode                 = Node
+	MetaPropertyNode                  = Node
+	NonNullExpressionNode             = Node
+	SpreadElementNode                 = Node
+	TemplateExpressionNode            = Node
+	TemplateSpanNode                  = Node
+	TaggedTemplateExpressionNode      = Node
+	ParenthesizedExpressionNode       = Node
+	ArrayLiteralExpressionNode        = Node
+	ObjectLiteralExpressionNode       = Node
+	SpreadAssignmentNode              = Node
+	PropertyAssignmentNode            = Node
+	ShorthandPropertyAssignmentNode   = Node
+	DeleteExpressionNode              = Node
+	TypeOfExpressionNode              = Node
+	VoidExpressionNode                = Node
+	AwaitExpressionNode               = Node
+	TypeAssertionNode                 = Node
+	KeywordTypeNodeNode               = Node
+	UnionTypeNodeNode                 = Node
+	IntersectionTypeNodeNode          = Node
+	ConditionalTypeNodeNode           = Node
+	TypeOperatorNodeNode              = Node
+	InferTypeNodeNode                 = Node
+	ArrayTypeNodeNode                 = Node
+	IndexedAccessTypeNodeNode         = Node
+	TypeReferenceNodeNode             = Node
+	ExpressionWithTypeArgumentsNode   = Node
+	LiteralTypeNodeNode               = Node
+	ThisTypeNodeNode                  = Node
+	TypePredicateNodeNode             = Node
+	ImportAttributeNode               = Node
+	ImportAttributesNode              = Node
+	TypeQueryNodeNode                 = Node
+	MappedTypeNodeNode                = Node
+	TypeLiteralNodeNode               = Node
+	TupleTypeNodeNode                 = Node
+	NamedTupleMemberNode              = Node
+	OptionalTypeNodeNode              = Node
+	RestTypeNodeNode                  = Node
+	ParenthesizedTypeNodeNode         = Node
+	FunctionTypeNodeNode              = Node
+	ConstructorTypeNodeNode           = Node
+	TemplateHeadNode                  = Node
+	TemplateMiddleNode                = Node
+	TemplateTailNode                  = Node
+	TemplateLiteralTypeNodeNode       = Node
+	TemplateLiteralTypeSpanNode       = Node
+	SyntheticExpressionNode           = Node
+	PartiallyEmittedExpressionNode    = Node
+	JsxElementNode                    = Node
+	JsxAttributesNode                 = Node
+	JsxNamespacedNameNode             = Node
+	JsxOpeningElementNode             = Node
+	JsxSelfClosingElementNode         = Node
+	JsxFragmentNode                   = Node
+	JsxOpeningFragmentNode            = Node
+	JsxClosingFragmentNode            = Node
+	JsxAttributeNode                  = Node
+	JsxSpreadAttributeNode            = Node
+	JsxClosingElementNode             = Node
+	JsxExpressionNode                 = Node
+	JsxTextNode                       = Node
+	SyntaxListNode                    = Node
+	JSDocNode                         = Node
+	JSDocTypeExpressionNode           = Node
+	JSDocNonNullableTypeNode          = Node
+	JSDocNullableTypeNode             = Node
+	JSDocAllTypeNode                  = Node
+	JSDocVariadicTypeNode             = Node
+	JSDocOptionalTypeNode             = Node
+	JSDocTypeTagNode                  = Node
+	JSDocUnknownTagNode               = Node
+	JSDocTemplateTagNode              = Node
+	JSDocReturnTagNode                = Node
+	JSDocPublicTagNode                = Node
+	JSDocPrivateTagNode               = Node
+	JSDocProtectedTagNode             = Node
+	JSDocReadonlyTagNode              = Node
+	JSDocOverrideTagNode              = Node
+	JSDocDeprecatedTagNode            = Node
+	JSDocSeeTagNode                   = Node
+	JSDocImplementsTagNode            = Node
+	JSDocAugmentsTagNode              = Node
+	JSDocSatisfiesTagNode             = Node
+	JSDocThrowsTagNode                = Node
+	JSDocThisTagNode                  = Node
+	JSDocImportTagNode                = Node
+	JSDocCallbackTagNode              = Node
+	JSDocOverloadTagNode              = Node
+	JSDocTypedefTagNode               = Node
+	JSDocSignatureNode                = Node
+	JSDocNameReferenceNode            = Node
+	SourceFileNode                    = Node
+	ModuleDeclarationNode             = Node
+	ImportEqualsDeclarationNode       = Node
+	ExportDeclarationNode             = Node
+	ImportTypeNodeNode                = Node
+	ImportClauseNode                  = Node
+	ImportSpecifierNode               = Node
+	JSDocTextNode                     = Node
+	JSDocLinkNode                     = Node
+	JSDocLinkPlainNode                = Node
+	JSDocLinkCodeNode                 = Node
+	TypeParameterDeclarationNode      = Node
+	SyntheticReferenceExpressionNode  = Node
+	JSDocTypeLiteralNode              = Node
+	JSDocParameterOrPropertyTagNode   = Node
+	EndOfFile                         = Node
+	DotToken                          = Node
+	DotDotDotToken                    = Node
+	QuestionToken                     = Node
+	ExclamationToken                  = Node
+	ColonToken                        = Node
+	EqualsToken                       = Node
+	AsteriskToken                     = Node
+	EqualsGreaterThanToken            = Node
+	PlusToken                         = Node
+	MinusToken                        = Node
+	QuestionDotToken                  = Node
+	AssertsKeyword                    = Node
+	AssertKeyword                     = Node
+	AwaitKeyword                      = Node
+	CaseKeyword                       = Node
+	AbstractKeyword                   = Node
+	AccessorKeyword                   = Node
+	AsyncKeyword                      = Node
+	ConstKeyword                      = Node
+	DeclareKeyword                    = Node
+	DefaultKeyword                    = Node
+	ExportKeyword                     = Node
+	InKeyword                         = Node
+	PrivateKeyword                    = Node
+	ProtectedKeyword                  = Node
+	PublicKeyword                     = Node
+	ReadonlyKeyword                   = Node
+	OutKeyword                        = Node
+	OverrideKeyword                   = Node
+	StaticKeyword                     = Node
+	BinaryOperatorToken               = Node
+	AssignmentOperatorToken           = Node
+	NullLiteral                       = Node
+	TrueLiteral                       = Node
+	FalseLiteral                      = Node
+	ThisExpression                    = Node
+	SuperExpression                   = Node
+	ImportExpression                  = Node
 )
 
 type (
-	StatementList			= NodeList	// NodeList[*Statement]
-	CaseClausesList			= NodeList	// NodeList[*CaseOrDefaultClause]
-	VariableDeclarationNodeList	= NodeList	// NodeList[*VariableDeclaration]
-	BindingElementList		= NodeList	// NodeList[*BindingElement]
-	TypeParameterList		= NodeList	// NodeList[*TypeParameterDeclaration]
-	ParameterList			= NodeList	// NodeList[*ParameterDeclaration]
-	HeritageClauseList		= NodeList	// NodeList[*HeritageClause]
-	ClassElementList		= NodeList	// NodeList[*ClassElement]
-	TypeElementList			= NodeList	// NodeList[*TypeElement]
-	ExpressionWithTypeArgumentsList	= NodeList	// NodeList[*ExpressionWithTypeArguments]
-	HeritageClauseElementList	= NodeList	// NodeList[*HeritageClauseElement]
-	EnumMemberList			= NodeList	// NodeList[*EnumMember]
-	ImportSpecifierList		= NodeList	// NodeList[*ImportSpecifier]
-	ExportSpecifierList		= NodeList	// NodeList[*ExportSpecifier]
-	TypeArgumentList		= NodeList	// NodeList[*TypeNode]
-	ArgumentList			= NodeList	// NodeList[*Expression]
-	TemplateSpanList		= NodeList	// NodeList[*TemplateSpan]
-	ElementList			= NodeList	// NodeList[*Expression]
-	PropertyDefinitionList		= NodeList	// NodeList[*ObjectLiteralElement]
-	TypeList			= NodeList	// NodeList[*TypeNode]
-	ImportAttributeList		= NodeList	// NodeList[*ImportAttribute]
-	TemplateLiteralTypeSpanList	= NodeList	// NodeList[*TemplateLiteralTypeSpan]
-	JsxChildList			= NodeList	// NodeList[*JsxChild]
-	JsxAttributeList		= NodeList	// NodeList[*JsxAttributeLike]
+	StatementList                   = NodeList // NodeList[*Statement]
+	CaseClausesList                 = NodeList // NodeList[*CaseOrDefaultClause]
+	VariableDeclarationNodeList     = NodeList // NodeList[*VariableDeclaration]
+	BindingElementList              = NodeList // NodeList[*BindingElement]
+	TypeParameterList               = NodeList // NodeList[*TypeParameterDeclaration]
+	ParameterList                   = NodeList // NodeList[*ParameterDeclaration]
+	HeritageClauseList              = NodeList // NodeList[*HeritageClause]
+	ClassElementList                = NodeList // NodeList[*ClassElement]
+	TypeElementList                 = NodeList // NodeList[*TypeElement]
+	ExpressionWithTypeArgumentsList = NodeList // NodeList[*ExpressionWithTypeArguments]
+	HeritageClauseElementList       = NodeList // NodeList[*HeritageClauseElement]
+	EnumMemberList                  = NodeList // NodeList[*EnumMember]
+	ImportSpecifierList             = NodeList // NodeList[*ImportSpecifier]
+	ExportSpecifierList             = NodeList // NodeList[*ExportSpecifier]
+	TypeArgumentList                = NodeList // NodeList[*TypeNode]
+	ArgumentList                    = NodeList // NodeList[*Expression]
+	TemplateSpanList                = NodeList // NodeList[*TemplateSpan]
+	ElementList                     = NodeList // NodeList[*Expression]
+	PropertyDefinitionList          = NodeList // NodeList[*ObjectLiteralElement]
+	TypeList                        = NodeList // NodeList[*TypeNode]
+	ImportAttributeList             = NodeList // NodeList[*ImportAttribute]
+	TemplateLiteralTypeSpanList     = NodeList // NodeList[*TemplateLiteralTypeSpan]
+	JsxChildList                    = NodeList // NodeList[*JsxChild]
+	JsxAttributeList                = NodeList // NodeList[*JsxAttributeLike]
 )
 
 // ──────────────────────────────────────────────────────────────────────
@@ -521,80 +521,80 @@ type (
 // ──────────────────────────────────────────────────────────────────────
 
 type (
-	Expression			= Node	// Node with ExpressionBase
-	Statement			= Node	// Node with StatementBase
-	TypeNode			= Node	// Node with TypeNodeBase
-	HeritageClauseElement		= Node	// ExpressionWithTypeArguments | TypeReferenceNode
-	BlockOrExpression		= Node	// Block | Expression
-	NodeBody			= Node	// Block | Expression | ModuleBlock | ModuleDeclaration
-	AccessExpression		= Node	// PropertyAccessExpression | ElementAccessExpression
-	DeclarationName			= Node	// Identifier | PrivateIdentifier | StringLiteral | NumericLiteral | BigIntLiteral | NoSubstitutionTemplateLiteral | ComputedPropertyName | BindingPattern | PropertyAccessExpression | ElementAccessExpression
-	ModuleName			= Node	// Identifier | StringLiteral
-	ModuleExportName		= Node	// Identifier | StringLiteral
-	PropertyName			= Node	// Identifier | StringLiteral | NoSubstitutionTemplateLiteral | NumericLiteral | ComputedPropertyName | PrivateIdentifier | BigIntLiteral
-	ModuleBody			= Node	// ModuleBlock | ModuleDeclaration | Identifier
-	JSDocFullName			= Node	// Identifier | ModuleDeclaration
-	ForInitializer			= Node	// Expression | VariableDeclarationList
-	ModuleReference			= Node	// Identifier | QualifiedName | ExternalModuleReference
-	NamedImportBindings		= Node	// NamespaceImport | NamedImports
-	NamedExportBindings		= Node	// NamespaceExport | NamedExports
-	MemberName			= Node	// Identifier | PrivateIdentifier
-	EntityName			= Node	// Identifier | QualifiedName
-	BindingName			= Node	// Identifier | BindingPattern
-	ModifierLike			= Node	// Modifier | Decorator
-	JsxChild			= Node	// JsxText | JsxExpression | JsxElement | JsxSelfClosingElement | JsxFragment
-	JsxAttributeLike		= Node	// JsxAttribute | JsxSpreadAttribute
-	JsxAttributeName		= Node	// Identifier | JsxNamespacedName
-	JsxAttributeValue		= Node	// StringLiteral | JsxExpression | JsxElement | JsxSelfClosingElement | JsxFragment
-	JsxTagNameExpression		= Node	// Identifier | ThisExpression | JsxTagNamePropertyAccess | JsxNamespacedName
-	CaseOrDefaultClause		= Node	// CaseClause | DefaultClause
-	ClassLikeDeclaration		= Node	// ClassDeclaration | ClassExpression
-	AccessorDeclaration		= Node	// GetAccessorDeclaration | SetAccessorDeclaration
-	LiteralLikeNode			= Node	// StringLiteral | NumericLiteral | BigIntLiteral | RegularExpressionLiteral | TemplateLiteralLikeNode | JsxText
-	LiteralExpression		= Node	// StringLiteral | NumericLiteral | BigIntLiteral | RegularExpressionLiteral | NoSubstitutionTemplateLiteral
-	UnionOrIntersectionTypeNode	= Node	// UnionTypeNode | IntersectionTypeNode
-	TemplateLiteralLikeNode		= Node	// PseudoLiteralSyntaxKind
-	TemplateMiddleOrTail		= Node	// TemplateMiddle | TemplateTail
-	TemplateLiteral			= Node	// TemplateExpression | NoSubstitutionTemplateLiteral
-	TypePredicateParameterName	= Node	// Identifier | ThisTypeNode
-	ImportAttributeName		= Node	// Identifier | StringLiteral
-	LeftHandSideExpression		= Node	// Node with LeftHandSideExpressionBase
-	JSDocComment			= Node	// JSDocText | JSDocLink | JSDocLinkCode | JSDocLinkPlain
-	SignatureDeclaration		= Node	// CallSignatureDeclaration | ConstructSignatureDeclaration | MethodSignatureDeclaration | IndexSignatureDeclaration | FunctionTypeNode | ConstructorTypeNode | FunctionDeclaration | MethodDeclaration | ConstructorDeclaration | AccessorDeclaration | FunctionExpression | ArrowFunction
-	StringLiteralLikeNode		= Node	// StringLiteral | NoSubstitutionTemplateLiteral
-	NumericOrStringLikeLiteral	= Node	// StringLiteralLikeNode | NumericLiteral
-	ObjectLiteralLikeNode		= Node	// ObjectLiteralExpression | ObjectBindingPattern
-	ObjectTypeDeclaration		= Node	// ClassLikeDeclaration | InterfaceDeclaration | TypeLiteralNode
-	JsxOpeningLikeElement		= Node	// JsxOpeningElement | JsxSelfClosingElement
-	NamedImportsOrExports		= Node	// NamedImports | NamedExports
-	BreakOrContinueStatement	= Node	// BreakStatement | ContinueStatement
-	CallLikeExpression		= Node	// CallExpression | NewExpression | TaggedTemplateExpression | Decorator | JsxOpeningLikeElement | BinaryExpression
-	FunctionLikeDeclaration		= Node	// FunctionDeclaration | MethodDeclaration | GetAccessorDeclaration | SetAccessorDeclaration | ConstructorDeclaration | FunctionExpression | ArrowFunction
-	VariableOrParameterDeclaration	= Node	// VariableDeclaration | ParameterDeclaration
-	VariableOrPropertyDeclaration	= Node	// VariableDeclaration | PropertyDeclaration
-	CallOrNewExpression		= Node	// CallExpression | NewExpression
-	ImportClauseOrBindingPattern	= Node	// ImportClause | BindingPattern
-	AnyImportSyntax			= Node	// ImportDeclaration | ImportEqualsDeclaration
-	Declaration			= Node	// Node with DeclarationBase
-	ClassElement			= Node	// Node with ClassElementBase
-	TypeElement			= Node	// Node with TypeElementBase
-	ObjectLiteralElement		= Node	// Node with ObjectLiteralElementBase
-	JSDocTag			= Node	// Node with JSDocTagBase
-	ArrayBindingElement		= Node	// BindingElement | OmittedExpression
-	AssertionExpression		= Node	// TypeAssertion | AsExpression
-	BooleanLiteral			= Node	// TrueLiteral | FalseLiteral
-	ConciseBody			= Node	// Block | Expression
-	DestructuringAssignment		= Node	// ObjectDestructuringAssignment | ArrayDestructuringAssignment
-	LiteralToken			= Node	// NumericLiteral | BigIntLiteral | StringLiteral | JsxText | RegularExpressionLiteral | NoSubstitutionTemplateLiteral
-	Modifier			= Node	// ModifierSyntaxKind
-	ObjectLiteralElementLike	= Node	// PropertyAssignment | ShorthandPropertyAssignment | SpreadAssignment | MethodDeclaration | GetAccessorDeclaration | SetAccessorDeclaration
-	PropertyNameLiteral		= Node	// Identifier | StringLiteral | NumericLiteral
-	PseudoLiteralToken		= Node	// PseudoLiteralSyntaxKind
-	TemplateLiteralToken		= Node	// NoSubstitutionTemplateLiteral | PseudoLiteralToken
-	ArrayDestructuringAssignment	= Node	// BinaryExpression
-	ObjectDestructuringAssignment	= Node	// BinaryExpression
-	FunctionBody			= Node	// Block
-	IncrementExpression		= Node	// UpdateExpressionBase
+	Expression                     = Node // Node with ExpressionBase
+	Statement                      = Node // Node with StatementBase
+	TypeNode                       = Node // Node with TypeNodeBase
+	HeritageClauseElement          = Node // ExpressionWithTypeArguments | TypeReferenceNode
+	BlockOrExpression              = Node // Block | Expression
+	NodeBody                       = Node // Block | Expression | ModuleBlock | ModuleDeclaration
+	AccessExpression               = Node // PropertyAccessExpression | ElementAccessExpression
+	DeclarationName                = Node // Identifier | PrivateIdentifier | StringLiteral | NumericLiteral | BigIntLiteral | NoSubstitutionTemplateLiteral | ComputedPropertyName | BindingPattern | PropertyAccessExpression | ElementAccessExpression
+	ModuleName                     = Node // Identifier | StringLiteral
+	ModuleExportName               = Node // Identifier | StringLiteral
+	PropertyName                   = Node // Identifier | StringLiteral | NoSubstitutionTemplateLiteral | NumericLiteral | ComputedPropertyName | PrivateIdentifier | BigIntLiteral
+	ModuleBody                     = Node // ModuleBlock | ModuleDeclaration | Identifier
+	JSDocFullName                  = Node // Identifier | ModuleDeclaration
+	ForInitializer                 = Node // Expression | VariableDeclarationList
+	ModuleReference                = Node // Identifier | QualifiedName | ExternalModuleReference
+	NamedImportBindings            = Node // NamespaceImport | NamedImports
+	NamedExportBindings            = Node // NamespaceExport | NamedExports
+	MemberName                     = Node // Identifier | PrivateIdentifier
+	EntityName                     = Node // Identifier | QualifiedName
+	BindingName                    = Node // Identifier | BindingPattern
+	ModifierLike                   = Node // Modifier | Decorator
+	JsxChild                       = Node // JsxText | JsxExpression | JsxElement | JsxSelfClosingElement | JsxFragment
+	JsxAttributeLike               = Node // JsxAttribute | JsxSpreadAttribute
+	JsxAttributeName               = Node // Identifier | JsxNamespacedName
+	JsxAttributeValue              = Node // StringLiteral | JsxExpression | JsxElement | JsxSelfClosingElement | JsxFragment
+	JsxTagNameExpression           = Node // Identifier | ThisExpression | JsxTagNamePropertyAccess | JsxNamespacedName
+	CaseOrDefaultClause            = Node // CaseClause | DefaultClause
+	ClassLikeDeclaration           = Node // ClassDeclaration | ClassExpression
+	AccessorDeclaration            = Node // GetAccessorDeclaration | SetAccessorDeclaration
+	LiteralLikeNode                = Node // StringLiteral | NumericLiteral | BigIntLiteral | RegularExpressionLiteral | TemplateLiteralLikeNode | JsxText
+	LiteralExpression              = Node // StringLiteral | NumericLiteral | BigIntLiteral | RegularExpressionLiteral | NoSubstitutionTemplateLiteral
+	UnionOrIntersectionTypeNode    = Node // UnionTypeNode | IntersectionTypeNode
+	TemplateLiteralLikeNode        = Node // PseudoLiteralSyntaxKind
+	TemplateMiddleOrTail           = Node // TemplateMiddle | TemplateTail
+	TemplateLiteral                = Node // TemplateExpression | NoSubstitutionTemplateLiteral
+	TypePredicateParameterName     = Node // Identifier | ThisTypeNode
+	ImportAttributeName            = Node // Identifier | StringLiteral
+	LeftHandSideExpression         = Node // Node with LeftHandSideExpressionBase
+	JSDocComment                   = Node // JSDocText | JSDocLink | JSDocLinkCode | JSDocLinkPlain
+	SignatureDeclaration           = Node // CallSignatureDeclaration | ConstructSignatureDeclaration | MethodSignatureDeclaration | IndexSignatureDeclaration | FunctionTypeNode | ConstructorTypeNode | FunctionDeclaration | MethodDeclaration | ConstructorDeclaration | AccessorDeclaration | FunctionExpression | ArrowFunction
+	StringLiteralLikeNode          = Node // StringLiteral | NoSubstitutionTemplateLiteral
+	NumericOrStringLikeLiteral     = Node // StringLiteralLikeNode | NumericLiteral
+	ObjectLiteralLikeNode          = Node // ObjectLiteralExpression | ObjectBindingPattern
+	ObjectTypeDeclaration          = Node // ClassLikeDeclaration | InterfaceDeclaration | TypeLiteralNode
+	JsxOpeningLikeElement          = Node // JsxOpeningElement | JsxSelfClosingElement
+	NamedImportsOrExports          = Node // NamedImports | NamedExports
+	BreakOrContinueStatement       = Node // BreakStatement | ContinueStatement
+	CallLikeExpression             = Node // CallExpression | NewExpression | TaggedTemplateExpression | Decorator | JsxOpeningLikeElement | BinaryExpression
+	FunctionLikeDeclaration        = Node // FunctionDeclaration | MethodDeclaration | GetAccessorDeclaration | SetAccessorDeclaration | ConstructorDeclaration | FunctionExpression | ArrowFunction
+	VariableOrParameterDeclaration = Node // VariableDeclaration | ParameterDeclaration
+	VariableOrPropertyDeclaration  = Node // VariableDeclaration | PropertyDeclaration
+	CallOrNewExpression            = Node // CallExpression | NewExpression
+	ImportClauseOrBindingPattern   = Node // ImportClause | BindingPattern
+	AnyImportSyntax                = Node // ImportDeclaration | ImportEqualsDeclaration
+	Declaration                    = Node // Node with DeclarationBase
+	ClassElement                   = Node // Node with ClassElementBase
+	TypeElement                    = Node // Node with TypeElementBase
+	ObjectLiteralElement           = Node // Node with ObjectLiteralElementBase
+	JSDocTag                       = Node // Node with JSDocTagBase
+	ArrayBindingElement            = Node // BindingElement | OmittedExpression
+	AssertionExpression            = Node // TypeAssertion | AsExpression
+	BooleanLiteral                 = Node // TrueLiteral | FalseLiteral
+	ConciseBody                    = Node // Block | Expression
+	DestructuringAssignment        = Node // ObjectDestructuringAssignment | ArrayDestructuringAssignment
+	LiteralToken                   = Node // NumericLiteral | BigIntLiteral | StringLiteral | JsxText | RegularExpressionLiteral | NoSubstitutionTemplateLiteral
+	Modifier                       = Node // ModifierSyntaxKind
+	ObjectLiteralElementLike       = Node // PropertyAssignment | ShorthandPropertyAssignment | SpreadAssignment | MethodDeclaration | GetAccessorDeclaration | SetAccessorDeclaration
+	PropertyNameLiteral            = Node // Identifier | StringLiteral | NumericLiteral
+	PseudoLiteralToken             = Node // PseudoLiteralSyntaxKind
+	TemplateLiteralToken           = Node // NoSubstitutionTemplateLiteral | PseudoLiteralToken
+	ArrayDestructuringAssignment   = Node // BinaryExpression
+	ObjectDestructuringAssignment  = Node // BinaryExpression
+	FunctionBody                   = Node // Block
+	IncrementExpression            = Node // UpdateExpressionBase
 )
 
 // ──────────────────────────────────────────────────────────────────────
@@ -674,7 +674,7 @@ func IsToken(node *Node) bool {
 type Identifier struct {
 	PrimaryExpressionBase
 	FlowNodeBase
-	Text	string
+	Text string
 }
 
 func (f *NodeFactory) NewIdentifier(text string) *Node {
@@ -698,7 +698,7 @@ func IsIdentifier(node *Node) bool {
 
 type PrivateIdentifier struct {
 	PrimaryExpressionBase
-	Text	string
+	Text string
 }
 
 func (f *NodeFactory) NewPrivateIdentifier(text string) *Node {
@@ -724,8 +724,8 @@ type QualifiedName struct {
 	NodeBase
 	FlowNodeBase
 	CompositeBase
-	Left	*EntityName
-	Right	*MemberName
+	Left  *EntityName
+	Right *MemberName
 }
 
 func (f *NodeFactory) NewQualifiedName(left *EntityName, right *MemberName) *Node {
@@ -770,7 +770,7 @@ func IsQualifiedName(node *Node) bool {
 type ComputedPropertyName struct {
 	NodeBase
 	CompositeBase
-	Expression	*Expression
+	Expression *Expression
 }
 
 func (f *NodeFactory) NewComputedPropertyName(expression *Expression) *Node {
@@ -813,7 +813,7 @@ func IsComputedPropertyName(node *Node) bool {
 type Decorator struct {
 	NodeBase
 	CompositeBase
-	Expression	*LeftHandSideExpression
+	Expression *LeftHandSideExpression
 }
 
 func (f *NodeFactory) NewDecorator(expression *LeftHandSideExpression) *Node {
@@ -873,9 +873,9 @@ func IsEmptyStatement(node *Node) bool {
 type IfStatement struct {
 	StatementBase
 	CompositeBase
-	Expression	*Expression
-	ThenStatement	*Statement
-	ElseStatement	*Statement	// Optional
+	Expression    *Expression
+	ThenStatement *Statement
+	ElseStatement *Statement // Optional
 }
 
 func (f *NodeFactory) NewIfStatement(expression *Expression, thenStatement *Statement, elseStatement *Statement) *Node {
@@ -922,7 +922,7 @@ func IsIfStatement(node *Node) bool {
 type DoStatement struct {
 	IterationStatementBase
 	CompositeBase
-	Expression	*Expression
+	Expression *Expression
 }
 
 func (f *NodeFactory) NewDoStatement(statement *Statement, expression *Expression) *Node {
@@ -967,7 +967,7 @@ func IsDoStatement(node *Node) bool {
 type WhileStatement struct {
 	IterationStatementBase
 	CompositeBase
-	Expression	*Expression
+	Expression *Expression
 }
 
 func (f *NodeFactory) NewWhileStatement(expression *Expression, statement *Statement) *Node {
@@ -1013,9 +1013,9 @@ type ForStatement struct {
 	IterationStatementBase
 	LocalsContainerBase
 	CompositeBase
-	Initializer	*ForInitializer	// Optional
-	Condition	*Expression	// Optional
-	Incrementor	*Expression	// Optional
+	Initializer *ForInitializer // Optional
+	Condition   *Expression     // Optional
+	Incrementor *Expression     // Optional
 }
 
 func (f *NodeFactory) NewForStatement(initializer *ForInitializer, condition *Expression, incrementor *Expression, statement *Statement) *Node {
@@ -1068,10 +1068,10 @@ type ForInOrOfStatement struct {
 	StatementBase
 	LocalsContainerBase
 	CompositeBase
-	AwaitModifier	*AwaitKeyword	// Optional
-	Initializer	*ForInitializer
-	Expression	*Expression
-	Statement	*Statement
+	AwaitModifier *AwaitKeyword // Optional
+	Initializer   *ForInitializer
+	Expression    *Expression
+	Statement     *Statement
 }
 
 func (f *NodeFactory) NewForInOrOfStatement(kind Kind, awaitModifier *AwaitKeyword, initializer *ForInitializer, expression *Expression, statement *Statement) *Node {
@@ -1124,7 +1124,7 @@ func IsForOfStatement(node *Node) bool {
 
 type BreakStatement struct {
 	StatementBase
-	Label	*IdentifierNode	// Optional
+	Label *IdentifierNode // Optional
 }
 
 func (f *NodeFactory) NewBreakStatement(label *IdentifierNode) *Node {
@@ -1162,7 +1162,7 @@ func IsBreakStatement(node *Node) bool {
 
 type ContinueStatement struct {
 	StatementBase
-	Label	*IdentifierNode	// Optional
+	Label *IdentifierNode // Optional
 }
 
 func (f *NodeFactory) NewContinueStatement(label *IdentifierNode) *Node {
@@ -1201,7 +1201,7 @@ func IsContinueStatement(node *Node) bool {
 type ReturnStatement struct {
 	StatementBase
 	CompositeBase
-	Expression	*Expression	// Optional
+	Expression *Expression // Optional
 }
 
 func (f *NodeFactory) NewReturnStatement(expression *Expression) *Node {
@@ -1240,8 +1240,8 @@ func IsReturnStatement(node *Node) bool {
 type WithStatement struct {
 	StatementBase
 	CompositeBase
-	Expression	*Expression
-	Statement	*Statement
+	Expression *Expression
+	Statement  *Statement
 }
 
 func (f *NodeFactory) NewWithStatement(expression *Expression, statement *Statement) *Node {
@@ -1286,8 +1286,8 @@ func IsWithStatement(node *Node) bool {
 type SwitchStatement struct {
 	StatementBase
 	CompositeBase
-	Expression	*Expression
-	CaseBlock	*CaseBlockNode
+	Expression *Expression
+	CaseBlock  *CaseBlockNode
 }
 
 func (f *NodeFactory) NewSwitchStatement(expression *Expression, caseBlock *CaseBlockNode) *Node {
@@ -1333,7 +1333,7 @@ type CaseBlock struct {
 	NodeBase
 	LocalsContainerBase
 	CompositeBase
-	Clauses	*CaseClausesList
+	Clauses *CaseClausesList
 }
 
 func (f *NodeFactory) NewCaseBlock(clauses *CaseClausesList) *Node {
@@ -1377,7 +1377,7 @@ type CaseClause struct {
 	NodeBase
 	CaseOrDefaultClauseBase
 	CompositeBase
-	Expression	*Expression
+	Expression *Expression
 }
 
 func (f *NodeFactory) NewCaseClause(expression *Expression, statements *StatementList) *Node {
@@ -1465,7 +1465,7 @@ func IsDefaultClause(node *Node) bool {
 type ThrowStatement struct {
 	StatementBase
 	CompositeBase
-	Expression	*Expression
+	Expression *Expression
 }
 
 func (f *NodeFactory) NewThrowStatement(expression *Expression) *Node {
@@ -1508,9 +1508,9 @@ func IsThrowStatement(node *Node) bool {
 type TryStatement struct {
 	StatementBase
 	CompositeBase
-	TryBlock	*BlockNode
-	CatchClause	*CatchClauseNode	// Optional
-	FinallyBlock	*BlockNode		// Optional
+	TryBlock     *BlockNode
+	CatchClause  *CatchClauseNode // Optional
+	FinallyBlock *BlockNode       // Optional
 }
 
 func (f *NodeFactory) NewTryStatement(tryBlock *BlockNode, catchClause *CatchClauseNode, finallyBlock *BlockNode) *Node {
@@ -1558,8 +1558,8 @@ type CatchClause struct {
 	NodeBase
 	LocalsContainerBase
 	CompositeBase
-	VariableDeclaration	*VariableDeclarationNode	// Optional
-	Block			*BlockNode
+	VariableDeclaration *VariableDeclarationNode // Optional
+	Block               *BlockNode
 }
 
 func (f *NodeFactory) NewCatchClause(variableDeclaration *VariableDeclarationNode, block *BlockNode) *Node {
@@ -1619,8 +1619,8 @@ func IsDebuggerStatement(node *Node) bool {
 
 type LabeledStatement struct {
 	StatementBase
-	Label		*IdentifierNode
-	Statement	*Statement
+	Label     *IdentifierNode
+	Statement *Statement
 }
 
 func (f *NodeFactory) NewLabeledStatement(label *IdentifierNode, statement *Statement) *Node {
@@ -1664,7 +1664,7 @@ func IsLabeledStatement(node *Node) bool {
 
 type ExpressionStatement struct {
 	StatementBase
-	Expression	*Expression
+	Expression *Expression
 }
 
 func (f *NodeFactory) NewExpressionStatement(expression *Expression) *Node {
@@ -1708,8 +1708,8 @@ type Block struct {
 	StatementBase
 	LocalsContainerBase
 	CompositeBase
-	Statements	*StatementList
-	MultiLine	bool
+	Statements *StatementList
+	MultiLine  bool
 }
 
 func (f *NodeFactory) NewBlock(statements *StatementList, multiLine bool) *Node {
@@ -1754,7 +1754,7 @@ type VariableStatement struct {
 	StatementBase
 	ModifiersBase
 	CompositeBase
-	DeclarationList	*VariableDeclarationListNode
+	DeclarationList *VariableDeclarationListNode
 }
 
 func (f *NodeFactory) NewVariableStatement(modifiers *ModifierList, declarationList *VariableDeclarationListNode) *Node {
@@ -1796,10 +1796,10 @@ type VariableDeclaration struct {
 	DeclarationBase
 	ExportableBase
 	CompositeBase
-	name			*BindingName
-	ExclamationToken	*ExclamationToken	// Optional
-	Type			*TypeNode		// Optional
-	Initializer		*Expression		// Optional
+	name             *BindingName
+	ExclamationToken *ExclamationToken // Optional
+	Type             *TypeNode         // Optional
+	Initializer      *Expression       // Optional
 }
 
 func (f *NodeFactory) NewVariableDeclaration(name *BindingName, exclamationToken *ExclamationToken, typeNode *TypeNode, initializer *Expression) *Node {
@@ -1848,7 +1848,7 @@ func IsVariableDeclaration(node *Node) bool {
 type VariableDeclarationList struct {
 	NodeBase
 	CompositeBase
-	Declarations	*VariableDeclarationNodeList
+	Declarations *VariableDeclarationNodeList
 }
 
 func (f *NodeFactory) NewVariableDeclarationList(declarations *VariableDeclarationNodeList, flags NodeFlags) *Node {
@@ -1889,7 +1889,7 @@ func IsVariableDeclarationList(node *Node) bool {
 type BindingPattern struct {
 	NodeBase
 	CompositeBase
-	Elements	*BindingElementList
+	Elements *BindingElementList
 }
 
 func (f *NodeFactory) NewBindingPattern(kind Kind, elements *BindingElementList) *Node {
@@ -1939,11 +1939,11 @@ type ParameterDeclaration struct {
 	DeclarationBase
 	ModifiersBase
 	CompositeBase
-	DotDotDotToken	*DotDotDotToken	// Optional
-	name		*BindingName
-	QuestionToken	*QuestionToken	// Optional
-	Type		*TypeNode	// Optional
-	Initializer	*Expression	// Optional
+	DotDotDotToken *DotDotDotToken // Optional
+	name           *BindingName
+	QuestionToken  *QuestionToken // Optional
+	Type           *TypeNode      // Optional
+	Initializer    *Expression    // Optional
 }
 
 func (f *NodeFactory) NewParameterDeclaration(modifiers *ModifierList, dotDotDotToken *DotDotDotToken, name *BindingName, questionToken *QuestionToken, typeNode *TypeNode, initializer *Expression) *Node {
@@ -1999,10 +1999,10 @@ type BindingElement struct {
 	ExportableBase
 	FlowNodeBase
 	CompositeBase
-	DotDotDotToken	*DotDotDotToken	// Optional
-	PropertyName	*PropertyName	// Optional
-	name		*BindingName	// Optional
-	Initializer	*Expression	// Optional
+	DotDotDotToken *DotDotDotToken // Optional
+	PropertyName   *PropertyName   // Optional
+	name           *BindingName    // Optional
+	Initializer    *Expression     // Optional
 }
 
 func (f *NodeFactory) NewBindingElement(dotDotDotToken *DotDotDotToken, propertyName *PropertyName, name *BindingName, initializer *Expression) *Node {
@@ -2094,8 +2094,8 @@ type FunctionDeclaration struct {
 	ModifiersBase
 	FunctionLikeWithBodyBase
 	CompositeBase
-	name		*IdentifierNode	// Optional
-	ReturnFlowNode	*FlowNode
+	name           *IdentifierNode // Optional
+	ReturnFlowNode *FlowNode
 }
 
 func (f *NodeFactory) NewFunctionDeclaration(modifiers *ModifierList, asteriskToken *AsteriskToken, name *IdentifierNode, typeParameters *TypeParameterList, parameters *ParameterList, typeNode *TypeNode, fullSignature *TypeNode, body *FunctionBody) *Node {
@@ -2254,8 +2254,8 @@ func IsClassExpression(node *Node) bool {
 type HeritageClause struct {
 	NodeBase
 	CompositeBase
-	Token	Kind
-	Types	*HeritageClauseElementList
+	Token Kind
+	Types *HeritageClauseElementList
 }
 
 func (f *NodeFactory) NewHeritageClause(token Kind, types *HeritageClauseElementList) *Node {
@@ -2298,10 +2298,10 @@ type InterfaceDeclaration struct {
 	DeclarationBase
 	ExportableBase
 	ModifiersBase
-	name		*IdentifierNode
-	TypeParameters	*TypeParameterList	// Optional
-	HeritageClauses	*HeritageClauseList	// Optional
-	Members		*TypeElementList
+	name            *IdentifierNode
+	TypeParameters  *TypeParameterList  // Optional
+	HeritageClauses *HeritageClauseList // Optional
+	Members         *TypeElementList
 }
 
 func (f *NodeFactory) NewInterfaceDeclaration(modifiers *ModifierList, name *IdentifierNode, typeParameters *TypeParameterList, heritageClauses *HeritageClauseList, members *TypeElementList) *Node {
@@ -2356,9 +2356,9 @@ type TypeAliasDeclaration struct {
 	ExportableBase
 	ModifiersBase
 	LocalsContainerBase
-	name		*IdentifierNode
-	TypeParameters	*TypeParameterList	// Optional
-	Type		*TypeNode
+	name           *IdentifierNode
+	TypeParameters *TypeParameterList // Optional
+	Type           *TypeNode
 }
 
 func (f *NodeFactory) NewTypeAliasDeclaration(modifiers *ModifierList, name *IdentifierNode, typeParameters *TypeParameterList, typeNode *TypeNode) *Node {
@@ -2436,7 +2436,7 @@ type EnumMember struct {
 	DeclarationBase
 	NamedMemberBase
 	CompositeBase
-	Initializer	*Expression	// Optional
+	Initializer *Expression // Optional
 }
 
 func (f *NodeFactory) NewEnumMember(name *PropertyName, initializer *Expression) *Node {
@@ -2483,8 +2483,8 @@ type EnumDeclaration struct {
 	ExportableBase
 	ModifiersBase
 	CompositeBase
-	name	*IdentifierNode
-	Members	*EnumMemberList
+	name    *IdentifierNode
+	Members *EnumMemberList
 }
 
 func (f *NodeFactory) NewEnumDeclaration(modifiers *ModifierList, name *IdentifierNode, members *EnumMemberList) *Node {
@@ -2529,7 +2529,7 @@ func IsEnumDeclaration(node *Node) bool {
 type ModuleBlock struct {
 	StatementBase
 	CompositeBase
-	Statements	*StatementList
+	Statements *StatementList
 }
 
 func (f *NodeFactory) NewModuleBlock(statements *StatementList) *Node {
@@ -2618,9 +2618,9 @@ type ImportDeclaration struct {
 	ModifiersBase
 	CompositeBase
 	DeclarationBase
-	ImportClause	*ImportClauseNode	// Optional
-	ModuleSpecifier	*Expression
-	Attributes	*ImportAttributesNode	// Optional
+	ImportClause    *ImportClauseNode // Optional
+	ModuleSpecifier *Expression
+	Attributes      *ImportAttributesNode // Optional
 }
 
 func (f *NodeFactory) NewImportDeclaration(modifiers *ModifierList, importClause *ImportClauseNode, moduleSpecifier *Expression, attributes *ImportAttributesNode) *Node {
@@ -2698,7 +2698,7 @@ func IsJSImportDeclaration(node *Node) bool {
 
 type ExternalModuleReference struct {
 	NodeBase
-	Expression	*Expression
+	Expression *Expression
 }
 
 func (f *NodeFactory) NewExternalModuleReference(expression *Expression) *Node {
@@ -2742,7 +2742,7 @@ type NamespaceImport struct {
 	NodeBase
 	DeclarationBase
 	ExportableBase
-	name	*IdentifierNode
+	name *IdentifierNode
 }
 
 func (f *NodeFactory) NewNamespaceImport(name *IdentifierNode) *Node {
@@ -2789,7 +2789,7 @@ func IsNamespaceImport(node *Node) bool {
 type NamedImports struct {
 	NodeBase
 	CompositeBase
-	Elements	*ImportSpecifierList
+	Elements *ImportSpecifierList
 }
 
 func (f *NodeFactory) NewNamedImports(elements *ImportSpecifierList) *Node {
@@ -2834,9 +2834,9 @@ type ExportAssignment struct {
 	DeclarationBase
 	ModifiersBase
 	CompositeBase
-	IsExportEquals	bool
-	Type		*TypeNode	// Optional
-	Expression	*Expression
+	IsExportEquals bool
+	Type           *TypeNode // Optional
+	Expression     *Expression
 }
 
 func (f *NodeFactory) NewExportAssignment(modifiers *ModifierList, isExportEquals bool, typeNode *TypeNode, expression *Expression) *Node {
@@ -2880,7 +2880,7 @@ type NamespaceExportDeclaration struct {
 	StatementBase
 	DeclarationBase
 	ModifiersBase
-	name	*IdentifierNode
+	name *IdentifierNode
 }
 
 func (f *NodeFactory) NewNamespaceExportDeclaration(modifiers *ModifierList, name *IdentifierNode) *Node {
@@ -2924,7 +2924,7 @@ func IsNamespaceExportDeclaration(node *Node) bool {
 type NamespaceExport struct {
 	NodeBase
 	DeclarationBase
-	name	*ModuleExportName
+	name *ModuleExportName
 }
 
 func (f *NodeFactory) NewNamespaceExport(name *ModuleExportName) *Node {
@@ -2971,7 +2971,7 @@ func IsNamespaceExport(node *Node) bool {
 type NamedExports struct {
 	NodeBase
 	CompositeBase
-	Elements	*ExportSpecifierList
+	Elements *ExportSpecifierList
 }
 
 func (f *NodeFactory) NewNamedExports(elements *ExportSpecifierList) *Node {
@@ -3016,9 +3016,9 @@ type ExportSpecifier struct {
 	DeclarationBase
 	ExportableBase
 	CompositeBase
-	IsTypeOnly	bool
-	PropertyName	*ModuleExportName	// Optional
-	name		*ModuleExportName
+	IsTypeOnly   bool
+	PropertyName *ModuleExportName // Optional
+	name         *ModuleExportName
 }
 
 func (f *NodeFactory) NewExportSpecifier(isTypeOnly bool, propertyName *ModuleExportName, name *ModuleExportName) *Node {
@@ -3153,7 +3153,7 @@ type ConstructorDeclaration struct {
 	ModifiersBase
 	FunctionLikeWithBodyBase
 	CompositeBase
-	ReturnFlowNode	*FlowNode
+	ReturnFlowNode *FlowNode
 }
 
 func (f *NodeFactory) NewConstructorDeclaration(modifiers *ModifierList, typeParameters *TypeParameterList, parameters *ParameterList, typeNode *TypeNode, fullSignature *TypeNode, body *FunctionBody) *Node {
@@ -3476,8 +3476,8 @@ type PropertySignatureDeclaration struct {
 	NodeBase
 	DeclarationBase
 	NamedMemberBase
-	Type		*TypeNode	// Optional
-	Initializer	*Expression	// Optional
+	Type        *TypeNode   // Optional
+	Initializer *Expression // Optional
 }
 
 func (f *NodeFactory) NewPropertySignatureDeclaration(modifiers *ModifierList, name *PropertyName, postfixToken *TokenNode, typeNode *TypeNode, initializer *Expression) *Node {
@@ -3531,8 +3531,8 @@ type PropertyDeclaration struct {
 	DeclarationBase
 	NamedMemberBase
 	CompositeBase
-	Type		*TypeNode	// Optional
-	Initializer	*Expression	// Optional
+	Type        *TypeNode   // Optional
+	Initializer *Expression // Optional
 }
 
 func (f *NodeFactory) NewPropertyDeclaration(modifiers *ModifierList, name *PropertyName, postfixToken *TokenNode, typeNode *TypeNode, initializer *Expression) *Node {
@@ -3610,8 +3610,8 @@ type ClassStaticBlockDeclaration struct {
 	ModifiersBase
 	LocalsContainerBase
 	CompositeBase
-	Body		*BlockNode
-	ReturnFlowNode	*FlowNode
+	Body           *BlockNode
+	ReturnFlowNode *FlowNode
 }
 
 func (f *NodeFactory) NewClassStaticBlockDeclaration(modifiers *ModifierList, body *BlockNode) *Node {
@@ -3827,10 +3827,10 @@ type BinaryExpression struct {
 	DeclarationBase
 	ModifiersBase
 	CompositeBase
-	Left		*Expression
-	Type		*TypeNode	// Optional
-	OperatorToken	*BinaryOperatorToken
-	Right		*Expression
+	Left          *Expression
+	Type          *TypeNode // Optional
+	OperatorToken *BinaryOperatorToken
+	Right         *Expression
 }
 
 func (f *NodeFactory) NewBinaryExpression(modifiers *ModifierList, left *Expression, typeNode *TypeNode, operatorToken *BinaryOperatorToken, right *Expression) *Node {
@@ -3876,8 +3876,8 @@ func IsBinaryExpression(node *Node) bool {
 
 type PrefixUnaryExpression struct {
 	UpdateExpressionBase
-	Operator	Kind
-	Operand		*Expression
+	Operator Kind
+	Operand  *Expression
 }
 
 func (f *NodeFactory) NewPrefixUnaryExpression(operator Kind, operand *Expression) *Node {
@@ -3920,8 +3920,8 @@ func IsPrefixUnaryExpression(node *Node) bool {
 
 type PostfixUnaryExpression struct {
 	UpdateExpressionBase
-	Operand		*Expression
-	Operator	Kind
+	Operand  *Expression
+	Operator Kind
 }
 
 func (f *NodeFactory) NewPostfixUnaryExpression(operand *Expression, operator Kind) *Node {
@@ -3964,8 +3964,8 @@ func IsPostfixUnaryExpression(node *Node) bool {
 
 type YieldExpression struct {
 	ExpressionBase
-	AsteriskToken	*AsteriskToken	// Optional
-	Expression	*Expression	// Optional
+	AsteriskToken *AsteriskToken // Optional
+	Expression    *Expression    // Optional
 }
 
 func (f *NodeFactory) NewYieldExpression(asteriskToken *AsteriskToken, expression *Expression) *Node {
@@ -4009,7 +4009,7 @@ type ArrowFunction struct {
 	FunctionLikeWithBodyBase
 	FlowNodeBase
 	CompositeBase
-	EqualsGreaterThanToken	*EqualsGreaterThanToken
+	EqualsGreaterThanToken *EqualsGreaterThanToken
 }
 
 func (f *NodeFactory) NewArrowFunction(modifiers *ModifierList, typeParameters *TypeParameterList, parameters *ParameterList, typeNode *TypeNode, fullSignature *TypeNode, equalsGreaterThanToken *EqualsGreaterThanToken, body *ConciseBody) *Node {
@@ -4067,8 +4067,8 @@ type FunctionExpression struct {
 	FunctionLikeWithBodyBase
 	FlowNodeBase
 	CompositeBase
-	name		*IdentifierNode	// Optional
-	ReturnFlowNode	*FlowNode
+	name           *IdentifierNode // Optional
+	ReturnFlowNode *FlowNode
 }
 
 func (f *NodeFactory) NewFunctionExpression(modifiers *ModifierList, asteriskToken *AsteriskToken, name *IdentifierNode, typeParameters *TypeParameterList, parameters *ParameterList, typeNode *TypeNode, fullSignature *TypeNode, body *FunctionBody) *Node {
@@ -4124,8 +4124,8 @@ func IsFunctionExpression(node *Node) bool {
 
 type AsExpression struct {
 	ExpressionBase
-	Expression	*Expression
-	Type		*TypeNode
+	Expression *Expression
+	Type       *TypeNode
 }
 
 func (f *NodeFactory) NewAsExpression(expression *Expression, typeNode *TypeNode) *Node {
@@ -4164,8 +4164,8 @@ func IsAsExpression(node *Node) bool {
 
 type SatisfiesExpression struct {
 	ExpressionBase
-	Expression	*Expression
-	Type		*TypeNode
+	Expression *Expression
+	Type       *TypeNode
 }
 
 func (f *NodeFactory) NewSatisfiesExpression(expression *Expression, typeNode *TypeNode) *Node {
@@ -4205,11 +4205,11 @@ func IsSatisfiesExpression(node *Node) bool {
 type ConditionalExpression struct {
 	ExpressionBase
 	CompositeBase
-	Condition	*Expression
-	QuestionToken	*QuestionToken
-	WhenTrue	*Expression
-	ColonToken	*ColonToken
-	WhenFalse	*Expression
+	Condition     *Expression
+	QuestionToken *QuestionToken
+	WhenTrue      *Expression
+	ColonToken    *ColonToken
+	WhenFalse     *Expression
 }
 
 func (f *NodeFactory) NewConditionalExpression(condition *Expression, questionToken *QuestionToken, whenTrue *Expression, colonToken *ColonToken, whenFalse *Expression) *Node {
@@ -4265,9 +4265,9 @@ type PropertyAccessExpression struct {
 	MemberExpressionBase
 	FlowNodeBase
 	CompositeBase
-	Expression		*Expression
-	QuestionDotToken	*QuestionDotToken	// Optional
-	name			*MemberName
+	Expression       *Expression
+	QuestionDotToken *QuestionDotToken // Optional
+	name             *MemberName
 }
 
 func (f *NodeFactory) NewPropertyAccessExpression(expression *Expression, questionDotToken *QuestionDotToken, name *MemberName, flags NodeFlags) *Node {
@@ -4315,9 +4315,9 @@ type ElementAccessExpression struct {
 	MemberExpressionBase
 	FlowNodeBase
 	CompositeBase
-	Expression		*Expression
-	QuestionDotToken	*QuestionDotToken	// Optional
-	ArgumentExpression	*Expression
+	Expression         *Expression
+	QuestionDotToken   *QuestionDotToken // Optional
+	ArgumentExpression *Expression
 }
 
 func (f *NodeFactory) NewElementAccessExpression(expression *Expression, questionDotToken *QuestionDotToken, argumentExpression *Expression, flags NodeFlags) *Node {
@@ -4367,10 +4367,10 @@ type CallExpression struct {
 	LeftHandSideExpressionBase
 	DeclarationBase
 	CompositeBase
-	Expression		*Expression
-	QuestionDotToken	*QuestionDotToken	// Optional
-	TypeArguments		*TypeList		// Optional
-	Arguments		*ElementList
+	Expression       *Expression
+	QuestionDotToken *QuestionDotToken // Optional
+	TypeArguments    *TypeList         // Optional
+	Arguments        *ElementList
 }
 
 func (f *NodeFactory) NewCallExpression(expression *Expression, questionDotToken *QuestionDotToken, typeArguments *TypeList, arguments *ElementList, flags NodeFlags) *Node {
@@ -4417,9 +4417,9 @@ func IsCallExpression(node *Node) bool {
 type NewExpression struct {
 	PrimaryExpressionBase
 	CompositeBase
-	Expression	*Expression
-	TypeArguments	*TypeList	// Optional
-	Arguments	*ElementList	// Optional
+	Expression    *Expression
+	TypeArguments *TypeList    // Optional
+	Arguments     *ElementList // Optional
 }
 
 func (f *NodeFactory) NewNewExpression(expression *Expression, typeArguments *TypeList, arguments *ElementList) *Node {
@@ -4461,8 +4461,8 @@ type MetaProperty struct {
 	PrimaryExpressionBase
 	FlowNodeBase
 	CompositeBase
-	KeywordToken	Kind
-	name		*IdentifierNode
+	KeywordToken Kind
+	name         *IdentifierNode
 }
 
 func (f *NodeFactory) NewMetaProperty(keywordToken Kind, name *IdentifierNode) *Node {
@@ -4505,7 +4505,7 @@ func IsMetaProperty(node *Node) bool {
 
 type NonNullExpression struct {
 	LeftHandSideExpressionBase
-	Expression	*Expression
+	Expression *Expression
 }
 
 func (f *NodeFactory) NewNonNullExpression(expression *Expression, flags NodeFlags) *Node {
@@ -4545,7 +4545,7 @@ func IsNonNullExpression(node *Node) bool {
 
 type SpreadElement struct {
 	ExpressionBase
-	Expression	*Expression
+	Expression *Expression
 }
 
 func (f *NodeFactory) NewSpreadElement(expression *Expression) *Node {
@@ -4584,8 +4584,8 @@ func IsSpreadElement(node *Node) bool {
 type TemplateExpression struct {
 	PrimaryExpressionBase
 	CompositeBase
-	Head		*TemplateHeadNode
-	TemplateSpans	*TemplateSpanList
+	Head          *TemplateHeadNode
+	TemplateSpans *TemplateSpanList
 }
 
 func (f *NodeFactory) NewTemplateExpression(head *TemplateHeadNode, templateSpans *TemplateSpanList) *Node {
@@ -4629,8 +4629,8 @@ func IsTemplateExpression(node *Node) bool {
 
 type TemplateSpan struct {
 	NodeBase
-	Expression	*Expression
-	Literal		*TemplateMiddleOrTail
+	Expression *Expression
+	Literal    *TemplateMiddleOrTail
 }
 
 func (f *NodeFactory) NewTemplateSpan(expression *Expression, literal *TemplateMiddleOrTail) *Node {
@@ -4675,10 +4675,10 @@ func IsTemplateSpan(node *Node) bool {
 type TaggedTemplateExpression struct {
 	MemberExpressionBase
 	CompositeBase
-	Tag			*Expression
-	QuestionDotToken	*QuestionDotToken	// Optional
-	TypeArguments		*TypeList		// Optional
-	Template		*TemplateLiteral
+	Tag              *Expression
+	QuestionDotToken *QuestionDotToken // Optional
+	TypeArguments    *TypeList         // Optional
+	Template         *TemplateLiteral
 }
 
 func (f *NodeFactory) NewTaggedTemplateExpression(tag *Expression, questionDotToken *QuestionDotToken, typeArguments *TypeList, template *TemplateLiteral, flags NodeFlags) *Node {
@@ -4724,7 +4724,7 @@ func IsTaggedTemplateExpression(node *Node) bool {
 
 type ParenthesizedExpression struct {
 	PrimaryExpressionBase
-	Expression	*Expression
+	Expression *Expression
 }
 
 func (f *NodeFactory) NewParenthesizedExpression(expression *Expression) *Node {
@@ -4767,8 +4767,8 @@ func IsParenthesizedExpression(node *Node) bool {
 type ArrayLiteralExpression struct {
 	PrimaryExpressionBase
 	CompositeBase
-	Elements	*ElementList
-	MultiLine	bool
+	Elements  *ElementList
+	MultiLine bool
 }
 
 func (f *NodeFactory) NewArrayLiteralExpression(elements *ElementList, multiLine bool) *Node {
@@ -4813,8 +4813,8 @@ type ObjectLiteralExpression struct {
 	PrimaryExpressionBase
 	DeclarationBase
 	CompositeBase
-	Properties	*NodeList
-	MultiLine	bool
+	Properties *NodeList
+	MultiLine  bool
 }
 
 func (f *NodeFactory) NewObjectLiteralExpression(properties *NodeList, multiLine bool) *Node {
@@ -4859,7 +4859,7 @@ type SpreadAssignment struct {
 	ObjectLiteralElementBase
 	NodeBase
 	DeclarationBase
-	Expression	*Expression
+	Expression *Expression
 }
 
 func (f *NodeFactory) NewSpreadAssignment(expression *Expression) *Node {
@@ -4901,8 +4901,8 @@ type PropertyAssignment struct {
 	DeclarationBase
 	NamedMemberBase
 	CompositeBase
-	Type		*TypeNode	// Optional
-	Initializer	*Expression
+	Type        *TypeNode // Optional
+	Initializer *Expression
 }
 
 func (f *NodeFactory) NewPropertyAssignment(modifiers *ModifierList, name *PropertyName, postfixToken *TokenNode, typeNode *TypeNode, initializer *Expression) *Node {
@@ -4956,9 +4956,9 @@ type ShorthandPropertyAssignment struct {
 	DeclarationBase
 	NamedMemberBase
 	CompositeBase
-	Type				*TypeNode	// Optional
-	EqualsToken			*EqualsToken	// Optional
-	ObjectAssignmentInitializer	*Expression	// Optional
+	Type                        *TypeNode    // Optional
+	EqualsToken                 *EqualsToken // Optional
+	ObjectAssignmentInitializer *Expression  // Optional
 }
 
 func (f *NodeFactory) NewShorthandPropertyAssignment(modifiers *ModifierList, name *PropertyName, postfixToken *TokenNode, typeNode *TypeNode, equalsToken *EqualsToken, objectAssignmentInitializer *Expression) *Node {
@@ -5010,7 +5010,7 @@ func IsShorthandPropertyAssignment(node *Node) bool {
 
 type DeleteExpression struct {
 	UnaryExpressionBase
-	Expression	*Expression
+	Expression *Expression
 }
 
 func (f *NodeFactory) NewDeleteExpression(expression *Expression) *Node {
@@ -5052,7 +5052,7 @@ func IsDeleteExpression(node *Node) bool {
 
 type TypeOfExpression struct {
 	UnaryExpressionBase
-	Expression	*Expression
+	Expression *Expression
 }
 
 func (f *NodeFactory) NewTypeOfExpression(expression *Expression) *Node {
@@ -5094,7 +5094,7 @@ func IsTypeOfExpression(node *Node) bool {
 
 type VoidExpression struct {
 	UnaryExpressionBase
-	Expression	*Expression
+	Expression *Expression
 }
 
 func (f *NodeFactory) NewVoidExpression(expression *Expression) *Node {
@@ -5136,7 +5136,7 @@ func IsVoidExpression(node *Node) bool {
 
 type AwaitExpression struct {
 	UnaryExpressionBase
-	Expression	*Expression
+	Expression *Expression
 }
 
 func (f *NodeFactory) NewAwaitExpression(expression *Expression) *Node {
@@ -5174,8 +5174,8 @@ func IsAwaitExpression(node *Node) bool {
 
 type TypeAssertion struct {
 	UnaryExpressionBase
-	Type		*TypeNode
-	Expression	*Expression
+	Type       *TypeNode
+	Expression *Expression
 }
 
 func (f *NodeFactory) NewTypeAssertion(typeNode *TypeNode, expression *Expression) *Node {
@@ -5319,10 +5319,10 @@ func IsIntersectionTypeNode(node *Node) bool {
 type ConditionalTypeNode struct {
 	TypeNodeBase
 	LocalsContainerBase
-	CheckType	*TypeNode
-	ExtendsType	*TypeNode
-	TrueType	*TypeNode
-	FalseType	*TypeNode
+	CheckType   *TypeNode
+	ExtendsType *TypeNode
+	TrueType    *TypeNode
+	FalseType   *TypeNode
 }
 
 func (f *NodeFactory) NewConditionalTypeNode(checkType *TypeNode, extendsType *TypeNode, trueType *TypeNode, falseType *TypeNode) *Node {
@@ -5366,8 +5366,8 @@ func IsConditionalTypeNode(node *Node) bool {
 
 type TypeOperatorNode struct {
 	TypeNodeBase
-	Operator	Kind
-	Type		*TypeNode
+	Operator Kind
+	Type     *TypeNode
 }
 
 func (f *NodeFactory) NewTypeOperatorNode(operator Kind, typeNode *TypeNode) *Node {
@@ -5406,7 +5406,7 @@ func IsTypeOperatorNode(node *Node) bool {
 
 type InferTypeNode struct {
 	TypeNodeBase
-	TypeParameter	*TypeParameterDeclarationNode
+	TypeParameter *TypeParameterDeclarationNode
 }
 
 func (f *NodeFactory) NewInferTypeNode(typeParameter *TypeParameterDeclarationNode) *Node {
@@ -5444,7 +5444,7 @@ func IsInferTypeNode(node *Node) bool {
 
 type ArrayTypeNode struct {
 	TypeNodeBase
-	ElementType	*TypeNode
+	ElementType *TypeNode
 }
 
 func (f *NodeFactory) NewArrayTypeNode(elementType *TypeNode) *Node {
@@ -5482,8 +5482,8 @@ func IsArrayTypeNode(node *Node) bool {
 
 type IndexedAccessTypeNode struct {
 	TypeNodeBase
-	ObjectType	*TypeNode
-	IndexType	*TypeNode
+	ObjectType *TypeNode
+	IndexType  *TypeNode
 }
 
 func (f *NodeFactory) NewIndexedAccessTypeNode(objectType *TypeNode, indexType *TypeNode) *Node {
@@ -5522,7 +5522,7 @@ func IsIndexedAccessTypeNode(node *Node) bool {
 
 type TypeReferenceNode struct {
 	NodeWithTypeArgumentsBase
-	TypeName	*EntityName
+	TypeName *EntityName
 }
 
 func (f *NodeFactory) NewTypeReferenceNode(typeName *EntityName, typeArguments *TypeList) *Node {
@@ -5562,8 +5562,8 @@ func IsTypeReferenceNode(node *Node) bool {
 type ExpressionWithTypeArguments struct {
 	MemberExpressionBase
 	CompositeBase
-	Expression	*Expression
-	TypeArguments	*TypeList	// Optional
+	Expression    *Expression
+	TypeArguments *TypeList // Optional
 }
 
 func (f *NodeFactory) NewExpressionWithTypeArguments(expression *Expression, typeArguments *TypeList) *Node {
@@ -5602,7 +5602,7 @@ func IsExpressionWithTypeArguments(node *Node) bool {
 
 type LiteralTypeNode struct {
 	TypeNodeBase
-	Literal	*Node
+	Literal *Node
 }
 
 func (f *NodeFactory) NewLiteralTypeNode(literal *Node) *Node {
@@ -5661,9 +5661,9 @@ func IsThisTypeNode(node *Node) bool {
 
 type TypePredicateNode struct {
 	TypeNodeBase
-	AssertsModifier	*AssertsKeyword	// Optional
-	ParameterName	*TypePredicateParameterName
-	Type		*TypeNode	// Optional
+	AssertsModifier *AssertsKeyword // Optional
+	ParameterName   *TypePredicateParameterName
+	Type            *TypeNode // Optional
 }
 
 func (f *NodeFactory) NewTypePredicateNode(assertsModifier *AssertsKeyword, parameterName *TypePredicateParameterName, typeNode *TypeNode) *Node {
@@ -5704,8 +5704,8 @@ func IsTypePredicateNode(node *Node) bool {
 type ImportAttribute struct {
 	NodeBase
 	CompositeBase
-	name	*ImportAttributeName
-	Value	*Expression
+	name  *ImportAttributeName
+	Value *Expression
 }
 
 func (f *NodeFactory) NewImportAttribute(name *ImportAttributeName, value *Expression) *Node {
@@ -5754,9 +5754,9 @@ func IsImportAttribute(node *Node) bool {
 type ImportAttributes struct {
 	NodeBase
 	CompositeBase
-	Token		Kind
-	Attributes	*ImportAttributeList
-	MultiLine	bool
+	Token      Kind
+	Attributes *ImportAttributeList
+	MultiLine  bool
 }
 
 func (f *NodeFactory) NewImportAttributes(token Kind, attributes *ImportAttributeList, multiLine bool) *Node {
@@ -5800,7 +5800,7 @@ func IsImportAttributes(node *Node) bool {
 
 type TypeQueryNode struct {
 	NodeWithTypeArgumentsBase
-	ExprName	*EntityName
+	ExprName *EntityName
 }
 
 func (f *NodeFactory) NewTypeQueryNode(exprName *EntityName, typeArguments *TypeList) *Node {
@@ -5841,12 +5841,12 @@ type MappedTypeNode struct {
 	TypeNodeBase
 	DeclarationBase
 	LocalsContainerBase
-	ReadonlyToken	*TokenNode	// Optional
-	TypeParameter	*TypeParameterDeclarationNode
-	NameType	*TypeNode		// Optional
-	QuestionToken	*TokenNode		// Optional
-	Type		*TypeNode		// Optional
-	Members		*TypeElementList	// Optional
+	ReadonlyToken *TokenNode // Optional
+	TypeParameter *TypeParameterDeclarationNode
+	NameType      *TypeNode        // Optional
+	QuestionToken *TokenNode       // Optional
+	Type          *TypeNode        // Optional
+	Members       *TypeElementList // Optional
 }
 
 func (f *NodeFactory) NewMappedTypeNode(readonlyToken *TokenNode, typeParameter *TypeParameterDeclarationNode, nameType *TypeNode, questionToken *TokenNode, typeNode *TypeNode, members *TypeElementList) *Node {
@@ -5895,7 +5895,7 @@ func IsMappedTypeNode(node *Node) bool {
 type TypeLiteralNode struct {
 	TypeNodeBase
 	DeclarationBase
-	Members	*TypeElementList
+	Members *TypeElementList
 }
 
 func (f *NodeFactory) NewTypeLiteralNode(members *TypeElementList) *Node {
@@ -5933,7 +5933,7 @@ func IsTypeLiteralNode(node *Node) bool {
 
 type TupleTypeNode struct {
 	TypeNodeBase
-	Elements	*TypeList
+	Elements *TypeList
 }
 
 func (f *NodeFactory) NewTupleTypeNode(elements *TypeList) *Node {
@@ -5972,10 +5972,10 @@ func IsTupleTypeNode(node *Node) bool {
 type NamedTupleMember struct {
 	TypeNodeBase
 	DeclarationBase
-	DotDotDotToken	*DotDotDotToken	// Optional
-	name		*IdentifierNode
-	QuestionToken	*QuestionToken	// Optional
-	Type		*TypeNode
+	DotDotDotToken *DotDotDotToken // Optional
+	name           *IdentifierNode
+	QuestionToken  *QuestionToken // Optional
+	Type           *TypeNode
 }
 
 func (f *NodeFactory) NewNamedTupleMember(dotDotDotToken *DotDotDotToken, name *IdentifierNode, questionToken *QuestionToken, typeNode *TypeNode) *Node {
@@ -6023,7 +6023,7 @@ func IsNamedTupleMember(node *Node) bool {
 
 type OptionalTypeNode struct {
 	TypeNodeBase
-	Type	*TypeNode
+	Type *TypeNode
 }
 
 func (f *NodeFactory) NewOptionalTypeNode(typeNode *TypeNode) *Node {
@@ -6061,7 +6061,7 @@ func IsOptionalTypeNode(node *Node) bool {
 
 type RestTypeNode struct {
 	TypeNodeBase
-	Type	*TypeNode
+	Type *TypeNode
 }
 
 func (f *NodeFactory) NewRestTypeNode(typeNode *TypeNode) *Node {
@@ -6099,7 +6099,7 @@ func IsRestTypeNode(node *Node) bool {
 
 type ParenthesizedTypeNode struct {
 	TypeNodeBase
-	Type	*TypeNode
+	Type *TypeNode
 }
 
 func (f *NodeFactory) NewParenthesizedTypeNode(typeNode *TypeNode) *Node {
@@ -6297,8 +6297,8 @@ func IsTemplateTail(node *Node) bool {
 
 type TemplateLiteralTypeNode struct {
 	TypeNodeBase
-	Head		*TemplateHeadNode
-	TemplateSpans	*TemplateLiteralTypeSpanList
+	Head          *TemplateHeadNode
+	TemplateSpans *TemplateLiteralTypeSpanList
 }
 
 func (f *NodeFactory) NewTemplateLiteralTypeNode(head *TemplateHeadNode, templateSpans *TemplateLiteralTypeSpanList) *Node {
@@ -6337,8 +6337,8 @@ func IsTemplateLiteralTypeNode(node *Node) bool {
 
 type TemplateLiteralTypeSpan struct {
 	TypeNodeBase
-	Type	*TypeNode
-	Literal	*TemplateMiddleOrTail
+	Type    *TypeNode
+	Literal *TemplateMiddleOrTail
 }
 
 func (f *NodeFactory) NewTemplateLiteralTypeSpan(typeNode *TypeNode, literal *TemplateMiddleOrTail) *Node {
@@ -6377,9 +6377,9 @@ func IsTemplateLiteralTypeSpan(node *Node) bool {
 
 type SyntheticExpression struct {
 	ExpressionBase
-	Type		any
-	IsSpread	bool
-	TupleNameSource	*Node	// Optional
+	Type            any
+	IsSpread        bool
+	TupleNameSource *Node // Optional
 }
 
 func (f *NodeFactory) NewSyntheticExpression(typeNode any, isSpread bool, tupleNameSource *Node) *Node {
@@ -6419,7 +6419,7 @@ func IsSyntheticExpression(node *Node) bool {
 
 type PartiallyEmittedExpression struct {
 	LeftHandSideExpressionBase
-	Expression	*Expression
+	Expression *Expression
 }
 
 func (f *NodeFactory) NewPartiallyEmittedExpression(expression *Expression) *Node {
@@ -6462,9 +6462,9 @@ func IsPartiallyEmittedExpression(node *Node) bool {
 type JsxElement struct {
 	PrimaryExpressionBase
 	CompositeBase
-	OpeningElement	*JsxOpeningElementNode
-	Children	*JsxChildList
-	ClosingElement	*JsxClosingElementNode
+	OpeningElement *JsxOpeningElementNode
+	Children       *JsxChildList
+	ClosingElement *JsxClosingElementNode
 }
 
 func (f *NodeFactory) NewJsxElement(openingElement *JsxOpeningElementNode, children *JsxChildList, closingElement *JsxClosingElementNode) *Node {
@@ -6506,7 +6506,7 @@ type JsxAttributes struct {
 	PrimaryExpressionBase
 	DeclarationBase
 	CompositeBase
-	Properties	*JsxAttributeList
+	Properties *JsxAttributeList
 }
 
 func (f *NodeFactory) NewJsxAttributes(properties *JsxAttributeList) *Node {
@@ -6545,8 +6545,8 @@ func IsJsxAttributes(node *Node) bool {
 type JsxNamespacedName struct {
 	ExpressionBase
 	CompositeBase
-	Namespace	*IdentifierNode
-	name		*IdentifierNode
+	Namespace *IdentifierNode
+	name      *IdentifierNode
 }
 
 func (f *NodeFactory) NewJsxNamespacedName(namespace *IdentifierNode, name *IdentifierNode) *Node {
@@ -6590,9 +6590,9 @@ func IsJsxNamespacedName(node *Node) bool {
 type JsxOpeningElement struct {
 	ExpressionBase
 	CompositeBase
-	TagName		*JsxTagNameExpression
-	TypeArguments	*TypeList	// Optional
-	Attributes	*JsxAttributesNode
+	TagName       *JsxTagNameExpression
+	TypeArguments *TypeList // Optional
+	Attributes    *JsxAttributesNode
 }
 
 func (f *NodeFactory) NewJsxOpeningElement(tagName *JsxTagNameExpression, typeArguments *TypeList, attributes *JsxAttributesNode) *Node {
@@ -6633,9 +6633,9 @@ func IsJsxOpeningElement(node *Node) bool {
 type JsxSelfClosingElement struct {
 	PrimaryExpressionBase
 	CompositeBase
-	TagName		*JsxTagNameExpression
-	TypeArguments	*TypeList	// Optional
-	Attributes	*JsxAttributesNode
+	TagName       *JsxTagNameExpression
+	TypeArguments *TypeList // Optional
+	Attributes    *JsxAttributesNode
 }
 
 func (f *NodeFactory) NewJsxSelfClosingElement(tagName *JsxTagNameExpression, typeArguments *TypeList, attributes *JsxAttributesNode) *Node {
@@ -6676,9 +6676,9 @@ func IsJsxSelfClosingElement(node *Node) bool {
 type JsxFragment struct {
 	PrimaryExpressionBase
 	CompositeBase
-	OpeningFragment	*JsxOpeningFragmentNode
-	Children	*JsxChildList
-	ClosingFragment	*JsxClosingFragmentNode
+	OpeningFragment *JsxOpeningFragmentNode
+	Children        *JsxChildList
+	ClosingFragment *JsxClosingFragmentNode
 }
 
 func (f *NodeFactory) NewJsxFragment(openingFragment *JsxOpeningFragmentNode, children *JsxChildList, closingFragment *JsxClosingFragmentNode) *Node {
@@ -6762,8 +6762,8 @@ type JsxAttribute struct {
 	NodeBase
 	DeclarationBase
 	CompositeBase
-	name		*JsxAttributeName
-	Initializer	*JsxAttributeValue	// Optional
+	name        *JsxAttributeName
+	Initializer *JsxAttributeValue // Optional
 }
 
 func (f *NodeFactory) NewJsxAttribute(name *JsxAttributeName, initializer *JsxAttributeValue) *Node {
@@ -6808,7 +6808,7 @@ type JsxSpreadAttribute struct {
 	ObjectLiteralElementBase
 	NodeBase
 	DeclarationBase
-	Expression	*Expression
+	Expression *Expression
 }
 
 func (f *NodeFactory) NewJsxSpreadAttribute(expression *Expression) *Node {
@@ -6846,7 +6846,7 @@ func IsJsxSpreadAttribute(node *Node) bool {
 
 type JsxClosingElement struct {
 	NodeBase
-	TagName	*JsxTagNameExpression
+	TagName *JsxTagNameExpression
 }
 
 func (f *NodeFactory) NewJsxClosingElement(tagName *JsxTagNameExpression) *Node {
@@ -6884,8 +6884,8 @@ func IsJsxClosingElement(node *Node) bool {
 
 type JsxExpression struct {
 	ExpressionBase
-	DotDotDotToken	*DotDotDotToken	// Optional
-	Expression	*Expression	// Optional
+	DotDotDotToken *DotDotDotToken // Optional
+	Expression     *Expression     // Optional
 }
 
 func (f *NodeFactory) NewJsxExpression(dotDotDotToken *DotDotDotToken, expression *Expression) *Node {
@@ -6925,7 +6925,7 @@ func IsJsxExpression(node *Node) bool {
 type JsxText struct {
 	ExpressionBase
 	LiteralLikeNodeBase
-	ContainsOnlyTriviaWhiteSpaces	bool
+	ContainsOnlyTriviaWhiteSpaces bool
 }
 
 func (f *NodeFactory) NewJsxText(text string, containsOnlyTriviaWhiteSpaces bool) *Node {
@@ -6950,7 +6950,7 @@ func IsJsxText(node *Node) bool {
 
 type SyntaxList struct {
 	NodeBase
-	Children	[]*Node
+	Children []*Node
 }
 
 func (f *NodeFactory) NewSyntaxList(children []*Node) *Node {
@@ -6989,8 +6989,8 @@ func IsSyntaxList(node *Node) bool {
 
 type JSDoc struct {
 	NodeBase
-	Comment	*NodeList
-	Tags	*NodeList	// Optional
+	Comment *NodeList
+	Tags    *NodeList // Optional
 }
 
 func (f *NodeFactory) NewJSDoc(comment *NodeList, tags *NodeList) *Node {
@@ -7029,7 +7029,7 @@ func IsJSDoc(node *Node) bool {
 
 type JSDocTypeExpression struct {
 	TypeNodeBase
-	Type	*TypeNode
+	Type *TypeNode
 }
 
 func (f *NodeFactory) NewJSDocTypeExpression(typeNode *TypeNode) *Node {
@@ -7067,7 +7067,7 @@ func IsJSDocTypeExpression(node *Node) bool {
 
 type JSDocNonNullableType struct {
 	JSDocTypeBase
-	Type	*TypeNode
+	Type *TypeNode
 }
 
 func (f *NodeFactory) NewJSDocNonNullableType(typeNode *TypeNode) *Node {
@@ -7105,7 +7105,7 @@ func IsJSDocNonNullableType(node *Node) bool {
 
 type JSDocNullableType struct {
 	JSDocTypeBase
-	Type	*TypeNode
+	Type *TypeNode
 }
 
 func (f *NodeFactory) NewJSDocNullableType(typeNode *TypeNode) *Node {
@@ -7164,7 +7164,7 @@ func IsJSDocAllType(node *Node) bool {
 
 type JSDocVariadicType struct {
 	JSDocTypeBase
-	Type	*TypeNode
+	Type *TypeNode
 }
 
 func (f *NodeFactory) NewJSDocVariadicType(typeNode *TypeNode) *Node {
@@ -7202,7 +7202,7 @@ func IsJSDocVariadicType(node *Node) bool {
 
 type JSDocOptionalType struct {
 	JSDocTypeBase
-	Type	*TypeNode
+	Type *TypeNode
 }
 
 func (f *NodeFactory) NewJSDocOptionalType(typeNode *TypeNode) *Node {
@@ -7240,7 +7240,7 @@ func IsJSDocOptionalType(node *Node) bool {
 
 type JSDocTypeTag struct {
 	JSDocTagBase
-	TypeExpression	*Node
+	TypeExpression *Node
 }
 
 func (f *NodeFactory) NewJSDocTypeTag(tagName *IdentifierNode, typeExpression *Node, comment *NodeList) *Node {
@@ -7318,8 +7318,8 @@ func IsJSDocUnknownTag(node *Node) bool {
 
 type JSDocTemplateTag struct {
 	JSDocTagBase
-	Constraint	*Node	// Optional
-	TypeParameters	*TypeParameterList
+	Constraint     *Node // Optional
+	TypeParameters *TypeParameterList
 }
 
 func (f *NodeFactory) NewJSDocTemplateTag(tagName *IdentifierNode, constraint *Node, typeParameters *TypeParameterList, comment *NodeList) *Node {
@@ -7363,7 +7363,7 @@ func IsJSDocTemplateTag(node *Node) bool {
 
 type JSDocReturnTag struct {
 	JSDocTagBase
-	TypeExpression	*TypeNode	// Optional
+	TypeExpression *TypeNode // Optional
 }
 
 func (f *NodeFactory) NewJSDocReturnTag(tagName *IdentifierNode, typeExpression *TypeNode, comment *NodeList) *Node {
@@ -7631,7 +7631,7 @@ func IsJSDocDeprecatedTag(node *Node) bool {
 
 type JSDocSeeTag struct {
 	JSDocTagBase
-	NameExpression	*TypeNode	// Optional
+	NameExpression *TypeNode // Optional
 }
 
 func (f *NodeFactory) NewJSDocSeeTag(tagName *IdentifierNode, nameExpression *TypeNode, comment *NodeList) *Node {
@@ -7671,7 +7671,7 @@ func IsJSDocSeeTag(node *Node) bool {
 
 type JSDocImplementsTag struct {
 	JSDocTagBase
-	ClassName	*TypeReferenceNodeNode
+	ClassName *TypeReferenceNodeNode
 }
 
 func (f *NodeFactory) NewJSDocImplementsTag(tagName *IdentifierNode, className *TypeReferenceNodeNode, comment *NodeList) *Node {
@@ -7711,7 +7711,7 @@ func IsJSDocImplementsTag(node *Node) bool {
 
 type JSDocAugmentsTag struct {
 	JSDocTagBase
-	ClassName	*TypeReferenceNodeNode
+	ClassName *TypeReferenceNodeNode
 }
 
 func (f *NodeFactory) NewJSDocAugmentsTag(tagName *IdentifierNode, className *TypeReferenceNodeNode, comment *NodeList) *Node {
@@ -7751,7 +7751,7 @@ func IsJSDocAugmentsTag(node *Node) bool {
 
 type JSDocSatisfiesTag struct {
 	JSDocTagBase
-	TypeExpression	*TypeNode
+	TypeExpression *TypeNode
 }
 
 func (f *NodeFactory) NewJSDocSatisfiesTag(tagName *IdentifierNode, typeExpression *TypeNode, comment *NodeList) *Node {
@@ -7791,7 +7791,7 @@ func IsJSDocSatisfiesTag(node *Node) bool {
 
 type JSDocThrowsTag struct {
 	JSDocTagBase
-	TypeExpression	*TypeNode	// Optional
+	TypeExpression *TypeNode // Optional
 }
 
 func (f *NodeFactory) NewJSDocThrowsTag(tagName *IdentifierNode, typeExpression *TypeNode, comment *NodeList) *Node {
@@ -7831,7 +7831,7 @@ func IsJSDocThrowsTag(node *Node) bool {
 
 type JSDocThisTag struct {
 	JSDocTagBase
-	TypeExpression	*TypeNode
+	TypeExpression *TypeNode
 }
 
 func (f *NodeFactory) NewJSDocThisTag(tagName *IdentifierNode, typeExpression *TypeNode, comment *NodeList) *Node {
@@ -7871,9 +7871,9 @@ func IsJSDocThisTag(node *Node) bool {
 
 type JSDocImportTag struct {
 	JSDocTagBase
-	ImportClause	*ImportClauseNode	// Optional
-	ModuleSpecifier	*Expression
-	Attributes	*ImportAttributesNode	// Optional
+	ImportClause    *ImportClauseNode // Optional
+	ModuleSpecifier *Expression
+	Attributes      *ImportAttributesNode // Optional
 }
 
 func (f *NodeFactory) NewJSDocImportTag(tagName *IdentifierNode, importClause *ImportClauseNode, moduleSpecifier *Expression, attributes *ImportAttributesNode, comment *NodeList) *Node {
@@ -7919,8 +7919,8 @@ func IsJSDocImportTag(node *Node) bool {
 
 type JSDocCallbackTag struct {
 	JSDocTagBase
-	TypeExpression	*TypeNode
-	name		*JSDocFullName	// Optional
+	TypeExpression *TypeNode
+	name           *JSDocFullName // Optional
 }
 
 func (f *NodeFactory) NewJSDocCallbackTag(tagName *IdentifierNode, typeExpression *TypeNode, name *JSDocFullName, comment *NodeList) *Node {
@@ -7968,7 +7968,7 @@ func IsJSDocCallbackTag(node *Node) bool {
 
 type JSDocOverloadTag struct {
 	JSDocTagBase
-	TypeExpression	*TypeNode
+	TypeExpression *TypeNode
 }
 
 func (f *NodeFactory) NewJSDocOverloadTag(tagName *IdentifierNode, typeExpression *TypeNode, comment *NodeList) *Node {
@@ -8008,8 +8008,8 @@ func IsJSDocOverloadTag(node *Node) bool {
 
 type JSDocTypedefTag struct {
 	JSDocTagBase
-	TypeExpression	*Node		// Optional
-	name		*JSDocFullName	// Optional
+	TypeExpression *Node          // Optional
+	name           *JSDocFullName // Optional
 }
 
 func (f *NodeFactory) NewJSDocTypedefTag(tagName *IdentifierNode, typeExpression *Node, name *JSDocFullName, comment *NodeList) *Node {
@@ -8058,9 +8058,9 @@ func IsJSDocTypedefTag(node *Node) bool {
 type JSDocSignature struct {
 	JSDocTypeBase
 	DeclarationBase
-	TypeParameters	*NodeList	// Optional
-	Parameters	*NodeList
-	Type		*JSDocReturnTagNode	// Optional
+	TypeParameters *NodeList // Optional
+	Parameters     *NodeList
+	Type           *JSDocReturnTagNode // Optional
 }
 
 func (f *NodeFactory) NewJSDocSignature(typeParameters *NodeList, parameters *NodeList, typeNode *JSDocReturnTagNode) *Node {
@@ -8100,7 +8100,7 @@ func IsJSDocSignature(node *Node) bool {
 
 type JSDocNameReference struct {
 	TypeNodeBase
-	name	*EntityName
+	name *EntityName
 }
 
 func (f *NodeFactory) NewJSDocNameReference(name *EntityName) *Node {
@@ -8157,9 +8157,9 @@ type ModuleDeclaration struct {
 	LocalsContainerBase
 	BodyBase
 	CompositeBase
-	Keyword		Kind
-	name		*ModuleName
-	Attributes	*TypeLiteralNodeNode	// Optional
+	Keyword    Kind
+	name       *ModuleName
+	Attributes *TypeLiteralNodeNode // Optional
 }
 
 func (f *NodeFactory) NewModuleDeclaration(modifiers *ModifierList, keyword Kind, name *ModuleName, attributes *TypeLiteralNodeNode, body *ModuleBody) *Node {
@@ -8212,9 +8212,9 @@ type ImportEqualsDeclaration struct {
 	ExportableBase
 	ModifiersBase
 	CompositeBase
-	IsTypeOnly	bool
-	name		*IdentifierNode
-	ModuleReference	*ModuleReference
+	IsTypeOnly      bool
+	name            *IdentifierNode
+	ModuleReference *ModuleReference
 }
 
 func (f *NodeFactory) NewImportEqualsDeclaration(modifiers *ModifierList, isTypeOnly bool, name *IdentifierNode, moduleReference *ModuleReference) *Node {
@@ -8262,10 +8262,10 @@ type ExportDeclaration struct {
 	DeclarationBase
 	ModifiersBase
 	CompositeBase
-	IsTypeOnly	bool
-	ExportClause	*NamedExportBindings	// Optional
-	ModuleSpecifier	*Expression		// Optional
-	Attributes	*ImportAttributesNode	// Optional
+	IsTypeOnly      bool
+	ExportClause    *NamedExportBindings  // Optional
+	ModuleSpecifier *Expression           // Optional
+	Attributes      *ImportAttributesNode // Optional
 }
 
 func (f *NodeFactory) NewExportDeclaration(modifiers *ModifierList, isTypeOnly bool, exportClause *NamedExportBindings, moduleSpecifier *Expression, attributes *ImportAttributesNode) *Node {
@@ -8310,10 +8310,10 @@ func IsExportDeclaration(node *Node) bool {
 
 type ImportTypeNode struct {
 	NodeWithTypeArgumentsBase
-	IsTypeOf	bool
-	Argument	*TypeNode
-	Attributes	*ImportAttributesNode	// Optional
-	Qualifier	*EntityName		// Optional
+	IsTypeOf   bool
+	Argument   *TypeNode
+	Attributes *ImportAttributesNode // Optional
+	Qualifier  *EntityName           // Optional
 }
 
 func (f *NodeFactory) NewImportTypeNode(isTypeOf bool, argument *TypeNode, attributes *ImportAttributesNode, qualifier *EntityName, typeArguments *TypeList) *Node {
@@ -8361,9 +8361,9 @@ type ImportClause struct {
 	DeclarationBase
 	ExportableBase
 	CompositeBase
-	PhaseModifier	ImportPhaseModifierSyntaxKind	// Optional
-	name		*IdentifierNode			// Optional
-	NamedBindings	*NamedImportBindings		// Optional
+	PhaseModifier ImportPhaseModifierSyntaxKind // Optional
+	name          *IdentifierNode               // Optional
+	NamedBindings *NamedImportBindings          // Optional
 }
 
 func (f *NodeFactory) NewImportClause(phaseModifier ImportPhaseModifierSyntaxKind, name *IdentifierNode, namedBindings *NamedImportBindings) *Node {
@@ -8410,9 +8410,9 @@ type ImportSpecifier struct {
 	DeclarationBase
 	ExportableBase
 	CompositeBase
-	IsTypeOnly	bool
-	PropertyName	*ModuleExportName	// Optional
-	name		*IdentifierNode
+	IsTypeOnly   bool
+	PropertyName *ModuleExportName // Optional
+	name         *IdentifierNode
 }
 
 func (f *NodeFactory) NewImportSpecifier(isTypeOnly bool, propertyName *ModuleExportName, name *IdentifierNode) *Node {
@@ -8479,7 +8479,7 @@ func IsJSDocText(node *Node) bool {
 
 type JSDocLink struct {
 	JSDocCommentBase
-	name	*EntityName	// Optional
+	name *EntityName // Optional
 }
 
 func (f *NodeFactory) NewJSDocLink(name *EntityName, text []string) *Node {
@@ -8523,7 +8523,7 @@ func IsJSDocLink(node *Node) bool {
 
 type JSDocLinkPlain struct {
 	JSDocCommentBase
-	name	*EntityName	// Optional
+	name *EntityName // Optional
 }
 
 func (f *NodeFactory) NewJSDocLinkPlain(name *EntityName, text []string) *Node {
@@ -8567,7 +8567,7 @@ func IsJSDocLinkPlain(node *Node) bool {
 
 type JSDocLinkCode struct {
 	JSDocCommentBase
-	name	*EntityName	// Optional
+	name *EntityName // Optional
 }
 
 func (f *NodeFactory) NewJSDocLinkCode(name *EntityName, text []string) *Node {
@@ -8614,10 +8614,10 @@ type TypeParameterDeclaration struct {
 	NodeBase
 	DeclarationBase
 	ModifiersBase
-	name		*IdentifierNode
-	Constraint	*TypeNode	// Optional
-	Expression	*Expression	// Optional
-	DefaultType	*TypeNode	// Optional
+	name        *IdentifierNode
+	Constraint  *TypeNode   // Optional
+	Expression  *Expression // Optional
+	DefaultType *TypeNode   // Optional
 }
 
 func (f *NodeFactory) NewTypeParameterDeclaration(modifiers *ModifierList, name *IdentifierNode, constraint *TypeNode, expression *Expression, defaultType *TypeNode) *Node {
@@ -8667,8 +8667,8 @@ func IsTypeParameterDeclaration(node *Node) bool {
 
 type SyntheticReferenceExpression struct {
 	ExpressionBase
-	Expression	*Expression
-	ThisArg		*Expression
+	Expression *Expression
+	ThisArg    *Expression
 }
 
 func (f *NodeFactory) NewSyntheticReferenceExpression(expression *Expression, thisArg *Expression) *Node {
@@ -8713,8 +8713,8 @@ func IsSyntheticReferenceExpression(node *Node) bool {
 type JSDocTypeLiteral struct {
 	JSDocTypeBase
 	DeclarationBase
-	JSDocPropertyTags	[]*Node	// Optional
-	IsArrayType		bool
+	JSDocPropertyTags []*Node // Optional
+	IsArrayType       bool
 }
 
 func (f *NodeFactory) NewJSDocTypeLiteral(jsdocPropertyTags []*Node, isArrayType bool) *Node {
@@ -8754,10 +8754,10 @@ func IsJSDocTypeLiteral(node *Node) bool {
 
 type JSDocParameterOrPropertyTag struct {
 	JSDocTagBase
-	name		*EntityName
-	IsBracketed	bool
-	TypeExpression	*TypeNode	// Optional
-	IsNameFirst	bool
+	name           *EntityName
+	IsBracketed    bool
+	TypeExpression *TypeNode // Optional
+	IsNameFirst    bool
 }
 
 func (f *NodeFactory) NewJSDocParameterOrPropertyTag(kind Kind, tagName *IdentifierNode, name *EntityName, isBracketed bool, typeExpression *TypeNode, isNameFirst bool, comment *NodeList) *Node {
@@ -12091,58 +12091,58 @@ func (n *Node) CaseOrDefaultClauseData() *CaseOrDefaultClauseBase {
 }
 
 var nodeFlowNodeDataDispatch = [kindFlowReduceLabelData + 1]uint8{
-	KindIdentifier:			1,
-	KindQualifiedName:		2,
-	KindEmptyStatement:		3,
-	KindIfStatement:		4,
-	KindDoStatement:		5,
-	KindWhileStatement:		6,
-	KindForStatement:		7,
-	KindForInStatement:		8,
-	KindForOfStatement:		8,
-	KindBreakStatement:		9,
-	KindContinueStatement:		10,
-	KindReturnStatement:		11,
-	KindWithStatement:		12,
-	KindSwitchStatement:		13,
-	KindThrowStatement:		14,
-	KindTryStatement:		15,
-	KindDebuggerStatement:		16,
-	KindLabeledStatement:		17,
-	KindExpressionStatement:	18,
-	KindBlock:			19,
-	KindVariableStatement:		20,
-	KindBindingElement:		21,
-	KindMissingDeclaration:		22,
-	KindFunctionDeclaration:	23,
-	KindClassDeclaration:		24,
-	KindInterfaceDeclaration:	25,
-	KindTypeAliasDeclaration:	26,
-	KindJSTypeAliasDeclaration:	26,
-	KindEnumDeclaration:		27,
-	KindModuleBlock:		28,
-	KindNotEmittedStatement:	29,
-	KindImportDeclaration:		30,
-	KindJSImportDeclaration:	30,
-	KindExportAssignment:		31,
-	KindNamespaceExportDeclaration:	32,
-	KindGetAccessor:		33,
-	KindSetAccessor:		34,
-	KindMethodDeclaration:		35,
-	KindNullKeyword:		36,
-	KindTrueKeyword:		36,
-	KindFalseKeyword:		36,
-	KindThisKeyword:		36,
-	KindSuperKeyword:		36,
-	KindImportKeyword:		36,
-	KindArrowFunction:		37,
-	KindFunctionExpression:		38,
-	KindPropertyAccessExpression:	39,
-	KindElementAccessExpression:	40,
-	KindMetaProperty:		41,
-	KindModuleDeclaration:		42,
-	KindImportEqualsDeclaration:	43,
-	KindExportDeclaration:		44,
+	KindIdentifier:                 1,
+	KindQualifiedName:              2,
+	KindEmptyStatement:             3,
+	KindIfStatement:                4,
+	KindDoStatement:                5,
+	KindWhileStatement:             6,
+	KindForStatement:               7,
+	KindForInStatement:             8,
+	KindForOfStatement:             8,
+	KindBreakStatement:             9,
+	KindContinueStatement:          10,
+	KindReturnStatement:            11,
+	KindWithStatement:              12,
+	KindSwitchStatement:            13,
+	KindThrowStatement:             14,
+	KindTryStatement:               15,
+	KindDebuggerStatement:          16,
+	KindLabeledStatement:           17,
+	KindExpressionStatement:        18,
+	KindBlock:                      19,
+	KindVariableStatement:          20,
+	KindBindingElement:             21,
+	KindMissingDeclaration:         22,
+	KindFunctionDeclaration:        23,
+	KindClassDeclaration:           24,
+	KindInterfaceDeclaration:       25,
+	KindTypeAliasDeclaration:       26,
+	KindJSTypeAliasDeclaration:     26,
+	KindEnumDeclaration:            27,
+	KindModuleBlock:                28,
+	KindNotEmittedStatement:        29,
+	KindImportDeclaration:          30,
+	KindJSImportDeclaration:        30,
+	KindExportAssignment:           31,
+	KindNamespaceExportDeclaration: 32,
+	KindGetAccessor:                33,
+	KindSetAccessor:                34,
+	KindMethodDeclaration:          35,
+	KindNullKeyword:                36,
+	KindTrueKeyword:                36,
+	KindFalseKeyword:               36,
+	KindThisKeyword:                36,
+	KindSuperKeyword:               36,
+	KindImportKeyword:              36,
+	KindArrowFunction:              37,
+	KindFunctionExpression:         38,
+	KindPropertyAccessExpression:   39,
+	KindElementAccessExpression:    40,
+	KindMetaProperty:               41,
+	KindModuleDeclaration:          42,
+	KindImportEqualsDeclaration:    43,
+	KindExportDeclaration:          44,
 }
 
 func (n *Node) FlowNodeData() *FlowNodeBase {
@@ -12285,64 +12285,64 @@ func (n *Node) FlowNodeData() *FlowNodeBase {
 }
 
 var nodeDeclarationDataDispatch = [kindFlowReduceLabelData + 1]uint8{
-	KindVariableDeclaration:		1,
-	KindParameter:				2,
-	KindBindingElement:			3,
-	KindMissingDeclaration:			4,
-	KindFunctionDeclaration:		5,
-	KindClassDeclaration:			6,
-	KindClassExpression:			7,
-	KindInterfaceDeclaration:		8,
-	KindTypeAliasDeclaration:		9,
-	KindJSTypeAliasDeclaration:		9,
-	KindEnumMember:				10,
-	KindEnumDeclaration:			11,
-	KindNotEmittedTypeElement:		12,
-	KindImportDeclaration:			13,
-	KindJSImportDeclaration:		13,
-	KindNamespaceImport:			14,
-	KindExportAssignment:			15,
-	KindNamespaceExportDeclaration:		16,
-	KindNamespaceExport:			17,
-	KindExportSpecifier:			18,
-	KindCallSignature:			19,
-	KindConstructSignature:			20,
-	KindConstructor:			21,
-	KindGetAccessor:			22,
-	KindSetAccessor:			23,
-	KindIndexSignature:			24,
-	KindMethodSignature:			25,
-	KindMethodDeclaration:			26,
-	KindPropertySignature:			27,
-	KindPropertyDeclaration:		28,
-	KindSemicolonClassElement:		29,
-	KindClassStaticBlockDeclaration:	30,
-	KindNoSubstitutionTemplateLiteral:	31,
-	KindBinaryExpression:			32,
-	KindArrowFunction:			33,
-	KindFunctionExpression:			34,
-	KindCallExpression:			35,
-	KindObjectLiteralExpression:		36,
-	KindSpreadAssignment:			37,
-	KindPropertyAssignment:			38,
-	KindShorthandPropertyAssignment:	39,
-	KindMappedType:				40,
-	KindTypeLiteral:			41,
-	KindNamedTupleMember:			42,
-	KindFunctionType:			43,
-	KindConstructorType:			44,
-	KindJsxAttributes:			45,
-	KindJsxAttribute:			46,
-	KindJsxSpreadAttribute:			47,
-	KindJSDocSignature:			48,
-	KindSourceFile:				49,
-	KindModuleDeclaration:			50,
-	KindImportEqualsDeclaration:		51,
-	KindExportDeclaration:			52,
-	KindImportClause:			53,
-	KindImportSpecifier:			54,
-	KindTypeParameter:			55,
-	KindJSDocTypeLiteral:			56,
+	KindVariableDeclaration:           1,
+	KindParameter:                     2,
+	KindBindingElement:                3,
+	KindMissingDeclaration:            4,
+	KindFunctionDeclaration:           5,
+	KindClassDeclaration:              6,
+	KindClassExpression:               7,
+	KindInterfaceDeclaration:          8,
+	KindTypeAliasDeclaration:          9,
+	KindJSTypeAliasDeclaration:        9,
+	KindEnumMember:                    10,
+	KindEnumDeclaration:               11,
+	KindNotEmittedTypeElement:         12,
+	KindImportDeclaration:             13,
+	KindJSImportDeclaration:           13,
+	KindNamespaceImport:               14,
+	KindExportAssignment:              15,
+	KindNamespaceExportDeclaration:    16,
+	KindNamespaceExport:               17,
+	KindExportSpecifier:               18,
+	KindCallSignature:                 19,
+	KindConstructSignature:            20,
+	KindConstructor:                   21,
+	KindGetAccessor:                   22,
+	KindSetAccessor:                   23,
+	KindIndexSignature:                24,
+	KindMethodSignature:               25,
+	KindMethodDeclaration:             26,
+	KindPropertySignature:             27,
+	KindPropertyDeclaration:           28,
+	KindSemicolonClassElement:         29,
+	KindClassStaticBlockDeclaration:   30,
+	KindNoSubstitutionTemplateLiteral: 31,
+	KindBinaryExpression:              32,
+	KindArrowFunction:                 33,
+	KindFunctionExpression:            34,
+	KindCallExpression:                35,
+	KindObjectLiteralExpression:       36,
+	KindSpreadAssignment:              37,
+	KindPropertyAssignment:            38,
+	KindShorthandPropertyAssignment:   39,
+	KindMappedType:                    40,
+	KindTypeLiteral:                   41,
+	KindNamedTupleMember:              42,
+	KindFunctionType:                  43,
+	KindConstructorType:               44,
+	KindJsxAttributes:                 45,
+	KindJsxAttribute:                  46,
+	KindJsxSpreadAttribute:            47,
+	KindJSDocSignature:                48,
+	KindSourceFile:                    49,
+	KindModuleDeclaration:             50,
+	KindImportEqualsDeclaration:       51,
+	KindExportDeclaration:             52,
+	KindImportClause:                  53,
+	KindImportSpecifier:               54,
+	KindTypeParameter:                 55,
+	KindJSDocTypeLiteral:              56,
 }
 
 func (n *Node) DeclarationData() *DeclarationBase {
@@ -12521,21 +12521,21 @@ func (n *Node) DeclarationData() *DeclarationBase {
 }
 
 var nodeExportableDataDispatch = [kindFlowReduceLabelData + 1]uint8{
-	KindVariableDeclaration:	1,
-	KindBindingElement:		2,
-	KindFunctionDeclaration:	3,
-	KindClassDeclaration:		4,
-	KindClassExpression:		5,
-	KindInterfaceDeclaration:	6,
-	KindTypeAliasDeclaration:	7,
-	KindJSTypeAliasDeclaration:	7,
-	KindEnumDeclaration:		8,
-	KindNamespaceImport:		9,
-	KindExportSpecifier:		10,
-	KindModuleDeclaration:		11,
-	KindImportEqualsDeclaration:	12,
-	KindImportClause:		13,
-	KindImportSpecifier:		14,
+	KindVariableDeclaration:     1,
+	KindBindingElement:          2,
+	KindFunctionDeclaration:     3,
+	KindClassDeclaration:        4,
+	KindClassExpression:         5,
+	KindInterfaceDeclaration:    6,
+	KindTypeAliasDeclaration:    7,
+	KindJSTypeAliasDeclaration:  7,
+	KindEnumDeclaration:         8,
+	KindNamespaceImport:         9,
+	KindExportSpecifier:         10,
+	KindModuleDeclaration:       11,
+	KindImportEqualsDeclaration: 12,
+	KindImportClause:            13,
+	KindImportSpecifier:         14,
 }
 
 func (n *Node) ExportableData() *ExportableBase {
@@ -12588,34 +12588,34 @@ func (n *Node) ExportableData() *ExportableBase {
 }
 
 var nodeLocalsContainerDataDispatch = [kindFlowReduceLabelData + 1]uint8{
-	KindForStatement:			1,
-	KindForInStatement:			2,
-	KindForOfStatement:			2,
-	KindCaseBlock:				3,
-	KindCatchClause:			4,
-	KindBlock:				5,
-	KindFunctionDeclaration:		6,
-	KindClassDeclaration:			7,
-	KindClassExpression:			8,
-	KindTypeAliasDeclaration:		9,
-	KindJSTypeAliasDeclaration:		9,
-	KindCallSignature:			10,
-	KindConstructSignature:			11,
-	KindConstructor:			12,
-	KindGetAccessor:			13,
-	KindSetAccessor:			14,
-	KindIndexSignature:			15,
-	KindMethodSignature:			16,
-	KindMethodDeclaration:			17,
-	KindClassStaticBlockDeclaration:	18,
-	KindArrowFunction:			19,
-	KindFunctionExpression:			20,
-	KindConditionalType:			21,
-	KindMappedType:				22,
-	KindFunctionType:			23,
-	KindConstructorType:			24,
-	KindSourceFile:				25,
-	KindModuleDeclaration:			26,
+	KindForStatement:                1,
+	KindForInStatement:              2,
+	KindForOfStatement:              2,
+	KindCaseBlock:                   3,
+	KindCatchClause:                 4,
+	KindBlock:                       5,
+	KindFunctionDeclaration:         6,
+	KindClassDeclaration:            7,
+	KindClassExpression:             8,
+	KindTypeAliasDeclaration:        9,
+	KindJSTypeAliasDeclaration:      9,
+	KindCallSignature:               10,
+	KindConstructSignature:          11,
+	KindConstructor:                 12,
+	KindGetAccessor:                 13,
+	KindSetAccessor:                 14,
+	KindIndexSignature:              15,
+	KindMethodSignature:             16,
+	KindMethodDeclaration:           17,
+	KindClassStaticBlockDeclaration: 18,
+	KindArrowFunction:               19,
+	KindFunctionExpression:          20,
+	KindConditionalType:             21,
+	KindMappedType:                  22,
+	KindFunctionType:                23,
+	KindConstructorType:             24,
+	KindSourceFile:                  25,
+	KindModuleDeclaration:           26,
 }
 
 func (n *Node) LocalsContainerData() *LocalsContainerBase {
@@ -12704,19 +12704,19 @@ func (n *Node) LocalsContainerData() *LocalsContainerBase {
 }
 
 var nodeFunctionLikeDataDispatch = [kindFlowReduceLabelData + 1]uint8{
-	KindFunctionDeclaration:	1,
-	KindCallSignature:		2,
-	KindConstructSignature:		3,
-	KindConstructor:		4,
-	KindGetAccessor:		5,
-	KindSetAccessor:		6,
-	KindIndexSignature:		7,
-	KindMethodSignature:		8,
-	KindMethodDeclaration:		9,
-	KindArrowFunction:		10,
-	KindFunctionExpression:		11,
-	KindFunctionType:		12,
-	KindConstructorType:		13,
+	KindFunctionDeclaration: 1,
+	KindCallSignature:       2,
+	KindConstructSignature:  3,
+	KindConstructor:         4,
+	KindGetAccessor:         5,
+	KindSetAccessor:         6,
+	KindIndexSignature:      7,
+	KindMethodSignature:     8,
+	KindMethodDeclaration:   9,
+	KindArrowFunction:       10,
+	KindFunctionExpression:  11,
+	KindFunctionType:        12,
+	KindConstructorType:     13,
 }
 
 func (n *Node) FunctionLikeData() *FunctionLikeBase {
@@ -12779,14 +12779,14 @@ func (n *Node) ClassLikeData() *ClassLikeBase {
 }
 
 var nodeBodyDataDispatch = [kindFlowReduceLabelData + 1]uint8{
-	KindFunctionDeclaration:	1,
-	KindConstructor:		2,
-	KindGetAccessor:		3,
-	KindSetAccessor:		4,
-	KindMethodDeclaration:		5,
-	KindArrowFunction:		6,
-	KindFunctionExpression:		7,
-	KindModuleDeclaration:		8,
+	KindFunctionDeclaration: 1,
+	KindConstructor:         2,
+	KindGetAccessor:         3,
+	KindSetAccessor:         4,
+	KindMethodDeclaration:   5,
+	KindArrowFunction:       6,
+	KindFunctionExpression:  7,
+	KindModuleDeclaration:   8,
 }
 
 func (n *Node) BodyData() *BodyBase {
@@ -12821,15 +12821,15 @@ func (n *Node) BodyData() *BodyBase {
 }
 
 var nodeLiteralLikeDataDispatch = [kindFlowReduceLabelData + 1]uint8{
-	KindStringLiteral:			1,
-	KindNumericLiteral:			2,
-	KindBigIntLiteral:			3,
-	KindRegularExpressionLiteral:		4,
-	KindNoSubstitutionTemplateLiteral:	5,
-	KindTemplateHead:			6,
-	KindTemplateMiddle:			7,
-	KindTemplateTail:			8,
-	KindJsxText:				9,
+	KindStringLiteral:                 1,
+	KindNumericLiteral:                2,
+	KindBigIntLiteral:                 3,
+	KindRegularExpressionLiteral:      4,
+	KindNoSubstitutionTemplateLiteral: 5,
+	KindTemplateHead:                  6,
+	KindTemplateMiddle:                7,
+	KindTemplateTail:                  8,
+	KindJsxText:                       9,
 }
 
 func (n *Node) LiteralLikeData() *LiteralLikeNodeBase {
@@ -12890,49 +12890,49 @@ func (n *Node) TemplateLiteralLikeData() *TemplateLiteralLikeNodeBase {
 // ──────────────────────────────────────────────────────────────────────
 
 var nodeNameDispatch = [kindFlowReduceLabelData + 1]uint8{
-	KindVariableDeclaration:		1,
-	KindParameter:				2,
-	KindBindingElement:			3,
-	KindFunctionDeclaration:		4,
-	KindClassDeclaration:			5,
-	KindClassExpression:			6,
-	KindInterfaceDeclaration:		7,
-	KindTypeAliasDeclaration:		8,
-	KindJSTypeAliasDeclaration:		8,
-	KindEnumMember:				9,
-	KindEnumDeclaration:			10,
-	KindNamespaceImport:			11,
-	KindNamespaceExportDeclaration:		12,
-	KindNamespaceExport:			13,
-	KindExportSpecifier:			14,
-	KindGetAccessor:			15,
-	KindSetAccessor:			16,
-	KindMethodSignature:			17,
-	KindMethodDeclaration:			18,
-	KindPropertySignature:			19,
-	KindPropertyDeclaration:		20,
-	KindFunctionExpression:			21,
-	KindPropertyAccessExpression:		22,
-	KindMetaProperty:			23,
-	KindPropertyAssignment:			24,
-	KindShorthandPropertyAssignment:	25,
-	KindImportAttribute:			26,
-	KindNamedTupleMember:			27,
-	KindJsxNamespacedName:			28,
-	KindJsxAttribute:			29,
-	KindJSDocCallbackTag:			30,
-	KindJSDocTypedefTag:			31,
-	KindJSDocNameReference:			32,
-	KindModuleDeclaration:			33,
-	KindImportEqualsDeclaration:		34,
-	KindImportClause:			35,
-	KindImportSpecifier:			36,
-	KindJSDocLink:				37,
-	KindJSDocLinkPlain:			38,
-	KindJSDocLinkCode:			39,
-	KindTypeParameter:			40,
-	KindJSDocParameterTag:			41,
-	KindJSDocPropertyTag:			41,
+	KindVariableDeclaration:         1,
+	KindParameter:                   2,
+	KindBindingElement:              3,
+	KindFunctionDeclaration:         4,
+	KindClassDeclaration:            5,
+	KindClassExpression:             6,
+	KindInterfaceDeclaration:        7,
+	KindTypeAliasDeclaration:        8,
+	KindJSTypeAliasDeclaration:      8,
+	KindEnumMember:                  9,
+	KindEnumDeclaration:             10,
+	KindNamespaceImport:             11,
+	KindNamespaceExportDeclaration:  12,
+	KindNamespaceExport:             13,
+	KindExportSpecifier:             14,
+	KindGetAccessor:                 15,
+	KindSetAccessor:                 16,
+	KindMethodSignature:             17,
+	KindMethodDeclaration:           18,
+	KindPropertySignature:           19,
+	KindPropertyDeclaration:         20,
+	KindFunctionExpression:          21,
+	KindPropertyAccessExpression:    22,
+	KindMetaProperty:                23,
+	KindPropertyAssignment:          24,
+	KindShorthandPropertyAssignment: 25,
+	KindImportAttribute:             26,
+	KindNamedTupleMember:            27,
+	KindJsxNamespacedName:           28,
+	KindJsxAttribute:                29,
+	KindJSDocCallbackTag:            30,
+	KindJSDocTypedefTag:             31,
+	KindJSDocNameReference:          32,
+	KindModuleDeclaration:           33,
+	KindImportEqualsDeclaration:     34,
+	KindImportClause:                35,
+	KindImportSpecifier:             36,
+	KindJSDocLink:                   37,
+	KindJSDocLinkPlain:              38,
+	KindJSDocLinkCode:               39,
+	KindTypeParameter:               40,
+	KindJSDocParameterTag:           41,
+	KindJSDocPropertyTag:            41,
 }
 
 func (n *Node) Name() *DeclarationName {
@@ -13066,39 +13066,39 @@ func (n *Node) Name() *DeclarationName {
 }
 
 var nodeModifiersDispatch = [kindFlowReduceLabelData + 1]uint8{
-	KindVariableStatement:			1,
-	KindParameter:				2,
-	KindMissingDeclaration:			3,
-	KindFunctionDeclaration:		4,
-	KindClassDeclaration:			5,
-	KindClassExpression:			6,
-	KindInterfaceDeclaration:		7,
-	KindTypeAliasDeclaration:		8,
-	KindJSTypeAliasDeclaration:		8,
-	KindEnumDeclaration:			9,
-	KindImportDeclaration:			10,
-	KindJSImportDeclaration:		10,
-	KindExportAssignment:			11,
-	KindNamespaceExportDeclaration:		12,
-	KindConstructor:			13,
-	KindGetAccessor:			14,
-	KindSetAccessor:			15,
-	KindIndexSignature:			16,
-	KindMethodSignature:			17,
-	KindMethodDeclaration:			18,
-	KindPropertySignature:			19,
-	KindPropertyDeclaration:		20,
-	KindClassStaticBlockDeclaration:	21,
-	KindBinaryExpression:			22,
-	KindArrowFunction:			23,
-	KindFunctionExpression:			24,
-	KindPropertyAssignment:			25,
-	KindShorthandPropertyAssignment:	26,
-	KindConstructorType:			27,
-	KindModuleDeclaration:			28,
-	KindImportEqualsDeclaration:		29,
-	KindExportDeclaration:			30,
-	KindTypeParameter:			31,
+	KindVariableStatement:           1,
+	KindParameter:                   2,
+	KindMissingDeclaration:          3,
+	KindFunctionDeclaration:         4,
+	KindClassDeclaration:            5,
+	KindClassExpression:             6,
+	KindInterfaceDeclaration:        7,
+	KindTypeAliasDeclaration:        8,
+	KindJSTypeAliasDeclaration:      8,
+	KindEnumDeclaration:             9,
+	KindImportDeclaration:           10,
+	KindJSImportDeclaration:         10,
+	KindExportAssignment:            11,
+	KindNamespaceExportDeclaration:  12,
+	KindConstructor:                 13,
+	KindGetAccessor:                 14,
+	KindSetAccessor:                 15,
+	KindIndexSignature:              16,
+	KindMethodSignature:             17,
+	KindMethodDeclaration:           18,
+	KindPropertySignature:           19,
+	KindPropertyDeclaration:         20,
+	KindClassStaticBlockDeclaration: 21,
+	KindBinaryExpression:            22,
+	KindArrowFunction:               23,
+	KindFunctionExpression:          24,
+	KindPropertyAssignment:          25,
+	KindShorthandPropertyAssignment: 26,
+	KindConstructorType:             27,
+	KindModuleDeclaration:           28,
+	KindImportEqualsDeclaration:     29,
+	KindExportDeclaration:           30,
+	KindTypeParameter:               31,
 }
 
 func (n *Node) Modifiers() *ModifierList {
@@ -13305,199 +13305,199 @@ func (n *MutableNode) SetModifiers(modifiers *ModifierList) {
 
 // Every concrete node embeds its header at offset zero.
 var (
-	_	[0 - unsafe.Offsetof(Token{}.Node)]byte
-	_	[0 - unsafe.Offsetof(Identifier{}.Node)]byte
-	_	[0 - unsafe.Offsetof(PrivateIdentifier{}.Node)]byte
-	_	[0 - unsafe.Offsetof(QualifiedName{}.Node)]byte
-	_	[0 - unsafe.Offsetof(ComputedPropertyName{}.Node)]byte
-	_	[0 - unsafe.Offsetof(Decorator{}.Node)]byte
-	_	[0 - unsafe.Offsetof(EmptyStatement{}.Node)]byte
-	_	[0 - unsafe.Offsetof(IfStatement{}.Node)]byte
-	_	[0 - unsafe.Offsetof(DoStatement{}.Node)]byte
-	_	[0 - unsafe.Offsetof(WhileStatement{}.Node)]byte
-	_	[0 - unsafe.Offsetof(ForStatement{}.Node)]byte
-	_	[0 - unsafe.Offsetof(ForInOrOfStatement{}.Node)]byte
-	_	[0 - unsafe.Offsetof(BreakStatement{}.Node)]byte
-	_	[0 - unsafe.Offsetof(ContinueStatement{}.Node)]byte
-	_	[0 - unsafe.Offsetof(ReturnStatement{}.Node)]byte
-	_	[0 - unsafe.Offsetof(WithStatement{}.Node)]byte
-	_	[0 - unsafe.Offsetof(SwitchStatement{}.Node)]byte
-	_	[0 - unsafe.Offsetof(CaseBlock{}.Node)]byte
-	_	[0 - unsafe.Offsetof(CaseClause{}.Node)]byte
-	_	[0 - unsafe.Offsetof(DefaultClause{}.Node)]byte
-	_	[0 - unsafe.Offsetof(ThrowStatement{}.Node)]byte
-	_	[0 - unsafe.Offsetof(TryStatement{}.Node)]byte
-	_	[0 - unsafe.Offsetof(CatchClause{}.Node)]byte
-	_	[0 - unsafe.Offsetof(DebuggerStatement{}.Node)]byte
-	_	[0 - unsafe.Offsetof(LabeledStatement{}.Node)]byte
-	_	[0 - unsafe.Offsetof(ExpressionStatement{}.Node)]byte
-	_	[0 - unsafe.Offsetof(Block{}.Node)]byte
-	_	[0 - unsafe.Offsetof(VariableStatement{}.Node)]byte
-	_	[0 - unsafe.Offsetof(VariableDeclaration{}.Node)]byte
-	_	[0 - unsafe.Offsetof(VariableDeclarationList{}.Node)]byte
-	_	[0 - unsafe.Offsetof(BindingPattern{}.Node)]byte
-	_	[0 - unsafe.Offsetof(ParameterDeclaration{}.Node)]byte
-	_	[0 - unsafe.Offsetof(BindingElement{}.Node)]byte
-	_	[0 - unsafe.Offsetof(MissingDeclaration{}.Node)]byte
-	_	[0 - unsafe.Offsetof(FunctionDeclaration{}.Node)]byte
-	_	[0 - unsafe.Offsetof(ClassDeclaration{}.Node)]byte
-	_	[0 - unsafe.Offsetof(ClassExpression{}.Node)]byte
-	_	[0 - unsafe.Offsetof(HeritageClause{}.Node)]byte
-	_	[0 - unsafe.Offsetof(InterfaceDeclaration{}.Node)]byte
-	_	[0 - unsafe.Offsetof(TypeAliasDeclaration{}.Node)]byte
-	_	[0 - unsafe.Offsetof(EnumMember{}.Node)]byte
-	_	[0 - unsafe.Offsetof(EnumDeclaration{}.Node)]byte
-	_	[0 - unsafe.Offsetof(ModuleBlock{}.Node)]byte
-	_	[0 - unsafe.Offsetof(NotEmittedStatement{}.Node)]byte
-	_	[0 - unsafe.Offsetof(NotEmittedTypeElement{}.Node)]byte
-	_	[0 - unsafe.Offsetof(ImportDeclaration{}.Node)]byte
-	_	[0 - unsafe.Offsetof(ExternalModuleReference{}.Node)]byte
-	_	[0 - unsafe.Offsetof(NamespaceImport{}.Node)]byte
-	_	[0 - unsafe.Offsetof(NamedImports{}.Node)]byte
-	_	[0 - unsafe.Offsetof(ExportAssignment{}.Node)]byte
-	_	[0 - unsafe.Offsetof(NamespaceExportDeclaration{}.Node)]byte
-	_	[0 - unsafe.Offsetof(NamespaceExport{}.Node)]byte
-	_	[0 - unsafe.Offsetof(NamedExports{}.Node)]byte
-	_	[0 - unsafe.Offsetof(ExportSpecifier{}.Node)]byte
-	_	[0 - unsafe.Offsetof(CallSignatureDeclaration{}.Node)]byte
-	_	[0 - unsafe.Offsetof(ConstructSignatureDeclaration{}.Node)]byte
-	_	[0 - unsafe.Offsetof(ConstructorDeclaration{}.Node)]byte
-	_	[0 - unsafe.Offsetof(GetAccessorDeclaration{}.Node)]byte
-	_	[0 - unsafe.Offsetof(SetAccessorDeclaration{}.Node)]byte
-	_	[0 - unsafe.Offsetof(IndexSignatureDeclaration{}.Node)]byte
-	_	[0 - unsafe.Offsetof(MethodSignatureDeclaration{}.Node)]byte
-	_	[0 - unsafe.Offsetof(MethodDeclaration{}.Node)]byte
-	_	[0 - unsafe.Offsetof(PropertySignatureDeclaration{}.Node)]byte
-	_	[0 - unsafe.Offsetof(PropertyDeclaration{}.Node)]byte
-	_	[0 - unsafe.Offsetof(SemicolonClassElement{}.Node)]byte
-	_	[0 - unsafe.Offsetof(ClassStaticBlockDeclaration{}.Node)]byte
-	_	[0 - unsafe.Offsetof(OmittedExpression{}.Node)]byte
-	_	[0 - unsafe.Offsetof(KeywordExpression{}.Node)]byte
-	_	[0 - unsafe.Offsetof(StringLiteral{}.Node)]byte
-	_	[0 - unsafe.Offsetof(NumericLiteral{}.Node)]byte
-	_	[0 - unsafe.Offsetof(BigIntLiteral{}.Node)]byte
-	_	[0 - unsafe.Offsetof(RegularExpressionLiteral{}.Node)]byte
-	_	[0 - unsafe.Offsetof(NoSubstitutionTemplateLiteral{}.Node)]byte
-	_	[0 - unsafe.Offsetof(BinaryExpression{}.Node)]byte
-	_	[0 - unsafe.Offsetof(PrefixUnaryExpression{}.Node)]byte
-	_	[0 - unsafe.Offsetof(PostfixUnaryExpression{}.Node)]byte
-	_	[0 - unsafe.Offsetof(YieldExpression{}.Node)]byte
-	_	[0 - unsafe.Offsetof(ArrowFunction{}.Node)]byte
-	_	[0 - unsafe.Offsetof(FunctionExpression{}.Node)]byte
-	_	[0 - unsafe.Offsetof(AsExpression{}.Node)]byte
-	_	[0 - unsafe.Offsetof(SatisfiesExpression{}.Node)]byte
-	_	[0 - unsafe.Offsetof(ConditionalExpression{}.Node)]byte
-	_	[0 - unsafe.Offsetof(PropertyAccessExpression{}.Node)]byte
-	_	[0 - unsafe.Offsetof(ElementAccessExpression{}.Node)]byte
-	_	[0 - unsafe.Offsetof(CallExpression{}.Node)]byte
-	_	[0 - unsafe.Offsetof(NewExpression{}.Node)]byte
-	_	[0 - unsafe.Offsetof(MetaProperty{}.Node)]byte
-	_	[0 - unsafe.Offsetof(NonNullExpression{}.Node)]byte
-	_	[0 - unsafe.Offsetof(SpreadElement{}.Node)]byte
-	_	[0 - unsafe.Offsetof(TemplateExpression{}.Node)]byte
-	_	[0 - unsafe.Offsetof(TemplateSpan{}.Node)]byte
-	_	[0 - unsafe.Offsetof(TaggedTemplateExpression{}.Node)]byte
-	_	[0 - unsafe.Offsetof(ParenthesizedExpression{}.Node)]byte
-	_	[0 - unsafe.Offsetof(ArrayLiteralExpression{}.Node)]byte
-	_	[0 - unsafe.Offsetof(ObjectLiteralExpression{}.Node)]byte
-	_	[0 - unsafe.Offsetof(SpreadAssignment{}.Node)]byte
-	_	[0 - unsafe.Offsetof(PropertyAssignment{}.Node)]byte
-	_	[0 - unsafe.Offsetof(ShorthandPropertyAssignment{}.Node)]byte
-	_	[0 - unsafe.Offsetof(DeleteExpression{}.Node)]byte
-	_	[0 - unsafe.Offsetof(TypeOfExpression{}.Node)]byte
-	_	[0 - unsafe.Offsetof(VoidExpression{}.Node)]byte
-	_	[0 - unsafe.Offsetof(AwaitExpression{}.Node)]byte
-	_	[0 - unsafe.Offsetof(TypeAssertion{}.Node)]byte
-	_	[0 - unsafe.Offsetof(KeywordTypeNode{}.Node)]byte
-	_	[0 - unsafe.Offsetof(UnionTypeNode{}.Node)]byte
-	_	[0 - unsafe.Offsetof(IntersectionTypeNode{}.Node)]byte
-	_	[0 - unsafe.Offsetof(ConditionalTypeNode{}.Node)]byte
-	_	[0 - unsafe.Offsetof(TypeOperatorNode{}.Node)]byte
-	_	[0 - unsafe.Offsetof(InferTypeNode{}.Node)]byte
-	_	[0 - unsafe.Offsetof(ArrayTypeNode{}.Node)]byte
-	_	[0 - unsafe.Offsetof(IndexedAccessTypeNode{}.Node)]byte
-	_	[0 - unsafe.Offsetof(TypeReferenceNode{}.Node)]byte
-	_	[0 - unsafe.Offsetof(ExpressionWithTypeArguments{}.Node)]byte
-	_	[0 - unsafe.Offsetof(LiteralTypeNode{}.Node)]byte
-	_	[0 - unsafe.Offsetof(ThisTypeNode{}.Node)]byte
-	_	[0 - unsafe.Offsetof(TypePredicateNode{}.Node)]byte
-	_	[0 - unsafe.Offsetof(ImportAttribute{}.Node)]byte
-	_	[0 - unsafe.Offsetof(ImportAttributes{}.Node)]byte
-	_	[0 - unsafe.Offsetof(TypeQueryNode{}.Node)]byte
-	_	[0 - unsafe.Offsetof(MappedTypeNode{}.Node)]byte
-	_	[0 - unsafe.Offsetof(TypeLiteralNode{}.Node)]byte
-	_	[0 - unsafe.Offsetof(TupleTypeNode{}.Node)]byte
-	_	[0 - unsafe.Offsetof(NamedTupleMember{}.Node)]byte
-	_	[0 - unsafe.Offsetof(OptionalTypeNode{}.Node)]byte
-	_	[0 - unsafe.Offsetof(RestTypeNode{}.Node)]byte
-	_	[0 - unsafe.Offsetof(ParenthesizedTypeNode{}.Node)]byte
-	_	[0 - unsafe.Offsetof(FunctionTypeNode{}.Node)]byte
-	_	[0 - unsafe.Offsetof(ConstructorTypeNode{}.Node)]byte
-	_	[0 - unsafe.Offsetof(TemplateHead{}.Node)]byte
-	_	[0 - unsafe.Offsetof(TemplateMiddle{}.Node)]byte
-	_	[0 - unsafe.Offsetof(TemplateTail{}.Node)]byte
-	_	[0 - unsafe.Offsetof(TemplateLiteralTypeNode{}.Node)]byte
-	_	[0 - unsafe.Offsetof(TemplateLiteralTypeSpan{}.Node)]byte
-	_	[0 - unsafe.Offsetof(SyntheticExpression{}.Node)]byte
-	_	[0 - unsafe.Offsetof(PartiallyEmittedExpression{}.Node)]byte
-	_	[0 - unsafe.Offsetof(JsxElement{}.Node)]byte
-	_	[0 - unsafe.Offsetof(JsxAttributes{}.Node)]byte
-	_	[0 - unsafe.Offsetof(JsxNamespacedName{}.Node)]byte
-	_	[0 - unsafe.Offsetof(JsxOpeningElement{}.Node)]byte
-	_	[0 - unsafe.Offsetof(JsxSelfClosingElement{}.Node)]byte
-	_	[0 - unsafe.Offsetof(JsxFragment{}.Node)]byte
-	_	[0 - unsafe.Offsetof(JsxOpeningFragment{}.Node)]byte
-	_	[0 - unsafe.Offsetof(JsxClosingFragment{}.Node)]byte
-	_	[0 - unsafe.Offsetof(JsxAttribute{}.Node)]byte
-	_	[0 - unsafe.Offsetof(JsxSpreadAttribute{}.Node)]byte
-	_	[0 - unsafe.Offsetof(JsxClosingElement{}.Node)]byte
-	_	[0 - unsafe.Offsetof(JsxExpression{}.Node)]byte
-	_	[0 - unsafe.Offsetof(JsxText{}.Node)]byte
-	_	[0 - unsafe.Offsetof(SyntaxList{}.Node)]byte
-	_	[0 - unsafe.Offsetof(JSDoc{}.Node)]byte
-	_	[0 - unsafe.Offsetof(JSDocTypeExpression{}.Node)]byte
-	_	[0 - unsafe.Offsetof(JSDocNonNullableType{}.Node)]byte
-	_	[0 - unsafe.Offsetof(JSDocNullableType{}.Node)]byte
-	_	[0 - unsafe.Offsetof(JSDocAllType{}.Node)]byte
-	_	[0 - unsafe.Offsetof(JSDocVariadicType{}.Node)]byte
-	_	[0 - unsafe.Offsetof(JSDocOptionalType{}.Node)]byte
-	_	[0 - unsafe.Offsetof(JSDocTypeTag{}.Node)]byte
-	_	[0 - unsafe.Offsetof(JSDocUnknownTag{}.Node)]byte
-	_	[0 - unsafe.Offsetof(JSDocTemplateTag{}.Node)]byte
-	_	[0 - unsafe.Offsetof(JSDocReturnTag{}.Node)]byte
-	_	[0 - unsafe.Offsetof(JSDocPublicTag{}.Node)]byte
-	_	[0 - unsafe.Offsetof(JSDocPrivateTag{}.Node)]byte
-	_	[0 - unsafe.Offsetof(JSDocProtectedTag{}.Node)]byte
-	_	[0 - unsafe.Offsetof(JSDocReadonlyTag{}.Node)]byte
-	_	[0 - unsafe.Offsetof(JSDocOverrideTag{}.Node)]byte
-	_	[0 - unsafe.Offsetof(JSDocDeprecatedTag{}.Node)]byte
-	_	[0 - unsafe.Offsetof(JSDocSeeTag{}.Node)]byte
-	_	[0 - unsafe.Offsetof(JSDocImplementsTag{}.Node)]byte
-	_	[0 - unsafe.Offsetof(JSDocAugmentsTag{}.Node)]byte
-	_	[0 - unsafe.Offsetof(JSDocSatisfiesTag{}.Node)]byte
-	_	[0 - unsafe.Offsetof(JSDocThrowsTag{}.Node)]byte
-	_	[0 - unsafe.Offsetof(JSDocThisTag{}.Node)]byte
-	_	[0 - unsafe.Offsetof(JSDocImportTag{}.Node)]byte
-	_	[0 - unsafe.Offsetof(JSDocCallbackTag{}.Node)]byte
-	_	[0 - unsafe.Offsetof(JSDocOverloadTag{}.Node)]byte
-	_	[0 - unsafe.Offsetof(JSDocTypedefTag{}.Node)]byte
-	_	[0 - unsafe.Offsetof(JSDocSignature{}.Node)]byte
-	_	[0 - unsafe.Offsetof(JSDocNameReference{}.Node)]byte
-	_	[0 - unsafe.Offsetof(SourceFile{}.Node)]byte
-	_	[0 - unsafe.Offsetof(ModuleDeclaration{}.Node)]byte
-	_	[0 - unsafe.Offsetof(ImportEqualsDeclaration{}.Node)]byte
-	_	[0 - unsafe.Offsetof(ExportDeclaration{}.Node)]byte
-	_	[0 - unsafe.Offsetof(ImportTypeNode{}.Node)]byte
-	_	[0 - unsafe.Offsetof(ImportClause{}.Node)]byte
-	_	[0 - unsafe.Offsetof(ImportSpecifier{}.Node)]byte
-	_	[0 - unsafe.Offsetof(JSDocText{}.Node)]byte
-	_	[0 - unsafe.Offsetof(JSDocLink{}.Node)]byte
-	_	[0 - unsafe.Offsetof(JSDocLinkPlain{}.Node)]byte
-	_	[0 - unsafe.Offsetof(JSDocLinkCode{}.Node)]byte
-	_	[0 - unsafe.Offsetof(TypeParameterDeclaration{}.Node)]byte
-	_	[0 - unsafe.Offsetof(SyntheticReferenceExpression{}.Node)]byte
-	_	[0 - unsafe.Offsetof(JSDocTypeLiteral{}.Node)]byte
-	_	[0 - unsafe.Offsetof(JSDocParameterOrPropertyTag{}.Node)]byte
+	_ [0 - unsafe.Offsetof(Token{}.Node)]byte
+	_ [0 - unsafe.Offsetof(Identifier{}.Node)]byte
+	_ [0 - unsafe.Offsetof(PrivateIdentifier{}.Node)]byte
+	_ [0 - unsafe.Offsetof(QualifiedName{}.Node)]byte
+	_ [0 - unsafe.Offsetof(ComputedPropertyName{}.Node)]byte
+	_ [0 - unsafe.Offsetof(Decorator{}.Node)]byte
+	_ [0 - unsafe.Offsetof(EmptyStatement{}.Node)]byte
+	_ [0 - unsafe.Offsetof(IfStatement{}.Node)]byte
+	_ [0 - unsafe.Offsetof(DoStatement{}.Node)]byte
+	_ [0 - unsafe.Offsetof(WhileStatement{}.Node)]byte
+	_ [0 - unsafe.Offsetof(ForStatement{}.Node)]byte
+	_ [0 - unsafe.Offsetof(ForInOrOfStatement{}.Node)]byte
+	_ [0 - unsafe.Offsetof(BreakStatement{}.Node)]byte
+	_ [0 - unsafe.Offsetof(ContinueStatement{}.Node)]byte
+	_ [0 - unsafe.Offsetof(ReturnStatement{}.Node)]byte
+	_ [0 - unsafe.Offsetof(WithStatement{}.Node)]byte
+	_ [0 - unsafe.Offsetof(SwitchStatement{}.Node)]byte
+	_ [0 - unsafe.Offsetof(CaseBlock{}.Node)]byte
+	_ [0 - unsafe.Offsetof(CaseClause{}.Node)]byte
+	_ [0 - unsafe.Offsetof(DefaultClause{}.Node)]byte
+	_ [0 - unsafe.Offsetof(ThrowStatement{}.Node)]byte
+	_ [0 - unsafe.Offsetof(TryStatement{}.Node)]byte
+	_ [0 - unsafe.Offsetof(CatchClause{}.Node)]byte
+	_ [0 - unsafe.Offsetof(DebuggerStatement{}.Node)]byte
+	_ [0 - unsafe.Offsetof(LabeledStatement{}.Node)]byte
+	_ [0 - unsafe.Offsetof(ExpressionStatement{}.Node)]byte
+	_ [0 - unsafe.Offsetof(Block{}.Node)]byte
+	_ [0 - unsafe.Offsetof(VariableStatement{}.Node)]byte
+	_ [0 - unsafe.Offsetof(VariableDeclaration{}.Node)]byte
+	_ [0 - unsafe.Offsetof(VariableDeclarationList{}.Node)]byte
+	_ [0 - unsafe.Offsetof(BindingPattern{}.Node)]byte
+	_ [0 - unsafe.Offsetof(ParameterDeclaration{}.Node)]byte
+	_ [0 - unsafe.Offsetof(BindingElement{}.Node)]byte
+	_ [0 - unsafe.Offsetof(MissingDeclaration{}.Node)]byte
+	_ [0 - unsafe.Offsetof(FunctionDeclaration{}.Node)]byte
+	_ [0 - unsafe.Offsetof(ClassDeclaration{}.Node)]byte
+	_ [0 - unsafe.Offsetof(ClassExpression{}.Node)]byte
+	_ [0 - unsafe.Offsetof(HeritageClause{}.Node)]byte
+	_ [0 - unsafe.Offsetof(InterfaceDeclaration{}.Node)]byte
+	_ [0 - unsafe.Offsetof(TypeAliasDeclaration{}.Node)]byte
+	_ [0 - unsafe.Offsetof(EnumMember{}.Node)]byte
+	_ [0 - unsafe.Offsetof(EnumDeclaration{}.Node)]byte
+	_ [0 - unsafe.Offsetof(ModuleBlock{}.Node)]byte
+	_ [0 - unsafe.Offsetof(NotEmittedStatement{}.Node)]byte
+	_ [0 - unsafe.Offsetof(NotEmittedTypeElement{}.Node)]byte
+	_ [0 - unsafe.Offsetof(ImportDeclaration{}.Node)]byte
+	_ [0 - unsafe.Offsetof(ExternalModuleReference{}.Node)]byte
+	_ [0 - unsafe.Offsetof(NamespaceImport{}.Node)]byte
+	_ [0 - unsafe.Offsetof(NamedImports{}.Node)]byte
+	_ [0 - unsafe.Offsetof(ExportAssignment{}.Node)]byte
+	_ [0 - unsafe.Offsetof(NamespaceExportDeclaration{}.Node)]byte
+	_ [0 - unsafe.Offsetof(NamespaceExport{}.Node)]byte
+	_ [0 - unsafe.Offsetof(NamedExports{}.Node)]byte
+	_ [0 - unsafe.Offsetof(ExportSpecifier{}.Node)]byte
+	_ [0 - unsafe.Offsetof(CallSignatureDeclaration{}.Node)]byte
+	_ [0 - unsafe.Offsetof(ConstructSignatureDeclaration{}.Node)]byte
+	_ [0 - unsafe.Offsetof(ConstructorDeclaration{}.Node)]byte
+	_ [0 - unsafe.Offsetof(GetAccessorDeclaration{}.Node)]byte
+	_ [0 - unsafe.Offsetof(SetAccessorDeclaration{}.Node)]byte
+	_ [0 - unsafe.Offsetof(IndexSignatureDeclaration{}.Node)]byte
+	_ [0 - unsafe.Offsetof(MethodSignatureDeclaration{}.Node)]byte
+	_ [0 - unsafe.Offsetof(MethodDeclaration{}.Node)]byte
+	_ [0 - unsafe.Offsetof(PropertySignatureDeclaration{}.Node)]byte
+	_ [0 - unsafe.Offsetof(PropertyDeclaration{}.Node)]byte
+	_ [0 - unsafe.Offsetof(SemicolonClassElement{}.Node)]byte
+	_ [0 - unsafe.Offsetof(ClassStaticBlockDeclaration{}.Node)]byte
+	_ [0 - unsafe.Offsetof(OmittedExpression{}.Node)]byte
+	_ [0 - unsafe.Offsetof(KeywordExpression{}.Node)]byte
+	_ [0 - unsafe.Offsetof(StringLiteral{}.Node)]byte
+	_ [0 - unsafe.Offsetof(NumericLiteral{}.Node)]byte
+	_ [0 - unsafe.Offsetof(BigIntLiteral{}.Node)]byte
+	_ [0 - unsafe.Offsetof(RegularExpressionLiteral{}.Node)]byte
+	_ [0 - unsafe.Offsetof(NoSubstitutionTemplateLiteral{}.Node)]byte
+	_ [0 - unsafe.Offsetof(BinaryExpression{}.Node)]byte
+	_ [0 - unsafe.Offsetof(PrefixUnaryExpression{}.Node)]byte
+	_ [0 - unsafe.Offsetof(PostfixUnaryExpression{}.Node)]byte
+	_ [0 - unsafe.Offsetof(YieldExpression{}.Node)]byte
+	_ [0 - unsafe.Offsetof(ArrowFunction{}.Node)]byte
+	_ [0 - unsafe.Offsetof(FunctionExpression{}.Node)]byte
+	_ [0 - unsafe.Offsetof(AsExpression{}.Node)]byte
+	_ [0 - unsafe.Offsetof(SatisfiesExpression{}.Node)]byte
+	_ [0 - unsafe.Offsetof(ConditionalExpression{}.Node)]byte
+	_ [0 - unsafe.Offsetof(PropertyAccessExpression{}.Node)]byte
+	_ [0 - unsafe.Offsetof(ElementAccessExpression{}.Node)]byte
+	_ [0 - unsafe.Offsetof(CallExpression{}.Node)]byte
+	_ [0 - unsafe.Offsetof(NewExpression{}.Node)]byte
+	_ [0 - unsafe.Offsetof(MetaProperty{}.Node)]byte
+	_ [0 - unsafe.Offsetof(NonNullExpression{}.Node)]byte
+	_ [0 - unsafe.Offsetof(SpreadElement{}.Node)]byte
+	_ [0 - unsafe.Offsetof(TemplateExpression{}.Node)]byte
+	_ [0 - unsafe.Offsetof(TemplateSpan{}.Node)]byte
+	_ [0 - unsafe.Offsetof(TaggedTemplateExpression{}.Node)]byte
+	_ [0 - unsafe.Offsetof(ParenthesizedExpression{}.Node)]byte
+	_ [0 - unsafe.Offsetof(ArrayLiteralExpression{}.Node)]byte
+	_ [0 - unsafe.Offsetof(ObjectLiteralExpression{}.Node)]byte
+	_ [0 - unsafe.Offsetof(SpreadAssignment{}.Node)]byte
+	_ [0 - unsafe.Offsetof(PropertyAssignment{}.Node)]byte
+	_ [0 - unsafe.Offsetof(ShorthandPropertyAssignment{}.Node)]byte
+	_ [0 - unsafe.Offsetof(DeleteExpression{}.Node)]byte
+	_ [0 - unsafe.Offsetof(TypeOfExpression{}.Node)]byte
+	_ [0 - unsafe.Offsetof(VoidExpression{}.Node)]byte
+	_ [0 - unsafe.Offsetof(AwaitExpression{}.Node)]byte
+	_ [0 - unsafe.Offsetof(TypeAssertion{}.Node)]byte
+	_ [0 - unsafe.Offsetof(KeywordTypeNode{}.Node)]byte
+	_ [0 - unsafe.Offsetof(UnionTypeNode{}.Node)]byte
+	_ [0 - unsafe.Offsetof(IntersectionTypeNode{}.Node)]byte
+	_ [0 - unsafe.Offsetof(ConditionalTypeNode{}.Node)]byte
+	_ [0 - unsafe.Offsetof(TypeOperatorNode{}.Node)]byte
+	_ [0 - unsafe.Offsetof(InferTypeNode{}.Node)]byte
+	_ [0 - unsafe.Offsetof(ArrayTypeNode{}.Node)]byte
+	_ [0 - unsafe.Offsetof(IndexedAccessTypeNode{}.Node)]byte
+	_ [0 - unsafe.Offsetof(TypeReferenceNode{}.Node)]byte
+	_ [0 - unsafe.Offsetof(ExpressionWithTypeArguments{}.Node)]byte
+	_ [0 - unsafe.Offsetof(LiteralTypeNode{}.Node)]byte
+	_ [0 - unsafe.Offsetof(ThisTypeNode{}.Node)]byte
+	_ [0 - unsafe.Offsetof(TypePredicateNode{}.Node)]byte
+	_ [0 - unsafe.Offsetof(ImportAttribute{}.Node)]byte
+	_ [0 - unsafe.Offsetof(ImportAttributes{}.Node)]byte
+	_ [0 - unsafe.Offsetof(TypeQueryNode{}.Node)]byte
+	_ [0 - unsafe.Offsetof(MappedTypeNode{}.Node)]byte
+	_ [0 - unsafe.Offsetof(TypeLiteralNode{}.Node)]byte
+	_ [0 - unsafe.Offsetof(TupleTypeNode{}.Node)]byte
+	_ [0 - unsafe.Offsetof(NamedTupleMember{}.Node)]byte
+	_ [0 - unsafe.Offsetof(OptionalTypeNode{}.Node)]byte
+	_ [0 - unsafe.Offsetof(RestTypeNode{}.Node)]byte
+	_ [0 - unsafe.Offsetof(ParenthesizedTypeNode{}.Node)]byte
+	_ [0 - unsafe.Offsetof(FunctionTypeNode{}.Node)]byte
+	_ [0 - unsafe.Offsetof(ConstructorTypeNode{}.Node)]byte
+	_ [0 - unsafe.Offsetof(TemplateHead{}.Node)]byte
+	_ [0 - unsafe.Offsetof(TemplateMiddle{}.Node)]byte
+	_ [0 - unsafe.Offsetof(TemplateTail{}.Node)]byte
+	_ [0 - unsafe.Offsetof(TemplateLiteralTypeNode{}.Node)]byte
+	_ [0 - unsafe.Offsetof(TemplateLiteralTypeSpan{}.Node)]byte
+	_ [0 - unsafe.Offsetof(SyntheticExpression{}.Node)]byte
+	_ [0 - unsafe.Offsetof(PartiallyEmittedExpression{}.Node)]byte
+	_ [0 - unsafe.Offsetof(JsxElement{}.Node)]byte
+	_ [0 - unsafe.Offsetof(JsxAttributes{}.Node)]byte
+	_ [0 - unsafe.Offsetof(JsxNamespacedName{}.Node)]byte
+	_ [0 - unsafe.Offsetof(JsxOpeningElement{}.Node)]byte
+	_ [0 - unsafe.Offsetof(JsxSelfClosingElement{}.Node)]byte
+	_ [0 - unsafe.Offsetof(JsxFragment{}.Node)]byte
+	_ [0 - unsafe.Offsetof(JsxOpeningFragment{}.Node)]byte
+	_ [0 - unsafe.Offsetof(JsxClosingFragment{}.Node)]byte
+	_ [0 - unsafe.Offsetof(JsxAttribute{}.Node)]byte
+	_ [0 - unsafe.Offsetof(JsxSpreadAttribute{}.Node)]byte
+	_ [0 - unsafe.Offsetof(JsxClosingElement{}.Node)]byte
+	_ [0 - unsafe.Offsetof(JsxExpression{}.Node)]byte
+	_ [0 - unsafe.Offsetof(JsxText{}.Node)]byte
+	_ [0 - unsafe.Offsetof(SyntaxList{}.Node)]byte
+	_ [0 - unsafe.Offsetof(JSDoc{}.Node)]byte
+	_ [0 - unsafe.Offsetof(JSDocTypeExpression{}.Node)]byte
+	_ [0 - unsafe.Offsetof(JSDocNonNullableType{}.Node)]byte
+	_ [0 - unsafe.Offsetof(JSDocNullableType{}.Node)]byte
+	_ [0 - unsafe.Offsetof(JSDocAllType{}.Node)]byte
+	_ [0 - unsafe.Offsetof(JSDocVariadicType{}.Node)]byte
+	_ [0 - unsafe.Offsetof(JSDocOptionalType{}.Node)]byte
+	_ [0 - unsafe.Offsetof(JSDocTypeTag{}.Node)]byte
+	_ [0 - unsafe.Offsetof(JSDocUnknownTag{}.Node)]byte
+	_ [0 - unsafe.Offsetof(JSDocTemplateTag{}.Node)]byte
+	_ [0 - unsafe.Offsetof(JSDocReturnTag{}.Node)]byte
+	_ [0 - unsafe.Offsetof(JSDocPublicTag{}.Node)]byte
+	_ [0 - unsafe.Offsetof(JSDocPrivateTag{}.Node)]byte
+	_ [0 - unsafe.Offsetof(JSDocProtectedTag{}.Node)]byte
+	_ [0 - unsafe.Offsetof(JSDocReadonlyTag{}.Node)]byte
+	_ [0 - unsafe.Offsetof(JSDocOverrideTag{}.Node)]byte
+	_ [0 - unsafe.Offsetof(JSDocDeprecatedTag{}.Node)]byte
+	_ [0 - unsafe.Offsetof(JSDocSeeTag{}.Node)]byte
+	_ [0 - unsafe.Offsetof(JSDocImplementsTag{}.Node)]byte
+	_ [0 - unsafe.Offsetof(JSDocAugmentsTag{}.Node)]byte
+	_ [0 - unsafe.Offsetof(JSDocSatisfiesTag{}.Node)]byte
+	_ [0 - unsafe.Offsetof(JSDocThrowsTag{}.Node)]byte
+	_ [0 - unsafe.Offsetof(JSDocThisTag{}.Node)]byte
+	_ [0 - unsafe.Offsetof(JSDocImportTag{}.Node)]byte
+	_ [0 - unsafe.Offsetof(JSDocCallbackTag{}.Node)]byte
+	_ [0 - unsafe.Offsetof(JSDocOverloadTag{}.Node)]byte
+	_ [0 - unsafe.Offsetof(JSDocTypedefTag{}.Node)]byte
+	_ [0 - unsafe.Offsetof(JSDocSignature{}.Node)]byte
+	_ [0 - unsafe.Offsetof(JSDocNameReference{}.Node)]byte
+	_ [0 - unsafe.Offsetof(SourceFile{}.Node)]byte
+	_ [0 - unsafe.Offsetof(ModuleDeclaration{}.Node)]byte
+	_ [0 - unsafe.Offsetof(ImportEqualsDeclaration{}.Node)]byte
+	_ [0 - unsafe.Offsetof(ExportDeclaration{}.Node)]byte
+	_ [0 - unsafe.Offsetof(ImportTypeNode{}.Node)]byte
+	_ [0 - unsafe.Offsetof(ImportClause{}.Node)]byte
+	_ [0 - unsafe.Offsetof(ImportSpecifier{}.Node)]byte
+	_ [0 - unsafe.Offsetof(JSDocText{}.Node)]byte
+	_ [0 - unsafe.Offsetof(JSDocLink{}.Node)]byte
+	_ [0 - unsafe.Offsetof(JSDocLinkPlain{}.Node)]byte
+	_ [0 - unsafe.Offsetof(JSDocLinkCode{}.Node)]byte
+	_ [0 - unsafe.Offsetof(TypeParameterDeclaration{}.Node)]byte
+	_ [0 - unsafe.Offsetof(SyntheticReferenceExpression{}.Node)]byte
+	_ [0 - unsafe.Offsetof(JSDocTypeLiteral{}.Node)]byte
+	_ [0 - unsafe.Offsetof(JSDocParameterOrPropertyTag{}.Node)]byte
 )
 
 func (n *Node) AsToken() *Token {

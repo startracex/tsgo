@@ -20,9 +20,9 @@ const z = fo/**/`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyApplyCodeActionFromCompletion(t, new(""), &fourslash.ApplyCodeActionFromCompletionOptions{
-		Name:		"foo",
-		Source:		"./a",
-		Description:	"Add import from \"./a\"",
+		Name:        "foo",
+		Source:      "./a",
+		Description: "Add import from \"./a\"",
 		NewFileContent: new(`import { foo } from "./a"
 
 const x = 0

@@ -128,7 +128,7 @@ func (ch *PseudoChecker) typeFromVariable(declaration *ast.VariableDeclaration) 
 	}
 	init := declaration.Initializer
 	if init != nil && declaration.Symbol != nil && (len(declaration.Symbol.Declarations()) == 1 || core.CountWhere(declaration.Symbol.Declarations(), ast.IsVariableDeclaration) == 1) {
-		if !isContextuallyTyped(declaration.AsNode()) {	// TODO: also should bail on expando declarations; reuse syntactic expando check used in declaration emit
+		if !isContextuallyTyped(declaration.AsNode()) { // TODO: also should bail on expando declarations; reuse syntactic expando check used in declaration emit
 			// TODO: Strada forces an inference fallback on `const` variables with template expression initializers, to leave space for template literal freshness in the future
 			if ast.IsVarConst(declaration.AsNode()) && ast.IsTemplateExpression(init) {
 				return NewPseudoTypeNoResult(declaration.AsNode())
@@ -156,7 +156,7 @@ func (ch *PseudoChecker) typeFromAccessor(accessor *ast.Node) *PseudoType {
 			if accessorDeclarations.SetAccessor != nil {
 				errorNodes = append(errorNodes, accessorDeclarations.SetAccessor.AsNode())
 			}
-			res = NewPseudoTypeInferredWithErrors(res.AsPseudoTypeInferred().Expression, res.AsPseudoTypeInferred().IsSignatureReturn, errorNodes)	// Move error up to the accessor
+			res = NewPseudoTypeInferredWithErrors(res.AsPseudoTypeInferred().Expression, res.AsPseudoTypeInferred().IsSignatureReturn, errorNodes) // Move error up to the accessor
 		}
 		return res
 	}
@@ -224,7 +224,7 @@ func (ch *PseudoChecker) typeFromSingleReturnExpression(fn *ast.Node) *PseudoTyp
 		body := fn.Body()
 		if ast.IsBlock(body) {
 			ast.ForEachReturnStatement(body, func(stmt *ast.Node) bool {
-				if stmt.Parent != body {	// Why bail on nested return statements?
+				if stmt.Parent != body { // Why bail on nested return statements?
 					candidateExpr = nil
 					return true
 				}
@@ -289,7 +289,7 @@ func (ch *PseudoChecker) typeFromExpression(node *ast.Node) *PseudoType {
 	case ast.KindObjectLiteralExpression:
 		return ch.typeFromObjectLiteral(node.AsObjectLiteralExpression())
 	case ast.KindClassExpression:
-		return NewPseudoTypeInferredWithErrors(node, false, []*ast.Node{node})	// No possible annotation/directly mappable syntax
+		return NewPseudoTypeInferredWithErrors(node, false, []*ast.Node{node}) // No possible annotation/directly mappable syntax
 	case ast.KindTemplateExpression:
 		// templateLitWithHoles as const, not supported
 		if IsInConstContext(node) {
@@ -361,7 +361,7 @@ func (ch *PseudoChecker) typeFromObjectLiteral(node *ast.ObjectLiteralExpression
 
 // roughly analogous to typeFromObjectLiteralAccessor in strada
 func (ch *PseudoChecker) getAccessorMember(accessor *ast.Node, name *ast.Node) *PseudoObjectElement {
-	allAccessors := ast.GetAllAccessorDeclarationsForDeclaration(accessor, accessor.Symbol().Declarations())	// TODO: node preservation for late-bound accessor pairs?
+	allAccessors := ast.GetAllAccessorDeclarationsForDeclaration(accessor, accessor.Symbol().Declarations()) // TODO: node preservation for late-bound accessor pairs?
 
 	// TODO: handle pseudo-annotations from get accessor return positions?
 	if allAccessors.GetAccessor != nil && allAccessors.GetAccessor.Type != nil &&
@@ -405,7 +405,7 @@ func (ch *PseudoChecker) getAccessorMember(accessor *ast.Node, name *ast.Node) *
 // non-literal computed names) that prevent typing.
 func (ch *PseudoChecker) canGetTypeFromObjectLiteral(node *ast.ObjectLiteralExpression) []*ast.Node {
 	if node.Properties == nil || len(node.Properties.Nodes) == 0 {
-		return nil	// empty object, ok
+		return nil // empty object, ok
 	}
 	var errorNodes []*ast.Node
 	for _, e := range node.Properties.Nodes {
@@ -440,7 +440,7 @@ func (ch *PseudoChecker) typeFromArrayLiteral(node *ast.ArrayLiteralExpression) 
 		return NewPseudoTypeInferredWithErrors(node.AsNode(), false, errorNodes)
 	}
 	if IsInConstContext(node.AsNode()) && isContextuallyTyped(node.AsNode()) {
-		return NewPseudoTypeInferred(node.AsNode(), false)	// expr in an as const cast with a contextual type has variable readonly state, bail
+		return NewPseudoTypeInferred(node.AsNode(), false) // expr in an as const cast with a contextual type has variable readonly state, bail
 	}
 	// we are in a const context producing a tuple type, there are no spread elements
 	results := make([]*PseudoType, 0, len(node.Elements.Nodes))
@@ -559,15 +559,15 @@ func typeNodeCouldReferToUndefined(node *ast.Node) bool {
 		return core.Every(node.AsIntersectionTypeNode().Types.Nodes, typeNodeCouldReferToUndefined)
 	case ast.KindUnionType:
 		return core.Some(node.AsUnionTypeNode().Types.Nodes, typeNodeCouldReferToUndefined)
-	case ast.KindConditionalType:	// suspect - should be treated as a union of both branches instead, likely a bug persisted from strada
+	case ast.KindConditionalType: // suspect - should be treated as a union of both branches instead, likely a bug persisted from strada
 		return true
-	case ast.KindTypeOperator:	// suspect - always refers to a subset of `string | number | symbol` for `keyof` or `symbol` for `unique`
+	case ast.KindTypeOperator: // suspect - always refers to a subset of `string | number | symbol` for `keyof` or `symbol` for `unique`
 		return true
-	case ast.KindTypePredicate:	// suspect - always refers to `never` or `boolean`, depending on kind - considered possibly-`undefined` referencing for strada compat
+	case ast.KindTypePredicate: // suspect - always refers to `never` or `boolean`, depending on kind - considered possibly-`undefined` referencing for strada compat
 		return true
 	case ast.KindUndefinedKeyword:
 		return true
-	default:	// all other keywords, literal types, function-y types, array/tuple types, type literals, template types, this types
+	default: // all other keywords, literal types, function-y types, array/tuple types, type literals, template types, this types
 		return false
 	}
 }
@@ -579,7 +579,7 @@ func CouldAlreadyReferToUndefinedType(t *PseudoType) bool {
 	}
 	if t.Kind == PseudoTypeKindMaybeConstLocation {
 		mc := t.AsPseudoTypeMaybeConstLocation()
-		return CouldAlreadyReferToUndefinedType(mc.RegularType)	// if we're even asking this question, it's not a `const` location
+		return CouldAlreadyReferToUndefinedType(mc.RegularType) // if we're even asking this question, it's not a `const` location
 	}
 	if t.Kind == PseudoTypeKindDirect {
 		// inspect the direct type node
@@ -620,7 +620,7 @@ func addUndefinedIfDefinitelyRequired(expr *PseudoType) *PseudoType {
 	// but that's not required on top of the syntactic checks to get the same behavior. (If we get the type wrong, it'll mismatch later and be discarded
 	// for an inference error since corsa actually validates that pseudotypes semantically match the inferred type the checker produces)
 	if CouldAlreadyReferToUndefinedType(expr) {
-		return expr	// will just error later, more like than not, unless the `undefined` is explicit in the pseudo
+		return expr // will just error later, more like than not, unless the `undefined` is explicit in the pseudo
 	}
 	// Explicitly add an `| undefined`
 	return NewPseudoTypeUnion([]*PseudoType{expr, PseudoTypeUndefined})
@@ -664,7 +664,7 @@ func (ch *PseudoChecker) typeFromParameterWorker(node *ast.ParameterDeclaration,
 	if node.Initializer != nil && ast.IsIdentifier(node.Name()) && !isContextuallyTyped(node.AsNode()) {
 		expr := ch.typeFromExpression(node.Initializer)
 		if expr != nil && (expr.Kind == PseudoTypeKindInferred && len(expr.AsPseudoTypeInferred().ErrorNodes) == 0) {
-			expr = NewPseudoTypeInferredWithErrors(expr.AsPseudoTypeInferred().Expression, false, []*ast.Node{node.AsNode()})	// Move error up to the parameter
+			expr = NewPseudoTypeInferredWithErrors(expr.AsPseudoTypeInferred().Expression, false, []*ast.Node{node.AsNode()}) // Move error up to the parameter
 		}
 		if !ch.strictNullChecks {
 			return expr

@@ -25,7 +25,7 @@ func TestUpdateWatchTimeoutAndRollback(t *testing.T) {
 		"/home/projects/TS/p1/tsconfig.json": `{
 			"compilerOptions": { "noLib": true, "strict": true }
 		}`,
-		"/home/projects/TS/p1/src/index.ts":	`export const x = 1;`,
+		"/home/projects/TS/p1/src/index.ts": `export const x = 1;`,
 	}
 
 	t.Run("watch retries on next snapshot update after timeout with same watcher identity", func(t *testing.T) {
@@ -92,10 +92,10 @@ func TestUpdateWatchTimeoutAndRollback(t *testing.T) {
 				{
 					Partial: &lsproto.TextDocumentContentChangePartial{
 						Range: lsproto.Range{
-							Start:	lsproto.Position{Line: 0, Character: 18},
-							End:	lsproto.Position{Line: 0, Character: 19},
+							Start: lsproto.Position{Line: 0, Character: 18},
+							End:   lsproto.Position{Line: 0, Character: 19},
 						},
-						Text:	"2",
+						Text: "2",
 					},
 				},
 			})

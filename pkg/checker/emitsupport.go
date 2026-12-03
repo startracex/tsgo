@@ -179,9 +179,9 @@ func (c *Checker) isEntityNameVisible(entityName *ast.Node, enclosingDeclaration
 
 	if symbol == nil {
 		return printer.SymbolAccessibilityResult{
-			Accessibility:		printer.SymbolAccessibilityNotResolved,
-			ErrorSymbolName:	firstIdentifier.Text(),
-			ErrorNode:		firstIdentifier,
+			Accessibility:   printer.SymbolAccessibilityNotResolved,
+			ErrorSymbolName: firstIdentifier.Text(),
+			ErrorNode:       firstIdentifier,
 		}
 	}
 
@@ -191,13 +191,13 @@ func (c *Checker) isEntityNameVisible(entityName *ast.Node, enclosingDeclaration
 	}
 
 	return printer.SymbolAccessibilityResult{
-		Accessibility:		printer.SymbolAccessibilityNotAccessible,
-		ErrorSymbolName:	firstIdentifier.Text(),
-		ErrorNode:		firstIdentifier,
+		Accessibility:   printer.SymbolAccessibilityNotAccessible,
+		ErrorSymbolName: firstIdentifier.Text(),
+		ErrorNode:       firstIdentifier,
 	}
 }
 
-func noopAddVisibleAlias(declaration *ast.Node, aliasingStatement *ast.Node)	{}
+func noopAddVisibleAlias(declaration *ast.Node, aliasingStatement *ast.Node) {}
 
 func (c *Checker) hasVisibleDeclarations(symbol *ast.Symbol, shouldComputeAliasToMakeVisible bool) *printer.SymbolAccessibilityResult {
 	var aliasesToMakeVisibleSet map[ast.NodeId]*ast.Node
@@ -224,29 +224,29 @@ func (c *Checker) hasVisibleDeclarations(symbol *ast.Symbol, shouldComputeAliasT
 			// because these kind of aliases can be used to name types in declaration file
 			anyImportSyntax := getAnyImportSyntax(declaration)
 			if anyImportSyntax != nil &&
-				!ast.HasSyntacticModifier(anyImportSyntax, ast.ModifierFlagsExport) &&	// import clause without export
+				!ast.HasSyntacticModifier(anyImportSyntax, ast.ModifierFlagsExport) && // import clause without export
 				c.isDeclarationVisible(anyImportSyntax.Parent) {
 				addVisibleAlias(declaration, anyImportSyntax)
 				continue
 			}
 			if ast.IsVariableDeclaration(declaration) && ast.IsVariableStatement(declaration.Parent.Parent) &&
-				!ast.HasSyntacticModifier(declaration.Parent.Parent, ast.ModifierFlagsExport) &&	// unexported variable statement
+				!ast.HasSyntacticModifier(declaration.Parent.Parent, ast.ModifierFlagsExport) && // unexported variable statement
 				c.isDeclarationVisible(declaration.Parent.Parent.Parent) {
 				addVisibleAlias(declaration, declaration.Parent.Parent)
 				continue
 			}
-			if ast.IsLateVisibilityPaintedStatement(declaration) &&	// unexported top-level statement
+			if ast.IsLateVisibilityPaintedStatement(declaration) && // unexported top-level statement
 				!ast.HasSyntacticModifier(declaration, ast.ModifierFlagsExport) &&
 				c.isDeclarationVisible(declaration.Parent) {
 				addVisibleAlias(declaration, declaration)
 				continue
 			}
 			if ast.IsBindingElement(declaration) {
-				if symbol.Flags()&ast.SymbolFlagsAlias != 0 && ast.IsInJSFile(declaration) && declaration.Parent != nil && declaration.Parent.Parent != nil &&	// exported import-like top-level JS require statement
+				if symbol.Flags()&ast.SymbolFlagsAlias != 0 && ast.IsInJSFile(declaration) && declaration.Parent != nil && declaration.Parent.Parent != nil && // exported import-like top-level JS require statement
 					ast.IsVariableDeclaration(declaration.Parent.Parent) &&
 					declaration.Parent.Parent.Parent.Parent != nil && ast.IsVariableStatement(declaration.Parent.Parent.Parent.Parent) &&
 					!ast.HasSyntacticModifier(declaration.Parent.Parent.Parent.Parent, ast.ModifierFlagsExport) &&
-					declaration.Parent.Parent.Parent.Parent.Parent != nil &&	// check if the thing containing the variable statement is visible (ie, the file)
+					declaration.Parent.Parent.Parent.Parent.Parent != nil && // check if the thing containing the variable statement is visible (ie, the file)
 					c.isDeclarationVisible(declaration.Parent.Parent.Parent.Parent.Parent) {
 					addVisibleAlias(declaration, declaration.Parent.Parent.Parent.Parent)
 					continue
@@ -261,10 +261,10 @@ func (c *Checker) hasVisibleDeclarations(symbol *ast.Symbol, shouldComputeAliasT
 						return nil
 					}
 					if ast.HasSyntacticModifier(variableStatement, ast.ModifierFlagsExport) {
-						continue	// no alias to add, already exported
+						continue // no alias to add, already exported
 					}
 					if !c.isDeclarationVisible(variableStatement.Parent) {
-						return nil	// not visible
+						return nil // not visible
 					}
 					addVisibleAlias(declaration, variableStatement)
 					continue
@@ -277,8 +277,8 @@ func (c *Checker) hasVisibleDeclarations(symbol *ast.Symbol, shouldComputeAliasT
 	}
 
 	return &printer.SymbolAccessibilityResult{
-		Accessibility:		printer.SymbolAccessibilityAccessible,
-		AliasesToMakeVisible:	slices.Collect(maps.Values(aliasesToMakeVisibleSet)),
+		Accessibility:        printer.SymbolAccessibilityAccessible,
+		AliasesToMakeVisible: slices.Collect(maps.Values(aliasesToMakeVisibleSet)),
 	}
 }
 
@@ -321,12 +321,12 @@ func (c *Checker) declaredParameterTypeContainsUndefined(parameter *ast.Node) bo
 func (c *Checker) isOptionalUninitializedParameterProperty(parameter *ast.Node) bool {
 	return c.strictNullChecks &&
 		c.isOptionalParameter(parameter) &&
-		( /*isJSDocParameterTag(parameter) ||*/ parameter.Initializer() == nil) &&	// !!! TODO: JSDoc support
+		( /*isJSDocParameterTag(parameter) ||*/ parameter.Initializer() == nil) && // !!! TODO: JSDoc support
 		ast.HasSyntacticModifier(parameter, ast.ModifierFlagsParameterPropertyModifier)
 }
 
 func (c *Checker) isRequiredInitializedParameter(parameter *ast.Node, enclosingDeclaration *ast.Node) bool {
-	if !c.strictNullChecks || c.isOptionalParameter(parameter) || /*isJSDocParameterTag(parameter) ||*/ parameter.Initializer() == nil {	// !!! TODO: JSDoc Support
+	if !c.strictNullChecks || c.isOptionalParameter(parameter) || /*isJSDocParameterTag(parameter) ||*/ parameter.Initializer() == nil { // !!! TODO: JSDoc Support
 		return false
 	}
 	if ast.HasSyntacticModifier(parameter, ast.ModifierFlagsParameterPropertyModifier) {

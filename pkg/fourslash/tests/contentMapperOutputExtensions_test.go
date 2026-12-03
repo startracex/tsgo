@@ -34,22 +34,22 @@ export const component = 1;
 compon/**/
 `
 	f, done := fourslash.NewFourslashWithOptions(t, content, &fourslash.FourslashOptions{
-		ContentMapperSpawner:	contentmappertest.NewSpawner(), RunExternalCode: true,
+		ContentMapperSpawner: contentmappertest.NewSpawner(), RunExternalCode: true,
 	})
 	defer done()
 	f.VerifyCompletions(t, "", &fourslash.CompletionsExpectedList{
 		UserPreferences: &lsutil.UserPreferences{
-			IncludeCompletionsForModuleExports:	core.TSTrue,
-			IncludeCompletionsForImportStatements:	core.TSTrue,
+			IncludeCompletionsForModuleExports:    core.TSTrue,
+			IncludeCompletionsForImportStatements: core.TSTrue,
 		},
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters, EditRange: Ignored,
+			CommitCharacters: &DefaultCommitCharacters, EditRange: Ignored,
 		},
-		Items:	&fourslash.CompletionsExpectedItems{Includes: []fourslash.CompletionsExpectedItem{"component"}},
+		Items: &fourslash.CompletionsExpectedItems{Includes: []fourslash.CompletionsExpectedItem{"component"}},
 	})
 	f.VerifyApplyCodeActionFromCompletion(t, new(""), &fourslash.ApplyCodeActionFromCompletionOptions{
-		Name:	"component", Source: "./Component.vue",
-		Description:	"Add import from \"./Component.vue\"",
+		Name: "component", Source: "./Component.vue",
+		Description: "Add import from \"./Component.vue\"",
 		NewFileContent: new(`import { component } from "./Component.vue";
 
 compon
@@ -60,8 +60,8 @@ compon
 func TestContentMapperOutputExtensionsProjectReferences(t *testing.T) {
 	t.Parallel()
 	for _, test := range []struct {
-		name	string
-		outDir	string
+		name   string
+		outDir string
 	}{
 		{"contentMapperOutputExtensionsProjectReferencesAligned", "/dist/app"},
 		{"contentMapperOutputExtensionsProjectReferencesMisaligned", "/app/dist"},
@@ -101,7 +101,7 @@ export const value = component;
 `
 			content = strings.ReplaceAll(content, "$outDir", test.outDir)
 			f, done := fourslash.NewFourslashWithOptions(t, content, &fourslash.FourslashOptions{
-				ContentMapperSpawner:	contentmappertest.NewSpawner(), RunExternalCode: true,
+				ContentMapperSpawner: contentmappertest.NewSpawner(), RunExternalCode: true,
 			})
 			defer done()
 			f.VerifyBaselineNonSuggestionDiagnostics(t)
@@ -164,7 +164,7 @@ const expected: "$expected" = component;
 					"$expected", core.IfElse(disableRedirect, "declaration", "source"),
 				).Replace(content)
 				f, done := fourslash.NewFourslashWithOptions(t, content, &fourslash.FourslashOptions{
-					ContentMapperSpawner:	contentmappertest.NewSpawner(), RunExternalCode: true,
+					ContentMapperSpawner: contentmappertest.NewSpawner(), RunExternalCode: true,
 				})
 				defer done()
 				f.VerifyNoErrors(t)

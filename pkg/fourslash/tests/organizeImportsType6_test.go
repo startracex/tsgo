@@ -34,8 +34,8 @@ interface Use extends A {}
 console.log(a, b);`,
 		lsproto.CodeActionKindSourceOrganizeImportsTs,
 		&lsutil.UserPreferences{
-			OrganizeImportsIgnoreCase:	core.TSUnknown,
-			OrganizeImportsTypeOrder:	lsutil.OrganizeImportsTypeOrderInline,
+			OrganizeImportsIgnoreCase: core.TSUnknown,
+			OrganizeImportsTypeOrder:  lsutil.OrganizeImportsTypeOrderInline,
 		},
 	)
 	f.ReplaceLine(t, 0, "import { type a, A, b } from \"foo2\";")
@@ -45,8 +45,8 @@ interface Use extends A {}
 console.log(a, b);`,
 		lsproto.CodeActionKindSourceOrganizeImportsTs,
 		&lsutil.UserPreferences{
-			OrganizeImportsIgnoreCase:	core.TSTrue,
-			OrganizeImportsTypeOrder:	lsutil.OrganizeImportsTypeOrderInline,
+			OrganizeImportsIgnoreCase: core.TSTrue,
+			OrganizeImportsTypeOrder:  lsutil.OrganizeImportsTypeOrderInline,
 		},
 	)
 	f.ReplaceLine(t, 0, "import { type a, A, b } from \"foo3\";")
@@ -56,8 +56,8 @@ interface Use extends A {}
 console.log(a, b);`,
 		lsproto.CodeActionKindSourceOrganizeImportsTs,
 		&lsutil.UserPreferences{
-			OrganizeImportsIgnoreCase:	core.TSFalse,
-			OrganizeImportsTypeOrder:	lsutil.OrganizeImportsTypeOrderInline,
+			OrganizeImportsIgnoreCase: core.TSFalse,
+			OrganizeImportsTypeOrder:  lsutil.OrganizeImportsTypeOrderInline,
 		},
 	)
 }

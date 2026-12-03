@@ -12,6 +12,7 @@ import (
 	"github.com/startracex/tsgo/pkg/compiler"
 	"github.com/startracex/tsgo/pkg/core"
 	"github.com/startracex/tsgo/pkg/repo"
+	"github.com/startracex/tsgo/pkg/scanner"
 	"github.com/startracex/tsgo/pkg/tsoptions"
 	"github.com/startracex/tsgo/pkg/tspath"
 	"github.com/startracex/tsgo/pkg/vfs/osvfs"
@@ -28,7 +29,7 @@ func TestGetSymbolAtLocation(t *testing.T) {
 declare const foo: Foo;
 foo.bar;`
 	fs := vfstest.FromMap(map[string]string{
-		"/foo.ts":	content,
+		"/foo.ts": content,
 		"/tsconfig.json": `
 				{
 					"compilerOptions": {},
@@ -43,8 +44,8 @@ foo.bar;`
 	assert.Equal(t, len(errors), 0, "Expected no errors in parsed command line")
 
 	p, err := compiler.NewProgram(t.Context(), compiler.ProgramOptions{
-		Config:	parsed,
-		Host:	host,
+		Config: parsed,
+		Host:   host,
 	})
 	assert.NilError(t, err)
 	p.BindSourceFiles()
@@ -92,8 +93,8 @@ export type E = D;`,
 	assert.Equal(t, len(errors), 0, "Expected no errors in parsed command line")
 
 	p, err := compiler.NewProgram(t.Context(), compiler.ProgramOptions{
-		Config:	parsed,
-		Host:	host,
+		Config: parsed,
+		Host:   host,
 	})
 	assert.NilError(t, err)
 	p.BindSourceFiles()
@@ -119,6 +120,67 @@ export type E = D;`,
 	assert.Equal(t, defaultClause, defaultReference)
 }
 
+func TestGetTypeAtLocationOfTypeReferenceName(t *testing.T) {
+	t.Parallel()
+
+	fs := vfstest.FromMap(map[string]string{
+		"/foo.ts": `interface Foo { a: number }
+declare namespace NS { interface Bar { b: string } }
+export declare let x: Foo;
+export declare let y: NS.Bar;
+export declare class C implements NS.Bar { b: string }`,
+		"/tsconfig.json": `
+				{
+					"compilerOptions": { "strict": true, "noEmit": true },
+					"files": ["foo.ts"]
+				}
+			`,
+	}, tspath.CaseInsensitive)
+	fs = bundled.WrapFS(fs)
+
+	host := compiler.NewCompilerHost(fs, bundled.LibPath(), nil, nil, nil)
+	parsed, errors := tsoptions.GetParsedCommandLineOfConfigFile("/tsconfig.json", &core.CompilerOptions{}, nil, tsoptions.NewDefaultParseConfigHost(fs), nil)
+	assert.Equal(t, len(errors), 0, "Expected no errors in parsed command line")
+
+	p, err := compiler.NewProgram(t.Context(), compiler.ProgramOptions{
+		Config: parsed,
+		Host:   host,
+	})
+	assert.NilError(t, err)
+	p.BindSourceFiles()
+	c, done := p.GetTypeChecker(t.Context())
+	defer done()
+	file := p.GetSourceFile("/foo.ts")
+	variableTypeAt := func(index int) *ast.Node {
+		return file.Statements.Nodes[index].AsVariableStatement().DeclarationList.AsVariableDeclarationList().Declarations.Nodes[0].Type()
+	}
+
+	fooReference := variableTypeAt(2)
+	fooType := c.GetTypeAtLocation(fooReference)
+	assert.Equal(t, c.TypeToString(fooType), "Foo")
+
+	barReference := variableTypeAt(3)
+	barType := c.GetTypeAtLocation(barReference)
+	assert.Assert(t, !checker.IsTypeAny(barType))
+
+	implementsName := ast.GetHeritageClauseElementName(ast.GetImplementsHeritageClauseElements(file.Statements.Nodes[4])[0])
+
+	// Names within a type reference should get the declared type of the referenced symbol.
+	cases := []struct {
+		node     *ast.Node
+		expected *checker.Type
+	}{
+		{fooReference.AsTypeReferenceNode().TypeName, fooType},
+		{barReference.AsTypeReferenceNode().TypeName, barType},
+		{barReference.AsTypeReferenceNode().TypeName.AsQualifiedName().Right, barType},
+		{implementsName, barType},
+		{implementsName.AsQualifiedName().Right, barType},
+	}
+	for _, tc := range cases {
+		assert.Equal(t, c.GetTypeAtLocation(tc.node), tc.expected, "Unexpected type for %q", scanner.GetTextOfNode(tc.node))
+	}
+}
+
 func BenchmarkNewChecker(b *testing.B) {
 	fs := bundled.WrapFS(osvfs.FS())
 	rootPath := tspath.RootedDirectoryPathFromAbsolute(filepath.Join(repo.TestDataPath(), "fixtures/compiler"))
@@ -126,8 +188,8 @@ func BenchmarkNewChecker(b *testing.B) {
 	parsed, errors := tsoptions.GetParsedCommandLineOfConfigFile(rootPath.ResolveFile("tsconfig.json"), &core.CompilerOptions{}, nil, tsoptions.NewDefaultParseConfigHost(fs), nil)
 	assert.Equal(b, len(errors), 0, "Expected no errors in parsed command line")
 	program, err := compiler.NewProgram(b.Context(), compiler.ProgramOptions{
-		Config:	parsed,
-		Host:	host,
+		Config: parsed,
+		Host:   host,
 	})
 	assert.NilError(b, err)
 
@@ -144,8 +206,8 @@ func BenchmarkCheck(b *testing.B) {
 	parsed, errors := tsoptions.GetParsedCommandLineOfConfigFile(rootPath.ResolveFile("tsconfig.json"), &core.CompilerOptions{}, nil, tsoptions.NewDefaultParseConfigHost(fs), nil)
 	assert.Equal(b, len(errors), 0, "Expected no errors in parsed command line")
 	program, err := compiler.NewProgram(b.Context(), compiler.ProgramOptions{
-		Config:	parsed,
-		Host:	host,
+		Config: parsed,
+		Host:   host,
 	})
 	assert.NilError(b, err)
 	program.BindSourceFiles()
@@ -196,8 +258,8 @@ export type Initial = Box<"first">;
 	}, tspath.CaseSensitive))
 	opts := &core.CompilerOptions{NoLib: core.TSTrue}
 	program, err := compiler.NewProgram(t.Context(), compiler.ProgramOptions{
-		Config:	tsoptions.NewParsedCommandLine(opts, []tspath.RootedFilePath{"/foo.ts"}, nil, "/", fs.CaseSensitivity()),
-		Host:	compiler.NewCompilerHost(fs, bundled.LibPath(), nil, nil, nil),
+		Config: tsoptions.NewParsedCommandLine(opts, []tspath.RootedFilePath{"/foo.ts"}, nil, "/", fs.CaseSensitivity()),
+		Host:   compiler.NewCompilerHost(fs, bundled.LibPath(), nil, nil, nil),
 	})
 	assert.NilError(t, err)
 	program.BindSourceFiles()

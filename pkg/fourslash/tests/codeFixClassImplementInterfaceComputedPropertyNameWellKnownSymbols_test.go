@@ -31,7 +31,7 @@ class C implements I<number> {}`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Implement interface 'I<number>'",
+		Description: "Implement interface 'I<number>'",
 		NewFileContent: `interface I<Species> {
     [Symbol.hasInstance](o: any): boolean;
     [Symbol.isConcatSpreadable]: boolean;
@@ -77,6 +77,6 @@ class C implements I<number> {
     [Symbol.toStringTag]: string;
     [Symbol.unscopables]: any;
 }`,
-		Index:	0,
+		Index: 0,
 	})
 }

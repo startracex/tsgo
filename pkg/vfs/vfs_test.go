@@ -14,9 +14,9 @@ import (
 
 func BenchmarkReadFile(b *testing.B) {
 	type bench struct {
-		name	string
-		fs	vfs.FS
-		path	tspath.RootedFilePath
+		name string
+		fs   vfs.FS
+		path tspath.RootedFilePath
 	}
 
 	osFS := osvfs.FS()

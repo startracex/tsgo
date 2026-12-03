@@ -40,8 +40,8 @@ func TestWatcher_CreateChangeDelete(t *testing.T) {
 	dir := t.TempDir()
 
 	var (
-		mu	sync.Mutex
-		batches	[][]*lsproto.FileEvent
+		mu      sync.Mutex
+		batches [][]*lsproto.FileEvent
 	)
 	w := New(bundled.WrapFS(osvfs.FS()), func(changes []*lsproto.FileEvent) {
 		mu.Lock()
@@ -53,8 +53,8 @@ func TestWatcher_CreateChangeDelete(t *testing.T) {
 	pattern := tspath.NormalizeSlashes(dir) + "/**/*"
 	kind := lsproto.WatchKindCreate | lsproto.WatchKindChange | lsproto.WatchKindDelete
 	if err := w.WatchFiles("test", []*lsproto.FileSystemWatcher{{
-		GlobPattern:	lsproto.PatternOrRelativePattern{Pattern: &pattern},
-		Kind:		&kind,
+		GlobPattern: lsproto.PatternOrRelativePattern{Pattern: &pattern},
+		Kind:        &kind,
 	}}); err != nil {
 		t.Fatal(err)
 	}
@@ -108,8 +108,8 @@ func TestWatcher_KindFilter(t *testing.T) {
 	dirNorm := tspath.NormalizeSlashes(dir)
 
 	var (
-		mu	sync.Mutex
-		got	[]*lsproto.FileEvent
+		mu  sync.Mutex
+		got []*lsproto.FileEvent
 	)
 	backend := newFakeBackend()
 	w := newWithBackend(bundled.WrapFS(osvfs.FS()), backend, func(changes []*lsproto.FileEvent) {
@@ -122,8 +122,8 @@ func TestWatcher_KindFilter(t *testing.T) {
 	pattern := dirNorm + "/**/*"
 	kind := lsproto.WatchKindDelete
 	if err := w.WatchFiles("test", []*lsproto.FileSystemWatcher{{
-		GlobPattern:	lsproto.PatternOrRelativePattern{Pattern: &pattern},
-		Kind:		&kind,
+		GlobPattern: lsproto.PatternOrRelativePattern{Pattern: &pattern},
+		Kind:        &kind,
 	}}); err != nil {
 		t.Fatal(err)
 	}
@@ -155,8 +155,8 @@ func TestWatcher_KindFilter(t *testing.T) {
 func TestRootFromGlob(t *testing.T) {
 	t.Parallel()
 	cases := []struct {
-		pattern	string
-		want	string
+		pattern string
+		want    string
 	}{
 		{"/abs/path/**/*", "/abs/path"},
 		{"/abs/path/", "/abs/path"},
@@ -175,8 +175,8 @@ func TestWatchRootFromRelativePattern(t *testing.T) {
 	t.Parallel()
 	baseURI := lsproto.URI("file:///workspace/project")
 	cases := []struct {
-		pattern	string
-		want	tspath.RootedDirectoryPath
+		pattern string
+		want    tspath.RootedDirectoryPath
 	}{
 		{"**/*", "/workspace/project"},
 		{"src/**/*", "/workspace/project/src"},
@@ -186,8 +186,8 @@ func TestWatchRootFromRelativePattern(t *testing.T) {
 		watcher := &lsproto.FileSystemWatcher{
 			GlobPattern: lsproto.PatternOrRelativePattern{
 				RelativePattern: &lsproto.RelativePattern{
-					BaseUri:	lsproto.WorkspaceFolderOrURI{URI: &baseURI},
-					Pattern:	c.pattern,
+					BaseUri: lsproto.WorkspaceFolderOrURI{URI: &baseURI},
+					Pattern: c.pattern,
 				},
 			},
 		}
@@ -199,19 +199,19 @@ func TestWatchRootFromRelativePattern(t *testing.T) {
 }
 
 type fakeBackend struct {
-	mu		sync.Mutex
-	byDir		map[string]watchCallback
-	closed		map[string]int
-	optCount	map[string]int
-	failDirs	map[string]error
+	mu       sync.Mutex
+	byDir    map[string]watchCallback
+	closed   map[string]int
+	optCount map[string]int
+	failDirs map[string]error
 }
 
 func newFakeBackend() *fakeBackend {
 	return &fakeBackend{
-		byDir:		make(map[string]watchCallback),
-		closed:		make(map[string]int),
-		optCount:	make(map[string]int),
-		failDirs:	make(map[string]error),
+		byDir:    make(map[string]watchCallback),
+		closed:   make(map[string]int),
+		optCount: make(map[string]int),
+		failDirs: make(map[string]error),
 	}
 }
 
@@ -278,7 +278,7 @@ func (f *fakeBackend) emitAll(events []fswatch.Event, err error) {
 
 type fakeWatch struct{ closeFn func() error }
 
-func (w fakeWatch) Close() error	{ return w.closeFn() }
+func (w fakeWatch) Close() error { return w.closeFn() }
 
 func TestWatcher_BookkeepingAndOverflow(t *testing.T) {
 	t.Parallel()
@@ -290,8 +290,8 @@ func TestWatcher_BookkeepingAndOverflow(t *testing.T) {
 	fs := bundled.WrapFS(osvfs.FS())
 	backend := newFakeBackend()
 	var (
-		mu	sync.Mutex
-		got	[]*lsproto.FileEvent
+		mu  sync.Mutex
+		got []*lsproto.FileEvent
 	)
 	w := newWithBackend(fs, backend, func(changes []*lsproto.FileEvent) {
 		mu.Lock()
@@ -377,8 +377,8 @@ func TestWatcher_RealBackend_MissingThenCreate(t *testing.T) {
 	fs := bundled.WrapFS(osvfs.FS())
 
 	var (
-		mu	sync.Mutex
-		batches	[][]*lsproto.FileEvent
+		mu      sync.Mutex
+		batches [][]*lsproto.FileEvent
 	)
 	w := New(fs, func(changes []*lsproto.FileEvent) {
 		mu.Lock()
@@ -392,8 +392,8 @@ func TestWatcher_RealBackend_MissingThenCreate(t *testing.T) {
 	pattern := target + "/*"
 	kind := lsproto.WatchKindCreate | lsproto.WatchKindChange | lsproto.WatchKindDelete
 	if err := w.WatchFiles("test", []*lsproto.FileSystemWatcher{{
-		GlobPattern:	lsproto.PatternOrRelativePattern{Pattern: &pattern},
-		Kind:		&kind,
+		GlobPattern: lsproto.PatternOrRelativePattern{Pattern: &pattern},
+		Kind:        &kind,
 	}}); err != nil {
 		t.Fatal(err)
 	}
@@ -473,8 +473,8 @@ func TestWatcher_MissingDirectoryPromotesOnCreate(t *testing.T) {
 	fs := bundled.WrapFS(osvfs.FS())
 	backend := newFakeBackend()
 	var (
-		mu	sync.Mutex
-		got	[]*lsproto.FileEvent
+		mu  sync.Mutex
+		got []*lsproto.FileEvent
 	)
 	w := newWithBackend(fs, backend, func(changes []*lsproto.FileEvent) {
 		mu.Lock()
@@ -490,8 +490,8 @@ func TestWatcher_MissingDirectoryPromotesOnCreate(t *testing.T) {
 	kind := lsproto.WatchKindCreate | lsproto.WatchKindChange | lsproto.WatchKindDelete
 
 	if err := w.WatchFiles("id", []*lsproto.FileSystemWatcher{{
-		GlobPattern:	lsproto.PatternOrRelativePattern{Pattern: &pattern},
-		Kind:		&kind,
+		GlobPattern: lsproto.PatternOrRelativePattern{Pattern: &pattern},
+		Kind:        &kind,
 	}}); err != nil {
 		t.Fatal(err)
 	}
@@ -614,8 +614,8 @@ func TestWatcher_SyntheticCreateDepth(t *testing.T) {
 			fs := bundled.WrapFS(osvfs.FS())
 			backend := newFakeBackend()
 			var (
-				mu	sync.Mutex
-				got	[]*lsproto.FileEvent
+				mu  sync.Mutex
+				got []*lsproto.FileEvent
 			)
 			w := newWithBackend(fs, backend, func(changes []*lsproto.FileEvent) {
 				mu.Lock()
@@ -636,8 +636,8 @@ func TestWatcher_SyntheticCreateDepth(t *testing.T) {
 			}
 
 			if err := w.WatchFiles("id", []*lsproto.FileSystemWatcher{{
-				GlobPattern:	lsproto.PatternOrRelativePattern{Pattern: &pattern},
-				Kind:		&kind,
+				GlobPattern: lsproto.PatternOrRelativePattern{Pattern: &pattern},
+				Kind:        &kind,
 			}}); err != nil {
 				t.Fatal(err)
 			}
@@ -696,7 +696,7 @@ func TestWatcher_SyntheticCreateDepth(t *testing.T) {
 					t.Errorf("recursive watch should synthesize deep descendant; got %v", created())
 				}
 			} else {
-				time.Sleep(300 * time.Millisecond)	// allow any erroneous deep event to arrive
+				time.Sleep(300 * time.Millisecond) // allow any erroneous deep event to arrive
 				if sawDeep() {
 					t.Errorf("non-recursive watch must not synthesize deep descendant; got %v", created())
 				}
@@ -711,8 +711,8 @@ func TestWatcher_TerminatedFallsBackAndRecovers(t *testing.T) {
 	fs := bundled.WrapFS(osvfs.FS())
 	backend := newFakeBackend()
 	var (
-		mu	sync.Mutex
-		got	[]*lsproto.FileEvent
+		mu  sync.Mutex
+		got []*lsproto.FileEvent
 	)
 	w := newWithBackend(fs, backend, func(changes []*lsproto.FileEvent) {
 		mu.Lock()
@@ -731,8 +731,8 @@ func TestWatcher_TerminatedFallsBackAndRecovers(t *testing.T) {
 	kind := lsproto.WatchKindCreate | lsproto.WatchKindChange | lsproto.WatchKindDelete
 
 	if err := w.WatchFiles("id", []*lsproto.FileSystemWatcher{{
-		GlobPattern:	lsproto.PatternOrRelativePattern{Pattern: &pattern},
-		Kind:		&kind,
+		GlobPattern: lsproto.PatternOrRelativePattern{Pattern: &pattern},
+		Kind:        &kind,
 	}}); err != nil {
 		t.Fatal(err)
 	}
@@ -846,8 +846,8 @@ func TestWatcher_WatchTerminatedDoesNotDropEvents(t *testing.T) {
 }
 
 type blockingBackend struct {
-	entered	chan struct{}
-	release	chan struct{}
+	entered chan struct{}
+	release chan struct{}
 }
 
 func (b *blockingBackend) WatchDirectory(
@@ -866,8 +866,8 @@ func TestWatcher_CloseWhileWatchFilesReconciles(t *testing.T) {
 	dir := t.TempDir()
 	pattern := tspath.NormalizeSlashes(dir) + "/**/*"
 	backend := &blockingBackend{
-		entered:	make(chan struct{}),
-		release:	make(chan struct{}),
+		entered: make(chan struct{}),
+		release: make(chan struct{}),
 	}
 	w := newWithBackend(
 		bundled.WrapFS(osvfs.FS()),

@@ -21,12 +21,12 @@ export class C {
 	defer done()
 	f.VerifyCodeFixAvailable(t, []string{"Add return type 'number'"})
 	f.VerifyCodeFix(t, fourslash.VerifyCodeFixOptions{
-		Description:	"Add return type 'number'",
+		Description: "Add return type 'number'",
 		NewFileContent: `const a = 42;
 const b = 42;
 export class C {
   get property(): number { return a + b; }
 }`,
-		Index:	0,
+		Index: 0,
 	})
 }

@@ -40,10 +40,10 @@ const divide = 1 //*divide*/`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "tag", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
@@ -53,28 +53,28 @@ const divide = 1 //*divide*/`
 	})
 	f.VerifyCompletions(t, "comment", nil)
 	f.VerifyCompletions(t, "openQuote", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"a",
+					Label: "a",
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"a",
-							Range:		f.Ranges()[0].LSRange,
+							NewText: "a",
+							Range:   f.Ranges()[0].LSRange,
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"b",
+					Label: "b",
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"b",
-							Range:		f.Ranges()[0].LSRange,
+							NewText: "b",
+							Range:   f.Ranges()[0].LSRange,
 						},
 					},
 				},
@@ -83,28 +83,28 @@ const divide = 1 //*divide*/`
 	})
 	f.VerifyCompletions(t, "closeQuote", nil)
 	f.VerifyCompletions(t, "openSingleQuote", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"a",
+					Label: "a",
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"a",
-							Range:		f.Ranges()[1].LSRange,
+							NewText: "a",
+							Range:   f.Ranges()[1].LSRange,
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"b",
+					Label: "b",
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"b",
-							Range:		f.Ranges()[1].LSRange,
+							NewText: "b",
+							Range:   f.Ranges()[1].LSRange,
 						},
 					},
 				},
@@ -113,28 +113,28 @@ const divide = 1 //*divide*/`
 	})
 	f.VerifyCompletions(t, "closeSingleQuote", nil)
 	f.VerifyCompletions(t, "openTemplate", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"a",
+					Label: "a",
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"a",
-							Range:		f.Ranges()[2].LSRange,
+							NewText: "a",
+							Range:   f.Ranges()[2].LSRange,
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"b",
+					Label: "b",
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"b",
-							Range:		f.Ranges()[2].LSRange,
+							NewText: "b",
+							Range:   f.Ranges()[2].LSRange,
 						},
 					},
 				},
@@ -145,10 +145,10 @@ const divide = 1 //*divide*/`
 	f.VerifyCompletions(t, "quoteInComment", nil)
 	f.VerifyCompletions(t, "lessInComment", nil)
 	f.VerifyCompletions(t, "openTag", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
@@ -158,10 +158,10 @@ const divide = 1 //*divide*/`
 	})
 	f.VerifyCompletions(t, "lessThan", nil)
 	f.VerifyCompletions(t, "closeTag", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
@@ -170,10 +170,10 @@ const divide = 1 //*divide*/`
 		},
 	})
 	f.VerifyCompletions(t, "path", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{

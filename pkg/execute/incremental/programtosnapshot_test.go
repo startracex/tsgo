@@ -14,14 +14,14 @@ func TestGlobalFileDeletionAfterNonGlobalFile(t *testing.T) {
 		t.Run(core.IfElse(globalFirst, "global first", "non-global first"), func(t *testing.T) {
 			t.Parallel()
 			program := newDeletionTestProgram(t, map[string]string{
-				"/lib/lib.d.ts":	deletionTestLib,
-				"/project/consumer.ts":	"export {};",
+				"/lib/lib.d.ts":        deletionTestLib,
+				"/project/consumer.ts": "export {};",
 			}, []string{"consumer.ts"}, &core.CompilerOptions{Incremental: core.TSTrue, NoEmit: core.TSTrue}, nil)
 			current := program.snapshot
 			to := &toProgramSnapshot{program: program.program, snapshot: current}
 			deletions := []struct {
-				path	tspath.PathKey
-				info	*FileInfo
+				path tspath.PathKey
+				info *FileInfo
 			}{
 				{"/empty.d.ts", &FileInfo{}},
 				{"/globals.d.ts", &FileInfo{affectsGlobalScope: true}},
@@ -48,10 +48,10 @@ func TestGlobalFileDeletionAfterNonGlobalFile(t *testing.T) {
 func TestGlobalFileOrderChanged(t *testing.T) {
 	t.Parallel()
 	for _, test := range []struct {
-		name	string
-		old	[]tspath.PathKey
-		new	[]tspath.PathKey
-		changed	bool
+		name    string
+		old     []tspath.PathKey
+		new     []tspath.PathKey
+		changed bool
 	}{
 		{"unchanged", []tspath.PathKey{"/a", "/module", "/b"}, []tspath.PathKey{"/a", "/module", "/b"}, false},
 		{"global reorder", []tspath.PathKey{"/a", "/module", "/b"}, []tspath.PathKey{"/b", "/module", "/a"}, true},

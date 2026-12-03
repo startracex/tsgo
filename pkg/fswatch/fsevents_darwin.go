@@ -108,34 +108,34 @@ import (
 // ----- FSEvents flag bits (from FSEvents.h) ------------------------------
 
 const (
-	flagMustScanSubDirs	= 0x00000001
-	flagUserDropped		= 0x00000002
-	flagKernelDropped	= 0x00000004
-	flagHistoryDone		= 0x00000010
+	flagMustScanSubDirs = 0x00000001
+	flagUserDropped     = 0x00000002
+	flagKernelDropped   = 0x00000004
+	flagHistoryDone     = 0x00000010
 
-	flagItemCreated		= 0x00000100
-	flagItemRemoved		= 0x00000200
-	flagItemInodeMetaMod	= 0x00000400
-	flagItemRenamed		= 0x00000800
-	flagItemModified	= 0x00001000
-	flagItemFinderInfoMod	= 0x00002000
-	flagItemChangeOwner	= 0x00004000
-	flagItemXattrMod	= 0x00008000
-	flagItemIsFile		= 0x00010000
-	flagItemIsDir		= 0x00020000
-	flagItemIsSymlink	= 0x00040000
-	flagItemIsHardlink	= 0x00100000
-	flagItemIsLastHardlink	= 0x00200000
-	flagItemCloned		= 0x00400000
+	flagItemCreated        = 0x00000100
+	flagItemRemoved        = 0x00000200
+	flagItemInodeMetaMod   = 0x00000400
+	flagItemRenamed        = 0x00000800
+	flagItemModified       = 0x00001000
+	flagItemFinderInfoMod  = 0x00002000
+	flagItemChangeOwner    = 0x00004000
+	flagItemXattrMod       = 0x00008000
+	flagItemIsFile         = 0x00010000
+	flagItemIsDir          = 0x00020000
+	flagItemIsSymlink      = 0x00040000
+	flagItemIsHardlink     = 0x00100000
+	flagItemIsLastHardlink = 0x00200000
+	flagItemCloned         = 0x00400000
 
 	// kFSEventStreamCreateFlagUseCFTypes (0x1) |
 	// kFSEventStreamCreateFlagFileEvents (0x10) is hardcoded in the
 	// arch-specific assembly trampolines (fsevents_darwin_ffi_{arm64,amd64}.s).
 
-	cfStringEncodingUTF8	= 0x08000100
+	cfStringEncodingUTF8 = 0x08000100
 
 	// kFSEventStreamEventIdSinceNow == ((FSEventStreamEventId)0xFFFFFFFFFFFFFFFFULL)
-	eventIDSinceNow	= uint64(0xFFFFFFFFFFFFFFFF)
+	eventIDSinceNow = uint64(0xFFFFFFFFFFFFFFFF)
 )
 
 const ignoredFlags = flagItemIsHardlink | flagItemIsLastHardlink |
@@ -151,11 +151,11 @@ const ignoredFlags = flagItemIsHardlink | flagItemIsLastHardlink |
 //	  void   *copyDescription;  // pointer
 //	} FSEventStreamContext;
 type fsEventStreamContext struct {
-	version		int
-	info		uintptr
-	retain		uintptr
-	release		uintptr
-	copyDescription	uintptr
+	version         int
+	info            uintptr
+	retain          uintptr
+	release         uintptr
+	copyDescription uintptr
 }
 
 type fseventsState struct {
@@ -163,9 +163,9 @@ type fseventsState struct {
 }
 
 type fseventsStream struct {
-	stream	atomic.Uintptr
-	cb	*streamCallback
-	pinner	runtime.Pinner
+	stream atomic.Uintptr
+	cb     *streamCallback
+	pinner runtime.Pinner
 }
 
 // ----- the watcherImpl -------------------------------------------------------
@@ -174,9 +174,9 @@ type fseventsStream struct {
 type fsEventsBackend struct {
 	watcherBase
 
-	mu	sync.Mutex
-	watches	map[*dirWatch]*fseventsState
-	streams	[]*fseventsStream
+	mu      sync.Mutex
+	watches map[*dirWatch]*fseventsState
+	streams []*fseventsStream
 }
 
 func init() {
@@ -210,23 +210,23 @@ func checkWatcher(w *dirWatch) error {
 }
 
 var (
-	errCFStringCreateNull	= errors.New("CFStringCreate returned NULL")
-	errCFArrayCreateNull	= errors.New("CFArrayCreate returned NULL")
-	errStreamCreateNull	= errors.New("FSEventStreamCreate returned NULL")
-	errStreamStartFailed	= errors.New("error starting FSEvents stream")
+	errCFStringCreateNull = errors.New("CFStringCreate returned NULL")
+	errCFArrayCreateNull  = errors.New("CFArrayCreate returned NULL")
+	errStreamCreateNull   = errors.New("FSEventStreamCreate returned NULL")
+	errStreamStartFailed  = errors.New("error starting FSEvents stream")
 )
 
 var (
-	errFSEventsUserDropped		= fmt.Errorf("events were dropped by the FSEvents client: %w", ErrOverflow)
-	errFSEventsKernelDropped	= fmt.Errorf("events were dropped by the kernel: %w", ErrOverflow)
-	errFSEventsTooMany		= fmt.Errorf("too many events: %w", ErrOverflow)
+	errFSEventsUserDropped   = fmt.Errorf("events were dropped by the FSEvents client: %w", ErrOverflow)
+	errFSEventsKernelDropped = fmt.Errorf("events were dropped by the kernel: %w", ErrOverflow)
+	errFSEventsTooMany       = fmt.Errorf("too many events: %w", ErrOverflow)
 )
 
 const fseventsPathsPerStream = 512
 
 type fseventsWatchSnapshot struct {
-	w	*dirWatch
-	state	*fseventsState
+	w     *dirWatch
+	state *fseventsState
 }
 
 func (b *fsEventsBackend) activeWatchesLocked() []fseventsWatchSnapshot {
@@ -487,8 +487,8 @@ func fsEventsCallback(cb *streamCallback, payload *fsEventsCallbackPayload) {
 	defer payload.close()
 
 	const (
-		flagSize	= unsafe.Sizeof(uint32(0))
-		idSize		= unsafe.Sizeof(uint64(0))
+		flagSize = unsafe.Sizeof(uint32(0))
+		idSize   = unsafe.Sizeof(uint64(0))
 	)
 
 	if payload == nil || payload.paths == 0 || payload.flags == 0 || payload.ids == 0 {

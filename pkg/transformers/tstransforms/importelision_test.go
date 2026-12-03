@@ -20,14 +20,14 @@ import (
 )
 
 type fakeProgram struct {
-	singleThreaded			bool
-	compilerOptions			*core.CompilerOptions
-	files				[]*ast.SourceFile
-	getEmitModuleFormatOfFile	func(sourceFile ast.HasFileName) core.ModuleKind
-	getImpliedNodeFormatForEmit	func(sourceFile ast.HasFileName) core.ModuleKind
-	getResolvedModule		func(currentSourceFile ast.HasFileName, moduleReference string, mode core.ResolutionMode) *module.ResolvedModule
-	getSourceFile			func(FileName string) *ast.SourceFile
-	getSourceFileForResolvedModule	func(FileName string) *ast.SourceFile
+	singleThreaded                 bool
+	compilerOptions                *core.CompilerOptions
+	files                          []*ast.SourceFile
+	getEmitModuleFormatOfFile      func(sourceFile ast.HasFileName) core.ModuleKind
+	getImpliedNodeFormatForEmit    func(sourceFile ast.HasFileName) core.ModuleKind
+	getResolvedModule              func(currentSourceFile ast.HasFileName, moduleReference string, mode core.ResolutionMode) *module.ResolvedModule
+	getSourceFile                  func(FileName string) *ast.SourceFile
+	getSourceFileForResolvedModule func(FileName string) *ast.SourceFile
 }
 
 // GetRedirectForResolution implements checker.Program.
@@ -189,11 +189,11 @@ func (p *fakeProgram) IsSourceFileDefaultLibrary(path tspath.PathKey) bool {
 func TestImportElision(t *testing.T) {
 	t.Parallel()
 	data := []struct {
-		title	string
-		input	string
-		output	string
-		other	string
-		jsx	bool
+		title  string
+		input  string
+		output string
+		other  string
+		jsx    bool
 	}{
 		{title: "ImportEquals#1", input: "import x = require(\"other\"); x;", output: "import x = require(\"other\");\nx;"},
 		{title: "ImportEquals#2", input: "import x = require(\"other\");", output: ""},
@@ -235,9 +235,9 @@ func TestImportElision(t *testing.T) {
 			compilerOptions := &core.CompilerOptions{}
 
 			c, _ := checker.NewChecker(&fakeProgram{
-				singleThreaded:		true,
-				compilerOptions:	compilerOptions,
-				files:			files,
+				singleThreaded:  true,
+				compilerOptions: compilerOptions,
+				files:           files,
 				getEmitModuleFormatOfFile: func(sourceFile ast.HasFileName) core.ModuleKind {
 					return core.ModuleKindESNext
 				},
@@ -259,8 +259,8 @@ func TestImportElision(t *testing.T) {
 				getResolvedModule: func(currentSourceFile ast.HasFileName, moduleReference string, mode core.ResolutionMode) *module.ResolvedModule {
 					if currentSourceFile == file && moduleReference == "other" {
 						return &module.ResolvedModule{
-							ResolvedFileName:	tspath.RootedFilePath("/other.ts"),
-							Extension:		tspath.ExtensionTs,
+							ResolvedFileName: tspath.RootedFilePath("/other.ts"),
+							Extension:        tspath.ExtensionTs,
 						}
 					}
 					return nil

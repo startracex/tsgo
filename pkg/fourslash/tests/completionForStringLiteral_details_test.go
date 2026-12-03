@@ -30,37 +30,37 @@ o["[|/*prop*/|]"];`
 	f, done := fourslash.NewFourslash(t, nil /*capabilities*/, content)
 	defer done()
 	f.VerifyCompletions(t, "path", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&[]string{},
-			EditRange:		Ignored,
+			CommitCharacters: &[]string{},
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Includes: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"other",
-					Detail:	new("other.ts"),
-					Kind:	new(lsproto.CompletionItemKindFile),
+					Label:  "other",
+					Detail: new("other.ts"),
+					Kind:   new(lsproto.CompletionItemKindFile),
 				},
 			},
 		},
 	})
 	f.VerifyCompletions(t, "type", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"a",
-					Detail:	new("a"),
-					Kind:	new(lsproto.CompletionItemKindConstant),
+					Label:  "a",
+					Detail: new("a"),
+					Kind:   new(lsproto.CompletionItemKindConstant),
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"a",
-							Range:		f.Ranges()[0].LSRange,
+							NewText: "a",
+							Range:   f.Ranges()[0].LSRange,
 						},
 					},
 				},
@@ -68,44 +68,44 @@ o["[|/*prop*/|]"];`
 		},
 	})
 	f.VerifyCompletions(t, "prop", &fourslash.CompletionsExpectedList{
-		IsIncomplete:	false,
+		IsIncomplete: false,
 		ItemDefaults: &fourslash.CompletionsExpectedItemDefaults{
-			CommitCharacters:	&DefaultCommitCharacters,
-			EditRange:		Ignored,
+			CommitCharacters: &DefaultCommitCharacters,
+			EditRange:        Ignored,
 		},
 		Items: &fourslash.CompletionsExpectedItems{
 			Exact: []fourslash.CompletionsExpectedItem{
 				&lsproto.CompletionItem{
-					Label:	"m",
-					Detail:	new("(method) I.m(): void"),
+					Label:  "m",
+					Detail: new("(method) I.m(): void"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"Method doc",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "Method doc",
 						},
 					},
-					Kind:	new(lsproto.CompletionItemKindMethod),
+					Kind: new(lsproto.CompletionItemKindMethod),
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"m",
-							Range:		f.Ranges()[1].LSRange,
+							NewText: "m",
+							Range:   f.Ranges()[1].LSRange,
 						},
 					},
 				},
 				&lsproto.CompletionItem{
-					Label:	"x",
-					Detail:	new("(property) I.x: number"),
+					Label:  "x",
+					Detail: new("(property) I.x: number"),
 					Documentation: &lsproto.StringOrMarkupContent{
 						MarkupContent: &lsproto.MarkupContent{
-							Kind:	lsproto.MarkupKindMarkdown,
-							Value:	"Prop doc",
+							Kind:  lsproto.MarkupKindMarkdown,
+							Value: "Prop doc",
 						},
 					},
-					Kind:	new(lsproto.CompletionItemKindField),
+					Kind: new(lsproto.CompletionItemKindField),
 					TextEdit: &lsproto.TextEditOrInsertReplaceEdit{
 						TextEdit: &lsproto.TextEdit{
-							NewText:	"x",
-							Range:		f.Ranges()[1].LSRange,
+							NewText: "x",
+							Range:   f.Ranges()[1].LSRange,
 						},
 					},
 				},
