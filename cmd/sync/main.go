@@ -78,7 +78,10 @@ func run() error {
 	if err := tidy(root); err != nil {
 		return err
 	}
-	// Record the revision only after tidy succeeds, so a failed tidy is retried.
+	if err := format(root); err != nil {
+		return err
+	}
+	// Record the revision only after tidy and gofmt succeed, so a failure is retried.
 	if err := writeRevFile(filepath.Join(root, revFileName), got); err != nil {
 		return err
 	}
@@ -237,6 +240,14 @@ func tidy(root string) error {
 	cmd := exec.Command("go", "mod", "tidy")
 	cmd.Dir = root
 	cmd.Stdout = os.Stdout
+	cmd.Stderr = os.Stderr
+	return cmd.Run()
+}
+
+func format(root string) error {
+	fmt.Println("go fmt")
+	cmd := exec.Command("go", "fmt", "./...")
+	cmd.Dir = root
 	cmd.Stderr = os.Stderr
 	return cmd.Run()
 }
