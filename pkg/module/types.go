@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	"github.com/startracex/tsgo/pkg/ast"
+	"github.com/startracex/tsgo/pkg/contentmapper"
 	"github.com/startracex/tsgo/pkg/core"
 	"github.com/startracex/tsgo/pkg/tspath"
 	"github.com/startracex/tsgo/pkg/vfs"
@@ -46,6 +47,8 @@ type ModeAwareCacheKey struct {
 type ResolvedProjectReference interface {
 	ConfigName() tspath.RootedFilePath
 	CompilerOptions() *core.CompilerOptions
+	ContentMapperExtensions() []string
+	ContentMapperFileMatcher() *contentmapper.FileMatcher
 }
 
 type NodeResolutionFeatures int32
